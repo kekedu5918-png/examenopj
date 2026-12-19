@@ -11,7 +11,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
          * Tokens shadcn (`--card`, `--card-foreground`, `--border`) → s'adapte
          * automatiquement aux thèmes clair et sombre. Override possible via className.
          */
-        'rounded-[12px] border border-border bg-card text-card-foreground shadow-ex-card',
+        'rounded-lg border border-ij-border bg-ij-surface text-ij-text shadow-ij-soft',
         className,
       )}
       {...props}
@@ -33,7 +33,7 @@ const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HT
 CardTitle.displayName = 'CardTitle';
 
 const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => <p ref={ref} className={cn('text-sm text-muted-foreground', className)} {...props} />
+  ({ className, ...props }, ref) => <p ref={ref} className={cn('text-sm text-ij-text-muted', className)} {...props} />
 );
 CardDescription.displayName = 'CardDescription';
 

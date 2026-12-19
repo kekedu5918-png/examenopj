@@ -30,45 +30,45 @@ export default async function InfractionsPage({ searchParams }: Props) {
 
   return (
     <AccountDashboardSection>
-      <h1 className='text-2xl font-bold text-ds-text-primary dark:text-slate-50'>Mes infractions</h1>
-      <p className='text-ds-text-muted dark:text-slate-300'>Questions issues du référentiel importé en base Supabase.</p>
-      <form className='grid gap-3 rounded-lg border border-ds-border bg-ds-bg-elevated p-4 dark:border-slate-800 dark:bg-slate-900 md:grid-cols-3'>
+      <h1 className='text-2xl font-bold text-ds-text-primary '>Mes infractions</h1>
+      <p className='text-ds-text-muted '>Questions issues du référentiel importé en base Supabase.</p>
+      <form className='grid gap-3 rounded-lg border border-ds-border bg-ds-bg-elevated p-4   md:grid-cols-3'>
         <input
           name='q'
           defaultValue={q}
           placeholder='Rechercher une question...'
-          className='rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
+          className='rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary'
         />
         <select
           name='difficulte'
           defaultValue={difficulte}
-          className='rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
+          className='rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary'
         >
           <option value=''>Toutes difficultes</option>
           <option value='facile'>Facile</option>
           <option value='moyen'>Moyen</option>
           <option value='difficile'>Difficile</option>
         </select>
-        <Button type='submit' className='bg-blue-600 hover:bg-blue-700'>
+        <Button type='submit' className='bg-ij-accent hover:bg-ij-accent'>
           Filtrer
         </Button>
       </form>
       <div className='grid gap-4 md:grid-cols-2'>
         {questions.map((item) => (
-          <Card key={item.id} className='border-l-4 border-blue-500 bg-ds-bg-elevated dark:bg-slate-900'>
+          <Card key={item.id} className='border-l-4 border-ij-accent bg-ds-bg-elevated '>
             <CardHeader>
-              <CardTitle className='text-ds-text-primary dark:text-slate-100'>{item.question}</CardTitle>
-              <CardDescription className='text-ds-text-muted dark:text-slate-300'>
+              <CardTitle className='text-ds-text-primary '>{item.question}</CardTitle>
+              <CardDescription className='text-ds-text-muted '>
                 Repère : {formatPedagogicalSource(item.source_fascicule)} {item.article_ref ? `— ${item.article_ref}` : ''}
               </CardDescription>
             </CardHeader>
-            <CardContent className='text-sm text-ds-text-primary dark:text-slate-200'>
+            <CardContent className='text-sm text-ds-text-primary '>
             </CardContent>
           </Card>
         ))}
       </div>
-      <div className='flex items-center justify-between rounded-lg border border-ds-border bg-ds-bg-elevated p-4 dark:border-slate-800 dark:bg-slate-900'>
-        <span className='text-sm text-ds-text-muted dark:text-slate-300'>
+      <div className='flex items-center justify-between rounded-lg border border-ds-border bg-ds-bg-elevated p-4'>
+        <span className='text-sm text-ds-text-muted '>
           Page {page} / {totalPages} ({total} resultats)
         </span>
         <div className='flex gap-2'>

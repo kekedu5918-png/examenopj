@@ -40,11 +40,11 @@ const TAB_OPTIONS = [
 export type PVTabValue = (typeof TAB_OPTIONS)[number]['value'];
 
 const tabTriggerClass =
-  'shrink-0 rounded-lg px-2.5 py-2 text-[11px] leading-tight data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=inactive]:text-gray-400 sm:px-3 sm:text-xs md:text-sm';
+  'shrink-0 rounded-lg px-2.5 py-2 text-[11px] leading-tight data-[state=active]:bg-ij-accent data-[state=active]:text-ij-text data-[state=inactive]:text-ij-text-muted sm:px-3 sm:text-xs md:text-sm';
 
 function AccBlock({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <AccordionItem value={id} className='border-white/10 px-1'>
+    <AccordionItem value={id} className='border-ij-border px-1'>
       <AccordionTrigger className='text-left text-sm hover:no-underline md:text-base'>{title}</AccordionTrigger>
       <AccordionContent>{children}</AccordionContent>
     </AccordionItem>
@@ -62,17 +62,17 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
     <Tabs value={active} onValueChange={showNav ? setTab : () => {}} className='w-full'>
       {showNav ? (
         <div className='mb-4 md:hidden'>
-          <label htmlFor='epreuve2-pv-category' className='mb-2 block text-xs font-medium text-gray-400'>
+          <label htmlFor='epreuve2-pv-category' className='mb-2 block text-xs font-medium text-ij-text-muted'>
             Catégorie de PV
           </label>
           <select
             id='epreuve2-pv-category'
             value={tab}
             onChange={(e) => setTab(e.target.value)}
-            className='w-full rounded-xl border border-white/15 bg-navy-900/90 px-3 py-3 text-sm text-white shadow-inner focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/30'
+            className='w-full rounded-xl border border-ij-border bg-ij-surface px-3 py-3 text-sm text-ij-text shadow-inner focus:border-ij-accent/50 focus:outline-none focus:ring-2 focus:ring-ij-accent/30'
           >
             {TAB_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value} className='bg-navy-900'>
+              <option key={o.value} value={o.value} className='bg-ij-surface'>
                 {o.label}
               </option>
             ))}
@@ -81,7 +81,7 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
       ) : null}
 
       {showNav ? (
-        <TabsList className='mb-6 hidden h-auto w-full min-w-0 flex-wrap justify-start gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1.5 md:flex'>
+        <TabsList className='mb-6 hidden h-auto w-full min-w-0 flex-wrap justify-start gap-1 rounded-xl border border-ij-border bg-ij-surface p-1.5 md:flex'>
           {TAB_OPTIONS.map((o) => (
             <TabsTrigger key={o.value} value={o.value} className={tabTriggerClass}>
               {o.label}

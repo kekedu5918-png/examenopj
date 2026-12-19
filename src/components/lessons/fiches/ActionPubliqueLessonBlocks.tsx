@@ -36,10 +36,10 @@ export function ActionPubliqueLessonBlocks() {
   return (
     <section aria-label='Repères visuels — actions publique et civile' className='space-y-6'>
       <div className='flex flex-wrap items-center gap-2'>
-        <span className='text-[10px] font-bold uppercase tracking-[0.22em] text-fuchsia-400/90'>
+        <span className='text-[10px] font-bold uppercase tracking-[0.22em] text-ij-accent/90'>
           Repères visuels
         </span>
-        <span className='rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-slate-400'>
+        <span className='rounded-md border border-ij-border bg-ij-surface px-2 py-0.5 text-[10px] text-ij-text-muted'>
           Action publique · civile
         </span>
       </div>

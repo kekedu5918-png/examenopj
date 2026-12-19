@@ -10,7 +10,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { SUJETS_RAPPORT_SYNTHESE } from '@/data/sujets-rapport-synthese';
 
 const colClass =
-  'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-gray-100 placeholder:text-slate-400 focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
+  'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
 
 function formatElapsed(totalSec: number): string {
   const h = Math.floor(totalSec / 3600);
@@ -115,13 +115,13 @@ export function RapportSyntheseAtelierClient() {
 
   return (
     <div className='grid gap-6 xl:grid-cols-[280px_1fr]'>
-      <aside className='space-y-4 rounded-2xl border border-white/[0.08] bg-examen-card p-4 xl:sticky xl:top-24 xl:self-start'>
+      <aside className='space-y-4 rounded-2xl border border-ij-border bg-ij-surface p-4 xl:sticky xl:top-24 xl:self-start'>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-examen-inkMuted'>Chrono continu</p>
-          <p className='mt-1 font-mono-label text-2xl font-bold tabular-nums text-examen-accent'>{formatElapsed(chrono)}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Chrono continu</p>
+          <p className='mt-1 font-mono-label text-2xl font-bold tabular-nums text-ij-accent'>{formatElapsed(chrono)}</p>
         </div>
         <div>
-          <label htmlFor='rs-sujet' className='text-[10px] font-bold uppercase tracking-wider text-examen-inkMuted'>
+          <label htmlFor='rs-sujet' className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>
             Sujet
           </label>
           <select
@@ -131,7 +131,7 @@ export function RapportSyntheseAtelierClient() {
               setSujetId(e.target.value);
               setCorrection(null);
             }}
-            className='mt-2 w-full rounded-lg border border-white/[0.1] bg-white/[0.04] px-3 py-2 text-sm text-examen-ink'
+            className='mt-2 w-full rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'
           >
             {SUJETS_RAPPORT_SYNTHESE.map((s) => (
               <option key={s.id} value={s.id}>
@@ -141,16 +141,16 @@ export function RapportSyntheseAtelierClient() {
           </select>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-examen-inkMuted'>Durée conseillée</p>
-          <p className='mt-1 text-sm text-examen-ink'>{sujet.dureeConseillee} min — {sujet.difficulte}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Durée conseillée</p>
+          <p className='mt-1 text-sm text-ij-text'>{sujet.dureeConseillee} min — {sujet.difficulte}</p>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-examen-inkMuted'>Contexte</p>
-          <p className='mt-2 max-h-48 overflow-y-auto text-xs leading-relaxed text-examen-inkMuted'>{sujet.contexte}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Contexte</p>
+          <p className='mt-2 max-h-48 overflow-y-auto text-xs leading-relaxed text-ij-text-muted'>{sujet.contexte}</p>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-examen-inkMuted'>Structure attendue</p>
-          <ol className='mt-2 list-decimal space-y-1 pl-4 text-[11px] text-examen-inkMuted'>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Structure attendue</p>
+          <ol className='mt-2 list-decimal space-y-1 pl-4 text-[11px] text-ij-text-muted'>
             {sujet.structureAttendue.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -160,7 +160,7 @@ export function RapportSyntheseAtelierClient() {
 
       <div className='min-w-0'>
         <Tabs value={tab} onValueChange={setTab} className='w-full'>
-          <TabsList className='mb-4 grid h-auto w-full grid-cols-3 gap-1 bg-white/[0.04] p-1'>
+          <TabsList className='mb-4 grid h-auto w-full grid-cols-3 gap-1 bg-ij-surface p-1'>
             <TabsTrigger value='dossier'>Dossier</TabsTrigger>
             <TabsTrigger value='rediger'>Rédiger</TabsTrigger>
             <TabsTrigger value='correction'>Correction</TabsTrigger>
@@ -174,7 +174,7 @@ export function RapportSyntheseAtelierClient() {
                 type='button'
                 variant='outline'
                 size='sm'
-                className='border-white/15'
+                className='border-ij-border'
                 onClick={() =>
                   void navigator.clipboard.writeText(fullRapport).then(
                     () => toast({ title: 'Rapport copié' }),
@@ -187,7 +187,7 @@ export function RapportSyntheseAtelierClient() {
               <Button
                 type='button'
                 size='sm'
-                className='bg-examen-accent text-white hover:bg-examen-accentHover'
+                className='bg-ij-accent text-ij-bg hover:bg-ij-accent'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >
@@ -217,20 +217,20 @@ export function RapportSyntheseAtelierClient() {
                 }
               />
             </div>
-            {!hydrated ? <p className='mt-2 text-xs text-examen-inkMuted'>Chargement du brouillon…</p> : null}
+            {!hydrated ? <p className='mt-2 text-xs text-ij-text-muted'>Chargement du brouillon…</p> : null}
           </TabsContent>
           <TabsContent value='correction' className='mt-0'>
-            <div className='rounded-xl border border-white/[0.08] bg-examen-card p-4'>
+            <div className='rounded-xl border border-ij-border bg-ij-surface p-4'>
               {!correction ? (
-                <p className='text-sm text-examen-inkMuted'>
+                <p className='text-sm text-ij-text-muted'>
                   Lancez une correction depuis l’onglet « Rédiger » ou recliquez ci-dessous.
                 </p>
               ) : (
-                <div className='whitespace-pre-wrap text-sm leading-relaxed text-examen-ink'>{correction}</div>
+                <div className='whitespace-pre-wrap text-sm leading-relaxed text-ij-text'>{correction}</div>
               )}
               <Button
                 type='button'
-                className='mt-4 bg-examen-accent text-white hover:bg-examen-accentHover'
+                className='mt-4 bg-ij-accent text-ij-bg hover:bg-ij-accent'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >

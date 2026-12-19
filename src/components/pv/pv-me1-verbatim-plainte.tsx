@@ -15,10 +15,10 @@ import {
 import { cn } from '@/utils/cn';
 
 const preClass =
-  'whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-gray-200 print:text-[10px] print:text-black';
+  'whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-ij-text print:text-[10px] print:text-ij-text';
 
 const colShell =
-  'border-b border-gray-600 bg-[#0a0f16] print:border-black print:bg-white md:border-b-0 md:border-r';
+  'border-b border-ij-border bg-ij-surface print:border-ij-text print:bg-ij-surface md:border-b-0 md:border-r';
 
 function escapeForPrint(s: string): string {
   return s
@@ -52,11 +52,11 @@ function printTwoColumns(
 
 function TwoColumnPV({ left, right }: { left: string; right: string }) {
   return (
-    <div className='flex flex-col overflow-hidden rounded-none border border-gray-600 print:break-inside-avoid print:border-black md:flex-row'>
+    <div className='flex flex-col overflow-hidden rounded-none border border-ij-border print:break-inside-avoid print:border-ij-text md:flex-row'>
       <div className={cn('shrink-0 p-4 md:w-[min(100%,280px)]', colShell)}>
         <pre className={preClass}>{left}</pre>
       </div>
-      <div className='min-w-0 flex-1 border-gray-600 bg-[#080c12] p-4 print:border-l print:border-black print:bg-white md:border-l-0'>
+      <div className='min-w-0 flex-1 border-ij-border bg-ij-surface p-4 print:border-l print:border-ij-text print:bg-ij-surface md:border-l-0'>
         <pre className={preClass}>{right}</pre>
       </div>
     </div>
@@ -64,7 +64,7 @@ function TwoColumnPV({ left, right }: { left: string; right: string }) {
 }
 
 const tabTrig =
-  'rounded-lg px-2.5 py-1.5 text-[11px] data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=inactive]:text-slate-400 sm:px-3 sm:text-xs';
+  'rounded-lg px-2.5 py-1.5 text-[11px] data-[state=active]:bg-ij-success data-[state=active]:text-ij-text data-[state=inactive]:text-ij-text-muted sm:px-3 sm:text-xs';
 
 export function PVMe1VerbatimPlainte() {
   const { toast } = useToast();
@@ -84,14 +84,14 @@ export function PVMe1VerbatimPlainte() {
 
   return (
     <div className='space-y-8'>
-      <p className='text-xs leading-relaxed text-slate-400'>{ME1_SOURCE_LABEL}</p>
+      <p className='text-xs leading-relaxed text-ij-text-muted'>{ME1_SOURCE_LABEL}</p>
 
-      <div className='rounded-xl border border-white/10 bg-white/[0.03] p-4'>
-        <h3 className='text-xs font-bold uppercase tracking-wide text-slate-400'>Structure du PV (rappel ME1)</h3>
-        <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-300'>
+      <div className='rounded-xl border border-ij-border bg-ij-surface p-4'>
+        <h3 className='text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Structure du PV (rappel ME1)</h3>
+        <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text'>
           {ME1_PARTIES_PROC_VERBAL.map((p) => (
             <li key={p.titre}>
-              <span className='font-semibold text-white'>{p.titre}</span> — <span className='text-slate-400'>{p.detail}</span>
+              <span className='font-semibold text-ij-text'>{p.titre}</span> — <span className='text-ij-text-muted'>{p.detail}</span>
             </li>
           ))}
         </ol>
@@ -99,7 +99,7 @@ export function PVMe1VerbatimPlainte() {
 
       <Tabs defaultValue='ex4' className='w-full'>
         <div className='mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-          <TabsList className='flex h-auto min-h-0 w-full flex-wrap justify-start gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1 sm:w-auto'>
+          <TabsList className='flex h-auto min-h-0 w-full flex-wrap justify-start gap-1 rounded-xl border border-ij-border bg-ij-surface p-1 sm:w-auto'>
             <TabsTrigger value='marges' className={tabTrig}>
               Mentions marginales
             </TabsTrigger>
@@ -110,8 +110,8 @@ export function PVMe1VerbatimPlainte() {
               Ex. 5 — Représentant
             </TabsTrigger>
           </TabsList>
-          <p className='text-[11px] text-slate-400 print:hidden'>
-            Astuce : boutons <strong className='text-slate-400'>Copier</strong> ou imprimer une fenêtre dédiée (mise en page sobre).
+          <p className='text-[11px] text-ij-text-muted print:hidden'>
+            Astuce : boutons <strong className='text-ij-text-muted'>Copier</strong> ou imprimer une fenêtre dédiée (mise en page sobre).
           </p>
         </div>
 
@@ -120,12 +120,12 @@ export function PVMe1VerbatimPlainte() {
             <button
               type='button'
               onClick={() => copyText('Mentions marginales', ME1_MENTIONS_MARGINALES_TYPES)}
-              className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+              className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
             >
               Copier
             </button>
           </div>
-          <pre className='overflow-x-auto whitespace-pre-wrap border border-gray-600 bg-[#0a0f16] p-4 font-mono text-[11px] leading-relaxed text-gray-200 print:border-black print:bg-white print:text-black'>
+          <pre className='overflow-x-auto whitespace-pre-wrap border border-ij-border bg-ij-surface p-4 font-mono text-[11px] leading-relaxed text-ij-text print:border-ij-text print:bg-ij-surface print:text-ij-text'>
             {ME1_MENTIONS_MARGINALES_TYPES}
           </pre>
         </TabsContent>
@@ -135,33 +135,33 @@ export function PVMe1VerbatimPlainte() {
             <button
               type='button'
               onClick={() => copyText('Exemple 4 (complet)', fullEx4)}
-              className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+              className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
             >
               Copier tout
             </button>
             <button
               type='button'
               onClick={() => copyText('En-tête gauche Ex. 4', ME1_PV_ENTETE_GAUCHE_EX4)}
-              className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+              className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
             >
             Copier colonne gauche
             </button>
             <button
               type='button'
               onClick={() => copyText('Bloc droit Ex. 4', ME1_PV_BLOC_DROIT_EX4)}
-              className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+              className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
             >
               Copier colonne droite
             </button>
             <button
               type='button'
               onClick={() => printTwoColumns(ME1_PV_ENTETE_GAUCHE_EX4, ME1_PV_BLOC_DROIT_EX4, toast)}
-              className='rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25'
+              className='rounded-lg border border-ij-success/40 bg-ij-success/15 px-3 py-1.5 text-xs font-medium text-ij-success hover:bg-ij-success/25'
             >
               Imprimer
             </button>
           </div>
-          <h3 className='mb-3 text-xs font-bold uppercase tracking-wide text-emerald-400/90'>
+          <h3 className='mb-3 text-xs font-bold uppercase tracking-wide text-ij-success/90'>
             Exemple 4 — Plainte avec interprète (texte conforme au modèle officiel)
           </h3>
           <TwoColumnPV left={ME1_PV_ENTETE_GAUCHE_EX4} right={ME1_PV_BLOC_DROIT_EX4} />
@@ -172,30 +172,30 @@ export function PVMe1VerbatimPlainte() {
             <button
               type='button'
               onClick={() => copyText('Exemple 5 (complet)', fullEx5)}
-              className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+              className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
             >
               Copier tout
             </button>
             <button
               type='button'
               onClick={() => copyText('Bloc droit Ex. 5', ME1_PV_BLOC_DROIT_EX5)}
-              className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+              className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
             >
               Copier colonne droite
             </button>
             <button
               type='button'
               onClick={() => printTwoColumns(ME1_PV_ENTETE_GAUCHE_EX4, ME1_PV_BLOC_DROIT_EX5, toast)}
-              className='rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25'
+              className='rounded-lg border border-ij-success/40 bg-ij-success/15 px-3 py-1.5 text-xs font-medium text-ij-success hover:bg-ij-success/25'
             >
               Imprimer
             </button>
           </div>
-          <h3 className='mb-3 text-xs font-bold uppercase tracking-wide text-emerald-400/90'>
+          <h3 className='mb-3 text-xs font-bold uppercase tracking-wide text-ij-success/90'>
             Exemple 5 — Victime ne pouvant pas déposer seule (représentant)
           </h3>
-          <p className='mb-3 text-xs text-slate-400'>
-            Même en-tête gauche que l’exemple 4 ; le bloc droit comporte les lignes <strong className='text-slate-400'>---</strong> puis la
+          <p className='mb-3 text-xs text-ij-text-muted'>
+            Même en-tête gauche que l’exemple 4 ; le bloc droit comporte les lignes <strong className='text-ij-text-muted'>---</strong> puis la
             formule de dépôt au nom de la victime.
           </p>
           <TwoColumnPV left={ME1_PV_ENTETE_GAUCHE_EX4} right={ME1_PV_BLOC_DROIT_EX5} />

@@ -44,8 +44,8 @@ export default async function ProgressionPage() {
 
   return (
     <AccountDashboardSection>
-      <h1 className='text-2xl font-bold text-ds-text-primary dark:text-slate-50'>Statistiques et progression</h1>
-      <p className='text-ds-text-muted dark:text-slate-300'>Suivi global de ton avancement, streaks, badges et révisions prioritaires.</p>
+      <h1 className='text-2xl font-bold text-ds-text-primary '>Statistiques et progression</h1>
+      <p className='text-ds-text-muted '>Suivi global de ton avancement, streaks, badges et révisions prioritaires.</p>
 
       {/* Gamification */}
       <div className='grid gap-4 md:grid-cols-2'>
@@ -62,54 +62,54 @@ export default async function ProgressionPage() {
         <StatCard title='Maîtrisées (score ≥ 4)' value={`${stats.mastered}`} />
       </div>
 
-      <Card className='bg-ds-bg-elevated dark:bg-slate-900'>
+      <Card className='bg-ds-bg-elevated '>
         <CardHeader>
-          <CardTitle className='text-ds-text-primary dark:text-slate-100'>Score moyen (révisions en base)</CardTitle>
+          <CardTitle className='text-ds-text-primary '>Score moyen (révisions en base)</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className='text-4xl font-bold text-blue-600 dark:text-blue-300'>{stats.averageScore.toFixed(2)} / 5</div>
-          <p className='mt-2 text-sm text-ds-text-muted dark:text-slate-300'>
-            Basé sur les entrées <code className='rounded bg-slate-200 px-1 text-xs dark:bg-slate-800'>user_progress</code>{' '}
+          <div className='text-4xl font-bold text-ij-accent '>{stats.averageScore.toFixed(2)} / 5</div>
+          <p className='mt-2 text-sm text-ds-text-muted '>
+            Basé sur les entrées <code className='rounded bg-ij-surface-2 px-1 text-xs '>user_progress</code>{' '}
             liées aux
             questions et flashcards Supabase. Complète des sessions depuis le dashboard pour enrichir ces indicateurs.
           </p>
         </CardContent>
       </Card>
 
-      <Card className='bg-ds-bg-elevated dark:bg-slate-900'>
+      <Card className='bg-ds-bg-elevated '>
         <CardHeader>
-          <CardTitle className='text-ds-text-primary dark:text-slate-100'>Flashcards synchronisées (compte)</CardTitle>
+          <CardTitle className='text-ds-text-primary '>Flashcards synchronisées (compte)</CardTitle>
         </CardHeader>
         <CardContent>
           {flashSummary.totalCards === 0 ? (
-            <p className='text-sm text-ds-text-muted dark:text-slate-400'>
+            <p className='text-sm text-ds-text-muted '>
               Aucune carte enregistrée en base. Révise sur la page{' '}
-              <span className='text-ds-text-primary dark:text-slate-200'>Flashcards</span> en
+              <span className='text-ds-text-primary '>Flashcards</span> en
               étant connecté(e) : chaque réponse est enregistrée (même clé carte + portée qu’en local).
             </p>
           ) : (
-            <div className='space-y-3 text-sm text-ds-text-muted dark:text-slate-300'>
+            <div className='space-y-3 text-sm text-ds-text-muted '>
               <p>
-                <span className='font-semibold text-ds-text-primary dark:text-slate-100'>{flashSummary.totalCards}</span>{' '}
+                <span className='font-semibold text-ds-text-primary '>{flashSummary.totalCards}</span>{' '}
                 cartes classées au total
                 (toutes portées confondues).
               </p>
               <ul className='grid grid-cols-3 gap-2 text-center'>
-                <li className='rounded-lg bg-emerald-500/10 py-2 text-emerald-800 dark:text-emerald-200'>
+                <li className='rounded-lg bg-ij-success/10 py-2 text-ij-success '>
                   <span className='block text-lg font-bold'>{flashSummary.know}</span>
-                  <span className='text-xs text-emerald-700/90 dark:text-emerald-300/80'>Je sais</span>
+                  <span className='text-xs text-ij-success/90 '>Je sais</span>
                 </li>
-                <li className='rounded-lg bg-amber-500/10 py-2 text-amber-900 dark:text-amber-200'>
+                <li className='rounded-lg bg-ij-warning/10 py-2 text-ij-warning '>
                   <span className='block text-lg font-bold'>{flashSummary.review}</span>
-                  <span className='text-xs text-amber-800/90 dark:text-amber-300/80'>À revoir</span>
+                  <span className='text-xs text-ij-warning/90 '>À revoir</span>
                 </li>
-                <li className='rounded-lg bg-rose-500/10 py-2 text-rose-900 dark:text-rose-200'>
+                <li className='rounded-lg bg-ij-danger/10 py-2 text-ij-danger '>
                   <span className='block text-lg font-bold'>{flashSummary.dontKnow}</span>
-                  <span className='text-xs text-rose-800/90 dark:text-rose-300/80'>Je ne sais pas</span>
+                  <span className='text-xs text-ij-danger/90 '>Je ne sais pas</span>
                 </li>
               </ul>
               {flashSummary.lastUpdated ? (
-                <p className='text-xs text-slate-400'>
+                <p className='text-xs text-ij-text-muted'>
                   Dernière mise à jour : {new Date(flashSummary.lastUpdated).toLocaleString('fr-FR')}
                 </p>
               ) : null}
@@ -118,28 +118,28 @@ export default async function ProgressionPage() {
         </CardContent>
       </Card>
 
-      <Card className='bg-ds-bg-elevated dark:bg-slate-900'>
+      <Card className='bg-ds-bg-elevated '>
         <CardHeader>
-          <CardTitle className='text-ds-text-primary dark:text-slate-100'>Derniers quiz (compte connecté)</CardTitle>
+          <CardTitle className='text-ds-text-primary '>Derniers quiz (compte connecté)</CardTitle>
         </CardHeader>
         <CardContent>
           {quizAttempts.length === 0 ? (
-            <p className='text-sm text-ds-text-muted dark:text-slate-400'>
+            <p className='text-sm text-ds-text-muted '>
               Aucune session enregistrée pour l’instant. Les parties terminées sur la page{' '}
-              <span className='text-ds-text-primary dark:text-slate-200'>Quiz</span> sont enregistrées ici lorsque tu es connecté(e).
+              <span className='text-ds-text-primary '>Quiz</span> sont enregistrées ici lorsque tu es connecté(e).
             </p>
           ) : (
-            <ul className='space-y-3 text-sm text-ds-text-muted dark:text-slate-300'>
+            <ul className='space-y-3 text-sm text-ds-text-muted '>
               {quizAttempts.map((row) => (
                 <li
                   key={row.id}
-                  className='flex flex-wrap items-baseline justify-between gap-2 border-b border-ds-border pb-3 last:border-0 last:pb-0 dark:border-slate-800'
+                  className='flex flex-wrap items-baseline justify-between gap-2 border-b border-ds-border pb-3 last:border-0 last:pb-0 '
                 >
-                  <span className='font-medium text-ds-text-primary dark:text-slate-200'>{formatQuizMode(row)}</span>
-                  <span className='tabular-nums text-cyan-700 dark:text-cyan-300'>
+                  <span className='font-medium text-ds-text-primary '>{formatQuizMode(row)}</span>
+                  <span className='tabular-nums text-ij-accent '>
                     {row.score}/{row.total} ({Number(row.percent).toFixed(0)} %)
                   </span>
-                  <span className='w-full text-xs text-ds-text-muted dark:text-slate-400'>
+                  <span className='w-full text-xs text-ds-text-muted '>
                     {row.created_at ? new Date(row.created_at).toLocaleString('fr-FR') : ''}
                   </span>
                 </li>
@@ -154,12 +154,12 @@ export default async function ProgressionPage() {
 
 function StatCard({ title, value }: { title: string; value: string }) {
   return (
-    <Card className='bg-ds-bg-elevated dark:bg-slate-900'>
+    <Card className='bg-ds-bg-elevated '>
       <CardHeader>
-        <CardTitle className='text-sm font-medium text-ds-text-muted dark:text-slate-300'>{title}</CardTitle>
+        <CardTitle className='text-sm font-medium text-ds-text-muted '>{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className='text-3xl font-bold text-ds-text-primary dark:text-slate-100'>{value}</div>
+        <div className='text-3xl font-bold text-ds-text-primary '>{value}</div>
       </CardContent>
     </Card>
   );

@@ -33,7 +33,7 @@ const epreuves = [
       'PRQC : Problème → Règle → Qualification → Conclusion pour chaque qualification.',
       'Distinction qualification / procédure : ici seulement le droit substantif.',
     ],
-    accent: 'from-rose-500/20 to-transparent border-rose-500/20',
+    accent: 'from-ij-danger/20 to-transparent border-ij-danger/20',
   },
   {
     href: '/epreuves/epreuve-2',
@@ -47,7 +47,7 @@ const epreuves = [
       'Respect des consignes de mise en forme (gras, italique, renvois) — une erreur de format peut coûter cher.',
       'Cohérence du cadre (flagrance, préliminaire, saisine) tout au long du dossier.',
     ],
-    accent: 'from-blue-500/20 to-transparent border-blue-500/20',
+    accent: 'from-ij-accent-soft to-transparent border-ij-accent/20',
   },
   {
     href: '/epreuves/epreuve-3',
@@ -61,26 +61,26 @@ const epreuves = [
       'Oral devant 1 magistrat et 1 commissaire : présenter l’enquête de manière structurée et répondre aux questions.',
       'Équilibre entre autonomie OPJ et rapport aux autorités ; ton factuel et références juridiques justes.',
     ],
-    accent: 'from-violet-500/20 to-transparent border-violet-500/20',
+    accent: 'from-ij-accent-soft to-transparent border-ij-accent/20',
   },
 ] as const;
 
 export default function EpreuvesHubPage() {
   return (
     <InteriorPageShell maxWidth='7xl' glow={SHELL_GLOW.epreuvesHub} pad='default' innerClassName='md:pt-16'>
-        <nav className='mb-8 text-sm text-slate-400'>
-          <Link href='/' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
+        <nav className='mb-8 text-sm text-ij-text-muted'>
+          <Link href='/' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
             Accueil
           </Link>
           <span className='mx-2' aria-hidden>
             /
           </span>
-          <span className='text-slate-300'>Épreuves</span>
+          <span className='text-ij-text'>Épreuves</span>
         </nav>
 
         <SectionTitle
           badge='EXAMEN OPJ'
-          badgeClassName='bg-gold-500/20 text-gold-200'
+          badgeClassName='bg-ij-accent/20 text-ij-accent'
           title='Les trois épreuves'
           subtitle='Ce que les correcteurs attendent — méthode commune et liens vers chaque épreuve détaillée'
           size='display'
@@ -117,34 +117,34 @@ export default function EpreuvesHubPage() {
                   padding='p-0'
                   className={`flex h-full flex-col overflow-hidden border bg-gradient-to-br ${e.accent}`}
                 >
-                  <div className='border-b border-white/10 p-6'>
+                  <div className='border-b border-ij-border p-6'>
                     <div className='flex items-start justify-between gap-3'>
-                      <span className='inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-white'>
+                      <span className='inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ij-surface text-ij-text'>
                         <Icon className='size-6' aria-hidden />
                       </span>
-                      <span className='rounded-full bg-black/30 px-2.5 py-1 text-xs font-bold text-gray-300'>
+                      <span className='rounded-full bg-ij-text/30 px-2.5 py-1 text-xs font-bold text-ij-text'>
                         Épreuve {e.num}
                       </span>
                     </div>
-                    <h2 className='mt-4 font-display text-xl font-bold text-white'>{e.titre}</h2>
-                    <p className='mt-1 text-sm text-slate-300'>
-                      Durée indicative : <strong className='text-white'>{e.duree}</strong>
+                    <h2 className='mt-4 font-display text-xl font-bold text-ij-text'>{e.titre}</h2>
+                    <p className='mt-1 text-sm text-ij-text'>
+                      Durée indicative : <strong className='text-ij-text'>{e.duree}</strong>
                     </p>
-                    <p className='mt-2 text-sm text-gray-300'>{e.focus}</p>
+                    <p className='mt-2 text-sm text-ij-text'>{e.focus}</p>
                   </div>
                   <div className='flex flex-1 flex-col gap-3 p-6 pt-4'>
-                    <p className='text-xs font-bold uppercase tracking-wide text-slate-400'>Attendus correcteurs</p>
-                    <ul className='flex-1 space-y-2 text-sm text-gray-300'>
+                    <p className='text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Attendus correcteurs</p>
+                    <ul className='flex-1 space-y-2 text-sm text-ij-text'>
                       {e.attendus.map((a) => (
                         <li key={a} className='flex gap-2'>
-                          <span className='mt-1.5 size-1.5 shrink-0 rounded-full bg-emerald-400/80' aria-hidden />
+                          <span className='mt-1.5 size-1.5 shrink-0 rounded-full bg-ij-success/80' aria-hidden />
                           <span>{a}</span>
                         </li>
                       ))}
                     </ul>
                     <Link
                       href={e.href}
-                      className='mt-4 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15'
+                      className='mt-4 inline-flex items-center gap-2 rounded-lg bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-2'
                     >
                       Voir la méthode détaillée
                       <ArrowRight className='size-4' aria-hidden />
@@ -157,19 +157,19 @@ export default function EpreuvesHubPage() {
         </ul>
 
         <div className='mt-12 flex flex-wrap gap-4 text-sm'>
-          <Link href='/entrainement' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
+          <Link href='/entrainement' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
             Guide de révision OPJ
           </Link>
-          <span className='text-slate-400'>·</span>
-          <Link href='/enquetes' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
+          <span className='text-ij-text-muted'>·</span>
+          <Link href='/enquetes' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
             Enquêtes planches
           </Link>
-          <span className='text-slate-400'>·</span>
-          <Link href='/entrainement/articulation' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
+          <span className='text-ij-text-muted'>·</span>
+          <Link href='/entrainement/articulation' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
             Articulation interactive
           </Link>
-          <span className='text-slate-400'>·</span>
-          <Link href='/entrainement/recapitulatif' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
+          <span className='text-ij-text-muted'>·</span>
+          <Link href='/entrainement/recapitulatif' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
             Récap infractions
           </Link>
         </div>

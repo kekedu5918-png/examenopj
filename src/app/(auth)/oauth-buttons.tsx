@@ -58,7 +58,7 @@ function OAuthButton({ provider, className }: OAuthButtonProps) {
         onClick={handleClick}
         disabled={pending}
         className={
-          'inline-flex w-full items-center justify-center gap-2 rounded-md border border-ds-border bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 ' +
+          'inline-flex w-full items-center justify-center gap-2 rounded-md border border-ds-border bg-ij-surface px-4 py-2 text-sm font-semibold text-ij-text shadow-sm transition-colors hover:bg-ij-surface-2 disabled:cursor-not-allowed disabled:opacity-60' +
           (className ?? '')
         }
       >
@@ -66,7 +66,7 @@ function OAuthButton({ provider, className }: OAuthButtonProps) {
         <span>{pending ? 'Redirection…' : 'Continuer avec ' + providerLabels[provider]}</span>
       </button>
       {error ? (
-        <p className='text-xs text-red-300' role='alert'>
+        <p className='text-xs text-ij-danger' role='alert'>
           {error}
         </p>
       ) : null}
@@ -85,10 +85,10 @@ export function OAuthSection({ disabled = false }: { disabled?: boolean }) {
       <OAuthButton provider='google' />
       <div className='relative my-2'>
         <div className='absolute inset-0 flex items-center'>
-          <span className='w-full border-t border-ds-border dark:border-slate-700/60' />
+          <span className='w-full border-t border-ds-border ' />
         </div>
         <div className='relative flex justify-center text-[11px] font-medium uppercase tracking-wider'>
-          <span className='bg-ds-bg-secondary px-2 text-slate-400 dark:bg-navy-950'>ou par e-mail</span>
+          <span className='bg-ds-bg-secondary px-2 text-ij-text-muted '>ou par e-mail</span>
         </div>
       </div>
     </div>

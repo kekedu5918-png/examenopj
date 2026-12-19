@@ -38,7 +38,7 @@ export function AccountBottomNav() {
                 href={href}
                 className={cn(
                   'flex w-full flex-col items-center gap-0.5 rounded-lg px-2 py-1.5 text-[11px] font-medium transition-colors',
-                  active ? 'text-cyan-600 dark:text-cyan-400' : 'text-ds-text-muted hover:text-ds-text-primary',
+                  active ? 'text-ij-accent ' : 'text-ds-text-muted hover:text-ds-text-primary',
                 )}
               >
                 <Icon className='h-5 w-5 shrink-0' aria-hidden />

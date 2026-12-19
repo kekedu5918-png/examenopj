@@ -40,37 +40,37 @@ const rows = [
 
 export function ArticulationTableExample() {
   return (
-    <div className='overflow-hidden rounded-xl border border-white/20 bg-navy-900'>
-      <div className='border-b border-white/15 bg-white/[0.06] px-3 py-2 text-center text-xs font-bold uppercase tracking-wider text-white md:px-4 md:text-sm'>
+    <div className='overflow-hidden rounded-xl border border-ij-border bg-ij-surface'>
+      <div className='border-b border-ij-border bg-ij-surface px-3 py-2 text-center text-xs font-bold uppercase tracking-wider text-ij-text md:px-4 md:text-sm'>
         Procédure N°20**/***
       </div>
-      <div className='divide-y divide-white/10'>
+      <div className='divide-y divide-ij-border'>
         {rows.map((r, i) => (
           <div
             key={i}
             className='grid grid-cols-1 gap-0 md:grid-cols-[minmax(0,180px)_1fr]'
           >
-            <div className='space-y-1.5 border-white/10 bg-white/[0.02] p-3 text-[11px] leading-snug text-gray-300 md:border-r md:text-xs'>
+            <div className='space-y-1.5 border-ij-border bg-ij-surface p-3 text-[11px] leading-snug text-ij-text md:border-r md:text-xs'>
               <div>
-                <span className='font-semibold uppercase tracking-wide text-gray-400'>Côte PV</span>{' '}
+                <span className='font-semibold uppercase tracking-wide text-ij-text-muted'>Côte PV</span>{' '}
                 <span translate='no'>{r.cote}</span>
               </div>
               <div>
-                <span className='font-semibold uppercase tracking-wide text-gray-400'>P.V. N°</span>{' '}
+                <span className='font-semibold uppercase tracking-wide text-ij-text-muted'>P.V. N°</span>{' '}
                 <span translate='no' className='font-mono'>
                   {r.pv}
                 </span>
               </div>
               <div>
-                <span className='font-semibold uppercase tracking-wide text-gray-400'>JJ/MM/AA …h</span>{' '}
+                <span className='font-semibold uppercase tracking-wide text-ij-text-muted'>JJ/MM/AA …h</span>{' '}
                 {r.date}
               </div>
               <div>
-                <span className='font-semibold uppercase tracking-wide text-gray-400'>OPJ</span> {r.opj}
+                <span className='font-semibold uppercase tracking-wide text-ij-text-muted'>OPJ</span> {r.opj}
               </div>
             </div>
-            <div className='border-t border-white/10 p-3 text-sm text-gray-100 md:border-t-0 md:p-4'>
-              <span className='text-[10px] font-semibold uppercase tracking-wide text-gray-400 md:text-xs'>
+            <div className='border-t border-ij-border p-3 text-sm text-ij-text md:border-t-0 md:p-4'>
+              <span className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted md:text-xs'>
                 Contenu P.V.
               </span>
               <p className='mt-1'>{r.contenu}</p>
@@ -78,7 +78,7 @@ export function ArticulationTableExample() {
           </div>
         ))}
       </div>
-      <p className='border-t border-white/10 bg-white/[0.02] px-3 py-2 text-[10px] text-gray-400 md:text-xs'>
+      <p className='border-t border-ij-border bg-ij-surface px-3 py-2 text-[10px] text-ij-text-muted md:text-xs'>
         Exemple illustratif — chaque bloc = un PV ; séparer les procès-verbaux par un trait horizontal.
       </p>
     </div>

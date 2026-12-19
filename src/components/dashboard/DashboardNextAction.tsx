@@ -74,8 +74,8 @@ export function DashboardNextAction({
       <div
         className={cn(
           'relative z-[1] overflow-hidden rounded-2xl border p-6 shadow-lg',
-          'border-cyan-500/30 bg-gradient-to-br from-cyan-500/20 via-background to-blue-600/15',
-          'dark:border-cyan-500/25 dark:from-cyan-500/15 dark:via-slate-950 dark:to-blue-950/40',
+          'border-ij-accent/30 bg-gradient-to-br from-ij-accent-soft via-background to-ij-accent-soft',
+          '   ',
         )}
       >
         <div className='relative z-[1] space-y-4'>
@@ -84,7 +84,7 @@ export function DashboardNextAction({
               {userName ? `Bonjour ${userName} 👋` : 'Bonjour 👋'}
             </h2>
             {streak > 0 ? (
-              <p className='mt-1 text-sm font-medium text-orange-600 dark:text-orange-400'>
+              <p className='mt-1 text-sm font-medium text-ij-warning '>
                 🔥 {streak} jour{streak > 1 ? 's' : ''} de série
               </p>
             ) : null}
@@ -97,7 +97,7 @@ export function DashboardNextAction({
 
           <Button
             asChild
-            className='bg-cyan-600 text-white hover:bg-cyan-700 dark:bg-cyan-600 dark:hover:bg-cyan-700'
+            className='bg-ij-accent text-ij-bg hover:bg-ij-accent'
           >
             <Link href={actionHref}>{actionLabel}</Link>
           </Button>

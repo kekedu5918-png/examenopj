@@ -8,8 +8,8 @@ export function LegalProse({
   className,
 }: PropsWithChildren<{ title: string; className?: string }>) {
   return (
-    <article className={cn('mx-auto max-w-3xl px-4 py-16 text-slate-300', className)}>
-      <h1 className='mb-10 font-display text-3xl font-bold tracking-tight text-white'>{title}</h1>
+    <article className={cn('mx-auto max-w-3xl px-4 py-16 text-ij-text', className)}>
+      <h1 className='mb-10 font-display text-3xl font-bold tracking-tight text-ij-text'>{title}</h1>
       <div className='space-y-6 text-sm leading-relaxed'>{children}</div>
     </article>
   );
@@ -18,7 +18,7 @@ export function LegalProse({
 export function LegalSection({ title, children }: PropsWithChildren<{ title: string }>) {
   return (
     <section className='space-y-3'>
-      <h2 className='text-lg font-semibold text-white'>{title}</h2>
+      <h2 className='text-lg font-semibold text-ij-text'>{title}</h2>
       <div className='space-y-2'>{children}</div>
     </section>
   );

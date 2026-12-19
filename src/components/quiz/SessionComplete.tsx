@@ -23,10 +23,10 @@ function easeOutCubic(t: number): number {
 }
 
 function mentionForScore(score: number): { text: string; className: string } {
-  if (score >= 90) return { text: '🏆 PARFAIT !', className: 'text-amber-500' };
-  if (score >= 70) return { text: '⭐ TRÈS BIEN !', className: 'text-green-500' };
-  if (score >= 50) return { text: '💪 BIEN JOUÉ !', className: 'text-blue-500' };
-  return { text: '📚 Continue !', className: 'text-slate-400' };
+  if (score >= 90) return { text: '🏆 PARFAIT !', className: 'text-ij-warning' };
+  if (score >= 70) return { text: '⭐ TRÈS BIEN !', className: 'text-ij-success' };
+  if (score >= 50) return { text: '💪 BIEN JOUÉ !', className: 'text-ij-accent' };
+  return { text: '📚 Continue !', className: 'text-ij-text-muted' };
 }
 
 export function SessionComplete({
@@ -77,7 +77,7 @@ export function SessionComplete({
         particleCount: 130,
         spread: 72,
         origin: { x: 0.5, y: 0.65 },
-        colors: ['#2563eb', '#3b82f6', '#f59e0b', '#22c55e'],
+        colors: ['#B42318', '#121A2B', '#9A5404', '#166534'],
       });
     });
 
@@ -106,7 +106,7 @@ export function SessionComplete({
           transition={
             reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 22 }
           }
-          className="mt-4 inline-flex rounded-full border border-amber-500/40 bg-amber-500/15 px-4 py-1.5 text-sm font-semibold text-amber-700 dark:text-amber-200"
+          className="mt-4 inline-flex rounded-full border border-ij-warning/40 bg-ij-warning/15 px-4 py-1.5 text-sm font-semibold text-ij-warning "
         >
           🎯 Nouveau record !
         </motion.div>
@@ -118,7 +118,7 @@ export function SessionComplete({
 
       <div className="relative mt-4 h-10 w-full overflow-visible">
         <motion.p
-          className="absolute inset-x-0 font-mono text-lg font-semibold text-amber-600 dark:text-amber-400"
+          className="absolute inset-x-0 font-mono text-lg font-semibold text-ij-warning "
           initial={{ opacity: 0, y: 0 }}
           animate={{ opacity: [0, 1, 1, 0], y: [0, 0, 0, -30] }}
           transition={{
@@ -132,7 +132,7 @@ export function SessionComplete({
       </div>
 
       {streakAfter > 1 ? (
-        <p className="mt-10 text-sm font-medium text-orange-600 dark:text-orange-400">
+        <p className="mt-10 text-sm font-medium text-ij-warning ">
           🔥 Série de {streakAfter} jours !
         </p>
       ) : null}
@@ -144,7 +144,7 @@ export function SessionComplete({
             {mistakeTopics?.map((topic) => (
               <li
                 key={topic}
-                className="rounded-full border border-red-500/45 bg-red-500/10 px-3 py-1 text-xs font-medium text-red-800 dark:text-red-200"
+                className="rounded-full border border-ij-danger/45 bg-ij-danger/10 px-3 py-1 text-xs font-medium text-ij-danger "
               >
                 {topic}
               </li>

@@ -6,14 +6,14 @@
  */
 export function RapportModeleOfficielPanel() {
   return (
-    <div className='space-y-8 text-sm leading-relaxed text-examen-ink'>
-      <p className='text-xs text-examen-inkMuted'>
+    <div className='space-y-8 text-sm leading-relaxed text-ij-text'>
+      <p className='text-xs text-ij-text-muted'>
         Lecture seule — annotations pédagogiques. Les formules marquées « obligatoire » doivent être recopiées à l’identique
         le jour J.
       </p>
 
-      <section className='rounded-xl border border-white/10 bg-examen-card p-4 font-mono text-[11px] text-slate-200 md:p-6 md:text-xs'>
-        <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-amber-200'>PAGE 1 — En-tête (cartouche type)</p>
+      <section className='rounded-xl border border-ij-border bg-ij-surface p-4 font-mono text-[11px] text-ij-text md:p-6 md:text-xs'>
+        <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-ij-warning'>PAGE 1 — En-tête (cartouche type)</p>
         <pre className='whitespace-pre-wrap break-words'>
           {`MINISTÈRE DE L'INTÉRIEUR          RÉPUBLIQUE FRANÇAISE
 
@@ -38,8 +38,8 @@ P. JOINTES : Une procédure n°[XX/XXXX] comprenant [X] procès-verbaux et leurs
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-white'>Formule d’introduction (texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-emerald-500/60 bg-emerald-500/10 px-4 py-3 text-examen-ink'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Formule d’introduction (texte exact)</h3>
+        <blockquote className='mt-3 border-l-4 border-ij-success/60 bg-ij-success/10 px-4 py-3 text-ij-text'>
           J&apos;ai l&apos;honneur de vous rendre compte des résultats de l&apos;enquête diligentée en [cadre], conformément aux
           instructions citées en référence, assisté des [qualité des agents] du service et pour laquelle vous avez été tenu
           régulièrement informé.
@@ -47,23 +47,23 @@ P. JOINTES : Une procédure n°[XX/XXXX] comprenant [X] procès-verbaux et leurs
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-white'>Section « Les faits »</h3>
-        <p className='mt-2 text-examen-inkMuted'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Section « Les faits »</h3>
+        <p className='mt-2 text-ij-text-muted'>
           Narration factuelle chronologique — date, heure, lieu ; victime (état civil) ; conditions de saisine.
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-white'>Section « L’enquête »</h3>
-        <p className='mt-2 text-examen-inkMuted'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Section « L’enquête »</h3>
+        <p className='mt-2 text-ij-text-muted'>
           Chronologie des investigations, témoins, GAV (dates, motifs, droits), perquisitions et scellés, confrontations,
           changement de cadre si applicable.
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-white'>Section « Conclusion » — formule exacte</h3>
-        <blockquote className='mt-3 border-l-4 border-emerald-500/60 bg-emerald-500/10 px-4 py-3 text-examen-ink'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Section « Conclusion » — formule exacte</h3>
+        <blockquote className='mt-3 border-l-4 border-ij-success/60 bg-ij-success/10 px-4 py-3 text-ij-text'>
           Des éléments rassemblés au cours de cette enquête, il ressort que le nommé [NOM Prénom] pourrait faire l&apos;objet
           de poursuites pour [QUALIFICATIONS COMPLÈTES AVEC TOUTES CIRCONSTANCES AGGRAVANTES], faits prévus par [articles
           définissant] et réprimés par [articles réprimant] du code pénal.
@@ -71,23 +71,23 @@ P. JOINTES : Une procédure n°[XX/XXXX] comprenant [X] procès-verbaux et leurs
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-white'>État civil du mis en cause — modèle</h3>
-        <p className='mt-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-slate-300'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>État civil du mis en cause — modèle</h3>
+        <p className='mt-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 font-mono text-[11px] text-ij-text'>
           [NOM Prénom], né(e) le [date] à [ville] ([n° dépt.]), nationalité [X], fils/fille de [père] et de [mère],
           [profession], demeurant [adresse complète].
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-white'>Vu et transmis — destinataires</h3>
-        <ul className='mt-2 list-disc space-y-1 pl-5 text-examen-inkMuted'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Vu et transmis — destinataires</h3>
+        <ul className='mt-2 list-disc space-y-1 pl-5 text-ij-text-muted'>
           <li>Deux exemplaires au parquet de [ville]</li>
           <li>Un exemplaire au DTPJ</li>
           <li>Un exemplaire aux archives du service</li>
         </ul>
       </section>
 
-      <p className='text-xs text-gray-400'>
+      <p className='text-xs text-ij-text-muted'>
         Structure calée sur le modèle B7_02_RAPP_SYNT — vérifier les formules exactes sur le support officiel de votre centre de formation.
       </p>
     </div>

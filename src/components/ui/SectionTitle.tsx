@@ -8,7 +8,7 @@ type SectionTitleProps = {
   badge: string;
   badgeClassName?: string;
   title: string;
-  /** Si true, applique un dégradé bleu→cyan sur le titre */
+  /** Si true, titre en accent rouge (au lieu de l'encre) */
   titleGradient?: boolean;
   /** Taille du titre : plus imposante pour les sections hero marketing */
   size?: 'default' | 'display';
@@ -47,38 +47,30 @@ export function SectionTitle({
           }
         : {})}
     >
-      {/* Badge : une seule famille (bleu marine / bleu institutionnel) — pas d’arc-en-ciel */}
-      <span className='inline-flex rounded-full bg-gradient-to-r from-blue-600/45 via-slate-500/35 to-blue-500/40 p-px shadow-[0_0_22px_-8px_rgba(37,99,235,0.4)]'>
-        <span
-          className={cn(
-            'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em]',
-            'bg-white/95 text-slate-700 backdrop-blur-sm dark:bg-[#080f1e]/95',
-            badgeClassName ?? 'dark:text-slate-200',
-          )}
-        >
-          <span
-            className='h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 shadow-[0_0_10px_rgba(59,130,246,0.55)]'
-            aria-hidden
-          />
-          {badge}
-        </span>
+      {/* Badge éditorial : filet fin, accent unique */}
+      <span
+        className={cn(
+          'inline-flex items-center gap-2 rounded-sm border border-ij-border bg-ij-surface px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-ij-text-muted',
+          badgeClassName,
+        )}
+      >
+        <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-ij-accent' aria-hidden />
+        {badge}
       </span>
 
       <TitleTag
         id={titleId}
         className={cn(
-          'font-sans font-extrabold tracking-tight',
+          'font-ij-display font-semibold tracking-tight text-ij-text',
           size === 'display' ? 'text-4xl md:text-5xl lg:text-[3.25rem] lg:leading-[1.12]' : 'text-3xl md:text-4xl',
-          titleGradient
-            ? 'bg-gradient-to-br from-slate-900 via-slate-700 to-blue-700 bg-clip-text text-transparent dark:from-white dark:via-slate-100 dark:to-blue-200/95'
-            : 'text-slate-900 dark:text-white',
+          titleGradient ? 'text-ij-accent' : 'text-ij-text',
         )}
       >
         {title}
       </TitleTag>
 
       {subtitle ? (
-        <p className='max-w-2xl text-base leading-relaxed text-slate-400 dark:text-slate-400 md:text-lg'>{subtitle}</p>
+        <p className='max-w-2xl text-base leading-relaxed text-ij-text-muted md:text-lg'>{subtitle}</p>
       ) : null}
     </motion.div>
   );

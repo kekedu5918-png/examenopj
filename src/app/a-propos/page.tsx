@@ -21,8 +21,8 @@ export default function AProposPage() {
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.aPropos} pad='default'>
     <LegalProse title={title} className='px-0 py-0'>
       <section className='not-prose space-y-4'>
-        <h2 className='font-display text-xl font-bold text-white'>Qui crée ce contenu ?</h2>
-        <div className='space-y-4 text-base leading-relaxed text-slate-300'>
+        <h2 className='font-display text-xl font-bold text-ij-text'>Qui crée ce contenu ?</h2>
+        <div className='space-y-4 text-base leading-relaxed text-ij-text'>
           <p>
             {APP_NAME} est rédigé par un gardien de la paix à Paris, actuellement en formation OPJ en présentiel.
           </p>
@@ -36,8 +36,8 @@ export default function AProposPage() {
       </section>
 
       <section className='not-prose mt-12 space-y-4'>
-        <h2 className='font-display text-xl font-bold text-white'>Pourquoi ce site existe ?</h2>
-        <div className='space-y-4 text-base leading-relaxed text-slate-300'>
+        <h2 className='font-display text-xl font-bold text-ij-text'>Pourquoi ce site existe ?</h2>
+        <div className='space-y-4 text-base leading-relaxed text-ij-text'>
           <p>
             La préparation à l&apos;examen OPJ manque d&apos;outils précis et calés sur le programme réel. Les ressources
             existantes sont soit trop généralistes, soit déconnectées de ce que l&apos;examen demande concrètement.
@@ -50,8 +50,8 @@ export default function AProposPage() {
       </section>
 
       <section className='not-prose mt-12 space-y-4'>
-        <h2 className='font-display text-xl font-bold text-white'>Ce que ce site n&apos;est pas</h2>
-        <div className='space-y-4 text-base leading-relaxed text-slate-300'>
+        <h2 className='font-display text-xl font-bold text-ij-text'>Ce que ce site n&apos;est pas</h2>
+        <div className='space-y-4 text-base leading-relaxed text-ij-text'>
           <p>{APP_NAME} est un outil de révision indépendant.</p>
           <p>
             Il ne remplace pas la formation officielle, les supports SDCP, ni les consignes de tes formateurs. Il
@@ -60,7 +60,7 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <p className='not-prose mt-12 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-center text-xs leading-relaxed text-slate-400'>
+      <p className='not-prose mt-12 rounded-xl border border-ij-border bg-ij-surface px-5 py-4 text-center text-xs leading-relaxed text-ij-text-muted'>
         Gardien de la paix · Formation OPJ · Paris
         <br />
         Site indépendant · Non affilié à l&apos;administration

@@ -201,19 +201,19 @@ export function PVRedactionPlainteExercise() {
   const parenList = variant === 'ex4' ? ME1_EX4_PARENTHESES_CONSIGNES : ME1_EX5_PARENTHESES_CONSIGNES;
 
   const colClass =
-    'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-gray-100 placeholder:text-slate-400 focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
+    'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
 
   return (
     <div className='space-y-6'>
-      <div className='flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 print:hidden sm:flex-row sm:flex-wrap sm:items-center'>
-        <span className='text-xs font-medium text-slate-400'>Modèle officiel</span>
+      <div className='flex flex-col gap-3 rounded-xl border border-ij-border bg-ij-surface p-4 print:hidden sm:flex-row sm:flex-wrap sm:items-center'>
+        <span className='text-xs font-medium text-ij-text-muted'>Modèle officiel</span>
         <div className='flex flex-wrap gap-2'>
           <button
             type='button'
             onClick={() => applyVariantDefaults('ex4')}
             className={cn(
               'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
-              variant === 'ex4' ? 'bg-emerald-600 text-white' : 'bg-white/5 text-slate-400 hover:bg-white/10',
+              variant === 'ex4' ? 'bg-ij-success text-ij-bg' : 'bg-ij-surface text-ij-text-muted hover:bg-ij-surface-2',
             )}
           >
             Ex. 4 — Interprète
@@ -223,7 +223,7 @@ export function PVRedactionPlainteExercise() {
             onClick={() => applyVariantDefaults('ex5')}
             className={cn(
               'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
-              variant === 'ex5' ? 'bg-emerald-600 text-white' : 'bg-white/5 text-slate-400 hover:bg-white/10',
+              variant === 'ex5' ? 'bg-ij-success text-ij-bg' : 'bg-ij-surface text-ij-text-muted hover:bg-ij-surface-2',
             )}
           >
             Ex. 5 — Représentant
@@ -233,56 +233,56 @@ export function PVRedactionPlainteExercise() {
           <button
             type='button'
             onClick={insertSkeletonCorps}
-            className='rounded-lg border border-violet-500/35 bg-violet-500/15 px-3 py-1.5 text-xs font-medium text-violet-200 hover:bg-violet-500/25'
+            className='rounded-lg border border-ij-accent/35 bg-ij-accent-soft px-3 py-1.5 text-xs font-medium text-ij-accent hover:bg-ij-accent-soft'
           >
             Insérer canevas corps (lignes ---)
           </button>
           <button
             type='button'
             onClick={copyFull}
-            className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+            className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
           >
             Copier tout le PV
           </button>
           <button
             type='button'
             onClick={resetAll}
-            className='rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-500/20'
+            className='rounded-lg border border-ij-danger/35 bg-ij-danger/10 px-3 py-1.5 text-xs font-medium text-ij-danger hover:bg-ij-danger/20'
           >
             Réinitialiser
           </button>
         </div>
         {!hydrated ? (
-          <span className='text-[11px] text-slate-400'>Chargement du brouillon…</span>
+          <span className='text-[11px] text-ij-text-muted'>Chargement du brouillon…</span>
         ) : (
-          <span className='text-[11px] text-slate-400'>Brouillon sauvegardé localement.</span>
+          <span className='text-[11px] text-ij-text-muted'>Brouillon sauvegardé localement.</span>
         )}
       </div>
 
-      <details className='rounded-xl border border-amber-500/25 bg-amber-500/[0.07] print:hidden'>
-        <summary className='cursor-pointer px-4 py-3 text-sm font-semibold text-amber-200'>
+      <details className='rounded-xl border border-ij-warning/25 bg-ij-warning/[0.07] print:hidden'>
+        <summary className='cursor-pointer px-4 py-3 text-sm font-semibold text-ij-warning'>
           Consignes &amp; liste des parenthèses à traiter
         </summary>
-        <div className='border-t border-amber-500/20 px-4 py-3 text-sm text-amber-100/95'>
+        <div className='border-t border-ij-warning/20 px-4 py-3 text-sm text-ij-warning/95'>
           <ul className='list-inside list-disc space-y-1'>
             <li>
-              Remplacez chaque indication <strong className='text-white'>entre parenthèses</strong> sur le document, comme sur une
+              Remplacez chaque indication <strong className='text-ij-text'>entre parenthèses</strong> sur le document, comme sur une
               copie papier ME1.
             </li>
             <li>
               Colonne gauche = marge (République, adresse, code INSEE, n° PV). Colonne droite = procès-verbal et corps avec lignes{' '}
-              <strong className='font-mono text-white'>---</strong>.
+              <strong className='font-mono text-ij-text'>---</strong>.
             </li>
             <li>
-              <strong className='text-white'>Ex. 5</strong> : vérifier les trois lignes <strong className='font-mono text-white'>---</strong> sous
+              <strong className='text-ij-text'>Ex. 5</strong> : vérifier les trois lignes <strong className='font-mono text-ij-text'>---</strong> sous
               l’OBJET avant le corps, comme sur le modèle ME1.
             </li>
           </ul>
-          <p className='mt-4 text-xs font-bold uppercase tracking-wide text-amber-300/90'>Rappel des zones typiques</p>
-          <ul className='mt-2 space-y-1 text-xs text-amber-100/80'>
+          <p className='mt-4 text-xs font-bold uppercase tracking-wide text-ij-warning/90'>Rappel des zones typiques</p>
+          <ul className='mt-2 space-y-1 text-xs text-ij-warning/80'>
             {parenList.map((t) => (
               <li key={t} className='flex gap-2'>
-                <span className='text-amber-600/80' aria-hidden>
+                <span className='text-ij-warning/80' aria-hidden>
                   →
                 </span>
                 <span>{t}</span>
@@ -293,10 +293,10 @@ export function PVRedactionPlainteExercise() {
       </details>
 
       <div>
-        <h3 className='mb-2 text-xs font-bold uppercase tracking-wide text-emerald-400/90'>
+        <h3 className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-success/90'>
           Feuille de procès-verbal — gabarit deux colonnes (PDF ME1)
         </h3>
-        <p className='mb-3 text-[11px] text-slate-400'>
+        <p className='mb-3 text-[11px] text-ij-text-muted'>
           Marge étroite à gauche, corps du PV à droite, filet de séparation — comme l’imposé du support ME1.
         </p>
         <div className='max-h-[min(78vh,940px)] overflow-auto print:max-h-none'>

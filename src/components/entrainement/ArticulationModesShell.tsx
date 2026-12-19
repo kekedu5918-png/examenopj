@@ -24,7 +24,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
   return (
     <div className='space-y-8'>
       <nav
-        className='flex flex-wrap gap-2 border-b border-white/10 pb-4'
+        className='flex flex-wrap gap-2 border-b border-ij-border pb-4'
         data-print-hide
         aria-label='Modes d’articulation'
       >
@@ -36,8 +36,8 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
             className={cn(
               'rounded-lg border px-4 py-2 text-left text-sm transition',
               tab === t.id
-                ? 'border-examen-accent bg-examen-accent/15 text-white'
-                : 'border-transparent text-examen-inkMuted hover:bg-white/5 hover:text-white',
+                ? 'border-ij-accent bg-ij-accent/15 text-ij-text'
+                : 'border-transparent text-ij-text-muted hover:bg-ij-surface-2 hover:text-ij-text',
             )}
           >
             <span className='block font-semibold'>{t.label}</span>
@@ -51,24 +51,24 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
       ) : null}
 
       {tab === 'bravo' ? (
-        <GlassCard padding='p-6' className='space-y-5 text-sm text-slate-300'>
+        <GlassCard padding='p-6' className='space-y-5 text-sm text-ij-text'>
           <div>
-            <p className='font-sans text-lg font-bold text-white'>Modèle officiel — enquête BRAVO (35 actes)</p>
-            <p className='mt-1 text-xs text-gray-400'>Structure type d&apos;articulation en flagrance — formation OPJ</p>
+            <p className='font-sans text-lg font-bold text-ij-text'>Modèle officiel — enquête BRAVO (35 actes)</p>
+            <p className='mt-1 text-xs text-ij-text-muted'>Structure type d&apos;articulation en flagrance — formation OPJ</p>
           </div>
-          <div className='rounded-lg border border-white/[0.08] bg-white/[0.02] p-4 font-mono text-[11px] text-slate-300'>
-            <p className='mb-3 font-sans text-[10px] font-bold uppercase tracking-wide text-amber-300'>Règles de forme</p>
-            <ul className='space-y-1.5 text-slate-400'>
-              <li>• Numérotation continue : <strong className='text-white'>01, 02, 03…</strong> (jamais de saut)</li>
-              <li>• Dates en format <strong className='text-white'>JJ/MM/AA</strong> — heures en <strong className='text-white'>HHhMM</strong></li>
-              <li>• Intitulés en <strong className='text-white'>MAJUSCULES</strong> (ex. PROCÈS-VERBAL DE FLAGRANCE)</li>
+          <div className='rounded-lg border border-ij-border bg-ij-surface p-4 font-mono text-[11px] text-ij-text'>
+            <p className='mb-3 font-sans text-[10px] font-bold uppercase tracking-wide text-ij-warning'>Règles de forme</p>
+            <ul className='space-y-1.5 text-ij-text-muted'>
+              <li>• Numérotation continue : <strong className='text-ij-text'>01, 02, 03…</strong> (jamais de saut)</li>
+              <li>• Dates en format <strong className='text-ij-text'>JJ/MM/AA</strong> — heures en <strong className='text-ij-text'>HHhMM</strong></li>
+              <li>• Intitulés en <strong className='text-ij-text'>MAJUSCULES</strong> (ex. PROCÈS-VERBAL DE FLAGRANCE)</li>
               <li>• Avis parquet obligatoire après chaque prolongation de GAV</li>
               <li>• CR téléphonique : à positionner <em>avant</em> l&apos;acte qui suit l&apos;information du parquet</li>
             </ul>
           </div>
           <div>
-            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-400'>Structure type (35 actes)</p>
-            <ol className='space-y-1 text-slate-400'>
+            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Structure type (35 actes)</p>
+            <ol className='space-y-1 text-ij-text-muted'>
               {[
                 '01 — PV de flagrance (ouverture de procédure)',
                 '02 — CR téléphonique parquet (saisine)',
@@ -89,45 +89,45 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
               ))}
             </ol>
           </div>
-          <p className='text-xs text-gray-400'>
+          <p className='text-xs text-ij-text-muted'>
             Calé sur le modèle B0_ARTICUL_08242 — vérifier les intitulés exacts sur le support officiel de votre centre de formation.
           </p>
         </GlassCard>
       ) : null}
 
       {tab === 'incidente' ? (
-        <GlassCard padding='p-6' className='space-y-5 text-sm text-slate-300'>
+        <GlassCard padding='p-6' className='space-y-5 text-sm text-ij-text'>
           <div>
-            <p className='font-sans text-lg font-bold text-white'>Enquête incidente</p>
-            <p className='mt-1 text-xs text-gray-400'>Changement de cadre en cours d&apos;enquête</p>
+            <p className='font-sans text-lg font-bold text-ij-text'>Enquête incidente</p>
+            <p className='mt-1 text-xs text-ij-text-muted'>Changement de cadre en cours d&apos;enquête</p>
           </div>
-          <div className='rounded-lg border border-cyan-500/20 bg-cyan-500/[0.05] p-4 text-sm text-gray-300'>
-            <p className='font-semibold text-white'>Principe</p>
+          <div className='rounded-lg border border-ij-accent/20 bg-ij-accent-soft p-4 text-sm text-ij-text'>
+            <p className='font-semibold text-ij-text'>Principe</p>
             <p className='mt-2'>
               Une enquête incidente survient lorsqu&apos;au cours d&apos;une enquête principale (ex. flagrance),
-              les policiers découvrent une <strong className='text-white'>infraction distincte</strong> qui nécessite
+              les policiers découvrent une <strong className='text-ij-text'>infraction distincte</strong> qui nécessite
               un cadre d&apos;enquête différent ou une nouvelle procédure.
             </p>
           </div>
           <div>
-            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-400'>Règles de numérotation</p>
-            <ul className='space-y-2 text-slate-400'>
-              <li className='flex gap-2'><span className='text-cyan-400'>→</span>La numérotation repart de <strong className='text-white'>01</strong> dans la nouvelle procédure incidente</li>
-              <li className='flex gap-2'><span className='text-cyan-400'>→</span>Chaque procédure dispose de son propre <strong className='text-white'>numéro de procédure</strong></li>
-              <li className='flex gap-2'><span className='text-cyan-400'>→</span>Un <strong className='text-white'>CR téléphonique parquet</strong> est obligatoire pour informer de l&apos;ouverture de la procédure incidente</li>
-              <li className='flex gap-2'><span className='text-cyan-400'>→</span>Les deux procédures sont ensuite <strong className='text-white'>jointes</strong> dans le même bordereau de transmission</li>
+            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Règles de numérotation</p>
+            <ul className='space-y-2 text-ij-text-muted'>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>La numérotation repart de <strong className='text-ij-text'>01</strong> dans la nouvelle procédure incidente</li>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>Chaque procédure dispose de son propre <strong className='text-ij-text'>numéro de procédure</strong></li>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>Un <strong className='text-ij-text'>CR téléphonique parquet</strong> est obligatoire pour informer de l&apos;ouverture de la procédure incidente</li>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>Les deux procédures sont ensuite <strong className='text-ij-text'>jointes</strong> dans le même bordereau de transmission</li>
             </ul>
           </div>
-          <div className='rounded-lg border border-white/[0.08] bg-white/[0.02] p-4'>
-            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-400'>Cas fréquents à l&apos;examen</p>
-            <ul className='space-y-1.5 text-slate-400'>
+          <div className='rounded-lg border border-ij-border bg-ij-surface p-4'>
+            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Cas fréquents à l&apos;examen</p>
+            <ul className='space-y-1.5 text-ij-text-muted'>
               <li>• Découverte de stupéfiants lors d&apos;une perquisition vol</li>
               <li>• Violence sur fonctionnaire lors d&apos;une interpellation</li>
               <li>• Infraction routière révélée lors d&apos;un contrôle d&apos;identité</li>
               <li>• Port d&apos;arme découvert lors d&apos;une fouille de sécurité</li>
             </ul>
           </div>
-          <p className='text-xs text-gray-400'>
+          <p className='text-xs text-ij-text-muted'>
             Référence : B0_ARTICUL_INCID — vérifier la structure exacte sur le support de votre centre de formation.
           </p>
         </GlassCard>

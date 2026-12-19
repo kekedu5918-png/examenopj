@@ -54,7 +54,7 @@ export function SignUpForm() {
 
   if (success) {
     return (
-      <div className='rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200'>
+      <div className='rounded-md border border-ij-success/40 bg-ij-success/10 px-3 py-2 text-sm text-ij-success'>
         <p className='font-medium'>Compte créé avec succès !</p>
         <p className='mt-1'>
           Si une confirmation par e-mail est activée, ouvrez le lien reçu puis{' '}
@@ -74,7 +74,7 @@ export function SignUpForm() {
   return (
     <form onSubmit={handleSubmit} className='space-y-4'>
       {errorText ? (
-        <p className='rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200'>
+        <p className='rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'>
           {errorText}
         </p>
       ) : null}
@@ -90,7 +90,7 @@ export function SignUpForm() {
       />
       <Button
         type='submit'
-        className='w-full bg-gold-500 font-semibold text-navy-950 hover:bg-gold-400'
+        className='w-full bg-ij-accent font-semibold text-ij-bg hover:bg-ij-accent-soft hover:text-ij-text'
         disabled={pending}
       >
         {pending ? 'Création…' : 'Créer mon compte gratuitement'}

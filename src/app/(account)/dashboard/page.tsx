@@ -110,12 +110,12 @@ export default async function DashboardPage() {
 
       <header>
         <div className='flex flex-wrap items-center gap-2'>
-          <h1 className='text-3xl font-bold text-ds-text-primary dark:text-slate-50'>Bienvenue sur ExamenOPJ</h1>
+          <h1 className='text-3xl font-bold text-ds-text-primary '>Bienvenue sur ExamenOPJ</h1>
           <Badge variant='examen' className='text-xs'>
             {fasciculesList.length} thèmes au programme
           </Badge>
         </div>
-        <p className='mt-2 max-w-3xl text-ds-text-muted dark:text-slate-300'>
+        <p className='mt-2 max-w-3xl text-ds-text-muted '>
           Chaque fiche cours indique le poids du thème aux Épreuves 1–3 et renvoie vers quiz, articulation et sujets blancs
           associés. Utilisez les raccourcis ci-dessous pour enchaîner théorie et entraînement.
         </p>
@@ -150,25 +150,25 @@ export default async function DashboardPage() {
 
       {/* Session classique si pas de resume actif */}
       {loginResume && !loginResume.showResume && (
-        <Card className='border border-cyan-500/30 bg-ds-bg-elevated dark:bg-slate-900/70'>
+        <Card className='border border-ij-accent/30 bg-ds-bg-elevated '>
           <CardHeader>
-            <CardTitle className='text-ds-text-primary dark:text-slate-100'>Reprendre la session</CardTitle>
-            <CardDescription className='text-ds-text-muted dark:text-slate-300'>
+            <CardTitle className='text-ds-text-primary '>Reprendre la session</CardTitle>
+            <CardDescription className='text-ds-text-muted '>
               Recommandation basée sur votre activité enregistrée sur le compte.
             </CardDescription>
           </CardHeader>
-          <CardContent className='space-y-3 text-sm text-ds-text-primary dark:text-slate-200'>
+          <CardContent className='space-y-3 text-sm text-ds-text-primary '>
             {lastAttempt ? (
               <>
                 <p>
-                  Dernier quiz : <span className='font-semibold text-cyan-300'>{formatQuizMode(lastAttempt)}</span> -
+                  Dernier quiz : <span className='font-semibold text-ij-accent'>{formatQuizMode(lastAttempt)}</span> -
                   {` ${lastAttempt.score}/${lastAttempt.total} `}
                   ({Number(lastAttempt.percent).toFixed(0)} %)
                 </p>
                 <div className='flex flex-wrap gap-2'>
                   {lastModuleMeta ? (
                     <>
-                      <Button asChild className='bg-cyan-600 hover:bg-cyan-700'>
+                      <Button asChild className='bg-ij-accent hover:bg-ij-accent'>
                         <Link href='/fondamentaux'>
                           Revoir les fondamentaux ({formatQuizMode(lastAttempt)})
                         </Link>
@@ -178,7 +178,7 @@ export default async function DashboardPage() {
                       </Button>
                     </>
                   ) : (
-                    <Button asChild className='bg-cyan-600 hover:bg-cyan-700'>
+                    <Button asChild className='bg-ij-accent hover:bg-ij-accent'>
                       <Link href='/quiz'>Continuer les quiz</Link>
                     </Button>
                   )}
@@ -187,7 +187,7 @@ export default async function DashboardPage() {
             ) : (
               <>
                 <p>Aucune session enregistrée pour le moment. Commencez un premier entraînement ciblé.</p>
-                <Button asChild className='bg-cyan-600 hover:bg-cyan-700'>
+                <Button asChild className='bg-ij-accent hover:bg-ij-accent'>
                   <Link href='/dashboard/infractions'>Démarrer mon premier quiz</Link>
                 </Button>
               </>
@@ -206,10 +206,10 @@ export default async function DashboardPage() {
 
       {/* Plan personnalisé (si onboarding complété) OU plan statique */}
       {onboardingPlan ? (
-        <Card className='border border-blue-500/30 bg-ds-bg-elevated dark:bg-slate-900/70'>
+        <Card className='border border-ij-accent/30 bg-ds-bg-elevated '>
           <CardHeader>
-            <CardTitle className='text-ds-text-primary dark:text-slate-100'>Votre plan personnalisé</CardTitle>
-            <CardDescription className='text-ds-text-muted dark:text-slate-300'>
+            <CardTitle className='text-ds-text-primary '>Votre plan personnalisé</CardTitle>
+            <CardDescription className='text-ds-text-muted '>
               Basé sur votre diagnostic — Niveau : {onboardingPlan.level} ({onboardingPlan.score}/5) — {onboardingPlan.plan.total_weeks} semaines
             </CardDescription>
           </CardHeader>
@@ -217,21 +217,21 @@ export default async function DashboardPage() {
             {onboardingPlan.plan.phases.map((phase) => (
               <div
                 key={phase.phase_number}
-                className='rounded-lg border border-ds-border bg-ds-bg-secondary/80 p-3 dark:border-slate-700 dark:bg-slate-800/40'
+                className='rounded-lg border border-ds-border bg-ds-bg-secondary/80 p-3'
               >
                 <div className='mb-1.5 flex items-center gap-2'>
-                  <span className='flex h-5 w-5 items-center justify-center rounded-full bg-cyan-800 text-[10px] font-bold text-cyan-200'>
+                  <span className='flex h-5 w-5 items-center justify-center rounded-full bg-ij-accent text-[10px] font-bold text-ij-bg'>
                     {phase.phase_number}
                   </span>
-                  <p className='text-sm font-semibold text-ds-text-primary dark:text-slate-100'>{phase.name}</p>
-                  <span className='ml-auto text-xs text-ds-text-muted dark:text-slate-400'>
+                  <p className='text-sm font-semibold text-ds-text-primary '>{phase.name}</p>
+                  <span className='ml-auto text-xs text-ds-text-muted '>
                     {phase.duration_weeks} sem. — {phase.daily_time_minutes} min/j
                   </span>
                 </div>
                 <ul className='space-y-0.5'>
                   {phase.topics.map((t) => (
-                    <li key={t.id} className='flex items-start gap-1.5 text-xs text-ds-text-muted dark:text-slate-300'>
-                      <span className='text-cyan-500'>•</span>
+                    <li key={t.id} className='flex items-start gap-1.5 text-xs text-ds-text-muted '>
+                      <span className='text-ij-accent'>•</span>
                       <span>
                         {t.name}
                         {t.items_per_week ? ` (${t.items_per_week}/semaine)` : ''}
@@ -245,14 +245,14 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       ) : (
-        <Card className='border border-blue-500/30 bg-ds-bg-elevated dark:bg-slate-900/70'>
+        <Card className='border border-ij-accent/30 bg-ds-bg-elevated '>
           <CardHeader>
-            <CardTitle className='text-ds-text-primary dark:text-slate-100'>Plan de départ recommandé</CardTitle>
-            <CardDescription className='text-ds-text-muted dark:text-slate-300'>
+            <CardTitle className='text-ds-text-primary '>Plan de départ recommandé</CardTitle>
+            <CardDescription className='text-ds-text-muted '>
               Une trajectoire simple pour les premières sessions de révision.
             </CardDescription>
           </CardHeader>
-          <CardContent className='space-y-2 text-sm text-ds-text-primary dark:text-slate-200'>
+          <CardContent className='space-y-2 text-sm text-ds-text-primary '>
             <p>1. Parcourez les fondamentaux : cadres, GAV, perquisitions, fiches thématiques.</p>
             <p>2. Enchaînez avec quiz / flashcards sur le même thème depuis l’entraînement.</p>
             <p>3. À mi-parcours : une enquête type ; en fin : mise en situation sur les trois épreuves.</p>
@@ -261,11 +261,11 @@ export default async function DashboardPage() {
       )}
 
       <div className='flex flex-wrap items-center justify-between gap-3'>
-        <h2 className='text-xl font-semibold text-ds-text-primary dark:text-slate-100'>Thèmes du programme</h2>
+        <h2 className='text-xl font-semibold text-ds-text-primary '>Thèmes du programme</h2>
         <Button
           asChild
           variant='outline'
-          className='border-ds-border bg-ds-bg-secondary text-ds-text-primary hover:bg-ds-bg-elevated dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800'
+          className='border-ds-border bg-ds-bg-secondary text-ds-text-primary hover:bg-ds-bg-elevated'
         >
           <Link href='/fondamentaux'>Voir les fiches</Link>
         </Button>
@@ -275,7 +275,7 @@ export default async function DashboardPage() {
         {featuredModules.map((module) => (
           <Card
             key={module.numero}
-            className='flex flex-col border-l-4 border-blue-500 bg-ds-bg-elevated shadow-md hover:shadow-xl dark:bg-slate-900'
+            className='flex flex-col border-l-4 border-ij-accent bg-ds-bg-elevated shadow-md hover:shadow-xl '
           >
             <CardHeader>
               <div className='flex items-center justify-between gap-2'>
@@ -286,21 +286,21 @@ export default async function DashboardPage() {
                   {module.domaineLabel}
                 </span>
               </div>
-              <CardTitle className='mt-2 text-ds-text-primary dark:text-slate-100'>
+              <CardTitle className='mt-2 text-ds-text-primary '>
                 {module.titre}
               </CardTitle>
-              <CardDescription className='text-ds-text-muted dark:text-slate-300'>
+              <CardDescription className='text-ds-text-muted '>
                 {module.description}
               </CardDescription>
             </CardHeader>
             <CardContent className='mt-auto flex flex-wrap gap-2'>
-              <Button asChild className='bg-blue-600 hover:bg-blue-700'>
+              <Button asChild className='bg-ij-accent hover:bg-ij-accent'>
                 <Link href={module.coursPath ?? '/fondamentaux'}>Ouvrir la fiche cours</Link>
               </Button>
               <Button
                 asChild
                 variant='outline'
-                className='border-ds-border bg-ds-bg-secondary text-ds-text-primary hover:bg-ds-bg-elevated dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800'
+                className='border-ds-border bg-ds-bg-secondary text-ds-text-primary hover:bg-ds-bg-elevated'
               >
                 <Link href={module.quizPath}>Quiz du thème</Link>
               </Button>

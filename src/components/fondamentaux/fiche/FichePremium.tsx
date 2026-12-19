@@ -83,7 +83,7 @@ export function FichePremium({
         content: (
           <MarkdownArticle
             markdown={s.bodyMd}
-            className='prose prose-sm prose-invert max-w-none prose-headings:font-sans prose-p:text-ij-text-muted prose-li:text-ij-text-muted prose-strong:text-ij-text prose-a:text-violet-300 prose-li:marker:text-violet-400'
+            className='prose prose-sm  max-w-none prose-headings:font-sans prose-p:text-ij-text-muted prose-li:text-ij-text-muted prose-strong:text-ij-text prose-a:text-ij-accent prose-li:marker:text-ij-accent'
           />
         ),
       }))

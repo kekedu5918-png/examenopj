@@ -17,23 +17,23 @@ export function CartoucheValidee({ data, onEdit, flash, hideEdit }: Props) {
 
   return (
     <article
-      className={`relative overflow-hidden rounded-sm border border-slate-300 bg-white font-serif text-black shadow-sm transition-[box-shadow] duration-300 ${
-        flash ? 'ring-2 ring-emerald-500 ring-offset-2' : ''
-      } border-l-2 border-l-emerald-500`}
+      className={`relative overflow-hidden rounded-sm border border-ij-border bg-ij-surface font-serif text-ij-text shadow-sm transition-[box-shadow] duration-300 ${
+        flash ? 'ring-2 ring-ij-success ring-offset-2' : ''
+      } border-l-2 border-l-ij-success`}
     >
       {onEdit ? (
         <button
           type='button'
           onClick={onEdit}
-          className='absolute right-2 top-2 rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-800 print:hidden'
+          className='absolute right-2 top-2 rounded-md p-1.5 text-ij-text-muted transition hover:bg-ij-surface-2 hover:text-ij-text print:hidden'
           title='Modifier cette côte'
           aria-label='Modifier cette côte'
         >
           <Pencil className='size-4' />
         </button>
       ) : null}
-      <div className='grid grid-cols-1 border-b border-slate-300 md:grid-cols-[130px_1fr] md:border-b-0 print:grid-cols-[130px_1fr] print:border-b-0'>
-        <div className='flex flex-col items-center justify-center gap-2 border-slate-300 bg-slate-100 px-3 py-4 md:border-r md:border-b-0 md:py-6 print:border-r print:border-black print:bg-white print:px-2 print:py-3'>
+      <div className='grid grid-cols-1 border-b border-ij-border md:grid-cols-[130px_1fr] md:border-b-0 print:grid-cols-[130px_1fr] print:border-b-0'>
+        <div className='flex flex-col items-center justify-center gap-2 border-ij-border bg-ij-surface-2 px-3 py-4 md:border-r md:border-b-0 md:py-6 print:border-r print:border-ij-text print:bg-ij-surface print:px-2 print:py-3'>
           <span className='text-xl font-bold tabular-nums'>{coteLabel(data.id)}</span>
           <div className='flex w-full flex-col items-center gap-1 text-center text-sm'>
             <p>{data.date}</p>

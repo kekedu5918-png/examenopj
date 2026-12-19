@@ -16,10 +16,10 @@ export interface KeyNumberProps {
 }
 
 const colorClass: Record<KeyNumberColor, string> = {
-  blue: 'text-blue-600 dark:text-blue-400',
-  amber: 'text-amber-600 dark:text-amber-400',
-  green: 'text-emerald-600 dark:text-emerald-400',
-  red: 'text-red-600 dark:text-red-400',
+  blue: 'text-ij-accent ',
+  amber: 'text-ij-warning ',
+  green: 'text-ij-success ',
+  red: 'text-ij-danger ',
 };
 
 /** Extrait le préfixe numérique pour l’animation count-up (ex. "24h" → 24, "h"). */

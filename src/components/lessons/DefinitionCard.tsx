@@ -35,7 +35,7 @@ export function DefinitionCard({
       <h3 className='text-lg font-bold tracking-tight text-ds-text-primary sm:text-xl'>{term}</h3>
       <p className='mt-2 text-sm leading-relaxed text-ds-text-muted'>{definition}</p>
 
-      <div className='mt-4 rounded-lg border border-ds-border/80 bg-ds-bg-primary/50 px-3 py-2.5 dark:bg-ds-bg-primary/20'>
+      <div className='mt-4 rounded-lg border border-ds-border/80 bg-ds-bg-primary/50 px-3 py-2.5 '>
         <p className='text-[10px] font-semibold uppercase tracking-wide text-ds-text-muted'>
           Exemple
         </p>

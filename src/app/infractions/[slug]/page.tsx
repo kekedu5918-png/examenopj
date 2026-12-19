@@ -104,7 +104,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
 
       <SectionTitle
         badge='ÉPREUVE 1'
-        badgeClassName='text-rose-200'
+        badgeClassName='text-ij-danger'
         title={plainTitle}
         titleAs='h1'
         subtitle='Élément légal et points saillants — ouvre le référentiel interactif pour le détail complet.'

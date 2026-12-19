@@ -344,7 +344,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
           <button
             type='button'
             onClick={handleChangerMode}
-            className='text-sm text-cyan-400/80 underline-offset-2 hover:text-cyan-300 hover:underline'
+            className='text-sm text-ij-accent/80 underline-offset-2 hover:text-ij-accent hover:underline'
           >
             ← Quitter le quiz
           </button>

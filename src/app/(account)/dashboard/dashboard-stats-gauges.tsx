@@ -25,7 +25,7 @@ function GaugeCircle({
   return (
     <div className='flex flex-col items-center gap-2 text-center'>
       <div className='relative flex h-28 w-28 items-center justify-center'>
-        <svg className='-rotate-90 text-slate-200 dark:text-slate-700' width='112' height='112' aria-hidden viewBox='0 0 100 100'>
+        <svg className='-rotate-90 text-ij-text ' width='112' height='112' aria-hidden viewBox='0 0 100 100'>
           <circle cx='50' cy='50' r={r} fill='none' stroke='currentColor' strokeWidth='8' />
           <circle
             cx='50'
@@ -57,24 +57,24 @@ export function DashboardStatsGauges({ stats }: Props) {
       pct: stats.fiches.progress,
       label: 'Fiches parcours (leçons validées)',
       detail: `${stats.fiches.done} / ${stats.fiches.total} leçons`,
-      colorHex: '#F59E0B',
+      colorHex: '#9A5404',
     },
     {
       pct: stats.quiz.scoreMoyen,
       label: 'Score quiz moyen',
       detail: `${stats.quiz.attemptCount} session${stats.quiz.attemptCount > 1 ? 's' : ''} (${stats.quiz.uniqueSessions} profil${stats.quiz.uniqueSessions > 1 ? 's' : ''})`,
-      colorHex: '#3B82F6',
+      colorHex: '#B42318',
     },
     {
       pct: stats.parcours.progress,
       label: 'Parcours cadres',
       detail: `${stats.parcours.done} / ${stats.parcours.total} étapes`,
-      colorHex: '#10B981',
+      colorHex: '#166534',
     },
   ];
 
   return (
-    <div className='rounded-2xl border border-ds-border bg-ds-bg-secondary/90 p-6 dark:border-slate-700 dark:bg-navy-950/40'>
+    <div className='rounded-2xl border border-ds-border bg-ds-bg-secondary/90 p-6'>
       <div className='mb-4 flex flex-wrap items-end justify-between gap-3'>
         <div>
           <h2 className='text-lg font-semibold text-ds-text-primary'>Vue synthèse</h2>

@@ -4,7 +4,7 @@ export const recapSectionF01P1 = {
   fascicule: 'F01',
   fasciculePart: 'Partie 1',
   groupTitle: 'F01 — Atteintes aux personnes (partie 1)',
-  headerClass: 'bg-rose-950/80 text-rose-100',
+  headerClass: 'bg-ij-danger/10 text-ij-danger',
   rows: [
     {
       infraction: '**Le meurtre**',

@@ -73,23 +73,23 @@ export function moralKindLabel(k: MoralKind): string {
 export function moralKindBadgeClass(k: MoralKind): string {
   switch (k) {
     case 'intentionnel':
-      return 'bg-[#4F6EF7]/20 text-[#4F6EF7]';
+      return 'bg-ij-accent text-ij-bg';
     case 'non-intentionnel':
-      return 'bg-[#F59E0B]/20 text-[#F59E0B]';
+      return 'bg-ij-accent text-ij-bg';
     default:
-      return 'bg-[#7C3AED]/20 text-[#7C3AED]';
+      return 'bg-ij-accent text-ij-bg';
   }
 }
 
 export function peineTierTextClass(tier: PeineTier): string {
   switch (tier) {
     case 'contravention':
-      return 'text-[#8888A0]';
+      return 'text-ij-text';
     case 'crime':
-      return 'text-[#EF4444] font-bold';
+      return 'text-ij-accent font-bold';
     case 'delit-gt3':
-      return 'text-[#EF4444]';
+      return 'text-ij-accent';
     default:
-      return 'text-[#F59E0B]';
+      return 'text-ij-accent';
   }
 }

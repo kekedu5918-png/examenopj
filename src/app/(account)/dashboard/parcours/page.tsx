@@ -22,8 +22,8 @@ export default async function DashboardParcoursPage() {
   return (
     <AccountDashboardSection spacing='relaxed'>
       <header>
-        <h1 className='text-2xl font-bold text-ds-text-primary dark:text-slate-50'>Parcours OPJ</h1>
-        <p className='mt-2 max-w-3xl text-sm text-ds-text-muted dark:text-slate-400'>
+        <h1 className='text-2xl font-bold text-ds-text-primary '>Parcours OPJ</h1>
+        <p className='mt-2 max-w-3xl text-sm text-ds-text-muted '>
           Sept modules thématiques, cinq étapes types par module (découverte, entraînement, consolidation, cas, mini-examen).
           Chaque étape se déverrouille lorsque la précédente atteint au moins 80 %. Validez un score après votre session sur
           la ressource liée.

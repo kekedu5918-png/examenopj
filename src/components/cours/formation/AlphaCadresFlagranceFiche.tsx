@@ -18,15 +18,15 @@ import {
 export function AlphaCadresFlagranceFiche() {
   return (
     <div className='space-y-6 text-left'>
-      <div className='rounded-2xl border border-cyan-500/20 bg-gradient-to-r from-cyan-950/30 to-transparent px-4 py-3 md:px-5'>
-        <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300/90'>Procédure pénale · Thème 1</p>
-        <p className='mt-1 font-display text-lg font-bold text-white md:text-xl'>
+      <div className='rounded-2xl border border-ij-accent/20 bg-gradient-to-r from-ij-accent-soft to-transparent px-4 py-3 md:px-5'>
+        <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-ij-accent/90'>Procédure pénale · Thème 1</p>
+        <p className='mt-1 font-display text-lg font-bold text-ij-text md:text-xl'>
           Les cadres juridiques (généralités), l&apos;enquête de flagrant délit
         </p>
       </div>
 
       {/* —— Cadres juridiques — généralités —— */}
-      <div className='rounded-2xl border border-white/[0.08] bg-black/30 p-4 md:p-6'>
+      <div className='rounded-2xl border border-ij-border bg-ij-text/30 p-4 md:p-6'>
         <FormationH3>LES CADRES JURIDIQUES — Généralités</FormationH3>
         <FormationH4>Définition & fondement textuel</FormationH4>
         <FormationP>
@@ -69,7 +69,7 @@ export function AlphaCadresFlagranceFiche() {
         <div className='mt-5'>
           <FormationTip>
             <p>
-              <strong className='text-sky-100'>À retenir :</strong> Les contrôles d&apos;identité ne constituent pas à
+              <strong className='text-ij-accent'>À retenir :</strong> Les contrôles d&apos;identité ne constituent pas à
               proprement parler un cadre d&apos;enquête, mais ils concourent à faciliter l&apos;accomplissement des actes
               de la mission de police judiciaire.
             </p>
@@ -78,7 +78,7 @@ export function AlphaCadresFlagranceFiche() {
       </div>
 
       {/* —— Enquête FD — intro —— */}
-      <div className='rounded-2xl border border-violet-500/20 bg-violet-950/20 p-4 md:p-6'>
+      <div className='rounded-2xl border border-ij-accent/20 bg-ij-accent-soft p-4 md:p-6'>
         <FormationH3 className='flex items-center gap-2'>
           <span aria-hidden>🔍</span> L&apos;ENQUÊTE DE FLAGRANT DÉLIT — Cours complet
         </FormationH3>
@@ -259,7 +259,7 @@ export function AlphaCadresFlagranceFiche() {
           </FormationExamTrap>
         </div>
         <FormationP className='mt-4'>
-          <strong className='text-slate-200'>Durée totale maximale en FD de droit commun : 16 jours.</strong>
+          <strong className='text-ij-text'>Durée totale maximale en FD de droit commun : 16 jours.</strong>
         </FormationP>
 
         <FormationH4 className='mt-8'>3.3 Les actes de la procédure</FormationH4>
@@ -274,13 +274,13 @@ export function AlphaCadresFlagranceFiche() {
 
         <FormationH5>3.3.2 — La plainte</FormationH5>
         <FormationP>
-          <strong className='text-slate-200'>Généralités (art. 15-3 C.P.P.) :</strong> Les OPJ/APJ sont obligés de recevoir les plaintes, y compris si leur service est territorialement incompétent (transmission au service compétent). Tout dépôt de plainte = PV obligatoire + récépissé immédiat mentionnant les délais de prescription et la possibilité de constitution de partie civile. Si le plaignant le demande : copie du PV remise immédiatement. Les OPJ/APJ peuvent s&apos;identifier par leur numéro d&apos;immatriculation administrative.
+          <strong className='text-ij-text'>Généralités (art. 15-3 C.P.P.) :</strong> Les OPJ/APJ sont obligés de recevoir les plaintes, y compris si leur service est territorialement incompétent (transmission au service compétent). Tout dépôt de plainte = PV obligatoire + récépissé immédiat mentionnant les délais de prescription et la possibilité de constitution de partie civile. Si le plaignant le demande : copie du PV remise immédiatement. Les OPJ/APJ peuvent s&apos;identifier par leur numéro d&apos;immatriculation administrative.
         </FormationP>
         <FormationP>
-          <strong className='text-slate-200'>Les plaintes en ligne — THÉSEE (art. 15-3-1 C.P.P.) :</strong> Uniquement pour les plaintes contre inconnu pour escroquerie (y compris connexe à accès frauduleux STAD), chantage, extorsion connexe.
+          <strong className='text-ij-text'>Les plaintes en ligne — THÉSEE (art. 15-3-1 C.P.P.) :</strong> Uniquement pour les plaintes contre inconnu pour escroquerie (y compris connexe à accès frauduleux STAD), chantage, extorsion connexe.
         </FormationP>
         <FormationP>
-          <strong className='text-slate-200'>La visioplainte (art. 15-3-1-1 C.P.P.) :</strong> Applicable à toutes infractions contre les personnes ou les biens. La victime ne peut pas se voir imposer ce mode de dépôt.
+          <strong className='text-ij-text'>La visioplainte (art. 15-3-1-1 C.P.P.) :</strong> Applicable à toutes infractions contre les personnes ou les biens. La victime ne peut pas se voir imposer ce mode de dépôt.
         </FormationP>
         <div className='mt-3'>
           <FormationExamTrap>
@@ -332,13 +332,13 @@ export function AlphaCadresFlagranceFiche() {
 
         <FormationH5>3.3.9 — La garde à vue (droit commun)</FormationH5>
         <FormationP>
-          <strong className='text-slate-200'>Définition :</strong> Mesure par laquelle une personne à l&apos;encontre de laquelle existent une ou plusieurs raisons plausibles de soupçonner qu&apos;elle a commis ou tenté de commettre une infraction est maintenue à la disposition des enquêteurs (art. 62-2 C.P.P.).
+          <strong className='text-ij-text'>Définition :</strong> Mesure par laquelle une personne à l&apos;encontre de laquelle existent une ou plusieurs raisons plausibles de soupçonner qu&apos;elle a commis ou tenté de commettre une infraction est maintenue à la disposition des enquêteurs (art. 62-2 C.P.P.).
         </FormationP>
         <FormationP>
-          <strong className='text-slate-200'>Conditions de placement :</strong> La mesure doit être l&apos;unique moyen de parvenir à l&apos;un des objectifs suivants : permettre l&apos;exécution des investigations impliquant la présence de la personne ; garantir la présentation de la personne devant le procureur ; empêcher que la personne ne modifie les preuves ou indices ; empêcher que la personne ne fasse pression sur les témoins ou victimes ; empêcher la concertation avec des coauteurs ou complices ; garantir la mise en œuvre des mesures destinées à faire cesser le crime ou délit.
+          <strong className='text-ij-text'>Conditions de placement :</strong> La mesure doit être l&apos;unique moyen de parvenir à l&apos;un des objectifs suivants : permettre l&apos;exécution des investigations impliquant la présence de la personne ; garantir la présentation de la personne devant le procureur ; empêcher que la personne ne modifie les preuves ou indices ; empêcher que la personne ne fasse pression sur les témoins ou victimes ; empêcher la concertation avec des coauteurs ou complices ; garantir la mise en œuvre des mesures destinées à faire cesser le crime ou délit.
         </FormationP>
         <FormationP>
-          <strong className='text-slate-200'>Compétence :</strong> La GAV est décidée par l&apos;OPJ, sous le contrôle du procureur de la République.
+          <strong className='text-ij-text'>Compétence :</strong> La GAV est décidée par l&apos;OPJ, sous le contrôle du procureur de la République.
         </FormationP>
         <FormationTable
           caption='Durées — droit commun (schéma indicatif)'
@@ -357,7 +357,7 @@ export function AlphaCadresFlagranceFiche() {
           </FormationExamTrap>
         </div>
         <FormationP>
-          <strong className='text-slate-200'>Droits notifiés immédiatement</strong> à la personne gardée à vue : la nature de l&apos;infraction motivant la GAV ; la durée de la mesure et ses prolongations possibles ; le droit d&apos;être examinée par un médecin ; le droit de faire prévenir un proche et son employeur ; le droit d&apos;être assistée par un avocat ; le droit de garder le silence ; le droit à un interprète si nécessaire ; ses droits en matière de procédure pénale.
+          <strong className='text-ij-text'>Droits notifiés immédiatement</strong> à la personne gardée à vue : la nature de l&apos;infraction motivant la GAV ; la durée de la mesure et ses prolongations possibles ; le droit d&apos;être examinée par un médecin ; le droit de faire prévenir un proche et son employeur ; le droit d&apos;être assistée par un avocat ; le droit de garder le silence ; le droit à un interprète si nécessaire ; ses droits en matière de procédure pénale.
         </FormationP>
         <div className='mt-3'>
           <FormationExamTrap>
@@ -369,13 +369,13 @@ export function AlphaCadresFlagranceFiche() {
 
         <FormationH5>3.3.10 — Les auditions</FormationH5>
         <FormationP>
-          <strong className='text-slate-200'>Les témoins :</strong> Toute personne susceptible de fournir des renseignements sur les faits est convocable. Elle n&apos;a pas à être assistée d&apos;un avocat. Elle prête serment de dire la vérité.
+          <strong className='text-ij-text'>Les témoins :</strong> Toute personne susceptible de fournir des renseignements sur les faits est convocable. Elle n&apos;a pas à être assistée d&apos;un avocat. Elle prête serment de dire la vérité.
         </FormationP>
         <FormationP>
-          <strong className='text-slate-200'>L&apos;audition libre :</strong> Toute personne qui n&apos;est pas placée en GAV mais auditionnée en tant que suspecte libre doit être informée qu&apos;elle peut quitter les locaux à tout moment, de l&apos;infraction pour laquelle elle est entendue, et de son droit d&apos;être assistée par un avocat.
+          <strong className='text-ij-text'>L&apos;audition libre :</strong> Toute personne qui n&apos;est pas placée en GAV mais auditionnée en tant que suspecte libre doit être informée qu&apos;elle peut quitter les locaux à tout moment, de l&apos;infraction pour laquelle elle est entendue, et de son droit d&apos;être assistée par un avocat.
         </FormationP>
         <FormationP>
-          <strong className='text-slate-200'>Le mis en cause :</strong> Auditionné après notification de ses droits (droit au silence, droit à l&apos;avocat). Toute audition d&apos;un gardé à vue est précédée de la notification de ses droits.
+          <strong className='text-ij-text'>Le mis en cause :</strong> Auditionné après notification de ses droits (droit au silence, droit à l&apos;avocat). Toute audition d&apos;un gardé à vue est précédée de la notification de ses droits.
         </FormationP>
         <div className='mt-3'>
           <FormationExamTrap>
@@ -429,7 +429,7 @@ export function AlphaCadresFlagranceFiche() {
           <li>L&apos;OPJ ne peut jamais refuser une plainte, même hors de sa compétence territoriale.</li>
         </FormationOl>
 
-        <p className='mt-8 border-t border-white/10 pt-6 text-center text-[11px] leading-relaxed text-slate-400'>
+        <p className='mt-8 border-t border-ij-border pt-6 text-center text-[11px] leading-relaxed text-ij-text-muted'>
           Référence éditoriale : programme officiel — Examen Juin 2026 — Version au 01/12/2025 © SDCP
         </p>
       </FormationChapter>

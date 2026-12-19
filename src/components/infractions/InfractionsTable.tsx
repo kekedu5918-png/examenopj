@@ -136,7 +136,7 @@ export function InfractionsTable({ rows, onOpenInListe }: Props) {
                 className={cn(
                   'rounded-full border px-3 py-1.5 text-xs font-medium transition',
                   sortKey === k
-                    ? 'border-ij-accent/55 bg-ij-accent/15 text-ij-bg shadow-[0_0_20px_-8px_rgba(212,168,83,0.35)]'
+                    ? 'border-ij-accent/55 bg-ij-accent/15 text-ij-text shadow-[0_0_20px_-8px_rgba(18,26,43,0.10)]'
                     : 'border-ij-border bg-ij-text/[0.04] text-ij-text-muted hover:border-ij-border-strong',
                 )}
               >
@@ -268,7 +268,7 @@ export function InfractionsTable({ rows, onOpenInListe }: Props) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.6 }}
               exit={{ opacity: 0 }}
-              className='fixed inset-0 z-[60] bg-black'
+              className='fixed inset-0 z-[60] bg-ij-primary'
               aria-label='Fermer'
               onClick={() => setDrawerItem(null)}
             />
@@ -319,7 +319,7 @@ function InfractionMobileCard({
   const pTier = (item.priorite ?? 'secours') as RecapPriorite;
   const pBadge = PRIORITE_EXAMEN_BADGE[pTier];
   return (
-    <article className='group rounded-2xl border border-ij-border/90 bg-gradient-to-br from-ij-surface via-ij-surface-2 to-ij-bg shadow-ij-card ring-1 ring-ij-border/40 transition hover:border-ij-accent/35 hover:shadow-[0_20px_50px_-18px_rgba(212,168,83,0.12)]'>
+    <article className='group rounded-2xl border border-ij-border/90 bg-gradient-to-br from-ij-surface via-ij-surface-2 to-ij-bg shadow-ij-card ring-1 ring-ij-border/40 transition hover:border-ij-accent/35 hover:shadow-[0_20px_50px_-18px_rgba(18,26,43,0.10)]'>
       <button
         type='button'
         onClick={onOpen}
@@ -361,8 +361,8 @@ function InfractionMobileCard({
             </p>
           </div>
         </div>
-        <div className='mt-3 rounded-xl border border-emerald-500/15 bg-emerald-500/[0.06] px-2.5 py-2'>
-          <p className='text-[9px] font-bold uppercase tracking-wide text-emerald-300/90'>Élément moral</p>
+        <div className='mt-3 rounded-xl border border-ij-success/15 bg-ij-success/[0.06] px-2.5 py-2'>
+          <p className='text-[9px] font-bold uppercase tracking-wide text-ij-success/90'>Élément moral</p>
           <div className='mt-1 max-h-[4.5rem] overflow-hidden'>
             <RecapBulletCell text={item.moral} compact density='micro' />
           </div>
@@ -421,7 +421,7 @@ function TableRow({
           <FlashcardRichText text={item.infraction} inline />
         </p>
         <div className='mt-2 flex flex-wrap gap-1.5'>
-          <span className='rounded-md border border-rose-500/35 bg-rose-500/10 px-2 py-0.5 text-[9px] font-bold uppercase text-rose-200'>
+          <span className='rounded-md border border-ij-danger/35 bg-ij-danger/10 px-2 py-0.5 text-[9px] font-bold uppercase text-ij-danger'>
             Épreuve 1 — Qualif.
           </span>
           <span className='rounded-md border border-ij-border bg-ij-text/[0.04] px-2 py-0.5 font-ij-sans text-[10px] font-bold text-ij-text-subtle'>

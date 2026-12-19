@@ -19,7 +19,7 @@ export default function CgvPage() {
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.legal} pad='default'>
     <LegalProse title='Conditions générales de vente (CGV)' className='px-0 py-0'>
-      <p className='rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-amber-100/90'>
+      <p className='rounded-lg border border-ij-warning/30 bg-ij-warning/10 p-4 text-ij-warning/90'>
         Document type à adapter : remplacez les mentions « [À compléter] » par vos données juridiques (raison sociale,
         SIREN, siège, TVA) avant mise en production.
       </p>
@@ -100,7 +100,7 @@ export default function CgvPage() {
         </p>
       </LegalSection>
 
-      <p className='text-xs text-slate-400'>Dernière mise à jour : avril 2026.</p>
+      <p className='text-xs text-ij-text-muted'>Dernière mise à jour : avril 2026.</p>
     </LegalProse>
     </InteriorPageShell>
   );

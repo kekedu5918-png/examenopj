@@ -40,10 +40,10 @@ export function Epreuve3StickyToc() {
   return (
     <aside className='hidden w-52 shrink-0 lg:block'>
       <nav
-        className='sticky top-28 max-h-[calc(100vh-8rem)] space-y-1 overflow-y-auto rounded-xl border border-white/10 bg-navy-950/80 p-4 text-sm backdrop-blur-md'
+        className='sticky top-28 max-h-[calc(100vh-8rem)] space-y-1 overflow-y-auto rounded-xl border border-ij-border bg-ij-surface p-4 text-sm backdrop-blur-md'
         aria-label='Sommaire de la page'
       >
-        <p className='mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400'>Sur cette page</p>
+        <p className='mb-3 text-xs font-semibold uppercase tracking-wider text-ij-text-muted'>Sur cette page</p>
         <ul className='space-y-1'>
           {links.map((l) => (
             <li key={l.id}>
@@ -53,8 +53,8 @@ export function Epreuve3StickyToc() {
                 className={cn(
                   'w-full rounded-lg px-3 py-2 text-left transition-colors',
                   active === l.id
-                    ? 'bg-emerald-500/15 font-medium text-emerald-300'
-                    : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'
+                    ? 'bg-ij-success/15 font-medium text-ij-success'
+                    : 'text-ij-text-muted hover:bg-ij-surface-2 hover:text-ij-text'
                 )}
               >
                 {l.label}

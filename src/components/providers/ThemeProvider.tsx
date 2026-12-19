@@ -12,14 +12,17 @@ import {
 
 export type ThemeName = 'dark' | 'light';
 
-/** Réactiver avec la Phase 1bis une fois les composants legacy migrés en light. */
-export const LIGHT_MODE_ENABLED = false;
+/**
+ * Site light-only (DA « Papier & encre ») : le thème clair est le seul rendu.
+ * L'API (theme / setTheme / toggleTheme) est conservée pour les appelants,
+ * mais toute valeur est normalisée vers 'light'.
+ */
+export const LIGHT_MODE_ENABLED = true;
 
 const STORAGE_KEY = 'theme';
 
-function normalizeTheme(t: ThemeName): ThemeName {
-  if (!LIGHT_MODE_ENABLED && t === 'light') return 'dark';
-  return t;
+function normalizeTheme(_t: ThemeName): ThemeName {
+  return 'light';
 }
 
 type ThemeContextValue = {
@@ -37,7 +40,7 @@ function applyDomTheme(theme: ThemeName) {
 }
 
 export function ThemeProvider({ children }: PropsWithChildren) {
-  const [theme, setThemeState] = useState<ThemeName>('dark');
+  const [theme, setThemeState] = useState<ThemeName>('light');
 
   const setTheme = useCallback((t: ThemeName) => {
     const resolved = normalizeTheme(t);
@@ -65,7 +68,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
   }, []);
 
   useLayoutEffect(() => {
-    let initial: ThemeName = 'dark';
+    let initial: ThemeName = 'light';
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored === 'light' || stored === 'dark') initial = stored;

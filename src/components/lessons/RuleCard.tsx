@@ -21,21 +21,21 @@ const typeStyles: Record<
   { box: string; icon: LucideIcon; iconWrap: string; label: string }
 > = {
   allowed: {
-    box: 'border-emerald-500/60 bg-emerald-500/10 dark:bg-emerald-500/[0.12]',
+    box: 'border-ij-success/60 bg-ij-success/10 ',
     icon: Check,
-    iconWrap: 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400',
+    iconWrap: 'bg-ij-success/20 text-ij-success ',
     label: 'Autorisé',
   },
   forbidden: {
-    box: 'border-red-500/60 bg-red-500/10 dark:bg-red-500/[0.12]',
+    box: 'border-ij-danger/60 bg-ij-danger/10 ',
     icon: X,
-    iconWrap: 'bg-red-500/20 text-red-600 dark:text-red-400',
+    iconWrap: 'bg-ij-danger/20 text-ij-danger ',
     label: 'Interdit',
   },
   conditional: {
-    box: 'border-orange-500/60 bg-orange-500/10 dark:bg-orange-500/[0.12]',
+    box: 'border-ij-warning/60 bg-ij-warning/10 ',
     icon: Zap,
-    iconWrap: 'bg-orange-500/20 text-orange-600 dark:text-orange-400',
+    iconWrap: 'bg-ij-warning/20 text-ij-warning ',
     label: 'Conditionnel',
   },
 };
@@ -80,8 +80,8 @@ export function RuleCard({ type, title, description, condition, article, classNa
           <h3 className='text-sm font-semibold leading-snug text-ds-text-primary'>{title}</h3>
           <p className='text-sm leading-relaxed text-ds-text-muted'>{description}</p>
           {condition ? (
-            <p className='rounded-lg border border-ds-border bg-ds-bg-primary/50 px-3 py-2 text-xs italic text-ds-text-primary dark:bg-ds-bg-secondary/50'>
-              <span className='font-medium not-italic text-orange-600 dark:text-orange-400'>
+            <p className='rounded-lg border border-ds-border bg-ds-bg-primary/50 px-3 py-2 text-xs italic text-ds-text-primary '>
+              <span className='font-medium not-italic text-ij-warning '>
                 Condition :{' '}
               </span>
               {condition}

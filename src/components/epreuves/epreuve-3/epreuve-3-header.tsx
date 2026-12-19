@@ -30,36 +30,36 @@ export function Epreuve3Header() {
       initial='hidden'
       animate='visible'
     >
-      <motion.nav variants={item} className='mb-8 text-sm text-gray-400' aria-label='Fil d&apos;Ariane'>
-        <Link href='/' className='transition-colors hover:text-gray-300'>
+      <motion.nav variants={item} className='mb-8 text-sm text-ij-text-muted' aria-label='Fil d&apos;Ariane'>
+        <Link href='/' className='transition-colors hover:text-ij-text'>
           Accueil
         </Link>
-        <span className='mx-2 text-gray-400' aria-hidden>
+        <span className='mx-2 text-ij-text-muted' aria-hidden>
           &gt;
         </span>
-        <Link href='/epreuves' className='transition-colors hover:text-gray-300'>
+        <Link href='/epreuves' className='transition-colors hover:text-ij-text'>
           Épreuves
         </Link>
-        <span className='mx-2 text-gray-400' aria-hidden>
+        <span className='mx-2 text-ij-text-muted' aria-hidden>
           &gt;
         </span>
-        <span className='text-gray-400' aria-current='page'>
+        <span className='text-ij-text-muted' aria-current='page'>
           Épreuve 3
         </span>
       </motion.nav>
 
       <motion.span
         variants={item}
-        className='mb-4 inline-block rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400'
+        className='mb-4 inline-block rounded-full border border-ij-success/20 bg-ij-success/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-ij-success'
       >
         ÉPREUVE 3
       </motion.span>
 
-      <motion.h1 variants={item} className='font-display text-5xl font-bold text-white md:text-6xl'>
+      <motion.h1 variants={item} className='font-display text-5xl font-bold text-ij-text md:text-6xl'>
         ORAL
       </motion.h1>
 
-      <motion.p variants={item} className='mt-3 text-xl text-gray-400'>
+      <motion.p variants={item} className='mt-3 text-xl text-ij-text-muted'>
         40 min de préparation sur un sujet tiré au sort — oral devant magistrat et commissaire
       </motion.p>
 
@@ -68,16 +68,16 @@ export function Epreuve3Header() {
       </motion.div>
 
       <motion.div variants={item} className='mt-8 flex flex-wrap gap-3'>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <Mic className='h-4 w-4 shrink-0 text-emerald-400/90' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <Mic className='h-4 w-4 shrink-0 text-ij-success/90' strokeWidth={1.75} aria-hidden />
           Oral
         </span>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <ClipboardList className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <ClipboardList className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Sujet tiré au sort
         </span>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <MessageCircleQuestion className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <MessageCircleQuestion className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Suivi de questions
         </span>
       </motion.div>

@@ -30,13 +30,13 @@ export function BrandWordmark({ href, className, size = 'header' }: BrandWordmar
         )}
       >
         EXAMEN{' '}
-        <span className={cn('font-semibold text-ij-text-muted', compact ? 'tracking-[0.1em]' : 'tracking-[0.12em]')}>
+        <span className={cn('font-semibold text-ij-accent', compact ? 'tracking-[0.1em]' : 'tracking-[0.12em]')}>
           OPJ
         </span>
       </span>
       <span
         className={cn(
-          'inline-flex shrink-0 items-center rounded-md border border-ij-border bg-ij-surface-2 font-ij-sans font-bold tabular-nums text-ij-text shadow-ij-soft ring-1 ring-ij-border/60',
+          'inline-flex shrink-0 items-center rounded-sm border border-ij-border bg-ij-surface font-ij-sans font-bold tabular-nums text-ij-text-muted',
           compact ? 'px-1.5 py-px text-[9px] tracking-wide' : 'px-2 py-0.5 text-[10px] tracking-[0.08em]',
         )}
       >

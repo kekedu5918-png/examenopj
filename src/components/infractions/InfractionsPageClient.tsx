@@ -181,7 +181,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.infractions} pad='default'>
       <SectionTitle
         badge='RÉFÉRENTIEL'
-        badgeClassName='text-rose-200'
+        badgeClassName='text-ij-danger'
         title='Infractions'
         titleAs='h1'
         titleGradient
@@ -387,7 +387,7 @@ function InfractionsListView({
                           <article
                             className={cn(
                               'overflow-hidden rounded-2xl border bg-gradient-to-br from-ij-surface via-ij-surface-2 to-ij-bg shadow-ij-card ring-1 ring-ij-border/40',
-                              'transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ij-accent/20 hover:shadow-[0_22px_50px_-20px_rgba(212,168,83,0.12)]',
+                              'transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ij-accent/20 hover:shadow-[0_22px_50px_-20px_rgba(18,26,43,0.10)]',
                               isFocused
                                 ? 'border-ij-accent ring-2 ring-ij-accent/45'
                                 : 'border-ij-border/90',
@@ -468,7 +468,7 @@ function InfractionsListView({
                                 <Link
                                   href={`/entrainement/recapitulatif?f=${infractionToRecapFilter(item)}`}
                                   onClick={(e) => e.stopPropagation()}
-                                  className='inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-center text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/18'
+                                  className='inline-flex items-center justify-center gap-2 rounded-xl border border-ij-success/30 bg-ij-success/10 px-4 py-2.5 text-center text-sm font-semibold text-ij-success transition hover:bg-ij-success/18'
                                 >
                                   <BookOpen className='h-4 w-4 shrink-0 opacity-90' aria-hidden />
                                   Récap synthèse

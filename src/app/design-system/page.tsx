@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 /**
- * Page interne — Design system « Institut Judiciaire » (Phase 1).
+ * Page interne — Design system « Papier & encre » (light-only).
  *
  * Visible uniquement en dev (`NODE_ENV !== 'production'`) ou si la prod
  * exporte explicitement `ENABLE_DESIGN_SYSTEM=true`. Indexation moteurs
  * désactivée par défaut via `metadata.robots`.
  *
  * Sert à :
- *   - prévisualiser tous les tokens --ij-* en light & dark
+ *   - prévisualiser tous les tokens --ij-* (palette claire unique, scope .dark identique)
  *   - servir de cible stable au snapshot Playwright
  *     (`e2e/design-system-snapshot.spec.ts`)
  *   - valider visuellement Fraunces / Inter Tight / JetBrains Mono
@@ -19,25 +19,25 @@ import { notFound } from 'next/navigation';
  * du DS legacy.
  */
 export const metadata: Metadata = {
-  title: 'Design System — Institut Judiciaire',
+  title: 'Design System — Papier & encre',
   robots: { index: false, follow: false },
 };
 
 const TOKENS = [
-  { name: '--ij-bg', light: '#FAF9F6', dark: '#0E1420', role: 'Fond canvas' },
-  { name: '--ij-surface', light: '#F4F2EC', dark: '#161D2C', role: 'Cartes / panels' },
-  { name: '--ij-surface-2', light: '#EDEAE0', dark: '#1F2738', role: 'Sidebar / header' },
-  { name: '--ij-border', light: '#D8D3C4', dark: '#2A3145', role: 'Bordures fines' },
-  { name: '--ij-border-strong', light: '#A89F87', dark: '#3D4660', role: 'Séparation forte' },
-  { name: '--ij-text', light: '#1A1A1A', dark: '#F2EFE6', role: 'Texte principal' },
-  { name: '--ij-text-muted', light: '#5A5246', dark: '#B5AC97', role: 'Texte secondaire' },
-  { name: '--ij-text-subtle', light: '#7A7060', dark: '#867E6C', role: 'Métadonnées' },
-  { name: '--ij-primary', light: '#1A2847', dark: '#F2EFE6', role: 'Encre primaire (marine institutionnel)' },
-  { name: '--ij-accent', light: '#8B6B1F', dark: '#D4A853', role: 'Or institutionnel (AA standard)' },
-  { name: '--ij-accent-soft', light: '#E8D9B2', dark: '#3A2E14', role: 'Or sourdine' },
-  { name: '--ij-success', light: '#1F6B3A', dark: '#4ADE80', role: 'Validation' },
-  { name: '--ij-warning', light: '#A85D00', dark: '#FBBF24', role: 'Alerte' },
-  { name: '--ij-danger', light: '#A02020', dark: '#F87171', role: 'Erreur' },
+  { name: '--ij-bg', light: '#FAF8F3', dark: '#FAF8F3', role: 'Papier chaud (fond)' },
+  { name: '--ij-surface', light: '#FDFCF9', dark: '#FDFCF9', role: 'Cartes / panels' },
+  { name: '--ij-surface-2', light: '#F4F1EA', dark: '#F4F1EA', role: 'Zones soutenues' },
+  { name: '--ij-border', light: '#E2DCD0', dark: '#E2DCD0', role: 'Filets fins' },
+  { name: '--ij-border-strong', light: '#A69C88', dark: '#A69C88', role: 'Séparation forte' },
+  { name: '--ij-text', light: '#121A2B', dark: '#121A2B', role: 'Encre bleu nuit (texte)' },
+  { name: '--ij-text-muted', light: '#4A5264', dark: '#4A5264', role: 'Texte secondaire' },
+  { name: '--ij-text-subtle', light: '#606676', dark: '#606676', role: 'Métadonnées' },
+  { name: '--ij-primary', light: '#121A2B', dark: '#121A2B', role: 'Encre primaire / aplats sombres' },
+  { name: '--ij-accent', light: '#B42318', dark: '#B42318', role: 'Accent rouge unique (AA)' },
+  { name: '--ij-accent-soft', light: '#FAE8E4', dark: '#FAE8E4', role: 'Teinte accent claire' },
+  { name: '--ij-success', light: '#166534', dark: '#166534', role: 'Validation' },
+  { name: '--ij-warning', light: '#9A5404', dark: '#9A5404', role: 'Alerte' },
+  { name: '--ij-danger', light: '#991B1B', dark: '#991B1B', role: 'Erreur' },
 ] as const;
 
 const SHADOWS = [
@@ -216,7 +216,7 @@ export default function DesignSystemPage() {
             className='font-ij-display'
             style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.015em', margin: 0 }}
           >
-            Direction artistique « Institut Judiciaire »
+            Direction artistique « Papier & encre »
           </h1>
           <p
             className='font-ij-sans'
@@ -228,7 +228,7 @@ export default function DesignSystemPage() {
               marginTop: 8,
             }}
           >
-            Phase 1 — preview des tokens <code className='font-ij-mono'>--ij-*</code> &amp; des fontes
+            Light-only — preview des tokens <code className='font-ij-mono'>--ij-*</code> &amp; des fontes
             (Fraunces / Inter Tight / JetBrains Mono). Page interne non indexée, accessible
             uniquement en développement.
           </p>
@@ -259,13 +259,13 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <Mockup
-            bg='#FAF9F6'
-            text='#1A1A1A'
-            muted='#5A5246'
-            border='#D8D3C4'
-            surface='#F4F2EC'
-            accent='#8B6B1F'
-            accentText='#FAF9F6'
+            bg='#FAF8F3'
+            text='#121A2B'
+            muted='#4A5264'
+            border='#E2DCD0'
+            surface='#FDFCF9'
+            accent='#B42318'
+            accentText='#FAF8F3'
             scheme='light'
           />
         </section>
@@ -279,7 +279,7 @@ export default function DesignSystemPage() {
             className='font-ij-display'
             style={{ fontSize: 24, fontWeight: 600, margin: '0 0 12px' }}
           >
-            Palette principale — sombre
+            Palette principale — scope .dark (identique, light-only)
           </h2>
           <div
             style={{
@@ -295,13 +295,13 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <Mockup
-            bg='#0E1420'
-            text='#F2EFE6'
-            muted='#B5AC97'
-            border='#2A3145'
-            surface='#161D2C'
-            accent='#D4A853'
-            accentText='#0E1420'
+            bg='#FAF8F3'
+            text='#121A2B'
+            muted='#4A5264'
+            border='#E2DCD0'
+            surface='#FDFCF9'
+            accent='#B42318'
+            accentText='#FAF8F3'
             scheme='dark'
           />
         </section>

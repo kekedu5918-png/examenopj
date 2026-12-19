@@ -11,9 +11,9 @@ const tabs = [
 ];
 
 const activeTabClass: Record<'1' | '2' | '3', string> = {
-  '1': 'border-blue-500/50 bg-blue-600/20 text-white',
-  '2': 'border-emerald-500/50 bg-emerald-600/20 text-white',
-  '3': 'border-violet-500/50 bg-violet-600/20 text-white',
+  '1': 'border-ij-accent/50 bg-ij-accent-soft text-ij-text',
+  '2': 'border-ij-success/50 bg-ij-success/20 text-ij-text',
+  '3': 'border-ij-accent/50 bg-ij-accent-soft text-ij-text',
 };
 
 export function EpreuveTabs({ active }: { active: '1' | '2' | '3' }) {
@@ -29,7 +29,7 @@ export function EpreuveTabs({ active }: { active: '1' | '2' | '3' }) {
               'flex min-w-[9rem] flex-1 flex-col rounded-xl border px-4 py-3 text-sm transition-colors sm:flex-none sm:min-w-0',
               isActive
                 ? activeTabClass[t.key]
-                : 'border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/20 hover:text-gray-200'
+                : 'border-ij-border bg-ij-surface text-ij-text-muted hover:border-ij-border-strong hover:text-ij-text'
             )}
           >
             <span className='font-semibold'>{t.label}</span>

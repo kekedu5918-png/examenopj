@@ -18,53 +18,53 @@ const STEPS = [
 export function Epreuve2Methodology() {
   return (
     <div className='mx-auto max-w-5xl space-y-16 px-6 pb-16'>
-      <p className='text-center text-lg text-gray-300'>
+      <p className='text-center text-lg text-ij-text'>
         Trois exercices en 4 heures. Chacun obéit à une logique précise. Cette page te donne la méthode exacte pour
         chacun.
       </p>
 
       <nav
         aria-label='Sommaire Épreuve 2'
-        className='flex flex-wrap justify-center gap-3 border-b border-white/10 pb-8 text-sm'
+        className='flex flex-wrap justify-center gap-3 border-b border-ij-border pb-8 text-sm'
       >
-        <a href='#e2-pv' className='rounded-full border border-white/10 bg-white/5 px-4 py-2 text-white hover:border-examen-accent/40'>
+        <a href='#e2-pv' className='rounded-full border border-ij-border bg-ij-surface px-4 py-2 text-ij-text hover:border-ij-accent/40'>
           1. Rédaction de PV
         </a>
-        <a href='#e2-art' className='rounded-full border border-white/10 bg-white/5 px-4 py-2 text-white hover:border-examen-accent/40'>
+        <a href='#e2-art' className='rounded-full border border-ij-border bg-ij-surface px-4 py-2 text-ij-text hover:border-ij-accent/40'>
           2. Articulation
         </a>
-        <a href='#e2-rapport' className='rounded-full border border-white/10 bg-white/5 px-4 py-2 text-white hover:border-examen-accent/40'>
+        <a href='#e2-rapport' className='rounded-full border border-ij-border bg-ij-surface px-4 py-2 text-ij-text hover:border-ij-accent/40'>
           3. Rapport de synthèse
         </a>
       </nav>
 
       <section id='e2-pv' className='scroll-mt-28'>
-        <h2 className='font-display text-2xl font-bold text-white md:text-3xl'>1. La rédaction de PV</h2>
-        <p className='mt-3 text-gray-400'>
+        <h2 className='font-display text-2xl font-bold text-ij-text md:text-3xl'>1. La rédaction de PV</h2>
+        <p className='mt-3 text-ij-text-muted'>
           Le thème est tiré au sort le jour J. Le modèle de PV doit être su par cœur. Les cartouches sont obligatoires et
           immuables.
         </p>
 
         <div className='mt-8 space-y-6'>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold uppercase tracking-wide text-gray-400'>Les cartouches obligatoires</h3>
-            <p className='mt-2 text-sm leading-relaxed text-gray-300'>
+            <h3 className='text-sm font-bold uppercase tracking-wide text-ij-text-muted'>Les cartouches obligatoires</h3>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text'>
               {/* TODO: liste exhaustive alignée support ME1 — saisines, GAV, interpellations, auditions, etc. */}
               Liste complète à recaler sur votre support « procès-verbaux » (ME1) : une cartouche par type d’acte, mentions
               d’identité OPJ/APJ, références d’articles, chronologie et renvois aux pièces jointes.
             </p>
           </GlassCard>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold uppercase tracking-wide text-gray-400'>Structure imposée</h3>
-            <p className='text-sm text-gray-300'>Début (identification, cadre) → corps (faits télégraphiques) → clôture (mentions légales, signatures).</p>
+            <h3 className='text-sm font-bold uppercase tracking-wide text-ij-text-muted'>Structure imposée</h3>
+            <p className='text-sm text-ij-text'>Début (identification, cadre) → corps (faits télégraphiques) → clôture (mentions légales, signatures).</p>
           </GlassCard>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold uppercase tracking-wide text-gray-400'>Formules exactes</h3>
-            <p className='text-sm text-gray-300'>Les formulations officielles du programme doivent être récitées mot à mot où l’examen l’exige.</p>
+            <h3 className='text-sm font-bold uppercase tracking-wide text-ij-text-muted'>Formules exactes</h3>
+            <p className='text-sm text-ij-text'>Les formulations officielles du programme doivent être récitées mot à mot où l’examen l’exige.</p>
           </GlassCard>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold uppercase tracking-wide text-gray-400'>Erreurs qui coûtent des points</h3>
-            <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-gray-300'>
+            <h3 className='text-sm font-bold uppercase tracking-wide text-ij-text-muted'>Erreurs qui coûtent des points</h3>
+            <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-ij-text'>
               <li>Cartouche incomplète ou titre erroné</li>
               <li>Confusion de cadre (flagrance / préliminaire)</li>
               <li>Faits narratifs au lieu d’actes datés et qualifiés</li>
@@ -72,22 +72,22 @@ export function Epreuve2Methodology() {
           </GlassCard>
         </div>
 
-        <div className='mt-8 overflow-x-auto rounded-xl border border-white/10'>
+        <div className='mt-8 overflow-x-auto rounded-xl border border-ij-border'>
           <table className='w-full min-w-[520px] text-left text-sm'>
             <thead>
-              <tr className='border-b border-white/10 bg-white/5'>
-                <th className='px-4 py-3 text-gray-400'>Thème (exemple)</th>
-                <th className='px-4 py-3 text-gray-400'>Enquête associée</th>
-                <th className='px-4 py-3 text-gray-400'>Modèle</th>
+              <tr className='border-b border-ij-border bg-ij-surface'>
+                <th className='px-4 py-3 text-ij-text-muted'>Thème (exemple)</th>
+                <th className='px-4 py-3 text-ij-text-muted'>Enquête associée</th>
+                <th className='px-4 py-3 text-ij-text-muted'>Modèle</th>
               </tr>
             </thead>
             <tbody>
               {ENQUETES.filter((e) => ['alpha', 'bravo', 'delta', 'echo'].includes(e.id)).map((e) => (
-                <tr key={e.id} className='border-b border-white/5'>
-                  <td className='px-4 py-3 text-gray-200'>{e.themeCourt ?? e.titre}</td>
-                  <td className='px-4 py-3 font-mono text-examen-accent'>{e.code}</td>
+                <tr key={e.id} className='border-b border-ij-border'>
+                  <td className='px-4 py-3 text-ij-text'>{e.themeCourt ?? e.titre}</td>
+                  <td className='px-4 py-3 font-mono text-ij-accent'>{e.code}</td>
                   <td className='px-4 py-3'>
-                    <Link href='/entrainement/redaction-pv' className='text-examen-accent hover:underline'>
+                    <Link href='/entrainement/redaction-pv' className='text-ij-accent hover:underline'>
                       Voir →
                     </Link>
                   </td>
@@ -97,70 +97,70 @@ export function Epreuve2Methodology() {
           </table>
         </div>
 
-        <p className='mt-6 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100'>
+        <p className='mt-6 rounded-xl border border-ij-warning/35 bg-ij-warning/10 px-4 py-3 text-sm text-ij-warning'>
           Les modèles sont conformes aux supports officiels. Ils doivent être sus par cœur. Le thème est tiré au sort
           le jour J.
         </p>
       </section>
 
       <section id='e2-art' className='scroll-mt-28'>
-        <h2 className='font-display text-2xl font-bold text-white md:text-3xl'>2. L’articulation de procédure</h2>
-        <p className='mt-3 text-gray-400'>
+        <h2 className='font-display text-2xl font-bold text-ij-text md:text-3xl'>2. L’articulation de procédure</h2>
+        <p className='mt-3 text-ij-text-muted'>
           L’exercice phare de l’épreuve 2. Il teste ta capacité à raisonner comme un OPJ : des faits vers les actes de
           procédure.
         </p>
 
-        <ol className='relative mt-10 space-y-6 border-l border-examen-accent/30 pl-8'>
+        <ol className='relative mt-10 space-y-6 border-l border-ij-accent/30 pl-8'>
           {STEPS.map((s) => (
             <li key={s.n} className='relative'>
-              <span className='absolute -left-[39px] flex h-8 w-8 items-center justify-center rounded-full bg-examen-accent text-sm font-bold text-white'>
+              <span className='absolute -left-[39px] flex h-8 w-8 items-center justify-center rounded-full bg-ij-accent text-sm font-bold text-ij-bg'>
                 {s.n}
               </span>
-              <h3 className='font-semibold text-white'>{s.t}</h3>
-              <p className='text-sm text-gray-400'>{s.d}</p>
+              <h3 className='font-semibold text-ij-text'>{s.t}</h3>
+              <p className='text-sm text-ij-text-muted'>{s.d}</p>
             </li>
           ))}
         </ol>
 
         <GlassCard padding='p-6' className='mt-10'>
-          <h3 className='flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-gray-400'>
+          <h3 className='flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-ij-text-muted'>
             <ListOrdered className='h-4 w-4' aria-hidden />
             Exemple type (situation d&apos;étude)
           </h3>
-          <p className='mt-3 text-sm leading-relaxed text-gray-300'>
+          <p className='mt-3 text-sm leading-relaxed text-ij-text'>
             {/* TODO: exemple complet annoté étape par étape. */}
             À traiter sur une planche d’enquête (Alpha, Bravo…) : partir des faits du sujet, poser les qualifications,
             citer les articles, verrouiller le cadre puis enchaîner les PV nécessaires sans rupture de logique.
           </p>
-          <Link href='/entrainement/articulation' className='mt-4 inline-flex text-sm font-semibold text-examen-accent hover:underline'>
+          <Link href='/entrainement/articulation' className='mt-4 inline-flex text-sm font-semibold text-ij-accent hover:underline'>
             Exercices d’articulation →
           </Link>
         </GlassCard>
 
-        <ul className='mt-6 list-inside list-disc space-y-2 text-sm text-gray-400'>
+        <ul className='mt-6 list-inside list-disc space-y-2 text-sm text-ij-text-muted'>
           <li>Erreur fréquente : confondre qualification et mesure de sûreté</li>
           <li>Erreur fréquente : oublier la saisine ou l’avis dans le bon ordre</li>
         </ul>
       </section>
 
       <section id='e2-rapport' className='scroll-mt-28'>
-        <h2 className='font-display text-2xl font-bold text-white md:text-3xl'>3. Le rapport de synthèse</h2>
-        <p className='mt-3 text-gray-400'>
+        <h2 className='font-display text-2xl font-bold text-ij-text md:text-3xl'>3. Le rapport de synthèse</h2>
+        <p className='mt-3 text-ij-text-muted'>
           Le rapport de synthèse obéit à une structure stricte issue du programme officiel. Chaque partie a ses formules
           imposées.
         </p>
         <div className='mt-8 space-y-4'>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold text-gray-400'>Structure conforme</h3>
-            <p className='mt-2 text-sm text-gray-300'>Parties obligatoires selon le modèle parquet / rapport de synthèse.</p>
+            <h3 className='text-sm font-bold text-ij-text-muted'>Structure conforme</h3>
+            <p className='mt-2 text-sm text-ij-text'>Parties obligatoires selon le modèle parquet / rapport de synthèse.</p>
           </GlassCard>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold text-gray-400'>Introduction et clôture</h3>
-            <p className='mt-2 text-sm text-gray-300'>Formules d’accroche et de synthèse à stabiliser à l’entraînement.</p>
+            <h3 className='text-sm font-bold text-ij-text-muted'>Introduction et clôture</h3>
+            <p className='mt-2 text-sm text-ij-text'>Formules d’accroche et de synthèse à stabiliser à l’entraînement.</p>
           </GlassCard>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold text-gray-400'>Ce qu’on évalue</h3>
-            <p className='mt-2 text-sm text-gray-300'>Fond, forme, exhaustivité des faits et des suites proposées.</p>
+            <h3 className='text-sm font-bold text-ij-text-muted'>Ce qu’on évalue</h3>
+            <p className='mt-2 text-sm text-ij-text'>Fond, forme, exhaustivité des faits et des suites proposées.</p>
           </GlassCard>
         </div>
       </section>
@@ -168,7 +168,7 @@ export function Epreuve2Methodology() {
       <div className='flex justify-center pt-4'>
         <Link
           href='/enquetes'
-          className='inline-flex items-center gap-2 rounded-xl bg-examen-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-examen-accent/20 hover:bg-examen-accentHover'
+          className='inline-flex items-center gap-2 rounded-xl bg-ij-accent px-6 py-3 text-sm font-semibold text-ij-bg shadow-lg shadow-ij-accent/20 hover:bg-ij-accent'
         >
           S’entraîner avec les enquêtes
           <ArrowRight className='h-4 w-4' aria-hidden />

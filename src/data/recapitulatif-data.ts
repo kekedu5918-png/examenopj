@@ -67,7 +67,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'La mise en danger de la personne',
-    headerClass: 'bg-rose-900/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**Le risque causé à autrui**',
@@ -116,7 +116,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'Les atteintes aux libertés de la personne',
-    headerClass: 'bg-rose-900/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**L\'enlèvement et la séquestration**',
@@ -131,7 +131,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'Les atteintes à la dignité de la personne',
-    headerClass: 'bg-rose-800/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**Les discriminations**',
@@ -220,7 +220,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'Les atteintes à la personnalité',
-    headerClass: 'bg-rose-800/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**L\'atteinte à l\'intimité de la vie privée**',
@@ -303,7 +303,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-vol',
     fascicule: 'F02',
     groupTitle: 'LE VOL',
-    headerClass: 'bg-sky-950/80 text-sky-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Le vol**',
@@ -320,7 +320,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-voisines',
     fascicule: 'F02',
     groupTitle: 'INFRACTIONS VOISINES DU VOL',
-    headerClass: 'bg-sky-900/70 text-sky-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**L\'extorsion**',
@@ -369,7 +369,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-recel',
     fascicule: 'F02',
     groupTitle: 'RECEL ET NON-JUSTIFICATION DE RESSOURCES',
-    headerClass: 'bg-cyan-900/70 text-cyan-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Le recel**',
@@ -391,7 +391,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-destruc',
     fascicule: 'F02',
     groupTitle: 'DESTRUCTIONS, DÉGRADATIONS ET DÉTÉRIORATIONS',
-    headerClass: 'bg-indigo-900/70 text-indigo-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Destruction/dégradation/détérioration — dommage important**',
@@ -482,7 +482,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-stad',
     fascicule: 'F02',
     groupTitle: 'ATTEINTES AUX STAD',
-    headerClass: 'bg-violet-900/70 text-violet-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Accès ou maintien frauduleux dans un STAD**',
@@ -522,7 +522,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-contrefacon',
     fascicule: 'F02',
     groupTitle: 'CONTREFAÇONS ET FALSIFICATIONS',
-    headerClass: 'bg-teal-900/70 text-teal-50',
+    headerClass: 'bg-ij-success/10 text-ij-success',
     rows: [
       {
         infraction: '**Contrefaçons et falsifications de chèques ou autre instrument de paiement**',

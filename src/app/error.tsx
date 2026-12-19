@@ -10,7 +10,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   return (
     <div className='flex min-h-[60vh] flex-col items-center justify-center bg-ds-bg-primary px-4 py-16 text-center'>
-      <p className='text-sm font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400'>Erreur</p>
+      <p className='text-sm font-semibold uppercase tracking-wide text-ij-warning '>Erreur</p>
       <h1 className='mt-3 font-display text-2xl font-bold text-ds-text-primary md:text-3xl'>
         Une erreur s&apos;est produite
       </h1>
@@ -21,13 +21,13 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
         <button
           type='button'
           onClick={() => reset()}
-          className='rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-500 dark:hover:bg-cyan-500'
+          className='rounded-xl bg-ij-accent px-5 py-2.5 text-sm font-semibold text-ij-bg transition hover:bg-ij-accent '
         >
           Réessayer
         </button>
         <Link
           href='/'
-          className='rounded-xl border border-ds-border bg-ds-bg-secondary px-5 py-2.5 text-sm font-semibold text-ds-text-primary transition hover:bg-ds-bg-elevated dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10'
+          className='rounded-xl border border-ds-border bg-ds-bg-secondary px-5 py-2.5 text-sm font-semibold text-ds-text-primary transition hover:bg-ds-bg-elevated'
         >
           Accueil
         </Link>

@@ -45,7 +45,7 @@ export function TimelineStep({ steps, className }: TimelineStepProps) {
       className={cn('relative list-none space-y-0 pl-0', className)}
     >
       <span
-        className='absolute left-[15px] top-3 bottom-3 w-px bg-gradient-to-b from-blue-500/50 via-ds-border to-emerald-500/40'
+        className='absolute left-[15px] top-3 bottom-3 w-px bg-gradient-to-b from-ij-accent-soft via-ds-border to-ij-success/40'
         aria-hidden
       />
       {steps.map((step, index) => {
@@ -62,10 +62,10 @@ export function TimelineStep({ steps, className }: TimelineStepProps) {
               className={cn(
                 'relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold',
                 'border-2 border-ds-border bg-ds-bg-primary text-ds-text-primary shadow-sm',
-                only && 'border-blue-500/60 text-blue-600 dark:text-blue-400',
-                !only && isFirst && 'border-blue-500/60 text-blue-600 dark:text-blue-400',
-                !only && isLast && 'border-emerald-500/60 text-emerald-600 dark:text-emerald-400',
-                !only && !isFirst && !isLast && 'border-amber-500/50 text-amber-700 dark:text-amber-300',
+                only && 'border-ij-accent/60 text-ij-accent ',
+                !only && isFirst && 'border-ij-accent/60 text-ij-accent ',
+                !only && isLast && 'border-ij-success/60 text-ij-success ',
+                !only && !isFirst && !isLast && 'border-ij-warning/50 text-ij-warning ',
               )}
               aria-hidden
             >

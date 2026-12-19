@@ -5,7 +5,7 @@ export const recapSectionsF03F07 = [
     id: 'f03-circulation',
     fascicule: 'F03' as const,
     groupTitle: 'Les infractions à la circulation routière',
-    headerClass: 'bg-sky-950/80 text-sky-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**La conduite sous l’empire d’un état alcoolique**',
@@ -116,7 +116,7 @@ export const recapSectionsF03F07 = [
     id: 'f04-etat',
     fascicule: 'F04' as const,
     groupTitle: 'Crimes et délits contre la Nation, l’État et la paix publique',
-    headerClass: 'bg-indigo-950/80 text-indigo-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Les discriminations commises par une personne exerçant une fonction publique**',
@@ -263,7 +263,7 @@ export const recapSectionsF03F07 = [
     id: 'f05-stupefiants',
     fascicule: 'F05' as const,
     groupTitle: 'Usage et trafic de stupéfiants',
-    headerClass: 'bg-purple-950/80 text-purple-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**L’usage illicite de stupéfiants**',
@@ -343,7 +343,7 @@ export const recapSectionsF03F07 = [
     id: 'f06-mineurs',
     fascicule: 'F06' as const,
     groupTitle: 'Atteintes aux mineurs et à la famille',
-    headerClass: 'bg-rose-950/80 text-rose-100',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**L’abandon de famille**',
@@ -496,7 +496,7 @@ export const recapSectionsF03F07 = [
     id: 'f07-armes',
     fascicule: 'F07' as const,
     groupTitle: 'Armes et munitions',
-    headerClass: 'bg-amber-950/80 text-amber-100',
+    headerClass: 'bg-ij-warning/10 text-ij-warning',
     rows: [
       {
         infraction:

@@ -20,7 +20,7 @@ export function ModelePVDetailClient({ modele, userHasPremium }: Props) {
       <div className='relative pb-4'>
         <div
           className={cn(
-            'rounded-2xl border border-white/[0.08] bg-examen-card p-4 md:p-6',
+            'rounded-2xl border border-ij-border bg-ij-surface p-4 md:p-6',
             !unlocked && 'relative overflow-hidden',
           )}
         >
@@ -34,17 +34,17 @@ export function ModelePVDetailClient({ modele, userHasPremium }: Props) {
           </div>
 
           {!unlocked ? (
-            <div className='absolute inset-0 flex flex-col items-center justify-center gap-4 bg-examen-canvas/75 px-6 text-center backdrop-blur-sm'>
-              <span className='flex h-14 w-14 items-center justify-center rounded-full border border-examen-premium/40 bg-examen-premium/15'>
-                <Lock className='h-7 w-7 text-examen-premium' aria-hidden />
+            <div className='absolute inset-0 flex flex-col items-center justify-center gap-4 bg-ij-bg/75 px-6 text-center backdrop-blur-sm'>
+              <span className='flex h-14 w-14 items-center justify-center rounded-full border border-ij-primary/40 bg-ij-primary/15'>
+                <Lock className='h-7 w-7 text-ij-primary' aria-hidden />
               </span>
-              <p className='max-w-md text-sm font-medium text-white'>
+              <p className='max-w-md text-sm font-medium text-ij-text'>
                 Ce modèle complet est réservé aux abonnés Premium. Passez Premium pour copier, imprimer et utiliser la
                 version intégrale.
               </p>
               <Link
                 href='/pricing'
-                className='rounded-lg bg-gradient-to-r from-examen-accent to-examen-premium px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110'
+                className='rounded-lg bg-gradient-to-r from-ij-accent to-ij-primary px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
               >
                 Découvrir Premium
               </Link>

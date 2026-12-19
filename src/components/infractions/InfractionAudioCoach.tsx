@@ -147,17 +147,17 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
   return (
     <div
       className={cn(
-        'rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-500/[0.12] to-transparent p-4',
+        'rounded-2xl border border-ij-accent/30 bg-gradient-to-br from-ij-accent-soft to-transparent p-4',
         className,
       )}
     >
       <div className='flex flex-wrap items-start justify-between gap-3'>
         <div className='flex items-start gap-2'>
-          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-200'>
+          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ij-accent-soft text-ij-accent'>
             <Headphones className='h-4 w-4' aria-hidden />
           </span>
           <div>
-            <h3 className='text-xs font-bold uppercase tracking-wide text-violet-200'>Révision vocale</h3>
+            <h3 className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Révision vocale</h3>
             <p className='mt-1 max-w-md text-[11px] leading-relaxed text-ij-text-subtle'>
               Séquence unique : <strong className='font-medium text-ij-text-muted'>légal</strong>, puis{' '}
               <strong className='font-medium text-ij-text-muted'>matériel</strong>, puis{' '}
@@ -175,7 +175,7 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
           type='button'
           size='sm'
           variant='secondary'
-          className='gap-1.5 border-violet-500/30 bg-violet-500/15 text-violet-50 hover:bg-violet-500/25'
+          className='gap-1.5 border-ij-accent/30 bg-ij-accent-soft text-ij-accent hover:bg-ij-accent-soft'
           onClick={() => runFromIndex(0)}
         >
           <Play className='h-3.5 w-3.5' aria-hidden />
@@ -238,7 +238,7 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
       </div>
 
       {playing && phase ? (
-        <p className='mt-3 flex items-center gap-2 text-xs text-violet-200/90'>
+        <p className='mt-3 flex items-center gap-2 text-xs text-ij-accent/90'>
           <RotateCcw className='h-3.5 w-3.5 shrink-0 animate-spin' style={{ animationDuration: '3s' }} aria-hidden />
           {phase}
         </p>

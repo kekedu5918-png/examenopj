@@ -34,13 +34,13 @@ export function AccountLearningShortcuts() {
             href={href}
             className={cn(
               'group flex h-full flex-col rounded-xl border border-ds-border bg-ds-bg-primary/70 p-4 transition-all',
-              'hover:border-cyan-500/35 hover:shadow-md hover:shadow-cyan-500/5',
-              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500/60',
-              'dark:bg-slate-900/50 dark:hover:border-cyan-400/30',
+              'hover:border-ij-accent/35 hover:shadow-md hover:shadow-ij-text/5',
+              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ij-accent/60',
+              ' ',
             )}
           >
             <span className='flex items-start justify-between gap-2'>
-              <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ds-border/80 bg-ds-bg-secondary text-ds-text-primary dark:border-white/10 dark:bg-slate-800/80'>
+              <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ds-border/80 bg-ds-bg-secondary text-ds-text-primary'>
                 <Icon className='h-[18px] w-[18px]' aria-hidden />
               </span>
               <ArrowUpRight

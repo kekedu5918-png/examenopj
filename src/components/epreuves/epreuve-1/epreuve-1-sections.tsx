@@ -41,7 +41,7 @@ function StepCircle({ n, className }: { n: number; className: string }) {
   return (
     <div
       className={cn(
-        'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-lg',
+        'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-ij-text shadow-lg',
         className
       )}
     >
@@ -64,31 +64,31 @@ function PhraseGroup({ indices }: { indices: number[] }) {
 function IrresponsabiliteCausesPanel() {
   return (
     <div className='grid gap-6 md:grid-cols-2'>
-      <div className='rounded-xl border border-emerald-500/15 bg-emerald-500/5 p-4'>
-        <p className='text-sm font-bold text-emerald-300'>Responsabilité pleine</p>
-        <p className='mt-2 text-sm italic text-gray-300'>« Sa responsabilité est pleine et entière »</p>
-        <p className='mt-2 text-xs text-gray-400'>
+      <div className='rounded-xl border border-ij-success/15 bg-ij-success/5 p-4'>
+        <p className='text-sm font-bold text-ij-success'>Responsabilité pleine</p>
+        <p className='mt-2 text-sm italic text-ij-text'>« Sa responsabilité est pleine et entière »</p>
+        <p className='mt-2 text-xs text-ij-text-muted'>
           Phrase par défaut quand aucune cause d&apos;irresponsabilité ne s&apos;applique
         </p>
       </div>
-      <div className='rounded-xl border border-amber-500/15 bg-amber-500/5 p-4'>
-        <p className='text-sm font-bold text-amber-300'>Causes d&apos;irresponsabilité</p>
-        <p className='mt-3 text-xs font-semibold uppercase tracking-wide text-gray-400'>Faits justificatifs</p>
-        <ol className='mt-2 list-decimal space-y-1 pl-4 text-xs text-gray-400'>
+      <div className='rounded-xl border border-ij-warning/15 bg-ij-warning/5 p-4'>
+        <p className='text-sm font-bold text-ij-warning'>Causes d&apos;irresponsabilité</p>
+        <p className='mt-3 text-xs font-semibold uppercase tracking-wide text-ij-text-muted'>Faits justificatifs</p>
+        <ol className='mt-2 list-decimal space-y-1 pl-4 text-xs text-ij-text-muted'>
           <li>Ordre de la loi / commandement de l&apos;autorité légitime — art. 122-4</li>
           <li>Légitime défense — art. 122-5</li>
           <li>État de nécessité — art. 122-7</li>
           <li>Lanceur d&apos;alerte — art. 122-9</li>
         </ol>
-        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-gray-400'>Causes de non-imputabilité</p>
-        <ol className='mt-2 list-decimal space-y-1 pl-4 text-xs text-gray-400'>
+        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-ij-text-muted'>Causes de non-imputabilité</p>
+        <ol className='mt-2 list-decimal space-y-1 pl-4 text-xs text-ij-text-muted'>
           <li>Trouble psychique ou neuropsychique — art. 122-1</li>
           <li>Contrainte — art. 122-2</li>
           <li>Erreur de droit ou de fait — art. 122-3</li>
           <li>Minorité — art. 122-8</li>
         </ol>
-        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-gray-400'>Autres</p>
-        <ul className='mt-2 list-disc space-y-1 pl-4 text-xs text-gray-400'>
+        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-ij-text-muted'>Autres</p>
+        <ul className='mt-2 list-disc space-y-1 pl-4 text-xs text-ij-text-muted'>
           <li>Usage légitime de l&apos;arme — art. L.435-1 CSI</li>
           <li>Immunité familiale</li>
         </ul>
@@ -105,16 +105,16 @@ export function Epreuve1Sections() {
   const methodologyBlock = (
     <div className='relative'>
       <div
-        className='absolute bottom-0 left-[21px] top-3 w-0.5 bg-gradient-to-b from-blue-500 via-gold-400 to-emerald-500'
+        className='absolute bottom-0 left-[21px] top-3 w-0.5 bg-gradient-to-b from-ij-accent via-ij-accent-soft to-ij-success'
         aria-hidden
       />
       <div className='space-y-14'>
         <div className='relative flex gap-5'>
           <div className='relative z-10 flex w-11 shrink-0 justify-center'>
-            <StepCircle n={1} className='bg-blue-600' />
+            <StepCircle n={1} className='bg-ij-accent' />
           </div>
           <GlassCard className='min-w-0 flex-1' padding='p-6'>
-            <h3 className='text-lg font-bold text-gray-100'>LE BROUILLON</h3>
+            <h3 className='text-lg font-bold text-ij-text'>LE BROUILLON</h3>
             <ul className='mt-4 space-y-2'>
               {[
                 'Pas de recto-verso, numéroter les pages',
@@ -122,8 +122,8 @@ export function Epreuve1Sections() {
                 'Relever les éléments essentiels',
                 'Identifier toutes les infractions présentes dans le thème',
               ].map((line) => (
-                <li key={line} className='flex gap-2 text-sm text-gray-400'>
-                  <Check className='mt-0.5 h-4 w-4 shrink-0 text-blue-400' />
+                <li key={line} className='flex gap-2 text-sm text-ij-text-muted'>
+                  <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-accent' />
                   <span>{line}</span>
                 </li>
               ))}
@@ -133,31 +133,31 @@ export function Epreuve1Sections() {
 
         <div className='relative flex gap-5'>
           <div className='relative z-10 flex w-11 shrink-0 justify-center'>
-            <StepCircle n={2} className='bg-indigo-600' />
+            <StepCircle n={2} className='bg-ij-accent' />
           </div>
           <GlassCard className='min-w-0 flex-1' padding='p-6'>
-            <h3 className='text-lg font-bold text-gray-100'>LE TABLEAU AU BROUILLON</h3>
-            <p className='mt-3 text-sm text-gray-400'>
+            <h3 className='text-lg font-bold text-ij-text'>LE TABLEAU AU BROUILLON</h3>
+            <p className='mt-3 text-sm text-ij-text-muted'>
               Pour chaque infraction identifiée, construire un tableau à 2 colonnes :
             </p>
-            <div className='mt-4 overflow-x-auto rounded-lg border border-white/10 bg-white/[0.02] text-sm'>
+            <div className='mt-4 overflow-x-auto rounded-lg border border-ij-border bg-ij-surface text-sm'>
               <table className='w-full min-w-[280px] border-collapse text-left'>
                 <thead>
-                  <tr className='border-b border-white/10 bg-white/[0.05]'>
-                    <th className='p-3 font-semibold text-gold-400'>CONTEXTUALISATION</th>
-                    <th className='p-3 font-semibold text-gold-400'>CONCEPTUALISATION</th>
+                  <tr className='border-b border-ij-border bg-ij-surface'>
+                    <th className='p-3 font-semibold text-ij-accent'>CONTEXTUALISATION</th>
+                    <th className='p-3 font-semibold text-ij-accent'>CONCEPTUALISATION</th>
                   </tr>
                 </thead>
-                <tbody className='text-gray-400'>
-                  <tr className='border-b border-white/5'>
+                <tbody className='text-ij-text-muted'>
+                  <tr className='border-b border-ij-border'>
                     <td className='p-3'>(éléments du thème)</td>
                     <td className='p-3'>(éléments constitutifs réels)</td>
                   </tr>
-                  <tr className='border-b border-white/5'>
+                  <tr className='border-b border-ij-border'>
                     <td className='p-3'>1. élément du thème</td>
                     <td className='p-3'>1. élément matériel</td>
                   </tr>
-                  <tr className='border-b border-white/5'>
+                  <tr className='border-b border-ij-border'>
                     <td className='p-3'>2. ...</td>
                     <td className='p-3'>2. ...</td>
                   </tr>
@@ -168,7 +168,7 @@ export function Epreuve1Sections() {
                 </tbody>
               </table>
             </div>
-            <p className='mt-4 text-sm italic text-gray-400'>
+            <p className='mt-4 text-sm italic text-ij-text-muted'>
               Relier chaque élément du texte à un vrai élément constitutif de l&apos;infraction
             </p>
           </GlassCard>
@@ -176,35 +176,35 @@ export function Epreuve1Sections() {
 
         <div className='relative flex gap-5'>
           <div className='relative z-10 flex w-11 shrink-0 justify-center'>
-            <StepCircle n={3} className='bg-orange-600' />
+            <StepCircle n={3} className='bg-ij-warning' />
           </div>
           <GlassCard className='min-w-0 flex-1' padding='p-6'>
-            <h3 className='text-lg font-bold text-gray-100'>LES CIRCONSTANCES AGGRAVANTES</h3>
-            <p className='mt-3 text-sm text-gray-400'>
+            <h3 className='text-lg font-bold text-ij-text'>LES CIRCONSTANCES AGGRAVANTES</h3>
+            <p className='mt-3 text-sm text-ij-text-muted'>
               Identifier les CA dans le thème — Articles 132-71 à 132-80 du code pénal
             </p>
             <div className='mt-6 grid gap-3 sm:grid-cols-2'>
               {caItems.map((ca) => (
                 <div
                   key={`${ca.nom}-${ca.art}`}
-                  className='rounded-lg border border-orange-500/10 bg-orange-500/5 p-3'
+                  className='rounded-lg border border-ij-warning/10 bg-ij-warning/5 p-3'
                 >
-                  <p className='text-sm font-bold text-gray-100'>{ca.nom}</p>
-                  <p className='text-xs text-gray-400'>— {ca.art}</p>
+                  <p className='text-sm font-bold text-ij-text'>{ca.nom}</p>
+                  <p className='text-xs text-ij-text-muted'>— {ca.art}</p>
                 </div>
               ))}
             </div>
-            <div className='mt-6 rounded-xl border border-amber-500/20 bg-amber-500/[0.06] p-4 text-sm text-gray-300'>
+            <div className='mt-6 rounded-xl border border-ij-warning/20 bg-ij-warning/[0.06] p-4 text-sm text-ij-text'>
               <p className='flex gap-2'>
-                <AlertTriangle className='mt-0.5 size-4 shrink-0 text-amber-300' aria-hidden />
+                <AlertTriangle className='mt-0.5 size-4 shrink-0 text-ij-warning' aria-hidden />
                 <span>
-                <span className='font-semibold text-amber-200'>Règle d&apos;ordre :</span> Si la CA de racisme
+                <span className='font-semibold text-ij-warning'>Règle d&apos;ordre :</span> Si la CA de racisme
                 (132-76) ou d&apos;homophobie (132-77) est présente, elle doit être démontrée en{' '}
-                <span className='font-bold text-amber-100'>DERNIÈRE</span> circonstance aggravante.
+                <span className='font-bold text-ij-warning'>DERNIÈRE</span> circonstance aggravante.
                 </span>
               </p>
             </div>
-            <p className='mt-4 text-sm text-gray-400'>
+            <p className='mt-4 text-sm text-ij-text-muted'>
               Ne pas oublier les CA spécifiques à chaque infraction (ex : art. 311-4 pour le vol)
             </p>
           </GlassCard>
@@ -212,41 +212,41 @@ export function Epreuve1Sections() {
 
         <div className='relative flex gap-5'>
           <div className='relative z-10 flex w-11 shrink-0 justify-center'>
-            <StepCircle n={4} className='bg-violet-600' />
+            <StepCircle n={4} className='bg-ij-accent' />
           </div>
           <GlassCard className='min-w-0 flex-1 space-y-4' padding='p-6'>
-            <h3 className='text-lg font-bold text-gray-100'>LE DEGRÉ DE PARTICIPATION</h3>
-            <div className='space-y-4 rounded-xl border border-emerald-500/15 bg-emerald-500/5 p-4'>
-              <span className='inline-block rounded-md bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-300'>
+            <h3 className='text-lg font-bold text-ij-text'>LE DEGRÉ DE PARTICIPATION</h3>
+            <div className='space-y-4 rounded-xl border border-ij-success/15 bg-ij-success/5 p-4'>
+              <span className='inline-block rounded-md bg-ij-success/20 px-2 py-0.5 text-xs font-bold text-ij-success'>
                 AUTEUR
               </span>
-              <p className='text-sm font-medium text-gray-300'>Art. 121-4 du CP</p>
-              <p className='text-sm text-gray-400'>
+              <p className='text-sm font-medium text-ij-text'>Art. 121-4 du CP</p>
+              <p className='text-sm text-ij-text-muted'>
                 Réalise personnellement tous les éléments constitutifs de l&apos;infraction
               </p>
             </div>
-            <div className='space-y-4 rounded-xl border border-blue-500/15 bg-blue-500/5 p-4'>
-              <span className='inline-block rounded-md bg-blue-500/20 px-2 py-0.5 text-xs font-bold text-blue-300'>
+            <div className='space-y-4 rounded-xl border border-ij-accent/15 bg-ij-accent-soft p-4'>
+              <span className='inline-block rounded-md bg-ij-accent-soft px-2 py-0.5 text-xs font-bold text-ij-accent'>
                 COAUTEUR
               </span>
-              <p className='text-sm font-medium text-gray-300'>Art. 121-4 du CP</p>
-              <p className='text-sm text-gray-400'>
+              <p className='text-sm font-medium text-ij-text'>Art. 121-4 du CP</p>
+              <p className='text-sm text-ij-text-muted'>
                 Réalise également personnellement tous les éléments constitutifs
               </p>
             </div>
-            <div className='space-y-4 rounded-xl border border-orange-500/15 bg-orange-500/5 p-4'>
-              <span className='inline-block rounded-md bg-orange-500/20 px-2 py-0.5 text-xs font-bold text-orange-300'>
+            <div className='space-y-4 rounded-xl border border-ij-warning/15 bg-ij-warning/5 p-4'>
+              <span className='inline-block rounded-md bg-ij-warning/20 px-2 py-0.5 text-xs font-bold text-ij-warning'>
                 COMPLICE
               </span>
-              <p className='text-sm font-medium text-gray-300'>Art. 121-7 CP (prévoit) — Art. 121-6 CP (réprime)</p>
-              <p className='text-sm font-semibold text-gray-300'>Méthodes de complicité :</p>
-              <ul className='list-inside list-disc space-y-1 text-sm text-gray-400'>
+              <p className='text-sm font-medium text-ij-text'>Art. 121-7 CP (prévoit) — Art. 121-6 CP (réprime)</p>
+              <p className='text-sm font-semibold text-ij-text'>Méthodes de complicité :</p>
+              <ul className='list-inside list-disc space-y-1 text-sm text-ij-text-muted'>
                 <li>Par aide ou assistance</li>
                 <li>Par provocation</li>
                 <li>Par instructions</li>
                 <li>Par fourniture de moyens</li>
               </ul>
-              <p className='text-sm text-gray-400'>
+              <p className='text-sm text-ij-text-muted'>
                 Conditions : un fait principal punissable + un acte matériel de complicité + connaissance de cause +
                 volonté de s&apos;associer
               </p>
@@ -256,10 +256,10 @@ export function Epreuve1Sections() {
 
         <div className='relative flex gap-5'>
           <div className='relative z-10 flex w-11 shrink-0 justify-center'>
-            <StepCircle n={5} className='bg-emerald-600' />
+            <StepCircle n={5} className='bg-ij-success' />
           </div>
           <GlassCard className='min-w-0 flex-1' padding='p-6'>
-            <h3 className='text-lg font-bold text-gray-100'>LA RESPONSABILITÉ PÉNALE</h3>
+            <h3 className='text-lg font-bold text-ij-text'>LA RESPONSABILITÉ PÉNALE</h3>
             <div className='mt-6'>
               <IrresponsabiliteCausesPanel />
             </div>
@@ -268,17 +268,17 @@ export function Epreuve1Sections() {
 
         <div className='relative flex gap-5'>
           <div className='relative z-10 flex w-11 shrink-0 justify-center'>
-            <StepCircle n={6} className='bg-gold-500 text-navy-950' />
+            <StepCircle n={6} className='bg-ij-accent text-ij-bg' />
           </div>
           <GlassCard className='min-w-0 flex-1' padding='p-6'>
-            <h3 className='text-lg font-bold text-gray-100'>LA RÉDACTION</h3>
-            <p className='mt-3 text-sm text-gray-400'>
+            <h3 className='text-lg font-bold text-ij-text'>LA RÉDACTION</h3>
+            <p className='mt-3 text-sm text-ij-text-muted'>
               Assembler le tout en suivant la structure du devoir (voir section suivante)
             </p>
             <Button
               type='button'
               variant='outline'
-              className='mt-6 border-gold-400/30 text-gold-300 hover:bg-gold-400/10'
+              className='mt-6 border-ij-accent/30 text-ij-accent hover:bg-ij-accent/10'
               onClick={scrollToStructure}
             >
               ↓ Voir la structure complète
@@ -291,10 +291,10 @@ export function Epreuve1Sections() {
 
   const structureBlock = (
     <div id='epreuve1-structure-anchor' className='scroll-mt-24 space-y-4'>
-      <div className='rounded-3xl border border-ds-border bg-ds-bg-secondary/90 p-8 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.12)] dark:border-white/10 dark:bg-navy-900/50 dark:shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)]'>
-        <div className='mb-4 rounded-lg border-l-4 border-gold-400 bg-gold-400/5 p-6'>
-          <h3 className='font-bold text-gold-400'>INTRODUCTION</h3>
-          <div className='mt-4 rounded-lg bg-ds-bg-primary p-4 text-sm italic text-ds-text-muted dark:bg-navy-950/80'>
+      <div className='rounded-3xl border border-ds-border bg-ds-bg-secondary/90 p-8 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.12)]'>
+        <div className='mb-4 rounded-lg border-l-4 border-ij-accent bg-ij-accent/5 p-6'>
+          <h3 className='font-bold text-ij-accent'>INTRODUCTION</h3>
+          <div className='mt-4 rounded-lg bg-ds-bg-primary p-4 text-sm italic text-ds-text-muted '>
             « Dans le thème proposé, il est possible de relever les faits suivants :
             <br />
             1 - [I° contextualisée n°1] (I° simple ou I° simple tentée, pas d&apos;aggravation, contextualisation)
@@ -305,79 +305,79 @@ export function Epreuve1Sections() {
           </div>
         </div>
 
-        <div className='mb-4 rounded-lg border-l-4 border-blue-500 bg-blue-500/5 p-6'>
-          <h3 className='font-bold text-blue-400'>DÉVELOPPEMENT — Un développement par infraction</h3>
+        <div className='mb-4 rounded-lg border-l-4 border-ij-accent bg-ij-accent-soft p-6'>
+          <h3 className='font-bold text-ij-accent'>DÉVELOPPEMENT — Un développement par infraction</h3>
 
-          <div className='mt-6 space-y-4 border-l border-white/10 pl-4'>
-            <p className='font-semibold text-gray-200'>&quot;TITRE&quot; — Même titre que dans l&apos;introduction</p>
+          <div className='mt-6 space-y-4 border-l border-ij-border pl-4'>
+            <p className='font-semibold text-ij-text'>&quot;TITRE&quot; — Même titre que dans l&apos;introduction</p>
 
-            <div className='ml-2 border-l border-red-500/30 pl-4'>
-              <span className='rounded bg-red-500/15 px-2 py-0.5 text-xs font-bold text-red-300'>
+            <div className='ml-2 border-l border-ij-danger/30 pl-4'>
+              <span className='rounded bg-ij-danger/15 px-2 py-0.5 text-xs font-bold text-ij-danger'>
                 ÉLÉMENT MATÉRIEL
               </span>
-              <p className='mt-2 text-sm text-gray-400'>
+              <p className='mt-2 text-sm text-ij-text-muted'>
                 Contextualiser : les éléments du thème = les éléments constitutifs
               </p>
-              <p className='mt-1 text-xs text-gray-400'>
+              <p className='mt-1 text-xs text-ij-text-muted'>
                 NOTE : La tentative se démontre ici (commencement d&apos;exécution + absence de désistement volontaire)
               </p>
             </div>
 
-            <div className='ml-2 border-l border-orange-500/30 pl-4'>
-              <span className='rounded bg-orange-500/15 px-2 py-0.5 text-xs font-bold text-orange-300'>
+            <div className='ml-2 border-l border-ij-warning/30 pl-4'>
+              <span className='rounded bg-ij-warning/15 px-2 py-0.5 text-xs font-bold text-ij-warning'>
                 ÉLÉMENT MORAL
               </span>
-              <p className='mt-2 text-sm text-gray-400'>Contextualiser : conscience + volonté</p>
+              <p className='mt-2 text-sm text-ij-text-muted'>Contextualiser : conscience + volonté</p>
             </div>
 
-            <div className='ml-2 border-l border-blue-500/30 pl-4'>
-              <span className='rounded bg-blue-500/15 px-2 py-0.5 text-xs font-bold text-blue-300'>ÉLÉMENT LÉGAL</span>
-              <p className='mt-2 text-sm text-gray-400'>
+            <div className='ml-2 border-l border-ij-accent/30 pl-4'>
+              <span className='rounded bg-ij-accent-soft px-2 py-0.5 text-xs font-bold text-ij-accent'>ÉLÉMENT LÉGAL</span>
+              <p className='mt-2 text-sm text-ij-text-muted'>
                 « Ces faits prévus par l&apos;art. — et réprimés par l&apos;art. —, constituent [qualification] qui est
                 [classification] »
               </p>
-              <div className='mt-3 rounded-lg border border-gold-400/30 bg-gold-400/5 p-3 text-xs text-gold-200'>
+              <div className='mt-3 rounded-lg border border-ij-accent/30 bg-ij-accent/5 p-3 text-xs text-ij-accent'>
                 PRQC → Prévu – Réprimé – Qualification – Classification
               </div>
             </div>
 
-            <div className='ml-2 border-l border-orange-500/30 pl-4'>
-              <span className='rounded bg-orange-500/15 px-2 py-0.5 text-xs font-bold text-orange-300'>
+            <div className='ml-2 border-l border-ij-warning/30 pl-4'>
+              <span className='rounded bg-ij-warning/15 px-2 py-0.5 text-xs font-bold text-ij-warning'>
                 CIRCONSTANCES AGGRAVANTES
               </span>
-              <p className='mt-2 text-sm text-gray-400'>si applicable</p>
-              <p className='mt-2 text-sm text-gray-400'>§ 1 : Démontrer la matérialité + article définition (132-71...)</p>
-              <p className='mt-1 text-sm text-gray-400'>
+              <p className='mt-2 text-sm text-ij-text-muted'>si applicable</p>
+              <p className='mt-2 text-sm text-ij-text-muted'>§ 1 : Démontrer la matérialité + article définition (132-71...)</p>
+              <p className='mt-1 text-sm text-ij-text-muted'>
                 § 2 : « Ces faits prévus par l&apos;art. — et réprimés par l&apos;art. —, constituent [I°] aggravée »
               </p>
-              <div className='mt-3 rounded-lg border border-blue-500/20 bg-blue-500/[0.05] p-3 text-sm text-gray-300'>
+              <div className='mt-3 rounded-lg border border-ij-accent/20 bg-ij-accent-soft p-3 text-sm text-ij-text'>
                 Si changement de classification (ex. : DÉLIT → CRIME), le préciser dans le 2ᵉ paragraphe. Sinon, pas
                 nécessaire.
               </div>
-              <p className='mt-3 text-sm italic text-amber-400'>
+              <p className='mt-3 text-sm italic text-ij-warning'>
                 Note : Si CA de l&apos;homophobie (132-77) ou du racisme (132-76), à démontrer en DERNIÈRE circonstance
                 aggravante.
               </p>
             </div>
 
-            <div className='ml-2 border-l border-violet-500/30 pl-4'>
-              <span className='rounded bg-violet-500/15 px-2 py-0.5 text-xs font-bold text-violet-300'>
+            <div className='ml-2 border-l border-ij-accent/30 pl-4'>
+              <span className='rounded bg-ij-accent-soft px-2 py-0.5 text-xs font-bold text-ij-accent'>
                 DEGRÉ DE PARTICIPATION
               </span>
-              <p className='mt-2 text-sm text-gray-400'>Auteur / Coauteur / Complice (voir phrases types)</p>
+              <p className='mt-2 text-sm text-ij-text-muted'>Auteur / Coauteur / Complice (voir phrases types)</p>
             </div>
 
-            <div className='ml-2 border-l border-emerald-500/30 pl-4'>
-              <span className='rounded bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-300'>
+            <div className='ml-2 border-l border-ij-success/30 pl-4'>
+              <span className='rounded bg-ij-success/15 px-2 py-0.5 text-xs font-bold text-ij-success'>
                 RESPONSABILITÉ
               </span>
-              <p className='mt-2 text-sm text-gray-400'>
+              <p className='mt-2 text-sm text-ij-text-muted'>
                 « Sa responsabilité est pleine et entière » OU cause d&apos;irresponsabilité
               </p>
             </div>
           </div>
 
-          <p className='mt-6 flex items-center gap-2 text-sm text-gray-400'>
+          <p className='mt-6 flex items-center gap-2 text-sm text-ij-text-muted'>
             <span className='text-lg' aria-hidden>
               ↻
             </span>
@@ -385,9 +385,9 @@ export function Epreuve1Sections() {
           </p>
         </div>
 
-        <div className='rounded-lg border-l-4 border-emerald-500 bg-emerald-500/5 p-6'>
-          <h3 className='font-bold text-emerald-400'>CONCLUSION</h3>
-          <div className='mt-4 rounded-lg bg-ds-bg-primary p-4 text-sm italic text-ds-text-muted dark:bg-navy-950/80'>
+        <div className='rounded-lg border-l-4 border-ij-success bg-ij-success/5 p-6'>
+          <h3 className='font-bold text-ij-success'>CONCLUSION</h3>
+          <div className='mt-4 rounded-lg bg-ds-bg-primary p-4 text-sm italic text-ds-text-muted '>
             « X pourrait être poursuivi comme :
             <br />
             - auteur / coauteur / complice de [I°] aggravée
@@ -403,13 +403,13 @@ export function Epreuve1Sections() {
       </div>
 
       <motion.div
-        className='mx-auto max-w-3xl rounded-3xl border border-gold-400/20 bg-gradient-to-r from-gold-400/10 to-gold-400/5 p-10 text-center shadow-[0_0_80px_-20px_rgba(212,168,67,0.35)] md:p-12'
+        className='mx-auto max-w-3xl rounded-3xl border border-ij-accent/20 bg-gradient-to-r from-ij-accent-soft/10 to-ij-accent-soft/5 p-10 text-center shadow-[0_0_80px_-20px_rgba(18,26,43,0.10)] md:p-12'
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6, ease }}
       >
-        <p className='font-display text-6xl font-bold tracking-[0.2em] text-gold-400 md:text-8xl'>PRQC</p>
+        <p className='font-display text-6xl font-bold tracking-[0.2em] text-ij-accent md:text-8xl'>PRQC</p>
         <div className='mt-10 flex flex-wrap items-center justify-center gap-2 text-sm md:gap-3'>
           {(['Prévu', 'Réprimé', 'Qualification', 'Classification'] as const).map((word, i) => (
             <motion.span
@@ -420,8 +420,8 @@ export function Epreuve1Sections() {
               transition={{ duration: 0.45, ease, delay: 0.1 + i * 0.08 }}
               className='inline-flex items-center gap-2'
             >
-              {i > 0 ? <span className='text-gold-400'>→</span> : null}
-              <span className='rounded-lg bg-white/5 px-4 py-2 font-medium text-gray-200'>{word}</span>
+              {i > 0 ? <span className='text-ij-accent'>→</span> : null}
+              <span className='rounded-lg bg-ij-surface px-4 py-2 font-medium text-ij-text'>{word}</span>
             </motion.span>
           ))}
         </div>
@@ -431,54 +431,54 @@ export function Epreuve1Sections() {
 
   const caGeneralesBlock = (
     <div className='space-y-6'>
-      <p className='text-sm text-gray-400'>
+      <p className='text-sm text-ij-text-muted'>
         Liste des onze circonstances aggravantes générales (ordre des articles 132-71 à 132-80). En rédaction, démontrer
         dans un ordre cohérent ; si les faits impliquent les infractions prévues aux articles 132-76 ou 132-77, les
-        traiter systématiquement en <span className='font-semibold text-amber-200'>dernière</span> position.
+        traiter systématiquement en <span className='font-semibold text-ij-warning'>dernière</span> position.
       </p>
       <div className='grid gap-3 sm:grid-cols-2'>
         {caItems.map((ca) => (
-          <div key={`ca2-${ca.nom}`} className='rounded-lg border border-orange-500/10 bg-orange-500/5 p-3'>
-            <p className='text-sm font-bold text-gray-100'>{ca.nom}</p>
-            <p className='text-xs text-gray-400'>— {ca.art}</p>
+          <div key={`ca2-${ca.nom}`} className='rounded-lg border border-ij-warning/10 bg-ij-warning/5 p-3'>
+            <p className='text-sm font-bold text-ij-text'>{ca.nom}</p>
+            <p className='text-xs text-ij-text-muted'>— {ca.art}</p>
           </div>
         ))}
       </div>
-      <div className='rounded-xl border border-amber-500/20 bg-amber-500/[0.06] p-4 text-sm text-gray-300'>
+      <div className='rounded-xl border border-ij-warning/20 bg-ij-warning/[0.06] p-4 text-sm text-ij-text'>
         <p className='flex gap-2'>
-          <AlertTriangle className='mt-0.5 size-4 shrink-0 text-amber-300' aria-hidden />
+          <AlertTriangle className='mt-0.5 size-4 shrink-0 text-ij-warning' aria-hidden />
           <span>
-          <span className='font-semibold text-amber-200'>Règle d&apos;ordre :</span> racisme / religion / ethnie
-          (132-76) et orientation sexuelle (132-77) en <span className='font-bold text-amber-100'>DERNIER</span>.
+          <span className='font-semibold text-ij-warning'>Règle d&apos;ordre :</span> racisme / religion / ethnie
+          (132-76) et orientation sexuelle (132-77) en <span className='font-bold text-ij-warning'>DERNIER</span>.
           </span>
         </p>
       </div>
-      <p className='text-sm text-gray-400'>
+      <p className='text-sm text-ij-text-muted'>
         Ne pas oublier les CA spécifiques à chaque infraction (ex. : art. 311-4 pour le vol).
       </p>
 
       <GlassCard padding='p-6'>
-        <h3 className='text-base font-semibold text-gray-200'>
+        <h3 className='text-base font-semibold text-ij-text'>
           Exemple : CA de discrimination (art. 132-76 ou 132-77 CP)
         </h3>
-        <div className='mt-4 rounded-xl bg-ds-bg-primary p-4 text-sm leading-relaxed text-ds-text-primary dark:bg-navy-900 dark:text-gray-300'>
+        <div className='mt-4 rounded-xl bg-ds-bg-primary p-4 text-sm leading-relaxed text-ds-text-primary'>
           <p>
             « Il s&apos;agit d&apos;une circonstance aggravante générale qui précède l&apos;infraction de{' '}
-            <span className='italic text-blue-400'>[infraction]</span> commise par X.
+            <span className='italic text-ij-accent'>[infraction]</span> commise par X.
           </p>
           <p className='mt-3'>
-            Elle est prévue à l&apos;alinéa <span className='italic text-blue-400'>[n°]</span> de l&apos;article
+            Elle est prévue à l&apos;alinéa <span className='italic text-ij-accent'>[n°]</span> de l&apos;article
             132-76 (ou 132-77) du code pénal, et a pour effet de relever le maximum de la peine privative de liberté
             encourue par le ou les auteurs.
           </p>
           <p className='mt-3'>
-            Le délit commis par X est passible de <span className='italic text-blue-400'>[durée]</span> ans.
-            L&apos;article 132-76 <span className='italic text-blue-400'>[n°]</span> du code pénal dispose que le maximum
-            de la peine encourue est alors porté à <span className='italic text-blue-400'>[durée supérieure]</span> ans.
+            Le délit commis par X est passible de <span className='italic text-ij-accent'>[durée]</span> ans.
+            L&apos;article 132-76 <span className='italic text-ij-accent'>[n°]</span> du code pénal dispose que le maximum
+            de la peine encourue est alors porté à <span className='italic text-ij-accent'>[durée supérieure]</span> ans.
           </p>
-          <p className='mt-3 font-medium text-gray-200'>→ DÉLIT si changement de classification, ne pas oublier → CRIME</p>
+          <p className='mt-3 font-medium text-ij-text'>→ DÉLIT si changement de classification, ne pas oublier → CRIME</p>
         </div>
-        <div className='mt-4 rounded-lg border border-red-500/20 bg-red-500/[0.05] p-3 text-xs text-gray-300'>
+        <div className='mt-4 rounded-lg border border-ij-danger/20 bg-ij-danger/[0.05] p-3 text-xs text-ij-text'>
           Pour deux CA d&apos;une même infraction : on peut faire un SEUL paragraphe avec les 2 CA. Les articles prévu (P)
           et réprimé (R) doivent référencer la CA la plus grave.
         </div>
@@ -497,13 +497,13 @@ export function Epreuve1Sections() {
         <div className='space-y-6'>
           <BaremeBars />
           <div className='grid gap-4 md:grid-cols-1'>
-            <div className='flex gap-4 rounded-xl border border-red-500/20 bg-red-500/10 p-5'>
-              <AlertTriangle className='h-6 w-6 shrink-0 text-red-400' />
-              <p className='text-sm font-medium text-red-200'>−5 points par mauvaise infraction identifiée</p>
+            <div className='flex gap-4 rounded-xl border border-ij-danger/20 bg-ij-danger/10 p-5'>
+              <AlertTriangle className='h-6 w-6 shrink-0 text-ij-danger' />
+              <p className='text-sm font-medium text-ij-danger'>−5 points par mauvaise infraction identifiée</p>
             </div>
-            <div className='flex gap-4 rounded-xl border border-red-500/20 bg-red-500/10 p-5'>
-              <XCircle className='h-6 w-6 shrink-0 text-red-400' />
-              <p className='text-sm font-medium text-red-200'>Note inférieure à 5/20 = ÉLIMINATOIRE</p>
+            <div className='flex gap-4 rounded-xl border border-ij-danger/20 bg-ij-danger/10 p-5'>
+              <XCircle className='h-6 w-6 shrink-0 text-ij-danger' />
+              <p className='text-sm font-medium text-ij-danger'>Note inférieure à 5/20 = ÉLIMINATOIRE</p>
             </div>
           </div>
         </div>
@@ -602,11 +602,11 @@ export function Epreuve1Sections() {
           <strong>reproduits tels que dans le référentiel</strong> (titres EXACTS), pas approximés.
         </p>
         <p>
-          <Link href='/entrainement' className='font-semibold text-emerald-200 underline'>
+          <Link href='/entrainement' className='font-semibold text-ij-success underline'>
             Guide de révision
           </Link>
           {' · '}
-          <Link href='/entrainement/recapitulatif' className='font-semibold text-emerald-200 underline'>
+          <Link href='/entrainement/recapitulatif' className='font-semibold text-ij-success underline'>
             Récap éléments constitutifs
           </Link>
         </p>
@@ -615,23 +615,23 @@ export function Epreuve1Sections() {
       <SectionAccordion allowMultiple className='pb-4' items={items} />
 
       <section className='py-8' aria-labelledby='autres-epreuves'>
-        <h2 id='autres-epreuves' className='text-xl font-bold text-white'>
+        <h2 id='autres-epreuves' className='text-xl font-bold text-ij-text'>
           Les autres épreuves
         </h2>
         <div className='mt-6 grid gap-4 md:grid-cols-2'>
           <Link
             href='/epreuves/epreuve-2'
-            className='group rounded-2xl border border-blue-500/25 bg-white/[0.02] p-6 transition-all hover:border-blue-500/40 hover:bg-white/[0.04]'
+            className='group rounded-2xl border border-ij-accent/25 bg-ij-surface p-6 transition-all hover:border-ij-accent/40 hover:bg-ij-surface-2'
           >
-            <p className='font-sans text-lg font-semibold text-blue-300'>Épreuve 2 — Procédure pénale</p>
-            <p className='mt-2 text-sm text-gray-400'>PV, articulation, synthèse</p>
+            <p className='font-sans text-lg font-semibold text-ij-accent'>Épreuve 2 — Procédure pénale</p>
+            <p className='mt-2 text-sm text-ij-text-muted'>PV, articulation, synthèse</p>
           </Link>
           <Link
             href='/epreuves/epreuve-3'
-            className='group rounded-2xl border border-emerald-500/25 bg-white/[0.02] p-6 transition-all hover:border-emerald-500/40 hover:bg-white/[0.04]'
+            className='group rounded-2xl border border-ij-success/25 bg-ij-surface p-6 transition-all hover:border-ij-success/40 hover:bg-ij-surface-2'
           >
-            <p className='font-sans text-lg font-semibold text-emerald-300'>Épreuve 3 — Oral (CR Parquet)</p>
-            <p className='mt-2 text-sm text-gray-400'>Compte rendu téléphonique</p>
+            <p className='font-sans text-lg font-semibold text-ij-success'>Épreuve 3 — Oral (CR Parquet)</p>
+            <p className='mt-2 text-sm text-ij-text-muted'>Compte rendu téléphonique</p>
           </Link>
         </div>
       </section>

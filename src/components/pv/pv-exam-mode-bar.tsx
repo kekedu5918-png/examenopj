@@ -107,12 +107,12 @@ export function PVExamModeBar({ onActiveChange }: Props) {
 
   if (phase === 'idle') {
     return (
-      <div className='mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/25 bg-rose-500/[0.07] px-4 py-3'>
+      <div className='mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ij-danger/25 bg-ij-danger/[0.07] px-4 py-3'>
         <div className='flex min-w-0 items-center gap-2'>
-          <Crosshair className='h-5 w-5 shrink-0 text-rose-300' aria-hidden />
+          <Crosshair className='h-5 w-5 shrink-0 text-ij-danger' aria-hidden />
           <div>
-            <p className='text-sm font-semibold text-rose-100'>Mode examen — épreuve 2 (ME1)</p>
-            <p className='text-xs text-rose-200/70'>
+            <p className='text-sm font-semibold text-ij-danger'>Mode examen — épreuve 2 (ME1)</p>
+            <p className='text-xs text-ij-danger/70'>
               Décompte, atténuation des modèles verbatim et extraits — entraînement type salle d’examen.
             </p>
           </div>
@@ -121,7 +121,7 @@ export function PVExamModeBar({ onActiveChange }: Props) {
           type='button'
           variant='outline'
           onClick={() => setPhase('choose')}
-          className='shrink-0 rounded-xl border-rose-400/40 bg-rose-600/20 font-semibold text-rose-50 hover:bg-rose-600/30'
+          className='shrink-0 rounded-xl border-ij-danger/40 bg-ij-danger/20 font-semibold text-ij-danger hover:bg-ij-danger/30'
         >
           Configurer
         </Button>
@@ -131,8 +131,8 @@ export function PVExamModeBar({ onActiveChange }: Props) {
 
   if (phase === 'choose') {
     return (
-      <div className='mb-6 space-y-3 rounded-xl border border-rose-500/30 bg-rose-500/[0.09] px-4 py-4'>
-        <p className='text-sm font-semibold text-rose-100'>Durée de la simulation</p>
+      <div className='mb-6 space-y-3 rounded-xl border border-ij-danger/30 bg-ij-danger/[0.09] px-4 py-4'>
+        <p className='text-sm font-semibold text-ij-danger'>Durée de la simulation</p>
         <div className='flex flex-wrap gap-2'>
           {[60, 90, 120].map((m) => (
             <button
@@ -142,8 +142,8 @@ export function PVExamModeBar({ onActiveChange }: Props) {
               className={cn(
                 'rounded-lg border px-3 py-1.5 text-xs font-semibold transition',
                 durationMin === m
-                  ? 'border-rose-400 bg-rose-500/30 text-white'
-                  : 'border-white/15 bg-white/5 text-rose-100/80 hover:bg-white/10',
+                  ? 'border-ij-danger bg-ij-danger/30 text-ij-text'
+                  : 'border-ij-border bg-ij-surface text-ij-danger/80 hover:bg-ij-surface-2',
               )}
             >
               {m} min
@@ -154,12 +154,12 @@ export function PVExamModeBar({ onActiveChange }: Props) {
           <Button
             type='button'
             onClick={start}
-            className='rounded-xl bg-rose-600 font-semibold text-white hover:bg-rose-500'
+            className='rounded-xl bg-ij-danger font-semibold text-ij-bg hover:bg-ij-danger'
           >
             <Play className='mr-2 h-4 w-4' aria-hidden />
             Démarrer
           </Button>
-          <Button type='button' variant='ghost' onClick={() => setPhase('idle')} className='text-rose-200/80'>
+          <Button type='button' variant='ghost' onClick={() => setPhase('idle')} className='text-ij-danger/80'>
             Annuler
           </Button>
         </div>
@@ -169,10 +169,10 @@ export function PVExamModeBar({ onActiveChange }: Props) {
 
   if (phase === 'ended') {
     return (
-      <div className='mb-6 rounded-xl border border-slate-500/30 bg-slate-800/40 px-4 py-3 text-sm text-slate-300'>
-        <p className='font-medium text-white'>Session terminée</p>
-        <p className='mt-1 text-xs text-slate-400'>Contrôlez votre PV avec le support ME1. Vous pouvez relancer une simulation.</p>
-        <Button type='button' variant='outline' className='mt-3 rounded-xl border-white/20' onClick={() => setPhase('idle')}>
+      <div className='mb-6 rounded-xl border border-ij-border-strong/30 bg-ij-surface/40 px-4 py-3 text-sm text-ij-text'>
+        <p className='font-medium text-ij-text'>Session terminée</p>
+        <p className='mt-1 text-xs text-ij-text-muted'>Contrôlez votre PV avec le support ME1. Vous pouvez relancer une simulation.</p>
+        <Button type='button' variant='outline' className='mt-3 rounded-xl border-ij-border' onClick={() => setPhase('idle')}>
           Retour
         </Button>
       </div>
@@ -182,14 +182,14 @@ export function PVExamModeBar({ onActiveChange }: Props) {
   return (
     <>
       <div
-        className='fixed inset-x-0 top-0 z-[70] border-b border-rose-500/35 bg-navy-950/95 backdrop-blur-md supports-[backdrop-filter]:bg-navy-950/85'
+        className='fixed inset-x-0 top-0 z-[70] border-b border-ij-danger/35 bg-ij-surface backdrop-blur-md supports-[backdrop-filter]:bg-ij-surface'
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className='mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2.5'>
-          <div className='flex items-center gap-2 text-rose-100'>
-            <Clock className='h-5 w-5 shrink-0 text-rose-400' aria-hidden />
+          <div className='flex items-center gap-2 text-ij-danger'>
+            <Clock className='h-5 w-5 shrink-0 text-ij-danger' aria-hidden />
             <span className='font-mono text-lg font-bold tabular-nums tracking-tight'>{formatMmSs(remainingSec)}</span>
-            <span className='text-xs text-rose-200/75'>restant</span>
+            <span className='text-xs text-ij-danger/75'>restant</span>
           </div>
           <p ref={liveRef} className='sr-only' aria-live='polite' />
           <Button
@@ -208,7 +208,7 @@ export function PVExamModeBar({ onActiveChange }: Props) {
               }
               setPhase('idle');
             }}
-            className='rounded-lg border-rose-400/40 text-rose-100 hover:bg-rose-500/20'
+            className='rounded-lg border-ij-danger/40 text-ij-danger hover:bg-ij-danger/20'
           >
             <Square className='mr-1.5 h-3.5 w-3.5' aria-hidden />
             Arrêter

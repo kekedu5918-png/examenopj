@@ -41,24 +41,24 @@ export function CopyPhraseCard({ badge, badgeClassName, title, text, note, noteC
           >
             {badge}
           </span>
-          <h3 className='font-bold text-gray-100'>{title}</h3>
+          <h3 className='font-bold text-ij-text'>{title}</h3>
         </div>
         <Button
           type='button'
           variant='ghost'
           size='sm'
           onClick={handleCopy}
-          className='shrink-0 gap-2 text-gray-400 hover:bg-white/10 hover:text-white'
+          className='shrink-0 gap-2 text-ij-text-muted hover:bg-ij-surface-2 hover:text-ij-text'
         >
-          {copied ? <Check className='h-4 w-4 text-emerald-400' /> : <Copy className='h-4 w-4' />}
+          {copied ? <Check className='h-4 w-4 text-ij-success' /> : <Copy className='h-4 w-4' />}
           {copied ? 'Copié' : 'Copier'}
         </Button>
       </div>
-      <pre className='whitespace-pre-wrap rounded-xl bg-navy-900 p-4 font-mono text-sm leading-relaxed text-gray-300'>
+      <pre className='whitespace-pre-wrap rounded-xl bg-ij-surface p-4 font-mono text-sm leading-relaxed text-ij-text'>
         {text}
       </pre>
       {note ? (
-        <p className={cn('mt-3 text-xs', noteClassName ?? 'text-amber-400')}>{note}</p>
+        <p className={cn('mt-3 text-xs', noteClassName ?? 'text-ij-warning')}>{note}</p>
       ) : null}
     </GlassCard>
   );

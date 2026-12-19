@@ -79,7 +79,7 @@ export function QuizSetupView({
           <motion.div variants={headerItem}>
             <SectionTitle
               badge='ENTRAÎNEMENT'
-              badgeClassName='text-cyan-300'
+              badgeClassName='text-ij-accent'
               title='Quiz OPJ'
               titleGradient
               size='display'
@@ -98,7 +98,7 @@ export function QuizSetupView({
         <motion.div variants={headerItem}>
           <SectionTitle
             badge='ENTRAÎNEMENT'
-            badgeClassName='text-blue-300'
+            badgeClassName='text-ij-accent'
             title='Quiz OPJ'
             titleGradient
             size='display'
@@ -107,15 +107,15 @@ export function QuizSetupView({
         </motion.div>
       </motion.header>
 
-      <div className='mb-8 flex flex-col items-center gap-2 text-center text-sm text-slate-400'>
+      <div className='mb-8 flex flex-col items-center gap-2 text-center text-sm text-ij-text-muted'>
         {streakDays > 0 ? (
           <p
-            className='inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-4 py-1.5 text-amber-200'
+            className='inline-flex items-center gap-2 rounded-full border border-ij-warning/25 bg-ij-warning/10 px-4 py-1.5 text-ij-warning'
             aria-live='polite'
           >
-            <Flame className='h-4 w-4 shrink-0 text-amber-400' aria-hidden />
+            <Flame className='h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
             <span>
-              Série : <strong className='font-semibold text-white'>{streakDays}</strong> jour
+              Série : <strong className='font-semibold text-ij-text'>{streakDays}</strong> jour
               {streakDays > 1 ? 's' : ''} consécutif{streakDays > 1 ? 's' : ''} avec au moins un quiz
             </span>
           </p>
@@ -123,7 +123,7 @@ export function QuizSetupView({
         <p>
           {localBest != null ? (
             <>
-              Record sur ce mode : <span className='font-semibold text-cyan-400'>{localBest}%</span>
+              Record sur ce mode : <span className='font-semibold text-ij-accent'>{localBest}%</span>
             </>
           ) : (
             'Choisissez un mode et lancez une série.'
@@ -135,9 +135,9 @@ export function QuizSetupView({
         <FreemiumDailyQuotaProgress used={quizUsedToday} max={maxDailyQuiz} unit='quiz' />
       ) : null}
 
-      <div className='mx-auto mb-10 max-w-3xl rounded-2xl border border-cyan-500/20 bg-cyan-500/[0.07] px-5 py-4 text-center text-sm text-cyan-50'>
-        <p className='font-semibold text-cyan-100'>Parcours conseillé</p>
-        <p className='mt-2 text-cyan-50/95'>
+      <div className='mx-auto mb-10 max-w-3xl rounded-2xl border border-ij-accent/20 bg-ij-accent-soft px-5 py-4 text-center text-sm text-ij-accent'>
+        <p className='font-semibold text-ij-accent'>Parcours conseillé</p>
+        <p className='mt-2 text-ij-accent/95'>
           <strong>L’examen n’est pas en QCM.</strong> Le QCM sert à accélérer la reconnaissance des points ; le mode{' '}
           <strong>hardcore</strong> (saisie libre) rapproche l’entraînement de l’écrit et de l’oral à l’examen OPJ. Enchaînez :
           quelques séries QCM pour la couverture, puis les mêmes thèmes en hardcore.
@@ -145,11 +145,11 @@ export function QuizSetupView({
       </div>
 
       <div className='mx-auto max-w-3xl'>
-        <p className='mb-3 text-center text-sm font-medium text-slate-300'>Portée du quiz</p>
+        <p className='mb-3 text-center text-sm font-medium text-ij-text'>Portée du quiz</p>
         <div
           role='tablist'
           aria-label='Choisir la portée du quiz'
-          className='flex flex-col gap-2 rounded-2xl border border-ds-border bg-ds-bg-secondary/95 p-1.5 dark:border-white/[0.08] dark:bg-navy-950/80 sm:flex-row sm:items-stretch'
+          className='flex flex-col gap-2 rounded-2xl border border-ds-border bg-ds-bg-secondary/95 p-1.5   sm:flex-row sm:items-stretch'
         >
           {(
             [
@@ -169,21 +169,21 @@ export function QuizSetupView({
                 className={cn(
                   'flex flex-1 items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors sm:min-h-[4.25rem]',
                   active
-                    ? 'bg-cyan-500/15 text-white ring-1 ring-cyan-500/40'
-                    : 'text-slate-300 hover:bg-white/[0.04] hover:text-slate-100',
+                    ? 'bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40'
+                    : 'text-ij-text hover:bg-ij-surface-2 hover:text-ij-text',
                 )}
               >
                 <span
                   className={cn(
                     'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
-                    active ? 'border-cyan-400/35 bg-cyan-500/10 text-cyan-300' : 'border-white/10 bg-white/[0.03]',
+                    active ? 'border-ij-accent/35 bg-ij-accent-soft text-ij-accent' : 'border-ij-border bg-ij-surface',
                   )}
                 >
                   <Icon className='h-5 w-5' strokeWidth={1.5} aria-hidden />
                 </span>
                 <span className='min-w-0'>
                   <span className='block text-sm font-semibold leading-tight'>{label}</span>
-                  <span className='mt-0.5 block text-xs text-slate-400'>{hint}</span>
+                  <span className='mt-0.5 block text-xs text-ij-text-muted'>{hint}</span>
                 </span>
               </button>
             );
@@ -196,11 +196,11 @@ export function QuizSetupView({
           transition={{ duration: 0.35, ease }}
           className='mt-6'
         >
-          <GlassCard hover={false} padding='p-6' className='border border-white/[0.07]'>
+          <GlassCard hover={false} padding='p-6' className='border border-ij-border'>
             {mode === 'module' ? (
               <div>
-                <h3 className='text-sm font-semibold text-white'>Thème du programme</h3>
-                <p className='mt-1 text-sm text-slate-400'>
+                <h3 className='text-sm font-semibold text-ij-text'>Thème du programme</h3>
+                <p className='mt-1 text-sm text-ij-text-muted'>
                   Sélectionnez le thème (les questions sont filtrées sur ce bloc pédagogique).
                 </p>
                 <label className='mt-4 block'>
@@ -208,13 +208,13 @@ export function QuizSetupView({
                   <select
                     value={fascicule}
                     onChange={(e) => setFascicule(Number(e.target.value))}
-                    className='mt-2 w-full rounded-xl border border-ds-border bg-ds-bg-primary px-3 py-3 text-sm text-ds-text-primary focus:border-cyan-500/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 dark:border-white/15 dark:bg-navy-900/90'
+                    className='mt-2 w-full rounded-xl border border-ds-border bg-ds-bg-primary px-3 py-3 text-sm text-ds-text-primary focus:border-ij-accent/50 focus:outline-none focus:ring-2 focus:ring-ij-accent/30'
                   >
                     {fasciculeOptions.map((f) => (
                       <option
                         key={f.numero}
                         value={f.numero}
-                        className='bg-ds-bg-primary text-ds-text-primary dark:bg-navy-900'
+                        className='bg-ds-bg-primary text-ds-text-primary '
                       >
                         Thème {String(f.numero).padStart(2, '0')} — {f.titre}
                       </option>
@@ -226,18 +226,18 @@ export function QuizSetupView({
 
             {mode === 'domain' ? (
               <div>
-                <h3 className='text-sm font-semibold text-white'>Domaine</h3>
-                <p className='mt-1 text-sm text-slate-400'>Regroupe les questions par grande famille (étiquettes du jeu de données).</p>
+                <h3 className='text-sm font-semibold text-ij-text'>Domaine</h3>
+                <p className='mt-1 text-sm text-ij-text-muted'>Regroupe les questions par grande famille (étiquettes du jeu de données).</p>
                 <fieldset className='mt-4 space-y-2'>
                   <legend className='sr-only'>Domaine</legend>
                   {(
                     [
-                      { v: 'DPS' as const, label: 'DPS', cls: 'border-red-500/30 text-red-300' },
-                      { v: 'DPG' as const, label: 'DPG', cls: 'border-violet-500/30 text-violet-300' },
+                      { v: 'DPS' as const, label: 'DPS', cls: 'border-ij-danger/30 text-ij-danger' },
+                      { v: 'DPG' as const, label: 'DPG', cls: 'border-ij-accent/30 text-ij-accent' },
                       {
                         v: 'Procédure pénale' as const,
                         label: 'Procédure pénale',
-                        cls: 'border-blue-500/30 text-blue-300',
+                        cls: 'border-ij-accent/30 text-ij-accent',
                       },
                     ] as const
                   ).map(({ v, label, cls }) => (
@@ -245,7 +245,7 @@ export function QuizSetupView({
                       key={v}
                       className={cn(
                         'flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-sm transition-colors',
-                        domain === v ? cls + ' bg-white/[0.06]' : 'border-white/10 text-slate-300 hover:border-white/15',
+                        domain === v ? cls + ' bg-ij-surface' : 'border-ij-border text-ij-text hover:border-ij-border-strong',
                       )}
                     >
                       <input
@@ -253,7 +253,7 @@ export function QuizSetupView({
                         name='quiz-domain'
                         checked={domain === v}
                         onChange={() => setDomain(v)}
-                        className='accent-cyan-500'
+                        className='accent-ij-accent'
                       />
                       {label}
                     </label>
@@ -265,12 +265,12 @@ export function QuizSetupView({
             {mode === 'global' ? (
               <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
                 <div>
-                  <h3 className='text-sm font-semibold text-white'>Mélange complet</h3>
-                  <p className='mt-1 max-w-xl text-sm text-slate-400'>
+                  <h3 className='text-sm font-semibold text-ij-text'>Mélange complet</h3>
+                  <p className='mt-1 max-w-xl text-sm text-ij-text-muted'>
                     Toutes les questions disponibles sont mélangées (hors filtres exclus par le jeu de données).
                   </p>
                 </div>
-                <Shuffle className='h-12 w-12 shrink-0 text-cyan-500/40' strokeWidth={1} aria-hidden />
+                <Shuffle className='h-12 w-12 shrink-0 text-ij-accent/40' strokeWidth={1} aria-hidden />
               </div>
             ) : null}
           </GlassCard>
@@ -278,7 +278,7 @@ export function QuizSetupView({
       </div>
 
       <div className='mx-auto mt-10 max-w-xl'>
-        <p className='mb-3 text-center text-sm font-medium text-slate-300'>Format des réponses</p>
+        <p className='mb-3 text-center text-sm font-medium text-ij-text'>Format des réponses</p>
         <div className='mb-8 flex flex-wrap justify-center gap-2'>
           <button
             type='button'
@@ -286,8 +286,8 @@ export function QuizSetupView({
             className={cn(
               'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
               answerMode === 'mcq'
-                ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/45'
-                : 'bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]',
+                ? 'bg-ij-accent-soft text-ij-accent ring-1 ring-ij-accent/45'
+                : 'bg-ij-surface text-ij-text hover:bg-ij-surface-2',
             )}
           >
             <ListOrdered className='h-4 w-4 opacity-80' aria-hidden />
@@ -299,15 +299,15 @@ export function QuizSetupView({
             className={cn(
               'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
               answerMode === 'hardcore'
-                ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-500/45'
-                : 'bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]',
+                ? 'bg-ij-warning/20 text-ij-warning ring-1 ring-ij-warning/45'
+                : 'bg-ij-surface text-ij-text hover:bg-ij-surface-2',
             )}
           >
             <Keyboard className='h-4 w-4 opacity-80' aria-hidden />
             Hardcore (saisie libre)
           </button>
         </div>
-        <p className='mb-3 text-center text-sm font-medium text-slate-300'>Nombre de questions</p>
+        <p className='mb-3 text-center text-sm font-medium text-ij-text'>Nombre de questions</p>
         <div className='flex flex-wrap justify-center gap-2'>
           {([10, 20, 30, 'all'] as const).map((n) => {
             const want = n === 'all' ? 999 : n;
@@ -322,8 +322,8 @@ export function QuizSetupView({
                 className={cn(
                   'rounded-xl px-5 py-2.5 text-sm font-medium transition-colors',
                   limit === n
-                    ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
-                    : 'bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]',
+                    ? 'bg-ij-accent-soft text-ij-accent ring-1 ring-ij-accent/40'
+                    : 'bg-ij-surface text-ij-text hover:bg-ij-surface-2',
                   disabledFreemium && 'cursor-not-allowed opacity-35',
                 )}
               >
@@ -336,14 +336,14 @@ export function QuizSetupView({
 
       <div className='mt-12 flex flex-col items-center gap-6'>
         {poolPreviewLength === 0 ? (
-          <p className='max-w-lg text-center text-sm leading-relaxed text-rose-200/95'>
+          <p className='max-w-lg text-center text-sm leading-relaxed text-ij-danger/95'>
             Aucune question valide pour cette sélection (entrées filtrées : énoncé trop court, options manquantes ou
             correction hors plage). Choisissez un autre module, le quiz global ou le domaine « Procédure » — les jeux
             mélangés contiennent en général plus de volume.
           </p>
         ) : (
-          <p className='text-center text-sm text-slate-300'>
-            <span className='font-semibold tabular-nums text-cyan-300/90'>{poolPreviewLength}</span> question
+          <p className='text-center text-sm text-ij-text'>
+            <span className='font-semibold tabular-nums text-ij-accent/90'>{poolPreviewLength}</span> question
             {poolPreviewLength > 1 ? 's' : ''} prête{poolPreviewLength > 1 ? 's' : ''} pour une série avec les réglages
             actuels (après mélange et plafond éventuel).
           </p>
@@ -352,11 +352,11 @@ export function QuizSetupView({
           type='button'
           onClick={onLaunch}
           disabled={poolPreviewLength === 0}
-          className='rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-cyan-500/20 transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
+          className='rounded-xl bg-gradient-to-r from-ij-accent to-ij-accent px-8 py-4 text-base font-semibold text-ij-bg shadow-lg shadow-ij-text/20 transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
         >
           Lancer le quiz →
         </button>
-        <Link href='/' className='text-sm text-slate-400 hover:text-slate-200'>
+        <Link href='/' className='text-sm text-ij-text-muted hover:text-ij-text'>
           ← Retour à l&apos;accueil
         </Link>
       </div>

@@ -50,7 +50,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
   return (
     <form onSubmit={handleSubmit} className='space-y-4'>
       {errorText ? (
-        <p className='rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200'>
+        <p className='rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'>
           {errorText}{' '}
           <Link href='/inscription' className='underline underline-offset-2'>
             Créer un compte
@@ -68,7 +68,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
         autoComplete='current-password'
         disabled={pending}
       />
-      <Button type='submit' className='w-full bg-blue-600 hover:bg-blue-700' disabled={pending}>
+      <Button type='submit' className='w-full bg-ij-accent hover:bg-ij-accent' disabled={pending}>
         {pending ? 'Connexion…' : 'Se connecter'}
       </Button>
     </form>

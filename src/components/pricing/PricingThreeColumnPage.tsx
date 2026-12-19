@@ -37,8 +37,8 @@ export type PricingThreeColumnPageProps = {
 
 function RowOk({ children }: { children: React.ReactNode }) {
   return (
-    <li className='flex gap-2 text-sm text-examen-ink'>
-      <Check className='mt-0.5 h-4 w-4 shrink-0 text-emerald-400' aria-hidden />
+    <li className='flex gap-2 text-sm text-ij-text'>
+      <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-success' aria-hidden />
       <span>{children}</span>
     </li>
   );
@@ -46,8 +46,8 @@ function RowOk({ children }: { children: React.ReactNode }) {
 
 function RowNo({ children }: { children: React.ReactNode }) {
   return (
-    <li className='flex gap-2 text-sm text-examen-inkMuted'>
-      <X className='mt-0.5 h-4 w-4 shrink-0 text-white/25' aria-hidden />
+    <li className='flex gap-2 text-sm text-ij-text-muted'>
+      <X className='mt-0.5 h-4 w-4 shrink-0 text-ij-text/25' aria-hidden />
       <span>{children}</span>
     </li>
   );
@@ -55,7 +55,7 @@ function RowNo({ children }: { children: React.ReactNode }) {
 
 function ExamSessionNotice() {
   return (
-    <p className='text-center text-sm font-medium text-examen-inkMuted'>
+    <p className='text-center text-sm font-medium text-ij-text-muted'>
       Session 2027 — date officielle de l&apos;examen à paraître. Le pass donne accès jusqu&apos;à l&apos;examen.
     </p>
   );
@@ -114,7 +114,7 @@ export function PricingThreeColumnPage({
       <header className='relative mb-12 text-center'>
         <SectionTitle
           badge='TARIFS'
-          badgeClassName='text-violet-200'
+          badgeClassName='text-ij-accent'
           title='Choisissez votre accès'
           titleAs='h1'
           titleGradient
@@ -128,13 +128,13 @@ export function PricingThreeColumnPage({
       </header>
 
       {error ? (
-        <p className='mb-8 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-100' role='alert'>
+        <p className='mb-8 rounded-lg border border-ij-danger/40 bg-ij-danger/10 px-4 py-3 text-sm text-ij-danger' role='alert'>
           {error}
         </p>
       ) : null}
 
       <div
-        className='mx-auto mb-10 flex flex-wrap items-center justify-center gap-1 rounded-3xl border border-white/[0.1] bg-white/[0.04] p-1.5 shadow-inner shadow-black/20 sm:inline-flex'
+        className='mx-auto mb-10 flex flex-wrap items-center justify-center gap-1 rounded-xl border border-ij-border bg-ij-surface p-1.5 shadow-inner shadow-ij-text/20 sm:inline-flex'
         role='group'
         aria-labelledby={`${groupId}-label`}
       >
@@ -147,8 +147,8 @@ export function PricingThreeColumnPage({
           className={cn(
             'rounded-2xl px-5 py-2.5 text-sm font-semibold transition',
             billing === 'monthly'
-              ? 'bg-examen-accent text-white shadow-lg shadow-examen-accent/30'
-              : 'text-examen-inkMuted hover:text-white',
+              ? 'bg-ij-accent text-ij-bg shadow-lg shadow-ij-accent/30'
+              : 'text-ij-text-muted hover:text-ij-text',
           )}
         >
           Mensuel · {monthlyLabel}/mois
@@ -159,8 +159,8 @@ export function PricingThreeColumnPage({
           className={cn(
             'rounded-2xl px-5 py-2.5 text-sm font-semibold transition',
             billing === 'session'
-              ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-navy-950 shadow-lg shadow-amber-500/25'
-              : 'text-examen-inkMuted hover:text-white',
+              ? 'bg-gradient-to-r from-ij-warning to-ij-warning text-ij-bg shadow-ij-soft'
+              : 'text-ij-text-muted hover:text-ij-text',
           )}
         >
           Pass session 2027 · {examLabel} jusqu’à l’examen
@@ -168,12 +168,12 @@ export function PricingThreeColumnPage({
       </div>
 
       <div className='relative grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-10'>
-        <section className='flex flex-col rounded-3xl border border-white/[0.09] bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-6 shadow-xl shadow-black/25 ring-1 ring-white/[0.04] md:p-8'>
-          <p className='text-xs font-bold uppercase tracking-widest text-examen-inkMuted'>Plan gratuit</p>
-          <p className='mt-2 font-display text-3xl font-bold text-white'>
-            GRATUIT · <span className='text-white'>0 €</span>
+        <section className='flex flex-col rounded-xl border border-ij-border bg-gradient-to-b from-ij-surface to-ij-surface p-6 shadow-ij-card ring-1 ring-ij-border md:p-8'>
+          <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Plan gratuit</p>
+          <p className='mt-2 font-display text-3xl font-bold text-ij-text'>
+            GRATUIT · <span className='text-ij-text'>0 €</span>
           </p>
-          <p className='mt-1 text-sm text-examen-inkMuted'>Pour découvrir</p>
+          <p className='mt-1 text-sm text-ij-text-muted'>Pour découvrir</p>
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>46 fiches fondamentaux en accès libre</RowOk>
             <RowOk>5 quiz par jour</RowOk>
@@ -188,7 +188,7 @@ export function PricingThreeColumnPage({
           </ul>
           <Link
             href='/inscription'
-            className='mt-8 flex w-full items-center justify-center rounded-2xl border border-white/[0.14] bg-white/[0.03] py-3.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/[0.08]'
+            className='mt-8 flex w-full items-center justify-center rounded-2xl border border-ij-border bg-ij-surface py-3.5 text-sm font-semibold text-ij-text transition hover:border-ij-border-strong hover:bg-ij-surface-2'
           >
             Créer mon compte gratuit
           </Link>
@@ -196,29 +196,29 @@ export function PricingThreeColumnPage({
 
         <section
           className={cn(
-            'relative flex flex-col overflow-hidden rounded-3xl border-2 border-examen-accent/55 bg-gradient-to-b from-examen-accent/18 via-white/[0.04] to-transparent p-6 shadow-2xl shadow-examen-accent/20 ring-1 ring-examen-accent/25 md:p-8',
+            'relative flex flex-col overflow-hidden rounded-xl border-2 border-ij-accent/55 bg-gradient-to-b from-ij-accent-soft via-ij-surface to-transparent p-6 shadow-ij-card ring-1 ring-ij-accent/25 md:p-8',
             'lg:scale-[1.02] lg:z-10',
           )}
         >
-          <div className='pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent' aria-hidden />
+          <div className='pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ij-surface to-transparent' aria-hidden />
           <div className='mb-3 flex flex-wrap gap-2'>
-            <span className='rounded-full bg-examen-accent/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white'>
+            <span className='rounded-full bg-ij-accent/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-text'>
               Recommandé
             </span>
-            <span className='rounded-full bg-amber-500/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-100'>
+            <span className='rounded-full bg-ij-warning/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
               Paiement unique, sans renouvellement
             </span>
           </div>
-          <p className='text-xs font-bold uppercase tracking-widest text-examen-inkMuted'>Plan Premium</p>
+          <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Plan Premium</p>
           {billing === 'monthly' ? (
-            <p className='mt-2 font-display text-3xl font-bold text-white md:text-4xl'>
+            <p className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>
               PREMIUM · {monthlyLabel}
-              <span className='text-lg font-medium text-examen-inkMuted'> / mois</span>
+              <span className='text-lg font-medium text-ij-text-muted'> / mois</span>
             </p>
           ) : (
-            <p className='mt-2 font-display text-3xl font-bold text-white md:text-4xl'>
+            <p className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>
               PREMIUM · {examLabel}{' '}
-              <span className='text-base font-normal text-examen-inkMuted'>pass session 2027, jusqu’à l’examen</span>
+              <span className='text-base font-normal text-ij-text-muted'>pass session 2027, jusqu’à l’examen</span>
             </p>
           )}
           <ul className='mt-6 flex-1 space-y-2.5'>
@@ -238,21 +238,21 @@ export function PricingThreeColumnPage({
             disabled={pending}
             onClick={() => checkout(billing === 'monthly' ? monthlyPrice : examPrice)}
             className={cn(
-              'mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-white shadow-lg shadow-examen-accent/35 transition',
-              'bg-gradient-to-r from-examen-accent to-blue-600 hover:from-examen-accentHover hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-60',
+              'mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-ij-text shadow-lg shadow-ij-accent/35 transition',
+              'bg-gradient-to-r from-ij-accent to-ij-accent hover:from-ij-accent hover:to-ij-accent disabled:cursor-not-allowed disabled:opacity-60',
             )}
           >
             {pending ? 'Redirection…' : 'Passer Premium'}
             {!pending ? <ArrowRight className='h-4 w-4' aria-hidden /> : null}
           </button>
-          <p className='mt-3 text-center text-xs text-examen-inkMuted'>
+          <p className='mt-3 text-center text-xs text-ij-text-muted'>
             {billing === 'monthly' ? 'Sans engagement · Résiliable à tout moment' : 'Paiement unique · Pass session 2027, accès jusqu’à l’examen'}
           </p>
         </section>
       </div>
 
-      <div className='relative mx-auto mt-14 max-w-3xl rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-transparent px-6 py-6 text-center text-sm text-examen-inkMuted shadow-lg shadow-black/20 ring-1 ring-white/[0.04]'>
-        <p className='font-medium text-examen-ink'>Satisfait ou remboursé 14 jours · Sans engagement sur le mensuel</p>
+      <div className='relative mx-auto mt-14 max-w-3xl rounded-xl border border-ij-border bg-gradient-to-b from-ij-surface to-transparent px-6 py-6 text-center text-sm text-ij-text-muted shadow-ij-soft ring-1 ring-ij-border'>
+        <p className='font-medium text-ij-text'>Satisfait ou remboursé 14 jours · Sans engagement sur le mensuel</p>
         <p className='mt-2 text-xs'>
           Site indépendant · Non affilié à l’administration
         </p>
@@ -299,25 +299,25 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
 function PricingFaq() {
   return (
     <section className='mx-auto mt-16 max-w-3xl' aria-labelledby='pricing-faq-title'>
-      <h2 id='pricing-faq-title' className='text-center font-display text-2xl font-bold text-white md:text-3xl'>
+      <h2 id='pricing-faq-title' className='text-center font-display text-2xl font-bold text-ij-text md:text-3xl'>
         Questions fréquentes
       </h2>
-      <p className='mt-2 text-center text-sm text-examen-inkMuted'>
+      <p className='mt-2 text-center text-sm text-ij-text-muted'>
         Tout ce qu&apos;il faut savoir avant de souscrire.
       </p>
       <div className='mt-8 space-y-3'>
         {FAQ_ITEMS.map((item, idx) => (
           <details
             key={idx}
-            className='group rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 shadow-sm shadow-black/20 transition open:border-examen-accent/40 open:bg-white/[0.05]'
+            className='group rounded-2xl border border-ij-border bg-ij-surface p-5 shadow-sm shadow-ij-text/20 transition open:border-ij-accent/40 open:bg-ij-surface'
           >
-            <summary className='flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-white outline-none transition-colors hover:text-examen-accent focus-visible:text-examen-accent'>
+            <summary className='flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-ij-text outline-none transition-colors hover:text-ij-accent focus-visible:text-ij-accent'>
               <span>{item.q}</span>
-              <span className='text-xl text-examen-inkMuted transition-transform group-open:rotate-45' aria-hidden>
+              <span className='text-xl text-ij-text-muted transition-transform group-open:rotate-45' aria-hidden>
                 +
               </span>
             </summary>
-            <p className='mt-3 text-sm leading-relaxed text-examen-inkMuted'>{item.a}</p>
+            <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>{item.a}</p>
           </details>
         ))}
       </div>

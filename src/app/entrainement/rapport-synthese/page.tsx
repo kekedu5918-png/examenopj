@@ -24,7 +24,7 @@ export default async function RapportSynthesePage() {
     <InteriorPageShell maxWidth='7xl' glow={SHELL_GLOW.rapportSynthese} pad='default'>
       <SectionTitle
         badge='Premium'
-        badgeClassName='bg-examen-premium/25 text-violet-200'
+        badgeClassName='bg-ij-primary/25 text-ij-accent'
         title='Atelier — rapport de synthèse'
         subtitle='Dossier pièces + rédaction type parquet + correction IA. Le chrono tourne en continu pendant la session.'
         size='display'
@@ -38,14 +38,14 @@ export default async function RapportSynthesePage() {
       {!ok ? (
         <div
           className={cn(
-            'relative rounded-2xl border border-examen-premium/30 bg-examen-premium/10 p-8 text-center',
+            'relative rounded-2xl border border-ij-primary/30 bg-ij-primary/10 p-8 text-center',
           )}
         >
-          <Lock className='mx-auto h-10 w-10 text-examen-premium' aria-hidden />
-          <p className='mt-4 text-sm font-medium text-white'>Cet atelier est réservé aux abonnés Premium.</p>
+          <Lock className='mx-auto h-10 w-10 text-ij-primary' aria-hidden />
+          <p className='mt-4 text-sm font-medium text-ij-text'>Cet atelier est réservé aux abonnés Premium.</p>
           <Link
             href='/pricing'
-            className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-examen-accent to-examen-premium px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110'
+            className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-ij-accent to-ij-primary px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
           >
             Passer Premium
           </Link>

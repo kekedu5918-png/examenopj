@@ -30,36 +30,36 @@ export function Epreuve1Header() {
       initial='hidden'
       animate='visible'
     >
-      <motion.nav variants={item} className='mb-8 text-sm text-gray-400' aria-label='Fil d&apos;Ariane'>
-        <Link href='/' className='transition-colors hover:text-gray-300'>
+      <motion.nav variants={item} className='mb-8 text-sm text-ij-text-muted' aria-label='Fil d&apos;Ariane'>
+        <Link href='/' className='transition-colors hover:text-ij-text'>
           Accueil
         </Link>
-        <span className='mx-2 text-gray-400' aria-hidden>
+        <span className='mx-2 text-ij-text-muted' aria-hidden>
           &gt;
         </span>
-        <Link href='/epreuves' className='transition-colors hover:text-gray-300'>
+        <Link href='/epreuves' className='transition-colors hover:text-ij-text'>
           Épreuves
         </Link>
-        <span className='mx-2 text-gray-400' aria-hidden>
+        <span className='mx-2 text-ij-text-muted' aria-hidden>
           &gt;
         </span>
-        <span className='text-gray-400' aria-current='page'>
+        <span className='text-ij-text-muted' aria-current='page'>
           Épreuve 1
         </span>
       </motion.nav>
 
       <motion.span
         variants={item}
-        className='mb-4 inline-block rounded-full border border-red-500/20 bg-red-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-red-400'
+        className='mb-4 inline-block rounded-full border border-ij-danger/20 bg-ij-danger/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-ij-danger'
       >
         ÉPREUVE 1
       </motion.span>
 
-      <motion.h1 variants={item} className='font-display text-5xl font-bold text-white md:text-6xl'>
+      <motion.h1 variants={item} className='font-display text-5xl font-bold text-ij-text md:text-6xl'>
         DPG / DPS
       </motion.h1>
 
-      <motion.p variants={item} className='mt-3 text-xl text-gray-400'>
+      <motion.p variants={item} className='mt-3 text-xl text-ij-text-muted'>
         Droit Pénal Général & Droit Pénal Spécial
       </motion.p>
 
@@ -68,16 +68,16 @@ export function Epreuve1Header() {
       </motion.div>
 
       <motion.div variants={item} className='mt-8 flex flex-wrap gap-3'>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <Timer className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <Timer className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           3 heures
         </span>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <BarChart3 className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <BarChart3 className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Coefficient 2
         </span>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <FileText className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <FileText className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Note sur 20
         </span>
       </motion.div>

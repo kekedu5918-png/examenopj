@@ -30,36 +30,36 @@ export function Epreuve2Header() {
       initial='hidden'
       animate='visible'
     >
-      <motion.nav variants={item} className='mb-8 text-sm text-gray-400' aria-label="Fil d'Ariane">
-        <Link href='/' className='transition-colors hover:text-gray-300'>
+      <motion.nav variants={item} className='mb-8 text-sm text-ij-text-muted' aria-label="Fil d'Ariane">
+        <Link href='/' className='transition-colors hover:text-ij-text'>
           Accueil
         </Link>
-        <span className='mx-2 text-gray-400' aria-hidden>
+        <span className='mx-2 text-ij-text-muted' aria-hidden>
           &gt;
         </span>
-        <Link href='/epreuves' className='transition-colors hover:text-gray-300'>
+        <Link href='/epreuves' className='transition-colors hover:text-ij-text'>
           Épreuves
         </Link>
-        <span className='mx-2 text-gray-400' aria-hidden>
+        <span className='mx-2 text-ij-text-muted' aria-hidden>
           &gt;
         </span>
-        <span className='text-gray-400' aria-current='page'>
+        <span className='text-ij-text-muted' aria-current='page'>
           Épreuve 2
         </span>
       </motion.nav>
 
       <motion.span
         variants={item}
-        className='mb-4 inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-amber-200'
+        className='mb-4 inline-block rounded-full border border-ij-warning/30 bg-ij-warning/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-ij-warning'
       >
         La plus technique · La plus décisive
       </motion.span>
 
-      <motion.h1 variants={item} className='font-display text-4xl font-bold text-white md:text-5xl'>
+      <motion.h1 variants={item} className='font-display text-4xl font-bold text-ij-text md:text-5xl'>
         Épreuve 2 — Procédure pénale (4 heures)
       </motion.h1>
 
-      <motion.p variants={item} className='mt-3 text-xl text-gray-400'>
+      <motion.p variants={item} className='mt-3 text-xl text-ij-text-muted'>
         Rédaction de PV · Articulation de procédure · Rapport de synthèse
       </motion.p>
 
@@ -70,33 +70,33 @@ export function Epreuve2Header() {
       <motion.div variants={item} className='mt-6 flex flex-wrap gap-3'>
         <Link
           href='/enquetes'
-          className='inline-flex items-center gap-2 rounded-xl border border-examen-accent/35 bg-examen-accent/10 px-4 py-2.5 text-sm font-semibold text-examen-accent transition hover:border-examen-accent/50 hover:bg-examen-accent/15'
+          className='inline-flex items-center gap-2 rounded-xl border border-ij-accent/35 bg-ij-accent/10 px-4 py-2.5 text-sm font-semibold text-ij-accent transition hover:border-ij-accent/50 hover:bg-ij-accent/15'
         >
           Enquêtes types (mise en situation) →
         </Link>
         <Link
           href='/entrainement/redaction-pv'
-          className='inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-200 transition hover:border-emerald-400/50 hover:bg-emerald-500/15'
+          className='inline-flex items-center gap-2 rounded-xl border border-ij-success/35 bg-ij-success/10 px-4 py-2.5 text-sm font-semibold text-ij-success transition hover:border-ij-success/50 hover:bg-ij-success/15'
         >
           Modèles de PV complets →
         </Link>
       </motion.div>
 
       <motion.div variants={item} className='mt-8 flex flex-wrap gap-3'>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm font-medium text-blue-200'>
-          <Timer className='h-4 w-4 shrink-0 text-blue-300/80' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-accent/30 bg-ij-accent-soft px-3 py-2 text-sm font-medium text-ij-accent'>
+          <Timer className='h-4 w-4 shrink-0 text-ij-accent/80' strokeWidth={1.75} aria-hidden />
           4 heures
         </span>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <ClipboardList className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <ClipboardList className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Articulation /10
         </span>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <FileText className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <FileText className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Rédaction PV
         </span>
-        <span className='inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-300'>
-          <FileStack className='h-4 w-4 shrink-0 text-gray-400' strokeWidth={1.75} aria-hidden />
+        <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
+          <FileStack className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Rapport de synthèse
         </span>
       </motion.div>

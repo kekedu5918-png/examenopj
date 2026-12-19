@@ -340,7 +340,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
                     <h3 className='mt-4 font-ij-display text-xl font-bold leading-snug text-ij-text sm:text-2xl'>
                       <FlashcardRichText text={current.infraction} inline />
                     </h3>
-                    <p className='mt-3 inline-flex w-fit items-center gap-2 rounded-xl border border-cyan-500/25 bg-cyan-950/30 px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono),ui-monospace,monospace] text-xs text-cyan-100'>
+                    <p className='mt-3 inline-flex w-fit items-center gap-2 rounded-xl border border-ij-accent/25 bg-ij-accent-soft px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono),ui-monospace,monospace] text-xs text-ij-accent'>
                       {current.legal}
                     </p>
                   </div>
@@ -358,8 +358,8 @@ export function InfractionsFlashMode({ filtered }: Props) {
               {current ? (
                 <div className='flex h-full min-h-0 flex-col font-ij-sans text-ij-text'>
                   <div className='grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-emerald-500/20 bg-emerald-950/25 p-2.5 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-emerald-300/95'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-success/20 bg-ij-success/25 p-2.5 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-success/95'>
                         <Layers className='h-3 w-3 shrink-0' aria-hidden />
                         Matériel
                       </p>
@@ -367,8 +367,8 @@ export function InfractionsFlashMode({ filtered }: Props) {
                         {condenseMaterielKeys(current.materiel)}
                       </p>
                     </div>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-violet-500/20 bg-violet-950/20 p-2.5 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-violet-200/95'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-accent/20 bg-ij-accent-soft p-2.5 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-accent/95'>
                         <Gavel className='h-3 w-3 shrink-0' aria-hidden />
                         Peine
                       </p>
@@ -381,8 +381,8 @@ export function InfractionsFlashMode({ filtered }: Props) {
                         {derivePeineFromLegal(current.legal).label}
                       </p>
                     </div>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-sky-500/25 bg-sky-950/25 p-2.5 sm:col-span-2 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-sky-300/95'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-accent/25 bg-ij-accent-soft p-2.5 sm:col-span-2 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-accent/95'>
                         <BookMarked className='h-3 w-3 shrink-0' aria-hidden />
                         Moral (programme)
                       </p>
@@ -390,12 +390,12 @@ export function InfractionsFlashMode({ filtered }: Props) {
                         <RecapBulletCell text={current.moral} density='micro' />
                       </div>
                     </div>
-                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-amber-500/20 bg-amber-950/20 p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
-                      <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-amber-200/95'>
+                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-ij-warning/20 bg-ij-warning/20 p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
+                      <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-warning/95'>
                         <Lightbulb className='h-3 w-3' aria-hidden />
                         Repère
                       </p>
-                      <p className='mt-1 line-clamp-3 text-[10px] leading-snug text-amber-100/90 sm:mt-0'>
+                      <p className='mt-1 line-clamp-3 text-[10px] leading-snug text-ij-warning/90 sm:mt-0'>
                         {current.noteExamen
                           ? current.noteExamen
                           : `${stripMdBold(current.legal).slice(0, 140)}${stripMdBold(current.legal).length > 140 ? '…' : ''}`}
@@ -443,7 +443,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               markSu();
             }}
             aria-label='Marquer comme sue'
-            className='inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-4 py-2.5 font-ij-sans text-sm font-semibold text-ij-bg hover:bg-emerald-500'
+            className='inline-flex items-center gap-1 rounded-xl bg-ij-success px-4 py-2.5 font-ij-sans text-sm font-semibold text-ij-bg hover:bg-ij-success'
           >
             <Check className='h-4 w-4' />
             Su

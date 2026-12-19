@@ -15,7 +15,7 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
+          background: '#FAF8F3',
           borderRadius: 6,
         }}
       >
@@ -25,11 +25,11 @@ export default function Icon() {
             alignItems: 'baseline',
             fontSize: 11,
             fontWeight: 800,
-            color: '#f8fafc',
+            color: '#121A2B',
             letterSpacing: '-0.05em',
           }}
         >
-          <span style={{ color: '#4f6ef7' }}>E</span>
+          <span style={{ color: '#B42318' }}>E</span>
           <span>O</span>
         </div>
       </div>

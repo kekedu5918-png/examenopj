@@ -47,21 +47,21 @@ export default async function RedactionPVPage({ searchParams }: Props) {
       {!ok ? (
         <div
           className={cn(
-            'relative rounded-2xl border border-examen-premium/30 bg-examen-premium/10 p-8 text-center',
+            'relative rounded-2xl border border-ij-primary/30 bg-ij-primary/10 p-8 text-center',
           )}
         >
-          <Lock className='mx-auto h-10 w-10 text-examen-premium' aria-hidden />
-          <p className='mt-4 text-sm font-medium text-white'>Cet atelier est réservé aux abonnés Premium.</p>
+          <Lock className='mx-auto h-10 w-10 text-ij-primary' aria-hidden />
+          <p className='mt-4 text-sm font-medium text-ij-text'>Cet atelier est réservé aux abonnés Premium.</p>
           <Link
             href='/pricing'
-            className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-examen-accent to-examen-premium px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110'
+            className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-ij-accent to-ij-primary px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
           >
             Passer Premium
           </Link>
         </div>
       ) : (
         <Suspense
-          fallback={<div className='min-h-[60vh] animate-pulse rounded-2xl border border-white/[0.06] bg-white/[0.03]' />}
+          fallback={<div className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface' />}
         >
           <RedactionPVAtelierClient key={initialSujetId ?? 'default'} initialSujetId={initialSujetId} />
         </Suspense>

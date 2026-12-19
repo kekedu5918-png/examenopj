@@ -18,17 +18,17 @@ export interface ConceptCardProps {
 }
 
 const borderByColor: Record<ConceptCardColor, string> = {
-  blue: 'border-l-blue-500 dark:border-l-blue-400',
-  amber: 'border-l-amber-500 dark:border-l-amber-400',
-  green: 'border-l-emerald-500 dark:border-l-emerald-400',
-  red: 'border-l-red-500 dark:border-l-red-400',
+  blue: 'border-l-ij-accent ',
+  amber: 'border-l-ij-warning ',
+  green: 'border-l-ij-success ',
+  red: 'border-l-ij-danger ',
 };
 
 const accentTextByColor: Record<ConceptCardColor, string> = {
-  blue: 'text-blue-600 dark:text-blue-400',
-  amber: 'text-amber-600 dark:text-amber-400',
-  green: 'text-emerald-600 dark:text-emerald-400',
-  red: 'text-red-600 dark:text-red-400',
+  blue: 'text-ij-accent ',
+  amber: 'text-ij-warning ',
+  green: 'text-ij-success ',
+  red: 'text-ij-danger ',
 };
 
 function renderIcon(icon: ConceptCardProps['icon']) {

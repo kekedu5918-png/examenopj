@@ -15,26 +15,26 @@ const TABS: Tab[] = [
   {
     value: 'ALL',
     label: 'Tous',
-    color: 'border-white/10 text-gray-400 hover:border-white/20 hover:text-gray-200',
-    activeColor: 'border-cyan-500/50 bg-cyan-500/10 text-cyan-100',
+    color: 'border-ij-border text-ij-text-muted hover:border-ij-border-strong hover:text-ij-text',
+    activeColor: 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent',
   },
   {
     value: 'DPS',
     label: 'Droit pénal spécial',
-    color: 'border-white/10 text-gray-400 hover:border-red-500/20 hover:text-red-200',
-    activeColor: 'border-red-500/50 bg-red-500/10 text-red-100',
+    color: 'border-ij-border text-ij-text-muted hover:border-ij-danger/20 hover:text-ij-danger',
+    activeColor: 'border-ij-danger/50 bg-ij-danger/10 text-ij-danger',
   },
   {
     value: 'DPG',
     label: 'Droit pénal général',
-    color: 'border-white/10 text-gray-400 hover:border-violet-500/20 hover:text-violet-200',
-    activeColor: 'border-violet-500/50 bg-violet-500/10 text-violet-100',
+    color: 'border-ij-border text-ij-text-muted hover:border-ij-accent/20 hover:text-ij-accent',
+    activeColor: 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent',
   },
   {
     value: 'PROCEDURE',
     label: 'Procédure pénale',
-    color: 'border-white/10 text-gray-400 hover:border-blue-500/20 hover:text-blue-200',
-    activeColor: 'border-blue-500/50 bg-blue-500/10 text-blue-100',
+    color: 'border-ij-border text-ij-text-muted hover:border-ij-accent/20 hover:text-ij-accent',
+    activeColor: 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent',
   },
 ];
 
@@ -49,7 +49,7 @@ export function DomainTabs({ value, onChange, counts, className }: Props) {
   return (
     <div
       className={cn(
-        'flex flex-wrap gap-2 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2',
+        'flex flex-wrap gap-2 rounded-xl border border-ij-border bg-ij-surface p-2',
         className,
       )}
       role='tablist'
@@ -75,7 +75,7 @@ export function DomainTabs({ value, onChange, counts, className }: Props) {
               <span
                 className={cn(
                   'ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums',
-                  active ? 'bg-white/20 text-inherit' : 'bg-white/[0.06] text-gray-400',
+                  active ? 'bg-ij-surface text-inherit' : 'bg-ij-surface text-ij-text-muted',
                 )}
               >
                 {count}

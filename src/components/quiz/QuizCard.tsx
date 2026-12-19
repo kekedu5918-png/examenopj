@@ -57,7 +57,7 @@ export function QuizCard({
           </span>
         </div>
         <div
-          className="h-2 w-full overflow-hidden rounded-full bg-[var(--ds-bg-elevated)] ring-1 ring-[var(--ds-border)] dark:ring-white/10"
+          className="h-2 w-full overflow-hidden rounded-full bg-[var(--ds-bg-elevated)] ring-1 ring-[var(--ds-border)] "
           role="progressbar"
           aria-valuenow={Math.round(progressPct)}
           aria-valuemin={0}
@@ -108,9 +108,9 @@ export function QuizCard({
                 !answered && 'cursor-pointer',
                 answered && !isSelected && !isCorrectOption && 'opacity-50',
                 showAsCorrect &&
-                  'border-green-500 bg-green-500/10 dark:border-green-500 dark:bg-green-500/10',
+                  'border-ij-success bg-ij-success/10',
                 showAsWrong &&
-                  'border-red-500 bg-red-500/10 dark:border-red-500 dark:bg-red-500/10',
+                  'border-ij-danger bg-ij-danger/10',
               )}
               animate={showCorrectSpring && !reduceMotion ? springPop : { scale: 1 }}
               transition={
@@ -121,12 +121,12 @@ export function QuizCard({
             >
               {showAsCorrect ? (
                 <CheckCircle
-                  className="h-5 w-5 shrink-0 text-green-600 dark:text-green-400"
+                  className="h-5 w-5 shrink-0 text-ij-success "
                   aria-hidden
                 />
               ) : null}
               {showAsWrong ? (
-                <XCircle className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" aria-hidden />
+                <XCircle className="h-5 w-5 shrink-0 text-ij-danger " aria-hidden />
               ) : null}
               <span className="min-w-0 flex-1">{label}</span>
             </motion.button>
@@ -149,21 +149,21 @@ export function QuizCard({
             className={cn(
               'overflow-hidden rounded-xl border shadow-sm',
               isCorrectChoice
-                ? 'border-green-500/40 bg-green-500/5 dark:border-green-500/30'
-                : 'border-red-500/40 bg-red-500/5 dark:border-red-500/30',
+                ? 'border-ij-success/40 bg-ij-success/5 '
+                : 'border-ij-danger/40 bg-ij-danger/5 ',
             )}
           >
             <div
               className={cn(
                 'px-4 py-3 text-sm font-semibold',
                 isCorrectChoice
-                  ? 'bg-green-500/15 text-green-800 dark:text-green-200'
-                  : 'bg-red-500/15 text-red-800 dark:text-red-200',
+                  ? 'bg-ij-success/15 text-ij-success '
+                  : 'bg-ij-danger/15 text-ij-danger ',
               )}
             >
               {isCorrectChoice ? 'Bonne réponse !' : 'Pas tout à fait...'}
             </div>
-            <div className="space-y-3 border-t border-[var(--ds-border)] bg-[var(--ds-bg-primary)] p-4 dark:border-white/10">
+            <div className="space-y-3 border-t border-[var(--ds-border)] bg-[var(--ds-bg-primary)] p-4 ">
               <p className="text-sm leading-relaxed text-[var(--ds-text-primary)]">{explanation}</p>
               {article ? (
                 <span className="inline-flex rounded-md border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--ds-text-muted)]">

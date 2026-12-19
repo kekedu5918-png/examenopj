@@ -52,7 +52,7 @@ export function FicheHero({
         <div
           className={cn(
             'absolute inset-0 opacity-[0.06]',
-            'bg-[linear-gradient(rgb(var(--ij-glass-border)/0.4)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--ij-glass-border)/0.4)_1px,transparent_1px)]',
+            'bg-[linear-gradient(rgb(var(--ij-glass-border)/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--ij-glass-border)/0.06)_1px,transparent_1px)]',
             '[background-size:24px_24px]',
           )}
         />
@@ -93,7 +93,7 @@ export function FicheHero({
         id={titleId}
         className={cn(
           'font-ij-display text-3xl font-semibold tracking-tight sm:text-4xl',
-          'bg-gradient-to-r from-ij-accent via-ij-memo to-ij-text bg-clip-text text-transparent',
+          'bg-gradient-to-r from-ij-accent via-ij-accent to-ij-text bg-clip-text text-transparent',
         )}
       >
         {title}

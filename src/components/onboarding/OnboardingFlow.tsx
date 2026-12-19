@@ -35,7 +35,7 @@ function OnboardingScreenShell({ children }: { children: ReactNode }) {
   return (
     <InteriorPageShell
       fullBleed
-      bleedBgClassName='bg-ds-bg-primary dark:bg-slate-950'
+      bleedBgClassName='bg-ds-bg-primary '
       maxWidth='full'
       glow={SHELL_GLOW.auth}
       pad='none'
@@ -73,26 +73,26 @@ function OnboardingStage({
                 className={cn(
                   'flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold',
                   i + 1 < step
-                    ? 'bg-cyan-600 text-white'
+                    ? 'bg-ij-accent text-ij-bg'
                     : i + 1 === step
-                      ? 'bg-cyan-500 text-white ring-2 ring-cyan-300'
-                      : 'bg-slate-700 text-slate-400',
+                      ? 'bg-ij-accent text-ij-bg ring-2 ring-ij-accent/40'
+                      : 'bg-ij-surface text-ij-text-muted',
                 )}
               >
                 {i + 1 < step ? '✓' : i + 1}
               </div>
               {i < STAGES.length - 1 && (
-                <div className={cn('h-0.5 w-8', i + 1 < step ? 'bg-cyan-600' : 'bg-slate-700')} />
+                <div className={cn('h-0.5 w-8', i + 1 < step ? 'bg-ij-accent' : 'bg-ij-surface')} />
               )}
             </div>
           ))}
         </div>
 
-        <Progress value={(step / total) * 100} className='mb-6 h-1.5 bg-slate-800 [&>div]:bg-cyan-500' />
+        <Progress value={(step / total) * 100} className='mb-6 h-1.5 bg-ij-surface [&>div]:bg-ij-accent' />
 
-        <div className='rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl'>
-          <h1 className='mb-1 text-2xl font-bold text-slate-50'>{title}</h1>
-          {subtitle && <p className='mb-5 text-sm text-slate-400'>{subtitle}</p>}
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-6 shadow-2xl'>
+          <h1 className='mb-1 text-2xl font-bold text-ij-text'>{title}</h1>
+          {subtitle && <p className='mb-5 text-sm text-ij-text-muted'>{subtitle}</p>}
           {children}
         </div>
       </div>
@@ -122,15 +122,15 @@ function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
             className={cn(
               'w-full rounded-xl border px-4 py-4 text-left transition-all',
               selected === p.id
-                ? 'border-cyan-500 bg-cyan-900/30 text-slate-50 ring-1 ring-cyan-400'
-                : 'border-slate-700 bg-slate-800/60 text-slate-300 hover:border-slate-500',
+                ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent'
+                : 'border-ij-border bg-ij-surface/60 text-ij-text hover:border-ij-border-strong',
             )}
           >
             <div className='flex items-start gap-3'>
               <span className='text-xl'>{p.icon}</span>
               <div>
                 <p className='font-semibold'>{p.label}</p>
-                <p className='text-xs text-slate-400'>{p.desc}</p>
+                <p className='text-xs text-ij-text-muted'>{p.desc}</p>
               </div>
             </div>
           </button>
@@ -138,7 +138,7 @@ function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
       </div>
 
       <Button
-        className='mt-6 w-full bg-cyan-600 hover:bg-cyan-700'
+        className='mt-6 w-full bg-ij-accent hover:bg-ij-accent'
         disabled={!selected}
         onClick={() => selected && onNext(selected)}
       >
@@ -181,22 +181,22 @@ function CheckItem({
       className={cn(
         'w-full rounded-xl border px-4 py-3 text-left transition-all',
         checked
-          ? 'border-cyan-500 bg-cyan-900/30 text-slate-50'
-          : 'border-slate-700 bg-slate-800/50 text-slate-300 hover:border-slate-500',
+          ? 'border-ij-accent bg-ij-accent-soft text-ij-text'
+          : 'border-ij-border bg-ij-surface/50 text-ij-text hover:border-ij-border-strong',
       )}
     >
       <div className='flex items-start gap-3'>
         <div
           className={cn(
             'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-bold',
-            checked ? 'border-cyan-400 bg-cyan-500 text-white' : 'border-slate-600',
+            checked ? 'border-ij-accent bg-ij-accent text-ij-bg' : 'border-ij-border',
           )}
         >
           {checked ? '✓' : ''}
         </div>
         <div>
           <p className='font-medium text-sm'>{label}</p>
-          <p className='text-xs text-slate-400'>{desc}</p>
+          <p className='text-xs text-ij-text-muted'>{desc}</p>
         </div>
       </div>
     </button>
@@ -223,7 +223,7 @@ function Stage2StrengthsWeaknesses({
     <OnboardingStage step={2} total={4} title='🎯 Vos forces et faiblesses' subtitle='Cochez tout ce qui vous correspond (plusieurs choix possibles).'>
       <div className='space-y-4'>
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-400'>✅ Mes forces</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-ij-success'>✅ Mes forces</p>
           <div className='space-y-2'>
             {STRENGTHS_OPTIONS.map((o) => (
               <CheckItem
@@ -238,7 +238,7 @@ function Stage2StrengthsWeaknesses({
         </div>
 
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-rose-400'>⚠️ Mes points faibles</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-ij-danger'>⚠️ Mes points faibles</p>
           <div className='space-y-2'>
             {WEAKNESSES_OPTIONS.map((o) => (
               <CheckItem
@@ -254,11 +254,11 @@ function Stage2StrengthsWeaknesses({
       </div>
 
       <div className='mt-6 flex gap-3'>
-        <Button variant='outline' className='border-slate-700 text-slate-300' onClick={onBack}>
+        <Button variant='outline' className='border-ij-border text-ij-text' onClick={onBack}>
           ← Retour
         </Button>
         <Button
-          className='flex-1 bg-cyan-600 hover:bg-cyan-700'
+          className='flex-1 bg-ij-accent hover:bg-ij-accent'
           onClick={() => onNext([...strengths], [...weaknesses])}
         >
           Lancer le diagnostic →
@@ -361,7 +361,7 @@ function Stage3Diagnostic({
         title='⚡ Diagnostic éclair'
         subtitle='Chargement…'
       >
-        <div className='h-32 animate-pulse rounded-xl bg-slate-800/60' />
+        <div className='h-32 animate-pulse rounded-xl bg-ij-surface/60' />
       </OnboardingStage>
     );
   }
@@ -376,19 +376,19 @@ function Stage3Diagnostic({
       <div className='relative min-h-[min(70vh,28rem)]'>
         {isSubmitting ? (
           <div
-            className='absolute inset-0 z-30 flex flex-col items-center justify-center rounded-xl bg-slate-950/88 backdrop-blur-[2px]'
+            className='absolute inset-0 z-30 flex flex-col items-center justify-center rounded-xl bg-ij-surface backdrop-blur-[2px]'
             role='status'
             aria-live='polite'
             aria-busy='true'
           >
             <div className='mb-4 text-4xl'>⚙️</div>
-            <p className='text-lg font-bold text-slate-50'>Génération de votre plan…</p>
-            <p className='mt-2 text-sm text-slate-400'>Analyse de vos réponses</p>
+            <p className='text-lg font-bold text-ij-text'>Génération de votre plan…</p>
+            <p className='mt-2 text-sm text-ij-text-muted'>Analyse de vos réponses</p>
           </div>
         ) : null}
 
         {submitError ? (
-          <div className='mb-4 rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-sm text-rose-100'>
+          <div className='mb-4 rounded-lg border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'>
             {submitError}
           </div>
         ) : null}
@@ -400,13 +400,13 @@ function Stage3Diagnostic({
               key={i}
               className={cn(
                 'h-1.5 flex-1 rounded-full',
-                i < currentQ ? 'bg-cyan-500' : i === currentQ ? 'bg-cyan-300' : 'bg-slate-700',
+                i < currentQ ? 'bg-ij-accent' : i === currentQ ? 'bg-ij-accent-soft' : 'bg-ij-surface',
               )}
             />
           ))}
         </div>
 
-        <p className='text-base font-medium text-slate-100'>{question.text}</p>
+        <p className='text-base font-medium text-ij-text'>{question.text}</p>
       </div>
 
       <div className='space-y-2'>
@@ -421,10 +421,10 @@ function Stage3Diagnostic({
               onClick={() => handleSelect(opt.id)}
               className={cn(
                 'w-full rounded-xl border px-4 py-3 text-left text-sm transition-all',
-                !showFeedback && 'border-slate-700 bg-slate-800/60 text-slate-300 hover:border-slate-500',
-                isRight && 'border-emerald-500 bg-emerald-900/30 text-emerald-100',
-                isWrong && 'border-rose-500 bg-rose-900/30 text-rose-100',
-                showFeedback && !isRight && !isWrong && 'border-slate-800 bg-slate-800/30 text-slate-400',
+                !showFeedback && 'border-ij-border bg-ij-surface/60 text-ij-text hover:border-ij-border-strong',
+                isRight && 'border-ij-success bg-ij-success/30 text-ij-success',
+                isWrong && 'border-ij-danger bg-ij-danger/30 text-ij-danger',
+                showFeedback && !isRight && !isWrong && 'border-ij-border bg-ij-surface/30 text-ij-text-muted',
               )}
             >
               {opt.text}
@@ -437,22 +437,22 @@ function Stage3Diagnostic({
         <div
           className={cn(
             'mt-4 rounded-lg p-3 text-sm',
-            isCorrect ? 'bg-emerald-900/40 text-emerald-200' : 'bg-amber-900/40 text-amber-200',
+            isCorrect ? 'bg-ij-success/10 text-ij-success' : 'bg-ij-warning/10 text-ij-warning',
           )}
         >
           {isCorrect ? '✅ Bonne réponse ! ' : '❌ Pas tout à fait. '}
-          <span className='text-slate-300'>{question.explanation}</span>
+          <span className='text-ij-text'>{question.explanation}</span>
         </div>
       )}
 
       <div className='mt-5 flex gap-3'>
         {currentQ === 0 && !showFeedback && (
-          <Button variant='outline' className='border-slate-700 text-slate-300' onClick={onBack}>
+          <Button variant='outline' className='border-ij-border text-ij-text' onClick={onBack}>
             ← Retour
           </Button>
         )}
         {showFeedback && (
-          <Button className='flex-1 bg-cyan-600 hover:bg-cyan-700' onClick={handleNext} disabled={isSubmitting}>
+          <Button className='flex-1 bg-ij-accent hover:bg-ij-accent' onClick={handleNext} disabled={isSubmitting}>
             {isLast ? 'Voir mon plan →' : 'Question suivante →'}
           </Button>
         )}
@@ -467,22 +467,22 @@ function Stage3Diagnostic({
 // ─────────────────────────────────────────────────────────
 const LEVEL_META: Record<string, { color: string; emoji: string; message: string }> = {
   Expert: {
-    color: 'text-emerald-400',
+    color: 'text-ij-success',
     emoji: '🏆',
     message: 'Excellent ! Vous avez déjà de solides bases. Focalisez-vous sur les cas pratiques avancés.',
   },
   Intermédiaire: {
-    color: 'text-cyan-400',
+    color: 'text-ij-accent',
     emoji: '📈',
     message: 'Très bien ! Vous avez les fondamentaux. Consolidez et entraînez-vous sur les enquêtes.',
   },
   Débutant: {
-    color: 'text-amber-400',
+    color: 'text-ij-warning',
     emoji: '📖',
     message: 'Pas de panique ! Le programme va vous guider pas à pas vers la réussite.',
   },
   Novice: {
-    color: 'text-rose-400',
+    color: 'text-ij-danger',
     emoji: '🌱',
     message: 'C\'est un bon début ! On commence par les bases, brique par brique.',
   },
@@ -506,13 +506,13 @@ function Stage4Results({
     <OnboardingScreenShell>
       <div className='w-full max-w-lg space-y-5'>
         {saveWarning ? (
-          <div className='rounded-xl border border-amber-500/40 bg-amber-950/35 px-4 py-3 text-sm text-amber-100'>
-            <p className='font-medium text-amber-50'>Enregistrement à finaliser</p>
-            <p className='mt-1 text-amber-100/90'>{saveWarning}</p>
+          <div className='rounded-xl border border-ij-warning/40 bg-ij-warning/35 px-4 py-3 text-sm text-ij-warning'>
+            <p className='font-medium text-ij-warning'>Enregistrement à finaliser</p>
+            <p className='mt-1 text-ij-warning/90'>{saveWarning}</p>
             {onRetrySave ? (
               <Button
                 type='button'
-                className='mt-3 w-full bg-amber-600 text-amber-50 hover:bg-amber-500'
+                className='mt-3 w-full bg-ij-warning text-ij-warning hover:bg-ij-warning'
                 disabled={isRetrying}
                 onClick={onRetrySave}
               >
@@ -523,33 +523,33 @@ function Stage4Results({
         ) : null}
 
         {/* Résultat */}
-        <div className='rounded-2xl border border-cyan-500/30 bg-slate-900 p-6 shadow-2xl'>
+        <div className='rounded-2xl border border-ij-accent/30 bg-ij-surface p-6 shadow-2xl'>
           <div className='mb-1 text-4xl'>{meta.emoji}</div>
-          <h1 className='text-2xl font-bold text-slate-50'>
+          <h1 className='text-2xl font-bold text-ij-text'>
             Diagnostic complété !
           </h1>
-          <p className='mt-1 text-sm text-slate-400'>Voici votre profil et votre plan d&apos;études personnalisé.</p>
+          <p className='mt-1 text-sm text-ij-text-muted'>Voici votre profil et votre plan d&apos;études personnalisé.</p>
 
           <div className='mt-4 flex items-center gap-4'>
             <div>
-              <p className='text-xs text-slate-400'>Votre niveau</p>
+              <p className='text-xs text-ij-text-muted'>Votre niveau</p>
               <p className={`text-xl font-bold ${meta.color}`}>{result.level}</p>
             </div>
-            <div className='h-10 w-px bg-slate-700' />
+            <div className='h-10 w-px bg-ij-surface' />
             <div>
-              <p className='text-xs text-slate-400'>Score diagnostic</p>
-              <p className='text-xl font-bold text-slate-100'>{result.score}/5 ({result.score_percent}%)</p>
+              <p className='text-xs text-ij-text-muted'>Score diagnostic</p>
+              <p className='text-xl font-bold text-ij-text'>{result.score}/5 ({result.score_percent}%)</p>
             </div>
           </div>
 
-          <p className='mt-3 rounded-lg bg-slate-800/60 px-3 py-2 text-sm text-slate-300'>{meta.message}</p>
+          <p className='mt-3 rounded-lg bg-ij-surface/60 px-3 py-2 text-sm text-ij-text'>{meta.message}</p>
 
           {result.strengths.length > 0 && (
             <div className='mt-4'>
-              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400'>Points forts</p>
+              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-ij-success'>Points forts</p>
               <ul className='space-y-1'>
                 {result.strengths.map((s, i) => (
-                  <li key={i} className='text-sm text-emerald-200'>✓ {s}</li>
+                  <li key={i} className='text-sm text-ij-success'>✓ {s}</li>
                 ))}
               </ul>
             </div>
@@ -557,10 +557,10 @@ function Stage4Results({
 
           {result.weaknesses_feedback.length > 0 && (
             <div className='mt-3'>
-              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-amber-400'>À améliorer</p>
+              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-ij-warning'>À améliorer</p>
               <ul className='space-y-1'>
                 {result.weaknesses_feedback.map((w, i) => (
-                  <li key={i} className='text-sm text-amber-200'>⚠️ {w}</li>
+                  <li key={i} className='text-sm text-ij-warning'>⚠️ {w}</li>
                 ))}
               </ul>
             </div>
@@ -568,28 +568,28 @@ function Stage4Results({
         </div>
 
         {/* Plan */}
-        <div className='rounded-2xl border border-blue-500/30 bg-slate-900 p-6 shadow-xl'>
-          <h2 className='mb-1 text-lg font-bold text-slate-50'>📋 Votre plan personnalisé</h2>
-          <p className='mb-4 text-sm text-slate-400'>
+        <div className='rounded-2xl border border-ij-accent/30 bg-ij-surface p-6 shadow-xl'>
+          <h2 className='mb-1 text-lg font-bold text-ij-text'>📋 Votre plan personnalisé</h2>
+          <p className='mb-4 text-sm text-ij-text-muted'>
             {result.plan.total_weeks} semaines de plan — examen 2027, date officielle à paraître
           </p>
 
           <div className='space-y-3'>
             {result.plan.phases.map((phase) => (
-              <div key={phase.phase_number} className='rounded-xl border border-slate-700 bg-slate-800/50 p-4'>
+              <div key={phase.phase_number} className='rounded-xl border border-ij-border bg-ij-surface/50 p-4'>
                 <div className='mb-2 flex items-center gap-2'>
-                  <span className='flex h-6 w-6 items-center justify-center rounded-full bg-cyan-800 text-xs font-bold text-cyan-200'>
+                  <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>
                     {phase.phase_number}
                   </span>
-                  <p className='font-semibold text-slate-100'>{phase.name}</p>
-                  <span className='ml-auto text-xs text-slate-400'>
+                  <p className='font-semibold text-ij-text'>{phase.name}</p>
+                  <span className='ml-auto text-xs text-ij-text-muted'>
                     {phase.duration_weeks > 0 ? `${phase.duration_weeks} sem.` : 'Adapté'}
                   </span>
                 </div>
                 <ul className='space-y-1'>
                   {phase.topics.map((t) => (
-                    <li key={t.id} className='flex items-start gap-2 text-xs text-slate-300'>
-                      <span className='mt-0.5 text-cyan-500'>•</span>
+                    <li key={t.id} className='flex items-start gap-2 text-xs text-ij-text'>
+                      <span className='mt-0.5 text-ij-accent'>•</span>
                       <span>
                         {t.name}
                         {t.items_per_week ? ` (${t.items_per_week}/semaine)` : ''}
@@ -600,30 +600,30 @@ function Stage4Results({
                     </li>
                   ))}
                 </ul>
-                <p className='mt-2 text-xs text-slate-400'>⏱ {phase.daily_time_minutes} min / jour</p>
+                <p className='mt-2 text-xs text-ij-text-muted'>⏱ {phase.daily_time_minutes} min / jour</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* CTA */}
-        <div className='rounded-2xl border border-slate-700 bg-slate-900 p-5'>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-wider text-slate-400'>Accès inclus</p>
-          <ul className='mb-4 space-y-1 text-sm text-slate-300'>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-5'>
+          <p className='mb-1 text-xs font-semibold uppercase tracking-wider text-ij-text-muted'>Accès inclus</p>
+          <ul className='mb-4 space-y-1 text-sm text-ij-text'>
             <li>✓ 7 jours d&apos;accès complet offerts à l&apos;inscription</li>
             <li>✓ Ensuite : 5 quiz/jour gratuits, illimités en Premium</li>
             <li>✓ Flashcards avec révisions programmées</li>
           </ul>
 
           <Button
-            className='w-full bg-cyan-600 hover:bg-cyan-700 text-base font-semibold'
+            className='w-full bg-ij-accent hover:bg-ij-accent text-base font-semibold'
             onClick={() => router.push('/account')}
           >
             🚀 Commencer mon plan →
           </Button>
           <Button
             variant='outline'
-            className='mt-2 w-full border-slate-700 text-slate-300'
+            className='mt-2 w-full border-ij-border text-ij-text'
             onClick={() => router.push('/dashboard/progression')}
           >
             Voir ma progression
@@ -642,38 +642,38 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
     <OnboardingScreenShell>
       <div className='w-full max-w-lg text-center'>
         <div className='mb-6 text-6xl'>🎓</div>
-        <h1 className='mb-3 text-3xl font-bold text-slate-50'>
+        <h1 className='mb-3 text-3xl font-bold text-ij-text'>
           Bienvenue sur ExamenOPJ
         </h1>
-        <p className='mb-2 text-lg text-slate-300'>
+        <p className='mb-2 text-lg text-ij-text'>
           Excellente décision ! Vous êtes au bon endroit pour préparer votre examen OPJ.
         </p>
-        <p className='mb-8 text-sm text-slate-400'>
-          En 2 minutes, créons <span className='font-semibold text-cyan-400'>VOTRE</span> plan d&apos;études personnalisé.
+        <p className='mb-8 text-sm text-ij-text-muted'>
+          En 2 minutes, créons <span className='font-semibold text-ij-accent'>VOTRE</span> plan d&apos;études personnalisé.
         </p>
 
         <div className='mx-auto mb-8 max-w-xs space-y-3'>
-          <div className='flex items-center gap-3 rounded-lg bg-slate-800/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-800 text-xs font-bold text-cyan-200'>1</span>
-            <p className='text-sm text-slate-300'>Votre situation actuelle</p>
+          <div className='flex items-center gap-3 rounded-lg bg-ij-surface/60 px-4 py-3 text-left'>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>1</span>
+            <p className='text-sm text-ij-text'>Votre situation actuelle</p>
           </div>
-          <div className='flex items-center gap-3 rounded-lg bg-slate-800/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-800 text-xs font-bold text-cyan-200'>2</span>
-            <p className='text-sm text-slate-300'>Vos forces et faiblesses</p>
+          <div className='flex items-center gap-3 rounded-lg bg-ij-surface/60 px-4 py-3 text-left'>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>2</span>
+            <p className='text-sm text-ij-text'>Vos forces et faiblesses</p>
           </div>
-          <div className='flex items-center gap-3 rounded-lg bg-slate-800/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-800 text-xs font-bold text-cyan-200'>3</span>
-            <p className='text-sm text-slate-300'>5 questions diagnostic</p>
+          <div className='flex items-center gap-3 rounded-lg bg-ij-surface/60 px-4 py-3 text-left'>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>3</span>
+            <p className='text-sm text-ij-text'>5 questions diagnostic</p>
           </div>
         </div>
 
         <Button
-          className='w-full max-w-xs bg-cyan-600 text-base font-semibold hover:bg-cyan-700'
+          className='w-full max-w-xs bg-ij-accent text-base font-semibold hover:bg-ij-accent'
           onClick={onStart}
         >
           C&apos;est parti ! →
         </Button>
-        <p className='mt-3 text-xs text-slate-400'>⏱ Durée estimée : 2 minutes</p>
+        <p className='mt-3 text-xs text-ij-text-muted'>⏱ Durée estimée : 2 minutes</p>
       </div>
     </OnboardingScreenShell>
   );
