@@ -5,12 +5,12 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { cn } from '@/utils/cn';
 
-export type InfractionsViewMode = 'tableau' | 'liste';
+export type InfractionsViewMode = 'tableau' | 'liste' | 'mot-pour-mot';
 
 const LS_KEY = 'infractions-view-mode';
 
 export function parseInfractionsVue(v: string | null): InfractionsViewMode | null {
-  if (v === 'tableau' || v === 'liste') return v;
+  if (v === 'tableau' || v === 'liste' || v === 'mot-pour-mot') return v;
   return null;
 }
 
@@ -71,13 +71,14 @@ export function ViewToggle({ className }: Props) {
 
   const items: { id: InfractionsViewMode; label: string; icon: string }[] = [
     { id: 'tableau', label: 'Tableau', icon: '⊞' },
+    { id: 'mot-pour-mot', label: 'Par cœur', icon: '♥' },
     { id: 'liste', label: 'Liste', icon: '☰' },
   ];
 
   return (
     <div
       className={cn(
-        'inline-flex rounded-full border border-ij-border bg-ij-surface p-1',
+        'grid w-full max-w-md grid-cols-3 rounded-full border border-ij-border bg-ij-surface p-1 sm:inline-flex sm:w-auto',
         className,
       )}
       role='tablist'
@@ -93,7 +94,7 @@ export function ViewToggle({ className }: Props) {
             aria-selected={active}
             onClick={() => setMode(id)}
             className={cn(
-              'inline-flex min-h-11 items-center rounded-full px-4 py-2 font-ij-sans text-sm font-semibold transition-colors duration-150',
+              'inline-flex min-h-11 items-center justify-center rounded-full px-3 py-2 font-ij-sans text-sm font-semibold transition-colors duration-150 sm:px-4',
               active ? 'bg-ij-accent text-ij-bg' : 'text-ij-text-subtle hover:text-ij-text',
             )}
           >

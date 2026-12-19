@@ -10,6 +10,7 @@ import { ContentReviewStrip } from '@/components/content/ContentReviewStrip';
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { InfractionDetailBubble } from '@/components/infractions/InfractionDetailBubble';
 import { getCardVariants, getGridContainerVariants } from '@/components/infractions/infractions-motion';
+import { InfractionsMotPourMot } from '@/components/infractions/InfractionsMotPourMot';
 import { InfractionsTable, PriorityBadge } from '@/components/infractions/InfractionsTable';
 import { useInfractionMaitrise } from '@/components/infractions/use-infraction-maitrise';
 import { type InfractionsViewMode, parseInfractionsVue, ViewToggle } from '@/components/infractions/ViewToggle';
@@ -650,6 +651,10 @@ function InfractionsViewBody({
   return (
     <>
       {vue === 'tableau' ? <InfractionsTable rows={filtered} onOpenInListe={openInListe} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} /> : null}
+
+      {vue === 'mot-pour-mot' ? (
+        <InfractionsMotPourMot rows={filtered} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} />
+      ) : null}
 
       {vue === 'liste' ? (
         <InfractionsListView
