@@ -13,12 +13,20 @@ import { EnqueteSujet } from '@/components/enquetes/EnqueteSujet';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { getEnqueteDocRender } from '@/data/enquete-content';
-import type { EnqueteDocument, EnqueteMeta } from '@/data/enquetes-types';
+import type { EnqueteComplete } from '@/data/enquetes-premium-a';
+import type { EnqueteDocRender, EnqueteDocument, EnqueteMeta } from '@/data/enquetes-types';
 import { cn } from '@/utils/cn';
 
 type Props = {
   enquete: EnqueteMeta;
+  /**
+   * Rendus des documents, calculés côté serveur et transmis uniquement si
+   * l’accès est autorisé (Alpha gratuit ou Premium). Aucune donnée
+   * d’enquête n’est importée dans ce composant client.
+   */
+  docRenders?: Record<string, EnqueteDocRender | null>;
+  /** Enquête complète Premium, transmise par le serveur si accès autorisé. */
+  complete?: EnqueteComplete | null;
 };
 
 function CadrePill({ cadre }: { cadre: string }) {
@@ -46,8 +54,12 @@ function CadrePill({ cadre }: { cadre: string }) {
   );
 }
 
-function renderDoc(enquete: EnqueteMeta, doc: EnqueteDocument) {
-  const data = getEnqueteDocRender(enquete.id, doc.id);
+function renderDoc(
+  enquete: EnqueteMeta,
+  doc: EnqueteDocument,
+  docRenders: Record<string, EnqueteDocRender | null>,
+) {
+  const data = docRenders[doc.id] ?? null;
   if (!data) {
     return (
       <p className='rounded-lg border border-ij-warning/30 bg-ij-warning/10 p-4 text-sm text-ij-warning'>
@@ -71,7 +83,7 @@ function renderDoc(enquete: EnqueteMeta, doc: EnqueteDocument) {
   }
 }
 
-export function EnqueteDetailClient({ enquete }: Props) {
+export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null }: Props) {
   const isPedago = enquete.contenuMode === 'pedago';
   const [tab, setTab] = useState(enquete.documents[0]?.id ?? '');
   const [alphaView, setAlphaView] = useState<'formation' | 'planches'>('formation');
@@ -112,7 +124,7 @@ export function EnqueteDetailClient({ enquete }: Props) {
 
       {enquete.documents.map((doc) => (
         <TabsContent key={doc.id} value={doc.id} className='mt-0 outline-none'>
-          {renderDoc(enquete, doc)}
+          {renderDoc(enquete, doc, docRenders)}
         </TabsContent>
       ))}
     </Tabs>
@@ -153,7 +165,7 @@ export function EnqueteDetailClient({ enquete }: Props) {
             </div>
           </header>
 
-          <EnquetePedagoPanel enquete={enquete} />
+          <EnquetePedagoPanel enquete={enquete} complete={complete} />
       </InteriorPageShell>
     );
   }

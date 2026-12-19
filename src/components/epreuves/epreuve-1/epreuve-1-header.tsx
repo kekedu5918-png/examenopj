@@ -1,9 +1,7 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { BarChart3, FileText, Timer } from 'lucide-react';
 
+import { MotionDiv, MotionH1, MotionHeader, MotionNav, MotionP, MotionSpan } from '@/components/epreuves/epreuve-interactive';
 import { EpreuveTabs } from '@/components/epreuves/EpreuveTabs';
 import { LANDING_EASE } from '@/components/home/motion';
 
@@ -24,13 +22,13 @@ const item = {
 
 export function Epreuve1Header() {
   return (
-    <motion.header
+    <MotionHeader
       className='mx-auto max-w-5xl px-6 py-16'
       variants={container}
       initial='hidden'
       animate='visible'
     >
-      <motion.nav variants={item} className='mb-8 text-sm text-ij-text-muted' aria-label='Fil d&apos;Ariane'>
+      <MotionNav variants={item} className='mb-8 text-sm text-ij-text-muted' aria-label='Fil d&apos;Ariane'>
         <Link href='/' className='transition-colors hover:text-ij-text'>
           Accueil
         </Link>
@@ -46,28 +44,28 @@ export function Epreuve1Header() {
         <span className='text-ij-text-muted' aria-current='page'>
           Épreuve 1
         </span>
-      </motion.nav>
+      </MotionNav>
 
-      <motion.span
+      <MotionSpan
         variants={item}
         className='mb-4 inline-block rounded-full border border-ij-danger/20 bg-ij-danger/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-ij-danger'
       >
         ÉPREUVE 1
-      </motion.span>
+      </MotionSpan>
 
-      <motion.h1 variants={item} className='font-display text-5xl font-bold text-ij-text md:text-6xl'>
+      <MotionH1 variants={item} className='font-display text-5xl font-bold text-ij-text md:text-6xl'>
         DPG / DPS
-      </motion.h1>
+      </MotionH1>
 
-      <motion.p variants={item} className='mt-3 text-xl text-ij-text-muted'>
+      <MotionP variants={item} className='mt-3 text-xl text-ij-text-muted'>
         Droit Pénal Général & Droit Pénal Spécial
-      </motion.p>
+      </MotionP>
 
-      <motion.div variants={item} className='mt-8'>
+      <MotionDiv variants={item} className='mt-8'>
         <EpreuveTabs active='1' />
-      </motion.div>
+      </MotionDiv>
 
-      <motion.div variants={item} className='mt-8 flex flex-wrap gap-3'>
+      <MotionDiv variants={item} className='mt-8 flex flex-wrap gap-3'>
         <span className='inline-flex items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'>
           <Timer className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           3 heures
@@ -80,7 +78,7 @@ export function Epreuve1Header() {
           <FileText className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Note sur 20
         </span>
-      </motion.div>
-    </motion.header>
+      </MotionDiv>
+    </MotionHeader>
   );
 }

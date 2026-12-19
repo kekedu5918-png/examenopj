@@ -1,13 +1,24 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 
-import { DossierPiecesAccordion } from '@/components/dossier/DossierPiecesAccordion';
+import { ModelePVOfficielLayout } from '@/components/modeles-pv/ModelePVOfficielLayout';
 import { PVMe1DocumentShell } from '@/components/pv/pv-me1-document-shell';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/components/ui/use-toast';
-import { SUJETS_RAPPORT_SYNTHESE } from '@/data/sujets-rapport-synthese';
+import type { SujetRapportSynthese } from '@/data/sujets-rapport-synthese';
+import type { ModelePV } from '@/types/pv';
+
+/** Sujet servi par l'API Premium, pièces déjà converties en modèles côté serveur. */
+type SujetRapportAvecPieces = SujetRapportSynthese & { piecesModeles: ModelePV[] };
 
 const colClass =
   'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
@@ -19,12 +30,73 @@ function formatElapsed(totalSec: number): string {
   return [h, m, s].map((n) => String(n).padStart(2, '0')).join(':');
 }
 
+/**
+ * Sujets et pièces sont Premium : ils ne sont plus importés dans le bundle
+ * client, mais récupérés après vérification serveur
+ * (`GET /api/premium/rapport-synthese`, 403 sans droit).
+ */
 export function RapportSyntheseAtelierClient() {
+  const [sujets, setSujets] = useState<SujetRapportAvecPieces[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const r = await fetch('/api/premium/rapport-synthese', { cache: 'no-store' });
+        if (!r.ok) {
+          if (!cancelled) {
+            setLoadError(
+              r.status === 403
+                ? 'Cet atelier est réservé aux abonnés Premium.'
+                : 'Chargement de l’atelier impossible. Réessayez.',
+            );
+          }
+          return;
+        }
+        const j = (await r.json()) as { sujets: SujetRapportAvecPieces[] };
+        if (!cancelled) setSujets(j.sujets);
+      } catch {
+        if (!cancelled) setLoadError('Chargement de l’atelier impossible. Réessayez.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (loadError) {
+    return (
+      <div className='rounded-2xl border border-ij-border bg-ij-surface p-8 text-center'>
+        <p className='text-sm font-medium text-ij-text'>{loadError}</p>
+        <Link
+          href='/pricing'
+          className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-ij-accent to-ij-primary px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
+        >
+          Passer Premium
+        </Link>
+      </div>
+    );
+  }
+
+  if (!sujets || sujets.length === 0) {
+    return (
+      <div
+        className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface'
+        aria-label='Chargement de l’atelier rapport de synthèse'
+      />
+    );
+  }
+
+  return <RapportSyntheseAtelierInner sujets={sujets} />;
+}
+
+function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPieces[] }) {
   const { toast } = useToast();
-  const [sujetId, setSujetId] = useState(SUJETS_RAPPORT_SYNTHESE[0]!.id);
+  const [sujetId, setSujetId] = useState(sujets[0]!.id);
   const sujet = useMemo(
-    () => SUJETS_RAPPORT_SYNTHESE.find((s) => s.id === sujetId) ?? SUJETS_RAPPORT_SYNTHESE[0]!,
-    [sujetId],
+    () => sujets.find((s) => s.id === sujetId) ?? sujets[0]!,
+    [sujetId, sujets],
   );
 
   const [chrono, setChrono] = useState(0);
@@ -133,7 +205,7 @@ export function RapportSyntheseAtelierClient() {
             }}
             className='mt-2 w-full rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'
           >
-            {SUJETS_RAPPORT_SYNTHESE.map((s) => (
+            {sujets.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.titre}
               </option>
@@ -166,7 +238,29 @@ export function RapportSyntheseAtelierClient() {
             <TabsTrigger value='correction'>Correction</TabsTrigger>
           </TabsList>
           <TabsContent value='dossier' className='mt-0'>
-            <DossierPiecesAccordion pieces={sujet.pieces} />
+            <Accordion type='multiple' className='w-full space-y-2'>
+              {sujet.pieces.map((piece, i) => {
+                const modele = sujet.piecesModeles[i];
+                if (!modele) return null;
+                return (
+                  <AccordionItem
+                    key={`${piece.numero}-${i}`}
+                    value={`piece-${i}`}
+                    className='rounded-xl border border-ij-border bg-ij-surface px-3'
+                  >
+                    <AccordionTrigger className='py-3 text-left text-sm font-semibold text-ij-text hover:no-underline'>
+                      <span>
+                        {piece.numero} —{' '}
+                        <span className='font-normal text-ij-text-muted'>{piece.type}</span>
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className='border-t border-ij-border pb-4 pt-4'>
+                      <ModelePVOfficielLayout modele={modele} />
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
           </TabsContent>
           <TabsContent value='rediger' className='mt-0'>
             <div className='mb-3 flex flex-wrap gap-2 print:hidden'>

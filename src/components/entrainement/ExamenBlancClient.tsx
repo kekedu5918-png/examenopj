@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Eye, EyeOff, Pause, Play, RotateCcw, Timer } from 'lucide-react';
 
 import { GlassCard } from '@/components/ui/GlassCard';
-import { EXAMEN_BLANC_SUJETS, type ExamenBlancSujet } from '@/data/examen-blanc';
+import type { ExamenBlancSujet } from '@/data/examen-blanc';
 import { cn } from '@/utils/cn';
 
 function formatClock(totalSeconds: number): string {
@@ -202,14 +202,19 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujet }) {
   );
 }
 
-export function ExamenBlancClient() {
-  const [activeId, setActiveId] = useState(EXAMEN_BLANC_SUJETS[0]?.id ?? '');
-  const active = EXAMEN_BLANC_SUJETS.find((s) => s.id === activeId) ?? EXAMEN_BLANC_SUJETS[0];
+type Props = {
+  /** Sujets transmis par le serveur uniquement si l’accès Premium est autorisé. */
+  sujets: ExamenBlancSujet[];
+};
+
+export function ExamenBlancClient({ sujets }: Props) {
+  const [activeId, setActiveId] = useState(sujets[0]?.id ?? '');
+  const active = sujets.find((s) => s.id === activeId) ?? sujets[0];
 
   return (
     <div className='space-y-6'>
       <div className='grid gap-2 sm:grid-cols-3' role='tablist' aria-label='Choisir une épreuve'>
-        {EXAMEN_BLANC_SUJETS.map((s) => (
+        {sujets.map((s) => (
           <button
             key={s.id}
             type='button'

@@ -1,8 +1,5 @@
-'use client';
-
 import { Fragment, type ReactNode } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import {
   AlertCircle,
   AlertTriangle,
@@ -16,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 
+import { MotionSection } from '@/components/epreuves/epreuve-interactive';
 import { LANDING_EASE } from '@/components/home/motion';
 import { CopyBox } from '@/components/ui/CopyBox';
 import { GlassCard } from '@/components/ui/GlassCard';
@@ -550,7 +548,7 @@ export function Epreuve3Sections() {
     <div className='mx-auto max-w-4xl space-y-12 px-6 pb-24'>
       <SectionAccordion allowMultiple items={items} />
 
-      <motion.section
+      <MotionSection
         id='navigation'
         className='scroll-mt-28 pb-8'
         initial={{ opacity: 0, y: 22 }}
@@ -575,7 +573,7 @@ export function Epreuve3Sections() {
             <p className='mt-2 text-sm text-ij-text-muted'>PV, articulation, synthèse</p>
           </Link>
         </div>
-      </motion.section>
+      </MotionSection>
     </div>
   );
 }

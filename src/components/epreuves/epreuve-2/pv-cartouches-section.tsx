@@ -1,9 +1,6 @@
-'use client';
-
-import { type ReactNode,useState } from 'react';
+import type { ReactNode } from 'react';
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 import {
   PVAnnexes,
@@ -23,6 +20,7 @@ import {
   PanelInterpellations,
   PanelPvTechniques,
 } from './pv-cartouches-panels-extra';
+import { PVCartouchesTabs } from './pv-cartouches-tabs';
 
 const TAB_OPTIONS = [
   { value: 'saisines', label: 'Saisines' },
@@ -39,9 +37,6 @@ const TAB_OPTIONS = [
 
 export type PVTabValue = (typeof TAB_OPTIONS)[number]['value'];
 
-const tabTriggerClass =
-  'shrink-0 rounded-lg px-2.5 py-2 text-[11px] leading-tight data-[state=active]:bg-ij-accent data-[state=active]:text-ij-text data-[state=inactive]:text-ij-text-muted sm:px-3 sm:text-xs md:text-sm';
-
 function AccBlock({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <AccordionItem value={id} className='border-ij-border px-1'>
@@ -53,44 +48,18 @@ function AccBlock({ id, title, children }: { id: string; title: string; children
 
 type PVCartouchesSectionProps = { lockCategory?: PVTabValue };
 
+/**
+ * Cartouches de PV (Premium) : contenu rendu côté serveur, transmis en
+ * panneaux `ReactNode` à la coquille cliente `PVCartouchesTabs`. Le texte des
+ * cartouches n'apparaît donc pas dans les bundles JS publics.
+ */
 export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps = {}) {
-  const [tab, setTab] = useState<string>(lockCategory ?? 'saisines');
-  const active = lockCategory ?? tab;
-  const showNav = !lockCategory;
-
   return (
-    <Tabs value={active} onValueChange={showNav ? setTab : () => {}} className='w-full'>
-      {showNav ? (
-        <div className='mb-4 md:hidden'>
-          <label htmlFor='epreuve2-pv-category' className='mb-2 block text-xs font-medium text-ij-text-muted'>
-            Catégorie de PV
-          </label>
-          <select
-            id='epreuve2-pv-category'
-            value={tab}
-            onChange={(e) => setTab(e.target.value)}
-            className='w-full rounded-xl border border-ij-border bg-ij-surface px-3 py-3 text-sm text-ij-text shadow-inner focus:border-ij-accent/50 focus:outline-none focus:ring-2 focus:ring-ij-accent/30'
-          >
-            {TAB_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value} className='bg-ij-surface'>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : null}
-
-      {showNav ? (
-        <TabsList className='mb-6 hidden h-auto w-full min-w-0 flex-wrap justify-start gap-1 rounded-xl border border-ij-border bg-ij-surface p-1.5 md:flex'>
-          {TAB_OPTIONS.map((o) => (
-            <TabsTrigger key={o.value} value={o.value} className={tabTriggerClass}>
-              {o.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      ) : null}
-
-      <TabsContent value='saisines' className='mt-0 focus-visible:outline-none'>
+    <PVCartouchesTabs
+      options={TAB_OPTIONS}
+      lockCategory={lockCategory}
+      panels={{
+        saisines: (
         <Accordion type='single' collapsible className='w-full'>
           <AccBlock
             id='pv-1'
@@ -125,9 +94,9 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
             </PVCard>
           </AccBlock>
         </Accordion>
-      </TabsContent>
+        ),
 
-      <TabsContent value='gav' className='mt-0 focus-visible:outline-none'>
+        gav: (
         <Accordion type='single' collapsible className='w-full'>
           <AccBlock id='pv-3' title='Notification de placement en GAV — Majeur'>
             <PVCard titre='Notification de placement en GAV — Majeur'>
@@ -319,9 +288,9 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
             </PVCard>
           </AccBlock>
         </Accordion>
-      </TabsContent>
+        ),
 
-      <TabsContent value='prolongation' className='mt-0 focus-visible:outline-none'>
+        prolongation: (
         <Accordion type='single' collapsible className='w-full'>
           <AccBlock id='pv-10' title='Notification de prolongation de GAV — Majeur'>
             <PVCard titre='Notification de prolongation de GAV (Majeur)'>
@@ -457,35 +426,36 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
             </PVCard>
           </AccBlock>
         </Accordion>
-      </TabsContent>
+        ),
 
-      <TabsContent value='avis' className='mt-0 focus-visible:outline-none'>
+        avis: (
         <PanelAvisObligatoires />
-      </TabsContent>
+        ),
 
-      <TabsContent value='interpellations' className='mt-0 focus-visible:outline-none'>
+        interpellations: (
         <PanelInterpellations />
-      </TabsContent>
+        ),
 
-      <TabsContent value='constatations' className='mt-0 focus-visible:outline-none'>
+        constatations: (
         <PanelConstatationsTransport />
-      </TabsContent>
+        ),
 
-      <TabsContent value='fouilles' className='mt-0 focus-visible:outline-none'>
+        fouilles: (
         <PanelFouillesPerquisitions />
-      </TabsContent>
+        ),
 
-      <TabsContent value='auditions' className='mt-0 focus-visible:outline-none'>
+        auditions: (
         <PanelAuditionsConfrontations />
-      </TabsContent>
+        ),
 
-      <TabsContent value='techniques' className='mt-0 focus-visible:outline-none'>
+        techniques: (
         <PanelPvTechniques />
-      </TabsContent>
+        ),
 
-      <TabsContent value='divers' className='mt-0 focus-visible:outline-none'>
+        divers: (
         <PanelDiversCloture />
-      </TabsContent>
-    </Tabs>
+        ),
+      }}
+    />
   );
 }

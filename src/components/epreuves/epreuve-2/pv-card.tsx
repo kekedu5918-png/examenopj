@@ -1,5 +1,3 @@
-'use client';
-
 import type { ReactNode } from 'react';
 
 import type { CartoucheBlock } from '@/data/cartouches-data';

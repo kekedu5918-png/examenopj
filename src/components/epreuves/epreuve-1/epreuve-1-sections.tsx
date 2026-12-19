@@ -1,14 +1,11 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { AlertTriangle, Check, XCircle } from 'lucide-react';
 
 import { BaremeBars } from '@/components/epreuves/epreuve-1/bareme-bars';
 import { EPREUVE1_PHRASES } from '@/components/epreuves/epreuve-1/phrases-data';
+import { MotionDiv, MotionSpan, ScrollToButton } from '@/components/epreuves/epreuve-interactive';
 import { LANDING_EASE } from '@/components/home/motion';
 import { MethodoRappel } from '@/components/methodo/MethodoRappel';
-import { Button } from '@/components/ui/button';
 import { CopyBox } from '@/components/ui/CopyBox';
 import { GlassCard } from '@/components/ui/GlassCard';
 import type { SectionAccordionItem } from '@/components/ui/section-accordion';
@@ -98,10 +95,6 @@ function IrresponsabiliteCausesPanel() {
 }
 
 export function Epreuve1Sections() {
-  const scrollToStructure = () => {
-    document.getElementById('epreuve1-structure-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   const methodologyBlock = (
     <div className='relative'>
       <div
@@ -275,14 +268,12 @@ export function Epreuve1Sections() {
             <p className='mt-3 text-sm text-ij-text-muted'>
               Assembler le tout en suivant la structure du devoir (voir section suivante)
             </p>
-            <Button
-              type='button'
-              variant='outline'
+            <ScrollToButton
+              targetId='epreuve1-structure-anchor'
               className='mt-6 border-ij-accent/30 text-ij-accent hover:bg-ij-accent/10'
-              onClick={scrollToStructure}
             >
               ↓ Voir la structure complète
-            </Button>
+            </ScrollToButton>
           </GlassCard>
         </div>
       </div>
@@ -402,7 +393,7 @@ export function Epreuve1Sections() {
         </div>
       </div>
 
-      <motion.div
+      <MotionDiv
         className='mx-auto max-w-3xl rounded-3xl border border-ij-accent/20 bg-gradient-to-r from-ij-accent-soft/10 to-ij-accent-soft/5 p-10 text-center shadow-[0_0_80px_-20px_rgba(18,26,43,0.10)] md:p-12'
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -412,7 +403,7 @@ export function Epreuve1Sections() {
         <p className='font-display text-6xl font-bold tracking-[0.2em] text-ij-accent md:text-8xl'>PRQC</p>
         <div className='mt-10 flex flex-wrap items-center justify-center gap-2 text-sm md:gap-3'>
           {(['Prévu', 'Réprimé', 'Qualification', 'Classification'] as const).map((word, i) => (
-            <motion.span
+            <MotionSpan
               key={word}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -422,10 +413,10 @@ export function Epreuve1Sections() {
             >
               {i > 0 ? <span className='text-ij-accent'>→</span> : null}
               <span className='rounded-lg bg-ij-surface px-4 py-2 font-medium text-ij-text'>{word}</span>
-            </motion.span>
+            </MotionSpan>
           ))}
         </div>
-      </motion.div>
+      </MotionDiv>
     </div>
   );
 

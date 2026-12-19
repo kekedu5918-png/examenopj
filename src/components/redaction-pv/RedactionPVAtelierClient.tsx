@@ -9,11 +9,9 @@ import { ModelePVOfficielLayout } from '@/components/modeles-pv/ModelePVOfficiel
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useToast } from '@/components/ui/use-toast';
-import { getModelePVBySlug, MODELES_PV } from '@/data/modeles-pv';
 import type { SujetRedactionPV } from '@/data/sujets-redaction-pv';
-import { SUJETS_REDACTION_PV } from '@/data/sujets-redaction-pv';
 import { PV_CATEGORIE_META, PV_CATEGORIES_ORDER } from '@/lib/pv-categories';
-import type { PVCategorie } from '@/types/pv';
+import type { ModelePV, PVCategorie } from '@/types/pv';
 import { cn } from '@/utils/cn';
 
 type CorrectionPVResult = {
@@ -126,21 +124,100 @@ function StatutIcon({ statut }: { statut: CorrectionPVResult['elements'][0]['sta
   return <span aria-hidden>⚠️</span>;
 }
 
-type Props = { initialSujetId?: string };
+type Props = { initialSujetId?: string; initialModeleSlug?: string };
+
+type AtelierPVData = { sujets: SujetRedactionPV[]; modeles: ModelePV[] };
+
+/**
+ * Sujets et modèles sont Premium : ils ne sont plus importés dans le bundle
+ * client, mais récupérés après vérification serveur
+ * (`GET /api/premium/atelier-pv`, 403 sans droit).
+ */
+export function RedactionPVAtelierClient({ initialSujetId, initialModeleSlug }: Props) {
+  const [data, setData] = useState<AtelierPVData | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const r = await fetch('/api/premium/atelier-pv', { cache: 'no-store' });
+        if (!r.ok) {
+          if (!cancelled) {
+            setLoadError(
+              r.status === 403
+                ? 'Cet atelier est réservé aux abonnés Premium.'
+                : 'Chargement de l’atelier impossible. Réessayez.',
+            );
+          }
+          return;
+        }
+        const j = (await r.json()) as AtelierPVData;
+        if (!cancelled) setData(j);
+      } catch {
+        if (!cancelled) setLoadError('Chargement de l’atelier impossible. Réessayez.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (loadError) {
+    return (
+      <div className='rounded-2xl border border-ij-border bg-ij-surface p-8 text-center'>
+        <p className='text-sm font-medium text-ij-text'>{loadError}</p>
+        <Link
+          href='/pricing'
+          className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-ij-accent to-ij-primary px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
+        >
+          Passer Premium
+        </Link>
+      </div>
+    );
+  }
+
+  if (!data || data.sujets.length === 0) {
+    return (
+      <div
+        className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface'
+        aria-label='Chargement de l’atelier rédaction PV'
+      />
+    );
+  }
+
+  return (
+    <RedactionPVAtelierInner
+      sujets={data.sujets}
+      modeles={data.modeles}
+      initialSujetId={initialSujetId}
+      initialModeleSlug={initialModeleSlug}
+    />
+  );
+}
 
 const MSG_CORRECTION_INDISPONIBLE = 'La correction est temporairement indisponible. Réessayez.';
 
-export function RedactionPVAtelierClient({ initialSujetId }: Props) {
+function RedactionPVAtelierInner({
+  sujets,
+  modeles,
+  initialSujetId,
+  initialModeleSlug,
+}: Props & AtelierPVData) {
   const { toast } = useToast();
   const categories = useMemo(() => {
-    const set = new Set(SUJETS_REDACTION_PV.map((s) => s.categorie));
+    const set = new Set(sujets.map((s) => s.categorie));
     return PV_CATEGORIES_ORDER.filter((c) => set.has(c));
-  }, []);
+  }, [sujets]);
 
+  // Résolution ?sujet= / ?modele= après chargement (anciennement côté page,
+  // qui importait les sujets Premium dans le rendu serveur).
   const validInitial =
-    initialSujetId && SUJETS_REDACTION_PV.some((s) => s.id === initialSujetId)
+    initialSujetId && sujets.some((s) => s.id === initialSujetId)
       ? initialSujetId
-      : SUJETS_REDACTION_PV[0]!.id;
+      : (initialModeleSlug
+          ? sujets.find((s) => s.modeleReference === initialModeleSlug)?.id
+          : undefined) ?? sujets[0]!.id;
 
   const [sidebarTab, setSidebarTab] = useState<'sujets' | 'historique'>('sujets');
   const [filterDiff, setFilterDiff] = useState<'all' | SujetRedactionPV['difficulte']>('all');
@@ -148,17 +225,17 @@ export function RedactionPVAtelierClient({ initialSujetId }: Props) {
   const [sujetId, setSujetId] = useState(validInitial);
 
   const sujet = useMemo(
-    () => SUJETS_REDACTION_PV.find((s) => s.id === sujetId) ?? SUJETS_REDACTION_PV[0]!,
-    [sujetId],
+    () => sujets.find((s) => s.id === sujetId) ?? sujets[0]!,
+    [sujetId, sujets],
   );
 
   const filteredSujets = useMemo(() => {
-    return SUJETS_REDACTION_PV.filter((s) => {
+    return sujets.filter((s) => {
       if (filterDiff !== 'all' && s.difficulte !== filterDiff) return false;
       if (filterCat !== 'all' && s.categorie !== filterCat) return false;
       return true;
     });
-  }, [filterDiff, filterCat]);
+  }, [filterDiff, filterCat, sujets]);
 
   const [texte, setTexte] = useState('');
   const [hydrated, setHydrated] = useState(false);
@@ -238,7 +315,9 @@ export function RedactionPVAtelierClient({ initialSujetId }: Props) {
   }, [hydrated, sujet.id, texte]);
 
   const mots = countWords(texte);
-  const modeleRef = sujet.modeleReference ? getModelePVBySlug(sujet.modeleReference) : undefined;
+  const modeleRef = sujet.modeleReference
+    ? modeles.find((m) => m.id === sujet.modeleReference)
+    : undefined;
 
   const saveDraftNow = useCallback(() => {
     try {
@@ -435,7 +514,7 @@ export function RedactionPVAtelierClient({ initialSujetId }: Props) {
               <p className='text-xs text-ij-text-muted'>Aucune correction enregistrée pour l’instant.</p>
             ) : (
               [...history].reverse().map((h, i) => {
-                const titre = SUJETS_REDACTION_PV.find((s) => s.id === h.sujetId)?.titre ?? h.sujetId;
+                const titre = sujets.find((s) => s.id === h.sujetId)?.titre ?? h.sujetId;
                 const d = new Date(h.date);
                 return (
                   <button
@@ -831,8 +910,8 @@ export function RedactionPVAtelierClient({ initialSujetId }: Props) {
                 type='button'
                 variant='outline'
                 onClick={() => {
-                  const others = SUJETS_REDACTION_PV.filter((s) => s.id !== sujet.id);
-                  const pick = others[Math.floor(Math.random() * others.length)] ?? SUJETS_REDACTION_PV[0]!;
+                  const others = sujets.filter((s) => s.id !== sujet.id);
+                  const pick = others[Math.floor(Math.random() * others.length)] ?? sujets[0]!;
                   setSujetId(pick.id);
                 }}
               >
@@ -905,7 +984,7 @@ export function RedactionPVAtelierClient({ initialSujetId }: Props) {
           </SheetHeader>
           {!aidePvSlug ? (
             <ul className='mt-6 space-y-2 pb-6'>
-              {MODELES_PV.map((m) => (
+              {modeles.map((m) => (
                 <li key={m.id}>
                   <button
                     type='button'
@@ -926,7 +1005,7 @@ export function RedactionPVAtelierClient({ initialSujetId }: Props) {
                   ← Liste des modèles
                 </Button>
                 {(() => {
-                  const m = getModelePVBySlug(aidePvSlug);
+                  const m = modeles.find((modele) => modele.id === aidePvSlug);
                   return m ? (
                     <div className='mt-6'>
                       <ModelePVOfficielLayout modele={m} />

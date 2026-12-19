@@ -7,6 +7,13 @@ import { PVRenderer } from '@/components/pv/PVRenderer';
 import type { ModelePV } from '@/types/pv';
 import { cn } from '@/utils/cn';
 
+/**
+ * ATTENTION Premium : le flou visuel ne protège rien si le parent passe le
+ * modèle complet en prop à un non-premium (contenu présent dans le RSC /
+ * bundle). Composant actuellement importé nulle part ; avant tout usage,
+ * ne passer `modele` qu'après vérification `hasPremiumAccess` côté serveur,
+ * ou servir le modèle via une route API protégée.
+ */
 type Props = {
   modele: ModelePV;
   userHasPremium: boolean;

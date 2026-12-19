@@ -1,7 +1,5 @@
-'use client';
 
-import { motion } from 'framer-motion';
-
+import { MotionDiv } from '@/components/epreuves/epreuve-interactive';
 import { LANDING_EASE } from '@/components/home/motion';
 
 const ease = [...LANDING_EASE] as [number, number, number, number];
@@ -18,7 +16,7 @@ export function BaremeBars() {
     <div className='space-y-3'>
       {items.map((item, i) => (
         <div key={item.label} className='relative h-12 overflow-hidden rounded-lg bg-ij-surface'>
-          <motion.div
+          <MotionDiv
             className={`absolute inset-y-0 left-0 rounded-lg ${item.barClass}`}
             initial={{ width: '0%' }}
             whileInView={{ width: `${item.widthPct}%` }}

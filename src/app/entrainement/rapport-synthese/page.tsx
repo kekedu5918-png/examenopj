@@ -33,7 +33,9 @@ export default async function RapportSynthesePage() {
         className='mb-8'
       />
 
-      <RapportSyntheseModesSection />
+      {/* Méthode + modèle officiel (PDF, formules) : Premium uniquement.
+          Pour les non-premium, seule la promesse et le CTA ci-dessous. */}
+      {ok ? <RapportSyntheseModesSection /> : null}
 
       {!ok ? (
         <div

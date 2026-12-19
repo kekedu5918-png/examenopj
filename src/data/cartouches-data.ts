@@ -1,3 +1,5 @@
+import 'server-only';
+
 /**
  * Données structurées — cartouches Épreuve 2 (réf. document officiel ADP/SDREF/DCE).
  * Rendu via PVCartoucheFromDef (pv-card.tsx).

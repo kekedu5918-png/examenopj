@@ -3,14 +3,17 @@ import Link from 'next/link';
 import { EnqueteCompletePanel } from '@/components/enquetes/EnqueteCompletePanel';
 import { MethodoRappel } from '@/components/methodo/MethodoRappel';
 import { GlassCard } from '@/components/ui/GlassCard';
-import { getEnqueteComplete } from '@/data/enquetes-premium';
+import type { EnqueteComplete } from '@/data/enquetes-premium-a';
 import type { EnqueteMeta } from '@/data/enquetes-types';
 
-type Props = { enquete: EnqueteMeta };
+type Props = {
+  enquete: EnqueteMeta;
+  /** Enquête complète, calculée côté serveur et transmise si accès autorisé. */
+  complete?: EnqueteComplete | null;
+};
 
-export function EnquetePedagoPanel({ enquete }: Props) {
+export function EnquetePedagoPanel({ enquete, complete = null }: Props) {
   const refQ = encodeURIComponent(enquete.id);
-  const complete = getEnqueteComplete(enquete.id);
 
   if (complete) {
     return <EnqueteCompletePanel enquete={enquete} complete={complete} />;

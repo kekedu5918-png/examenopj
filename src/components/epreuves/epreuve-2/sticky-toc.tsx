@@ -4,14 +4,11 @@ import { useEffect, useState } from 'react';
 
 import { cn } from '@/utils/cn';
 
-const links = [
-  { id: 'articulation', label: 'Articulation de procédure' },
-  { id: 'cartouches', label: 'Cartouches de PV' },
-  { id: 'synthese', label: 'Rapport de synthèse' },
-] as const;
+type StickyTocLink = { id: string; label: string };
 
-export function Epreuve2StickyToc() {
-  const [active, setActive] = useState<string>(links[0].id);
+/** Sommaire interactif : libellés fournis par le serveur, aucun contenu en dur. */
+export function Epreuve2StickyToc({ links }: { links: readonly StickyTocLink[] }) {
+  const [active, setActive] = useState<string>(links[0]?.id ?? '');
 
   useEffect(() => {
     const els = links.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
@@ -29,7 +26,7 @@ export function Epreuve2StickyToc() {
 
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [links]);
 
   function scrollTo(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

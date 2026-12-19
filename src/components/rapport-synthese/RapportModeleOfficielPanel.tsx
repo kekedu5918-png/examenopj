@@ -1,6 +1,12 @@
 'use client';
 
 /**
+ * ATTENTION Premium : ce panneau contient le modèle officiel en dur dans un
+ * composant client. Il n'est importé nulle part actuellement (donc absent du
+ * bundle public) ; ne le rendre que derrière `hasPremiumAccess`, sinon le
+ * modèle part dans le bundle JS public. Idéalement, servir ce contenu via
+ * une route API protégée comme les ateliers.
+ *
  * Structure type rapport de synthèse OPJ — // TODO: caler mot pour mot sur B7_02_RAPP_SYNT_1024.pdf (affaire VERT/VILLA)
  * lorsque le PDF officiel est intégré au dépôt sous le nom attendu.
  */

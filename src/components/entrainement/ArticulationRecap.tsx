@@ -7,7 +7,7 @@ import { evaluerCartouchesParRessource } from '@/components/entrainement/articul
 import type { CartoucheData } from '@/components/entrainement/articulation-types';
 import { ArticulationChecklist } from '@/components/entrainement/ArticulationChecklist';
 import { CartoucheValidee } from '@/components/entrainement/CartoucheValidee';
-import { getArticulationReferenceModel } from '@/data/articulation-reference-models';
+import type { ArticulationReferenceModel } from '@/data/articulation-reference-models';
 
 type Props = {
   numeroProcedure?: string;
@@ -15,6 +15,7 @@ type Props = {
   cartouches: CartoucheData[];
   onRecommencer: () => void;
   referenceEnqueteId?: string;
+  referenceModel?: ArticulationReferenceModel | null;
 };
 
 export function ArticulationRecap({
@@ -22,11 +23,11 @@ export function ArticulationRecap({
   titreArticulation,
   cartouches,
   onRecommencer,
-  referenceEnqueteId,
+  referenceModel,
 }: Props) {
   const valides = cartouches.filter((c) => c.valide);
 
-  const modele = useMemo(() => getArticulationReferenceModel(referenceEnqueteId), [referenceEnqueteId]);
+  const modele = referenceModel ?? null;
 
   const evalRef = useMemo(() => {
     if (!modele) return null;

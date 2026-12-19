@@ -1,3 +1,9 @@
+import 'server-only';
+
+/**
+ * Phrases types épreuve 1 (Premium) : importé uniquement par des composants
+ * serveur, jamais par un composant client (fuite dans les bundles publics).
+ */
 export type Epreuve1Phrase = {
   badge: string;
   badgeClassName: string;

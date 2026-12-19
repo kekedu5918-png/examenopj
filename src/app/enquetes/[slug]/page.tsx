@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Lock } from 'lucide-react';
 
-import { ContentPremiumOverlay } from '@/components/access/ContentPremiumOverlay';
 import { EnqueteDetailClient } from '@/components/enquetes/EnqueteDetailClient';
+import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
+import { GlassCard } from '@/components/ui/GlassCard';
+import { SHELL_GLOW } from '@/constants/interior-shell-glow';
+import { OFFRE_ESSAI_LABEL } from '@/constants/offre';
+import { getEnqueteDocRender } from '@/data/enquete-content';
 import { getEnqueteById } from '@/data/enquetes-data';
+import { getEnqueteComplete } from '@/data/enquetes-premium';
+import type { EnqueteDocRender, EnqueteMeta } from '@/data/enquetes-types';
 import { getContentAccess } from '@/features/access/get-content-access';
 import { fitSeoDescription } from '@/utils/seo-description';
 import { openGraphForPage } from '@/utils/seo-metadata';
@@ -26,6 +34,91 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
+/**
+ * Teaser serveur d’une enquête Premium verrouillée : titre, résumé public et
+ * promesse uniquement. Aucun contenu Premium (scénario, actes, corrigé,
+ * planches) n’est rendu, sérialisé en RSC ni transmis à un composant client.
+ */
+function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
+  const promesses =
+    enquete.documents.length > 0
+      ? enquete.documents.map((d) => d.label)
+      : [
+          'Le scénario complet de l’enquête',
+          'Les faits clés à ne pas manquer',
+          'L’enchaînement des actes attendus, acte par acte',
+          'Les documents attendus, les pièges et nullités à éviter',
+          'Le corrigé type complet',
+        ];
+
+  return (
+    <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
+      <nav className='mb-8 text-sm text-ij-text-muted'>
+        <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
+          Cours
+        </Link>
+        <span className='mx-2'>/</span>
+        <Link href='/enquetes' className='text-ij-accent hover:text-ij-accent'>
+          Enquêtes
+        </Link>
+        <span className='mx-2'>/</span>
+        <span className='text-ij-text-muted'>{enquete.code}</span>
+      </nav>
+
+      <header className='mb-8 border-b border-ij-border pb-8'>
+        {enquete.themeCourt ? (
+          <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
+            Parcours enquête — {enquete.themeCourt}
+          </p>
+        ) : null}
+        <h1 className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>{enquete.titre}</h1>
+        <p className='mt-2 text-lg text-ij-text'>{enquete.cadre}</p>
+        <div className='mt-4 flex flex-wrap items-center gap-2'>
+          <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-ij-warning/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+            <Lock className='size-3' aria-hidden />
+            Premium
+          </span>
+          <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+            Enquête complète corrigée
+          </span>
+        </div>
+        <p className='mt-6 max-w-3xl text-sm leading-relaxed text-ij-text'>{enquete.resume}</p>
+      </header>
+
+      <GlassCard padding='p-6' className='border-ij-warning/35'>
+        <p className='text-xs font-semibold uppercase tracking-widest text-ij-warning/90'>Premium</p>
+        <h2 className='mt-2 font-display text-xl font-bold text-ij-text'>
+          Enquête {enquete.code} — réservée au Premium
+        </h2>
+        <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>
+          Cette enquête complète et corrigée est débloquée avec l’offre Premium (abonnement ou Pass annuel). L’enquête
+          Alpha reste disponible comme exemple gratuit.
+        </p>
+        <ul className='mt-4 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-ij-text'>
+          {promesses.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <p className='mt-4 text-sm text-ij-text-muted'>{OFFRE_ESSAI_LABEL}.</p>
+        <div className='mt-6 flex flex-wrap gap-3'>
+          <Link
+            href='/pricing'
+            className='inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-ij-warning to-ij-warning px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95'
+          >
+            Voir les offres et l&apos;essai gratuit
+          </Link>
+          <Link
+            href='/enquetes/alpha'
+            className='inline-flex items-center justify-center rounded-xl border border-ij-border px-5 py-3 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-2'
+          >
+            Ouvrir l’enquête Alpha gratuite
+          </Link>
+        </div>
+      </GlassCard>
+    </InteriorPageShell>
+  );
+}
+
 export default async function EnqueteDetailPage({ params }: Props) {
   const enquete = getEnqueteById(params.slug);
   if (!enquete) notFound();
@@ -33,18 +126,17 @@ export default async function EnqueteDetailPage({ params }: Props) {
   const access = await getContentAccess();
   const locked = enquete.premium && access.tier === 'freemium';
 
-  const inner = <EnqueteDetailClient enquete={enquete} />;
-
   if (locked) {
-    return (
-      <ContentPremiumOverlay
-        title={`Enquête ${enquete.code} — réservée au Premium`}
-        description="Cette enquête complète et corrigée est débloquée avec l’offre Premium. L’enquête Alpha reste disponible comme exemple gratuit."
-      >
-        {inner}
-      </ContentPremiumOverlay>
-    );
+    return <EnquetePremiumTeaser enquete={enquete} />;
   }
 
-  return inner;
+  // Accès autorisé (Alpha gratuit, abonnement, Pass ou essai 7 jours) :
+  // les données sont calculées ici, côté serveur, et passées en props.
+  const docRenders: Record<string, EnqueteDocRender | null> = {};
+  for (const doc of enquete.documents) {
+    docRenders[doc.id] = getEnqueteDocRender(enquete.id, doc.id);
+  }
+  const complete = getEnqueteComplete(enquete.id) ?? null;
+
+  return <EnqueteDetailClient enquete={enquete} docRenders={docRenders} complete={complete} />;
 }

@@ -1,5 +1,3 @@
-'use client';
-
 import { Epreuve3Header } from '@/components/epreuves/epreuve-3/epreuve-3-header';
 import { Epreuve3Sections } from '@/components/epreuves/epreuve-3/epreuve-3-sections';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
