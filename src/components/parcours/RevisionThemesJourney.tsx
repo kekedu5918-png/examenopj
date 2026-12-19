@@ -299,8 +299,8 @@ export function RevisionThemesJourney() {
             p.panelBorder,
           )}
         >
-          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500'>Séquence formation (document centre)</p>
-          <p className='mt-1 text-xs text-slate-500'>
+          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400'>Séquence formation (document centre)</p>
+          <p className='mt-1 text-xs text-slate-400'>
             Ordre à respecter : Alpha, puis Bravo, puis Charlie — avant d’explorer les autres fiches du site.
           </p>
           <div className='mt-4 flex flex-wrap gap-2'>
@@ -343,7 +343,7 @@ export function RevisionThemesJourney() {
                   'relative flex min-w-[10.5rem] shrink-0 items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors',
                   selected
                     ? cn('text-white', tp.tabActive)
-                    : 'border-white/[0.08] bg-black/20 text-slate-500 hover:border-white/15 hover:bg-white/[0.06] hover:text-slate-200',
+                    : 'border-white/[0.08] bg-black/20 text-slate-400 hover:border-white/15 hover:bg-white/[0.06] hover:text-slate-200',
                 )}
               >
                 {selected && (
@@ -366,7 +366,7 @@ export function RevisionThemesJourney() {
                 </motion.span>
                 <span className='min-w-0'>
                   <span className='block text-sm font-bold leading-tight'>{t.titre}</span>
-                  <span className='mt-0.5 block truncate text-[11px] font-medium text-slate-500' title={t.sousTitre}>
+                  <span className='mt-0.5 block truncate text-[11px] font-medium text-slate-400' title={t.sousTitre}>
                     {t.sousTitre}
                   </span>
                 </span>
@@ -400,7 +400,7 @@ export function RevisionThemesJourney() {
 
             {/* Rubriques */}
             <div className='mb-8'>
-              <p className='mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-500'>
+              <p className='mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-400'>
                 <BookOpen className='h-4 w-4 text-slate-400' aria-hidden />
                 Rubriques essentielles
               </p>
@@ -426,7 +426,7 @@ export function RevisionThemesJourney() {
               </ul>
             </div>
 
-            <p className='mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-500'>
+            <p className='mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-400'>
               <span
                 className={cn('h-2 w-2 animate-pulse rounded-full bg-gradient-to-br shadow-lg', p.stepIcon)}
                 style={{ boxShadow: '0 0 12px currentColor' }}
@@ -466,7 +466,7 @@ export function RevisionThemesJourney() {
                       <p className='mt-2.5 text-center text-[10px] font-extrabold uppercase leading-tight tracking-wide text-white md:text-[11px]'>
                         {etape.titre}
                       </p>
-                      <p className='mt-1 text-center text-[10px] leading-snug text-slate-500 md:min-h-[2.75rem]'>
+                      <p className='mt-1 text-center text-[10px] leading-snug text-slate-400 md:min-h-[2.75rem]'>
                         {etape.hint}
                       </p>
                       <div className='mt-2.5 flex w-full flex-col gap-1.5 md:items-stretch'>

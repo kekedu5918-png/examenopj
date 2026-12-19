@@ -148,7 +148,7 @@ export function CartoucheEditable({
         </div>
         <div className='flex flex-col gap-3 px-4 py-4 md:py-5'>
           <div>
-            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600' htmlFor={`art-titre-${numero}`}>
+            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400' htmlFor={`art-titre-${numero}`}>
               Titre du PV
             </label>
             <input
@@ -160,7 +160,7 @@ export function CartoucheEditable({
             />
           </div>
           <div className='min-h-0 flex-1'>
-            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600' htmlFor={`art-contenu-${numero}`}>
+            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400' htmlFor={`art-contenu-${numero}`}>
               Contenu (une idée par ligne ; « - » ajouté si absent)
             </label>
             <textarea

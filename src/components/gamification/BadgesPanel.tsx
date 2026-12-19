@@ -17,12 +17,12 @@ function BadgeItem({ badge }: { badge: BadgeData }) {
         {badge.name}
       </p>
       {badge.earned ? (
-        <p className='text-[10px] text-slate-500'>
+        <p className='text-[10px] text-slate-400'>
           {badge.earnedAt ? new Date(badge.earnedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : 'Gagné'}
         </p>
       ) : (
         <div className='w-full'>
-          <div className='mb-0.5 flex justify-between text-[10px] text-slate-500'>
+          <div className='mb-0.5 flex justify-between text-[10px] text-slate-400'>
             <span>{badge.progress}</span>
             <span>{badge.target}</span>
           </div>
@@ -63,7 +63,7 @@ export function BadgesPanel({ badges }: { badges: BadgeData[] }) {
 
         {inProgress.length > 0 && (
           <div>
-            <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500'>
+            <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400'>
               En cours ({inProgress.length})
             </p>
             <div className='grid grid-cols-3 gap-2 sm:grid-cols-4'>

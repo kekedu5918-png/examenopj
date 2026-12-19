@@ -21,7 +21,7 @@ function renderCorpsBloc(b: PVBloc, i: number, theme: Theme): ReactNode {
   const mono = 'font-[family-name:var(--font-jetbrains-mono),ui-monospace,monospace]';
   const textMain =
     theme === 'light' ? 'text-gray-900' : 'text-[#F0F0F5]';
-  const muted = theme === 'light' ? 'text-gray-600' : 'text-examen-inkMuted';
+  const muted = theme === 'light' ? 'text-gray-400' : 'text-examen-inkMuted';
 
   switch (b.type) {
     case 'rubrique-numerotee':
@@ -192,7 +192,7 @@ export function PVRenderer({ modele, variant = 'page', canCopyFull = true, class
               <p
                 className={cn(
                   'mt-8 border-t border-white/10 pt-4 text-[11px] leading-relaxed',
-                  theme === 'light' ? 'text-gray-500' : 'text-examen-inkMuted',
+                  theme === 'light' ? 'text-gray-400' : 'text-examen-inkMuted',
                 )}
               >
                 Source : {modele.source}

@@ -51,8 +51,7 @@ function renderDoc(enquete: EnqueteMeta, doc: EnqueteDocument) {
   if (!data) {
     return (
       <p className='rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100'>
-        Contenu indisponible pour ce document. Lancez <code className='rounded bg-black/30 px-1'>npm run raster:enquetes</code>{' '}
-        après avoir copié les PDF dans <code className='rounded bg-black/30 px-1'>public/enquetes/</code>.
+        Ce document n’est pas encore disponible en ligne. Il sera ajouté au fil de la formation.
       </p>
     );
   }
@@ -122,7 +121,7 @@ export function EnqueteDetailClient({ enquete }: Props) {
   if (isPedago) {
     return (
       <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
-          <nav className='mb-8 text-sm text-gray-500'>
+          <nav className='mb-8 text-sm text-gray-400'>
             <Link href='/fondamentaux' className='text-violet-400 hover:text-violet-300'>
               Cours
             </Link>
@@ -161,7 +160,7 @@ export function EnqueteDetailClient({ enquete }: Props) {
 
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
-        <nav className='mb-8 text-sm text-gray-500'>
+        <nav className='mb-8 text-sm text-gray-400'>
           <Link href='/fondamentaux' className='text-violet-400 hover:text-violet-300'>
             Cours
           </Link>
@@ -182,7 +181,7 @@ export function EnqueteDetailClient({ enquete }: Props) {
           </h1>
           <p className='mt-2 text-lg text-gray-300'>
             {enquete.qualification}
-            <span className='text-gray-500'> — </span>
+            <span className='text-gray-400'> — </span>
             <span className='text-gray-400'>{enquete.cadre}</span>
           </p>
           <div className='mt-4 flex flex-wrap items-center gap-2'>
@@ -196,19 +195,19 @@ export function EnqueteDetailClient({ enquete }: Props) {
           </div>
           <dl className='mt-6 grid gap-3 text-sm text-gray-400 sm:grid-cols-2'>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-gray-500'>OPJ</dt>
+              <dt className='text-xs uppercase tracking-wide text-gray-400'>OPJ</dt>
               <dd className='text-gray-300'>{enquete.personnages.opj}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-gray-500'>Procédure</dt>
+              <dt className='text-xs uppercase tracking-wide text-gray-400'>Procédure</dt>
               <dd className='text-gray-300'>{enquete.procedure}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-gray-500'>Date</dt>
+              <dt className='text-xs uppercase tracking-wide text-gray-400'>Date</dt>
               <dd className='text-gray-300'>{enquete.date}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-gray-500'>Lieu</dt>
+              <dt className='text-xs uppercase tracking-wide text-gray-400'>Lieu</dt>
               <dd className='text-gray-300'>{enquete.lieu}</dd>
             </div>
           </dl>

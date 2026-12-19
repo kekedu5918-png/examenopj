@@ -36,7 +36,7 @@ export function FormationUl({ children, className }: Props) {
 
 export function FormationOl({ children, className }: Props) {
   return (
-    <ol className={cn('mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-300 marker:font-medium marker:text-slate-500', className)}>
+    <ol className={cn('mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-300 marker:font-medium marker:text-slate-400', className)}>
       {children}
     </ol>
   );
@@ -125,7 +125,7 @@ export function FormationChapter({
           ) : null}
           <span className='font-display text-base font-bold text-white md:text-lg'>{title}</span>
         </span>
-        <span className='mt-2 block text-xs text-slate-500 group-open:hidden'>Toucher pour développer</span>
+        <span className='mt-2 block text-xs text-slate-400 group-open:hidden'>Toucher pour développer</span>
       </summary>
       <div className='border-t border-white/[0.06] px-4 pb-5 pt-2 md:px-5 md:pb-6'>{children}</div>
     </details>

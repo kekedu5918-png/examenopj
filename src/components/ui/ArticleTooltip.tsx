@@ -97,7 +97,7 @@ export function ArticleTooltip({ article, children, className }: Props) {
             <button
               type='button'
               onClick={() => setOpen(false)}
-              className='text-gray-500 transition hover:text-gray-200'
+              className='text-gray-400 transition hover:text-gray-200'
               aria-label='Fermer'
             >
               <X className='h-3.5 w-3.5' />

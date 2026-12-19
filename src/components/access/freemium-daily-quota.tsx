@@ -52,16 +52,16 @@ export function FreemiumQuizDailyLimitWall() {
       <h2 className='font-display text-xl font-bold text-white md:text-2xl'>C&apos;est tout pour aujourd&apos;hui !</h2>
       <p className='mt-4 text-sm leading-relaxed text-amber-50/95'>
         Vous avez utilisé vos 5 questions du jour. Revenez demain pour continuer, ou passez à l&apos;accès complet pour
-        réviser sans limite jusqu&apos;au 11 juin.
+        réviser sans limite jusqu&apos;à l&apos;examen, avec le pass session 2027.
       </p>
-      <p className='mt-3 text-xs text-slate-500'>Remise à zéro automatique à minuit</p>
+      <p className='mt-3 text-xs text-slate-400'>Remise à zéro automatique à minuit</p>
       <Link
         href='/pricing'
         className='mt-8 inline-flex rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-500/20 transition hover:opacity-95'
       >
         Accès complet →
       </Link>
-      <p className='mt-6 text-sm text-slate-500'>Revenir demain</p>
+      <p className='mt-6 text-sm text-slate-400'>Revenir demain</p>
     </div>
   );
 }
@@ -74,14 +74,14 @@ export function FreemiumFlashcardsDailyLimitWall() {
       <p className='mt-4 text-sm leading-relaxed text-amber-50/95'>
         Vous avez vu vos 5 flashcards du jour. Revenez demain ou passez à l&apos;accès complet.
       </p>
-      <p className='mt-3 text-xs text-slate-500'>Remise à zéro automatique à minuit</p>
+      <p className='mt-3 text-xs text-slate-400'>Remise à zéro automatique à minuit</p>
       <Link
         href='/pricing'
         className='mt-8 inline-flex rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-500/20 transition hover:opacity-95'
       >
         Accès complet →
       </Link>
-      <p className='mt-6 text-sm text-slate-500'>Revenir demain</p>
+      <p className='mt-6 text-sm text-slate-400'>Revenir demain</p>
     </div>
   );
 }

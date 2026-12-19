@@ -429,7 +429,7 @@ export function AlphaCadresFlagranceFiche() {
           <li>L&apos;OPJ ne peut jamais refuser une plainte, même hors de sa compétence territoriale.</li>
         </FormationOl>
 
-        <p className='mt-8 border-t border-white/10 pt-6 text-center text-[11px] leading-relaxed text-slate-500'>
+        <p className='mt-8 border-t border-white/10 pt-6 text-center text-[11px] leading-relaxed text-slate-400'>
           Référence éditoriale : programme officiel — Examen Juin 2026 — Version au 01/12/2025 © SDCP
         </p>
       </FormationChapter>

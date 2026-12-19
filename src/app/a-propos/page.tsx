@@ -61,7 +61,7 @@ export default function AProposPage() {
       </section>
 
       <p className='not-prose mt-12 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-center text-xs leading-relaxed text-slate-400'>
-        Gardien de la paix · Formation OPJ 2026 · Paris
+        Gardien de la paix · Formation OPJ · Paris
         <br />
         Site indépendant · Non affilié à l&apos;administration
       </p>

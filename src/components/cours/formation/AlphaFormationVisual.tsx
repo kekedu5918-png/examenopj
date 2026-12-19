@@ -162,11 +162,11 @@ export function FormationParadeStrip({
             title={i === 1 ? 'Exemple : suspect (choix libre du numéro)' : 'Personne de composition'}
           >
             <span className='mb-1 block h-8 w-6 rounded-full bg-slate-600/90 md:h-10 md:w-7' aria-hidden />
-            <span className='mb-1 text-[9px] font-mono text-slate-500'>{i + 1}</span>
+            <span className='mb-1 text-[9px] font-mono text-slate-400'>{i + 1}</span>
           </div>
         ))}
       </div>
-      <p className='mt-3 text-center text-[10px] text-slate-500'>
+      <p className='mt-3 text-center text-[10px] text-slate-400'>
         Même gabarit vestimentaire · pas de mise en évidence · photo PTS annexée au PV
       </p>
     </div>
@@ -209,7 +209,7 @@ export function FormationPersonSchema({ className }: { className?: string }) {
         <p className='mt-1 font-display text-2xl font-bold text-white'>NOUS</p>
         <p className='mt-1 text-xs text-slate-400'>Présent · sur le champ · art. 66 &amp; 107 CPP</p>
       </div>
-      <div className='hidden text-slate-500 md:block' aria-hidden>
+      <div className='hidden text-slate-400 md:block' aria-hidden>
         ≠
       </div>
       <div className='flex-1 rounded-lg border border-violet-500/30 bg-violet-950/30 px-4 py-3 text-center'>

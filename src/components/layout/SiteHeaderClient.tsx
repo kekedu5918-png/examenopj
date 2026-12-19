@@ -163,8 +163,8 @@ export function SiteHeaderClient({
         className={cn(
           'relative border-b backdrop-blur-xl transition-[background,box-shadow,border-color] duration-300 [-webkit-backdrop-filter:blur(20px)]',
           scrolled
-            ? 'border-ij-border/90 bg-ij-surface/90 shadow-ij-card dark:border-ij-border dark:bg-ij-surface/95 dark:shadow-ij-elevated'
-            : 'border-transparent bg-transparent',
+            ? 'border-ij-border/90 bg-ij-surface/95 shadow-ij-card dark:border-ij-border dark:bg-ij-surface/95 dark:shadow-ij-elevated'
+            : 'border-ij-border/70 bg-ij-bg/95',
         )}
         aria-label='Navigation principale'
       >
@@ -280,7 +280,7 @@ export function SiteHeaderClient({
                 href='/pricing'
                 className='inline-flex items-center gap-1 rounded-full bg-ij-accent px-3 py-1 text-[11px] font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               >
-                Premium ✨
+                Premium
               </Link>
             ) : null}
             {isLoggedIn ? (

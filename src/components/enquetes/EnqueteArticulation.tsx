@@ -83,12 +83,12 @@ export function EnqueteArticulation({ render, code }: Props) {
         )}
         {useTable && showScan ? (
           <div className='mt-10 border-t border-white/10 pt-6'>
-            <p className='mb-3 text-center text-xs text-gray-500'>Fac-similé du document source</p>
+            <p className='mb-3 text-center text-xs text-gray-400'>Fac-similé du document source</p>
             <EnqueteRasterPages urls={render.pageUrls} altPrefix={`Articulation scan ${code}`} />
           </div>
         ) : null}
         {useTable && !showScan ? (
-          <p className='mt-6 text-center text-xs text-gray-500'>
+          <p className='mt-6 text-center text-xs text-gray-400'>
             Retranscription structurée — voir le PDF officiel pour le fac-similé.
           </p>
         ) : null}

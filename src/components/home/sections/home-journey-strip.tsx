@@ -13,7 +13,7 @@ const STEPS = [
     hint: 'Épreuves & coefficients',
     href: '/epreuves',
     Icon: Compass,
-    accent: 'from-sky-500 to-blue-600',
+    accent: 'from-ij-accent to-ij-accent',
   },
   {
     step: 2,
@@ -21,7 +21,7 @@ const STEPS = [
     hint: 'Fiches & programme officiel',
     href: '/fondamentaux',
     Icon: GraduationCap,
-    accent: 'from-violet-500 to-indigo-600',
+    accent: 'from-ij-accent to-ij-accent',
   },
   {
     step: 3,
@@ -37,7 +37,7 @@ const STEPS = [
     hint: 'Plan de révision',
     href: '/entrainement',
     Icon: Sparkles,
-    accent: 'from-emerald-500 to-teal-600',
+    accent: 'from-ij-accent to-ij-accent/60',
   },
 ] as const;
 

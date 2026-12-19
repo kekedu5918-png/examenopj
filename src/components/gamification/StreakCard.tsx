@@ -56,7 +56,7 @@ export function StreakCard({ streak }: { streak: StreakData }) {
 
         {/* Record */}
         {streak.longestStreak > 0 && (
-          <p className='text-xs text-slate-500'>
+          <p className='text-xs text-slate-400'>
             Record : <span className='text-slate-300 font-medium'>{streak.longestStreak} jours</span>
           </p>
         )}

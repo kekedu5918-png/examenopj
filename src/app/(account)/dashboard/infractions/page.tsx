@@ -30,7 +30,7 @@ export default async function InfractionsPage({ searchParams }: Props) {
 
   return (
     <AccountDashboardSection>
-      <h1 className='text-2xl font-bold text-ds-text-primary dark:text-slate-50'>Infractions (MVP)</h1>
+      <h1 className='text-2xl font-bold text-ds-text-primary dark:text-slate-50'>Mes infractions</h1>
       <p className='text-ds-text-muted dark:text-slate-300'>Questions issues du référentiel importé en base Supabase.</p>
       <form className='grid gap-3 rounded-lg border border-ds-border bg-ds-bg-elevated p-4 dark:border-slate-800 dark:bg-slate-900 md:grid-cols-3'>
         <input
@@ -63,7 +63,6 @@ export default async function InfractionsPage({ searchParams }: Props) {
               </CardDescription>
             </CardHeader>
             <CardContent className='text-sm text-ds-text-primary dark:text-slate-200'>
-              Reponse index: {item.reponse_correcte} - Niveau: {item.difficulte ?? 'moyen'}
             </CardContent>
           </Card>
         ))}

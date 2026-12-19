@@ -100,7 +100,7 @@ export default function CgvPage() {
         </p>
       </LegalSection>
 
-      <p className='text-xs text-slate-500'>Dernière mise à jour : avril 2026.</p>
+      <p className='text-xs text-slate-400'>Dernière mise à jour : avril 2026.</p>
     </LegalProse>
     </InteriorPageShell>
   );

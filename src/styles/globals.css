@@ -246,7 +246,7 @@
   }
   /* h1 : Instrument Serif pour les pages hero/marketing */
   h1 {
-    @apply font-display font-bold tracking-tight text-slate-900 dark:text-white;
+    @apply font-display font-bold tracking-tight text-ij-text;
   }
 }
 

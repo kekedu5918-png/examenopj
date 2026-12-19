@@ -43,7 +43,7 @@ export function Epreuve3StickyToc() {
         className='sticky top-28 max-h-[calc(100vh-8rem)] space-y-1 overflow-y-auto rounded-xl border border-white/10 bg-navy-950/80 p-4 text-sm backdrop-blur-md'
         aria-label='Sommaire de la page'
       >
-        <p className='mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500'>Sur cette page</p>
+        <p className='mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400'>Sur cette page</p>
         <ul className='space-y-1'>
           {links.map((l) => (
             <li key={l.id}>

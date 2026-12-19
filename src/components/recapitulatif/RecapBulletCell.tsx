@@ -17,7 +17,7 @@ export function RecapBulletCell({
 }) {
   const parts = splitRecapElements(text);
   if (parts.length === 0) {
-    return <span className='text-gray-500'>—</span>;
+    return <span className='text-gray-400'>—</span>;
   }
   const isMicro = density === 'micro';
   const isCompact = compact || density === 'compact' || isMicro;

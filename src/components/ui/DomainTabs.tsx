@@ -75,7 +75,7 @@ export function DomainTabs({ value, onChange, counts, className }: Props) {
               <span
                 className={cn(
                   'ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums',
-                  active ? 'bg-white/20 text-inherit' : 'bg-white/[0.06] text-gray-500',
+                  active ? 'bg-white/20 text-inherit' : 'bg-white/[0.06] text-gray-400',
                 )}
               >
                 {count}

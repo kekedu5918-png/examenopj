@@ -153,7 +153,7 @@ const FREE_LINKS = [
   {
     href: '/infractions',
     title: 'Référentiel infractions',
-    description: '55 infractions à maîtriser — éléments légal, matériel, moral.',
+    description: '160 infractions au référentiel — éléments légal, matériel, moral.',
     Icon: FileSearch,
   },
   {
@@ -204,11 +204,11 @@ function FreemiumCard({
 const PREMIUM_LINKS = [
   {
     label: 'Enquêtes pédagogiques',
-    description: '10 scénarios complets (Alpha → Patrimoniale) avec articulation guidée.',
+    description: '2 enquêtes complètes et 8 fiches thématiques, avec articulation guidée.',
   },
   {
     label: 'Rédaction de PV',
-    description: '7 sujets ME1 corrigés + atelier guidé avec gabarit officiel.',
+    description: '6 sujets de rédaction de PV avec correction + atelier guidé.',
   },
   {
     label: 'Rapport de synthèse',

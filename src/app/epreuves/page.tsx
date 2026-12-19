@@ -160,15 +160,15 @@ export default function EpreuvesHubPage() {
           <Link href='/entrainement' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
             Guide de révision OPJ
           </Link>
-          <span className='text-slate-500'>·</span>
+          <span className='text-slate-400'>·</span>
           <Link href='/enquetes' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
             Enquêtes planches
           </Link>
-          <span className='text-slate-500'>·</span>
+          <span className='text-slate-400'>·</span>
           <Link href='/entrainement/articulation' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
             Articulation interactive
           </Link>
-          <span className='text-slate-500'>·</span>
+          <span className='text-slate-400'>·</span>
           <Link href='/entrainement/recapitulatif' className='text-violet-200 underline-offset-4 hover:text-violet-100 hover:underline'>
             Récap infractions
           </Link>

@@ -70,7 +70,7 @@ const cardsE1: HubCard[] = [
     Icon: Target,
     title: 'Quiz',
     desc: 'QCM par thème F01–F15, domaine DPS/DPG/procédure ou mode global — socle Épreuve 1.',
-    badge: '400+ questions',
+    badge: 'Banque de questions',
     badgeClass: 'bg-rose-500/15 text-rose-200',
     exam: 1,
   },
@@ -79,7 +79,7 @@ const cardsE1: HubCard[] = [
     Icon: Layers2,
     title: 'Flashcards',
     desc: 'Éléments constitutifs et titres du programme : mémorisation active pour l’écrit.',
-    badge: '55+ infractions',
+    badge: '160 infractions',
     badgeClass: 'bg-rose-500/15 text-rose-200',
     exam: 1,
   },
@@ -283,7 +283,7 @@ export default function EntrainementHubPage() {
           <CardGrid items={cardsTransversal} />
         </section>
 
-        <p className='text-center text-sm text-slate-500'>
+        <p className='text-center text-sm text-slate-400'>
           <Link href='/fondamentaux' className='font-medium text-cyan-400/90 underline-offset-2 hover:text-cyan-300 hover:underline'>
             Fiches fondamentaux
           </Link>

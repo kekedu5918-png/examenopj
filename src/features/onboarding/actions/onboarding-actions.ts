@@ -13,13 +13,8 @@ type OnboardingPlanPick = Pick<
   'diagnostic_level' | 'diagnostic_score' | 'generated_plan' | 'strengths' | 'weaknesses'
 >;
 
-const EXAM_DATE = new Date('2026-06-11');
-
-function getDaysUntilExam(): number {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return Math.max(0, Math.ceil((EXAM_DATE.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
-}
+// Date officielle de l'examen 2027 non publiée : le plan est dimensionné
+// par la phase de formation, pas par un compte à rebours inventé.
 
 function calculateDiagnosticLevel(answers: DiagnosticAnswer[]): {
   level: DiagnosticLevel;
@@ -39,9 +34,6 @@ function generatePlan(
   weaknesses: string[],
   level: DiagnosticLevel,
 ): PersonalizedPlan {
-  const daysUntilExam = getDaysUntilExam();
-  const totalWeeks = Math.min(10, Math.max(4, Math.floor(daysUntilExam / 7)));
-  const examDateStr = EXAM_DATE.toISOString().slice(0, 10);
 
   const isHighMastery = level === 'Expert';
   const isLowMastery = level === 'Novice' || level === 'Débutant';
@@ -100,7 +92,7 @@ function generatePlan(
     ],
   });
 
-  return { total_weeks: totalWeeks, exam_date: examDateStr, phases };
+  return { total_weeks: phases.reduce((sum, phase) => sum + phase.duration_weeks, 0), exam_date: null, phases };
 }
 
 function buildStrengthsFeedback(answers: DiagnosticAnswer[]): { strengths: string[]; weaknesses_feedback: string[] } {
@@ -146,7 +138,6 @@ export async function initializeOnboarding(): Promise<{ ok: boolean; alreadyComp
   if (existing?.completed) return { ok: true, alreadyCompleted: true };
 
   if (!existing) {
-    // @ts-expect-error — Insert inféré `never` (Database manuel vs @supabase/ssr) ; aligner avec `supabase gen types`.
     await supabase.from('onboarding_progress').insert({ user_id: user.id, stage: 1 });
   }
 
@@ -195,7 +186,6 @@ export async function saveOnboardingStage(
   if (data.strengths !== undefined) row.strengths = data.strengths;
   if (data.weaknesses !== undefined) row.weaknesses = data.weaknesses;
 
-  // @ts-expect-error — idem insert : upsert onboarding_progress.
   const { error } = await supabase.from('onboarding_progress').upsert(row, { onConflict: 'user_id' });
 
   if (error) {
@@ -258,7 +248,6 @@ export async function completeDiagnostic(
     completed_at: new Date().toISOString(),
   };
 
-  // @ts-expect-error — idem insert : upsert onboarding_progress.
   const { error } = await supabase.from('onboarding_progress').upsert(upsertRow, { onConflict: 'user_id' });
 
   if (error) {
@@ -300,7 +289,7 @@ export async function getOnboardingPlan(): Promise<DiagnosticResult | null> {
     weaknesses_feedback: [],
     plan: (row.generated_plan as unknown as PersonalizedPlan) ?? {
       total_weeks: 7,
-      exam_date: '2026-06-11',
+      exam_date: null,
       phases: [],
     },
   };

@@ -25,7 +25,7 @@ export function CartoucheValidee({ data, onEdit, flash, hideEdit }: Props) {
         <button
           type='button'
           onClick={onEdit}
-          className='absolute right-2 top-2 rounded-md p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 print:hidden'
+          className='absolute right-2 top-2 rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-800 print:hidden'
           title='Modifier cette côte'
           aria-label='Modifier cette côte'
         >

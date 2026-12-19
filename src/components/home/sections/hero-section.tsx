@@ -3,16 +3,16 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, HelpCircle, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, HelpCircle, RotateCcw, ShieldCheck, Trophy, XCircle } from 'lucide-react';
 
 import { HERO_QUIZ_QUESTIONS, type HeroQuizQuestion } from '@/components/home/hero-quiz-data';
 import { LANDING_EASE, MOTION_INITIAL_FOR_SEO } from '@/components/home/motion';
-import { getSiteLastUpdatedLabel, SITE_SOCIAL_PROOF } from '@/constants/site';
+import { getSiteLastUpdatedLabel } from '@/constants/site';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { formatExamCountdownBadge } from '@/lib/exam-countdown';
 import { cn } from '@/utils/cn';
 
-export function HeroSection() {
+export function HeroSection({ catalogTotal, quizTotal }: { catalogTotal: number; quizTotal: number }) {
   const shouldReduce = usePrefersReducedMotion();
   const MotionLink = motion(Link);
   const [qIndex, setQIndex] = useState(0);
@@ -57,17 +57,17 @@ export function HeroSection() {
 
       {/* Orb bleu principal — top-right */}
       <div
-        className='pointer-events-none absolute right-[-10%] top-[-8%] h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,transparent_70%)]'
+        className='pointer-events-none absolute right-[-10%] top-[-8%] h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(212,168,83,0.14)_0%,transparent_70%)]'
         aria-hidden
       />
       {/* Orb cyan secondaire — mid-left */}
       <div
-        className='pointer-events-none absolute left-[-5%] top-[40%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.09)_0%,transparent_70%)]'
+        className='pointer-events-none absolute left-[-5%] top-[40%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(212,168,83,0.06)_0%,transparent_70%)]'
         aria-hidden
       />
       {/* Halo bas — bleu nuit (cohérent SectionTitle / shell, pas de violet) */}
       <div
-        className='pointer-events-none absolute bottom-[-15%] left-[30%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(30,58,138,0.09)_0%,transparent_70%)]'
+        className='pointer-events-none absolute bottom-[-15%] left-[30%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(26,40,71,0.25)_0%,transparent_70%)]'
         aria-hidden
       />
 
@@ -95,7 +95,7 @@ export function HeroSection() {
         {/* ── Colonne gauche ── */}
         <div className='flex flex-col'>
 
-          {/* Badge countdown */}
+          {/* Badge session */}
           <motion.div
             initial={MOTION_INITIAL_FOR_SEO}
             animate={{ opacity: 1, y: 0 }}
@@ -153,7 +153,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: LANDING_EASE, delay: 0.14 }}
           >
-            Méthode structurée alignée sur le programme officiel SDCP · Session 2026.
+            Méthode structurée alignée sur le programme officiel SDCP · Session 2027.
             Savoir quoi réviser, dans quel ordre, et comment le rendre le jour J.
           </motion.p>
 
@@ -165,8 +165,8 @@ export function HeroSection() {
             transition={{ duration: 0.5, ease: LANDING_EASE, delay: 0.17 }}
           >
             {[
-              { value: '15', label: 'thèmes programme' },
-              { value: '200+', label: 'questions de quiz' },
+              { value: String(catalogTotal), label: 'infractions au référentiel' },
+              { value: String(quizTotal), label: 'questions de quiz' },
               { value: '3', label: 'épreuves détaillées' },
             ].map((s) => (
               <span
@@ -243,10 +243,6 @@ export function HeroSection() {
               <span className='text-emerald-400'>✓</span>
               Accès immédiat
             </span>
-            <span className='h-3 w-px bg-ij-border/60' />
-            <span>
-              <span className='font-medium text-ij-text-muted'>{SITE_SOCIAL_PROOF.registeredCandidates} candidats</span> inscrits
-            </span>
           </motion.div>
 
           {/* Signature terrain */}
@@ -256,7 +252,7 @@ export function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45, delay: 0.3 }}
           >
-            <span className='mt-0.5 text-ij-accent' aria-hidden>🛡️</span>
+            <ShieldCheck className='mt-0.5 h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
             <p className='text-xs leading-relaxed text-ij-text-muted'>
               Rédigé par un gardien de la paix en formation OPJ · Calé sur le programme officiel · Mis à jour en temps réel
             </p>
@@ -453,18 +449,6 @@ export function HeroSection() {
             )}
           </div>
 
-          {/* Floating badges */}
-          <motion.div
-            className='absolute -bottom-3 -right-3 flex items-center gap-2 rounded-full border border-emerald-500/30 bg-ij-surface px-3 py-1.5 shadow-lg'
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6, duration: 0.4, type: 'spring' }}
-          >
-            <span className='flex h-2 w-2 rounded-full bg-emerald-400 animate-ex-pulse-dot' />
-            <span className='text-xs font-medium text-emerald-300'>
-              Score moyen {SITE_SOCIAL_PROOF.avgQuizScoreLabel}
-            </span>
-          </motion.div>
         </motion.div>
       </div>
 

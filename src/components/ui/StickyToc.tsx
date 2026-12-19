@@ -54,7 +54,7 @@ export function StickyToc({ items, title = 'Sommaire', className }: Props) {
           aria-label={title}
           className='sticky top-24 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4'
         >
-          <p className='mb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-600'>{title}</p>
+          <p className='mb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400'>{title}</p>
           <ol className='space-y-0.5'>
             {items.map((item, i) => {
               const active = activeId === item.id;
@@ -66,13 +66,13 @@ export function StickyToc({ items, title = 'Sommaire', className }: Props) {
                       'flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-all duration-150',
                       active
                         ? 'bg-cyan-500/10 text-cyan-200'
-                        : 'text-slate-500 hover:bg-white/[0.04] hover:text-slate-300',
+                        : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-300',
                     )}
                   >
                     <span
                       className={cn(
                         'flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-black transition-all',
-                        active ? 'bg-cyan-500/60 text-white' : 'bg-white/[0.06] text-slate-600',
+                        active ? 'bg-cyan-500/60 text-white' : 'bg-white/[0.06] text-slate-400',
                       )}
                     >
                       {i + 1}

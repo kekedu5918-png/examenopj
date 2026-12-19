@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, X } from 'lucide-react';
 
@@ -35,8 +35,6 @@ export type PricingThreeColumnPageProps = {
   createCheckoutAction: CreateCheckoutFn;
 };
 
-const EXAM_DATE = new Date('2026-06-11T12:00:00+02:00');
-
 function RowOk({ children }: { children: React.ReactNode }) {
   return (
     <li className='flex gap-2 text-sm text-examen-ink'>
@@ -55,24 +53,11 @@ function RowNo({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ExamCountdown() {
-  const [label, setLabel] = useState<string>('—');
-
-  useEffect(() => {
-    const tick = () => {
-      const now = Date.now();
-      const end = EXAM_DATE.getTime();
-      const diff = Math.max(0, end - now);
-      const days = Math.ceil(diff / (24 * 60 * 60 * 1000));
-      setLabel(`⏰ J-${days} avant l’examen du 11 juin 2026`);
-    };
-    tick();
-    const id = window.setInterval(tick, 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-
+function ExamSessionNotice() {
   return (
-    <p className='text-center text-sm font-medium text-examen-inkMuted'>{label}</p>
+    <p className='text-center text-sm font-medium text-examen-inkMuted'>
+      Session 2027 — date officielle de l&apos;examen à paraître. Le pass donne accès jusqu&apos;à l&apos;examen.
+    </p>
   );
 }
 
@@ -138,7 +123,7 @@ export function PricingThreeColumnPage({
           className='mx-auto max-w-2xl items-center text-center'
         />
         <div className='mx-auto mt-8 max-w-xl'>
-          <ExamCountdown />
+          <ExamSessionNotice />
         </div>
       </header>
 
@@ -178,7 +163,7 @@ export function PricingThreeColumnPage({
               : 'text-examen-inkMuted hover:text-white',
           )}
         >
-          Pass session · {examLabel} jusqu’au 11 juin 2026
+          Pass session 2027 · {examLabel} jusqu’à l’examen
         </button>
       </div>
 
@@ -190,12 +175,12 @@ export function PricingThreeColumnPage({
           </p>
           <p className='mt-1 text-sm text-examen-inkMuted'>Pour découvrir</p>
           <ul className='mt-6 flex-1 space-y-2.5'>
-            <RowOk>6 fiches fondamentaux complètes</RowOk>
+            <RowOk>46 fiches fondamentaux en accès libre</RowOk>
             <RowOk>5 quiz par jour</RowOk>
             <RowOk>Référentiel infractions (consultation)</RowOk>
             <RowOk>Parcours en 7 leçons</RowOk>
             <RowNo>Enquêtes complètes</RowNo>
-            <RowNo>Fiches premium (101 fiches)</RowNo>
+            <RowNo>Ateliers PV et rapport de synthèse</RowNo>
             <RowNo>Quiz illimité</RowNo>
             <RowNo>Flashcards filtrées</RowNo>
             <RowNo>Modèles de PV</RowNo>
@@ -221,7 +206,7 @@ export function PricingThreeColumnPage({
               Recommandé
             </span>
             <span className='rounded-full bg-amber-500/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-100'>
-              🔥 Économisez 30 € avec le pass session
+              Paiement unique, sans renouvellement
             </span>
           </div>
           <p className='text-xs font-bold uppercase tracking-widest text-examen-inkMuted'>Plan Premium</p>
@@ -233,20 +218,20 @@ export function PricingThreeColumnPage({
           ) : (
             <p className='mt-2 font-display text-3xl font-bold text-white md:text-4xl'>
               PREMIUM · {examLabel}{' '}
-              <span className='text-base font-normal text-examen-inkMuted'>jusqu’au 11 juin 2026</span>
+              <span className='text-base font-normal text-examen-inkMuted'>pass session 2027, jusqu’à l’examen</span>
             </p>
           )}
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>TOUT le contenu gratuit</RowOk>
-            <RowOk>107 fiches fondamentaux complètes</RowOk>
-            <RowOk>10 enquêtes complètes (Alpha → Accident)</RowOk>
+            <RowOk>46 fiches fondamentaux + référentiel infractions</RowOk>
+            <RowOk>2 enquêtes complètes + 8 fiches d’enquête thématiques</RowOk>
             <RowOk>Quiz illimité + stats de progression</RowOk>
             <RowOk>Flashcards avec répétition espacée</RowOk>
             <RowOk>Modèles de PV alignés sur le programme officiel</RowOk>
             <RowOk>Articulation interactive</RowOk>
-            <RowOk>Sujets blancs corrigés</RowOk>
+            <RowOk>Sujets d’entraînement PV et rapport avec correction</RowOk>
             <RowOk>Rapport de synthèse type examen</RowOk>
-            <RowOk>Mises à jour en temps réel</RowOk>
+            <RowOk>Mises à jour au fil de la formation</RowOk>
           </ul>
           <button
             type='button'
@@ -261,7 +246,7 @@ export function PricingThreeColumnPage({
             {!pending ? <ArrowRight className='h-4 w-4' aria-hidden /> : null}
           </button>
           <p className='mt-3 text-center text-xs text-examen-inkMuted'>
-            {billing === 'monthly' ? 'Sans engagement · Résiliable à tout moment' : 'Paiement unique · Accès jusqu’au 11 juin 2026'}
+            {billing === 'monthly' ? 'Sans engagement · Résiliable à tout moment' : 'Paiement unique · Pass session 2027, accès jusqu’à l’examen'}
           </p>
         </section>
       </div>
@@ -283,7 +268,7 @@ export function PricingThreeColumnPage({
 const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: "Quelle est la différence entre l'abonnement mensuel et le pass session ?",
-    a: "Le mensuel à 9,90 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass session à 49 € est un paiement unique qui débloque tout le contenu jusqu'au 11 juin 2026 (jour de l'épreuve écrite). Si vous prévoyez de réviser plus de 5 mois, le pass est plus économique.",
+    a: "Le mensuel à 9,90 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass session 2027 à 49 € est un paiement unique qui débloque tout le contenu jusqu'à l'examen. Si vous prévoyez de réviser plus de 5 mois, le pass est plus économique.",
   },
   {
     q: 'Le contenu est-il à jour des dernières lois ?',
@@ -291,7 +276,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Puis-je tester avant de payer ?',
-    a: "Oui. La création d'un compte donne accès à 7 jours d'essai complet, puis bascule en plan gratuit (5 quiz/jour, 6 fiches fondamentaux, parcours en 7 leçons). Aucune carte bancaire n'est demandée à l'inscription.",
+    a: "Oui. La création d'un compte donne accès à 7 jours d'essai complet, puis bascule en plan gratuit (5 quiz/jour, fiches fondamentaux en accès libre, parcours en 7 leçons). Aucune carte bancaire n'est demandée à l'inscription.",
   },
   {
     q: 'Comment fonctionne la garantie satisfait ou remboursé ?',
@@ -303,11 +288,11 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Y a-t-il des supports pour l'épreuve d'oral ?",
-    a: "Oui. Le contenu Premium couvre l'épreuve écrite (rédaction d'un PV ou d'un rapport de synthèse à partir d'une enquête) et fournit les fondamentaux de procédure pénale, articulation et juridictions de jugement nécessaires aux oraux d'admission (à partir du 15 juin 2026).",
+    a: "Oui. Le contenu Premium couvre l'épreuve écrite (rédaction d'un PV ou d'un rapport de synthèse à partir d'une enquête) et fournit les fondamentaux de procédure pénale, articulation et juridictions de jugement nécessaires aux oraux d'admission.",
   },
   {
     q: "Que se passe-t-il après l'examen ?",
-    a: "Le pass session reste accessible jusqu'au 11 juin 2026. Si vous repassez l'examen l'année suivante, un nouveau pass est nécessaire (-30 % pour les anciens souscripteurs). Pour le mensuel, vous pouvez résilier à tout moment depuis votre espace personnel.",
+    a: "Le pass session 2027 reste accessible jusqu'à l'examen. Si vous repassez l'examen à la session suivante, un nouveau pass est nécessaire. Pour le mensuel, vous pouvez résilier à tout moment depuis votre espace personnel.",
   },
 ];
 

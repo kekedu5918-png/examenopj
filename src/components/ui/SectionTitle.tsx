@@ -78,7 +78,7 @@ export function SectionTitle({
       </TitleTag>
 
       {subtitle ? (
-        <p className='max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 md:text-lg'>{subtitle}</p>
+        <p className='max-w-2xl text-base leading-relaxed text-slate-400 dark:text-slate-400 md:text-lg'>{subtitle}</p>
       ) : null}
     </motion.div>
   );

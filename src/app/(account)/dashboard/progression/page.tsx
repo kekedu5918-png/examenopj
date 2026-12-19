@@ -109,7 +109,7 @@ export default async function ProgressionPage() {
                 </li>
               </ul>
               {flashSummary.lastUpdated ? (
-                <p className='text-xs text-slate-500'>
+                <p className='text-xs text-slate-400'>
                   Dernière mise à jour : {new Date(flashSummary.lastUpdated).toLocaleString('fr-FR')}
                 </p>
               ) : null}
@@ -139,7 +139,7 @@ export default async function ProgressionPage() {
                   <span className='tabular-nums text-cyan-700 dark:text-cyan-300'>
                     {row.score}/{row.total} ({Number(row.percent).toFixed(0)} %)
                   </span>
-                  <span className='w-full text-xs text-ds-text-muted dark:text-slate-500'>
+                  <span className='w-full text-xs text-ds-text-muted dark:text-slate-400'>
                     {row.created_at ? new Date(row.created_at).toLocaleString('fr-FR') : ''}
                   </span>
                 </li>

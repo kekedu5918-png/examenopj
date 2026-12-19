@@ -8,7 +8,7 @@ import { LANDING_EASE } from '@/components/home/motion';
 
 const icons = [BookOpen, Scale, ScrollText, Brain] as const;
 
-export function HomeStatsSection() {
+export function HomeStatsSection({ catalogTotal, quizTotal }: { catalogTotal: number; quizTotal: number }) {
   const shouldReduce = useReducedMotion();
   const stats = [
     {
@@ -17,17 +17,17 @@ export function HomeStatsSection() {
       label: 'Fascicules officiels',
       sublabel: 'SDCP complets',
       Icon: icons[0],
-      color: 'from-blue-500 to-cyan-400',
-      iconBg: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+      color: 'from-ij-accent to-ij-accent/40',
+      iconBg: 'bg-ij-accent/10 text-ij-accent border-ij-accent/25',
     },
     {
-      finalValue: 160,
+      finalValue: catalogTotal,
       suffix: '' as const,
-      label: 'Infractions détaillées',
+      label: 'Infractions au référentiel',
       sublabel: 'éléments constitutifs',
       Icon: icons[1],
-      color: 'from-violet-500 to-purple-400',
-      iconBg: 'bg-violet-500/10 text-violet-400 border-violet-500/20',
+      color: 'from-ij-accent to-ij-accent/40',
+      iconBg: 'bg-ij-accent/10 text-ij-accent border-ij-accent/25',
     },
     {
       finalValue: 3,
@@ -35,17 +35,17 @@ export function HomeStatsSection() {
       label: 'Épreuves couvertes',
       sublabel: 'écrit · dossier · oral',
       Icon: icons[2],
-      color: 'from-emerald-500 to-teal-400',
-      iconBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+      color: 'from-ij-accent to-ij-accent/40',
+      iconBg: 'bg-ij-accent/10 text-ij-accent border-ij-accent/25',
     },
     {
-      finalValue: 230,
-      suffix: '+' as const,
+      finalValue: quizTotal,
+      suffix: '' as const,
       label: 'Questions de quiz',
       sublabel: 'avec correction détaillée',
       Icon: icons[3],
-      color: 'from-amber-500 to-orange-400',
-      iconBg: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+      color: 'from-ij-accent to-ij-accent/40',
+      iconBg: 'bg-ij-accent/10 text-ij-accent border-ij-accent/25',
     },
   ] as const;
 

@@ -52,7 +52,7 @@ export function PVCoursPhaseAExercises() {
 
         <div className='space-y-3'>
           <h3 className='text-xs font-bold uppercase tracking-wider text-cyan-400/90'>Bloc 1 — Garde à vue</h3>
-          <p className='max-w-3xl text-xs text-gray-500'>
+          <p className='max-w-3xl text-xs text-gray-400'>
             Notification et fin de mesure : socle pour l’épreuve 2 (rédaction ME1).
           </p>
         </div>
@@ -60,7 +60,7 @@ export function PVCoursPhaseAExercises() {
 
         <div className='space-y-3 border-t border-white/10 pt-12'>
           <h3 className='text-xs font-bold uppercase tracking-wider text-amber-400/90'>Extraits supplémentaires (programme)</h3>
-          <p className='max-w-3xl text-xs text-gray-500'>
+          <p className='max-w-3xl text-xs text-gray-400'>
             Squelettes calés sur les rubriques enquête de voisinage, audition de témoin, interpellation et constitution de groupe.
           </p>
         </div>

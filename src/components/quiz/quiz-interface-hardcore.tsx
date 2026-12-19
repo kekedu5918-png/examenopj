@@ -161,7 +161,7 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                 }}
                 placeholder='Votre réponse…'
                 className={cn(
-                  'w-full resize-y rounded-xl border bg-black/30 px-4 py-3 text-base text-white placeholder:text-slate-600',
+                  'w-full resize-y rounded-xl border bg-black/30 px-4 py-3 text-base text-white placeholder:text-slate-400',
                   'border-white/15 focus:border-amber-500/40 focus:outline-none focus:ring-2 focus:ring-amber-500/25',
                   locked && 'cursor-not-allowed opacity-70'
                 )}
@@ -183,7 +183,7 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                 >
                   Valider
                 </motion.button>
-                <span className='text-xs text-slate-500'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
+                <span className='text-xs text-slate-400'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
               </div>
             </div>
 

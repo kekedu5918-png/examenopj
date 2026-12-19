@@ -350,7 +350,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
             <div className='relative space-y-8'>
               {/* ── Catégorie ── */}
               <div className='space-y-3'>
-                <p className='text-[10px] font-black uppercase tracking-[0.15em] text-slate-500'>Catégorie</p>
+                <p className='text-[10px] font-black uppercase tracking-[0.15em] text-slate-400'>Catégorie</p>
                 <div className='flex flex-wrap gap-2'>
                   {(
                     [
@@ -379,7 +379,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
               {/* ── Module F01–F15 ── */}
               {categoryFilter === 'all' ? (
                 <div className='space-y-3'>
-                  <p className='text-[10px] font-black uppercase tracking-[0.15em] text-slate-500'>Module thématique</p>
+                  <p className='text-[10px] font-black uppercase tracking-[0.15em] text-slate-400'>Module thématique</p>
                   <div className='flex flex-wrap gap-1.5'>
                     <button
                       type='button'
@@ -388,7 +388,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                         'rounded-full border px-3 py-1.5 text-xs font-bold transition-all duration-150',
                         fascicule === 'all'
                           ? 'border-amber-500/50 bg-amber-500/15 text-amber-200'
-                          : 'border-white/[0.08] bg-white/[0.02] text-slate-500 hover:border-white/15 hover:text-slate-300',
+                          : 'border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/15 hover:text-slate-300',
                       )}
                     >
                       Tous
@@ -403,7 +403,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                           'rounded-full border px-3 py-1.5 text-xs font-bold transition-all duration-150',
                           fascicule === f.numero
                             ? 'border-amber-500/50 bg-amber-500/15 text-amber-200'
-                            : 'border-white/[0.08] bg-white/[0.02] text-slate-500 hover:border-white/15 hover:text-slate-300',
+                            : 'border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/15 hover:text-slate-300',
                         )}
                       >
                         F{String(f.numero).padStart(2, '0')}
@@ -415,7 +415,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
 
               {/* ── Contenu à réviser ── */}
               <div className='space-y-3'>
-                <p className='text-[10px] font-black uppercase tracking-[0.15em] text-slate-500'>Contenu à réviser</p>
+                <p className='text-[10px] font-black uppercase tracking-[0.15em] text-slate-400'>Contenu à réviser</p>
                 <div className='grid grid-cols-3 gap-3'>
                   {(
                     [
@@ -439,9 +439,9 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                         )}
                       >
                         {isActive && <div className='absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-current to-transparent opacity-40' />}
-                        <Icon className={cn('h-5 w-5 shrink-0', isActive ? m.activeIcon : 'text-slate-600')} strokeWidth={1.75} />
+                        <Icon className={cn('h-5 w-5 shrink-0', isActive ? m.activeIcon : 'text-slate-400')} strokeWidth={1.75} />
                         <span className='text-sm font-bold leading-tight'>{m.label}</span>
-                        <span className={cn('text-[10px] leading-snug', isActive ? 'opacity-70' : 'text-slate-600')}>{m.desc}</span>
+                        <span className={cn('text-[10px] leading-snug', isActive ? 'opacity-70' : 'text-slate-400')}>{m.desc}</span>
                       </button>
                     );
                   })}
@@ -467,8 +467,8 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                     <span className='text-slate-400'>Cartes disponibles</span>
                     <div className='flex items-center gap-2'>
                       <span className='font-bold tabular-nums text-amber-300'>{playableForMode.length}</span>
-                      <span className='text-slate-600'>·</span>
-                      <span className='text-slate-500'>~{Math.max(1, Math.ceil(playableForMode.length * 0.25))} min</span>
+                      <span className='text-slate-400'>·</span>
+                      <span className='text-slate-400'>~{Math.max(1, Math.ceil(playableForMode.length * 0.25))} min</span>
                     </div>
                   </div>
                   <button

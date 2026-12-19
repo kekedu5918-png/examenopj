@@ -53,7 +53,7 @@ function CategoryItem({ cat }: { cat: CategoryProgressData }) {
 
       <div className='flex items-center justify-between'>
         <p className='text-xs text-slate-400'>{style.label}</p>
-        <p className='text-xs text-slate-500'>{cat.totalAttempts} session{cat.totalAttempts > 1 ? 's' : ''}</p>
+        <p className='text-xs text-slate-400'>{cat.totalAttempts} session{cat.totalAttempts > 1 ? 's' : ''}</p>
       </div>
 
       {(cat.urgency === 'critical' || cat.urgency === 'high') && (

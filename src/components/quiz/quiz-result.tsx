@@ -90,7 +90,7 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
         >
           {msg}
         </motion.p>
-        <p className='mt-1 text-sm text-slate-500'>Quiz terminé · {total} questions</p>
+        <p className='mt-1 text-sm text-slate-400'>Quiz terminé · {total} questions</p>
       </div>
 
       {/* Score central */}
@@ -102,9 +102,9 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
       >
         <div className='text-center'>
           <p className={`font-sans text-6xl font-black tracking-tighter md:text-7xl ${scoreColor}`}>
-            {correct}<span className='text-3xl text-slate-500'>/{total}</span>
+            {correct}<span className='text-3xl text-slate-400'>/{total}</span>
           </p>
-          <p className='mt-1 text-sm text-slate-500'>bonnes réponses</p>
+          <p className='mt-1 text-sm text-slate-400'>bonnes réponses</p>
         </div>
 
         {/* Anneau SVG animé */}
@@ -156,13 +156,13 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
             key={row.label}
             className={`flex items-center justify-between px-5 py-3.5 text-sm ${i < 2 ? 'border-b border-white/[0.05]' : ''}`}
           >
-            <span className='text-slate-500'>{row.label}</span>
+            <span className='text-slate-400'>{row.label}</span>
             <span className={`font-semibold ${row.color}`}>{row.value}</span>
           </div>
         ))}
         {bestPercent != null && (
           <div className='flex items-center justify-between border-t border-white/[0.07] bg-white/[0.02] px-5 py-3.5 text-xs'>
-            <span className='flex items-center gap-1.5 text-slate-500'>
+            <span className='flex items-center gap-1.5 text-slate-400'>
               <Star className='h-3.5 w-3.5 text-amber-400' aria-hidden />
               Meilleur score (ce mode)
             </span>

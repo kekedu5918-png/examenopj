@@ -74,7 +74,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
               <Fragment key={e.id}>
                 {i > 0 ? (
                   <ArrowRight
-                    className='hidden h-7 w-7 shrink-0 rotate-90 text-slate-600 md:block md:rotate-0'
+                    className='hidden h-7 w-7 shrink-0 rotate-90 text-slate-400 md:block md:rotate-0'
                     aria-hidden
                   />
                 ) : null}
@@ -288,7 +288,7 @@ function MemosPanel() {
         </MethodoRappel>
       </div>
 
-      <p className='text-center text-xs text-slate-600'>
+      <p className='text-center text-xs text-slate-400'>
         Rappels de méthode :{' '}
         <Link href='/entrainement' className='text-violet-400 underline-offset-2 hover:underline'>
           hub Entraînement

@@ -293,7 +293,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
             />
           </div>
           <div>
-            <label htmlFor='titre-art' className='text-xs font-semibold uppercase tracking-wide text-gray-500'>
+            <label htmlFor='titre-art' className='text-xs font-semibold uppercase tracking-wide text-gray-400'>
               Titre de votre articulation (optionnel)
             </label>
             <input
@@ -301,7 +301,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
               value={titreArticulation}
               onChange={(e) => setTitreArticulation(e.target.value)}
               placeholder='ARTICULATION DE PROCÉDURE — ENQUÊTE « … » n° …'
-              className='mt-1 w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2 text-sm text-white outline-none placeholder:text-gray-600 focus:border-cyan-500/50'
+              className='mt-1 w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2 text-sm text-white outline-none placeholder:text-gray-400 focus:border-cyan-500/50'
             />
           </div>
         </div>

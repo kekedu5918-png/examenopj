@@ -224,7 +224,7 @@ export default async function DashboardPage() {
                     {phase.phase_number}
                   </span>
                   <p className='text-sm font-semibold text-ds-text-primary dark:text-slate-100'>{phase.name}</p>
-                  <span className='ml-auto text-xs text-ds-text-muted dark:text-slate-500'>
+                  <span className='ml-auto text-xs text-ds-text-muted dark:text-slate-400'>
                     {phase.duration_weeks} sem. — {phase.daily_time_minutes} min/j
                   </span>
                 </div>

@@ -44,7 +44,7 @@ export function EnqueteAlphaFormationProgramme() {
               Mémo examen
             </span>
           </div>
-          <p className='mt-3 text-xs leading-relaxed text-slate-500'>
+          <p className='mt-3 text-xs leading-relaxed text-slate-400'>
             Fiches enrichissables — bascule vers l’onglet <strong className='text-slate-400'>Planches PDF</strong> pour le
             sujet et les corrigés.
           </p>
@@ -80,7 +80,7 @@ export function EnqueteAlphaFormationProgramme() {
                 ))}
               </ul>
             ) : (
-              <ol className='list-decimal space-y-4 pl-5 marker:font-medium marker:text-slate-500'>
+              <ol className='list-decimal space-y-4 pl-5 marker:font-medium marker:text-slate-400'>
                 {section.items.map((item) => (
                   <li key={item.id} className='pl-2'>
                     <div className='rounded-xl border border-white/[0.08] bg-black/25 p-3 md:p-4'>

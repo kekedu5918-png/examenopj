@@ -246,7 +246,7 @@ export function Epreuve2Sections() {
         <div>
           <p className='text-xs font-semibold uppercase tracking-wide text-blue-400'>Suite</p>
           <h2 className='font-sans text-2xl font-bold text-white'>Continuer la préparation</h2>
-          <p className='mt-2 text-sm text-gray-500'>Autres épreuves de l’examen OPJ</p>
+          <p className='mt-2 text-sm text-gray-400'>Autres épreuves de l’examen OPJ</p>
         </div>
         <div className='grid gap-4 sm:grid-cols-2'>
           <Link
@@ -256,7 +256,7 @@ export function Epreuve2Sections() {
             <p className='font-sans text-lg font-semibold text-red-300 group-hover:text-red-200'>
               Épreuve 1 — DPG / DPS
             </p>
-            <p className='mt-2 text-sm text-gray-500 group-hover:text-gray-400'>Droit pénal général et spécial</p>
+            <p className='mt-2 text-sm text-gray-400 group-hover:text-gray-400'>Droit pénal général et spécial</p>
           </Link>
           <Link
             href='/epreuves/epreuve-3'
@@ -265,7 +265,7 @@ export function Epreuve2Sections() {
             <p className='font-sans text-lg font-semibold text-emerald-300 group-hover:text-emerald-200'>
               Épreuve 3 — Oral (CR Parquet)
             </p>
-            <p className='mt-2 text-sm text-gray-500 group-hover:text-gray-400'>Compte rendu téléphonique</p>
+            <p className='mt-2 text-sm text-gray-400 group-hover:text-gray-400'>Compte rendu téléphonique</p>
           </Link>
         </div>
       </motion.section>

@@ -106,7 +106,7 @@ function OnboardingStage({
 const PHASES: Array<{ id: FormationPhase; label: string; desc: string; icon: string }> = [
   { id: 'early', label: 'Je viens de démarrer', desc: 'Formation commencée il y a moins de 2 semaines', icon: '🌱' },
   { id: 'mid', label: 'Je suis à mi-parcours', desc: '4 à 8 semaines de formation déjà effectuées', icon: '📚' },
-  { id: 'late', label: 'Je suis à J-28 de l\'examen', desc: '4 semaines ou moins avant le 11 juin 2026', icon: '🎯' },
+  { id: 'late', label: 'Je suis en phase finale', desc: 'Révision intensive, examen en ligne de mire', icon: '🎯' },
 ];
 
 function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
@@ -424,7 +424,7 @@ function Stage3Diagnostic({
                 !showFeedback && 'border-slate-700 bg-slate-800/60 text-slate-300 hover:border-slate-500',
                 isRight && 'border-emerald-500 bg-emerald-900/30 text-emerald-100',
                 isWrong && 'border-rose-500 bg-rose-900/30 text-rose-100',
-                showFeedback && !isRight && !isWrong && 'border-slate-800 bg-slate-800/30 text-slate-500',
+                showFeedback && !isRight && !isWrong && 'border-slate-800 bg-slate-800/30 text-slate-400',
               )}
             >
               {opt.text}
@@ -571,7 +571,7 @@ function Stage4Results({
         <div className='rounded-2xl border border-blue-500/30 bg-slate-900 p-6 shadow-xl'>
           <h2 className='mb-1 text-lg font-bold text-slate-50'>📋 Votre plan personnalisé</h2>
           <p className='mb-4 text-sm text-slate-400'>
-            {result.plan.total_weeks} semaines jusqu&apos;au {new Date(result.plan.exam_date).toLocaleDateString('fr-FR')}
+            {result.plan.total_weeks} semaines de plan — examen 2027, date officielle à paraître
           </p>
 
           <div className='space-y-3'>
@@ -600,7 +600,7 @@ function Stage4Results({
                     </li>
                   ))}
                 </ul>
-                <p className='mt-2 text-xs text-slate-500'>⏱ {phase.daily_time_minutes} min / jour</p>
+                <p className='mt-2 text-xs text-slate-400'>⏱ {phase.daily_time_minutes} min / jour</p>
               </div>
             ))}
           </div>
@@ -673,7 +673,7 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
         >
           C&apos;est parti ! →
         </Button>
-        <p className='mt-3 text-xs text-slate-500'>⏱ Durée estimée : 2 minutes</p>
+        <p className='mt-3 text-xs text-slate-400'>⏱ Durée estimée : 2 minutes</p>
       </div>
     </OnboardingScreenShell>
   );

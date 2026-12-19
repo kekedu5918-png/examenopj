@@ -75,7 +75,7 @@ function VersoContent({ card, facet }: { card: Flashcard; facet: FlashcardFacet 
     );
   }
   if (facet === 'materiel') {
-    if (!card.materiel.length) return <p className={`${VERSO_TEXT} text-gray-500`}>—</p>;
+    if (!card.materiel.length) return <p className={`${VERSO_TEXT} text-gray-400`}>—</p>;
     return (
       <ul className='list-none space-y-3'>
         {card.materiel.map((line, i) => (
@@ -91,7 +91,7 @@ function VersoContent({ card, facet }: { card: Flashcard; facet: FlashcardFacet 
   }
   if (facet === 'moral') {
     const m = card.moral?.trim() ?? '';
-    if (!m) return <p className={`${VERSO_TEXT} text-gray-500`}>—</p>;
+    if (!m) return <p className={`${VERSO_TEXT} text-gray-400`}>—</p>;
     const moralParts = splitRecapElements(m);
     if (moralParts.length <= 1) {
       return <FlashcardRichText text={m} className={`${VERSO_TEXT} [&_p]:text-gray-100`} />;
@@ -109,7 +109,7 @@ function VersoContent({ card, facet }: { card: Flashcard; facet: FlashcardFacet 
       </ul>
     );
   }
-  return <p className={`${VERSO_TEXT} text-gray-500`}>—</p>;
+  return <p className={`${VERSO_TEXT} text-gray-400`}>—</p>;
 }
 
 export function FlashcardInterface({
@@ -172,14 +172,14 @@ export function FlashcardInterface({
               transition={{ duration: 0.4, ease: 'easeOut' }}
             />
           </div>
-          <span className='text-xs font-medium text-slate-500'>{index + 1}/{total}</span>
+          <span className='text-xs font-medium text-slate-400'>{index + 1}/{total}</span>
         </div>
 
         {/* Compteurs */}
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-2'>
-            <span className='rounded-full bg-white/[0.03] px-2.5 py-1 text-xs text-slate-500'>{badge}</span>
-            <span className='hidden text-xs text-slate-600 sm:inline'>{fasciculeLabel}</span>
+            <span className='rounded-full bg-white/[0.03] px-2.5 py-1 text-xs text-slate-400'>{badge}</span>
+            <span className='hidden text-xs text-slate-400 sm:inline'>{fasciculeLabel}</span>
           </div>
           <div className='flex gap-2 text-xs font-semibold'>
             <span className='flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/[0.07] px-2.5 py-1 text-emerald-400'>
@@ -235,7 +235,7 @@ export function FlashcardInterface({
 
                 {card.legal?.trim() ? (
                   <div className='w-full max-w-sm rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-center'>
-                    <p className='text-[10px] font-bold uppercase tracking-widest text-slate-500'>Cadre légal</p>
+                    <p className='text-[10px] font-bold uppercase tracking-widest text-slate-400'>Cadre légal</p>
                     <div className='mt-2 max-h-32 overflow-y-auto text-xs leading-relaxed text-slate-300 [-webkit-overflow-scrolling:touch]'>
                       <FlashcardRichText text={card.legal.trim()} className='[&_em]:text-slate-200 [&_p]:text-slate-300' />
                     </div>
@@ -247,7 +247,7 @@ export function FlashcardInterface({
                 </p>
               </div>
 
-              <div className='flex items-center justify-center gap-2 text-xs text-slate-600'>
+              <div className='flex items-center justify-center gap-2 text-xs text-slate-400'>
                 <motion.span
                   animate={shouldReduce ? {} : { opacity: [0.4, 1, 0.4] }}
                   transition={{ duration: 2, repeat: Infinity }}
@@ -296,7 +296,7 @@ export function FlashcardInterface({
         animate={{ opacity: flipped ? 1 : 0, y: flipped ? 0 : 8, pointerEvents: flipped ? 'auto' : 'none' }}
         transition={{ duration: 0.25 }}
       >
-        <p className='mb-3 text-center text-xs text-slate-600'>Comment ça s&apos;est passé ?</p>
+        <p className='mb-3 text-center text-xs text-slate-400'>Comment ça s&apos;est passé ?</p>
         <div className='grid grid-cols-3 gap-2.5'>
           <button
             type='button'

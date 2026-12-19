@@ -27,7 +27,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { ENQUETES } from '@/data/enquetes-data';
-import { getDaysUntilExam } from '@/lib/exam-countdown';
 
 export type InfractionPreviewItem = {
   id: string;
@@ -73,9 +72,9 @@ export function StartHereSection() {
   ] as const;
 
   const colorMap = {
-    blue:   { icon: 'border-blue-500/20 bg-blue-500/10 text-blue-400',    card: 'hover:border-blue-500/30 hover:bg-blue-500/[0.04]',    step: 'text-blue-500/40' },
-    violet: { icon: 'border-violet-500/20 bg-violet-500/10 text-violet-400', card: 'hover:border-violet-500/30 hover:bg-violet-500/[0.04]', step: 'text-violet-500/40' },
-    cyan:   { icon: 'border-cyan-500/20 bg-cyan-500/10 text-cyan-400',    card: 'hover:border-cyan-500/30 hover:bg-cyan-500/[0.04]',    step: 'text-cyan-500/40' },
+    blue:   { icon: 'border-ij-accent/20 bg-ij-accent/10 text-ij-accent',    card: 'hover:border-ij-accent/30 hover:bg-ij-accent/[0.04]',    step: 'text-ij-accent/40' },
+    violet: { icon: 'border-ij-accent/20 bg-ij-accent/10 text-ij-accent', card: 'hover:border-ij-accent/30 hover:bg-ij-accent/[0.04]', step: 'text-ij-accent/40' },
+    cyan:   { icon: 'border-ij-accent/20 bg-ij-accent/10 text-ij-accent',    card: 'hover:border-ij-accent/30 hover:bg-ij-accent/[0.04]',    step: 'text-ij-accent/40' },
   } as const;
 
   return (
@@ -84,7 +83,7 @@ export function StartHereSection() {
         <SectionTitle
           titleId='start-here-title'
           badge='PARCOURS'
-          badgeClassName='text-cyan-200'
+          badgeClassName='text-ij-accent'
           title='Par où commencer ?'
           titleGradient
           size='display'
@@ -171,7 +170,7 @@ export function HomeEnquetesPillarSection() {
           <SectionTitle
             titleId='enquetes-pilier-title'
             badge='PILIER N°1 · Exclusif'
-            badgeClassName='text-violet-200'
+            badgeClassName='text-ij-accent'
             title='Les enquêtes — la trame de la formation'
             titleGradient
             size='display'
@@ -240,7 +239,7 @@ export function HomeEpreuvesLandingSection() {
         <SectionTitle
           titleId='home-epreuves-title'
           badge='ÉPREUVES'
-          badgeClassName='text-rose-200'
+          badgeClassName='text-ij-accent'
           title='3 épreuves. Une méthode pour chacune.'
           titleGradient
           size='display'
@@ -250,12 +249,12 @@ export function HomeEpreuvesLandingSection() {
         <div className='grid gap-6 md:grid-cols-3'>
           <MotionLink
             href='/epreuves/epreuve-1'
-            className='group rounded-3xl border border-ij-border/70 bg-gradient-to-b from-ij-surface-2/40 to-ij-surface-2/15 p-7 shadow-lg shadow-black/20 ring-1 ring-ij-border/40 transition hover:border-rose-500/35'
+            className='group rounded-3xl border border-ij-border/70 bg-gradient-to-b from-ij-surface-2/40 to-ij-surface-2/15 p-7 shadow-lg shadow-black/20 ring-1 ring-ij-border/40 transition hover:border-ij-accent/35'
             whileTap={{ scale: 0.96 }}
             whileHover={shouldReduce ? {} : { scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
           >
-            <Scale className='h-10 w-10 text-rose-400' strokeWidth={1.5} aria-hidden />
+            <Scale className='h-10 w-10 text-ij-accent' strokeWidth={1.5} aria-hidden />
             <h3 className='mt-4 font-ij-display text-lg font-bold text-ij-text'>Épreuve 1</h3>
             <p className='mt-1 text-sm text-ij-text-muted'>DPG / DPS — 3 h · coef. 2</p>
             <p className='mt-3 text-sm text-ij-text'>Qualification des infractions.</p>
@@ -332,7 +331,7 @@ export function HomeInfractionsPreviewSection({ items }: { items: InfractionPrev
           titleId='home-infractions-title'
           badge='ÉPREUVE 1'
           badgeClassName='bg-amber-500/20 text-amber-200'
-          title="55 infractions à maîtriser pour l'épreuve 1"
+          title="Les infractions à maîtriser pour l'épreuve 1"
           subtitle="Chaque infraction : élément légal, matériel, moral, et les pièges de l'examen. Aucune ne doit t'échapper."
           className='mx-auto mb-8 max-w-2xl text-center'
         />
@@ -341,7 +340,7 @@ export function HomeInfractionsPreviewSection({ items }: { items: InfractionPrev
             <AccordionItem key={it.id} value={it.id} className='rounded-xl border border-white/[0.08] bg-white/[0.02] px-4'>
               <AccordionTrigger className='flex flex-col items-stretch gap-2 py-4 text-left hover:no-underline sm:flex-row sm:items-start'>
                 <span className='flex flex-wrap gap-2'>
-                  <span className='shrink-0 rounded-md bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-rose-200'>
+                  <span className='shrink-0 rounded-md bg-ij-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase text-ij-accent'>
                     Épreuve 1 — Qualification
                   </span>
                   <span className='shrink-0 rounded-md border border-white/10 px-2 py-0.5 font-mono-label text-[10px] text-examen-inkMuted'>
@@ -365,7 +364,7 @@ export function HomeInfractionsPreviewSection({ items }: { items: InfractionPrev
             href='/infractions'
             className='inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]'
           >
-            Voir les 55 infractions
+            Voir le référentiel des infractions
             <ArrowRight className='h-4 w-4' aria-hidden />
           </Link>
         </div>
@@ -395,7 +394,7 @@ export function HomeFondamentauxPreviewSection() {
         <SectionTitle
           titleId='home-fond-title'
           badge='SOCLE'
-          badgeClassName='bg-sky-500/20 text-sky-200'
+          badgeClassName='bg-ij-accent/20 text-ij-accent'
           title="Les fondamentaux de l'OPJ"
           subtitle="Le socle de procédure que tout OPJ doit maîtriser en fond : cadres d'enquête, contrôle d'identité, GAV, nullités."
           className='mx-auto mb-12 max-w-2xl text-center'
@@ -410,7 +409,7 @@ export function HomeFondamentauxPreviewSection() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
             >
               <GlassCard hover padding='p-5' className='h-full border-white/10'>
-                <b.icon className='h-8 w-8 text-sky-400' strokeWidth={1.5} aria-hidden />
+                <b.icon className='h-8 w-8 text-ij-accent' strokeWidth={1.5} aria-hidden />
                 <h3 className='mt-3 font-display text-base font-bold text-white'>{b.title}</h3>
                 <p className='mt-1 text-sm text-examen-inkMuted'>{b.line}</p>
               </GlassCard>
@@ -420,7 +419,7 @@ export function HomeFondamentauxPreviewSection() {
         <div className='mt-10 text-center'>
           <Link
             href='/fondamentaux'
-            className='inline-flex items-center gap-2 rounded-xl bg-sky-500/20 px-6 py-3 text-sm font-semibold text-sky-100 ring-1 ring-sky-500/30 transition hover:bg-sky-500/30'
+            className='inline-flex items-center gap-2 rounded-xl bg-ij-accent/20 px-6 py-3 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/30 transition hover:bg-ij-accent/30'
           >
             Accéder aux fondamentaux
             <ArrowRight className='h-4 w-4' aria-hidden />
@@ -449,10 +448,10 @@ export function TerrainOriginSection() {
           et à mesure. Quand le cours évolue, le site évolue.
         </p>
         <div className='mx-auto mt-10 max-w-md rounded-2xl border border-ij-border/70 bg-ij-surface-2/30 px-6 py-5 text-sm leading-relaxed text-ij-text'>
-          <p className='font-semibold text-ij-text'>Gardien de la paix · Formation OPJ 2026</p>
+          <p className='font-semibold text-ij-text'>Gardien de la paix · Formation OPJ</p>
           <p className='mt-1 text-ij-text-muted'>Paris · Site indépendant</p>
           <p className='mt-3 text-xs text-ij-text-muted'>
-            Rédigé par un gardien de la paix en formation OPJ · Paris · 2026 — pas de prénom ni de photo : anonymat
+            Rédigé par un gardien de la paix en formation OPJ · Paris — pas de prénom ni de photo : anonymat
             volontaire.
           </p>
         </div>
@@ -485,7 +484,7 @@ export function HomeTestimonialsSection() {
         },
         {
           quote:
-            "Profil examen blanc : 2 enquêtes complètes par semaine + sujets blancs corrigés et rapport de synthèse type pour s'auto-évaluer.",
+            "Profil examen blanc : enquêtes complètes et sujets d'entraînement PV / rapport de synthèse pour s'auto-évaluer.",
           author: 'Profil C — entraînement intensif',
         },
       ] as const,
@@ -549,7 +548,6 @@ export function HomeTestimonialsSection() {
 export function HomeFinalPricingSection() {
   const shouldReduce = useReducedMotion();
   const MotionLink = motion(Link);
-  const daysLeft = getDaysUntilExam();
 
   return (
     <section className='relative overflow-hidden border-t border-ij-border/50 px-4 py-20 md:py-28'>
@@ -561,7 +559,7 @@ export function HomeFinalPricingSection() {
       <div className='relative mx-auto max-w-5xl'>
         <div className='mb-12 text-center'>
           <p className='mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
-            J-{daysLeft} — Session 2026
+            Examen 2027 — date officielle à paraître
           </p>
           <h2 className='font-ij-sans text-4xl font-extrabold tracking-tight text-ij-text md:text-5xl'>
             Prêt à commencer ?
@@ -579,7 +577,7 @@ export function HomeFinalPricingSection() {
             <p className='mt-1 text-sm text-ij-text-muted'>Pour tester le rythme et la méthode.</p>
             <ul className='mt-5 flex-1 space-y-2.5 text-sm text-ij-text-muted'>
               {[
-                '6 fiches fondamentaux',
+                '46 fiches fondamentaux en accès libre',
                 '5 questions de quiz / jour',
                 'Parcours guidé étape par étape',
               ].map((f) => (
@@ -614,11 +612,11 @@ export function HomeFinalPricingSection() {
             <h3 className='font-ij-sans text-2xl font-extrabold text-ij-text'>
               9,90 €<span className='text-base font-normal text-ij-text-muted'>/mois</span>
             </h3>
-            <p className='mt-1 text-sm text-ij-text-muted'>ou 49 € accès jusqu&apos;au 11 juin</p>
+            <p className='mt-1 text-sm text-ij-text-muted'>ou 49 € le pass session 2027, accès jusqu&apos;à l&apos;examen</p>
             <ul className='mt-5 flex-1 space-y-2.5 text-sm text-ij-text-muted'>
               {[
                 'Tout le contenu — 15 thèmes du programme',
-                'Enquêtes complètes avec corrections',
+                '2 enquêtes complètes + 8 fiches thématiques',
                 "Modèles de PV et articulation",
                 'Quiz illimités + répétition espacée',
               ].map((f) => (
@@ -649,7 +647,7 @@ export function HomeFinalPricingSection() {
         </p>
 
         <p className='mt-10 text-center text-xs text-ij-text-subtle'>
-          Rédigé par un gardien de la paix en formation OPJ présentielle · Paris · Session 2026
+          Rédigé par un gardien de la paix en formation OPJ présentielle · Paris
         </p>
       </div>
     </section>
@@ -690,7 +688,7 @@ export function HomeProgrammeCompletSection({
                 <AccordionItem key={it.id} value={it.id} className='rounded-xl border border-ij-border/70 bg-ij-surface-2/25 px-4'>
                   <AccordionTrigger className='flex flex-col items-stretch gap-2 py-4 text-left hover:no-underline sm:flex-row sm:items-start'>
                     <span className='flex flex-wrap gap-2'>
-                      <span className='shrink-0 rounded-md bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-rose-200'>
+                      <span className='shrink-0 rounded-md bg-ij-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase text-ij-accent'>
                         Épreuve 1 — Qualification
                       </span>
                       <span className='shrink-0 rounded-md border border-ij-border/80 px-2 py-0.5 font-mono-label text-[10px] text-ij-text-muted'>

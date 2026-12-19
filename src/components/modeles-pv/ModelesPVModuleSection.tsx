@@ -17,8 +17,8 @@ export function ModelesPVModuleSection({ fasciculeNumero }: Props) {
 
   return (
     <section className='not-prose mt-10 border-t border-white/10 pt-8'>
-      <p className='mb-1 text-sm font-semibold uppercase tracking-wide text-gray-500'>Modèles de PV</p>
-      <p className='mb-4 text-sm text-gray-500'>
+      <p className='mb-1 text-sm font-semibold uppercase tracking-wide text-gray-400'>Modèles de PV</p>
+      <p className='mb-4 text-sm text-gray-400'>
         Modèles officiels alignés sur la formation — ouverture dans l’atelier rédaction PV.
       </p>
       <ul className='m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3'>

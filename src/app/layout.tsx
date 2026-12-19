@@ -84,26 +84,26 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ExamenOPJ — Préparation OPJ 2026',
-    template: '%s | ExamenOPJ — Préparation OPJ 2026',
+    default: 'ExamenOPJ — Préparation OPJ 2027',
+    template: '%s | ExamenOPJ — Préparation OPJ 2027',
   },
   description:
-    "Préparez l'examen OPJ juin 2026 : fondamentaux, infractions, 200+ questions de quiz, flashcards et procédure pénale.",
+    "Préparez l'examen OPJ 2027 : fondamentaux, infractions, 200+ questions de quiz, flashcards et procédure pénale.",
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     siteName: APP_NAME,
     url: siteUrl,
-    title: 'ExamenOPJ — Préparation OPJ 2026',
+    title: 'ExamenOPJ — Préparation OPJ 2027',
     description:
-      "Préparez l'examen OPJ juin 2026 : fondamentaux, infractions, 200+ questions de quiz, flashcards et procédure pénale.",
-    images: [{ url: OG_IMAGE_PATH, width: 1200, height: 630, alt: 'ExamenOPJ — Préparation OPJ 2026' }],
+      "Préparez l'examen OPJ 2027 : fondamentaux, infractions, 200+ questions de quiz, flashcards et procédure pénale.",
+    images: [{ url: OG_IMAGE_PATH, width: 1200, height: 630, alt: 'ExamenOPJ — Préparation OPJ 2027' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ExamenOPJ — Préparation OPJ 2026',
+    title: 'ExamenOPJ — Préparation OPJ 2027',
     description:
-      "Préparez l'examen OPJ juin 2026 : quiz, flashcards, fondamentaux et procédure pénale.",
+      "Préparez l'examen OPJ 2027 : quiz, flashcards, fondamentaux et procédure pénale.",
     images: [`${siteUrl}${OG_IMAGE_PATH}`],
   },
   robots: { index: true, follow: true },

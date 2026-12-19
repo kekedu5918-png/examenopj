@@ -32,20 +32,12 @@ export function Footer() {
               <BrandWordmark href='/' size='footer' />
             </div>
             <p className='max-w-xs text-sm leading-relaxed text-ij-text-muted'>
-              Préparation complète à l&apos;examen OPJ session 2026.
+              Préparation complète à l&apos;examen OPJ session 2027.
               <br />
               Site indépendant · Non affilié à l&apos;administration.
             </p>
           </div>
 
-          {/* Live status */}
-          <div className='flex items-center gap-2 rounded-full border border-ij-success/25 bg-ij-success/10 px-4 py-2 text-xs font-semibold text-ij-success'>
-            <span className='relative flex h-2 w-2'>
-              <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-ij-success opacity-60' />
-              <span className='relative inline-flex h-2 w-2 rounded-full bg-ij-success' />
-            </span>
-            Contenu mis à jour — Juin 2026
-          </div>
         </div>
 
         {/* Links grid */}

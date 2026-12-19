@@ -47,7 +47,7 @@ type PVLineProps = {
 export function PVLine({ m, i, indent = 0, noDash = false }: PVLineProps) {
   return (
     <div className={`text-sm leading-relaxed text-gray-300 ${indentClass(indent)}`}>
-      {!noDash ? <span className='text-gray-500'>— </span> : null}
+      {!noDash ? <span className='text-gray-400'>— </span> : null}
       <span className='font-bold text-white'>{m}</span>
       {i ? <span className='italic text-blue-400'> {i}</span> : null}
     </div>
@@ -58,7 +58,7 @@ export function PVLine({ m, i, indent = 0, noDash = false }: PVLineProps) {
 export function PVItalicBullet({ text, indent = 2 }: { text: string; indent?: 0 | 1 | 2 }) {
   return (
     <div className={`text-sm italic leading-relaxed text-blue-400 ${indentClass(indent)}`}>
-      <span className='text-gray-500'>— </span>
+      <span className='text-gray-400'>— </span>
       {text}
     </div>
   );
@@ -83,7 +83,7 @@ export function PVDroitsGroup({
             key={idx}
             className={`text-sm leading-relaxed text-gray-300 ${b.sub ? 'pl-8' : 'pl-4'}`}
           >
-            <span className='text-gray-500'>— </span>
+            <span className='text-gray-400'>— </span>
             {b.m ? (
               <>
                 <span className='font-bold text-white'>{b.m}</span>

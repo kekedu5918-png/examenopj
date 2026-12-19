@@ -32,7 +32,7 @@ export function PVMe1DocumentShell({ left, right, className, plain = true }: She
           )}
         >
           {!plain ? (
-            <div className='mb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 print:text-black md:text-[11px]'>
+            <div className='mb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 print:text-black md:text-[11px]'>
               Marge
             </div>
           ) : null}
@@ -45,7 +45,7 @@ export function PVMe1DocumentShell({ left, right, className, plain = true }: She
           )}
         >
           {!plain ? (
-            <div className='mb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 print:text-black md:text-[11px]'>
+            <div className='mb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 print:text-black md:text-[11px]'>
               Procès-verbal
             </div>
           ) : null}

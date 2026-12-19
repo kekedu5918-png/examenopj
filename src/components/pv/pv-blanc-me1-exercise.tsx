@@ -9,7 +9,7 @@ import { ME1_PV_BLANC_LEFT, ME1_PV_BLANC_RIGHT } from '@/data/pv-me1-plainte-exe
 const STORAGE_KEY = 'examenopj-pv-me1-blanc-v1';
 
 const colClass =
-  'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-gray-100 placeholder:text-slate-600 focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
+  'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-gray-100 placeholder:text-slate-400 focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
 
 /**
  * Feuille type ME1 (marge + filet + en-têtes) : intérieur entièrement libre pour répéter tout type de PV.
@@ -89,9 +89,9 @@ export function PVBlancMe1Exercise() {
           </button>
         </div>
         {!hydrated ? (
-          <span className='text-[11px] text-slate-600'>Chargement du brouillon…</span>
+          <span className='text-[11px] text-slate-400'>Chargement du brouillon…</span>
         ) : (
-          <span className='text-[11px] text-slate-600'>Brouillon sauvegardé localement.</span>
+          <span className='text-[11px] text-slate-400'>Brouillon sauvegardé localement.</span>
         )}
       </div>
 

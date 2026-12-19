@@ -25,7 +25,7 @@ export function ContentReviewStrip({ className, compact }: Props) {
     return (
       <p
         className={cn(
-          'flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500',
+          'flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400',
           className,
         )}
       >
@@ -54,7 +54,7 @@ export function ContentReviewStrip({ className, compact }: Props) {
           <p className='font-semibold text-cyan-100'>Contrôle des contenus</p>
           <p className='text-xs leading-relaxed text-slate-400'>
             Dernière passe éditoriale : <time dateTime={CONTENT_REVIEW.lastReviewDate}>{formatted}</time>
-            <span className='text-slate-500'> · </span>
+            <span className='text-slate-400'> · </span>
             {CONTENT_REVIEW.scopeShort} La référence reste votre <strong className='text-slate-300'>support institutionnel</strong> et les{' '}
             <Link href={LEGIFRANCE_HOME} className='font-medium text-cyan-400 hover:underline' target='_blank' rel='noopener noreferrer'>
               textes en vigueur sur Légifrance

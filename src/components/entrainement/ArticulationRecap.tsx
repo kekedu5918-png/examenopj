@@ -97,7 +97,7 @@ export function ArticulationRecap({
             <CartoucheValidee key={c.id} data={c} hideEdit />
           ))}
         </div>
-        <p className='text-center text-sm text-slate-600 print:hidden'>
+        <p className='text-center text-sm text-slate-400 print:hidden'>
           {valides.length} côte{valides.length > 1 ? 's' : ''} PV — Articulé le {dateStr}
         </p>
       </div>
@@ -111,7 +111,7 @@ export function ArticulationRecap({
       ) : null}
 
       <div className='print:hidden'>
-        <p className='mb-3 max-w-xl text-xs leading-relaxed text-slate-500'>
+        <p className='mb-3 max-w-xl text-xs leading-relaxed text-slate-400'>
           Astuce : dans la fenêtre d’impression, décochez « En-têtes et pieds de page » pour un rendu propre.
         </p>
       </div>

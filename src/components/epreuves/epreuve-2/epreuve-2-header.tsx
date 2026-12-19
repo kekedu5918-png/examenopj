@@ -30,17 +30,17 @@ export function Epreuve2Header() {
       initial='hidden'
       animate='visible'
     >
-      <motion.nav variants={item} className='mb-8 text-sm text-gray-500' aria-label="Fil d'Ariane">
+      <motion.nav variants={item} className='mb-8 text-sm text-gray-400' aria-label="Fil d'Ariane">
         <Link href='/' className='transition-colors hover:text-gray-300'>
           Accueil
         </Link>
-        <span className='mx-2 text-gray-600' aria-hidden>
+        <span className='mx-2 text-gray-400' aria-hidden>
           &gt;
         </span>
         <Link href='/epreuves' className='transition-colors hover:text-gray-300'>
           Épreuves
         </Link>
-        <span className='mx-2 text-gray-600' aria-hidden>
+        <span className='mx-2 text-gray-400' aria-hidden>
           &gt;
         </span>
         <span className='text-gray-400' aria-current='page'>

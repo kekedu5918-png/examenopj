@@ -79,7 +79,7 @@ export function DashboardStatsGauges({ stats }: Props) {
         <div>
           <h2 className='text-lg font-semibold text-ds-text-primary'>Vue synthèse</h2>
           <p className='text-xs text-ds-text-muted'>
-            Données compte · streak, XP et badges depuis Supabase et le corpus local quiz.
+            Données de votre compte · série, XP et badges, et corpus local du quiz.
           </p>
         </div>
         <div className='flex flex-wrap gap-3 text-xs text-ds-text-muted'>

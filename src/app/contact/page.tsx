@@ -33,7 +33,7 @@ export default function ContactPage() {
       >
         {contactEmail}
       </a>
-      <p className='mt-8 text-xs text-slate-500'>
+      <p className='mt-8 text-xs text-slate-400'>
         Adresse configurable via la variable d&apos;environnement{' '}
         <code className='rounded bg-slate-800 px-1.5 py-0.5 text-slate-300'>NEXT_PUBLIC_CONTACT_EMAIL</code>.
       </p>

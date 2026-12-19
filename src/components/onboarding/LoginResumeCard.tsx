@@ -84,7 +84,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
                     <p className='text-xs text-slate-400'>{rec.reason}</p>
                   </div>
                   {rec.timeMinutes > 0 && (
-                    <span className='shrink-0 text-xs text-slate-500'>{rec.timeMinutes} min</span>
+                    <span className='shrink-0 text-xs text-slate-400'>{rec.timeMinutes} min</span>
                   )}
                 </Link>
               </Button>

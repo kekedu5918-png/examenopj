@@ -10,7 +10,7 @@ type BrandWordmarkProps = {
 };
 
 /**
- * Marque texte sobre (type Apple / Duolingo) : « EXAMEN OPJ » + badge session 2026.
+ * Marque texte sobre (type Apple / Duolingo) : « EXAMEN OPJ » + badge session 2027.
  */
 export function BrandWordmark({ href, className, size = 'header' }: BrandWordmarkProps) {
   const compact = size === 'footer';
@@ -40,7 +40,7 @@ export function BrandWordmark({ href, className, size = 'header' }: BrandWordmar
           compact ? 'px-1.5 py-px text-[9px] tracking-wide' : 'px-2 py-0.5 text-[10px] tracking-[0.08em]',
         )}
       >
-        2026
+        2027
       </span>
     </Link>
   );

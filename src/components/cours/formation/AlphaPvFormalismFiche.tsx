@@ -66,7 +66,7 @@ export function AlphaPvFormalismFiche() {
         aria-label='Sommaire de la fiche'
         className='rounded-2xl border border-white/[0.08] bg-black/35 p-4 md:p-5'
       >
-        <p className='text-[11px] font-bold uppercase tracking-wider text-slate-500'>Sommaire interactif</p>
+        <p className='text-[11px] font-bold uppercase tracking-wider text-slate-400'>Sommaire interactif</p>
         <ul className='mt-3 grid gap-2 sm:grid-cols-2'>
           {SOMMAIRE.map((item) => (
             <li key={item.id}>
@@ -718,7 +718,7 @@ export function AlphaPvFormalismFiche() {
             </p>
           </FormationTip>
         </div>
-        <p className='mt-4 text-center text-[11px] leading-relaxed text-slate-500'>
+        <p className='mt-4 text-center text-[11px] leading-relaxed text-slate-400'>
           Référence de travail : articles CPP cités d&apos;après le document centre (version indiquée par votre
           formation — à croiser avec le texte en vigueur au jour de l&apos;examen).
         </p>

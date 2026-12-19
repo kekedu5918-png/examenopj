@@ -129,7 +129,7 @@ export function Epreuve3Sections() {
           <GlassCard key={title} hover padding='p-5' className='text-center'>
             <Icon className='mx-auto mb-3 h-8 w-8 text-emerald-400' strokeWidth={1.5} />
             <p className='font-semibold text-gray-100'>{title}</p>
-            <p className='mt-2 text-sm text-gray-500'>{desc}</p>
+            <p className='mt-2 text-sm text-gray-400'>{desc}</p>
           </GlassCard>
         ))}
       </div>
@@ -284,7 +284,7 @@ export function Epreuve3Sections() {
             <p className='mt-1 text-sm text-gray-400'>Suivre le canevas préparé lors de la phase I</p>
           </div>
         </div>
-        <p className='text-sm text-gray-500'>
+        <p className='text-sm text-gray-400'>
           Enchaîner ensuite avec les huit points du chapeau introductif, la flèche temporelle et les suites judiciaires
           (sections dédiées ci-dessous).
         </p>
@@ -565,14 +565,14 @@ export function Epreuve3Sections() {
             className='group rounded-2xl border border-red-500/25 bg-white/[0.02] p-6 transition-all hover:border-red-500/40 hover:bg-white/[0.04]'
           >
             <p className='font-sans text-lg font-semibold text-red-300'>Épreuve 1 — DPG/DPS</p>
-            <p className='mt-2 text-sm text-gray-500'>Méthodologie droit pénal</p>
+            <p className='mt-2 text-sm text-gray-400'>Méthodologie droit pénal</p>
           </Link>
           <Link
             href='/epreuves/epreuve-2'
             className='group rounded-2xl border border-blue-500/25 bg-white/[0.02] p-6 transition-all hover:border-blue-500/40 hover:bg-white/[0.04]'
           >
             <p className='font-sans text-lg font-semibold text-blue-300'>Épreuve 2 — Procédure pénale</p>
-            <p className='mt-2 text-sm text-gray-500'>PV, articulation, synthèse</p>
+            <p className='mt-2 text-sm text-gray-400'>PV, articulation, synthèse</p>
           </Link>
         </div>
       </motion.section>

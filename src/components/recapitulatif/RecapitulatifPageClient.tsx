@@ -196,7 +196,7 @@ export function RecapitulatifPageClient({
           ))}
         </div>
         <div className='flex flex-col gap-2 border-t border-white/10 pt-4'>
-          <p className='text-xs font-medium text-gray-500'>Raccourci priorité (filtre les lignes du tableau)</p>
+          <p className='text-xs font-medium text-gray-400'>Raccourci priorité (filtre les lignes du tableau)</p>
           <div className='flex flex-wrap gap-2'>
             {(
               [
@@ -321,7 +321,7 @@ export function RecapitulatifPageClient({
                       >
                         <CellPlain text={row.infraction} compact={compact} />
                         {row.noteExamen ? (
-                          <p className='mt-1 text-[11px] leading-snug text-gray-500 print:text-neutral-600'>{row.noteExamen}</p>
+                          <p className='mt-1 text-[11px] leading-snug text-gray-400 print:text-neutral-600'>{row.noteExamen}</p>
                         ) : null}
                       </td>
                       <td className='px-2 py-2 align-top'>

@@ -67,27 +67,27 @@ function IrresponsabiliteCausesPanel() {
       <div className='rounded-xl border border-emerald-500/15 bg-emerald-500/5 p-4'>
         <p className='text-sm font-bold text-emerald-300'>Responsabilité pleine</p>
         <p className='mt-2 text-sm italic text-gray-300'>« Sa responsabilité est pleine et entière »</p>
-        <p className='mt-2 text-xs text-gray-500'>
+        <p className='mt-2 text-xs text-gray-400'>
           Phrase par défaut quand aucune cause d&apos;irresponsabilité ne s&apos;applique
         </p>
       </div>
       <div className='rounded-xl border border-amber-500/15 bg-amber-500/5 p-4'>
         <p className='text-sm font-bold text-amber-300'>Causes d&apos;irresponsabilité</p>
-        <p className='mt-3 text-xs font-semibold uppercase tracking-wide text-gray-500'>Faits justificatifs</p>
+        <p className='mt-3 text-xs font-semibold uppercase tracking-wide text-gray-400'>Faits justificatifs</p>
         <ol className='mt-2 list-decimal space-y-1 pl-4 text-xs text-gray-400'>
           <li>Ordre de la loi / commandement de l&apos;autorité légitime — art. 122-4</li>
           <li>Légitime défense — art. 122-5</li>
           <li>État de nécessité — art. 122-7</li>
           <li>Lanceur d&apos;alerte — art. 122-9</li>
         </ol>
-        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-gray-500'>Causes de non-imputabilité</p>
+        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-gray-400'>Causes de non-imputabilité</p>
         <ol className='mt-2 list-decimal space-y-1 pl-4 text-xs text-gray-400'>
           <li>Trouble psychique ou neuropsychique — art. 122-1</li>
           <li>Contrainte — art. 122-2</li>
           <li>Erreur de droit ou de fait — art. 122-3</li>
           <li>Minorité — art. 122-8</li>
         </ol>
-        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-gray-500'>Autres</p>
+        <p className='mt-4 text-xs font-semibold uppercase tracking-wide text-gray-400'>Autres</p>
         <ul className='mt-2 list-disc space-y-1 pl-4 text-xs text-gray-400'>
           <li>Usage légitime de l&apos;arme — art. L.435-1 CSI</li>
           <li>Immunité familiale</li>
@@ -168,7 +168,7 @@ export function Epreuve1Sections() {
                 </tbody>
               </table>
             </div>
-            <p className='mt-4 text-sm italic text-gray-500'>
+            <p className='mt-4 text-sm italic text-gray-400'>
               Relier chaque élément du texte à un vrai élément constitutif de l&apos;infraction
             </p>
           </GlassCard>
@@ -204,7 +204,7 @@ export function Epreuve1Sections() {
                 </span>
               </p>
             </div>
-            <p className='mt-4 text-sm text-gray-500'>
+            <p className='mt-4 text-sm text-gray-400'>
               Ne pas oublier les CA spécifiques à chaque infraction (ex : art. 311-4 pour le vol)
             </p>
           </GlassCard>
@@ -318,7 +318,7 @@ export function Epreuve1Sections() {
               <p className='mt-2 text-sm text-gray-400'>
                 Contextualiser : les éléments du thème = les éléments constitutifs
               </p>
-              <p className='mt-1 text-xs text-gray-500'>
+              <p className='mt-1 text-xs text-gray-400'>
                 NOTE : La tentative se démontre ici (commencement d&apos;exécution + absence de désistement volontaire)
               </p>
             </div>
@@ -377,7 +377,7 @@ export function Epreuve1Sections() {
             </div>
           </div>
 
-          <p className='mt-6 flex items-center gap-2 text-sm text-gray-500'>
+          <p className='mt-6 flex items-center gap-2 text-sm text-gray-400'>
             <span className='text-lg' aria-hidden>
               ↻
             </span>
@@ -453,7 +453,7 @@ export function Epreuve1Sections() {
           </span>
         </p>
       </div>
-      <p className='text-sm text-gray-500'>
+      <p className='text-sm text-gray-400'>
         Ne pas oublier les CA spécifiques à chaque infraction (ex. : art. 311-4 pour le vol).
       </p>
 
@@ -624,14 +624,14 @@ export function Epreuve1Sections() {
             className='group rounded-2xl border border-blue-500/25 bg-white/[0.02] p-6 transition-all hover:border-blue-500/40 hover:bg-white/[0.04]'
           >
             <p className='font-sans text-lg font-semibold text-blue-300'>Épreuve 2 — Procédure pénale</p>
-            <p className='mt-2 text-sm text-gray-500'>PV, articulation, synthèse</p>
+            <p className='mt-2 text-sm text-gray-400'>PV, articulation, synthèse</p>
           </Link>
           <Link
             href='/epreuves/epreuve-3'
             className='group rounded-2xl border border-emerald-500/25 bg-white/[0.02] p-6 transition-all hover:border-emerald-500/40 hover:bg-white/[0.04]'
           >
             <p className='font-sans text-lg font-semibold text-emerald-300'>Épreuve 3 — Oral (CR Parquet)</p>
-            <p className='mt-2 text-sm text-gray-500'>Compte rendu téléphonique</p>
+            <p className='mt-2 text-sm text-gray-400'>Compte rendu téléphonique</p>
           </Link>
         </div>
       </section>

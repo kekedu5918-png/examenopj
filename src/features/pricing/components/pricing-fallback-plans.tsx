@@ -63,7 +63,7 @@ export function PricingFallbackPlans() {
           <p className='mt-1 text-sm text-gray-400'>{plan.description}</p>
           <p className='mt-4 flex items-baseline gap-1'>
             <span className='text-3xl font-bold text-white'>{plan.price}</span>
-            <span className='text-gray-500'>{plan.period}</span>
+            <span className='text-gray-400'>{plan.period}</span>
           </p>
           <ul className='mt-6 flex flex-1 flex-col gap-2.5'>
             {plan.features.map((f) => (

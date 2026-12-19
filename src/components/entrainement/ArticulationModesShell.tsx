@@ -54,7 +54,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
         <GlassCard padding='p-6' className='space-y-5 text-sm text-slate-300'>
           <div>
             <p className='font-sans text-lg font-bold text-white'>Modèle officiel — enquête BRAVO (35 actes)</p>
-            <p className='mt-1 text-xs text-gray-500'>Structure type d&apos;articulation en flagrance — formation OPJ</p>
+            <p className='mt-1 text-xs text-gray-400'>Structure type d&apos;articulation en flagrance — formation OPJ</p>
           </div>
           <div className='rounded-lg border border-white/[0.08] bg-white/[0.02] p-4 font-mono text-[11px] text-slate-300'>
             <p className='mb-3 font-sans text-[10px] font-bold uppercase tracking-wide text-amber-300'>Règles de forme</p>
@@ -67,7 +67,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
             </ul>
           </div>
           <div>
-            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-500'>Structure type (35 actes)</p>
+            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-400'>Structure type (35 actes)</p>
             <ol className='space-y-1 text-slate-400'>
               {[
                 '01 — PV de flagrance (ouverture de procédure)',
@@ -89,7 +89,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
               ))}
             </ol>
           </div>
-          <p className='text-xs text-gray-600'>
+          <p className='text-xs text-gray-400'>
             Calé sur le modèle B0_ARTICUL_08242 — vérifier les intitulés exacts sur le support officiel de votre centre de formation.
           </p>
         </GlassCard>
@@ -99,7 +99,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
         <GlassCard padding='p-6' className='space-y-5 text-sm text-slate-300'>
           <div>
             <p className='font-sans text-lg font-bold text-white'>Enquête incidente</p>
-            <p className='mt-1 text-xs text-gray-500'>Changement de cadre en cours d&apos;enquête</p>
+            <p className='mt-1 text-xs text-gray-400'>Changement de cadre en cours d&apos;enquête</p>
           </div>
           <div className='rounded-lg border border-cyan-500/20 bg-cyan-500/[0.05] p-4 text-sm text-gray-300'>
             <p className='font-semibold text-white'>Principe</p>
@@ -110,7 +110,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
             </p>
           </div>
           <div>
-            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-500'>Règles de numérotation</p>
+            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-400'>Règles de numérotation</p>
             <ul className='space-y-2 text-slate-400'>
               <li className='flex gap-2'><span className='text-cyan-400'>→</span>La numérotation repart de <strong className='text-white'>01</strong> dans la nouvelle procédure incidente</li>
               <li className='flex gap-2'><span className='text-cyan-400'>→</span>Chaque procédure dispose de son propre <strong className='text-white'>numéro de procédure</strong></li>
@@ -119,7 +119,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
             </ul>
           </div>
           <div className='rounded-lg border border-white/[0.08] bg-white/[0.02] p-4'>
-            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-500'>Cas fréquents à l&apos;examen</p>
+            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-gray-400'>Cas fréquents à l&apos;examen</p>
             <ul className='space-y-1.5 text-slate-400'>
               <li>• Découverte de stupéfiants lors d&apos;une perquisition vol</li>
               <li>• Violence sur fonctionnaire lors d&apos;une interpellation</li>
@@ -127,7 +127,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre }: P
               <li>• Port d&apos;arme découvert lors d&apos;une fouille de sécurité</li>
             </ul>
           </div>
-          <p className='text-xs text-gray-600'>
+          <p className='text-xs text-gray-400'>
             Référence : B0_ARTICUL_INCID — vérifier la structure exacte sur le support de votre centre de formation.
           </p>
         </GlassCard>

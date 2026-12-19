@@ -66,7 +66,7 @@ export function CadresParcoursHub({ progress }: Props) {
               </p>
             </div>
             <div className='flex flex-col items-start gap-2 rounded-2xl border border-white/10 bg-black/30 px-5 py-4 md:items-end'>
-              <span className='text-[10px] font-bold uppercase tracking-wider text-slate-500'>Progression</span>
+              <span className='text-[10px] font-bold uppercase tracking-wider text-slate-400'>Progression</span>
               <div className='flex items-center gap-3'>
                 <div className='h-2 w-40 overflow-hidden rounded-full bg-white/10'>
                   <motion.div
@@ -137,7 +137,7 @@ export function CadresParcoursHub({ progress }: Props) {
                     <Icon className='h-6 w-6' aria-hidden />
                   </span>
                   {!unlocked ? (
-                    <Lock className='h-4 w-4 text-slate-500' aria-label='Verrouillé' />
+                    <Lock className='h-4 w-4 text-slate-400' aria-label='Verrouillé' />
                   ) : done ? (
                     <span className='rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-200'>
                       OK

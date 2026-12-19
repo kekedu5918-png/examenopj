@@ -101,7 +101,7 @@ function LessonCard({
           ) : null}
           <p className='font-medium text-ds-text-primary dark:text-slate-100'>{le.title}</p>
           {objective ? (
-            <p className='mt-0.5 text-xs text-ds-text-muted/90 dark:text-slate-500'>{objective}</p>
+            <p className='mt-0.5 text-xs text-ds-text-muted/90 dark:text-slate-400'>{objective}</p>
           ) : null}
           <p className='text-xs text-ds-text-muted dark:text-slate-400'>
             {le.type} · {le.estimatedMinutes} min · +{le.xpReward} XP max

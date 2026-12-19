@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { WrittenExamDaysCount } from '@/components/home/hydration-safe-day-counts';
 
 export function UrgencyBanner() {
   const pathname = usePathname();
@@ -13,12 +12,11 @@ export function UrgencyBanner() {
     <div
       className='sticky top-0 z-[60] border-b border-examen-accent/30 bg-gradient-to-r from-examen-accent/20 to-examen-premium/20 px-4 py-2.5'
       role='region'
-      aria-label='Rappel date des épreuves écrites'
+      aria-label='Session examen OPJ 2027'
     >
       <div className='mx-auto flex max-w-6xl flex-col items-center justify-center gap-2 text-center sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3 sm:text-left'>
         <p className='text-sm font-medium text-examen-ink'>
-          <span aria-hidden>⏳ </span>
-          Examen OPJ — <WrittenExamDaysCount className='tabular-nums' /> jours · Écrits le 11 juin 2026
+          Examen OPJ 2027 — date officielle à paraître
           <span className='hidden sm:inline'> →</span>
         </p>
         <Link

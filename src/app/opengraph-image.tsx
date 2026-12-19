@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
               padding: '6px 14px',
             }}
           >
-            2026
+            2027
           </span>
         </div>
         <div style={{ fontSize: 34, color: '#94a3b8', maxWidth: 920, lineHeight: 1.35 }}>{APP_TAGLINE}</div>

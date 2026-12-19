@@ -84,7 +84,7 @@ export function PVMe1VerbatimPlainte() {
 
   return (
     <div className='space-y-8'>
-      <p className='text-xs leading-relaxed text-slate-500'>{ME1_SOURCE_LABEL}</p>
+      <p className='text-xs leading-relaxed text-slate-400'>{ME1_SOURCE_LABEL}</p>
 
       <div className='rounded-xl border border-white/10 bg-white/[0.03] p-4'>
         <h3 className='text-xs font-bold uppercase tracking-wide text-slate-400'>Structure du PV (rappel ME1)</h3>
@@ -110,7 +110,7 @@ export function PVMe1VerbatimPlainte() {
               Ex. 5 — Représentant
             </TabsTrigger>
           </TabsList>
-          <p className='text-[11px] text-slate-500 print:hidden'>
+          <p className='text-[11px] text-slate-400 print:hidden'>
             Astuce : boutons <strong className='text-slate-400'>Copier</strong> ou imprimer une fenêtre dédiée (mise en page sobre).
           </p>
         </div>
@@ -194,7 +194,7 @@ export function PVMe1VerbatimPlainte() {
           <h3 className='mb-3 text-xs font-bold uppercase tracking-wide text-emerald-400/90'>
             Exemple 5 — Victime ne pouvant pas déposer seule (représentant)
           </h3>
-          <p className='mb-3 text-xs text-slate-500'>
+          <p className='mb-3 text-xs text-slate-400'>
             Même en-tête gauche que l’exemple 4 ; le bloc droit comporte les lignes <strong className='text-slate-400'>---</strong> puis la
             formule de dépôt au nom de la victime.
           </p>

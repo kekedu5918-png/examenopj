@@ -26,35 +26,34 @@ export function getSiteLastUpdatedLabel(): string {
 /** @deprecated Utiliser `getSiteLastUpdatedIso()` pour les métadonnées dynamiques. */
 export const SITE_LAST_UPDATED_ISO = FALLBACK_SITE_LAST_UPDATED_ISO;
 
-/** Preuve sociale (valeurs éditoriales — à ajuster si stats réelles disponibles). */
-export const SITE_SOCIAL_PROOF = {
-  registeredCandidates: 147,
-  avgQuizScoreLabel: '14,2/20',
-} as const;
-
 /** Identité produit (unique source pour libellés UI / SEO / intégrations). */
 export const APP_NAME = 'ExamenOPJ';
 export const APP_TAGLINE = "Révisions pour l'examen OPJ";
 
 /**
- * Dates de la session OPJ 2026.
- * - Épreuves écrites : 11 juin 2026 (utilisé pour le countdown principal et la pression marketing).
- * - Premier créneau d'oraux : 15 juin 2026.
- * Source unique : importer `WRITTEN_EXAM_DATE` ou `ORAL_FIRST_SLOT_DATE` plutôt que de redéfinir des constantes locales.
+ * Session OPJ en cours de commercialisation.
+ * La date officielle de l'examen 2027 n'est pas publiée : elle est fixée chaque
+ * année par la commission compétente. Ne pas inventer de date.
+ *
+ * Pour réactiver les comptes à rebours quand la date officielle paraîtra,
+ * renseigner uniquement `EXAM_OFFICIAL_DATE` ci-dessous (ex. new Date('2027-05-26T08:00:00+02:00')) :
+ * tous les affichages J-x en dépendent.
  */
-export const WRITTEN_EXAM_DATE = new Date('2026-06-11T08:00:00+02:00');
-export const ORAL_FIRST_SLOT_DATE = new Date('2026-06-15T08:00:00+02:00');
-/** @deprecated Préférer `WRITTEN_EXAM_DATE` (écrit) ou `ORAL_FIRST_SLOT_DATE` (oraux). */
-export const EXAM_DATE = WRITTEN_EXAM_DATE;
-export const EXAM_LABEL = 'Juin 2026';
-export const EXAM_YEAR = 2026;
+export const EXAM_YEAR = 2027;
+export const EXAM_LABEL = 'Session 2027';
+export const EXAM_DATE_NOTICE = 'Examen 2027 — date officielle à paraître';
+export const EXAM_OFFICIAL_DATE: Date | null = null;
+/** Alias historique : null tant que la date officielle 2027 n'est pas publiée. */
+export const WRITTEN_EXAM_DATE: Date | null = EXAM_OFFICIAL_DATE;
+export const ORAL_FIRST_SLOT_DATE: Date | null = null;
+export const EXAM_DATE: Date | null = EXAM_OFFICIAL_DATE;
 export const PROGRAM_VERSION = 'Programme officiel en vigueur';
 
 /** Mots-clés SEO (page d’accueil / marque) — à enrichir avec vos requêtes Analytics Search Console. */
 export const SEO_KEYWORDS = [
   'examen OPJ',
   'officier de police judiciaire',
-  'révision OPJ 2026',
+  'révision OPJ 2027',
   'cours OPJ',
   'droit pénal police',
   'procédure pénale',

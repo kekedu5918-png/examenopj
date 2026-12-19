@@ -25,7 +25,7 @@ export type PlanPhase = {
 
 export type PersonalizedPlan = {
   total_weeks: number;
-  exam_date: string;
+  exam_date: string | null;
   phases: PlanPhase[];
 };
 

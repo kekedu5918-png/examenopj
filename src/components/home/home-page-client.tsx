@@ -33,17 +33,18 @@ const HomeProgrammeCompletSection = dynamic(
 
 export type HomePageClientProps = {
   catalogTotal: number;
+  quizTotal: number;
   infractionPreview: InfractionPreviewItem[];
 };
 
-export function HomePageClient({ catalogTotal, infractionPreview }: HomePageClientProps) {
+export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: HomePageClientProps) {
   const shouldReduce = useReducedMotion();
   const belowHeroContainerVariants = getHomeBelowHeroContainerVariants(shouldReduce);
   const belowHeroItemVariants = getHomeBelowHeroItemVariants(shouldReduce);
 
   return (
     <>
-      <HeroSection />
+      <HeroSection catalogTotal={catalogTotal} quizTotal={quizTotal} />
       <motion.div
         variants={belowHeroContainerVariants}
         initial='hidden'
@@ -54,7 +55,7 @@ export function HomePageClient({ catalogTotal, infractionPreview }: HomePageClie
           <HomeJourneyStrip />
         </motion.div>
         <motion.div variants={belowHeroItemVariants} className='w-full'>
-          <HomeStatsSection />
+          <HomeStatsSection catalogTotal={catalogTotal} quizTotal={quizTotal} />
         </motion.div>
         <motion.div variants={belowHeroItemVariants} className='w-full'>
           <StartHereSection />

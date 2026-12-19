@@ -57,7 +57,7 @@ export default async function RecherchePage({ searchParams }: Props) {
           defaultValue={query}
           placeholder='Ex. : garde à vue, art. 78-2, perquisition…'
           autoComplete='off'
-          className='min-w-0 flex-1 rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary placeholder:text-ds-text-muted focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500'
+          className='min-w-0 flex-1 rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary placeholder:text-ds-text-muted focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400'
         />
         <Button type='submit' variant='secondary' className='shrink-0 gap-2 sm:w-auto' aria-label='Lancer la recherche'>
           <Search className='h-4 w-4' aria-hidden />
@@ -82,7 +82,7 @@ export default async function RecherchePage({ searchParams }: Props) {
       {showNoHits && (
         <Card className='border-ds-border bg-ds-bg-elevated dark:border-slate-800 dark:bg-slate-900'>
           <CardContent className='flex flex-col items-center gap-3 px-6 py-12 text-center'>
-            <div className='flex h-14 w-14 items-center justify-center rounded-full bg-ds-bg-secondary text-ds-text-muted dark:bg-slate-800/80 dark:text-slate-500'>
+            <div className='flex h-14 w-14 items-center justify-center rounded-full bg-ds-bg-secondary text-ds-text-muted dark:bg-slate-800/80 dark:text-slate-400'>
               <Inbox className='h-7 w-7' aria-hidden />
             </div>
             <div className='space-y-1'>
@@ -125,7 +125,7 @@ export default async function RecherchePage({ searchParams }: Props) {
           {supabaseResult && supabaseHits > 0 ? (
             <div className='grid gap-4 md:grid-cols-3'>
               <SupabaseResultCard
-                title={`Questions Supabase (${supabaseResult.questions.length})`}
+                title={`Questions de la banque (${supabaseResult.questions.length})`}
                 items={supabaseResult.questions.map((item) => item.question)}
               />
               <SupabaseResultCard
@@ -215,7 +215,7 @@ function SupabaseResultCard({ title, items }: { title: string; items: string[] }
             </li>
           ))}
           {items.length === 0 && (
-            <li className='rounded-md border border-dashed border-ds-border p-3 text-ds-text-muted dark:border-slate-700 dark:text-slate-500'>
+            <li className='rounded-md border border-dashed border-ds-border p-3 text-ds-text-muted dark:border-slate-700 dark:text-slate-400'>
               Aucun élément dans cette catégorie.
             </li>
           )}

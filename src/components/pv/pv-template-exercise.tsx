@@ -176,7 +176,7 @@ export function PVTemplateExercise({ config }: Props) {
   return (
     <div className='space-y-5'>
       <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3'>
-        <p className='text-[11px] leading-snug text-slate-500'>
+        <p className='text-[11px] leading-snug text-slate-400'>
           <span className='text-slate-400'>Mise en page type ME1</span> — deux colonnes (marge / PV) lorsque le modèle le
           prévoit ; saisie dans les zones en pointillés. {config.articles}
           {!hydrated ? ' — Chargement…' : ' — Brouillon local.'}
@@ -217,7 +217,7 @@ export function PVTemplateExercise({ config }: Props) {
         <h4 className='mb-2 text-[11px] font-bold uppercase tracking-wide text-emerald-400/90'>
           Feuille de procès-verbal (rendu proche du PDF ME1)
         </h4>
-        <p className='mb-3 text-[11px] text-slate-500'>
+        <p className='mb-3 text-[11px] text-slate-400'>
           Colonne étroite à gauche (coordonnées, code INSEE, n° marginal), corps à droite. À l’examen, recopier un texte
           continu sans zones colorées.
         </p>
@@ -243,7 +243,7 @@ export function PVTemplateExercise({ config }: Props) {
         <summary className='cursor-pointer px-4 py-3 text-xs font-semibold text-slate-400'>
           Vue lecture seule (contrôle)
         </summary>
-        <pre className='max-h-[280px] overflow-auto whitespace-pre-wrap border-t border-white/10 p-4 font-mono text-[10px] text-slate-500'>
+        <pre className='max-h-[280px] overflow-auto whitespace-pre-wrap border-t border-white/10 p-4 font-mono text-[10px] text-slate-400'>
           {assembled}
         </pre>
       </details>

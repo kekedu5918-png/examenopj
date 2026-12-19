@@ -201,7 +201,7 @@ export function PVRedactionPlainteExercise() {
   const parenList = variant === 'ex4' ? ME1_EX4_PARENTHESES_CONSIGNES : ME1_EX5_PARENTHESES_CONSIGNES;
 
   const colClass =
-    'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-gray-100 placeholder:text-slate-600 focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
+    'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-gray-100 placeholder:text-slate-400 focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
 
   return (
     <div className='space-y-6'>
@@ -253,9 +253,9 @@ export function PVRedactionPlainteExercise() {
           </button>
         </div>
         {!hydrated ? (
-          <span className='text-[11px] text-slate-600'>Chargement du brouillon…</span>
+          <span className='text-[11px] text-slate-400'>Chargement du brouillon…</span>
         ) : (
-          <span className='text-[11px] text-slate-600'>Brouillon sauvegardé localement.</span>
+          <span className='text-[11px] text-slate-400'>Brouillon sauvegardé localement.</span>
         )}
       </div>
 
@@ -296,7 +296,7 @@ export function PVRedactionPlainteExercise() {
         <h3 className='mb-2 text-xs font-bold uppercase tracking-wide text-emerald-400/90'>
           Feuille de procès-verbal — gabarit deux colonnes (PDF ME1)
         </h3>
-        <p className='mb-3 text-[11px] text-slate-500'>
+        <p className='mb-3 text-[11px] text-slate-400'>
           Marge étroite à gauche, corps du PV à droite, filet de séparation — comme l’imposé du support ME1.
         </p>
         <div className='max-h-[min(78vh,940px)] overflow-auto print:max-h-none'>
