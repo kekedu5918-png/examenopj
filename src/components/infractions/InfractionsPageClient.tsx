@@ -232,41 +232,41 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const listRef = useRef<HTMLDivElement>(null);
 
   return (
-    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.infractions} pad='default'>
+    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.infractions} pad='tight'>
       <SectionTitle
         badge='RÉFÉRENTIEL'
         badgeClassName='text-ij-danger'
         title='Infractions'
         titleAs='h1'
         titleGradient
-        size='display'
-        subtitle={`${catalog.length} infractions en tableau : classe par classification, cherche sans accents, repère les incontournables et coche ce que tu maîtrises. Simple, rapide, fait pour réviser sur téléphone.`}
-        className='mb-5'
+        size='default'
+        subtitle={`${catalog.length} infractions : cherche sans accents, classe par classification, repère les incontournables, coche ce que tu maîtrises.`}
+        className='mb-4'
       />
 
-      <div className='mb-5 grid gap-3 sm:grid-cols-3'>
-        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 shadow-ij-card'>
-          <p className='text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>À savoir par cœur</p>
-          <p className='mt-1 text-3xl font-black tabular-nums text-ij-text'>{prioriteCounts.core}</p>
-          <p className='text-sm text-ij-text-muted'>incontournables en premier</p>
-        </div>
-        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 shadow-ij-card'>
-          <p className='text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Forte chance</p>
-          <p className='mt-1 text-3xl font-black tabular-nums text-ij-text'>{prioriteCounts.freq}</p>
-          <p className='text-sm text-ij-text-muted'>à maîtriser juste après</p>
-        </div>
-        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 shadow-ij-card'>
-          <div className='flex items-center justify-between gap-3'>
-            <p className='text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Ta progression</p>
-            <Trophy className='h-5 w-5 text-ij-success' aria-hidden />
+      <div className='mb-4 grid grid-cols-3 gap-2 sm:gap-3'>
+        <button type='button' onClick={() => { setPrioriteTier('core'); document.getElementById('infractions-filtres')?.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth', block: 'start' }); }} className='rounded-2xl border border-ij-danger/25 bg-ij-surface p-3 text-left shadow-ij-card transition hover:border-ij-danger/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:p-4' aria-label={`Voir les ${prioriteCounts.core} infractions incontournables`}>
+          <p className='text-[10px] font-bold uppercase leading-tight tracking-wide text-ij-danger sm:text-xs'>●●● Par cœur</p>
+          <p className='mt-1 text-2xl font-black tabular-nums text-ij-text sm:text-3xl'>{prioriteCounts.core}</p>
+          <p className='text-xs text-ij-text-muted sm:text-sm'>incontournables</p>
+        </button>
+        <button type='button' onClick={() => { setPrioriteTier('freq'); document.getElementById('infractions-filtres')?.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth', block: 'start' }); }} className='rounded-2xl border border-ij-warning/30 bg-ij-surface p-3 text-left shadow-ij-card transition hover:border-ij-warning/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:p-4' aria-label={`Voir les ${prioriteCounts.freq} infractions à forte chance`}>
+          <p className='text-[10px] font-bold uppercase leading-tight tracking-wide text-ij-warning sm:text-xs'>●●○ Forte chance</p>
+          <p className='mt-1 text-2xl font-black tabular-nums text-ij-text sm:text-3xl'>{prioriteCounts.freq}</p>
+          <p className='text-xs text-ij-text-muted sm:text-sm'>juste après</p>
+        </button>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-3 shadow-ij-card sm:p-4'>
+          <div className='flex items-center justify-between gap-2'>
+            <p className='text-[10px] font-bold uppercase leading-tight tracking-wide text-ij-text-subtle sm:text-xs'>Maîtrise</p>
+            <Trophy className='hidden h-4 w-4 shrink-0 text-ij-success sm:block' aria-hidden />
           </div>
-          <p className='mt-1 text-3xl font-black tabular-nums text-ij-text'>
-            {masteredCount}<span className='text-base font-bold text-ij-text-muted'>/{catalog.length}</span>
+          <p className='mt-1 text-2xl font-black tabular-nums text-ij-text sm:text-3xl'>
+            {masteredCount}<span className='text-sm font-bold text-ij-text-muted'>/{catalog.length}</span>
           </p>
-          <div className='mt-2 h-2.5 overflow-hidden rounded-full bg-ij-bg' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
+          <div className='mt-1.5 h-2 overflow-hidden rounded-full bg-ij-bg' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
             <div className='h-full rounded-full bg-ij-success transition-[width] duration-500 motion-reduce:transition-none' style={{ width: `${masteredPct}%` }} />
           </div>
-          <p className='mt-1.5 text-sm text-ij-text-muted'>{masteredPct} % cochées « je maîtrise »</p>
+          <p className='mt-1 text-xs text-ij-text-muted'>{masteredCount === 0 ? 'Coche ta 1re fiche ↓' : `${masteredPct} % maîtrisées`}</p>
         </div>
       </div>
 
@@ -286,9 +286,10 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         </details>
       </div>
 
-      <ContentReviewStrip className='mb-5' />
+      <ContentReviewStrip className='mb-5 hidden md:block' />
 
-      <GlassCard radius='3xl' className='sticky top-[4.75rem] z-30 mb-5 space-y-4 border-ij-border bg-ij-surface/95 p-4 shadow-ij-card backdrop-blur sm:p-5' padding=''>
+      <div id='infractions-filtres' className='scroll-mt-[68px]' />
+      <GlassCard radius='3xl' className='sticky top-[60px] z-30 mb-3 scroll-mt-[68px] space-y-3 border-ij-border bg-ij-surface/95 p-3 shadow-ij-card backdrop-blur sm:p-4' padding=''>
         <div className='relative'>
           <label htmlFor='inf-search' className='sr-only'>Rechercher une infraction, un article ou un thème</label>
           <Search className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ij-text-subtle' aria-hidden />
@@ -298,13 +299,13 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
             type='search'
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder='Chercher : extorsion, 223-1, sequestration…'
+            placeholder='Rechercher : vol, 223-1…'
             className='min-h-12 w-full rounded-2xl border border-ij-border bg-ij-bg py-3 pl-12 pr-4 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
           />
         </div>
 
         <div>
-          <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Classification</p>
+          <p className='mb-1.5 text-[11px] font-bold uppercase tracking-wide text-ij-text-subtle'>Classification</p>
           <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' aria-label='Filtrer par classification'>
             {INFRACTION_FAMILY_OPTIONS.map((opt) => (
               <button
@@ -329,11 +330,14 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           </div>
         </div>
 
-        <div className='grid gap-4 lg:grid-cols-2'>
+      </GlassCard>
+
+      <GlassCard radius='3xl' className='mb-4 space-y-3 border-ij-border bg-ij-surface p-3 shadow-ij-card sm:p-4' padding=''>
+        <div className='grid gap-3 lg:grid-cols-2'>
           <div>
             <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Chances à l’épreuve</p>
-            <div className='flex flex-wrap gap-2' aria-label='Filtrer par priorité de révision'>
-              <button type='button' aria-pressed={prioriteTier === 'all'} onClick={() => setPrioriteTier('all')} className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', prioriteTier === 'all' ? 'border-ij-text bg-ij-text text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}>
+            <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' aria-label='Filtrer par priorité de révision'>
+              <button type='button' aria-pressed={prioriteTier === 'all'} onClick={() => setPrioriteTier('all')} className={cn('min-h-11 shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', prioriteTier === 'all' ? 'border-ij-text bg-ij-text text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}>
                 Toutes · {catalog.length}
               </button>
               {(['core', 'freq', 'secours'] as RecapPriorite[]).map((tier) => (
@@ -342,17 +346,18 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
                   type='button'
                   aria-pressed={prioriteTier === tier}
                   onClick={() => setPrioriteTier(tier)}
-                  className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', prioriteTier === tier ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}
+                  className={cn('min-h-11 shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', prioriteTier === tier ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}
                 >
                   {'●'.repeat(PRIORITE_META[tier].dots)}{'○'.repeat(3 - PRIORITE_META[tier].dots)} {PRIORITE_META[tier].label} · {prioriteCounts[tier]}
                 </button>
               ))}
             </div>
           </div>
+          {natureCounts['a-verifier'] < catalog.length / 2 ? (
           <div>
             <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Nature</p>
-            <div className='flex flex-wrap gap-2' aria-label='Filtrer par nature'>
-              <button type='button' aria-pressed={natureFilter === 'all'} onClick={() => setNatureFilter('all')} className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', natureFilter === 'all' ? 'border-ij-text bg-ij-text text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}>
+            <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' aria-label='Filtrer par nature'>
+              <button type='button' aria-pressed={natureFilter === 'all'} onClick={() => setNatureFilter('all')} className={cn('min-h-11 shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', natureFilter === 'all' ? 'border-ij-text bg-ij-text text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}>
                 Toutes
               </button>
               {(['crime', 'delit', 'contravention', 'a-verifier'] as InfractionNature[])
@@ -363,13 +368,14 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
                     type='button'
                     aria-pressed={natureFilter === nature}
                     onClick={() => setNatureFilter(nature)}
-                    className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', natureFilter === nature ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}
+                    className={cn('min-h-11 shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', natureFilter === nature ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}
                   >
                     {NATURE_META[nature].label} · {natureCounts[nature]}
                   </button>
                 ))}
             </div>
           </div>
+          ) : null}
         </div>
 
         <div className='flex flex-wrap items-center justify-between gap-3 border-t border-ij-border/70 pt-3'>

@@ -150,7 +150,7 @@ export function SiteHeaderClient({
   const ctaPrimaryClass =
     'rounded-md bg-ij-accent px-4 py-2 text-sm font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
   const ctaPrimaryCompactClass =
-    'rounded-md bg-ij-accent px-2.5 py-1.5 text-[11px] font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+    'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md bg-ij-accent px-3 py-1.5 text-xs font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
 
   return (
     <div className='sticky top-0 z-[1000]'>
@@ -309,7 +309,7 @@ export function SiteHeaderClient({
           </div>
 
           <div className='flex items-center gap-1 lg:hidden'>
-            <ThemeToggle />
+            <span className='hidden min-[430px]:block'><ThemeToggle /></span>
             {quizStreak > 0 ? (
               <span
                 className='inline-flex items-center gap-0.5 rounded-md border border-ij-warning/35 bg-ij-warning/10 px-1.5 py-0.5 text-[10px] font-semibold text-ij-warning'
@@ -322,7 +322,7 @@ export function SiteHeaderClient({
             {!isPremium ? (
               <Link
                 href='/pricing'
-                className='inline-flex shrink-0 items-center gap-1 rounded-md bg-ij-accent px-2 py-1 text-[10px] font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+                className='hidden shrink-0 items-center gap-1 rounded-md bg-ij-accent px-2 py-1 text-[10px] min-[430px]:inline-flex font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               >
                 Premium
               </Link>
@@ -332,7 +332,7 @@ export function SiteHeaderClient({
             </Link>
             <button
               type='button'
-              className='inline-flex rounded-lg p-2 text-ij-text-muted transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+              className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ij-text-muted transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               aria-expanded={mobileOpen}
               aria-controls={mobileMenuId}
               onClick={() => setMobileOpen(true)}

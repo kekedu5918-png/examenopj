@@ -93,7 +93,7 @@ export function ViewToggle({ className }: Props) {
             aria-selected={active}
             onClick={() => setMode(id)}
             className={cn(
-              'rounded-full px-4 py-2 font-ij-sans text-sm font-semibold transition-colors duration-150',
+              'inline-flex min-h-11 items-center rounded-full px-4 py-2 font-ij-sans text-sm font-semibold transition-colors duration-150',
               active ? 'bg-ij-accent text-ij-bg' : 'text-ij-text-subtle hover:text-ij-text',
             )}
           >

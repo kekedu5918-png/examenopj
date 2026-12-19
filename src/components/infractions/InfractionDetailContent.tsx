@@ -120,15 +120,17 @@ export function InfractionDetailContent({ item, className }: Props) {
             <Scale className='h-3.5 w-3.5 shrink-0 text-ij-accent/80' aria-hidden />
             {item.legal}
           </span>
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-text/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
-              peineTierTextClass(peine.tier),
-            )}
-          >
-            <Gavel className='h-3.5 w-3.5 shrink-0 opacity-80' aria-hidden />
-            {peine.label}
-          </span>
+          {peine.label !== '—' ? (
+            <span
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-text/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
+                peineTierTextClass(peine.tier),
+              )}
+            >
+              <Gavel className='h-3.5 w-3.5 shrink-0 opacity-80' aria-hidden />
+              {peine.label}
+            </span>
+          ) : null}
         </div>
       </div>
 

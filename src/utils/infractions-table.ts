@@ -127,3 +127,11 @@ export function countByNature(items: InfractionCatalogItem[]): Record<Infraction
     { crime: 0, delit: 0, contravention: 0, 'a-verifier': 0 },
   );
 }
+
+/** Référence courte pour les lignes mobiles : sans parenthèses ni glose. */
+export function shortLegalRef(legal: string): string {
+  const sansParenthese = legal.split(' (')[0].trim();
+  if (sansParenthese.length <= 36) return sansParenthese;
+  return sansParenthese.split(' — ')[0].trim();
+}
+

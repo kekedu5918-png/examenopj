@@ -19,6 +19,7 @@ import {
   type InfractionSortKey,
   NATURE_META,
   PRIORITE_META,
+  shortLegalRef,
   type SortDirection,
   sortInfractions,
 } from '@/utils/infractions-table';
@@ -159,7 +160,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
         <button
           type='button'
           onClick={exportCsv}
-          className='inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-ij-border bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text transition hover:border-ij-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          className='hidden min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border sm:inline-flex border-ij-border bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text transition hover:border-ij-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           <Download className='h-4 w-4' aria-hidden />
           Exporter CSV
@@ -175,42 +176,42 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
         <ul className='divide-y divide-ij-border/70'>
           {sorted.map((item) => {
             const mastered = hasMaitrise(item.id);
-            const nature = NATURE_META[getInfractionNature(item)].label;
+            const tier = getPriorite(item);
+            const meta = PRIORITE_META[tier];
             return (
-              <li key={item.id} className={cn('transition-colors', mastered && 'bg-ij-success/[0.055]')}>
-                <div className='flex items-stretch gap-2 px-3 py-3'>
+              <li key={item.id} className={cn('relative transition-colors', mastered && 'bg-ij-success/[0.055]')}>
+                <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', tier === 'core' ? 'bg-ij-danger' : tier === 'freq' ? 'bg-ij-warning' : 'bg-ij-border')} />
+                <div className='flex items-center gap-1 py-1 pl-3 pr-2'>
                   <button
                     type='button'
                     onClick={() => setDrawerItem(item)}
-                    className='min-w-0 flex-1 rounded-xl px-1 py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+                    className='min-h-11 min-w-0 flex-1 rounded-xl px-1 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                   >
-                    <span className='flex flex-wrap items-center gap-1.5'>
-                      <PriorityBadge item={item} compact />
-                      <span className='rounded-full border border-ij-border bg-ij-bg px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-text-muted'>{nature}</span>
-                    </span>
-                    <span className='mt-2 block text-[15px] font-bold leading-snug text-ij-text'>
+                    <span className='block text-[15px] font-bold leading-snug text-ij-text [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden'>
                       <FlashcardRichText text={item.infraction} inline />
                     </span>
-                    <span className='mt-1 block truncate font-ij-mono text-xs font-semibold text-ij-accent'>{item.legal}</span>
-                    <span className='mt-1 block truncate text-xs text-ij-text-muted'>{familyLabel(item)} · {item.groupTitle}</span>
+                    <span className='mt-1 flex min-w-0 items-center gap-1.5 text-xs'>
+                      <PriorityDots item={item} className='shrink-0' />
+                      <span className={cn('shrink-0 font-bold', tier === 'core' ? 'text-ij-danger' : tier === 'freq' ? 'text-ij-warning' : 'text-ij-text-muted')}>{meta.label}</span>
+                      <span aria-hidden className='text-ij-border'>·</span>
+                      <span className='truncate font-ij-mono font-semibold text-ij-accent'>{shortLegalRef(item.legal)}</span>
+                    </span>
+                    <span className='mt-0.5 block truncate text-xs text-ij-text-muted'>{familyLabel(item)}</span>
                   </button>
-                  <div className='flex shrink-0 flex-col items-center justify-center gap-1'>
-                    <button
-                      type='button'
-                      disabled={!maitriseReady}
-                      aria-pressed={mastered}
-                      aria-label={mastered ? `Retirer ${stripMdBold(item.infraction)} des maîtrisées` : `Marquer ${stripMdBold(item.infraction)} comme maîtrisée`}
-                      onClick={() => toggleMaitrise(item.id)}
-                      className={cn(
-                        'flex h-11 w-11 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
-                        mastered ? 'border-ij-success bg-ij-success text-white' : 'border-ij-border bg-ij-bg text-ij-text-subtle hover:border-ij-success/50 hover:text-ij-success',
-                        !maitriseReady && 'opacity-50',
-                      )}
-                    >
-                      <Check className='h-5 w-5' aria-hidden />
-                    </button>
-                    <ChevronRight className='h-4 w-4 text-ij-text-subtle' aria-hidden />
-                  </div>
+                  <button
+                    type='button'
+                    disabled={!maitriseReady}
+                    aria-pressed={mastered}
+                    aria-label={mastered ? `Retirer ${stripMdBold(item.infraction)} des maîtrisées` : `Marquer ${stripMdBold(item.infraction)} comme maîtrisée`}
+                    onClick={() => toggleMaitrise(item.id)}
+                    className={cn(
+                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition active:scale-95 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
+                      mastered ? 'border-ij-success bg-ij-success text-white' : 'border-ij-border bg-ij-bg text-ij-text-subtle hover:border-ij-success/50 hover:text-ij-success',
+                      !maitriseReady && 'opacity-50',
+                    )}
+                  >
+                    <Check className='h-5 w-5' aria-hidden />
+                  </button>
                 </div>
               </li>
             );
@@ -268,7 +269,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     </td>
                     <td className='px-4 py-3 align-middle font-ij-mono text-[13px] font-semibold leading-snug text-ij-accent'>{item.legal}</td>
                     <td className='px-4 py-3 align-middle'>
-                      <span className='block text-sm font-bold text-ij-text'>{NATURE_META[getInfractionNature(item)].label}</span>
+                      <span className='block text-sm font-bold text-ij-text'>{getInfractionNature(item) === 'a-verifier' ? '—' : NATURE_META[getInfractionNature(item)].label}</span>
                       <span className='mt-0.5 block font-ij-mono text-xs text-ij-text-muted'>{peine.label}</span>
                     </td>
                     <td className='px-3 py-3 text-center align-middle'>
@@ -314,7 +315,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
               animate={{ opacity: 0.55 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.18 }}
-              className='fixed inset-0 z-[60] bg-ij-primary'
+              className='fixed inset-0 z-[1100] bg-ij-primary'
               aria-label='Fermer'
               onClick={() => setDrawerItem(null)}
             />
@@ -326,14 +327,14 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
               animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
               transition={{ duration: reduceMotion ? 0 : 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className='fixed inset-y-0 right-0 z-[70] flex w-full max-w-[min(100vw,560px)] flex-col border-l border-ij-border bg-ij-surface shadow-2xl'
+              className='fixed inset-y-0 right-0 z-[1110] flex w-full max-w-[min(100vw,560px)] flex-col border-l border-ij-border bg-ij-surface shadow-2xl'
             >
               <div className='flex items-center justify-between border-b border-ij-border px-4 py-3'>
                 <h2 id='infraction-drawer-title' className='text-sm font-bold uppercase tracking-wide text-ij-text-subtle'>Fiche infraction</h2>
                 <button
                   type='button'
                   onClick={() => setDrawerItem(null)}
-                  className='rounded-lg p-2 text-ij-text-muted hover:bg-ij-bg hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+                  className='inline-flex h-11 w-11 items-center justify-center rounded-lg text-ij-text-muted hover:bg-ij-bg hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                   aria-label='Fermer le panneau'
                 >
                   <X className='h-5 w-5' />

@@ -25,8 +25,8 @@ export function BrandWordmark({ href, className, size = 'header' }: BrandWordmar
     >
       <span
         className={cn(
-          'font-ij-display font-bold tracking-[0.14em] text-ij-text',
-          compact ? 'text-xs' : 'text-[13px] sm:text-sm',
+          'whitespace-nowrap font-ij-display font-bold tracking-[0.1em] text-ij-text sm:tracking-[0.14em]',
+          compact ? 'text-xs' : 'text-xs sm:text-sm',
         )}
       >
         EXAMEN{' '}

@@ -6,6 +6,7 @@ import {
   countByPriorite,
   getInfractionNature,
   PRIORITE_META,
+  shortLegalRef,
   sortInfractions,
 } from '@/utils/infractions-table';
 
@@ -68,5 +69,11 @@ describe('tableau des infractions', () => {
     expect(PRIORITE_META.core.dots).toBe(3);
     expect(PRIORITE_META.freq.label).toBe('Forte chance');
     expect(PRIORITE_META.secours.description).toContain('sans signal renforcé');
+  });
+
+  it('raccourcit la référence légale pour les lignes mobiles', () => {
+    expect(shortLegalRef('Art. 221-18 C.P. (loi n° 2025-622 du 09/07/2025)')).toBe('Art. 221-18 C.P.');
+    expect(shortLegalRef('Art. 221-1 C.P.')).toBe('Art. 221-1 C.P.');
+    expect(shortLegalRef('Art. 221-3 C.P. — qualification du meurtre aggravé par la préméditation')).toBe('Art. 221-3 C.P.');
   });
 });
