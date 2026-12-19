@@ -7,6 +7,7 @@ import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import type { CourseSummary } from '@/lib/content/courses';
 import { cn } from '@/utils/cn';
+import { normalizeForSearch } from '@/utils/search-normalize';
 
 type Props = {
   items: CourseSummary[];
@@ -34,10 +35,10 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux' }: Pro
 
   const filtered = useMemo(() => {
     let list = items;
-    const s = debouncedQ.trim().toLowerCase();
+    const s = normalizeForSearch(debouncedQ);
     if (s) {
       list = list.filter((it) => {
-        const hay = `${it.title} ${it.description ?? ''} ${it.tags.join(' ')}`.toLowerCase();
+        const hay = normalizeForSearch(`${it.title} ${it.description ?? ''} ${it.tags.join(' ')}`);
         return hay.includes(s);
       });
     }

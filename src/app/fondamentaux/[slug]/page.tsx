@@ -62,10 +62,24 @@ export default async function FondamentauxFichePage({ params }: { params: { slug
               { href: `/fondamentaux/${params.slug}`, label: ficheV3.data.title },
             ]}
             quizHref='/entrainement/quiz'
-            footerCtas={[
-              { href: '/fondamentaux', label: 'Retour au hub' },
-              { href: '/entrainement/articulation', label: 'Articulation' },
-            ]}
+            footerCtas={
+              slug === 'garde-a-vue' || slug === 'auditions' || slug === 'mineurs-cjpm'
+                ? [
+                    {
+                      href: '/fondamentaux/garde-a-vue-audition-libre',
+                      label: 'Synthèse ME2 garde à vue / audition libre',
+                    },
+                    {
+                      href: '/entrainement/redaction-pv?sujet=pv-gav-placement',
+                      label: 'Atelier PV — notification de garde à vue',
+                    },
+                    { href: '/fondamentaux', label: 'Retour au hub' },
+                  ]
+                : [
+                    { href: '/fondamentaux', label: 'Retour au hub' },
+                    { href: '/entrainement/articulation', label: 'Articulation' },
+                  ]
+            }
             accordionMarkdownSections={ficheV3.accordionSections}
           >
             {ficheV3.accordionSections.length === 0 ? <MarkdownArticle markdown={ficheV3.courseMarkdown} /> : null}

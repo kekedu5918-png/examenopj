@@ -55,6 +55,24 @@ function stripMarkdown(md: string): string {
     .trim();
 }
 
+const STATIC_FICHES: Array<{ title: string; excerpt: string; href: string; tag: string; haystack: string }> = [
+  {
+    title: 'Garde à vue et audition libre — synthèse ME2',
+    excerpt:
+      'Placement, durées par régime, droits avec délais et autorités, mineurs, audition libre et auto-test pour l’oral.',
+    href: '/fondamentaux/garde-a-vue-audition-libre',
+    tag: 'ME2',
+    haystack:
+      'garde a vue audition libre me2 placement prolongation avocat mineur retenue droits delais oral 62-2 63-1 61-1',
+  },
+];
+
+function searchStaticFiches(qNorm: string): LocalSearchHit[] {
+  return STATIC_FICHES.filter((f) => normalize(`${f.title} ${f.haystack}`).includes(qNorm)).map(
+    (f) => ({ type: 'fiche' as const, title: f.title, excerpt: f.excerpt, href: f.href, tag: f.tag }),
+  );
+}
+
 async function searchMarkdownFiches(qNorm: string): Promise<LocalSearchHit[]> {
   let basenames: string[] = [];
   try {
@@ -139,7 +157,7 @@ export async function searchLocalContent(query: string): Promise<LocalSearchResu
 
   const truncate = <T,>(arr: T[]) => arr.slice(0, 20);
   const out = {
-    fiches: truncate(fiches),
+    fiches: truncate([...searchStaticFiches(qNorm), ...fiches]),
     quizzes: truncate(quizzes),
     enquetes: truncate(enquetes),
     total: 0,

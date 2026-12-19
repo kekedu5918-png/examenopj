@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/mentions-legales',
   ];
 
-  const pillarPages = ['/fondamentaux', '/enquetes'];
+  const pillarPages = ['/fondamentaux', '/fondamentaux/garde-a-vue-audition-libre', '/enquetes'];
 
   const epreuvesPages = ['/epreuves', '/epreuves/epreuve-1', '/epreuves/epreuve-2', '/epreuves/epreuve-3'];
 
