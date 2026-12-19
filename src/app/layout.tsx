@@ -1,6 +1,5 @@
 import { PropsWithChildren } from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Inter_Tight, JetBrains_Mono } from 'next/font/google';
 
 import { AnalyticsProviders } from '@/components/analytics/AnalyticsProviders';
 import { FloatingQuickFlashcards } from '@/components/layout/FloatingQuickFlashcards';
@@ -22,24 +21,16 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import '@/styles/globals.css';
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-jetbrains-mono',
-  weight: ['400', '500', '600'],
-});
-
 /**
- * Direction artistique v2 « Produit de données » : Inter Tight partout
- * (titres et UI), JetBrains Mono pour articles de loi et chiffres.
- * Self-host via next/font (pas de FOUT, pas de requête runtime Google Fonts).
+ * Fontes auto-hébergées via Fontsource (paquets npm, fichiers woff2 servis
+ * par le site). Ne pas revenir à next/font/google : son loader télécharge
+ * les fontes Google Fonts au build, et un échec réseau sur Vercel casse
+ * `next build` (TypeError dans le loader, preview en ERROR le 2026-12-19).
+ * Les variables --font-inter-tight / --font-jetbrains-mono sont définies
+ * dans globals.css ; la serif éditoriale H reste Georgia (système).
  */
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter-tight',
-  weight: ['400', '500', '600', '700'],
-});
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/jetbrains-mono';
 
 const siteUrl = getSiteUrl();
 
@@ -101,11 +92,7 @@ export default async function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang='fr'
-      className={cn(
-        'bg-ij-bg',
-        jetbrainsMono.variable,
-        interTight.variable,
-      )}
+      className='bg-ij-bg'
       suppressHydrationWarning
     >
       <body

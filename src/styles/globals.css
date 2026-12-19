@@ -26,6 +26,11 @@
  */
 @layer base {
   :root {
+    /* Fontes auto-hébergées Fontsource, importées dans src/app/layout.tsx.
+       Remplacent les variables que next/font/google injectait au build. */
+    --font-inter-tight: 'Inter Tight Variable';
+    --font-jetbrains-mono: 'JetBrains Mono Variable';
+
     /* Palette de référence (hex legacy, alignée sur les tokens --ij-*) */
     --navy-900: #111113;
     --navy-800: #1c1c1f;

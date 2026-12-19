@@ -24,6 +24,8 @@
     "fondamentaux:enrich-v3-synthese": "node scripts/enrich-cours-v3-from-synthese.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-avatar": "^1.1.11",
     "@radix-ui/react-collapsible": "^1.1.2",
