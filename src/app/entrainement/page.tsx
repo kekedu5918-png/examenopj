@@ -79,7 +79,7 @@ const cardsE1: HubCard[] = [
     Icon: Layers2,
     title: 'Flashcards',
     desc: 'Éléments constitutifs et titres du programme : mémorisation active pour l’écrit.',
-    badge: '160 infractions',
+    badge: '165 infractions',
     badgeClass: 'bg-ij-danger/15 text-ij-danger',
     exam: 1,
   },

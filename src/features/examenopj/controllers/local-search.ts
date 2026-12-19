@@ -10,6 +10,7 @@
 import { ENQUETES } from '@/data/enquetes-data';
 import { quizQuestions } from '@/data/quiz-questions';
 import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
+import { normalizeForSearch } from '@/utils/search-normalize';
 
 export type LocalSearchHit = {
   type: 'fiche' | 'quiz' | 'enquete';
@@ -30,14 +31,7 @@ export type LocalSearchResult = {
 
 const EMPTY: LocalSearchResult = { fiches: [], quizzes: [], enquetes: [], total: 0 };
 
-function normalize(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+const normalize = normalizeForSearch;
 
 function buildExcerpt(text: string, query: string, length = 140): string {
   const normalized = normalize(text);

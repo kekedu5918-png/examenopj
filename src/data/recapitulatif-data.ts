@@ -43,6 +43,8 @@ export type RecapRow = {
   materiel: string;
   moral: string;
   priorite?: RecapPriorite;
+  /** Familles supplémentaires où la fiche doit aussi être visible (double classement, sans doublon). */
+  alsoInFascicules?: RecapFasciculeId[];
   /** Ex. « Très souvent cité au programme » — mention éditoriale. */
   noteExamen?: string;
 };
@@ -595,6 +597,7 @@ export type InfractionCatalogItem = {
   materiel: string;
   moral: string;
   priorite?: RecapPriorite;
+  alsoInFascicules?: RecapFasciculeId[];
   noteExamen?: string;
   flashcardsCat?: 'atteintes-aux-personnes' | 'atteintes-aux-biens';
   /** Renseigné côté UI via correspondance flashcards (OUI / NON) */
@@ -636,6 +639,7 @@ export function getInfractionsCatalog(): InfractionCatalogItem[] {
         materiel: row.materiel,
         moral: row.moral,
         priorite: row.priorite ?? 'secours',
+        alsoInFascicules: row.alsoInFascicules,
         noteExamen: row.noteExamen,
         flashcardsCat:
           s.fascicule === 'F01'

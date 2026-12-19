@@ -153,7 +153,7 @@ const FREE_LINKS = [
   {
     href: '/infractions',
     title: 'Référentiel infractions',
-    description: '160 infractions au référentiel — éléments légal, matériel, moral.',
+    description: '165 infractions au référentiel — éléments légal, matériel, moral.',
     Icon: FileSearch,
   },
   {

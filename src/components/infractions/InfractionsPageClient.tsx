@@ -34,12 +34,10 @@ import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
 import { derivePeineFromLegal, peineTierTextClass } from '@/utils/infraction-display-derive';
+import { normalizeForSearch } from '@/utils/search-normalize';
 
 function stripForSearch(s: string): string {
-  return s
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .toLowerCase();
+  return normalizeForSearch(s.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1'));
 }
 
 /** Séparateur de clé groupe (peu probable dans les titres catalogue). */
