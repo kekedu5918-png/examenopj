@@ -5,8 +5,8 @@ import { cn } from '@/utils/cn';
 
 /**
  * Affiché uniquement si les produits Stripe synchronisés ne renvoient pas les prix.
- * Aligné sur l'offre réelle : Gratuit 0 €, Premium 9,90 €/mois,
- * Pass annuel 49 € (paiement unique, 12 mois d'accès à partir de l'achat).
+ * Aligné sur l'offre réelle : Gratuit 0 €, Premium 4,99 €/mois,
+ * Pass annuel 30 € (paiement unique, 12 mois d'accès à partir de l'achat).
  * Examens 2027 : 8 janvier et juin — le pass annuel couvre les deux.
  */
 const PLANS_FALLBACK = [
@@ -28,7 +28,7 @@ const PLANS_FALLBACK = [
   },
   {
     name: 'Premium mensuel',
-    price: '9,90 €',
+    price: '4,99 €',
     period: '/ mois',
     description: 'Accès complet, sans engagement, résiliable à tout moment',
     features: [
@@ -46,13 +46,13 @@ const PLANS_FALLBACK = [
   },
   {
     name: 'Pass annuel',
-    price: '49 €',
+    price: '30 €',
     period: 'paiement unique',
     description: '12 mois d’accès à partir de l’achat — couvre les examens du 8 janvier et de juin 2027',
     features: [
       'Tout le Premium mensuel, pendant 12 mois',
       'Paiement unique, sans renouvellement automatique',
-      'Rentable dès 5 mois face au mensuel',
+      'Rentable dès le 7e mois face au mensuel',
       'Mises à jour au fil de la formation incluses',
     ],
     cta: 'Prendre le pass annuel',

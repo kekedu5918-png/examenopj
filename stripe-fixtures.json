@@ -1,7 +1,7 @@
 {
   "_meta": {
     "template_version": 1,
-    "note": "Montants en centimes EUR alignés sur l'UI (9,90 €/mois, pass annuel 49 €). À charger dans Stripe CLI ou dashboard de test."
+    "note": "Montants en centimes EUR alignés sur l'UI (4,99 €/mois, pass annuel 30 €). À charger dans Stripe CLI ou dashboard de test."
   },
   "fixtures": [
     {
@@ -25,7 +25,7 @@
         "product": "${prod_mensuel:id}",
         "currency": "eur",
         "billing_scheme": "per_unit",
-        "unit_amount": 990,
+        "unit_amount": 499,
         "recurring": {
           "interval": "month",
           "interval_count": 1
@@ -53,7 +53,7 @@
         "product": "${prod_examen:id}",
         "currency": "eur",
         "billing_scheme": "per_unit",
-        "unit_amount": 4900
+        "unit_amount": 3000
       }
     }
   ]

@@ -196,7 +196,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
     },
     {
       name: 'Premium mensuel',
-      price: '9,90 €',
+      price: '4,99 €',
       period: '/ mois',
       detail: 'Tout le programme, sans engagement de durée.',
       features: [
@@ -211,7 +211,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
     },
     {
       name: 'Pass annuel',
-      price: '49 €',
+      price: '30 €',
       period: '12 mois d’accès',
       detail: 'Un seul paiement, 12 mois pour préparer les examens du 8 janvier et de juin 2027.',
       features: [
@@ -286,7 +286,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
                 <ArrowRight className='size-3.5' aria-hidden />
               </Link>
             </div>
-            <p className='mt-3 text-sm text-ij-text-muted'>Sans carte bancaire · Accès immédiat · puis 9,90 €/mois si vous passez Premium</p>
+            <p className='mt-3 text-sm text-ij-text-muted'>Sans carte bancaire · Accès immédiat · puis 4,99 €/mois si vous passez Premium</p>
           </div>
 
           <div className='lg:col-span-5'>
@@ -614,11 +614,11 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
         <div className='mx-auto flex max-w-xl items-center gap-4'>
           <p className='shrink-0 text-sm leading-tight text-ij-text-muted'>
             Gratuit
-            <span className='block tabular-nums'>puis 9,90 €/mois</span>
+            <span className='block tabular-nums'>puis 4,99 €/mois</span>
           </p>
           <Link
             href='/inscription'
-            aria-label='Commencer gratuitement, puis 9,90 € par mois en Premium'
+            aria-label='Commencer gratuitement, puis 4,99 € par mois en Premium'
             className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-ij-accent px-5 py-3 font-semibold text-white motion-safe:transition-opacity hover:opacity-90 ${focusRing}`}
           >
             Commencer gratuitement

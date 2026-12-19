@@ -98,7 +98,7 @@ export default async function AccountPage() {
                   <Link className='font-medium text-ij-accent underline underline-offset-2 hover:text-ij-accent ' href='/pricing'>
                     Tarifs
                   </Link>{' '}
-                  (à partir de 9,90&nbsp;€/mois).
+                  (à partir de 4,99&nbsp;€/mois).
                 </p>
               </div>
             )}
