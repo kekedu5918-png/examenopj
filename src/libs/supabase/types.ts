@@ -812,6 +812,35 @@ export interface Database {
         };
         Relationships: [];
       };
+      user_infraction_mastery: {
+        Row: {
+          infraction_id: string;
+          mastered: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          infraction_id: string;
+          mastered?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          infraction_id?: string;
+          mastered?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_infraction_mastery_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          }
+        ];
+      };
       user_node_progress: {
         Row: {
           best_score_pct: number | null;

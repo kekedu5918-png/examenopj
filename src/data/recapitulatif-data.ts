@@ -623,7 +623,13 @@ export function fasciculeToRecapFilter(f: RecapFasciculeId): Exclude<RecapFascic
   return (e?.[0] ?? 'f02') as Exclude<RecapFasciculeFilter, 'all'>;
 }
 
-/** Liste plate pour la page Infractions (hors placeholder « À compléter »). */
+/**
+ * Liste plate pour la page Infractions (hors placeholder « À compléter »).
+ * ⚠️ Les ids sont positionnels (`<section>-r<index>`) et la progression
+ * « Je maîtrise » des comptes y est rattachée : ne jamais insérer, réordonner
+ * ni supprimer une ligne au milieu d'une section. Ajouter en fin de section
+ * uniquement, ou prévoir une migration de correspondance des ids.
+ */
 export function getInfractionsCatalog(): InfractionCatalogItem[] {
   const out: InfractionCatalogItem[] = [];
   for (const s of recapSections) {

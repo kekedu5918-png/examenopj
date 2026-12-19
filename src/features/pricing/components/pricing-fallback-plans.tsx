@@ -3,18 +3,23 @@ import { IoCheckmark } from 'react-icons/io5';
 
 import { cn } from '@/utils/cn';
 
-/** Affiché uniquement si l’API Stripe / produits ne renvoie pas les prix. Aligner sur l’offre réelle (ex. 9,90 €/mois). */
+/**
+ * Affiché uniquement si les produits Stripe synchronisés ne renvoient pas les prix.
+ * Aligné sur l'offre réelle : Gratuit 0 €, Premium 9,90 €/mois,
+ * Pass annuel 49 € (paiement unique, 12 mois d'accès à partir de l'achat).
+ * Examens 2027 : 8 janvier et juin — le pass annuel couvre les deux.
+ */
 const PLANS_FALLBACK = [
   {
     name: 'Gratuit',
     price: '0 €',
     period: '',
-    description: 'Pour commencer et évaluer la plateforme',
+    description: 'Pour découvrir la plateforme',
     features: [
-      'Accès à toutes les fiches des 15 thèmes du programme',
-      'Référentiel infractions F01 et F02',
-      'Quiz : 10 questions par session',
-      'Flashcards : accès limité',
+      '46 fiches fondamentaux en accès libre',
+      'Référentiel des 165 infractions (consultation)',
+      'Quiz : 5 questions par jour',
+      'Parcours en 7 leçons',
       'Méthode des 3 épreuves',
     ],
     cta: 'Commencer gratuitement',
@@ -22,21 +27,36 @@ const PLANS_FALLBACK = [
     highlight: false,
   },
   {
-    name: 'Premium',
+    name: 'Premium mensuel',
     price: '9,90 €',
     period: '/ mois',
-    description: 'Pour une préparation complète et sans limites',
+    description: 'Accès complet, sans engagement, résiliable à tout moment',
     features: [
       'Tout le plan Gratuit',
-      'Quiz illimité — par thème, domaine, global',
-      'Toutes les flashcards (150+ infractions)',
-      'Récapitulatif complet F01–F15',
-      'Infractions F03 à F15 dans le référentiel',
-      'Accès aux fondamentaux avancés',
-      'Mises à jour législatives prioritaires',
+      'Référentiel complet des 165 infractions, mode Par cœur mot pour mot',
+      '2 enquêtes complètes + 8 fiches d’enquête thématiques',
+      'Quiz illimité + statistiques de progression',
+      'Flashcards avec répétition espacée',
+      'Modèles de PV et sujets d’entraînement corrigés',
+      'Articulation interactive',
     ],
     cta: "S'abonner",
-    href: '/inscription?plan=premium',
+    href: '/inscription',
+    highlight: false,
+  },
+  {
+    name: 'Pass annuel',
+    price: '49 €',
+    period: 'paiement unique',
+    description: '12 mois d’accès à partir de l’achat — couvre les examens du 8 janvier et de juin 2027',
+    features: [
+      'Tout le Premium mensuel, pendant 12 mois',
+      'Paiement unique, sans renouvellement automatique',
+      'Rentable dès 5 mois face au mensuel',
+      'Mises à jour au fil de la formation incluses',
+    ],
+    cta: 'Prendre le pass annuel',
+    href: '/inscription',
     highlight: true,
   },
 ] as const;
@@ -50,12 +70,12 @@ export function PricingFallbackPlans() {
           className={cn(
             'flex w-full flex-1 flex-col rounded-xl border p-6 shadow-ij-card ring-1 ring-ij-border lg:p-8',
             plan.highlight
-              ? 'border-ij-warning/45 bg-gradient-to-b from-ij-warning/15 via-ij-surface to-transparent ring-ij-warning/20'
-              : 'border-ij-border bg-gradient-to-b from-ij-surface to-ij-surface'
+              ? 'border-ij-accent/55 bg-ij-accent-soft ring-ij-accent/25'
+              : 'border-ij-border bg-ij-surface',
           )}
         >
           {plan.highlight ? (
-            <span className='mb-2 inline-block w-fit rounded-full border border-ij-warning/40 bg-ij-warning/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-ij-warning'>
+            <span className='mb-2 inline-block w-fit rounded-full border border-ij-accent/40 bg-ij-accent/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-ij-accent'>
               Recommandé
             </span>
           ) : null}
@@ -76,10 +96,10 @@ export function PricingFallbackPlans() {
           <Link
             href={plan.href}
             className={cn(
-              'mt-8 inline-flex w-full items-center justify-center rounded-2xl px-4 py-3.5 text-center text-sm font-bold transition-colors',
+              'mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-xl px-4 py-3.5 text-center text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
               plan.highlight
-                ? 'bg-gradient-to-r from-ij-warning to-ij-warning text-ij-bg shadow-ij-soft hover:from-ij-warning hover:to-ij-warning'
-                : 'border border-ij-border bg-ij-surface text-ij-text hover:bg-ij-surface-2'
+                ? 'bg-ij-accent text-white hover:opacity-90'
+                : 'border border-ij-border bg-ij-surface text-ij-text hover:bg-ij-surface-2',
             )}
           >
             {plan.cta}

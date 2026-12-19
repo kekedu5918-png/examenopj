@@ -1,3 +1,4 @@
+import { NATURE_BY_ARTICLE, NATURE_BY_ID, NATURE_MIXTE_IDS } from '@/data/infraction-nature';
 import type { InfractionCatalogItem, RecapPriorite } from '@/data/recapitulatif-data';
 import { PRIORITE_ORDER } from '@/data/recapitulatif-data';
 import { derivePeineFromLegal, stripMdBold } from '@/utils/infraction-display-derive';
@@ -38,10 +39,21 @@ export const NATURE_META: Record<InfractionNature, { label: string; order: numbe
 };
 
 /**
- * Nature déduite uniquement du libellé de peine déjà présent dans la fiche.
- * Si la peine n'est pas renseignée dans le champ légal, on ne devine pas.
+ * Nature issue des tableaux de classification des fascicules SDCP
+ * (voir src/data/infraction-nature.ts), sinon déduite du libellé de peine
+ * déjà présent dans la fiche. Jamais devinée : les fiches mixtes ou sans
+ * source restent « à vérifier ».
  */
-export function getInfractionNature(item: Pick<InfractionCatalogItem, 'legal'>): InfractionNature {
+export function getInfractionNature(
+  item: Pick<InfractionCatalogItem, 'legal'> & Partial<Pick<InfractionCatalogItem, 'id'>>,
+): InfractionNature {
+  if (item.id && NATURE_MIXTE_IDS.has(item.id)) return 'a-verifier';
+  if (item.id && NATURE_BY_ID[item.id]) return NATURE_BY_ID[item.id]!;
+  const articles = item.legal.match(/(?:R\.|L\.)?\s?\d{3,4}-\d+(?:-\d+)?/g) ?? [];
+  for (const raw of articles) {
+    const nature = NATURE_BY_ARTICLE[raw.replace(/\s/g, '')];
+    if (nature) return nature;
+  }
   const peine = derivePeineFromLegal(item.legal);
   if (peine.label === '—') return 'a-verifier';
   if (peine.tier === 'crime') return 'crime';

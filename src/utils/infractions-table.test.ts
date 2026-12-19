@@ -49,10 +49,16 @@ describe('tableau des infractions', () => {
     expect(sortInfractions(rows, 'nature').map((r) => r.id)).toEqual(['personnes', 'biens', 'contra']);
   });
 
-  it('ne devine pas la nature quand la peine est absente du champ légal', () => {
-    expect(getInfractionNature({ legal: 'Art. 433-3 C.P.' })).toBe('a-verifier');
-    expect(getInfractionNature({ legal: 'Art. 221-1 C.P. — réclusion criminelle' })).toBe('crime');
-    expect(getInfractionNature({ legal: 'Art. 311-1 C.P. — 3 ans' })).toBe('delit');
+  it('nature depuis les tableaux de classification des fascicules, jamais devinée', () => {
+    expect(getInfractionNature({ legal: 'Art. 433-3 C.P.' })).toBe('delit');
+    expect(getInfractionNature({ legal: 'Art. 221-1 C.P.' })).toBe('crime');
+    expect(getInfractionNature({ legal: 'Art. R. 635-1 C.P.' })).toBe('contravention');
+    // Article absent des sources : on ne devine pas.
+    expect(getInfractionNature({ legal: 'Art. 999-9 C.P.' })).toBe('a-verifier');
+    // Fiche mixte : contravention simple / délit aggravé.
+    expect(
+      getInfractionNature({ id: 'f01-p1-r7', legal: 'Art. 222-13 C.P. / Art. R.625-1 C.P.' }),
+    ).toBe('a-verifier');
   });
 
   it('compte les priorités et natures du catalogue complet', () => {
@@ -60,7 +66,8 @@ describe('tableau des infractions', () => {
     const priorites = countByPriorite(catalog);
     const natures = countByNature(catalog);
     expect(priorites.core + priorites.freq + priorites.secours).toBe(165);
-    expect(natures.crime + natures.delit + natures.contravention + natures['a-verifier']).toBe(165);
+    // Nature classée depuis les fascicules : 159/165, 6 mixtes ou sans source.
+    expect(natures).toEqual({ crime: 11, delit: 146, contravention: 2, 'a-verifier': 6 });
     expect(priorites.core).toBeGreaterThan(0);
     expect(priorites.freq).toBeGreaterThan(0);
   });

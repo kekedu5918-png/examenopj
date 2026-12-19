@@ -268,6 +268,11 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
             <div className='h-full rounded-full bg-ij-success transition-[width] duration-500 motion-reduce:transition-none' style={{ width: `${masteredPct}%` }} />
           </div>
           <p className='mt-1 text-xs text-ij-text-muted'>{masteredCount === 0 ? 'Coche ta 1re fiche ↓' : `${masteredPct} % maîtrisées`}</p>
+          {maitrise.syncError ? (
+            <p role='status' className='mt-1 text-xs font-semibold text-ij-danger'>
+              Synchronisation compte impossible : progression gardée sur cet appareil.
+            </p>
+          ) : null}
         </div>
       </div>
 

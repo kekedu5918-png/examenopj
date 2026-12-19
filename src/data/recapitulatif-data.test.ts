@@ -35,6 +35,19 @@ describe('catalogue des infractions', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('ids positionnels stables : ancres de début de section (progression compte rattachée)', () => {
+    // Si ce test casse, un réordonnancement a décalé les ids : la progression
+    // « Je maîtrise » stockée pointerait sur les mauvaises fiches.
+    const byId = new Map(catalog.map((i) => [i.id, i.infraction]));
+    expect(byId.get('f01-p1-r0')).toContain('meurtre');
+    expect(byId.get('f03-circulation-r0')).toBeDefined();
+    expect(byId.get('f04-etat-r0')).toBeDefined();
+    expect(byId.get('f05-stupefiants-r0')).toBeDefined();
+    for (const item of catalog) {
+      expect(item.id).toMatch(/^[a-z0-9][a-z0-9-]{0,79}$/);
+    }
+  });
+
   it('recherche sans accents dans le catalogue', () => {
     const haystacks = catalog.map((i) =>
       normalizeForSearch(`${i.infraction} ${i.legal} ${i.groupTitle} ${i.materiel} ${i.moral}`),
