@@ -19,7 +19,7 @@ export type ContentAccessSnapshot = {
 };
 
 /**
- * Accès contenu : abonnement Stripe actif ou Pass session actif → tout débloqué.
+ * Accès contenu : abonnement Stripe actif ou Pass annuel actif → tout débloqué.
  * Sinon 7 jours complets dès l’inscription (date `auth.users`), puis freemium.
  */
 export async function getContentAccess(): Promise<ContentAccessSnapshot> {

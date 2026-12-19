@@ -4,7 +4,7 @@ import type { Database } from '@/libs/supabase/types';
 
 export type PremiumPass = Database['public']['Tables']['premium_passes']['Row'];
 
-/** Pass session actif de l'utilisateur connecté, ou null. Tolère l'absence de table avant migration. */
+/** Pass annuel actif de l'utilisateur connecté, ou null. Tolère l'absence de table avant migration. */
 export async function getPremiumPass(): Promise<PremiumPass | null> {
   const supabase = await createSupabaseServerClient();
   const {

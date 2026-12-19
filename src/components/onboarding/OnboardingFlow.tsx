@@ -571,7 +571,7 @@ function Stage4Results({
         <div className='rounded-2xl border border-ij-accent/30 bg-ij-surface p-6 shadow-xl'>
           <h2 className='mb-1 text-lg font-bold text-ij-text'>📋 Votre plan personnalisé</h2>
           <p className='mb-4 text-sm text-ij-text-muted'>
-            {result.plan.total_weeks} semaines de plan — examen 2027, date officielle à paraître
+            {result.plan.total_weeks} semaines de plan — examens 2027 — 8 janvier et juin
           </p>
 
           <div className='space-y-3'>

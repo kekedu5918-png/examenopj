@@ -16,7 +16,7 @@ export function UrgencyBanner() {
     >
       <div className='mx-auto flex max-w-6xl flex-col items-center justify-center gap-2 text-center sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3 sm:text-left'>
         <p className='text-sm font-medium text-ij-text'>
-          Examen OPJ 2027 — date officielle à paraître
+          Examens OPJ 2027 — 8 janvier et juin
           <span className='hidden sm:inline'> →</span>
         </p>
         <Link

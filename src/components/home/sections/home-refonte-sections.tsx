@@ -559,7 +559,7 @@ export function HomeFinalPricingSection() {
       <div className='relative mx-auto max-w-5xl'>
         <div className='mb-12 text-center'>
           <p className='mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
-            Examen 2027 — date officielle à paraître
+            Examens 2027 — 8 janvier et juin
           </p>
           <h2 className='font-ij-sans text-4xl font-extrabold tracking-tight text-ij-text md:text-5xl'>
             Prêt à commencer ?
@@ -612,7 +612,7 @@ export function HomeFinalPricingSection() {
             <h3 className='font-ij-sans text-2xl font-extrabold text-ij-text'>
               9,90 €<span className='text-base font-normal text-ij-text-muted'>/mois</span>
             </h3>
-            <p className='mt-1 text-sm text-ij-text-muted'>ou 49 € le pass session 2027, accès jusqu&apos;à l&apos;examen</p>
+            <p className='mt-1 text-sm text-ij-text-muted'>ou 49 € le pass annuel, accès jusqu&apos;à l&apos;examen</p>
             <ul className='mt-5 flex-1 space-y-2.5 text-sm text-ij-text-muted'>
               {[
                 'Tout le contenu — 15 thèmes du programme',

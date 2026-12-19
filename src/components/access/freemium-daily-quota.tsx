@@ -52,7 +52,7 @@ export function FreemiumQuizDailyLimitWall() {
       <h2 className='font-display text-xl font-bold text-ij-text md:text-2xl'>C&apos;est tout pour aujourd&apos;hui !</h2>
       <p className='mt-4 text-sm leading-relaxed text-ij-warning/95'>
         Vous avez utilisé vos 5 questions du jour. Revenez demain pour continuer, ou passez à l&apos;accès complet pour
-        réviser sans limite jusqu&apos;à l&apos;examen, avec le pass session 2027.
+        réviser sans limite jusqu&apos;à l&apos;examen, avec le pass annuel.
       </p>
       <p className='mt-3 text-xs text-ij-text-muted'>Remise à zéro automatique à minuit</p>
       <Link

@@ -31,31 +31,26 @@ export const APP_NAME = 'ExamenOPJ';
 export const APP_TAGLINE = "Révisions pour l'examen OPJ";
 
 /**
- * Session OPJ en cours de commercialisation.
- * La date officielle de l'examen 2027 n'est pas publiée : elle est fixée chaque
- * année par la commission compétente. Ne pas inventer de date.
- *
- * Pour réactiver les comptes à rebours quand la date officielle paraîtra,
- * renseigner uniquement `EXAM_OFFICIAL_DATE` ci-dessous (ex. new Date('2027-05-26T08:00:00+02:00')) :
- * tous les affichages J-x en dépendent.
+ * Sessions OPJ 2027 confirmées par Kevin : examen le 8 janvier 2027,
+ * puis un second examen en juin 2027 (jour précis non communiqué).
+ * Le compte à rebours vise la prochaine échéance datée, le 8 janvier 2027.
  */
 export const EXAM_YEAR = 2027;
 export const EXAM_LABEL = 'Session 2027';
-export const EXAM_DATE_NOTICE = 'Examen 2027 — date officielle à paraître';
-export const EXAM_OFFICIAL_DATE: Date | null = null;
+export const EXAM_DATE_NOTICE = 'Examens 2027 — 8 janvier et juin';
+export const EXAM_OFFICIAL_DATE: Date | null = new Date('2027-01-08T08:00:00+01:00');
+export const EXAM_SECOND_SESSION_LABEL = 'juin 2027';
 
 /**
- * Échéance du Pass session tant que la date officielle n'est pas publiée :
- * fin de l'année de session, pour ne jamais couper un acheteur avant l'examen.
- * Quand `EXAM_OFFICIAL_DATE` sera renseignée, l'accès ira jusqu'à 30 jours
- * après l'examen (oraux et résultats compris), sans autre changement de code.
+ * Pass annuel : 12 mois glissants à partir de l'achat, renouvelable par
+ * nouvel achat. Couvre les deux examens 2027 pour un achat dès maintenant.
  */
-export const PREMIUM_PASS_FALLBACK_ACCESS_UNTIL = new Date('2027-12-31T23:59:59+01:00');
-
-export function getPremiumPassAccessUntil(): Date {
-  if (!EXAM_OFFICIAL_DATE) return PREMIUM_PASS_FALLBACK_ACCESS_UNTIL;
-  return new Date(EXAM_OFFICIAL_DATE.getTime() + 30 * 24 * 60 * 60 * 1000);
+export function getPremiumPassAccessUntil(purchasedAt: Date = new Date()): Date {
+  const until = new Date(purchasedAt);
+  until.setFullYear(until.getFullYear() + 1);
+  return until;
 }
+
 /** Alias historique : null tant que la date officielle 2027 n'est pas publiée. */
 export const WRITTEN_EXAM_DATE: Date | null = EXAM_OFFICIAL_DATE;
 export const ORAL_FIRST_SLOT_DATE: Date | null = null;

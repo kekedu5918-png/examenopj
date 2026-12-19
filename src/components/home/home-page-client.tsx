@@ -210,14 +210,14 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
       highlighted: false,
     },
     {
-      name: 'Pass session 2027',
+      name: 'Pass annuel',
       price: '49 €',
-      period: 'accès jusqu’à l’examen',
-      detail: 'Un seul paiement pour préparer la session 2027 jusqu’au jour J.',
+      period: '12 mois d’accès',
+      detail: 'Un seul paiement, 12 mois pour préparer les examens du 8 janvier et de juin 2027.',
       features: [
         'Tout le contenu Premium',
         'Quiz illimités + répétition espacée',
-        'Accès maintenu jusqu’à l’examen 2027',
+        '12 mois d’accès à partir de l’achat',
         'Mises à jour du programme incluses',
       ],
       cta: 'Voir les tarifs',
@@ -232,7 +232,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
       <section aria-labelledby='home-hero-title' className='mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 md:pb-12 md:pt-10'>
         <div className='flex flex-wrap items-center gap-2'>
           <span className='stat-badge bg-ij-accent-soft text-ij-accent'>Session 2027</span>
-          <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Date officielle à paraître</span>
+          <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Examens 8 janvier et juin 2027</span>
           <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Programme SDCP</span>
         </div>
 
@@ -506,7 +506,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
           number='05'
           eyebrow='Tarifs'
           title='Commencer gratuitement, passer Premium quand c’est utile'
-          intro='Accès gratuit pour démarrer. Premium pour aller au bout, au mois ou en pass session 2027.'
+          intro='Accès gratuit pour démarrer. Premium pour aller au bout, au mois ou en pass annuel.'
           headingId='home-tarifs-title'
           href='/pricing'
           hrefLabel='Détail des tarifs'
@@ -565,7 +565,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
       {/* ——— Appel final + mention d’indépendance ——— */}
       <section aria-labelledby='home-final-title' className='mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-10'>
         <div className='mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-10'>
-          <p><span className='stat-badge bg-white/10 text-white'>Session 2027 — date officielle à paraître</span></p>
+          <p><span className='stat-badge bg-white/10 text-white'>Examens 2027 — 8 janvier et juin</span></p>
           <h2
             id='home-final-title'
             className='mt-4 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl'

@@ -5,7 +5,7 @@ import { getSubscription } from '@/features/account/controllers/get-subscription
 
 /**
  * Accès aux contenus « Premium » : abonnement Stripe (trialing / active),
- * Pass session actif (achat unique non remboursé, non expiré)
+ * Pass annuel actif (achat unique non remboursé, non expiré)
  * ou période d’essai gratuite à l’inscription.
  */
 export async function hasPremiumAccess(): Promise<boolean> {

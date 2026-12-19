@@ -5,9 +5,8 @@ import { getDaysUntilExam } from '@/lib/exam-countdown';
 
 /**
  * Affichages liés aux dates de session.
- * Tant que la date officielle de l'examen 2027 n'est pas publiée
- * (EXAM_OFFICIAL_DATE = null), aucun compte à rebours n'est affiché :
- * on annonce honnêtement que la date est à paraître.
+ * Compte à rebours vers le prochain examen daté : 8 janvier 2027,
+ * puis second examen en juin 2027 (jour précis non communiqué).
  */
 
 export function WrittenExamDaysCount({ className }: { className?: string }) {

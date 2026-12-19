@@ -1,4 +1,4 @@
--- Pass session 2027 : achat unique Stripe (mode payment), distinct des abonnements.
+-- Pass annuel : achat unique, 12 mois glissants Stripe (mode payment), distinct des abonnements.
 create table if not exists public.premium_passes (
   id text primary key,
   user_id uuid references auth.users not null,
@@ -18,7 +18,7 @@ create table if not exists public.premium_passes (
   updated_at timestamptz not null default now()
 );
 
-comment on table public.premium_passes is 'Achats uniques Pass session (Stripe Checkout mode payment). Écriture service role uniquement via webhook.';
+comment on table public.premium_passes is 'Achats uniques Pass annuel 12 mois (Stripe Checkout mode payment). Écriture service role uniquement via webhook.';
 
 create index if not exists premium_passes_user_status_idx
   on public.premium_passes (user_id, status, access_until desc);

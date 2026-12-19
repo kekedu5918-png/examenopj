@@ -1,6 +1,6 @@
 import { EXAM_OFFICIAL_DATE } from '@/constants/site';
 
-/** null tant que la date officielle de l'examen 2027 n'est pas publiée. */
+/** Prochain examen daté : 8 janvier 2027. Second examen en juin 2027. */
 const OPJ_WRITTEN_EXAM_UTC_MS: number | null = EXAM_OFFICIAL_DATE
   ? Date.UTC(EXAM_OFFICIAL_DATE.getFullYear(), EXAM_OFFICIAL_DATE.getMonth(), EXAM_OFFICIAL_DATE.getDate())
   : null;

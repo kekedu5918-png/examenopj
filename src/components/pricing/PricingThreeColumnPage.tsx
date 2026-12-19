@@ -56,7 +56,7 @@ function RowNo({ children }: { children: React.ReactNode }) {
 function ExamSessionNotice() {
   return (
     <p className='text-center text-sm font-medium text-ij-text-muted'>
-      Session 2027 — date officielle de l&apos;examen à paraître. Le pass donne accès jusqu&apos;à l&apos;examen.
+      Examens 2027 — 8 janvier et juin. Le pass annuel donne 12 mois d&apos;accès à partir de l&apos;achat.
     </p>
   );
 }
@@ -163,7 +163,7 @@ export function PricingThreeColumnPage({
               : 'text-ij-text-muted hover:text-ij-text',
           )}
         >
-          Pass session 2027 · {examLabel} jusqu’à l’examen
+          Pass annuel · 49 €, 12 mois d’accès
         </button>
       </div>
 
@@ -218,7 +218,7 @@ export function PricingThreeColumnPage({
           ) : (
             <p className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>
               PREMIUM · {examLabel}{' '}
-              <span className='text-base font-normal text-ij-text-muted'>pass session 2027, jusqu’à l’examen</span>
+              <span className='text-base font-normal text-ij-text-muted'>pass annuel, 12 mois d’accès</span>
             </p>
           )}
           <ul className='mt-6 flex-1 space-y-2.5'>
@@ -246,7 +246,7 @@ export function PricingThreeColumnPage({
             {!pending ? <ArrowRight className='h-4 w-4' aria-hidden /> : null}
           </button>
           <p className='mt-3 text-center text-xs text-ij-text-muted'>
-            {billing === 'monthly' ? 'Sans engagement · Résiliable à tout moment' : 'Paiement unique · Pass session 2027, accès jusqu’à l’examen'}
+            {billing === 'monthly' ? 'Sans engagement · Résiliable à tout moment' : 'Paiement unique · Pass annuel, 12 mois d’accès'}
           </p>
         </section>
       </div>
@@ -267,8 +267,8 @@ export function PricingThreeColumnPage({
 
 const FAQ_ITEMS: { q: string; a: string }[] = [
   {
-    q: "Quelle est la différence entre l'abonnement mensuel et le pass session ?",
-    a: "Le mensuel à 9,90 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass session 2027 à 49 € est un paiement unique qui débloque tout le contenu jusqu'à l'examen. Si vous prévoyez de réviser plus de 5 mois, le pass est plus économique.",
+    q: "Quelle est la différence entre l'abonnement mensuel et le pass annuel ?",
+    a: "Le mensuel à 9,90 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass annuel à 49 € est un paiement unique qui débloque tout le contenu pendant 12 mois à partir de l'achat, ce qui couvre les examens du 8 janvier et de juin 2027. Si vous prévoyez de réviser plus de 5 mois, le pass est plus économique.",
   },
   {
     q: 'Le contenu est-il à jour des dernières lois ?',
@@ -280,7 +280,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Comment fonctionne la garantie satisfait ou remboursé ?',
-    a: "Vous avez 14 jours après l'achat pour demander un remboursement intégral, sans justification, par simple e-mail. Cette garantie s'applique aussi bien au mensuel qu'au pass session.",
+    a: "Vous avez 14 jours après l'achat pour demander un remboursement intégral, sans justification, par simple e-mail. Cette garantie s'applique aussi bien au mensuel qu'au pass annuel.",
   },
   {
     q: 'Le site est-il accessible sur mobile ?',
@@ -292,7 +292,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Que se passe-t-il après l'examen ?",
-    a: "Le pass session 2027 reste accessible jusqu'à l'examen. Si vous repassez l'examen à la session suivante, un nouveau pass est nécessaire. Pour le mensuel, vous pouvez résilier à tout moment depuis votre espace personnel.",
+    a: "Le pass annuel reste accessible 12 mois à partir de l'achat, renouvelable par un nouvel achat. Il couvre ainsi les examens du 8 janvier et de juin 2027 pour un achat dès maintenant. Pour le mensuel, vous pouvez résilier à tout moment depuis votre espace personnel.",
   },
 ];
 

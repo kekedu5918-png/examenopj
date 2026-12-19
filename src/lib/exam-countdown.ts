@@ -1,8 +1,7 @@
 import { EXAM_DATE_NOTICE, EXAM_OFFICIAL_DATE } from '@/constants/site';
 
 /**
- * Jours restants avant l'examen, ou null tant que la date officielle
- * de la session 2027 n'est pas publiée (voir EXAM_OFFICIAL_DATE).
+ * Jours restants avant le prochain examen daté (8 janvier 2027).
  */
 export function getDaysUntilExam(date: Date | null = EXAM_OFFICIAL_DATE): number | null {
   if (!date) return null;

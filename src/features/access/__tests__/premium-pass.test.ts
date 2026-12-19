@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { getPremiumPassAccessUntil, PREMIUM_PASS_FALLBACK_ACCESS_UNTIL } from '@/constants/site';
+import { EXAM_OFFICIAL_DATE, getPremiumPassAccessUntil } from '@/constants/site';
 import { isFullyRefunded, isPremiumPassActive } from '@/features/access/premium-pass';
 
 const now = new Date('2026-12-19T12:00:00Z');
 
-describe('Pass session premium', () => {
+describe('Pass annuel premium', () => {
   it('actif et non expiré donne accès', () => {
     expect(
       isPremiumPassActive({ status: 'active', access_until: '2027-12-31T23:59:59+01:00' }, now),
@@ -33,9 +33,20 @@ describe('Pass session premium', () => {
     ).toBe(false);
   });
 
-  it('échéance honnête tant que la date officielle 2027 est inconnue', () => {
-    expect(getPremiumPassAccessUntil()).toEqual(PREMIUM_PASS_FALLBACK_ACCESS_UNTIL);
-    expect(PREMIUM_PASS_FALLBACK_ACCESS_UNTIL.getUTCFullYear()).toBe(2027);
+  it('12 mois glissants à partir de l’achat', () => {
+    const bought = new Date('2026-12-19T12:00:00+01:00');
+    const until = getPremiumPassAccessUntil(bought);
+    expect(until.getFullYear()).toBe(2027);
+    expect(until.getMonth()).toBe(11);
+    expect(until.getDate()).toBe(19);
+    expect(isPremiumPassActive({ status: 'active', access_until: until.toISOString() }, new Date('2027-12-18T12:00:00+01:00'))).toBe(true);
+    expect(isPremiumPassActive({ status: 'active', access_until: until.toISOString() }, new Date('2027-12-20T12:00:00+01:00'))).toBe(false);
+  });
+
+  it('prochain examen daté le 8 janvier 2027', () => {
+    expect(EXAM_OFFICIAL_DATE?.getFullYear()).toBe(2027);
+    expect(EXAM_OFFICIAL_DATE?.getMonth()).toBe(0);
+    expect(EXAM_OFFICIAL_DATE?.getDate()).toBe(8);
   });
 
   it('seul le remboursement intégral retire le droit', () => {

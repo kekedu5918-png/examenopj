@@ -12,7 +12,7 @@ function idOf(value: string | { id: string } | null | undefined): string | null 
 }
 
 /**
- * Enregistre un achat unique Pass session depuis checkout.session.completed
+ * Enregistre un achat unique Pass annuel depuis checkout.session.completed
  * (mode payment). Idempotent : upsert sur l'id de session Checkout.
  * Retourne false si la session n'est pas un Pass payé (autre produit one-time).
  */
@@ -40,7 +40,7 @@ export async function recordPremiumPassFromCheckout(
 
   if (variant !== 'examen') {
     console.info(
-      `[stripe webhook] pass_skip session=${session.id} variant=${variant ?? 'inconnue'} (pas le Pass session)`,
+      `[stripe webhook] pass_skip session=${session.id} variant=${variant ?? 'inconnue'} (pas le Pass annuel)`,
     );
     return false;
   }
@@ -76,7 +76,7 @@ export async function recordPremiumPassFromCheckout(
     currency: session.currency,
     status: fullyRefunded ? 'refunded' : 'active',
     purchased_at: new Date(session.created * 1000).toISOString(),
-    access_until: getPremiumPassAccessUntil().toISOString(),
+    access_until: getPremiumPassAccessUntil(new Date(session.created * 1000)).toISOString(),
     refunded_at: fullyRefunded ? new Date().toISOString() : null,
     metadata: { price_card_variant: 'examen' },
     updated_at: new Date().toISOString(),
@@ -108,7 +108,7 @@ export async function handleChargeRefunded(charge: Stripe.Charge): Promise<void>
   const now = new Date().toISOString();
   const paymentIntentId = idOf(charge.payment_intent);
 
-  // Pass session : retrouver par charge, sinon par payment intent.
+  // Pass annuel : retrouver par charge, sinon par payment intent.
   let passQuery = admin
     .from('premium_passes')
     .update({ status: 'refunded', refunded_at: now, updated_at: now })

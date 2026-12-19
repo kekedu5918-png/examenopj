@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const title = 'Tarifs — Examen OPJ';
 const description =
-  'Gratuit, 9,90 €/mois ou 49 € le pass session 2027, accès jusqu’à l’examen : enquêtes, PV, articulation, fondamentaux et quiz.';
+  'Gratuit, 9,90 €/mois ou 49 € le pass annuel, 12 mois d’accès : enquêtes, PV, articulation, fondamentaux et quiz.';
 
 export const metadata: Metadata = {
   title,
