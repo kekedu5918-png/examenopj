@@ -259,7 +259,7 @@ export function PricingThreeColumnPage({
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>TOUT le contenu gratuit</RowOk>
             <RowOk>46 fiches fondamentaux + référentiel infractions</RowOk>
-            <RowOk>2 enquêtes complètes + 8 fiches d’enquête thématiques</RowOk>
+            <RowOk>9 enquêtes Premium complètes + examen blanc chronométré</RowOk>
             <RowOk>Quiz illimité + stats de progression</RowOk>
             <RowOk>Flashcards avec répétition espacée</RowOk>
             <RowOk>Modèles de PV alignés sur le programme officiel</RowOk>

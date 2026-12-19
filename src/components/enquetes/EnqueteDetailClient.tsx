@@ -148,7 +148,7 @@ export function EnqueteDetailClient({ enquete }: Props) {
                 </span>
               ) : null}
               <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
-                Fiche péda (PDF à venir)
+                Enquête complète corrigée
               </span>
             </div>
           </header>

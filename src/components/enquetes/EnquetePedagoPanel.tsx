@@ -1,13 +1,20 @@
 import Link from 'next/link';
 
+import { EnqueteCompletePanel } from '@/components/enquetes/EnqueteCompletePanel';
 import { MethodoRappel } from '@/components/methodo/MethodoRappel';
 import { GlassCard } from '@/components/ui/GlassCard';
+import { getEnqueteComplete } from '@/data/enquetes-premium';
 import type { EnqueteMeta } from '@/data/enquetes-types';
 
 type Props = { enquete: EnqueteMeta };
 
 export function EnquetePedagoPanel({ enquete }: Props) {
   const refQ = encodeURIComponent(enquete.id);
+  const complete = getEnqueteComplete(enquete.id);
+
+  if (complete) {
+    return <EnqueteCompletePanel enquete={enquete} complete={complete} />;
+  }
 
   return (
     <div className='space-y-8'>

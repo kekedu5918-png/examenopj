@@ -210,7 +210,7 @@ function FreemiumCard({
 const PREMIUM_LINKS = [
   {
     label: 'Enquêtes pédagogiques',
-    description: '2 enquêtes complètes et 8 fiches thématiques, avec articulation guidée.',
+    description: '9 enquêtes Premium complètes et corrigées, examen blanc chronométré, articulation guidée.',
   },
   {
     label: 'Rédaction de PV',

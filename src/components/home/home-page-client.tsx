@@ -122,15 +122,15 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
     },
     {
       name: 'Enquêtes & cas pratiques',
-      detail: '2 enquêtes complètes, de la saisine au rapport de synthèse, et 8 fiches thématiques associées. Enquête Alpha en exemple gratuit.',
+      detail: '10 enquêtes complètes et corrigées, du scénario au rapport de synthèse. Enquête Alpha en exemple gratuit, 9 enquêtes Premium.',
       status: 'Alpha gratuit · Premium',
       href: '/enquetes',
     },
     {
       name: 'Examen blanc chronométré',
-      detail: 'Sujets complets en conditions d’épreuve, avec grille de correction. En cours de préparation.',
-      status: 'En préparation',
-      href: '/entrainement',
+      detail: 'Trois sujets fictifs au format des épreuves, minuteur, grille sur 20 et corrigé type.',
+      status: 'Premium',
+      href: '/entrainement/examen-blanc',
     },
   ];
 

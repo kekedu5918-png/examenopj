@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/entrainement/articulation',
     '/entrainement/redaction-pv',
     '/entrainement/rapport-synthese',
+    '/entrainement/examen-blanc',
   ];
 
   const infractionsPages = ['/infractions'];
