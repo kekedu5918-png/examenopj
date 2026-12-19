@@ -3,7 +3,7 @@ export const recapSectionF01P1 = {
   id: 'f01-p1',
   fascicule: 'F01',
   fasciculePart: 'Partie 1',
-  groupTitle: 'F01 — Atteintes aux personnes (partie 1)',
+  groupTitle: 'Atteintes aux personnes (partie 1)',
   headerClass: 'bg-ij-danger/10 text-ij-danger',
   rows: [
     {

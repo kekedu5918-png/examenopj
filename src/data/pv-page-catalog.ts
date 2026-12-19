@@ -32,7 +32,7 @@ export const PV_PAGE_SAMPLES: PVPageSample[] = [
     exercise: {
       status: 'live',
       href: '#me1-pv',
-      label: 'Modèles verbatim ME1 + exercice à trous (Ex. 4 / 5)',
+      label: 'Modèles de procès-verbaux + exercice à trous (Ex. 4 / 5)',
     },
   },
   {
@@ -122,7 +122,7 @@ export const PV_PAGE_SAMPLES: PVPageSample[] = [
     exercise: {
       status: 'live',
       href: '#pv-exercice-enquete-voisinage',
-      label: 'Exercice à trous (type ME1)',
+      label: 'Exercice à trous (procès-verbal)',
     },
   },
   {

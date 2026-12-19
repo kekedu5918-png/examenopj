@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { AccountDashboardSection } from '@/components/account/AccountDashboardSection';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { themeShortLabel } from '@/data/fascicules-list';
 import { getQuestionsPage } from '@/features/examenopj/controllers/get-dashboard-data';
 
 type Props = {
@@ -16,7 +17,7 @@ type Props = {
 function formatPedagogicalSource(raw: string | null): string {
   if (!raw) return 'N/A';
   const m = raw.trim().match(/^F(\d{1,2})$/i);
-  if (m) return `Thème ${m[1]!.padStart(2, '0')}`;
+  if (m) return themeShortLabel(Number(m[1]));
   return raw;
 }
 

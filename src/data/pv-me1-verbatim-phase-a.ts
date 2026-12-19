@@ -11,18 +11,18 @@ export {
 
 /** Exemple de notification : texte d’étude, champs fictifs. */
 export const PV_NOTIFICATION_GAV_VERBATIM_MODELE = `PROCÈS-VERBAL DE NOTIFICATION DES DROITS — PLACEMENT EN GARDE À VUE
-(Cadre pédagogique — caler ligne à ligne sur le fascicule ME1 officiel)
+(Cadre pédagogique — caler ligne à ligne sur le support officiel de officiel)
 
 Marge gauche : bandeau République / service, adresse, CODE INSEE, n° PV marginal.
 Bloc droit : PV n°, date et heure, identité OPJ, grade, service, résidence, AFFAIRE (C/ identité, qualification), OBJET (notification des droits — placement en GAV).
 
 Corps (lignes ---) : qualification provisoire ou infraction soupçonnée ; durée maximale de la mesure ; heure de début ; rappel des six finalités de l’art. 62-2 avec motivation de celle retenue ; notification des droits des arts. 63-1 à 63-3-1 (infraction concernée, assistance, médecin, avocat, silence, auditions, interprète selon le cas) ; prise d’acte de la personne ; signatures OPJ / intéressé.
 
-Les huit informations devant être portées à la connaissance de la personne suivent le modèle officiel : ne pas les résumer à l’examen — reproduire la liste du fascicule ou du support valide.`;
+Les huit informations devant être portées à la connaissance de la personne suivent le modèle officiel : ne pas les résumer à l’examen — reproduire la liste du support officiel ou du support valide.`;
 
 /** Exemple de fin de GAV : texte d’étude. */
 export const PV_FIN_GAV_VERBATIM_MODELE = `PROCÈS-VERBAL DE FIN DE GARDE À VUE
-(Cadre pédagogique — caler sur ME1 + registre de GAV)
+(Cadre pédagogique — caler sur procédure pénale policière + registre de GAV)
 
 Marge gauche : identité du service, code affaire, n° PV.
 

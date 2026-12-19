@@ -24,7 +24,7 @@ export const quizQuestionsF05: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 5,
     domaine: 'DPS',
-    explication: 'F05 SDCP : facilitation d’usage — *222-37 al. 2 C.P.*',
+    explication: 'usage et trafic de stupéfiants : facilitation d’usage — *222-37 al. 2 C.P.*',
   },
   {
     id: 'f05-q04',

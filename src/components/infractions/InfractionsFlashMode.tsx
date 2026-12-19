@@ -206,7 +206,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
       <aside className='hidden w-full shrink-0 space-y-4 rounded-xl border border-ij-border/80 bg-ij-text/[0.03] p-4 lg:block lg:w-56'>
         <p className='font-ij-sans text-xs font-bold uppercase tracking-wider text-ij-text-subtle'>Filtres</p>
         <div className='space-y-2'>
-          <p className='font-ij-sans text-xs text-ij-text-subtle'>Fascicule</p>
+          <p className='font-ij-sans text-xs text-ij-text-subtle'>Thème</p>
           {(['all', 'F01', 'F02'] as const).map((f) => (
             <label key={f} className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-ij-text'>
               <input
@@ -216,7 +216,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
                 onChange={() => setFasc(f)}
                 className='rounded border-ij-border bg-ij-text/10 text-ij-accent'
               />
-              {f === 'all' ? 'Tous' : f}
+              {f === 'all' ? 'Tous' : f === 'F01' ? 'Personnes' : 'Biens'}
             </label>
           ))}
         </div>
@@ -269,7 +269,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
                     checked={fasc === f}
                     onChange={() => setFasc(f)}
                   />
-                  {f === 'all' ? 'Tous' : f}
+                  {f === 'all' ? 'Tous' : f === 'F01' ? 'Personnes' : 'Biens'}
                 </label>
               ))}
               <label className='flex items-center gap-2 font-ij-sans text-ij-text'>
@@ -331,7 +331,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
                   <div>
                     <div className='flex flex-wrap gap-2'>
                       <span className='rounded-lg border border-ij-border bg-ij-text/[0.06] px-2 py-0.5 font-ij-sans text-[10px] font-bold uppercase tracking-wide text-ij-text-subtle'>
-                        {current.fascicule}
+                        {current.fascicule === 'F01' ? 'Personnes' : 'Biens'}
                       </span>
                       <span className='rounded-lg border border-ij-accent/35 bg-ij-accent/15 px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-ij-accent'>
                         {current.groupTitle}

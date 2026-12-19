@@ -3,7 +3,7 @@ export const GUIDE_REVISION_FAQ = [
   {
     question: 'Par où commencer si j’ai 10 semaines avant l’examen ?',
     answer:
-      'Semaines 1-2 : F09 (éléments constitutifs) + F10 (peines et CA générales). Ce sont les fondations de l’épreuve 1 — sans ça, rien d’autre n’a de sens. Semaines 3-4 : F01 et F02 (infractions contre les personnes et les biens). Quiz après chaque module. Semaines 5-6 : F03 à F07 + premier entraînement sur un thème complet en 3h. Semaines 7-8 : F11 à F15 (procédure) + articulations de procédure. Semaines 9-10 : révision générale, sujets blancs chronométrés, oral enregistré.',
+      'Semaines 1-2 : loi pénale et responsabilité pénale (éléments constitutifs) + sanction (peines et CA générales). Ce sont les fondations de l’épreuve 1 — sans ça, rien d’autre n’a de sens. Semaines 3-4 : crimes et délits contre les personnes et crimes et délits contre les biens (infractions contre les personnes et les biens). Quiz après chaque module. Semaines 5-6 : infractions à la circulation routière à armes et munitions + premier entraînement sur un thème complet en 3h. Semaines 7-8 : cadres et actes de police judiciaire à nullité des actes de procédure (procédure) + articulations de procédure. Semaines 9-10 : révision générale, sujets blancs chronométrés, oral enregistré.',
   },
   {
     question: 'C’est quoi la différence entre le récapitulatif, les flashcards et le référentiel infractions ?',

@@ -216,7 +216,7 @@ export function QuizSetupView({
                         value={f.numero}
                         className='bg-ds-bg-primary text-ds-text-primary '
                       >
-                        Thème {String(f.numero).padStart(2, '0')} — {f.titre}
+                        {f.titre}
                       </option>
                     ))}
                   </select>

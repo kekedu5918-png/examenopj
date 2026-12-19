@@ -5,7 +5,7 @@ import { RecapitulatifPageClient } from '@/components/recapitulatif/Recapitulati
 export const metadata: Metadata = {
   title: 'Récapitulatif — Examen OPJ',
   description:
-    'Tableau synthétique des infractions : éléments légal, matériel et moral (F01 à F07).',
+    'Tableau synthétique des infractions : éléments légal, matériel et moral.',
 };
 
 type RecapSearch = { f?: string; priorite?: string };

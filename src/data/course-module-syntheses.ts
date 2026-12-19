@@ -331,7 +331,7 @@ export const courseModuleSyntheses: Record<string, CourseModuleSynthesis> = {
     ],
     examenAttendus: [
       'Épreuve 1 : éléments constitutifs, complicité, tentative et concours — socle transversal.',
-      'Toute copie DPS s’appuie implicitement sur F09 : structurez sans vous perdre en théorie pure.',
+      'Toute copie DPS s’appuie implicitement sur loi pénale et responsabilité pénale : structurez sans vous perdre en théorie pure.',
     ],
   },
   f10: {

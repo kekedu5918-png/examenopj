@@ -139,7 +139,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
-    explication: 'F06 SDCP : *227-18 al. 1 C.P.*',
+    explication: 'atteintes aux mineurs et à la famille : *227-18 al. 1 C.P.*',
   },
   {
     id: 'f06-q18',
@@ -148,7 +148,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 6,
     domaine: 'DPS',
-    explication: 'F06 SDCP : *227-18-1 al. 1 C.P.*',
+    explication: 'atteintes aux mineurs et à la famille : *227-18-1 al. 1 C.P.*',
   },
   {
     id: 'f06-q19',

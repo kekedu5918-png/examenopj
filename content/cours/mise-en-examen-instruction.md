@@ -56,7 +56,7 @@ blocs:
     L'**ARSE** n'est possible que si la personne encourt une peine d'emprisonnement **correctionnel
     d'au moins 2 ans** ou une peine plus grave (art. **142-5 al. 1** CPP). La **surveillance
     électronique mobile** (GPS) s'applique si la peine encourue est **supérieure à 7 ans** **et** si
-    le **suivi socio-judiciaire est encouru** (fascicule : pas le seul couple « r…
+    le **suivi socio-judiciaire est encouru** (cours officiel : pas le seul couple « r…
   memo: >-
     CJ = obligations libres · ARSE = **2 ans** min. (al. 1) + bracelet · DP = **3 ans** + finalités
     art. 144 + CJ/ARSE insuffisants · GPS = **> 7 ans** + **suivi socio-judiciaire**.

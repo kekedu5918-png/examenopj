@@ -25,7 +25,7 @@ Selon le vigile et le récapitulatif établi par le service client, le mis en ca
 
 Les faits sont, à ce stade de l’enquête, présentés comme constituant un vol simple au sens de l’article 311-1 du Code pénal. Le mis en cause conteste partiellement l’intention de soustraire et invoque un « oubli de sortie des produits de la poche » ; le vigile maintient avoir observé un geste de dissimulation volontaire avant le contrôle.
 
-Vous rédigez le procès-verbal opérationnel d’interpellation ou de constatation de flagrance (selon la structure retenue par votre formation et le support ME1), de manière à permettre une transmission au parquet avec les mentions obligatoires et une chronologie lisible.`,
+Vous rédigez le procès-verbal opérationnel d’interpellation ou de constatation de flagrance (selon la structure retenue par votre formation et le support officiel de procédure pénale policière), de manière à permettre une transmission au parquet avec les mentions obligatoires et une chronologie lisible.`,
   elementsObligatoires: [
     "Cartouche d'en-tête complet (service, unité, référence)",
     "Formule d'ouverture légale (L'an... nous... OPJ...)",
@@ -76,7 +76,7 @@ export const SUJET_REDAC_GAV_NOTIFICATION: SujetRedactionPV = {
   difficulte: 'intermediaire',
   miseEnSituation: `M. ELMASRI Youssef, né le 4 janvier 1990 à Tours, sans emploi stable déclaré, domicilié 14 rue des Ormes à Angers, est interpellé le 8 avril 2026 à 11 h 20 dans le cadre d’une enquête pour escroquerie en bande organisée (qualification provisoire). Il est conduit au commissariat central où le placement en garde à vue est décidé à 12 h 05.
 
-Vous rédigez le procès-verbal *initial* ou la *notification des droits* selon le canevas ME1 / consignes nationales : il faut inclure l’identification du service, l’affaire (C/ …), l’objet « notification des droits — placement en garde à vue », la mention des faits soupçonnés ou de la qualification provisoire, la durée maximale de la mesure et son point de départ, le rappel des finalités de l’article 62-2 du CPP et la motivation retenue, puis les droits des articles 63-1 à 63-3-1 (formulation structurée, sans simplification abusive qui ferait perdre des mentions en correction).
+Vous rédigez le procès-verbal *initial* ou la *notification des droits* selon le canevas procédure pénale policière / consignes nationales : il faut inclure l’identification du service, l’affaire (C/ …), l’objet « notification des droits — placement en garde à vue », la mention des faits soupçonnés ou de la qualification provisoire, la durée maximale de la mesure et son point de départ, le rappel des finalités de l’article 62-2 du CPP et la motivation retenue, puis les droits des articles 63-1 à 63-3-1 (formulation structurée, sans simplification abusive qui ferait perdre des mentions en correction).
 
 Le candidat doit montrer qu’il distingue notification complète et réception par la personne (heure de prise d’acte). Aucune audition factuelle sur le fond n’est exigée dans CE sujet précis : seule la *forme* du PV de notification fait l’objet de l’évaluation.`,
   elementsObligatoires: [
@@ -103,7 +103,7 @@ export const SUJET_REDAC_DELIT_FUITE: SujetRedactionPV = {
 
 Sur la chaussée : traces de freinage d’environ douze mètres, fragment de plastique de pare-chocs gris argenté, morceau de clignotant. Témoignage rapide d’un livreur : immatriculation partielle notée « …-CQ-75 ». La victime dit ne pas avoir vu le conducteur. La voie est humide ; éclairage public fonctionnel.
 
-Vous rédigez un PV de constatations matérielles et de premières auditions de circonstance (structure type articulation ME1) permettant d’orienter ultérieurement vers une qualification de délit de fuite (renvois aux textes à citer avec prudence selon version en vigueur). Le ton reste factuel ; aucune conclusion juridique définitive sur la qualification pleine ne doit être posée comme acquise sans mention « provisoire ».`,
+Vous rédigez un PV de constatations matérielles et de premières auditions de circonstance (structure type articulation procédure pénale policière) permettant d’orienter ultérieurement vers une qualification de délit de fuite (renvois aux textes à citer avec prudence selon version en vigueur). Le ton reste factuel ; aucune conclusion juridique définitive sur la qualification pleine ne doit être posée comme acquise sans mention « provisoire ».`,
   elementsObligatoires: [
     'Localisation précise, date et heures des constatations',
     'Description des indices matériels (traces, débris) et photographies si mentionnées',

@@ -25,7 +25,7 @@ export type Me2AutoTestItem = {
 };
 
 export const ME2_SOURCE =
-  'Fascicule officiel ME2 — La garde à vue et l’audition libre, version au 01/12/2025';
+  'Support officiel — La garde à vue et l’audition libre, version au 01/12/2025';
 
 export const ME2_STATS = [
   { valeur: '24 h', label: 'GAV droit commun, prolongeable 24 h si peine ≥ 1 an' },
@@ -327,73 +327,73 @@ export const ME2_AUTOTEST: Me2AutoTestItem[] = [
     id: 'objectifs',
     question: 'Combien d’objectifs de l’art. 62-2 faut-il viser pour placer en GAV ?',
     reponse: 'Au moins un des 6, et la GAV doit être l’unique moyen de l’atteindre.',
-    source: 'ME2 p. 5',
+    source: 'garde à vue et audition libre p. 5',
   },
   {
     id: 'carence-avocat',
     question: 'Délai avant la première audition après l’avis à l’avocat ?',
     reponse: '2 h de carence dès l’avis ; avis lui-même sans délai. Les 3 h visent tiers et médecin.',
-    source: 'ME2 p. 27–30',
+    source: 'garde à vue et audition libre p. 27–30',
   },
   {
     id: 'prolongation-seuil',
     question: 'Seuil de peine pour prolonger une GAV de droit commun ?',
     reponse: 'Crime ou délit puni d’emprisonnement ≥ 1 an, décision écrite et motivée du procureur ou du JI.',
-    source: 'ME2 p. 8–9',
+    source: 'garde à vue et audition libre p. 8–9',
   },
   {
     id: 'mineur-13-16',
     question: 'Mineur de 14 ans : prolongation possible ?',
     reponse: 'Oui, 24 h supplémentaires si peine encourue ≥ 5 ans, présentation préalable obligatoire au magistrat.',
-    source: 'ME2 p. 55–57',
+    source: 'garde à vue et audition libre p. 55–57',
   },
   {
     id: 'retenue-10-13',
     question: 'Enfant de 11 ans : quelle mesure, quelle durée ?',
     reponse: 'Retenue exceptionnelle, accord préalable du magistrat, 12 h maximum + 12 h, crime/délit ≥ 5 ans, avocat et médecin obligatoires.',
-    source: 'ME2 p. 55–56',
+    source: 'garde à vue et audition libre p. 55–56',
   },
   {
     id: 'cdo-plafond',
     question: 'Plafond en criminalité organisée et autorité au-delà de 48 h ?',
     reponse: '96 h maximum ; JLD sur requête du procureur (ou JI), présentation préalable obligatoire sauf 2e prolongation de 24 h.',
-    source: 'ME2 p. 68',
+    source: 'garde à vue et audition libre p. 68',
   },
   {
     id: 'terrorisme-mineur',
     question: 'GAV terrorisme de 144 h pour un mineur de 17 ans ?',
     reponse: 'Non, la prolongation exceptionnelle terrorisme ne s’applique jamais aux mineurs.',
-    source: 'ME2 p. 57, 68',
+    source: 'garde à vue et audition libre p. 57, 68',
   },
   {
     id: 'audition-libre-avocat',
     question: 'Audition libre pour une contravention : droit à l’avocat ?',
     reponse: 'Non. L’avocat en audition libre suppose un crime ou un délit puni d’emprisonnement, à peine de nullité.',
-    source: 'ME2 p. 78–81',
+    source: 'garde à vue et audition libre p. 78–81',
   },
   {
     id: 'bascule-al-gav',
     question: 'Audition libre suivie immédiatement d’une GAV : point de départ du délai ?',
     reponse: 'Le début de l’audition libre.',
-    source: 'ME2 p. 6, 73–75',
+    source: 'garde à vue et audition libre p. 6, 73–75',
   },
   {
     id: 'faits-distincts',
     question: 'Audition en GAV sur des faits distincts punis seulement d’amende ?',
     reponse: 'Impossible : art. 65 réservé aux infractions punies d’emprisonnement, avec avis immédiat au procureur à peine de nullité.',
-    source: 'ME2 p. 12–13',
+    source: 'garde à vue et audition libre p. 12–13',
   },
   {
     id: 'report-avocat',
     question: 'Report de l’avocat en droit commun : durées et autorités ?',
     reponse: '12 h par le procureur ou le JI, +12 h par le JLD si peine ≥ 5 ans ; l’entretien de 30 min n’est jamais reportable.',
-    source: 'ME2 p. 33–34',
+    source: 'garde à vue et audition libre p. 33–34',
   },
   {
     id: 'avis-tiers-report',
     question: 'Report de l’avis au tiers au-delà de 48 h : qui décide, quelle exception ?',
     reponse: 'Le JLD ou le JI ; l’avis aux autorités consulaires ne peut plus être reporté au-delà de la 48e heure.',
-    source: 'ME2 p. 17',
+    source: 'garde à vue et audition libre p. 17',
   },
 ];
 
@@ -417,9 +417,9 @@ export const ME2_CAS_ORAL = [
 ] as const;
 
 export const ME2_LIMITES_FASCICULE = [
-  'Enregistrement audiovisuel du majeur en cas de crime : mentionné au tableau, régime non développé dans ME2.',
-  'Repos, alimentation, hygiène : obligations de dignité sans quanta chiffrés dans le fascicule.',
-  'Défèrement et alternatives aux poursuites : mentions seulement, à compléter avec F11/F14.',
+  'Enregistrement audiovisuel du majeur en cas de crime : mentionné au tableau, régime non développé dans garde à vue et audition libre.',
+  'Repos, alimentation, hygiène : obligations de dignité sans quanta chiffrés dans le support officiel.',
+  'Défèrement et alternatives aux poursuites : mentions seulement, à compléter avec cadres et actes de police judiciaire/action publique et action civile.',
 ] as const;
 
 export const ME2_LIENS = [

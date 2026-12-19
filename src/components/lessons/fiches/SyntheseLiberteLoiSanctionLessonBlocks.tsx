@@ -38,14 +38,14 @@ export function SyntheseLiberteLoiSanctionLessonBlocks() {
           Synthèse
         </span>
         <span className='rounded-md border border-ij-border bg-ij-surface px-2 py-0.5 text-[10px] text-ij-text-muted'>
-          F08–F10 · toile de fond
+          Libertés, loi pénale, sanction · toile de fond
         </span>
       </div>
 
       <ConceptCard
         icon={BookOpen}
         title='Vision transversale'
-        description='Du principe légal à la peine : même fil conducteur pour toute qualification OPJ (F08, F09, F10).'
+        description='Du principe légal à la peine : même fil conducteur pour toute qualification OPJ (libertés publiques, loi pénale, sanction).'
         article='C. pén. & C.P.P.'
         color='green'
       />

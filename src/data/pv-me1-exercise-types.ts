@@ -56,9 +56,9 @@ export function fillPVTemplate(template: string, values: Record<string, string>)
 export const PV_EXERCISE_NOTIFICATION_GAV: PVMe1TemplateExerciseConfig = {
   id: 'notification-gav',
   storageKey: 'examenopj:pv-exercise:notification-gav:v1',
-  heading: 'PV de notification de placement en garde à vue (squelette ME1)',
+  heading: 'PV de notification de placement en garde à vue (squelette procédure pénale policière)',
   articles: 'Art. 63-1, 63-2, 63-3, 63-3-1, 62-2 C.P.P. — droits du gardé à vue',
-  previewTemplate: `––– GAUCHE (marge, même bandeau que le fascicule ME1) –––
+  previewTemplate: `––– GAUCHE (marge, même bandeau que le support officiel de procédure pénale policière) –––
 (ADRESSE ET COORDONNÉES DU SERVICE)
 CODE INSEE : {{codeInsee}}
 P.V. : {{pvMarge}}
@@ -116,7 +116,7 @@ L’intéressé(e)                    L’Officier de police judiciaire`,
 export const PV_EXERCISE_FIN_GAV: PVMe1TemplateExerciseConfig = {
   id: 'fin-gav',
   storageKey: 'examenopj:pv-exercise:fin-gav:v1',
-  heading: 'PV de fin de garde à vue (squelette ME1)',
+  heading: 'PV de fin de garde à vue (squelette procédure pénale policière)',
   articles: 'Art. 64 C.P.P. et suite — levée, défèrement, prolongation éventuelle',
   previewTemplate: `––– GAUCHE –––
 (ADRESSE ET COORDONNÉES DU SERVICE)
@@ -178,7 +178,7 @@ L’intéressé(e) (ou mentions)          L’Officier de police judiciaire`,
 export const PV_EXERCISE_ENQUETE_VOISINAGE: PVMe1TemplateExerciseConfig = {
   id: 'enquete-voisinage',
   storageKey: 'examenopj:pv-exercise:enquete-voisinage:v1',
-  heading: 'PV d’enquête de voisinage (type fascicule ME1)',
+  heading: 'PV d’enquête de voisinage (type support officiel de procédure pénale policière)',
   articles: 'Art. 53 C.P.P. et suite — prolongation de l’enquête de flagrance ; cohérence avec le PV de saisine',
   previewTemplate: `RÉPUBLIQUE FRANÇAISE
 MINISTÈRE DE L’INTÉRIEUR
@@ -233,7 +233,7 @@ L’Officier de Police Judiciaire`,
     { key: 'listePersonnes', label: 'Il s’agit de : (M., Mme, domicile, téléphone)', multiline: true },
   ],
   consignes: [
-    'Numérotation 1–8 du corps : caler sur le modèle du fascicule (liste synthétique ou cases à cocher selon l’exemplaire).',
+    'Numérotation 1–8 du corps : caler sur le modèle du support officiel (liste synthétique ou cases à cocher selon l’exemplaire).',
     'Relier ce PV aux invitations / auditions ultérieures (cohérence des identités et des horaires).',
   ],
 };
@@ -241,7 +241,7 @@ L’Officier de Police Judiciaire`,
 export const PV_EXERCISE_AUDITION_TEMOIN: PVMe1TemplateExerciseConfig = {
   id: 'audition-temoin',
   storageKey: 'examenopj:pv-exercise:audition-temoin:v1',
-  heading: 'PV d’audition de témoin (articulation type ME1)',
+  heading: 'PV d’audition de témoin (articulation type officiel)',
   articles: 'Art. 62, 63 C.P.P. (flagrance) ; art. 78 et suivants (enquête préliminaire) — droits, durées, relecture',
   previewTemplate: `PROCÈS-VERBAL
 PV n° {{pvNum}} — L’an {{an}}, le {{jour}}, à {{heure}}
@@ -294,7 +294,7 @@ L’Officier de police judiciaire              Le témoin`,
 export const PV_EXERCISE_INTERPELLATION: PVMe1TemplateExerciseConfig = {
   id: 'interpellation',
   storageKey: 'examenopj:pv-exercise:interpellation:v1',
-  heading: 'PV d’interpellation (12 points type ME1)',
+  heading: 'PV d’interpellation (12 points type officiel)',
   articles: 'Art. 78-2 C.P.P. (contrôle d’identité) ; art. 73 C.P.P. (garde) ; GAV — arts. 62-4, 63, 63-1 C.P.P.',
   previewTemplate: `PROCÈS-VERBAL — INTERPELLATION
 PV n° {{pvNum}} — L’an {{an}}, le {{jour}}, à {{heure}}
@@ -342,7 +342,7 @@ L’Officier de police judiciaire`,
     { key: 'point12', label: '12. Fichiers / TAJ si applicable', multiline: true },
   ],
   consignes: [
-    'Si deux temporalités (terrain puis bureau), distinguer clairement ou renvoyer par n° de PV annexe comme dans l’exemple ME1.',
+    'Si deux temporalités (terrain puis bureau), distinguer clairement ou renvoyer par n° de PV annexe comme dans l’exemple procédure pénale policière.',
     'Ne pas confondre notification verbale et PV séparé une fois au service.',
   ],
 };
@@ -350,8 +350,8 @@ L’Officier de police judiciaire`,
 export const PV_EXERCISE_PRESENTATION_GROUPE: PVMe1TemplateExerciseConfig = {
   id: 'presentation-groupe',
   storageKey: 'examenopj:pv-exercise:presentation-groupe:v1',
-  heading: 'PV de constitution de groupe / présentation à témoin (type ME1)',
-  articles: 'Respect des auditions et confrontations — visa rubrique ME1 / CPP selon le cas',
+  heading: 'PV de constitution de groupe / présentation à témoin (type officiel)',
+  articles: 'Respect des auditions et confrontations — visa rubrique procédure pénale policière / CPP selon le cas',
   previewTemplate: `PROCÈS-VERBAL
 PV n° {{pvNum}} — L’an {{an}}, le {{jour}}, à {{heure}}
 Nous, {{nomOpj}}, {{gradeOpj}}, OFFICIER DE POLICE JUDICIAIRE en résidence à {{ville}},

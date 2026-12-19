@@ -26,13 +26,13 @@ export function PVCoursMe1Section() {
   return (
     <div id='me1-pv' className='mt-14 scroll-mt-24'>
       <h2 className='font-display text-xl font-bold text-ij-text sm:text-2xl'>
-        Support ME1 — procès-verbaux (épreuve 2)
+        Procédure pénale policière — procès-verbaux (épreuve 2)
       </h2>
       <p className='mt-2 max-w-3xl text-sm text-ij-text-muted'>
         Modèle officiel « La procédure pénale policière » : <strong className='text-ij-text'>deux colonnes</strong> (marge / bloc principal),
         <strong className='text-ij-text'> N° / AFFAIRE / OBJET</strong>. Par défaut :{' '}
-        <strong className='text-ij-text'>PV blanc</strong> (entête et marge type ME1, corps libre — pour tout type de rédaction). Les exemples
-        verbatim et plainte Ex. 4 / 5 restent en onglets ; les squelettes GAV / voisinage sont regroupés en bloc optionnel plus bas.
+        <strong className='text-ij-text'>PV blanc</strong> (entête et marge type officiel, corps libre — pour tout type de rédaction). Les exemples
+        de référence et plainte Ex. 4 / 5 restent en onglets ; les squelettes GAV / voisinage sont regroupés en bloc optionnel plus bas.
       </p>
 
       <PVExamModeBar onActiveChange={setExamMode} />
@@ -50,7 +50,7 @@ export function PVCoursMe1Section() {
             PV blanc (entraînement)
           </TabsTrigger>
           <TabsTrigger value='verbatim' className={tabClass} disabled={examMode}>
-            Modèles verbatim ME1
+            Modèles de procès-verbaux
           </TabsTrigger>
           <TabsTrigger value='plainte' className={tabClass}>
             Plainte Ex. 4 / 5

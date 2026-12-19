@@ -38,7 +38,7 @@ function CategoryItem({ cat }: { cat: CategoryProgressData }) {
   return (
     <div className={cn('rounded-xl border bg-ij-surface/40 p-4', style.border)}>
       <div className='mb-2 flex items-start justify-between gap-2'>
-        <p className='text-sm font-semibold text-ij-text'>F{String(cat.fasciculeNum).padStart(2, '0')} — {cat.name}</p>
+        <p className='text-sm font-semibold text-ij-text'>{cat.name}</p>
         <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs font-medium', style.badge)}>
           {cat.averagePercent}%
         </span>
@@ -80,7 +80,7 @@ export function CategoryProgress({
         </CardHeader>
         <CardContent>
           <p className='text-sm text-ij-text-muted'>
-            Complétez des quiz par fascicule pour voir votre progression par thème.
+            Complétez des quiz par thème pour voir votre progression par thème.
           </p>
           <Button asChild className='mt-3 bg-ij-accent hover:bg-ij-accent' size='sm'>
             <Link href='/quiz'>Démarrer un quiz →</Link>

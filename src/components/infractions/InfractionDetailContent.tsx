@@ -153,14 +153,12 @@ export function InfractionDetailContent({ item, className }: Props) {
         <details className='group rounded-xl border border-ij-accent/20 bg-ij-accent-soft'>
           <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-ij-accent/90 [&::-webkit-details-marker]:hidden'>
             <span className='inline-flex items-center gap-2'>
-              Source audit programme
+              Source
               <span className='text-ij-accent/70 transition group-open:rotate-180'>▼</span>
             </span>
           </summary>
           <p className='border-t border-ij-accent/15 px-3 py-2 text-[11px] leading-relaxed text-ij-accent/85'>
-            Éléments matériel / moral issus du référentiel d’audit interne (
-            <code className='rounded bg-ij-text/30 px-1 text-[10px]'>reference/audit/infractions_officielles.json</code>
-            ). En cas d’écart, le support officiel SDCP et la base d’audit font foi.
+            Éléments matériel et moral résumés depuis le programme officiel. En cas d’écart, les textes en vigueur font foi.
           </p>
         </details>
       ) : null}

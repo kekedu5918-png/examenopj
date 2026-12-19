@@ -111,9 +111,9 @@ export function PVExamModeBar({ onActiveChange }: Props) {
         <div className='flex min-w-0 items-center gap-2'>
           <Crosshair className='h-5 w-5 shrink-0 text-ij-danger' aria-hidden />
           <div>
-            <p className='text-sm font-semibold text-ij-danger'>Mode examen — épreuve 2 (ME1)</p>
+            <p className='text-sm font-semibold text-ij-danger'>Mode examen — épreuve 2</p>
             <p className='text-xs text-ij-danger/70'>
-              Décompte, atténuation des modèles verbatim et extraits — entraînement type salle d’examen.
+              Décompte, atténuation des modèles de référence — entraînement type salle d’examen.
             </p>
           </div>
         </div>
@@ -171,7 +171,7 @@ export function PVExamModeBar({ onActiveChange }: Props) {
     return (
       <div className='mb-6 rounded-xl border border-ij-border-strong/30 bg-ij-surface/40 px-4 py-3 text-sm text-ij-text'>
         <p className='font-medium text-ij-text'>Session terminée</p>
-        <p className='mt-1 text-xs text-ij-text-muted'>Contrôlez votre PV avec le support ME1. Vous pouvez relancer une simulation.</p>
+        <p className='mt-1 text-xs text-ij-text-muted'>Contrôlez votre PV avec le support officiel de procédure pénale policière. Vous pouvez relancer une simulation.</p>
         <Button type='button' variant='outline' className='mt-3 rounded-xl border-ij-border' onClick={() => setPhase('idle')}>
           Retour
         </Button>

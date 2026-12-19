@@ -36,7 +36,7 @@ export function PVMe1FasciculeExtraits() {
       className='mt-10 scroll-mt-24 space-y-10 rounded-xl border border-ij-border bg-ij-surface p-5 md:p-6'
     >
       <div>
-        <h3 className='text-xs font-bold uppercase tracking-wide text-ij-warning/90'>Extraits verbatim (ME1 — support officiel)</h3>
+        <h3 className='text-xs font-bold uppercase tracking-wide text-ij-warning/90'>Extraits de référence (support officiel)</h3>
         <p className='mt-2 text-xs leading-relaxed text-ij-text-muted'>
           Textes structurants issus du support « La procédure pénale policière » (session examen juin 2026, version référencée au
           01/12/2025 dans le document diffuseur). Usage pédagogique : ne substitue pas au PDF complet ni à Légifrance.

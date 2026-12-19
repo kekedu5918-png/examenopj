@@ -147,7 +147,7 @@ export const flashcardsF06: Flashcard[] = [
     'Stupéfiants (mineurs)',
     'Provocation directe d’un mineur à l’usage illicite de stupéfiants',
     '**Incitation directe — se distingue de la propagande ou apologie sans cible identifiée (L. 3421-4 C.S.P.).**',
-    '*Art. 227-18 al. 1 du Code pénal* (F06 SDCP) — ca *al. 2*.',
+    '*Art. 227-18 al. 1 du Code pénal* (atteintes aux mineurs et à la famille) — ca *al. 2*.',
     `**MATÉRIEL :** provocation directe ; mineur ; cible : usage illicite.
 
 **MORAL :** conscience d’inciter.`,
@@ -159,7 +159,7 @@ export const flashcardsF06: Flashcard[] = [
     'Stupéfiants (mineurs)',
     'Provocation directe d’un mineur au trafic de stupéfiants',
     '**Inciter au transport, à la cession, à la détention illicite ou à la complicité de ces faits.**',
-    '*Art. 227-18-1 al. 1 du Code pénal* (F06 SDCP).',
+    '*Art. 227-18-1 al. 1 du Code pénal* (atteintes aux mineurs et à la famille).',
     `**MATÉRIEL :** provocation directe ; mineur ; infractions de trafic (transport, détention, offre, cession…) ou complicité.
 
 **MORAL :** conscience d’inciter au trafic.`,

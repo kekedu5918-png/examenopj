@@ -38,7 +38,7 @@ export function SynthesePjInstructionJugementLessonBlocks() {
           Synthèse
         </span>
         <span className='rounded-md border border-ij-border bg-ij-surface px-2 py-0.5 text-[10px] text-ij-text-muted'>
-          F11–F13 · fil complet
+          Police judiciaire, instruction, jugement · fil complet
         </span>
       </div>
 
@@ -46,7 +46,7 @@ export function SynthesePjInstructionJugementLessonBlocks() {
         icon={Route}
         title='Du premier acte au prononcé'
         description='Le correcteur attend un fil cohérent dans un PV ou un rapport : cadre, mandats, victime, juridiction.'
-        article='F11, F12, F13'
+        article='Police judiciaire, instruction, jugement'
         color='blue'
       />
 

@@ -4,7 +4,7 @@ import type { ModelePV } from '@/types/pv';
 export const modeleRapportSynthese: ModelePV = {
   id: 'rapport-synthese',
   titre: 'Rapport de synthèse — structure officielle',
-  source: 'ME1 — La procédure pénale policière, rapport de synthèse p. 259 et s.',
+  source: 'procédure pénale policière — La procédure pénale policière, rapport de synthèse p. 259 et s.',
   fascicule: 'ME1',
   categorie: 'rapport-synthese',
   isPremium: true,

@@ -177,7 +177,7 @@ export function PVTemplateExercise({ config }: Props) {
     <div className='space-y-5'>
       <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ij-border bg-ij-surface p-3'>
         <p className='text-[11px] leading-snug text-ij-text-muted'>
-          <span className='text-ij-text-muted'>Mise en page type ME1</span> — deux colonnes (marge / PV) lorsque le modèle le
+          <span className='text-ij-text-muted'>Mise en page type officiel</span> — deux colonnes (marge / PV) lorsque le modèle le
           prévoit ; saisie dans les zones en pointillés. {config.articles}
           {!hydrated ? ' — Chargement…' : ' — Brouillon local.'}
         </p>
@@ -215,7 +215,7 @@ export function PVTemplateExercise({ config }: Props) {
 
       <div>
         <h4 className='mb-2 text-[11px] font-bold uppercase tracking-wide text-ij-success/90'>
-          Feuille de procès-verbal (rendu proche du PDF ME1)
+          Feuille de procès-verbal (rendu proche du PDF procédure pénale policière)
         </h4>
         <p className='mb-3 text-[11px] text-ij-text-muted'>
           Colonne étroite à gauche (coordonnées, code INSEE, n° marginal), corps à droite. À l’examen, recopier un texte

@@ -55,7 +55,7 @@ describe('synthèse ME2 garde à vue / audition libre', () => {
     const ids = ME2_AUTOTEST.map((i) => i.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const item of ME2_AUTOTEST) {
-      expect(item.source).toContain('ME2');
+      expect(item.source).toContain('garde à vue et audition libre p.');
       expect(item.reponse.length).toBeGreaterThan(10);
     }
   });

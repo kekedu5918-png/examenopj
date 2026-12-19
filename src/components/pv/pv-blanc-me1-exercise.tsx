@@ -56,7 +56,7 @@ export function PVBlancMe1Exercise() {
     } catch {
       /* ignore */
     }
-    toast({ title: 'Gabarit réinitialisé', description: 'En-tête et marge type ME1 uniquement.' });
+    toast({ title: 'Gabarit réinitialisé', description: 'En-tête et marge type officiel uniquement.' });
   }, [toast]);
 
   const copyFull = useCallback(() => {
@@ -70,7 +70,7 @@ export function PVBlancMe1Exercise() {
     <div className='space-y-6'>
       <div className='flex flex-col gap-3 rounded-xl border border-ij-success/25 bg-ij-success/[0.06] p-4 print:hidden sm:flex-row sm:flex-wrap sm:items-center'>
         <p className='max-w-2xl text-xs text-ij-text'>
-          Entraînement : même structure visuelle que le ME1 (colonnes). Aucun modèle de procès-verbal imposé — rédigez le corps comme pour une GAV, une audition, une plainte, etc.
+          Entraînement : même structure visuelle que le modèle officiel (colonnes). Aucun modèle de procès-verbal imposé — rédigez le corps comme pour une GAV, une audition, une plainte, etc.
         </p>
         <div className='flex flex-wrap gap-2 sm:ml-auto'>
           <button
@@ -105,7 +105,7 @@ export function PVBlancMe1Exercise() {
               className={colClass}
               spellCheck={false}
               autoComplete='off'
-              aria-label='Marge gauche — en-tête type ME1'
+              aria-label='Marge gauche — en-tête type officiel'
             />
           }
           right={

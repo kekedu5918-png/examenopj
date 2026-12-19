@@ -1,4 +1,4 @@
-/** Tableau récapitulatif thématique F03 à F07 — repères « I – Élément légal » alignés sur les fascicules SDCP (version au 01/12/2025). */
+/** Tableau récapitulatif thématique F03 à F07 — repères « I – Élément légal » alignés sur les fascicules (version au 01/12/2025). */
 
 export const recapSectionsF03F07 = [
   {
@@ -231,7 +231,7 @@ export const recapSectionsF03F07 = [
         moral: '**VOLONTÉ D’USURPER LA FONCTION OU LE SIGNE DISTINCTIF** / **CONSCIENCE DE LA TROMPERIE SUR SA QUALITÉ**',
         priorite: 'freq' as const,
         noteExamen:
-          'Très classique en sujet mêlant contrôle d’identité, interpellation ou barrière de sécurité. Non développé dans l’extrait F04 fourni — vérifier le programme officiel.',
+          'Très classique en sujet mêlant contrôle d’identité, interpellation ou barrière de sécurité. Non développé dans l’extrait crimes et délits contre la nation, l’État et la paix publique fourni — vérifier le programme officiel.',
       },
       {
         infraction: '**La non-dénonciation de crime**',
@@ -564,7 +564,7 @@ export const recapSectionsF03F07 = [
         moral: '**VOLONTÉ DE PORTER OU TRANSPORTER** / **CONSCIENCE DE L’ABSENCE DE MOTIF LÉGITIME**',
         priorite: 'freq' as const,
         noteExamen:
-          'L’articulation interne du C.S.I. peut renvoyer aux *2°* et *3°* de *L. 317-8* selon les sous-catégories ; l’élément légal du fascicule F07 est posé à *L. 317-8* pour C et D listés.',
+          'L’articulation interne du C.S.I. peut renvoyer aux *2°* et *3°* de *L. 317-8* selon les sous-catégories ; l’élément légal du cours armes et munitions est posé à *L. 317-8* pour C et D listés.',
       },
     ],
   },

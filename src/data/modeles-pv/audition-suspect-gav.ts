@@ -1,19 +1,19 @@
 import {
-  SDCP_ENTETE_DROIT_PLAINTE,
-  SDCP_ENTETE_GAUCHE_PLAINTE,
+ SDCP_ENTETE_DROIT_PLAINTE,
+ SDCP_ENTETE_GAUCHE_PLAINTE,
 } from '@/data/modeles-pv/plainte-sdcp-shared';
 import type { ModelePV } from '@/types/pv';
 
 export const modeleAuditionSuspectGav: ModelePV = {
   id: 'audition-suspect-gav',
   titre: "Audition d'une personne placée en garde à vue — assistée d'un avocat (et d'un interprète le cas échéant)",
-  source: 'Support officiel SDCP — La procédure pénale policière (F11), p. 177–179 ; ME2 — La garde à vue et l’audition libre (version au 01/12/2025), modèle n° 39, p. 249',
+  source: 'Support officiel — La procédure pénale policière (cadres et actes de police judiciaire), p. 177–179 ; support officiel garde à vue et audition libre (version au 01/12/2025), modèle n° 39, p. 249',
   fascicule: 'F11',
   categorie: 'audition-suspect-gav',
   isPremium: true,
   cartouche: {
-    enteteGauche: SDCP_ENTETE_GAUCHE_PLAINTE,
-    enteteDroit: SDCP_ENTETE_DROIT_PLAINTE,
+    enteteGauche:SDCP_ENTETE_GAUCHE_PLAINTE,
+    enteteDroit:SDCP_ENTETE_DROIT_PLAINTE,
     marginGauche: [
       'AFFAIRE :',
       'C/ (Prénom, NOM)',
@@ -137,8 +137,8 @@ export const modeleAuditionSuspectGav: ModelePV = {
     "13 — L'OPJ peut s'opposer aux questions de l'avocat si elles nuisent au bon déroulement de l'enquête — mention obligatoire au PV.",
     "14 — Heure de fin d'audition INDISPENSABLE. Ne jamais oublier.",
     "15 — Les observations écrites de l'avocat sont ANNEXÉES au PV, elles ne font pas partie du corps.",
-    "ME2 n° 39 — Interprète : mentionner la langue, l'identité et la qualité (liste des experts près la Cour de cassation ou la cour d'appel, liste R. 141-1 du CESEDA, ou serment d'apporter son concours à la justice en son honneur et conscience). Sans serment ni inscription sur une liste, la traduction est contestable.",
-    "ME2 n° 39 — Interprète à distance : vérifier son identité, acter le serment, la confirmation qu'il communique dans une langue comprise par la personne et le moyen de télécommunication utilisé ; au-delà de quarante-huit heures de garde à vue, autorisation du magistrat en raison de l'impossibilité de déplacement.",
-    "ME2 n° 39 — Lecture finale traduite par l'interprète (présent ou à distance) et signature de l'interprète présent : une relecture non traduite vicie la persistance des déclarations.",
+    "garde à vue et audition libre n° 39 — Interprète : mentionner la langue, l'identité et la qualité (liste des experts près la Cour de cassation ou la cour d'appel, liste R. 141-1 du CESEDA, ou serment d'apporter son concours à la justice en son honneur et conscience). Sans serment ni inscription sur une liste, la traduction est contestable.",
+    "garde à vue et audition libre n° 39 — Interprète à distance : vérifier son identité, acter le serment, la confirmation qu'il communique dans une langue comprise par la personne et le moyen de télécommunication utilisé ; au-delà de quarante-huit heures de garde à vue, autorisation du magistrat en raison de l'impossibilité de déplacement.",
+    "garde à vue et audition libre n° 39 — Lecture finale traduite par l'interprète (présent ou à distance) et signature de l'interprète présent : une relecture non traduite vicie la persistance des déclarations.",
   ],
 };

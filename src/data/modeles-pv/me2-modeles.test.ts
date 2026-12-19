@@ -43,7 +43,7 @@ describe('modèles ME2 prioritaires', () => {
     for (const { numero, id, page } of ME2_ATTENDUS) {
       const m = MODELES_PV.find((x) => x.id === id);
       expect(m, `n° ${numero} (${id})`).toBeDefined();
-      expect(m!.source).toContain('ME2');
+      expect(m!.source).toContain('garde à vue');
       expect(m!.source).toContain(`modèle n° ${numero}`);
       expect(m!.source).toContain(`p. ${page}`);
       expect(m!.isPremium).toBe(true);
@@ -57,7 +57,7 @@ describe('modèles ME2 prioritaires', () => {
     expect(me2).toHaveLength(17);
     const audition = MODELES_PV.find((m) => m.id === 'audition-suspect-gav');
     expect(audition!.fascicule).toBe('F11');
-    expect(audition!.source).toContain('ME2');
+    expect(audition!.source).toContain('garde à vue et audition libre');
   });
 
   it('ids uniques dans tout le catalogue', () => {

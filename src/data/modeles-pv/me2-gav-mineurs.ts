@@ -121,7 +121,7 @@ function modeleMineur(o: MineurOpts): ModelePV {
       signature("L'intéressé(e)", "L'officier de police judiciaire"),
       annexe(ME2_ANNEXE_MEDICALE),
       mention(
-        '--- Le fascicule ME2 décline ce modèle en trois procès-verbaux distincts (placement, prolongation, déroulement et fin) : en procédure, rédiger un PV par phase, chacun daté, signé et numéroté.'
+        '--- Le cours garde à vue et audition libre décline ce modèle en trois procès-verbaux distincts (placement, prolongation, déroulement et fin) : en procédure, rédiger un PV par phase, chacun daté, signé et numéroté.'
       ),
     ],
     notesPedagogiques: o.notes,

@@ -12,7 +12,7 @@ import {
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { fasciculesList } from '@/data/fascicules-list';
+import { fasciculesList, themeShortLabel } from '@/data/fascicules-list';
 import { type Flashcard, flashcardsData } from '@/data/flashcards-data';
 import {
   addDailyFlashcardReviewCount,
@@ -376,7 +376,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                 </div>
               </div>
 
-              {/* ── Module F01–F15 ── */}
+              {/* ── Module crimes et délits contre les personnes–nullité des actes de procédure ── */}
               {categoryFilter === 'all' ? (
                 <div className='space-y-3'>
                   <p className='text-[10px] font-black uppercase tracking-[0.15em] text-ij-text-muted'>Module thématique</p>
@@ -406,7 +406,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                             : 'border-ij-border bg-ij-surface text-ij-text-muted hover:border-ij-border-strong hover:text-ij-text',
                         )}
                       >
-                        F{String(f.numero).padStart(2, '0')}
+                        {themeShortLabel(f.numero)}
                       </button>
                     ))}
                   </div>

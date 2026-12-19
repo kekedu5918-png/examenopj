@@ -1,7 +1,7 @@
 import type { QuizQuestion } from '@/data/types';
 
 /**
- * QCM dérivés des fascicules F08–F14 (programme juin 2026) : formulations interrogatives,
+ * QCM dérivés des supports officiels F08–F14 (programme juin 2026) : formulations interrogatives,
  * pas de pseudo-définitions du type « X est : ». Bonne réponse en position B (index 1) pour ~65 % des items.
  */
 export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
@@ -79,7 +79,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f08-q-006',
     question:
-      'Quel est le rôle institutionnel majeur du Contrôleur général des lieux de privation de liberté (C.G.L.P.L.) évoqué dans l’esprit des fascicules sur les libertés ?',
+      'Quel est le rôle institutionnel majeur du Contrôleur général des lieux de privation de liberté (C.G.L.P.L.) évoqué dans l’esprit des supports officiels sur les libertés ?',
     options: [
       'Prononcer des peines pénales à la place du juge',
       'Contrôler a posteriori les conditions de détention et en rendre compte (protection contre les traitements inhumains ou dégradants)',
@@ -295,7 +295,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-030',
     question:
-      'Un OPJ veut contrôler un piéton uniquairement parce qu’il est « visiblement étranger » sans autre motif : que risque juridiquement cette pratique au vu de la jurisprudence et des fascicules ?',
+      'Un OPJ veut contrôler un piéton uniquairement parce qu’il est « visiblement étranger » sans autre motif : que risque juridiquement cette pratique au vu de la jurisprudence et des supports officiels ?',
     options: [
       'Elle est toujours licite avant 22 h',
       'Elle est illicite : le contrôle sur la « seule apparence » ou le profilage ethnique viole les garanties fondamentales',
@@ -337,7 +337,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-033',
     question:
-      'Lors d’une perquisition au cabinet d’un avocat, quel formalisme majeur le fascicule et le C.P.P. rappellent-ils systématiquement ?',
+      'Lors d’une perquisition au cabinet d’un avocat, quel formalisme majeur le support officiel et le C.P.P. rappellent-ils systématiquement ?',
     options: [
       'Aucune protection particulière',
       'Présence du bâtonnier ou de son délégué et respect du secret professionnel (art. 56-1 C.P.P.)',
@@ -379,7 +379,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-036',
     question:
-      'Pendant l’exécution d’un acte sur le fondement d’une commission rogatoire, que doit exhiber l’OPJ selon les exigences réitérées dans les fascicules ?',
+      'Pendant l’exécution d’un acte sur le fondement d’une commission rogatoire, que doit exhiber l’OPJ selon les exigences réitérées dans les supports officiels ?',
     options: [
       'Un simple courriel du greffe',
       'L’original de la commission rogatoire lors des actes concernés',
@@ -421,7 +421,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-039',
     question:
-      'Un mineur de quinze ans est entendu sur des faits graves : quel impératif traverse généralement les auditions et GAV mineurs dans les fascicules procédure ?',
+      'Un mineur de quinze ans est entendu sur des faits graves : quel impératif traverse généralement les auditions et GAV mineurs dans les supports officiels procédure ?',
     options: [
       'Traiter le mineur comme un majeur sans aucune formalité',
       'Respecter les règles spécifiques du CJPM (représentants légaux, avocat, magistrat, durées…)',
@@ -704,7 +704,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f14-q-083',
     question:
-      'Quelle autorité « surveille » l’activité des officiers de police judiciaire au sens large du contrôle prévu par le code et les fascicules ?',
+      'Quelle autorité « surveille » l’activité des officiers de police judiciaire au sens large du contrôle prévu par le code et les supports officiels ?',
     options: [
       'Le maire seul',
       'Le procureur général, sans exclure les contrôles disciplinaires (chambre de l’instruction, etc.)',
@@ -732,7 +732,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f14-q-085',
     question:
-      'Une victime veut participer au procès pénal pour obtenir des dommages-intérêts : quel mécanisme retient-on au fascicule sur l’action civile ?',
+      'Une victime veut participer au procès pénal pour obtenir des dommages-intérêts : quel mécanisme retient-on au support officiel sur l’action civile ?',
     options: [
       'Un simple courriel au parquet sans autre formalité',
       'La constitution de partie civile dans les formes prévues par le C.P.P.',
@@ -790,7 +790,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f09-q-091',
     question:
-      'Un avocat vous demande où trouver la définition de la complicité : quel article cite-t-on en premier lieu au tableau du fascicule F09 ?',
+      'Un avocat vous demande où trouver la définition de la complicité : quel article cite-t-on en premier lieu au tableau du cours loi pénale et responsabilité pénale ?',
     options: ['L’article 121-5 du Code pénal', 'L’article 121-7 du Code pénal', 'L’article 132-2 du Code pénal', 'L’article 111-1 du Code pénal'],
     correctIndex: 1,
     fascicule: 9,
@@ -841,7 +841,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-095',
     question:
-      'Dans l’esprit du fascicule F11, après expiration du délai maximal de l’enquête de flagrance sans poursuites adaptées, vers quel régime bascule-t-on en principe ?',
+      'Dans l’esprit du cours cadres et actes de police judiciaire, après expiration du délai maximal de l’enquête de flagrance sans poursuites adaptées, vers quel régime bascule-t-on en principe ?',
     options: [
       'Vers l’instruction obligatoire devant la cour d’assises',
       'Vers l’enquête préliminaire ou une autre forme prévue par le dossier et le parquet',
@@ -855,7 +855,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-096',
     question:
-      'Pourquoi le fascicule insiste-t-il sur la distinction entre contrôle de régularité du séjour et contrôle judiciaire d’identité ?',
+      'Pourquoi le support officiel insiste-t-il sur la distinction entre contrôle de régularité du séjour et contrôle judiciaire d’identité ?',
     options: [
       'Parce qu’ils emploient toujours les mêmes articles',
       'Parce que le cadre juridique, les autorités compétentes et les garanties diffèrent selon l’infraction invoquée',
@@ -893,7 +893,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f12-q-099',
     question:
-      'Le mandat d’arrêt vise surtout quelle situation au regard du fascicule sur les mandats ?',
+      'Le mandat d’arrêt vise surtout quelle situation au regard du support officiel sur les mandats ?',
     options: [
       'La simple audition libre sans contrainte',
       'Les personnes en fuite ou résidant à l’étranger dans les hypothèses légales',
@@ -921,7 +921,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f13-q-101',
     question:
-      'Pourquoi l’ordonnance pénale est-elle évoquée dans les fascicules sur les juridictions comme une voie spécifique ?',
+      'Pourquoi l’ordonnance pénale est-elle évoquée dans les supports officiels sur les juridictions comme une voie spécifique ?',
     options: [
       'Parce qu’elle remplace toujours l’assises',
       'Parce qu’elle permet, dans un cadre légal restreint, une sanction sans audience contradictoire préalable dans les hypothèses prévues',
@@ -949,7 +949,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f14-q-103',
     question:
-      'En cas de plainte avec constitution de partie civile, quel effet majeur sur l’action publique retient-on d’après le fascicule F14 ?',
+      'En cas de plainte avec constitution de partie civile, quel effet majeur sur l’action publique retient-on d’après le cours action publique et action civile ?',
     options: [
       'Elle éteint systématiquement l’action civile',
       'Elle met en mouvement l’action publique dans les cas où la loi l’exige pour poursuivre',
@@ -977,7 +977,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-105',
     question:
-      'Quelle durée initiale de garde à vue pour un majeur en droit commun est le repère cardinal rappelé dans tous les fascicules procédure ?',
+      'Quelle durée initiale de garde à vue pour un majeur en droit commun est le repère cardinal rappelé dans tous les supports officiels procédure ?',
     options: ['Douze heures', 'Vingt-quatre heures', 'Quarante-huit heures d’emblée', 'Une semaine'],
     correctIndex: 1,
     fascicule: 11,
@@ -1023,7 +1023,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f12-q-109',
     question:
-      'Le fascicule F12 rappelle que le JLD intervient aussi pendant l’enquête : pour autoriser quoi, entre autres, sur demande motivée ?',
+      'Le cours instruction préparatoire et mandats rappelle que le JLD intervient aussi pendant l’enquête : pour autoriser quoi, entre autres, sur demande motivée ?',
     options: [
       'Les seules amendes administratives',
       'Des perquisitions ou mesures coercitives lorsque la loi exige un contrôle judiciaire préalable',
@@ -1051,7 +1051,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f09-q-111',
     question:
-      'Où situeriez-vous en premier la légitime défense dans le code montré aux candidats (fascicule F09) ?',
+      'Où situeriez-vous en premier la légitime défense dans le code montré aux candidats (cours loi pénale et responsabilité pénale) ?',
     options: ['Article 122-7 du Code pénal', 'Article 122-5 du Code pénal', 'Article 121-2 du Code pénal', 'Article 113-2 du Code pénal'],
     correctIndex: 1,
     fascicule: 9,
@@ -1153,7 +1153,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-119',
     question:
-      'Dans le thème des réquisitions bancaires simplifié pour l’oral, qui est titulaire du pouvoir de réquisition en flagrance selon le tableau général du fascicule ?',
+      'Dans le thème des réquisitions bancaires simplifié pour l’oral, qui est titulaire du pouvoir de réquisition en flagrance selon le tableau général du support officiel ?',
     options: [
       'Uniquement le maire',
       'L’OPJ agissant dans le cadre légal sans ordre préalable du PR pour les réquisitions de l’article 60 C.P.P., avec information du parquet',
