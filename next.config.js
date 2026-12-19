@@ -144,7 +144,6 @@ const nextConfig = {
       { source: '/fondamentaux/crimes-personnes', destination: '/fondamentaux', permanent: true },
       { source: '/fondamentaux/fouille-vehicule', destination: '/fondamentaux', permanent: true },
       { source: '/fondamentaux/instruction-mandats', destination: '/fondamentaux', permanent: true },
-      { source: '/fondamentaux/libertes-publiques', destination: '/fondamentaux', permanent: true },
       { source: '/fondamentaux/saisies-scelles', destination: '/fondamentaux', permanent: true },
       {
         source: '/fondamentaux/loi-penale-responsabilite',

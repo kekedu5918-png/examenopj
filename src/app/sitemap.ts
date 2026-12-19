@@ -22,16 +22,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   /** `/premium` est volontairement omis (redirection 301 vers `/pricing`). */
-  const mainPages = [
-    '',
-    '/pricing',
-    '/a-propos',
-    '/contact',
-    '/cgv',
-    '/mentions-legales',
-  ];
+  const mainPages = ['', '/pricing', '/a-propos', '/contact', '/cgv', '/mentions-legales'];
 
-  const pillarPages = ['/fondamentaux', '/fondamentaux/garde-a-vue-audition-libre', '/enquetes'];
+  const pillarPages = [
+    '/fondamentaux',
+    '/fondamentaux/garde-a-vue-audition-libre',
+    '/fondamentaux/libertes-publiques',
+    '/fondamentaux/juridictions-execution',
+    '/fondamentaux/circonstances-aggravantes',
+    '/fondamentaux/police-judiciaire-actes',
+    '/fondamentaux/classifications-armes-stupefiants',
+    '/enquetes',
+  ];
 
   const epreuvesPages = ['/epreuves', '/epreuves/epreuve-1', '/epreuves/epreuve-2', '/epreuves/epreuve-3'];
 
@@ -48,13 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const infractionsPages = ['/infractions'];
 
-  const allStaticPaths = [
-    ...mainPages,
-    ...pillarPages,
-    ...epreuvesPages,
-    ...entrainementPages,
-    ...infractionsPages,
-  ];
+  const allStaticPaths = [...mainPages, ...pillarPages, ...epreuvesPages, ...entrainementPages, ...infractionsPages];
 
   const staticEntries: MetadataRoute.Sitemap = allStaticPaths.map((path) => ({
     url: `${base}${path}`,

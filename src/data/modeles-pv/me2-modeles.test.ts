@@ -52,9 +52,9 @@ describe('modèles ME2 prioritaires', () => {
     }
   });
 
-  it('17 modèles en fascicule ME2 + audition n° 39 rattachée à F11', () => {
+  it('32 modèles garde à vue / audition libre (18 prioritaires + 15 suite paramétrés, 48 situations) + audition n° 39 rattachée à F11', () => {
     const me2 = getModelesByFasciculeCode('ME2');
-    expect(me2).toHaveLength(17);
+    expect(me2).toHaveLength(32);
     const audition = MODELES_PV.find((m) => m.id === 'audition-suspect-gav');
     expect(audition!.fascicule).toBe('F11');
     expect(audition!.source).toContain('garde à vue et audition libre');
