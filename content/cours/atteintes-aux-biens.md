@@ -94,6 +94,20 @@ plan:
     duree: 10 min
 ---
 
+![p. 58](/fondamentaux/stupefiants-trafic-tableau-p58.jpg)
+
 # Atteintes aux biens, recel, destructions
 
-> Art. 226-1 à 226-32 CP Infraction Article Peine Précisions Atteinte à l'intimité de la vie privée 226-1 CP 1 an + 45 000 € Captation paroles/image lieu privé, localisation GPS sans consentement Conservation/diffusion d'enreg. obtenu par atteinte 226-2 CP 1 an + 45 000 € Prolongement de 226-1 Diffusion images sexuelles ('revenge porn') 226-2-1 CP 2 ans + 60 000 € Sans accord de la personne Atteinte au secret des correspondances 226-15 CP 1 an + 45 000 € Ouvrir, intercepter, détourner Atteinte à l'inviolabilité du domicile par particulier 226-4 CP 1 an + 15 000 € Introduction ou maintien dans domicile d'autrui Collecte/traitement de données à caractère perso. illicite 226-16 à 226-22 CP 5 ans + 300 000 € Violation RGPD, fichiers non déclarés... Violation du secret professionnel 226-13 CP 1 an + 15 000 € Révélation d'information à caractère secret
+## 33.1 Le recel (art. 321-1 CP)
+
+> DÉFINITION – RECEL Dissimulation, détention, transmission d'une chose, ou action d'en faire office d'intermédiaire, en sachant qu'elle provient d'un crime ou d'un délit. Peine: 5 ans + 375 000 €. Le recel peut excéder la peine de l'infraction d'origine. Infraction Article Peine Recel simple 321-1 CP 5 ans + 375 000 € Recel habituel / par PM exerçant activité prof. 321-2 CP 10 ans + 750 000 € Recel en bande organisée 321-2 10 ans + 750 000 € Non-justification de ressources 321-6 al. 1 CP 3 ans + 75 000 € — relations habituelles avec auteur infraction + train de vie injustifié
+
+## 33.2 Le blanchiment (art. 324-1 et suiv. CP)
+
+Qualification Article Peine Précisions Blanchiment simple 324-1 CP 5 ans + 375 000 € Faciliter justification mensongère origine des biens/revenus OU concours à placement/dissimulation/conversion du produit d'un crime/délit Blanchiment aggravé 324-2 CP 10 ans + 750 000 € Habituel, bande organisée, vulnérable, auteur d'infraction d'origine
+
+## 33.3 Destructions, dégradations, détériorations (art. 322-1 et
+
+suiv.) Qualification Article Peine Dommage peu important (sans danger) 322-1 al. 2 CP Contravention 5e cl. (3 750 €) Dommage important (sans danger) 322-1 al. 1 CP 2 ans + 30 000 €
+
+Qualification Article Peine Avec circonstance aggravante 322-2 CP 3 ans + 45 000 € Dangereuse pour les personnes (explosif, incendie...) 322-6 CP 10 ans + 150 000 € Dangereuse ayant entraîné ITT > 8 j 322-7 CP 15 ans réclusion + 150 000 € Dangereuse ayant entraîné mutilation/infirmité 322-8 CP 20 ans réclusion + 150 000 € Dangereuse ayant entraîné décès 322-10 CP Perpétuité Menace de destruction dangereuse 322-12 CP 6 mois + 7 500 €

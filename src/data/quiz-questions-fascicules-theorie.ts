@@ -474,14 +474,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f12-q-052',
     question:
-      'Le « mandat de recherche » du code (art. 122-4 C.P.P. et suivants) est-il délivré par le juge d’instruction ?',
+      'Qui peut décerner un mandat de recherche (art. 122 al. 2 C.P.P.) ?',
     options: [
-      'Oui, en toutes circonstances',
-      'Non, il est émis par le procureur de la République dans les cas légaux',
-      'Oui, mais uniquement pour les contraventions',
-      'Non, c’est une mesure administrative préfectorale',
+      'Le juge d’instruction dans l’information, et le procureur de la République en flagrance (art. 70) ou en préliminaire (art. 77-4) pour un crime ou délit puni d’au moins trois ans',
+      'Le procureur de la République uniquement, jamais le juge d’instruction',
+      'L’OPJ, dès qu’une personne est introuvable',
+      'Le préfet, par mesure administrative',
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     fascicule: 12,
     domaine: 'Procédure pénale',
   },
@@ -883,12 +883,12 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f12-q-098',
     question:
-      'Parmi les mandats délivrés par le juge d’instruction, lequel entraîne en principe un placement immédiat en détention après exécution valide ?',
+      'Parmi les mandats de l’article 122 C.P.P., lequel est décerné par le JLD pour faire détenir la personne mise en examen placée en détention provisoire ?',
     options: ['Le mandat de recherche', 'Le mandat de comparution', 'Le mandat de dépôt', 'L’assignation à résidence'],
     correctIndex: 2,
     fascicule: 12,
     domaine: 'Procédure pénale',
-    explication: 'Le mandat de dépôt vise l’incarcération immédiate sur ordonnance du JI.',
+    explication: 'Mandat de dépôt : art. 122 al. 8 C.P.P., ordre du JLD au chef d’établissement pénitentiaire, en exécution de l’ordonnance de placement en détention provisoire (art. 145).',
   },
   {
     id: 'f12-q-099',

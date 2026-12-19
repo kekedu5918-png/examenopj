@@ -59,8 +59,8 @@ blocs:
   piege: >-
     — Les 5 pièges à éviter absolument Piège 1 : Mélanger flagrance et préliminaire → toute la
     procédure tombe si la flagrance est contestable Piège 2 : Oublier l'enregistrement audiovisuel
-    pour mineurs ou pour crime → nullité automatique Piège 3 : Dépasser les durées de GAV sans
-    prolongation formalisée → nullité textuelle Piège 4 : Continuer à entendre comme témoin une
+    pour mineurs ou pour crime → nullité encourue (grief, art. 802, hors ordre public) Piège 3 :
+    Dépasser les durées de GAV sans prolongation formalisée → nullité encourue Piège 4 : Continuer à entendre comme témoin une
     personne avec indices graves/concordants (art. 105 CPP) → nullité d'ordre public…
   pointCle: >-
     La clé de la réussite à l'oral est la trame en 3 temps systématiquement respectée : un jury
@@ -101,13 +101,13 @@ L'oral OPJ évalue ta capacité à mener une procédure de manière structurée 
 
 ## 45.3 Les 10 réflexes à adopter
 
-• 1. Ne jamais confondre les cadres (flagrance ≠ préliminaire ≠ instruction) et leurs régimes • 2. Toujours citer l'article précis du CPP ou CP — pas de généralités • 3. Respecter la chronologie des diligences: avis PR → notification droits → avocat →... • 4. Mentionner les durées: 24h+24h GAV, 3h avis avocat, 30 min entretien... • 5. Ne pas omettre l'avis parquet à chaque étape significative
+• 1. Ne jamais confondre les cadres (flagrance ≠ préliminaire ≠ instruction) et leurs régimes • 2. Toujours citer l'article précis du CPP ou CP — pas de généralités • 3. Respecter la chronologie des diligences: avis PR → notification droits → avocat →... • 4. Mentionner les durées: 24h+24h GAV, avis avocat sans délai + attente de 2h pour la première audition, 30 min entretien... • 5. Ne pas omettre l'avis parquet à chaque étape significative
 
 • 6. Assentir (préliminaire) vs présence (flagrance) — ne jamais inverser • 7. Mineurs: régime spécifique (CJPM, enregistrement systématique, rep. légal) • 8. Consentement dans le viol (réforme 2025) — à maîtriser absolument • 9. Nouveaux homicide/blessures routiers — savoir les distinguer • 10. Évoquer les nullités potentielles dans ton raisonnement: montrer que tu les évites rassure le jury
 
 ## 45.4 Les 5 pièges à éviter
 
-> ATTENTION Piège 1: mélanger les cadres flagrance et préliminaire. Si tu places en flagrance sans réunir les conditions de l'art. 53 CPP, toute la procédure tombe. Piège 2: oublier l'enregistrement audiovisuel pour mineurs ou pour crime. Nullité automatique en l'absence d'impossibilité technique documentée. Piège 3: dépasser les durées de GAV sans prolongation formalisée par le PR/JLD. Nullité textuelle. Piège 4: continuer à entendre comme témoin quelqu'un contre qui émergent des indices graves ou concordants (art. 105 CPP) — nullité d'ordre public. Piège 5: perquisition préliminaire sans assentiment écrit et sans autorisation JLD — nullité.
+> ATTENTION Piège 1: mélanger les cadres flagrance et préliminaire. Si tu places en flagrance sans réunir les conditions de l'art. 53 CPP, toute la procédure tombe. Piège 2: oublier l'enregistrement audiovisuel pour mineurs ou pour crime. Nullité encourue en l'absence d'impossibilité technique documentée (prononcée en cas de grief, art. 802, hors ordre public). Piège 3: dépasser les durées de GAV sans prolongation formalisée par le PR/JLD : nullité encourue, grief requis (art. 802). Piège 4: continuer à entendre comme témoin quelqu'un contre qui émergent des indices graves ou concordants (art. 105 CPP) — nullité d'ordre public. Piège 5: perquisition préliminaire sans assentiment écrit et sans autorisation JLD — nullité.
 
 ## 45.5 Le ton et l'attitude devant le jury
 

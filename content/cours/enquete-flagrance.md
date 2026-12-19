@@ -98,7 +98,7 @@ La flagrance n'emporte **pas** automatiquement garde à vue, mais ouvre l'accès
 | Perquisitions | Art. 56 C.P.P. | Sans assentiment — présence de la personne ou **2 témoins**. |
 | Saisies et scellés | Art. 56 C.P.P. | Immédiates. |
 | Arrestation | Art. 73 C.P.P. | Par tout citoyen en **lieu public** ; par OPJ **partout**. |
-| Contrôle d'identité judiciaire | Art. 78-2 al. 1 C.P.P. | Raisons plausibles d'auteur ou de **tentative**. |
+| Contrôle d'identité judiciaire | Art. 78-2 al. 2 à 6 C.P.P. | Raisons plausibles dans l'un des cinq cas (al. 2 : commis ou tenté une infraction). |
 | Interdiction de s'éloigner | Art. 61 C.P.P. | **4 h** max, personnes **présentes sur les lieux**. |
 | Garde à vue | Art. 63 C.P.P. | Si raisons plausibles et finalités 62-2. |
 | Fouilles de véhicules | Art. 78-2-2 et 78-2-3 C.P.P. | Sur réquisition du PR ou de l'OPJ. |

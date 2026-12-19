@@ -1,11 +1,11 @@
 import type { ModelePV } from '@/types/pv';
 
-/** Structure type rapport de synthèse parquet — fascicule SDCP (schéma pédagogique p. 67 et s.). */
+/** Rapport de synthèse au parquet — ME1 « La procédure pénale policière », p. 259 et s. (pas de rapport-type : présentation générale, faits, enquête, conclusion). */
 export const modeleRapportSynthese: ModelePV = {
   id: 'rapport-synthese',
   titre: 'Rapport de synthèse — structure officielle',
-  source: 'Support officiel SDCP — La procédure pénale policière, p. 67+',
-  fascicule: 'F11',
+  source: 'ME1 — La procédure pénale policière, rapport de synthèse p. 259 et s.',
+  fascicule: 'ME1',
   categorie: 'rapport-synthese',
   isPremium: true,
   cartouche: {

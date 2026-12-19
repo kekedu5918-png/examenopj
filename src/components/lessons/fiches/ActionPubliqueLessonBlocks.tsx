@@ -64,7 +64,7 @@ export function ActionPubliqueLessonBlocks() {
 
       <DefinitionCard
         term='CRPC (repère)'
-        definition='Comparution sur reconnaissance préalable de culpabilité : accord sur les faits et proposition de peine homologuée par le juge, pour délits punis jusqu’à 5 ans.'
+        definition='Comparution sur reconnaissance préalable de culpabilité : forme de poursuite (pas une alternative) — reconnaissance des faits, peine proposée par le PR et homologuée par le juge. Délits quelle que soit la peine encourue, sauf atteintes à l’intégrité et agressions sexuelles (222-9 à 222-31 CP) punies de plus de 5 ans ; mineurs exclus.'
         example='Raccourcit la procédure mais suppose consentement et cadre légal strict (art. 495-8).'
       />
 

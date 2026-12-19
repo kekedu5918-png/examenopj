@@ -81,9 +81,9 @@ export const flashcardsF01P1Supplement: Flashcard[] = [
     'fc-f01-viol-arme-sp',
     'Violences sur agents et services publics',
     'Les violences avec arme sur dépositaire d\'autorité publique, sapeur-pompier ou agent de transport public',
-    '**Violences avec usage ou menace d’arme sur DAP, pompier ou agent de transport public de voyageurs.**',
-    '*Art. 222-14-4 C.P.* — délit — jusqu’à 7 ans et 100 000 € (ITT ≤ 8 j ou sans ITT).',
-    `**ÉLÉMENT MATÉRIEL :** violence + arme (usage ou menace) / qualité de la victime / exercice ou fait des fonctions / qualité connue ou apparente.
+    '**Violences avec usage ou menace d’arme, en bande organisée ou avec guet-apens, sur DAP, pompier ou agent de transport public de voyageurs.**',
+    '*Art. 222-14-1 C.P.* — délit 10 ans / 150 000 € (ITT ≤ 8 j ou sans ITT) ; crime si ITT > 8 j (15 ans), mutilation ou infirmité permanente (20 ans), mort sans intention (30 ans).',
+    `**ÉLÉMENT MATÉRIEL :** commission en bande organisée ou avec guet-apens / violence + arme (usage ou menace) / qualité de la victime (ou conjoint, ascendant, descendant, personne vivant habituellement à son domicile, en raison des fonctions) / exercice, occasion ou raison des fonctions.
 
 **ÉLÉMENT MORAL :** volonté de violences + connaissance de la qualité.`,
     'NON',

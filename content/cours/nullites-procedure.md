@@ -22,7 +22,7 @@ articlesCles:
   - Art. 59 CPP — Nullités textuelles des perquisitions
 stats:
   - num: '2'
-    label: '2 catégories de nullités : textuelles (automatiques) et s…'
+    label: '2 catégories : textuelles et substantielles — grief requis dans les deux cas (art. 802), hors ordre public'
   - num: '2'
     label: '2 ordres : nullités d''ordre privé (grief requis, art. 802…'
   - num: '30'
@@ -35,7 +35,7 @@ schemaMemo:
   rows:
     - Repère: Irrégularité constatée
     - Repère: Nullité TEXTUELLE ? (loi dit expressément "à peine de nullité")
-    - Repère: '→ OUI : nullité AUTOMATIQUE (art. 59, 60-1, 77-1-1, 78-3, 100-7)'
+    - Repère: '→ OUI : formalité prescrite à peine de nullité (art. 59, 60-1, 77-1-1, 78-3, 100-7) — grief requis (art. 802), hors ordre public'
     - Repère: → NON ↓
     - Repère: Formalité SUBSTANTIELLE violée ? (art. 171 CPP)
     - Repère: '→ OUI : atteinte aux intérêts de la partie ?'
@@ -57,7 +57,7 @@ blocs:
     peuvent être relevées d'office à tout moment, sans démonstration de grief et sans possibilité de
     purge, contrairement aux nullités d'ordre privé.
   memo: >-
-    Textuelle = automatique · Substantielle = grief requis · Ordre public = relevable d'office sans
+    Textuelle ou substantielle = grief requis (art. 802) · Ordre public = relevable d'office sans
     grief · Dernier mémoire = récapituler TOUT depuis 30/09/2025.
 plan:
   - num: '1'
@@ -87,7 +87,7 @@ Le régime des nullités a pour objet d'assurer le respect des règles procédur
 
 *Schéma 6 — Arbre de décision pour le traitement des nullités*
 
-Type Définition Exemples Régime NULLITÉS TEXTUELLES La loi prévoit EXPRESSÉMENT la nullité à peine de non-respect Ex.: art. 59 CPP (perquisitions), 60-1, 77-1-1 (remise docs), 100-7 (interceptions), 78-3 (verif. id.) Exclut toute appréciation du juge NULLITÉS SUBSTANTIELLES Formalité substantielle dont le non-respect porte atteinte aux intérêts (art. 171) Ex.: défaut notification droit à avocat, audition GAV avec indices graves, délais non respectés Appréciation du juge — démonstration du grief
+Type Définition Exemples Régime NULLITÉS TEXTUELLES La loi prévoit EXPRESSÉMENT la nullité à peine de non-respect Ex.: art. 59 CPP (perquisitions), 60-1, 77-1-1 (remise docs), 100-7 (interceptions), 78-3 (verif. id.) Prononcée seulement si atteinte aux intérêts de la partie concernée (art. 802), hors ordre public NULLITÉS SUBSTANTIELLES Formalité substantielle dont le non-respect porte atteinte aux intérêts (art. 171) Ex.: défaut notification droit à avocat, audition GAV avec indices graves, délais non respectés Appréciation du juge — démonstration du grief
 
 ## 16.2 Nullités d'ordre privé vs d'ordre public
 
@@ -95,7 +95,7 @@ Ordre Règle Effets ORDRE PRIVÉ Prononcées si l'irrégularité a porté attein
 
 ## 16.3 Les principales causes de nullité
 
-Nullités textuelles (liste non exhaustive): • Perquisitions — art. 56, 56-1, 57, 59 CPP: défaut présence obligatoire, non-respect secret professionnel, droits de la défense • Réquisitions informatiques — art. 60-1 et 77-1-1 CPP: dépassement périmètre d'autorisation • Interceptions de correspondances — art. 100-7 CPP: infractions non visées par 100 CPP • Infiltration — art. 706-81 CPP: non-respect du cadre réglementaire • Vérification d'identité — art. 78-3 CPP: durée max 4 heures dépassée • Moyens d'investigation exorbitants — art. 706-95-14 CPP: détournement d'objet (écoutes, sonorisations, captations) Nullités substantielles (exemples): • Non-notification des droits en GAV (avocat, silence, interprète) • Audition d'une personne en qualité de témoin alors que des indices graves et concordants pèsent sur elle (art. 105) • Délai de 3h pour avis à avocat non respecté • Manque de motivation du placement en GAV (objectifs 62-2) • Défaut d'enregistrement audiovisuel d'audition de mineur en GAV
+Nullités textuelles (liste non exhaustive): • Perquisitions — art. 56, 56-1, 57, 59 CPP: défaut présence obligatoire, non-respect secret professionnel, droits de la défense • Réquisitions informatiques — art. 60-1 et 77-1-1 CPP: dépassement périmètre d'autorisation • Interceptions de correspondances — art. 100-7 CPP: infractions non visées par 100 CPP • Infiltration — art. 706-81 CPP: non-respect du cadre réglementaire • Vérification d'identité — art. 78-3 CPP: durée max 4 heures dépassée • Moyens d'investigation exorbitants — art. 706-95-14 CPP: détournement d'objet (écoutes, sonorisations, captations) Nullités substantielles (exemples): • Non-notification des droits en GAV (avocat, silence, interprète) • Audition d'une personne en qualité de témoin alors que des indices graves et concordants pèsent sur elle (art. 105) • Avis à avocat sans délai (art. 63-3-1 CPP) non respecté • Manque de motivation du placement en GAV (objectifs 62-2) • Défaut d'enregistrement audiovisuel d'audition de mineur en GAV
 
 ## 16.4 Effets de la nullité (art. 174 CPP)
 

@@ -105,7 +105,7 @@ export const flashcardsF05: Flashcard[] = [
     'Trafic',
     'Offre ou cession en vue de la consommation personnelle du destinataire',
     '**« Petit deal » : céder à une personne identifiée pour sa conso personnelle.**',
-    '*Art. 222-39 al.1 du Code pénal*.',
+    '*Art. 222-39 al. 1 du Code pénal* — 5 ans / 75 000 € ; aggravée (mineurs, établissements d’enseignement ou d’éducation, locaux de l’administration, abords) *al. 2* : 10 ans / 75 000 €.',
     `**MATÉRIEL :** offre ou cession ; stupéfiants ; destinataire déterminé ; destination : consommation personnelle de ce destinataire.
 
 **MORAL :** conscience de la destination personnelle.`,
@@ -141,7 +141,7 @@ export const flashcardsF05: Flashcard[] = [
     'Trafic',
     'Blanchiment du produit du trafic',
     '**Dissimuler l’origine des biens issus du trafic ou aider à les placer.**',
-    '*Art. 222-38 al.1 du Code pénal*.',
+    '*Art. 222-38 al. 1 du Code pénal* — 10 ans / 750 000 € (amende pouvant être élevée jusqu’à la totalité de la valeur des biens ou fonds blanchis).',
     `**MATÉRIEL :** justification mensongère de l’origine du bien ; ou concours au placement, dissimulation ou conversion du produit du trafic.
 
 **MORAL :** conscience du lien avec le trafic.`,

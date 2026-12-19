@@ -132,8 +132,8 @@ export const FONDAMENTAUX_PART2: Fiche[] = [
       {
         label: 'CRPC — Comparution sur reconnaissance préalable de culpabilité',
         detail:
-          'La personne reconnaît les faits. Le PR propose une peine, le juge homologue. Gain de temps, peine généralement plus douce. Ne vaut que pour les délits punis de ≤ 5 ans.',
-        article: 'Art. 495-8 C.P.P.',
+          'Forme de poursuite (et non alternative aux poursuites, à la différence de la composition pénale). La personne reconnaît les faits, assistée d\'un avocat ; le PR propose une peine, le juge homologue. Délits quelle que soit la peine encourue, sauf atteintes à l\'intégrité et agressions sexuelles (222-9 à 222-31 CP) punies de plus de 5 ans ; exclue pour les mineurs, la presse, l\'homicide involontaire, les délits politiques et les lois spéciales.',
+        article: 'Art. 495-7 et 495-8 C.P.P.',
       },
     ],
     tableau: {

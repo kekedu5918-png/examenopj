@@ -37,10 +37,10 @@ lessons:[
  {id:'L105',em:'📋',name:'Opportunité des poursuites',ref:'Art. 40-1 CPP',xp:10,
  intro:'Le procureur dispose de trois familles de décisions : classer, proposer une mesure alternative, ou engager les poursuites. C\'est le cœur de la politique pénale.',
  secs:[
- {t:'Les trois voies du PR',items:[' Classement sans suite : motifs légaux (infraction insuffisamment caractérisée, auteur non identifié, sanction déjà subie, intérêt à poursuivre insuffisant…)',' Alternatives aux poursuites : rappel à la loi, médiation pénale, composition pénale, CRPC (art. 41-1 et 495-7 CPP)',' Engagement des poursuites : citation directe, convocation par procès-verbal, comparution sur reconnaissance préalable de culpabilité, renvoi devant le tribunal, saisine du JI (selon les cas)']},
+ {t:'Les trois voies du PR',items:[' Classement sans suite : motifs légaux (infraction insuffisamment caractérisée, auteur non identifié, sanction déjà subie, intérêt à poursuivre insuffisant…)',' Alternatives aux poursuites : avertissement pénal probatoire, orientation/stages, régularisation, réparation, médiation pénale (art. 41-1 CPP) ; composition pénale (art. 41-2/41-3 CPP)',' Engagement des poursuites : citation directe, convocation par procès-verbal, comparution sur reconnaissance préalable de culpabilité, renvoi devant le tribunal, saisine du JI (selon les cas)']},
  ],
  traps:['Ne pas confondre classement et acquittement : le classement est une décision du PR, sans jugement au fond.'],
- keys:['Opportunité = pouvoir du PR de ne pas poursuivre ou d\'orienter vers une alternative','CRPC et composition pénale : régimes distincts']},
+ keys:['Opportunité = pouvoir du PR de ne pas poursuivre ou d\'orienter vers une alternative','CRPC = forme de poursuite (495-7/495-8) ; composition pénale = alternative aux poursuites (41-2)']},
  {id:'L106',em:'❌',name:'Les nullités',ref:'Art. 171-175 CPP',xp:10,
  intro:'Les nullités protègent les droits de la défense et la loyauté de la procédure. Il faut distinguer nullités d\'ordre public et nullités d\'intérêt privé.',
  secs:[
@@ -94,13 +94,13 @@ lessons:[
  {id:'L202',em:'🔍',name:'L\'Enquête Préliminaire',ref:'Art. 75 CPP',xp:15,
  intro:'L\'enquête préliminaire est le régime de droit commun, applicable en l\'absence de flagrance. Elle est plus contrainte car la présomption d\'innocence joue à plein.',
  secs:[
- {t:'Caractéristiques clés',items:['Régime de droit commun — applicable par défaut','Durée : 2 ans max (art. 75-1 CPP) — prorogeable 1 an par le PR','Pas de contrainte automatique : autorisation judiciaire requise pour les actes coercitifs']},
+ {t:'Caractéristiques clés',items:['Régime de droit commun — applicable par défaut','Durée (art. 75-3 CPP) : 2 ans à compter du premier acte d\'audition libre, de GAV ou de perquisition contre la personne ; +1 an par décision écrite et motivée du PR, puis +1 an renouvelable une fois à titre exceptionnel avec contradictoire — 5 ans max ; CO/PNAT : 3 ans + 2 ans','Pas de contrainte automatique : autorisation judiciaire requise pour les actes coercitifs']},
  {t:'Perquisitions en préliminaire',items:['Nécessite le consentement écrit et exprès de la personne (art. 76 CPP)','Horaires : 6h à 21h uniquement (art. 59 CPP)','Refus de la personne → autorisation JLD nécessaire','Exception CO : autorisation JLD ouvre la possibilité 24h/24']},
  {t:'Pouvoirs spécifiques',items:[' Réquisitions aux administrations, opérateurs téléphoniques, banques (art. 77-1-1 CPP)',' Convocations des témoins — comparution possible (art. 78 CPP)',' GAV possible mais sous les mêmes conditions qu\'en flagrance (art. 77 CPP)']},
  {t:'EP obligatoire pour certaines infractions (art. 75 CPP)',items:[' L\'enquête de police à la seule initiative du PR est obligatoire pour toutes les CONTRAVENTIONS',' Et pour les DÉLITS NON punis d\'emprisonnement (pas de peine de prison encourue)',' Raison : sans peine d\'emprisonnement, la GAV (mesure coercitive) est inadmissible ; le régime de flagrance perd son intérêt principal car fondé sur des pouvoirs coercitifs forts — d\'où le recours systématique à l\'EP']},
  ],
- traps:['Perquisition préliminaire = TOUJOURS consentement écrit ou autorisation JLD. Jamais de force sans mandat.','Le délai de 2 ans est souvent méconnu — vérifier les investigations anciennes.'],
- keys:['Art. 75 CPP : préliminaire = régime de droit commun','Art. 76 CPP : perquisition = consentement exprès écrit','Art. 75-1 : durée max 2 ans + 1 an prorogation','Art. 75 : EP obligatoire contraventions et délits sans peine d\'emprisonnement']},
+ traps:['Perquisition préliminaire = TOUJOURS consentement écrit ou autorisation JLD. Jamais de force sans mandat.','Le délai butoir court par personne, à compter du premier acte d\'audition libre, de GAV ou de perquisition la concernant (art. 75-3) — tout acte postérieur à l\'expiration est nul.'],
+ keys:['Art. 75 CPP : préliminaire = régime de droit commun','Art. 76 CPP : perquisition = consentement exprès écrit','Art. 75-3 : 2 ans + 1 an + 1 an renouvelable une fois (exceptionnel) = 5 ans max ; CO/PNAT 3 ans + 2 ans','Art. 75 : EP obligatoire contraventions et délits sans peine d\'emprisonnement']},
  {id:'L203',em:'📋',name:'La Commission Rogatoire',ref:'Art. 151 CPP',xp:15,
  intro:'La commission rogatoire (CR) est l\'acte par lequel un juge d\'instruction délègue ses pouvoirs d\'investigation à un OPJ. Elle confère des pouvoirs étendus.',
  secs:[
@@ -183,18 +183,18 @@ lessons:[
  {id:'L301',em:'🔒',name:'GAV Droit Commun',ref:'Art. 62-2, 63 CPP',xp:20,
  intro:'La garde à vue est l\'une des mesures les plus attentatoires aux libertés. Sa parfaite maîtrise est indispensable à l\'examen OPJ.',
  secs:[
- {t:'Conditions de placement (art. 62-2 CPP) — 6 objectifs cumulatifs',items:[' 1. Permettre l\'exécution des investigations',' 2. Garantir la présentation devant le Parquet',' 3. Empêcher la concertation avec des complices',' 4. Garantir la mise en cause des auteurs',' 5. Protéger la personne ou autrui',' 6. Faire cesser l\'infraction']},
+ {t:'Conditions de placement (art. 62-2 CPP) — unique moyen d\'atteindre au moins un des 6 objectifs',items:[' 1. Permettre l\'exécution des investigations impliquant la présence ou la participation de la personne',' 2. Garantir la présentation devant le procureur de la République',' 3. Empêcher la modification des preuves ou indices matériels',' 4. Empêcher une pression sur les témoins ou les victimes, leur famille ou leurs proches',' 5. Empêcher la concertation avec coauteurs ou complices',' 6. Garantir la mise en œuvre des mesures destinées à faire cesser le crime ou le délit']},
  {t:'Durée & prolongations',items:[' 24h initiales — point de départ = heure de l\'appréhension (transport inclus)',' +24h → autorisation écrite et motivée du PR ',' Total droit commun : 48h maximum ']},
- {t:'Droits notifiés IMMÉDIATEMENT (art. 63-1 CPP)',items:['Droit de garder le silence ','Droit à un avocat sans délai (loi 22/04/2024 : carence 2h SUPPRIMÉE)','Droit à l\' examen médical ','Droit d\'aviser un proche et son employeur','Droit à un interprète ',' Accusé de réception signé par le GAV']},
+ {t:'Droits notifiés IMMÉDIATEMENT (art. 63-1 CPP)',items:['Droit de garder le silence ','Droit à un avocat : avis sans délai (art. 63-3-1), attente de 2h pour la première audition','Droit à l\' examen médical ','Droit d\'aviser un proche et son employeur','Droit à un interprète ',' Accusé de réception signé par le GAV']},
  ],
- traps:['Heure de GAV = heure d\'APPRÉHENSION (pas arrivée au commissariat)','Délai de carence 2h SUPPRIMÉ depuis loi 22/04/2024 → avocat SANS délai','Avis PR = IMMÉDIAT (pas dans les 3h !)'],
- keys:['Art. 62-2 : 6 objectifs cumulatifs','Art. 63-1 : notification IMMÉDIATE des droits','Loi 22/04/2024 : fin du délai de carence avocat']},
+ traps:['Heure de GAV = heure d\'APPRÉHENSION (pas arrivée au commissariat)','Avis à l\'avocat SANS délai (art. 63-3-1) ; délai d\'attente de 2h pour la première audition, puis saisine du bâtonnier si l\'avocat désigné est absent','Avis PR = dès le début de la mesure (pas dans les 3h !)'],
+ keys:['Art. 62-2 : unique moyen d\'atteindre au moins un des 6 objectifs','Art. 63-1 : notification IMMÉDIATE des droits','Art. 63-3-1 : avis avocat sans délai, attente de 2h pour la première audition']},
  {id:'L302',em:'⚡',name:'GAV Régimes Dérogatoires',ref:'Art. 706-88 CPP',xp:20,
  intro:'Les infractions graves disposent de régimes de GAV prolongée, avec des garanties renforcées impliquant le JLD.',
  secs:[
- {t:'Tableau des durées selon le régime',table:{th:['Régime','Durée max','Autorité prolongation'],rows:[['Droit commun','48h (24h + 24h)','PR (écrite et motivée)'],['Criminalité organisée','96h (4×24h)','PR puis JLD (>48h)'],['Terrorisme','144h (6×24h)','PR puis JLD (>48h)'],['Mineur 13-16 ans','24h non renouvelable','PR (sauf CO ou ≥5 ans)']]}},
+ {t:'Tableau des durées selon le régime',table:{th:['Régime','Durée max','Autorité prolongation'],rows:[['Droit commun','48h (24h + 24h)','PR (écrite et motivée)'],['Criminalité organisée','96h (4×24h)','PR puis JLD (>48h)'],['Terrorisme','144h (6×24h)','PR puis JLD (>48h)'],['Mineur 13-16 ans','24h + 24h si peine ≥ 5 ans','PR ou JI, présentation obligatoire']]}},
  {t:'Infractions CO (art. 706-73 CPP) — liste limitative',items:['Association de malfaiteurs (450-1 CP)','Trafic de stupéfiants (222-34 s. CP)','Proxénétisme aggravé','Traite des êtres humains','Extorsion en bande organisée','Vol en bande organisée avec arme']},
- {t:'Droits en régime dérogatoire',items:['Avocat peut être différé jusqu\'à 48h (CO) ou 72h (terrorisme) sur autorisation JLD','Présentation au JLD obligatoire pour prolongations au-delà de 48h',' Enregistrement audiovisuel possible (art. 706-88-3)']},
+ {t:'Droits en régime dérogatoire',items:['Report de la présence de l\'avocat (majeur, CO) : jusqu\'à la 24e h (PR/JI), 48e h (JLD), 72h max pour trafic de stupéfiants et terrorisme (706-73 3° et 11°)','Présentation au JLD obligatoire pour prolongations au-delà de 48h',' Enregistrement audiovisuel possible (art. 706-88-3)']},
  ],
  traps:['CO : 96h max / Terrorisme : 144h max. Ne pas confondre !','JLD obligatoire dès la 3e tranche (48h→72h) en CO'],
  keys:['Art. 706-88 : CO = 96h / Terrorisme = 144h','JLD obligatoire au-delà de 48h pour toute prolongation dérogatoire','Liste CO = LIMITATIVE (art. 706-73)']},
@@ -202,15 +202,15 @@ lessons:[
  intro:'Le CJPM (2021) a profondément rénové la procédure pénale pour mineurs. La GAV y est strictement encadrée avec des protections renforcées.',
  secs:[
  {t:'Âge et responsabilité pénale',items:[' Moins de 10 ans : irresponsabilité pénale totale',' 10 à 13 ans : présomption irréfragable d\'irresponsabilité — retenue judiciaire max 12h',' 13 à 18 ans : responsabilité pénale atténuée (CJPM 2021)']},
- {t:'GAV des 13-16 ans',items:[' Conditions : infraction punie d\'au moins 5 ans d\'emprisonnement',' Durée : 24h non renouvelable (sauf CO : +24h sur autorisation JLD)',' Représentants légaux : informés immédiatement',' Avocat : dès le début, entretien non différable',' Médecin : examen immédiat et obligatoire']},
+ {t:'GAV des 13-16 ans',items:[' Placement : conditions de droit commun (crime ou délit puni d\'emprisonnement + unique moyen, art. 62-2)',' Durée : 24h, prolongation de 24h uniquement si crime ou délit puni d\'au moins 5 ans d\'emprisonnement, présentation obligatoire au magistrat',' Représentants légaux : informés, droit d\'accompagnement (audition possible en leur absence 2h après avis, sauf exceptions)',' Avocat : assistance obligatoire dès le début, report de présence max 24h (jamais le régime 706-88)',' Médecin : examen d\'office dès le début et en cas de prolongation']},
  {t:'GAV des 16-18 ans',items:[' Conditions : infraction punie d\'au moins 1 AN d\'emprisonnement pour autoriser la prolongation de 24h (art. 63 II CPP — pas seulement « comme un majeur » sans préciser le seuil)',' Durée : 24h + prolongation 24h possible si le seuil d\'infraction est respecté (régime voisin du droit commun avec particularités mineurs)',' Séparation physique des majeurs OBLIGATOIRE',' Présentation au magistrat OBLIGATOIRE pour toute demande de prolongation (comme pour 13-16 ans : le magistrat statue sur présentation ou observations écrites)']},
  ],
  traps:['Ordonnance 1945 = OBSOLÈTE depuis le 30/09/2021 → CJPM seul applicable','Moins de 13 ans : PAS de GAV — retenue judiciaire 12h MAXIMUM','OBLIGATOIRE pour le mineur ; FACULTATIF pour le majeur en prolongation classique'],
- keys:['CJPM en vigueur depuis 30/09/2021 (remplace ordonnance 1945)','< 13 ans : retenue 12h. 13-16 ans : GAV 24h si ≥5 ans. 16-18 ans : prolongation 24h si infraction ≥1 an (art. 63 II) + séparation des majeurs','Art. L413-6 CJPM · art. 63 CPP']},
+ keys:['CJPM en vigueur depuis 30/09/2021 (remplace ordonnance 1945)','< 13 ans : retenue 12h (+12h exceptionnel). 13-16 ans : GAV 24h, prolongation 24h si peine ≥5 ans. 16-18 ans : prolongation 24h si peine ≥1 an + séparation des majeurs','Art. L413-6 CJPM · art. 63 CPP']},
  {id:'L307',em:'🏛️',name:'Présentation du mineur au magistrat',ref:'Art. L413-6 CJPM · Art. 63 CPP',xp:12,
  intro:'Le mineur fait l\'objet de garanties renforcées : la présentation au magistrat n\'a pas le même régime que pour un majeur.',
  secs:[
- {t:'Obligations de présentation',items:[' Retenue 10-13 ans : présentation OBLIGATOIRE au magistrat (sauf impossibilité exceptionnelle avérée)',' GAV 13-16 ans : présentation OBLIGATOIRE pour toute prolongation — le magistrat autorise sur présentation directe ou sur observations écrites',' GAV 16-18 ans : présentation OBLIGATOIRE pour prolongation ; le seuil de l\'infraction pour la prolongation est d\'au moins 1 an (art. 63 II CPP), à distinguer du seuil des 5 ans pour l\'ouverture de la GAV 13-16']},
+ {t:'Obligations de présentation',items:[' Retenue 10-13 ans : présentation OBLIGATOIRE au magistrat (sauf impossibilité exceptionnelle avérée)',' GAV 13-16 ans : présentation OBLIGATOIRE pour toute prolongation — le magistrat autorise sur présentation directe ou sur observations écrites',' GAV 16-18 ans : présentation OBLIGATOIRE pour prolongation ; le seuil de l\'infraction pour la prolongation est d\'au moins 1 an (art. 63 II CPP), à distinguer du seuil des 5 ans pour la prolongation de la GAV 13-16']},
  {t:'Majeurs (contraste)',items:[' Pour les majeurs en prolongation de GAV de droit commun : la présentation au magistrat est FACULTATIVE — ne pas projeter le régime mineur sur l\'adulte']},
  ],
  traps:['Piège d\'oral : OBLIGATOIRE chez le mineur ; FACULTATIF chez le majeur pour la prolongation classique.'],
@@ -221,10 +221,10 @@ lessons:[
  {t:'Art. 63-1 CPP — information immédiate',items:[' Durée maximale, heure de début, qualification des faits, motifs des conditions de placement (réf. 62-2), suites possibles — sans délai']},
  {t:'Art. 63-2 — avis au proche',items:[' Facultatif pour l\'OPJ si intérêt de l\'enquête ; obligation de moyens ; report possible pour nécessité d\'enquête autorisée']},
  {t:'Art. 63-3 — examen médical',items:[' Délai d\'intervention 3 heures ; obligation de résultat ; pas de report ; la famille peut aussi le solliciter']},
- {t:'Art. 63-3-1 à 63-4-3 — avocat',items:[' Depuis la loi du 22/04/2024 : suppression du délai de carence de 2 h ; entretien confidentiel 30 min ; consultation du PV ; report possible (12 h PR/JI ou 24 h JLD) selon motifs']},
+ {t:'Art. 63-3-1 à 63-4-3 — avocat',items:[' Avis sans délai à l\'avocat choisi, au bâtonnier ou à l\'avocat de permanence ; délai d\'attente de 2 h pour la première audition, puis saisine du bâtonnier si l\'avocat désigné ne peut être contacté ou ne se présente pas ; entretien confidentiel 30 min ; consultation des pièces prévues à l\'art. 63-4-1 ; report de la présence aux auditions : 12 h (PR/JI), +12 h par le JLD si peine ≥ 5 ans']},
  ],
  traps:['Confondre report d\'entretien avocat et report d\'avis au proche : fondements et délais différents.'],
- keys:['63-1 IMMÉDIAT ; 63-3 médecin 3 h sans report','Loi 22/04/2024 : avocat sans carence']},
+ keys:['63-1 IMMÉDIAT ; 63-2 avis tiers et 63-3 examen médical demandé : diligences sous 3 h','63-3-1 : avis avocat sans délai, attente de 2 h pour la première audition']},
  {id:'L305',em:'🔁',name:'Reprise de garde à vue',ref:'Circ. min. · doctrine',xp:12,
  intro:'Deux GAV successives sont possibles sur des fondements distincts, avec des règles de décompte strictes.',
  secs:[
@@ -545,11 +545,12 @@ lessons:[
  intro:'La récidive légale aggrave automatiquement les peines. Les alternatives aux poursuites permettent au PR de traiter les affaires de moindre gravité sans renvoi en jugement.',
  secs:[
  {t:'Récidive légale',table:{th:['Type','Délai','Effet'],rows:[['Crime/crime','Perpétuelle','Peine doublée (max perpétuité)'],['Délit/délit assimilé','5 ans','Peine doublée (art. 132-10)'],['Contravention 5e classe','1 an','Peine alourdie (art. 132-11)']]}},
- {t:'Alternatives aux poursuites (art. 41-1 CPP)',items:[' Rappel à la loi (41-1 1°) : simple rappel des obligations légales',' Médiation pénale (41-1 5°) : accord auteur-victime sur la réparation',' Stage (41-1 2°) : stage de citoyenneté, de sensibilisation',' Composition pénale (41-2) : PR propose mesures (amende, TIG) → homologation juge',' CRPC (495-7) : reconnaissance de culpabilité → peine proposée par PR → juge homologue']},
+ {t:'Alternatives aux poursuites (art. 41-1 CPP) et composition pénale',items:[' Avertissement pénal probatoire (41-1) : rappel des obligations et peines encourues, revu en cas de nouvelle infraction dans les 2 ans (1 an en contraventionnel) ; PR ou délégué uniquement',' Orientation / stages (41-1) : citoyenneté, sensibilisation, etc. ; régularisation ; réparation du dommage',' Médiation pénale (41-1) : à la demande ou avec l\'accord de la victime (interdite en violences au sein du couple)',' Composition pénale (41-2/41-3) : alternative aux poursuites — délits punis d\'une amende ou de ≤ 5 ans d\'emprisonnement, validation par le président du tribunal (sauf exceptions), éteint l\'action publique']},
+ {t:'CRPC (art. 495-7/495-8 CPP) — une forme de poursuite, pas une alternative',items:[' Reconnaissance des faits par la personne, assistée d\'un avocat ; peine proposée par le PR, homologuée par le juge',' Délits quelle que soit la peine encourue, sauf atteintes à l\'intégrité et agressions sexuelles (222-9 à 222-31 CP) punies de plus de 5 ans',' Exclue : mineurs, délits de presse, homicide involontaire, délits politiques, lois spéciales']},
  {t:'Réitération (art. 132-16-7 CP)',items:['La réitération ≠ récidive légale',' Pas de condition de condamnation définitive préalable',' Pas de doublement automatique des peines','Simple circonstance que le juge peut prendre en compte librement']},
  ],
  traps:['Récidive = condamnation DÉFINITIVE préalable. Réitération = pas de condition.','CRPC : impossible pour les crimes et pour les mineurs.'],
- keys:['Récidive crime/crime : perpétuelle + peine doublée','Alternatives : rappel à la loi / médiation / composition / CRPC','Réitération ≠ récidive : pas de condamnation définitive requise']},
+ keys:['Récidive crime/crime : perpétuelle + peine doublée','Alternatives 41-1 + composition 41-2 ; CRPC 495-7 = poursuite','Réitération ≠ récidive : pas de condamnation définitive requise']},
 ]},
 
 /* --- Ch.11 Contrôles d'identité --- */
@@ -558,15 +559,13 @@ lessons:[
  {id:'L1101',em:'🪪',name:'Contrôle d\'identité — Art. 78-2 CPP',ref:'Art. 78-2 CPP',xp:15,
  intro:'Le contrôle d\'identité est l\'un des actes les plus courants de la Police Judiciaire. Sa maîtrise est indispensable : la liste des cas légaux est LIMITATIVE et tout contrôle hors cadre engage la responsabilité de l\'OPJ.',
  secs:[
- {t:'Les 8 cas légaux du contrôle judiciaire (art. 78-2 al.1 à 4)',items:[
- ' 1. Raisons plausibles de soupçonner une infraction commise ou tentée',
- ' 2. Préparation d\'un crime ou délit — éléments objectifs',
- ' 3. Fugitif — pour exécuter un mandat ou décision judiciaire',
- ' 4. Indications d\'être témoin utile à une enquête',
- ' 5. Zone frontalière 20 km — contrôle administratif, pas de motifs exigés',
- ' 6. Réquisitions du PR écrites, motivées, durée 24h max (art. 78-2 al.4)',
- ' 7. Infraction à la police des étrangers — vérification du droit au séjour',
- ' 8. Contrôle d\'apparence — INTERDIT (Cass. 2017) — profilage ethnique illicite']},
+ {t:'Les cas légaux du contrôle d\'identité (art. 78-2 CPP)',items:[
+ ' Al. 2 à 6 — initiative des policiers, raisons plausibles : commis/tenté une infraction (al. 2) ; se prépare à commettre un crime ou délit (al. 3) ; susceptible de fournir des renseignements utiles, crime ou délit (al. 4) ; violation d\'obligations CJ/ARSE/mesure JAP (al. 5) ; recherches ordonnées par une autorité judiciaire (al. 6)',
+ ' Al. 7 — sur réquisitions écrites du PR : lieux, période et infractions à rechercher précisés, toute personne peut être contrôlée',
+ ' Al. 8 — préventif : prévenir une atteinte à l\'ordre public, notamment sécurité des personnes ou des biens, toute personne quel que soit son comportement',
+ ' Al. 9 à 17 — zone frontière : bande des 20 km et abords des ports/aéroports désignés (al. 10), ni permanent ni systématique',
+ ' Police des étrangers — vérification du droit au séjour : cadre CESEDA distinct',
+ ' Contrôle sur la seule apparence — INTERDIT : profilage ethnique illicite']},
  {t:'Vérification d\'identité (art. 78-3 CPP) — si refus ou impossibilité',items:[
  'Durée maximale : 4 heures (rétention aux fins de vérification)',
  'Avis au PR immédiat dès le début de la rétention',
@@ -580,7 +579,7 @@ lessons:[
  'Contrôle de police ≠ perquisition de véhicule : régimes distincts']},
  ],
  traps:['Contrôle sur la seule "apparence" ethnique = faute lourde de l\'État (Cour de cass. 9 nov. 2016)','Art. 78-3 : 4h max de rétention AVANT toute GAV — les délais ne se cumulent pas'],
- keys:['8 cas limitatifs d\'art. 78-2','Vérification d\'identité = 4h max, avis PR immédiat','Profilage ethnique = illicite et constitutif de faute de l\'État']},
+ keys:['78-2 : al. 2 à 6 initiative, al. 7 réquisitions PR, al. 8 préventif, al. 9 à 17 zone frontière','Vérification d\'identité = 4h max, avis PR immédiat','Profilage ethnique = illicite et constitutif de faute de l\'État']},
  {id:'L1102',em:'🌍',name:'Étrangers — Titre de séjour & Mesures d\'éloignement',ref:'CESEDA · Art. 78-2 CPP',xp:15,
  intro:'Le droit des étrangers est un domaine complexe, souvent à l\'intersection du droit administratif et pénal. L\'OPJ doit connaître les différentes mesures d\'éloignement et leurs effets.',
  secs:[
@@ -588,7 +587,7 @@ lessons:[
  ' Carte de résident : 10 ans renouvelable — droit au séjour long',
  ' Carte de séjour temporaire : 1 an, mention "vie privée et familiale"',
  ' Visa long séjour valant titre de séjour (VLS-TS) ',
- 'Contrôle du titre : OPJ ou APJ en cas de raisons plausibles (art. 78-2 al.5)']},
+ 'Contrôle du titre : cadre CESEDA (art. L. 611-1 et s.), distinct des cas de l\'art. 78-2 CPP']},
  {t:'Mesures d\'éloignement — tableau comparatif',table:{th:['Mesure','Auteur','Base légale','Effet'],rows:[
  ['OQTF','Préfet','L511-1 CESEDA','Quitter le territoire dans 30 jours'],
  ['Reconduite à la frontière','Préfet','L511-1','Éloignement forcé immédiat'],
@@ -633,27 +632,28 @@ lessons:[
 /* --- Ch.12 Mesures coercitives --- */
 {id:'ch12',num:'12',title:'Mesures Coercitives & Mandats',sub:'CJ · ARSE · DP · 4 Mandats',color:'#8b5cf6',bg:'rgba(139,92,246,.1)',icon:'⛓️',
 lessons:[
- {id:'L1201',em:'📋',name:'Les 4 Mandats de Justice',ref:'Art. 122-131 CPP',xp:20,
- intro:'Les mandats de justice sont les instruments coercitifs du Juge d\'Instruction. Maîtriser le tableau comparatif est INDISPENSABLE à l\'examen — une confusion entre eux est éliminatoire.',
+ {id:'L1201',em:'📋',name:'Les 5 Mandats de Justice',ref:'Art. 122 CPP',xp:20,
+ intro:'Les mandats de justice sont définis à l\'article 122 CPP : recherche (al. 2), comparution (al. 4), amener (al. 5), arrêt (al. 6), dépôt (al. 8, JLD). Maîtriser le tableau comparatif est INDISPENSABLE à l\'examen — une confusion entre eux est éliminatoire.',
  secs:[
- {t:'Tableau comparatif des 4 mandats',table:{th:['Mandat','Article','Auteur','Effet','Particularité'],rows:[
- ['Mandat de comparution','Art. 122 al.1 CPP','JI','Demande de se présenter volontairement','Pas de contrainte physique'],
- ['Mandat d\'amener','Art. 122 al.2 CPP','JI','Conduire de force devant le JI','Force publique si nécessaire — pas d\'incarcération'],
- ['Mandat de dépôt','Art. 122 al.3 CPP','JI','Incarcération immédiate','Remis au directeur de l\'établissement pénitentiaire'],
- ['Mandat d\'arrêt','Art. 131 CPP','JI','Arrestation + incarcération provisoire','Pour fugitifs ou résidant à l\'étranger']]}},
- {t:'Mandat de recherche — Art. 122-4 CPP',items:[
- 'Émis par le PR (pas le JI) en enquête préliminaire',
- 'Pour toute infraction = crime ou délit puni d\'au moins 3 ans ',
- 'Permet l\'interpellation et la présentation devant le PR',
- 'Dure 1 an renouvelable']},
+ {t:'Tableau comparatif des 5 mandats (art. 122 CPP)',table:{th:['Mandat','Article','Auteur','Effet','Particularité'],rows:[
+ ['Mandat de recherche','Art. 122 al. 2 CPP','JI ; PR (art. 70 flagrance, 77-4 préliminaire)','Rechercher la personne et la placer en garde à vue','Crime/délit ≥ 3 ans pour le mandat du PR'],
+ ['Mandat de comparution','Art. 122 al. 4 CPP','JI','Mise en demeure de se présenter à la date et l\'heure fixées','Aucune coercition'],
+ ['Mandat d\'amener','Art. 122 al. 5 CPP','JI','Conduire immédiatement devant le JI','Force publique — pas un titre de détention'],
+ ['Mandat d\'arrêt','Art. 122 al. 6 CPP (conditions art. 131)','JI','Rechercher, conduire et détenir en maison d\'arrêt','Personne en fuite ou résidant hors du territoire'],
+ ['Mandat de dépôt','Art. 122 al. 8 CPP','JLD','Ordre au chef d\'établissement pénitentiaire de recevoir et détenir','En exécution de l\'ordonnance de placement en DP (art. 145)']]}},
+ {t:'Mandat de recherche — Art. 122 al. 2 CPP',items:[
+ 'Décerné par le JI dans l\'information, ou par le PR en flagrance (art. 70) et en préliminaire (art. 77-4)',
+ 'Pour le PR : crime ou délit flagrant puni d\'au moins 3 ans d\'emprisonnement (art. 70), raisons plausibles de soupçonner l\'infraction',
+ 'Effet : rechercher la personne et la placer en garde à vue dès qu\'elle est trouvée',
+ 'Ne peut être délivré contre le mis en examen, le témoin assisté ou la personne visée par un réquisitoire nominatif']},
  {t:'Règles communes',items:[
  'Tous les mandats doivent être écrits, datés, signés, motivés ',
  'Le mandat d\'arrêt peut être exécuté 24h/24 sur tout le territoire ',
  'L\'OPJ qui exécute un mandat doit l\'exhiber et notifier les droits',
  'En cas de flagrance : exécution sans mandat possible (art. 53 CPP)']},
  ],
- traps:['Mandat de dépôt ≠ mandat d\'arrêt : le dépôt = incarcération immédiate sur place, l\'arrêt = pour les fugitifs absents','Mandat de recherche = PR (pas JI) — confusion fréquente à l\'examen'],
- keys:['Comparution = volontaire. Amener = force. Dépôt = prison immédiate. Arrêt = fugitif.','Mandat de recherche = PR + 3 ans min + 1 an durée','Tous mandats : écrits, datés, signés, motivés']},
+ traps:['Mandat de dépôt ≠ mandat d\'arrêt : le dépôt (JLD, art. 122 al. 8) exécute l\'ordonnance de placement en DP, l\'arrêt (art. 122 al. 6) vise la personne en fuite ou hors du territoire','Mandat de recherche : JI dans l\'information, PR en flagrance (art. 70) ou préliminaire (art. 77-4) — pas un mandat du seul PR'],
+ keys:['Art. 122 : recherche al. 2, comparution al. 4, amener al. 5, arrêt al. 6, dépôt al. 8 (JLD)','Mandat de recherche du PR : art. 70 (flagrance) / 77-4 (préliminaire), peine ≥ 3 ans','Comparution sans coercition ; amener = conduite immédiate, pas un titre de détention']},
  {id:'L1202',em:'⚖️',name:'Contrôle Judiciaire — 17 Obligations',ref:'Art. 138 CPP',xp:20,
  intro:'Le contrôle judiciaire est une alternative à la détention provisoire. Ses obligations sont LIMITATIVES au sens de l\'art. 138 — le juge ne peut en imposer aucune autre.',
  secs:[

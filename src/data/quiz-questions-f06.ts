@@ -68,7 +68,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
   },
   {
     id: 'f06-q09',
-    question: 'Le délaissement parental (parents délaissant enfant < 15 ans) est :',
+    question: 'La soustraction d’un parent à ses obligations légales envers son enfant mineur (moins de 18 ans, sans motif légitime) est :',
     options: ['227-1 C.P.', '227-17 C.P.', '227-3 C.P.', '223-15 C.P.'],
     correctIndex: 1,
     fascicule: 6,

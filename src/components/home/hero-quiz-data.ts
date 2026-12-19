@@ -47,6 +47,6 @@ export const HERO_QUIZ_QUESTIONS: HeroQuizQuestion[] = [
     ],
     wrongHint: 'Le contrôle sur la seule apparence est interdit (profilage) — il faut un cadre légal (art. 78-2 C.p.p.).',
     explain:
-      'Art. 78-2 al. 1 C.p.p. : liste limitative de cas, dont raisons plausibles de soupçonner la commission d’une infraction.',
+      'Art. 78-2 al. 2 à 6 C.p.p. : cinq cas à l’initiative des policiers, dont raisons plausibles de soupçonner une infraction commise ou tentée (al. 2).',
   },
 ];

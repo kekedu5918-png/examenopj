@@ -22,15 +22,15 @@ export function MandatsLessonBlocks() {
       <div className='grid gap-6 lg:grid-cols-2 lg:items-stretch'>
         <KeyNumber
           number='5'
-          label='mandats du juge d’instruction'
+          label='mandats définis à l’article 122 CPP'
           sublabel='Recherche, comparution, amener, dépôt, arrêt — à ne pas confondre'
           color='amber'
         />
         <ConceptCard
           icon={Gavel}
-          title='QI décide, OPJ exécute'
-          description='Les mandats sont des actes écrits du juge d’instruction ; l’OPJ ne « délivre » pas de mandat.'
-          article='Art. 122 à 136 CPP'
+          title='Le juge décide, l’OPJ exécute'
+          description='Recherche (al. 2), comparution (al. 4), amener (al. 5), arrêt (al. 6) : juge d’instruction, recherche aussi par le PR (art. 70 / 77-4). Dépôt (al. 8) : JLD. L’OPJ ne « délivre » pas de mandat.'
+          article='Art. 122 CPP'
           color='amber'
         />
       </div>
@@ -39,14 +39,14 @@ export function MandatsLessonBlocks() {
         <RuleCard
           type='allowed'
           title='Mandat de comparution'
-          description='Ordonne de se présenter à une date fixée : pas de contrainte physique immédiate pour amener.'
-          article='Art. 122 CPP'
+          description='Mise en demeure de se présenter à la date et l’heure fixées : aucune coercition pour son exécution.'
+          article='Art. 122 al. 4 CPP'
         />
         <RuleCard
           type='conditional'
           title='Mandat de recherche'
-          description='Rechercher la personne et la présenter / placer en GAV dès qu’elle est trouvée (art. 122 al. 2).'
-          article='Art. 122 CPP'
+          description='Rechercher la personne et la placer en garde à vue dès qu’elle est trouvée. JI, ou PR en flagrance (art. 70) et en préliminaire (art. 77-4).'
+          article='Art. 122 al. 2 CPP'
         />
       </div>
 
@@ -54,8 +54,8 @@ export function MandatsLessonBlocks() {
         <RuleCard
           type='conditional'
           title='Mandat d’amener'
-          description='La force publique amène immédiatement la personne devant le juge d’instruction.'
-          article='Art. 122 CPP'
+          description='La force publique conduit immédiatement la personne devant le juge. Pas un titre de détention.'
+          article='Art. 122 al. 5 CPP'
         />
         <RuleCard
           type='forbidden'
@@ -66,8 +66,8 @@ export function MandatsLessonBlocks() {
 
       <DefinitionCard
         term='Mandat de dépôt'
-        definition='Ordonne l’incarcération du mis en examen en maison d’arrêt dans l’attente du procès : mesure lourde, cadre JLD.'
-        example='S’oppose à une simple comparution sous contrôle : vérifiez la chaîne décisionnelle et les voies de recours.'
+        definition='Ordre du JLD (art. 122 al. 8) au chef d’établissement pénitentiaire de recevoir et détenir la personne mise en examen placée en détention provisoire par ordonnance (art. 145).'
+        example='Le JI demande le placement en détention provisoire, le JLD décide et décerne le mandat de dépôt.'
         relatedTerms={['Contrôle judiciaire', 'Détention provisoire']}
       />
     </section>

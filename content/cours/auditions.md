@@ -87,23 +87,26 @@ plan:
     duree: 14 min
 ---
 
-![p. 21](/fondamentaux/auditions-tableau-p21.jpg)
-![p. 22](/fondamentaux/auditions-tableau-p22.jpg)
+![p. 20](/fondamentaux/perquisition-tableau-p20.jpg)
 
 # Auditions, mineurs, expertises
 
-## 7.1 Régime des perquisitions
+> Art. 61-1 CPP
 
-> Art. 56-59 CPP (flagrance) | Art. 76 CPP (préliminaire) | Art. 94-97 CPP (instruction)
+## 7.1 L'audition libre
 
-> DÉFINITION – PERQUISITION Acte d'investigation par lequel les enquêteurs pénètrent dans un domicile, un local ou un véhicule pour rechercher des objets, documents ou données utiles à la manifestation de la vérité. La perquisition porte atteinte au droit fondamental à la vie privée, et son régime est strictement encadré. Cadre / paramètre FLAGRANCE (art. 56) PRÉLIMINAIRE (art. 76) INSTRUCTION (art. 94) Horaires 6 h — 21 h 6 h — 21 h 6 h — 21 h Base d'action Pas d'assentiment Assentiment écrit préalable Ordonnance du JI Présence personne OBLIGATOIRE ou représentant choix OU 2 témoins (nullité) En principe présente Oui Sans présence ni assentiment JLD si hors horaires (59-1) en crime contre personnes hors CO JLD si ≥ 3 ans — risques spéciaux (706-94) Sur commission rogatoire CO (art. 706-73) JLD hors horaires (706-89, 706-90, 706-92) Idem Idem Cabinet avocat Magistrat + bâtonnier + ordonnance motivée JLD Identique Identique Professions protégées Médecin, notaire, huissier, presse: représentant ordre pro Identique Identique Formalités peine nullité (59 CPP) Oui — présence et respect secret Oui Oui
+> DÉFINITION – AUDITION LIBRE Mesure sans contrainte permettant d'entendre une personne qui est soupçonnée pour les besoins d'une enquête, lorsque le recours à la GAV n'est pas strictement nécessaire. La personne doit consentir à cette audition et peut la quitter à tout moment. Droit Précisions Nature et qualification Information sur l'infraction présumée, date et lieu Droit de partir Quitter les locaux à tout moment — droit à notifier explicitement Droit à un avocat Pour les délits punis d'emprisonnement uniquement Droit au silence Se taire sur les faits reprochés Droit à interprète Si la personne ne comprend pas le français Droit Précisions Pièces essentielles Consultation de certaines pièces (moins large que GAV)
 
-> ATTENTION Nullités textuelles des perquisitions (art. 59 CPP): le défaut de présence de la personne ou de son représentant (ou à défaut de 2 témoins), le non-respect du secret professionnel et des droits de la défense, sont des causes de nullité. Ces formalités sont prescrites à peine de nullité — pas besoin de démontrer un grief.
+> CLÉ Si, en cours d'audition libre, la personne signifie sa volonté de partir et que l'OPJ estime nécessaire de la retenir, il doit immédiatement la placer en garde à vue. Continuer l'audition serait une atteinte à la liberté constitutive d'une nullité.
 
-## 7.2 Les cas particuliers de perquisition
+## 7.2 Les différents statuts d'audition
 
-Cas spécifique Article Régime Nuit (21h-6h) Art. 59-1 CPP Crime contre les personnes hors CO: autorisation JLD par ordonnance écrite et motivée CO hors horaires Art. 706-89 à 706-92 Requête PR, JLD, ordonnance motivée, contrôle renforcé Perquisition sans présence/assentiment Art. 706-94 Préliminaire + GAV: si risque grave de trouble ordre public, d'évasion, de disparition des preuves Saisie de biens confiscables Art. 131-21 CP + 706-148 JLD sur requête PR pour confiscation patrimoniale Cabinet d'avocat / domicile Art. 56-1 CPP Magistrat + bâtonnier (ou délégué) + ordonnance motivée JLD précisant nature, raisons, objet, proportionnalité Local de journaliste / organe de presse Art. 56-2 CPP Magistrat obligatoire + information représentant. Protection sources Cabinet médical / office notarial Art. 56-3 CPP Représentant ordre professionnel Secret du délibéré (magistrats) Art. 56-5 CPP JLD statue en cas d'opposition
+Statut Article Régime Victime / plaignant 10-2 CPP Notification des droits: information, constitution partie civile, indemnisation, traduction, accompagnement Témoin simple 62 CPP Obligation de comparaître, déposer et prêter serment. Pas de droit au silence Témoin assisté 113-1 à 113-8 CPP Indices rendant vraisemblable une participation. Avocat obligatoire. Peut demander mise en examen ou non-lieu. Pas de contrôle judiciaire ni de DP possible Suspect en audition libre 61-1 CPP Raisons plausibles. Notification des 5 droits. Quitter à tout moment Gardé à vue 63 et suiv. CPP Contrainte + raisons plausibles + 62-2. Tous droits notifiés Mis en examen 80-1 CPP Devant JI. Indices graves OU concordants. Représentation obligatoire par avocat
 
-## 7.3 Les saisies et scellés
+## 7.3 La confrontation
 
-Toute saisie doit être contemporaine de la constatation et consignée au procès-verbal. L'objet saisi est immédiatement placé sous scellé. On distingue trois catégories: Type Description Scellé fermé Objet placé sous enveloppe, cachet, étiquette avec N° d'ordre. Ouverture ultérieure en présence de la personne ou avocat Scellé ouvert Objet volumineux, inventorié sur place, étiqueté. Accessible par les parties à la procédure Scellé provisoire Pour exploitation immédiate (téléphone pour extraction). Requalification en scellé fermé après exploitation Mentions obligatoires du PV de saisie Le PV de saisie doit comporter: date, heure, lieu, identités et qualités des enquêteurs et personnes présentes, description précise de l'objet, n° de scellé, conditions matérielles, signatures.
+Acte d'audition simultanée de plusieurs personnes entendues séparément, pour clarifier des déclarations contradictoires. La confrontation suit le régime de la personne la plus protégée (si un GAV est présent, ses droits s'appliquent: avocat, silence, enregistrement).
+
+## 7.4 La parade d'identification (art. 61-3 CPP)
+
+Technique d'identification visuelle par la victime ou un témoin parmi plusieurs personnes présentées. Conditions: • Au moins 4 personnes présentant une similitude d'apparence générale • Information préalable du suspect de son droit à un avocat • Présence possible de l'avocat • Procès-verbal détaillé: composition, déclarations du témoin/victime, résultats • Interdiction de toute mise en scène manifestement discriminante

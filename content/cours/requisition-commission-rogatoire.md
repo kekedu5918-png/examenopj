@@ -65,7 +65,7 @@ blocs:
   piege: >-
     Les art. 60-1 et 77-1-1 prévoient des nullités textuelles pour tout dépassement du périmètre
     autorisé — une réquisition de vidéoprotection demandant plus que la seule remise
-    d'enregistrements est une nullité textuelle automatique.
+    d'enregistrements viole une formalité prescrite à peine de nullité ; la nullité ne peut être prononcée que si l'irrégularité a porté atteinte aux intérêts de la partie concernée (art. 802 CPP), hors nullités d'ordre public.
   pointCle: >-
     En flagrance, les réquisitions techniques (art. 60, 60-1, 60-3) sont possibles sans autorisation
     préalable du PR ; en préliminaire, l'autorisation du PR est toujours requise au préalable (art.
@@ -88,18 +88,18 @@ plan:
     duree: 14 min
 ---
 
-![p. 24](/fondamentaux/requisition-commission-rogatoire-tableau-p24.jpg)
+![p. 23](/fondamentaux/controle-identite-tableau-p23.jpg)
 
 # Réquisition, commission rogatoire, actes d'enquête
 
-> Art. 78-1 à 78-6 CPP
+> Art. 60, 60-1, 60-2, 60-3 CPP (flagrance) | 77-1 et suiv. (préliminaire)
 
-## 9.1 Les contrôles d'identité
+## 9.1 Principe et typologie
 
-Type de contrôle Base Précisions Contrôle judiciaire (78-2 al. 1) Raisons plausibles de soupçonner une infraction / tentative Par OPJ ou APJ sur instructions OPJ. Pour crimes et délits Contrôle réquisitionné (78-2 al. 2) Réquisition écrite du PR Durée limitée, lieu et infractions spécifiés Contrôle préventif (78-2 al. 3) Pour prévenir atteinte à l'ordre public Menace imminente — tempéré par la jurisprudence Contrôle administratif Vérification régularité séjour Art. L. 611-1 CESEDA — CSI Contrôle frontalier (78-2 al. 4) Zone limitée (20 km frontière) Ou gares, aéroports internationaux Contrôle Schengen (78-2 al. 5) Gares, zones frontalières Sans motif particulier, dans le temps strict
+> DÉFINITION – RÉQUISITION Acte par lequel les enquêteurs sollicitent d'un organisme ou d'une personne (expert, opérateur télécom, administration, laboratoire...) l'accomplissement d'un acte technique ou la remise d'informations. La réquisition est adressée à la personne compétente et doit être précise quant à son objet et à sa base légale. Article Objet Conditions Art. 60 Examens techniques / constatations Expert ou laboratoire. Recherche d'indices matériels ou biologiques Art. 60-1 Remise de documents Opérateurs privés ou publics. Documents nécessaires à la manifestation de la vérité Art. 60-2 Interception télécoms Contenu / traçage. Ordonnance JLD obligatoire Art. 60-3 Ouverture scellés informatiques Pour copie ou exploitation. Sans altération Art. 77-1 Équivalent préliminaire Autorisation PR préalable requise Art. 77-1-1 Remise documents en préliminaire Autorisation PR. Vidéoprotection comprise Art. 77-1-2 Télécoms en préliminaire Sur ordonnance JLD Art. 99-5 Scellés informatiques / CR Commission rogatoire du JI, même cadre que 60-3
 
-## 9.2 La vérification d'identité (art. 78-3 CPP)
+> ATTENTION Nullités textuelles: les articles 60-1 et 77-1-1 (remise de documents) prévoient la nullité à peine de non-respect de certaines formalités. En particulier, le dépassement du périmètre autorisé (ex: réquisition de vidéoprotection dépassant la seule remise d'enregistrements) viole une formalité prescrite à peine de nullité ; le prononcé de la nullité reste subordonné à un grief (art. 802 CPP), hors ordre public.
 
-Lorsque la personne refuse ou se trouve dans l'impossibilité de justifier de son identité, elle peut être retenue pour vérification sur place ou conduite dans un local de police. Durée max: 4 heures à compter de l'interpellation (8 heures pour les ressortissants de certains États en matière de séjour). Aspect Règle Durée maximale 4 heures (8h matière séjour) Autorité OPJ ou sur instructions OPJ Information PR Dès que possible pendant la vérification Droit au silence Notifié Avis à proche Possible Fouille à corps NON (sans raison plausible d'infraction) Relevé signalétique Possible (art. 55-1 CPP) Passage automatique en GAV Si raisons plausibles d'infraction apparaissent
+## 9.2 Formalisme de la réquisition
 
-> ATTENTION Nullité textuelle: le dépassement du délai de 4 heures sans décision de placement en GAV ni de libération est une nullité textuelle prévue par l'art. 78-3 CPP — à peine de non-respect. PARTIE III LA PHASE JURIDICTIONNELLE Cette partie couvre l'interface entre l'enquête et le jugement. Elle traite de l'action publique et civile, de l'instruction, du JLD, du contrôle judiciaire, de la détention provisoire, des modes de saisine des juridictions, et du contrôle de légalité via les nullités. C'est le passage du terrain vers la salle d'audience — phase décisive où la rigueur procédurale est sanctionnée.
+Chaque réquisition doit comporter: (1) l'identification du requérant (OPJ ou, sur autorisation, APJ/AE); (2) la base légale précise; (3) l'objet précis et délimité; (4) le cadre d'enquête (flagrance, préliminaire, CR); (5) la mention de l'autorisation préalable du PR ou JLD lorsque requise; (6) le délai de réponse le cas échéant.

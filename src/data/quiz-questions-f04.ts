@@ -30,14 +30,14 @@ export const quizQuestionsF04: QuizQuestion[] = [
     question: 'La concussion sanctionne :',
     options: [
       'L’acceptation d’un pot-de-vin pour classer sans suite',
-      'Percevoir une somme indue au titre d’impôt ou taxe',
+      'Percevoir une somme indue au titre d’impôt ou taxe, ou accorder illégalement une exonération ou franchise de droits, contributions, impôts ou taxes publics',
       'Un faux certificat médical',
       'Une injure publique',
     ],
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
-    explication: 'Art. 432-10 C.P.',
+    explication: 'Art. 432-10 C.P. : perception indue (al. 1) et exonération ou franchise indue (al. 2).',
   },
   {
     id: 'f04-q05',

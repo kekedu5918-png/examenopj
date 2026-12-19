@@ -126,21 +126,21 @@ export const flashcardsF06: Flashcard[] = [
     'fc-f06-227-15',
     'Mise en péril',
     'Privation d’aliments ou de soins (mineur de 15 ans)',
-    '**Laisser sans nourriture ou soins indispensables un mineur de moins de 15 ans.**',
-    '*Art. 227-15 du Code pénal*.',
-    `**MATÉRIEL :** mineur concerné ; privation d’aliments ou de soins indispensables ; auteurs visés par le texte (plusieurs hypothèses).
+    '**Priver d’aliments ou de soins un mineur de moins de 15 ans, au point de compromettre sa santé.**',
+    '*Art. 227-15 du Code pénal* — 7 ans / 100 000 €.',
+    `**MATÉRIEL :** victime mineure de quinze ans ; auteur ascendant, exerçant l’autorité parentale ou ayant autorité sur le mineur ; privation d’aliments ou de soins (dont, al. 2, maintenir un enfant de moins de six ans sur la voie publique pour solliciter la générosité des passants) ; compromission de la santé du mineur.
 
-**MORAL :** dol ou intention homicide suivant qualification retenue.`,
+**MORAL :** conscience que les privations risquent de causer un dommage à l’enfant.`,
   ),
   ...pair(
     'fc-f06-227-17',
     'Mise en péril',
-    'Soustraction d’un parent à ses obligations (délaissement)',
-    '**Parents qui délaissent un enfant confié en violation manifeste de leurs devoirs.**',
-    '*Art. 227-17 du Code pénal*.',
-    `**MATÉRIEL :** père et mère (ou assimilés) ; enfant de moins de 15 ans confié ; délaissement en fraude aux obligations légales.
+    'Soustraction d’un parent à ses obligations légales',
+    '**Père ou mère qui se soustrait sans motif légitime à ses obligations envers son enfant mineur, au point de compromettre sa santé, sa sécurité, sa moralité ou son éducation.**',
+    '*Art. 227-17 du Code pénal* — 2 ans / 30 000 €.',
+    `**MATÉRIEL :** enfant mineur (moins de 18 ans, sans condition d’âge) ; auteur père ou mère, à l’exclusion des autres ascendants (seul le lien de filiation compte) ; soustraction aux obligations légales ; compromission possible de la santé, de la sécurité, de la moralité ou de l’éducation ; absence de motif légitime.
 
-**MORAL :** volonté de se soustraire.`,
+**MORAL :** conscience de se soustraire à ses obligations légales.`,
   ),
   ...pair(
     'fc-f06-227-18',
@@ -200,11 +200,11 @@ export const flashcardsF06: Flashcard[] = [
     'fc-f06-227-221',
     'Corruption et images',
     'Propositions sexuelles à mineur de 15 ans (moyen électronique)',
-    '**Proposer via internet une rencontre visant une atteinte sexuelle.**',
-    '*Art. 227-22-1 du Code pénal*.',
-    `**MATÉRIEL :** majeur ; mineur de 15 ans ; moyen électronique ; proposition de rencontre avec objectif ou conscience d’un risque d’atteinte sexuelle.
+    '**Faire des propositions sexuelles explicites par un moyen de communication électronique à un mineur de quinze ans ou à une personne se présentant comme telle.**',
+    '*Art. 227-22-1 du Code pénal* — 2 ans / 30 000 € ; aggravée si les propositions ont été suivies d’une rencontre (*al. 2*) : 5 ans / 75 000 €.',
+    `**MATÉRIEL :** auteur majeur ; propositions sexuelles explicites par un moyen de communication électronique ; victime mineure de quinze ans ou se présentant comme telle. La rencontre qui suit est la circonstance aggravante de l’al. 2, pas un élément de l’infraction simple.
 
-**MORAL :** conscience suffisante des éléments objectivement caractérisés.`,
+**MORAL :** volonté de faire des propositions sexuelles via un moyen de communication électronique à une personne que l’auteur sait ou suppose mineure de quinze ans.`,
   ),
   ...pair(
     'fc-f06-227-23',
@@ -240,18 +240,18 @@ export const flashcardsF06: Flashcard[] = [
     'fc-f06-227-25',
     'Atteintes sexuelles',
     'Atteintes sexuelles sur mineur de quinze ans par majeur',
-    '**Acte sexuel sans contrainte ni violence sur mineur de moins de 15 ans.**',
-    '*Art. 227-25 du Code pénal*.',
-    `**MATÉRIEL :** majeur et mineur de 15 ans ; atteinte sexuelle sans violence, contrainte, menace ni surprise ; hors qualifications plus graves.
+    '**Acte sexuel sans violence, contrainte, menace ni surprise, par un majeur sur un mineur de moins de 15 ans, avec un écart d’âge inférieur à cinq ans.**',
+    '*Art. 227-25 du Code pénal* — 7 ans / 100 000 € ; aggravée (*227-26*) : 10 ans / 150 000 €.',
+    `**MATÉRIEL :** atteinte sexuelle sans violence, contrainte, menace ni surprise ; auteur majeur ; victime mineure de quinze ans ; écart d’âge inférieur à cinq ans — à partir de cinq ans d’écart, les faits relèvent du viol (*222-23-1*) ou de l’agression sexuelle (*222-29-2*) par un majeur sur un mineur de 15 ans, pas du 227-25.
 
-**MORAL :** conscience du caractère sexuel et de la minorité.`,
+**MORAL :** conscience de l’acte accompli et de l’âge réel de la victime.`,
   ),
   ...pair(
     'fc-f06-227-27',
     'Atteintes sexuelles',
     'Atteintes sexuelles sur mineur de 15 à 18 ans avec abus d’autorité',
     '**Même schéma sans contrainte, avec lien d’autorité parentale ou de la personne chargée de l’éduquer.**',
-    '*Art. 227-27 du Code pénal*.',
+    '*Art. 227-27 du Code pénal* — 5 ans / 45 000 €.',
     `**MATÉRIEL :** mineur entre 15 et 18 ans ; auteur majeur avec autorité, ascendant ou personne chargée de l’éduquer ; atteinte sexuelle sans violence, contrainte, menace ni surprise.
 
 **MORAL :** conscience de l’abus de la position.`,
