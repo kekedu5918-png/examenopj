@@ -58,14 +58,14 @@ export function Epreuve2Sections() {
     content: (
       <div className='space-y-6'>
         <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-gray-400'>Définition</h3>
+          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Définition</h3>
           <GlassCard padding='p-6' className='space-y-4'>
-            <p className='leading-relaxed text-gray-300'>
+            <p className='leading-relaxed text-ij-text'>
               L&apos;articulation de procédure correspond à une liste chronologique des divers procès-verbaux pouvant
               être établis lors du déroulement d&apos;une enquête. Elle permet de visualiser tous les actes
               d&apos;investigation devant être réalisés à partir d&apos;un thème donné.
             </p>
-            <p className='leading-relaxed text-gray-300'>
+            <p className='leading-relaxed text-ij-text'>
               Par cet exercice, le candidat doit montrer qu&apos;il a compris le cheminement d&apos;une procédure. Il
               doit également présenter une logique d&apos;enquête en lien avec le thème en identifiant les éléments
               importants.
@@ -74,17 +74,17 @@ export function Epreuve2Sections() {
         </div>
 
         <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-gray-400'>Forme</h3>
+          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Forme</h3>
           <GlassCard padding='p-6' className='space-y-4'>
-            <p className='leading-relaxed text-gray-300'>
+            <p className='leading-relaxed text-ij-text'>
               Elle se présente sous la forme d&apos;un tableau à deux colonnes. Un procès-verbal correspond aux
               éléments contenus dans les deux colonnes. Il est séparé du prochain PV par un trait horizontal.
             </p>
-            <p className='leading-relaxed text-gray-300'>
+            <p className='leading-relaxed text-ij-text'>
               L&apos;articulation de procédure débute au premier procès-verbal et se termine au dernier.
             </p>
-            <div className='rounded-xl border border-amber-500/20 bg-amber-500/5 p-4'>
-              <p className='text-sm font-semibold text-amber-200'>
+            <div className='rounded-xl border border-ij-warning/20 bg-ij-warning/5 p-4'>
+              <p className='text-sm font-semibold text-ij-warning'>
                 Tous les procès-verbaux importants doivent être répertoriés.
               </p>
             </div>
@@ -92,40 +92,40 @@ export function Epreuve2Sections() {
         </div>
 
         <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-gray-400'>Exemple visuel</h3>
+          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Exemple visuel</h3>
           <ArticulationTableExample />
         </div>
 
         <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-gray-400'>Organisation</h3>
+          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Organisation</h3>
           <div className='grid gap-4 md:grid-cols-3'>
             <GlassCard padding='p-5'>
-              <p className='mb-2 text-xs font-bold uppercase tracking-wide text-white'>En gras</p>
-              <p className='text-sm text-gray-400'>Les mentions devant apparaître en l&apos;état dans les cartouches.</p>
+              <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text'>En gras</p>
+              <p className='text-sm text-ij-text-muted'>Les mentions devant apparaître en l&apos;état dans les cartouches.</p>
             </GlassCard>
             <GlassCard padding='p-5'>
-              <p className='mb-2 text-xs font-bold uppercase italic text-blue-400'>En italique</p>
-              <p className='text-sm text-gray-400'>Les éléments devant apparaître en lien avec le thème.</p>
+              <p className='mb-2 text-xs font-bold uppercase italic text-ij-accent'>En italique</p>
+              <p className='text-sm text-ij-text-muted'>Les éléments devant apparaître en lien avec le thème.</p>
             </GlassCard>
             <GlassCard padding='p-5'>
-              <p className='mb-2 text-xs font-bold uppercase tracking-wide text-white'>Mode télégraphique</p>
-              <p className='text-sm text-gray-400'>Le mode télégraphique est accepté.</p>
+              <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text'>Mode télégraphique</p>
+              <p className='text-sm text-ij-text-muted'>Le mode télégraphique est accepté.</p>
             </GlassCard>
           </div>
           <div className='mt-6 space-y-3'>
-            <GlassCard className='border-amber-500/20 bg-amber-500/5' padding='p-4'>
-              <p className='text-sm text-gray-300'>
+            <GlassCard className='border-ij-warning/20 bg-ij-warning/5' padding='p-4'>
+              <p className='text-sm text-ij-text'>
                 Lorsque la rédaction du PV est demandée, la mention « PV rédigé intégralement » sera inscrite.
               </p>
             </GlassCard>
-            <GlassCard className='border-amber-500/20 bg-amber-500/5' padding='p-4'>
-              <p className='text-sm text-gray-300'>
+            <GlassCard className='border-ij-warning/20 bg-ij-warning/5' padding='p-4'>
+              <p className='text-sm text-ij-text'>
                 Dans le cas d&apos;une extension de compétence, le numéro de l&apos;article de référence devra être
                 visé pour tous les actes (ex. : art. 18 alinéa 3).
               </p>
             </GlassCard>
-            <GlassCard className='border-amber-500/20 bg-amber-500/5' padding='p-4'>
-              <p className='text-sm text-gray-300'>
+            <GlassCard className='border-ij-warning/20 bg-ij-warning/5' padding='p-4'>
+              <p className='text-sm text-ij-text'>
                 Si un changement de cadre juridique intervient dans le thème, le faire apparaître au moment le plus
                 approprié.
               </p>
@@ -144,7 +144,7 @@ export function Epreuve2Sections() {
     defaultOpen: true,
     content: (
       <div className='space-y-4'>
-        <p className='text-sm text-gray-400'>
+        <p className='text-sm text-ij-text-muted'>
           Chaque bloc correspond à un procès-verbal : colonne de gauche (côte, numéro, date, OPJ) et contenu du PV à
           droite. Les cinq premières lignes illustrent un enchaînement type (saisine, GAV, audition, perquisition…) ;
           la dernière ligne laisse place à la suite de la procédure.
@@ -152,15 +152,15 @@ export function Epreuve2Sections() {
         <ArticulationTableExample />
         <div className='grid gap-4 md:grid-cols-2'>
           <GlassCard padding='p-5'>
-            <p className='mb-2 text-xs font-bold uppercase tracking-wide text-white'>Gras</p>
-            <p className='text-sm text-gray-400'>
+            <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text'>Gras</p>
+            <p className='text-sm text-ij-text-muted'>
               Dans le PV rédigé, les mentions fixes du cartouche apparaissent en gras, telles que dans le modèle
               officiel.
             </p>
           </GlassCard>
           <GlassCard padding='p-5'>
-            <p className='mb-2 text-xs font-bold uppercase italic text-blue-400'>Italique</p>
-            <p className='text-sm text-gray-400'>
+            <p className='mb-2 text-xs font-bold uppercase italic text-ij-accent'>Italique</p>
+            <p className='text-sm text-ij-text-muted'>
               Les éléments propres au thème (noms, qualifications, faits précis…) sont indiqués en italique dans la consigne
               : ils varient selon l’énoncé.
             </p>
@@ -186,7 +186,7 @@ export function Epreuve2Sections() {
     content: (
       <div className='space-y-6'>
         <GlassCard padding='p-6' className='mb-2'>
-          <p className='leading-relaxed text-gray-300'>
+          <p className='leading-relaxed text-ij-text'>
             Le rapport de synthèse est un document récapitulatif de l&apos;ensemble de la procédure, destiné au
             magistrat. Il doit être clair, structuré et synthétique.
           </p>
@@ -200,38 +200,38 @@ export function Epreuve2Sections() {
 
   return (
     <div className='mx-auto max-w-4xl space-y-16 px-6 pb-24'>
-      <GlassCard padding='p-5' className='border-violet-500/25 bg-violet-500/[0.06]'>
-        <p className='text-sm font-semibold text-white'>Enquêtes planches (entraînement)</p>
-        <p className='mt-2 text-sm text-gray-400'>
+      <GlassCard padding='p-5' className='border-ij-accent/25 bg-ij-accent-soft'>
+        <p className='text-sm font-semibold text-ij-text'>Enquêtes planches (entraînement)</p>
+        <p className='mt-2 text-sm text-ij-text-muted'>
           Sujet complet, articulation commentée, PV rédigé et rapport de synthèse pour les thèmes Alpha et Bravo — avec
           fac-similés des documents officiels.
         </p>
         <div className='mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
-          <Link href='/enquetes' className='font-medium text-violet-300 transition hover:text-violet-200'>
+          <Link href='/enquetes' className='font-medium text-ij-accent transition hover:text-ij-accent'>
             Rubrique Enquêtes →
           </Link>
-          <Link href='/epreuves' className='font-medium text-gray-400 transition hover:text-gray-300'>
+          <Link href='/epreuves' className='font-medium text-ij-text-muted transition hover:text-ij-text'>
             Vue 3 épreuves
           </Link>
-          <Link href='/entrainement/articulation' className='font-medium text-gray-400 transition hover:text-gray-300'>
+          <Link href='/entrainement/articulation' className='font-medium text-ij-text-muted transition hover:text-ij-text'>
             Articulation interactive
           </Link>
         </div>
       </GlassCard>
 
       <div className='grid gap-6 md:grid-cols-2'>
-        <GlassCard padding='p-5' className='border-red-500/30 bg-red-500/[0.06]'>
-          <p className='text-xs font-bold uppercase tracking-wide text-red-300'>Erreurs qui peuvent coûter très cher</p>
-          <ul className='mt-3 list-inside list-disc space-y-2 text-sm text-gray-300'>
+        <GlassCard padding='p-5' className='border-ij-danger/30 bg-ij-danger/[0.06]'>
+          <p className='text-xs font-bold uppercase tracking-wide text-ij-danger'>Erreurs qui peuvent coûter très cher</p>
+          <ul className='mt-3 list-inside list-disc space-y-2 text-sm text-ij-text'>
             <li>Cartouche sans titre opérationnel clair ou sans qualité OPJ/APJ.</li>
             <li>Mélange des cadres (flagrant / préliminaire) sans acte de changement.</li>
             <li>PV en « roman » : le jury attend du télégraphique et des renvois maîtrisés.</li>
             <li>Rapport de synthèse hors consigne de forme (gras, italique, structure imposée).</li>
           </ul>
         </GlassCard>
-        <GlassCard padding='p-5' className='border-emerald-500/30 bg-emerald-500/[0.06]'>
-          <p className='text-xs font-bold uppercase tracking-wide text-emerald-300'>Check-list veille d’examen OPJ</p>
-          <ul className='mt-3 list-inside list-disc space-y-2 text-sm text-gray-300'>
+        <GlassCard padding='p-5' className='border-ij-success/30 bg-ij-success/[0.06]'>
+          <p className='text-xs font-bold uppercase tracking-wide text-ij-success'>Check-list veille d’examen OPJ</p>
+          <ul className='mt-3 list-inside list-disc space-y-2 text-sm text-ij-text'>
             <li>Relire une articulation complète (Alpha ou Bravo) en 20 minutes chrono.</li>
             <li>Refaire une grille de rapport sur papier sans supports.</li>
             <li>Vérifier les mentions obligatoires GAV / avis sur un sujet tiré au hasard.</li>
@@ -244,28 +244,28 @@ export function Epreuve2Sections() {
 
       <motion.section id='navigation' className='scroll-mt-28 space-y-6' {...sectionMotion}>
         <div>
-          <p className='text-xs font-semibold uppercase tracking-wide text-blue-400'>Suite</p>
-          <h2 className='font-sans text-2xl font-bold text-white'>Continuer la préparation</h2>
-          <p className='mt-2 text-sm text-gray-500'>Autres épreuves de l’examen OPJ</p>
+          <p className='text-xs font-semibold uppercase tracking-wide text-ij-accent'>Suite</p>
+          <h2 className='font-sans text-2xl font-bold text-ij-text'>Continuer la préparation</h2>
+          <p className='mt-2 text-sm text-ij-text-muted'>Autres épreuves de l’examen OPJ</p>
         </div>
         <div className='grid gap-4 sm:grid-cols-2'>
           <Link
             href='/epreuves/epreuve-1'
-            className='group rounded-2xl border-2 border-red-500/35 bg-white/[0.02] p-6 transition-colors hover:border-red-500/55 hover:bg-red-500/[0.06]'
+            className='group rounded-2xl border-2 border-ij-danger/35 bg-ij-surface p-6 transition-colors hover:border-ij-danger/55 hover:bg-ij-danger/[0.06]'
           >
-            <p className='font-sans text-lg font-semibold text-red-300 group-hover:text-red-200'>
+            <p className='font-sans text-lg font-semibold text-ij-danger group-hover:text-ij-danger'>
               Épreuve 1 — DPG / DPS
             </p>
-            <p className='mt-2 text-sm text-gray-500 group-hover:text-gray-400'>Droit pénal général et spécial</p>
+            <p className='mt-2 text-sm text-ij-text-muted group-hover:text-ij-text-muted'>Droit pénal général et spécial</p>
           </Link>
           <Link
             href='/epreuves/epreuve-3'
-            className='group rounded-2xl border-2 border-emerald-500/35 bg-white/[0.02] p-6 transition-colors hover:border-emerald-500/55 hover:bg-emerald-500/[0.06]'
+            className='group rounded-2xl border-2 border-ij-success/35 bg-ij-surface p-6 transition-colors hover:border-ij-success/55 hover:bg-ij-success/[0.06]'
           >
-            <p className='font-sans text-lg font-semibold text-emerald-300 group-hover:text-emerald-200'>
+            <p className='font-sans text-lg font-semibold text-ij-success group-hover:text-ij-success'>
               Épreuve 3 — Oral (CR Parquet)
             </p>
-            <p className='mt-2 text-sm text-gray-500 group-hover:text-gray-400'>Compte rendu téléphonique</p>
+            <p className='mt-2 text-sm text-ij-text-muted group-hover:text-ij-text-muted'>Compte rendu téléphonique</p>
           </Link>
         </div>
       </motion.section>

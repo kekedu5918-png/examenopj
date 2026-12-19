@@ -43,12 +43,12 @@ export function StatCard({ icon: Icon, value, label, color, className }: StatCar
     <div ref={ref}>
       <GlassCard hover className={cn('flex flex-col gap-3', className)} padding='p-6'>
         <div className='flex items-center gap-3'>
-          <div className={cn('rounded-xl bg-white/[0.06] p-2.5', color)}>
+          <div className={cn('rounded-md border border-ij-border bg-ij-surface-2 p-2.5', color)}>
             <Icon className='h-6 w-6' strokeWidth={1.75} />
           </div>
-          <span className='font-display text-3xl font-bold tabular-nums text-white'>{display}</span>
+          <span className='font-ij-display text-3xl font-semibold tabular-nums text-ij-text'>{display}</span>
         </div>
-        <p className='text-sm text-gray-400'>{label}</p>
+        <p className='text-sm text-ij-text-muted'>{label}</p>
       </GlassCard>
     </div>
   );

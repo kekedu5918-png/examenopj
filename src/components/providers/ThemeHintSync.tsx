@@ -35,13 +35,9 @@ export function ThemeHintSync() {
         return;
       }
 
-      if (!LIGHT_MODE_ENABLED) {
-        setTheme('dark');
-        return;
-      }
-
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setTheme(prefersDark ? 'dark' : 'light');
+      // Light-only : on ignore prefers-color-scheme, rendu papier systématique.
+      void LIGHT_MODE_ENABLED;
+      setTheme('light');
     })();
 
     return () => {

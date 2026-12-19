@@ -44,10 +44,10 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.auth} pad='compact' innerClassName='flex min-h-[70vh] items-center justify-center'>
     <main className='w-full max-w-md'>
-      <div className='w-full space-y-4 rounded-3xl border border-ds-border bg-ds-bg-secondary/95 p-6 shadow-xl shadow-black/10 backdrop-blur-sm dark:border-slate-800/90 dark:bg-navy-950/95 dark:shadow-black/25'>
+      <div className='w-full space-y-4 rounded-xl border border-ij-border bg-ij-surface p-6 shadow-ij-card'>
         <h1 className='text-2xl font-bold text-ds-text-primary'>Connexion</h1>
         {banner ? (
-          <p className='rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200'>
+          <p className='rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'>
             {banner}{' '}
             {searchParams.error !== 'auth_callback' ? (
               <>
@@ -61,9 +61,9 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
         ) : null}
         <OAuthSection />
         <LoginForm nextPath={nextPath} />
-        <p className='text-center text-sm text-slate-300'>
+        <p className='text-center text-sm text-ij-text'>
           Pas encore de compte ?{' '}
-          <Link href='/inscription' className='text-amber-200 underline underline-offset-2'>
+          <Link href='/inscription' className='text-ij-warning underline underline-offset-2'>
             S&apos;inscrire gratuitement
           </Link>
         </p>

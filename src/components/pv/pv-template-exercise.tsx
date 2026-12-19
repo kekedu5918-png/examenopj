@@ -21,7 +21,7 @@ type Props = {
 };
 
 const ZONE_BASE =
-  'rounded-sm border-b-2 border-dashed border-amber-400/55 bg-amber-500/[0.08] text-amber-50 caret-emerald-300 placeholder:text-amber-200/35 focus:border-emerald-400/80 focus:bg-emerald-500/10 focus:outline-none';
+  'rounded-sm border-b-2 border-dashed border-ij-warning/55 bg-ij-warning/[0.08] text-ij-warning caret-ij-success placeholder:text-ij-text-subtle focus:border-ij-success/80 focus:bg-ij-success/10 focus:outline-none';
 
 function SegmentEditor({
   segments,
@@ -39,7 +39,7 @@ function SegmentEditor({
   keyPrefix: string;
 }) {
   return (
-    <div className='font-mono text-[11px] leading-relaxed text-gray-200 print:text-[10px] print:text-black'>
+    <div className='font-mono text-[11px] leading-relaxed text-ij-text print:text-[10px] print:text-ij-text'>
       {segments.map((seg, i) => {
         if (seg.type === 'text') {
           return (
@@ -175,9 +175,9 @@ export function PVTemplateExercise({ config }: Props) {
 
   return (
     <div className='space-y-5'>
-      <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3'>
-        <p className='text-[11px] leading-snug text-slate-500'>
-          <span className='text-slate-400'>Mise en page type ME1</span> — deux colonnes (marge / PV) lorsque le modèle le
+      <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ij-border bg-ij-surface p-3'>
+        <p className='text-[11px] leading-snug text-ij-text-muted'>
+          <span className='text-ij-text-muted'>Mise en page type ME1</span> — deux colonnes (marge / PV) lorsque le modèle le
           prévoit ; saisie dans les zones en pointillés. {config.articles}
           {!hydrated ? ' — Chargement…' : ' — Brouillon local.'}
         </p>
@@ -185,26 +185,26 @@ export function PVTemplateExercise({ config }: Props) {
           <button
             type='button'
             onClick={copyAssembled}
-            className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+            className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
           >
             Copier le PV final
           </button>
           <button
             type='button'
             onClick={reset}
-            className='rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-500/20'
+            className='rounded-lg border border-ij-danger/35 bg-ij-danger/10 px-3 py-1.5 text-xs font-medium text-ij-danger hover:bg-ij-danger/20'
           >
             Tout effacer
           </button>
         </div>
       </div>
 
-      <details className='group rounded-xl border border-amber-500/20 bg-amber-500/[0.06] open:bg-amber-500/[0.08]'>
-        <summary className='cursor-pointer list-none px-4 py-3 text-sm font-semibold text-amber-100 [&::-webkit-details-marker]:hidden'>
+      <details className='group rounded-xl border border-ij-warning/20 bg-ij-warning/[0.06] open:bg-ij-warning/[0.08]'>
+        <summary className='cursor-pointer list-none px-4 py-3 text-sm font-semibold text-ij-warning [&::-webkit-details-marker]:hidden'>
           Consignes{' '}
-          <span className='text-xs font-normal text-amber-200/70'>(cliquer pour afficher)</span>
+          <span className='text-xs font-normal text-ij-warning/70'>(cliquer pour afficher)</span>
         </summary>
-        <ul className='border-t border-amber-500/15 px-4 pb-4 pt-2 text-sm text-amber-100/90'>
+        <ul className='border-t border-ij-warning/15 px-4 pb-4 pt-2 text-sm text-ij-warning/90'>
           {config.consignes.map((c) => (
             <li key={c} className='list-inside list-disc'>
               {c}
@@ -214,10 +214,10 @@ export function PVTemplateExercise({ config }: Props) {
       </details>
 
       <div>
-        <h4 className='mb-2 text-[11px] font-bold uppercase tracking-wide text-emerald-400/90'>
+        <h4 className='mb-2 text-[11px] font-bold uppercase tracking-wide text-ij-success/90'>
           Feuille de procès-verbal (rendu proche du PDF ME1)
         </h4>
-        <p className='mb-3 text-[11px] text-slate-500'>
+        <p className='mb-3 text-[11px] text-ij-text-muted'>
           Colonne étroite à gauche (coordonnées, code INSEE, n° marginal), corps à droite. À l’examen, recopier un texte
           continu sans zones colorées.
         </p>
@@ -239,11 +239,11 @@ export function PVTemplateExercise({ config }: Props) {
         </div>
       </div>
 
-      <details className='rounded-xl border border-white/10 bg-white/[0.02]'>
-        <summary className='cursor-pointer px-4 py-3 text-xs font-semibold text-slate-400'>
+      <details className='rounded-xl border border-ij-border bg-ij-surface'>
+        <summary className='cursor-pointer px-4 py-3 text-xs font-semibold text-ij-text-muted'>
           Vue lecture seule (contrôle)
         </summary>
-        <pre className='max-h-[280px] overflow-auto whitespace-pre-wrap border-t border-white/10 p-4 font-mono text-[10px] text-slate-500'>
+        <pre className='max-h-[280px] overflow-auto whitespace-pre-wrap border-t border-ij-border p-4 font-mono text-[10px] text-ij-text-muted'>
           {assembled}
         </pre>
       </details>

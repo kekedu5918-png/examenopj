@@ -18,9 +18,9 @@ export type ArticleRef = {
 };
 
 const CODE_BADGE: Record<ArticleRef['code'], string> = {
-  CPP: 'border-blue-500/40 bg-blue-500/15 text-blue-200',
-  CP: 'border-violet-500/40 bg-violet-500/15 text-violet-200',
-  autre: 'border-white/20 bg-white/[0.08] text-gray-300',
+  CPP: 'border-ij-accent/40 bg-ij-accent-soft text-ij-accent',
+  CP: 'border-ij-accent/40 bg-ij-accent-soft text-ij-accent',
+  autre: 'border-ij-border bg-ij-surface text-ij-text',
 };
 
 type Props = {
@@ -79,7 +79,7 @@ export function ArticleTooltip({ article, children, className }: Props) {
       {open && (
         <div
           className={cn(
-            'absolute bottom-full left-0 z-50 mb-2 w-72 max-w-[90vw] rounded-xl border border-white/15 bg-navy-900 p-4 shadow-2xl shadow-black/40',
+            'absolute bottom-full left-0 z-50 mb-2 w-72 max-w-[90vw] rounded-xl border border-ij-border bg-ij-surface p-4 shadow-2xl shadow-ij-text/10',
             prefersReduced ? '' : 'animate-in fade-in-0 zoom-in-95 duration-150',
           )}
           role='tooltip'
@@ -97,7 +97,7 @@ export function ArticleTooltip({ article, children, className }: Props) {
             <button
               type='button'
               onClick={() => setOpen(false)}
-              className='text-gray-500 transition hover:text-gray-200'
+              className='text-ij-text-muted transition hover:text-ij-text'
               aria-label='Fermer'
             >
               <X className='h-3.5 w-3.5' />
@@ -105,7 +105,7 @@ export function ArticleTooltip({ article, children, className }: Props) {
           </div>
 
           {/* Texte */}
-          <p className='text-sm leading-relaxed text-gray-300'>{article.text}</p>
+          <p className='text-sm leading-relaxed text-ij-text'>{article.text}</p>
 
           {/* Lien Légifrance */}
           {article.legifranceUrl && (
@@ -113,7 +113,7 @@ export function ArticleTooltip({ article, children, className }: Props) {
               href={article.legifranceUrl}
               target='_blank'
               rel='noopener noreferrer'
-              className='mt-3 inline-flex items-center gap-1 text-xs font-medium text-cyan-400 underline-offset-2 hover:underline'
+              className='mt-3 inline-flex items-center gap-1 text-xs font-medium text-ij-accent underline-offset-2 hover:underline'
             >
               Consulter sur Légifrance
               <ExternalLink className='h-3 w-3' />

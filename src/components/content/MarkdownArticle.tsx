@@ -13,7 +13,7 @@ export function MarkdownArticle({ markdown, className }: Props) {
     <article
       className={
         className ??
-        'prose prose-invert max-w-none prose-headings:font-sans prose-a:text-violet-300 prose-strong:text-white prose-li:marker:text-violet-400'
+        'prose  max-w-none prose-headings:font-sans prose-a:text-ij-accent prose-strong:text-ij-text prose-li:marker:text-ij-accent'
       }
     >
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>

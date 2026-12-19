@@ -10,7 +10,7 @@ import {
 } from '@/data/pv-me1-fascicule-extracts';
 
 const preClass =
-  'whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-gray-200 print:text-[10px] print:text-black';
+  'whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-ij-text print:text-[10px] print:text-ij-text';
 
 export function PVMe1FasciculeExtraits() {
   const { toast } = useToast();
@@ -33,11 +33,11 @@ export function PVMe1FasciculeExtraits() {
   return (
     <div
       id='me1-pv-extraits'
-      className='mt-10 scroll-mt-24 space-y-10 rounded-xl border border-white/10 bg-white/[0.02] p-5 md:p-6'
+      className='mt-10 scroll-mt-24 space-y-10 rounded-xl border border-ij-border bg-ij-surface p-5 md:p-6'
     >
       <div>
-        <h3 className='text-xs font-bold uppercase tracking-wide text-amber-400/90'>Extraits verbatim (ME1 — support officiel)</h3>
-        <p className='mt-2 text-xs leading-relaxed text-slate-500'>
+        <h3 className='text-xs font-bold uppercase tracking-wide text-ij-warning/90'>Extraits verbatim (ME1 — support officiel)</h3>
+        <p className='mt-2 text-xs leading-relaxed text-ij-text-muted'>
           Textes structurants issus du support « La procédure pénale policière » (session examen juin 2026, version référencée au
           01/12/2025 dans le document diffuseur). Usage pédagogique : ne substitue pas au PDF complet ni à Légifrance.
         </p>
@@ -45,32 +45,32 @@ export function PVMe1FasciculeExtraits() {
 
       <div>
         <div className='mb-2 flex flex-wrap items-center justify-between gap-2'>
-          <h4 className='text-xs font-semibold text-slate-300'>Enquête de voisinage — corps type</h4>
+          <h4 className='text-xs font-semibold text-ij-text'>Enquête de voisinage — corps type</h4>
           <button
             type='button'
             onClick={() => copyText('Enquête voisinage', PV_ME1_VERBATIM_ENQUETE_VOISINAGE)}
-            className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 print:hidden'
+            className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2 print:hidden'
           >
             Copier
           </button>
         </div>
-        <pre className={`overflow-x-auto border border-gray-600 bg-[#0a0f16] p-4 ${preClass} print:border-black print:bg-white`}>
+        <pre className={`overflow-x-auto border border-ij-border bg-ij-surface p-4 ${preClass} print:border-ij-text print:bg-ij-surface`}>
           {PV_ME1_VERBATIM_ENQUETE_VOISINAGE}
         </pre>
       </div>
 
       <div className='grid gap-6 md:grid-cols-2'>
-        <div className='rounded-lg border border-white/10 bg-white/[0.03] p-4'>
-          <h4 className='text-xs font-semibold text-slate-300'>Articulation — audition de témoin</h4>
-          <ol className='mt-3 list-decimal space-y-1.5 pl-5 text-xs text-slate-400'>
+        <div className='rounded-lg border border-ij-border bg-ij-surface p-4'>
+          <h4 className='text-xs font-semibold text-ij-text'>Articulation — audition de témoin</h4>
+          <ol className='mt-3 list-decimal space-y-1.5 pl-5 text-xs text-ij-text-muted'>
             {PV_ME1_ARTICULATION_AUDITION_TEMOIN.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>
         </div>
-        <div className='rounded-lg border border-white/10 bg-white/[0.03] p-4'>
-          <h4 className='text-xs font-semibold text-slate-300'>Articulation — interpellation (12 points)</h4>
-          <ol className='mt-3 list-decimal space-y-1.5 pl-5 text-xs text-slate-400'>
+        <div className='rounded-lg border border-ij-border bg-ij-surface p-4'>
+          <h4 className='text-xs font-semibold text-ij-text'>Articulation — interpellation (12 points)</h4>
+          <ol className='mt-3 list-decimal space-y-1.5 pl-5 text-xs text-ij-text-muted'>
             {PV_ME1_ARTICULATION_INTERPELLATION.map((line) => (
               <li key={line}>{line}</li>
             ))}

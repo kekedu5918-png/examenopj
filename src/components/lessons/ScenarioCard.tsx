@@ -24,7 +24,7 @@ function DifficultyStars({ level }: { level: ScenarioDifficulty }) {
           key={n}
           className={cn(
             'h-3.5 w-3.5',
-            n <= level ? 'fill-amber-400 text-amber-500' : 'text-ds-border',
+            n <= level ? 'fill-ij-warning text-ij-warning' : 'text-ds-border',
           )}
           aria-hidden
         />
@@ -50,16 +50,16 @@ export function ScenarioCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       className={cn(
-        'overflow-hidden rounded-xl border border-amber-500/25 bg-amber-500/[0.08] shadow-sm dark:bg-amber-500/[0.1]',
+        'overflow-hidden rounded-xl border border-ij-warning/25 bg-ij-warning/[0.08] shadow-sm ',
         className,
       )}
     >
-      <header className='flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 px-4 py-3'>
+      <header className='flex flex-wrap items-center justify-between gap-2 border-b border-ij-warning/20 px-4 py-3'>
         <div className='flex items-center gap-2'>
           <span className='text-lg' aria-hidden>
             🚨
           </span>
-          <span className='text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200'>
+          <span className='text-xs font-bold uppercase tracking-wider text-ij-warning '>
             Cas pratique
           </span>
         </div>
@@ -88,7 +88,7 @@ export function ScenarioCard({
           }}
           aria-expanded={open}
           aria-controls={contentId}
-          className='flex w-full items-center justify-between gap-2 rounded-lg border border-ds-border bg-ds-bg-primary/60 px-3 py-2 text-left text-sm font-medium text-ds-accent transition-colors hover:bg-ds-bg-elevated dark:bg-ds-bg-secondary/40'
+          className='flex w-full items-center justify-between gap-2 rounded-lg border border-ds-border bg-ds-bg-primary/60 px-3 py-2 text-left text-sm font-medium text-ds-accent transition-colors hover:bg-ds-bg-elevated '
         >
           {open ? 'Masquer la correction' : 'Voir la correction'}
           <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -115,14 +115,14 @@ export function ScenarioCard({
                   <button
                     type='button'
                     onClick={() => setSelfCheck('correct')}
-                    className='flex-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-500/25 dark:text-emerald-200'
+                    className='flex-1 rounded-lg border border-ij-success/40 bg-ij-success/15 px-3 py-2 text-xs font-semibold text-ij-success transition-colors hover:bg-ij-success/25 '
                   >
                     J’avais bon ✓
                   </button>
                   <button
                     type='button'
                     onClick={() => setSelfCheck('wrong')}
-                    className='flex-1 rounded-lg border border-red-500/40 bg-red-500/15 px-3 py-2 text-xs font-semibold text-red-800 transition-colors hover:bg-red-500/25 dark:text-red-200'
+                    className='flex-1 rounded-lg border border-ij-danger/40 bg-ij-danger/15 px-3 py-2 text-xs font-semibold text-ij-danger transition-colors hover:bg-ij-danger/25 '
                   >
                     J’avais faux ✗
                   </button>

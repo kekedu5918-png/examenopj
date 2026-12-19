@@ -20,7 +20,7 @@ export default function DesignSystemPage() {
         Préférer <code className='rounded bg-ds-bg-secondary px-1'>bg-ds-bg-primary</code>,{' '}
         <code className='rounded bg-ds-bg-secondary px-1'>text-ds-text-primary</code>,{' '}
         <code className='rounded bg-ds-bg-secondary px-1'>border-ds-border</code> plutôt que des couleurs figées (
-        <code className='rounded bg-ds-bg-secondary px-1'>bg-navy-*</code>, <code className='rounded bg-ds-bg-secondary px-1'>bg-slate-950</code>
+        <code className='rounded bg-ds-bg-secondary px-1'>bg-navy-*</code>, <code className='rounded bg-ds-bg-secondary px-1'>bg-ij-surface</code>
         ) hors variante <code className='rounded bg-ds-bg-secondary px-1'>dark:</code> documentée.
       </p>
       <div className='grid gap-4 sm:grid-cols-2'>
@@ -63,7 +63,7 @@ export default function DesignSystemPage() {
       <div className='grid gap-4 md:grid-cols-2'>
         <button
           type='button'
-          className='rounded-xl border border-ds-border bg-ds-bg-secondary p-4 text-left text-sm text-ds-text-primary outline-none ring-offset-2 transition hover:bg-ds-bg-elevated focus-visible:ring-2 focus-visible:ring-cyan-500'
+          className='rounded-xl border border-ds-border bg-ds-bg-secondary p-4 text-left text-sm text-ds-text-primary outline-none ring-offset-2 transition hover:bg-ds-bg-elevated focus-visible:ring-2 focus-visible:ring-ij-accent'
         >
           Carte interactive — tabulation puis focus visible (anneau cyan).
         </button>
@@ -74,10 +74,10 @@ export default function DesignSystemPage() {
 
       <h2 className='mb-4 mt-10 font-sans text-lg font-semibold text-ds-text-primary'>Messages</h2>
       <div className='space-y-3'>
-        <p role='alert' className='rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-2 text-sm text-red-800 dark:text-red-200'>
+        <p role='alert' className='rounded-lg border border-ij-danger/35 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger '>
           Erreur : champ invalide ou action refusée.
         </p>
-        <p className='rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-200'>
+        <p className='rounded-lg border border-ij-success/30 bg-ij-success/10 px-3 py-2 text-sm text-ij-success '>
           Succès : enregistrement effectué.
         </p>
       </div>

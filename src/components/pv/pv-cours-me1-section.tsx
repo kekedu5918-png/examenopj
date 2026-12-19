@@ -13,7 +13,7 @@ import { PVMe1VerbatimPlainte } from './pv-me1-verbatim-plainte';
 import { PVRedactionPlainteExercise } from './pv-redaction-plainte-exercise';
 
 const tabClass =
-  'rounded-lg px-3 py-2 text-xs data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=inactive]:text-slate-400 sm:text-sm';
+  'rounded-lg px-3 py-2 text-xs data-[state=active]:bg-ij-success data-[state=active]:text-ij-text data-[state=inactive]:text-ij-text-muted sm:text-sm';
 
 export function PVCoursMe1Section() {
   const [examMode, setExamMode] = useState(false);
@@ -25,27 +25,27 @@ export function PVCoursMe1Section() {
 
   return (
     <div id='me1-pv' className='mt-14 scroll-mt-24'>
-      <h2 className='font-display text-xl font-bold text-white sm:text-2xl'>
+      <h2 className='font-display text-xl font-bold text-ij-text sm:text-2xl'>
         Support ME1 — procès-verbaux (épreuve 2)
       </h2>
-      <p className='mt-2 max-w-3xl text-sm text-slate-400'>
-        Modèle officiel « La procédure pénale policière » : <strong className='text-slate-200'>deux colonnes</strong> (marge / bloc principal),
-        <strong className='text-slate-200'> N° / AFFAIRE / OBJET</strong>. Par défaut :{' '}
-        <strong className='text-slate-200'>PV blanc</strong> (entête et marge type ME1, corps libre — pour tout type de rédaction). Les exemples
+      <p className='mt-2 max-w-3xl text-sm text-ij-text-muted'>
+        Modèle officiel « La procédure pénale policière » : <strong className='text-ij-text'>deux colonnes</strong> (marge / bloc principal),
+        <strong className='text-ij-text'> N° / AFFAIRE / OBJET</strong>. Par défaut :{' '}
+        <strong className='text-ij-text'>PV blanc</strong> (entête et marge type ME1, corps libre — pour tout type de rédaction). Les exemples
         verbatim et plainte Ex. 4 / 5 restent en onglets ; les squelettes GAV / voisinage sont regroupés en bloc optionnel plus bas.
       </p>
 
       <PVExamModeBar onActiveChange={setExamMode} />
 
       {examMode ? (
-        <p className='mb-4 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-100/95'>
-          <strong className='text-rose-50'>Mode examen actif</strong> — les modèles « aide » sont atténués ; concentrez-vous sur le{' '}
+        <p className='mb-4 rounded-lg border border-ij-danger/20 bg-ij-danger/10 px-3 py-2 text-xs text-ij-danger/95'>
+          <strong className='text-ij-danger'>Mode examen actif</strong> — les modèles « aide » sont atténués ; concentrez-vous sur le{' '}
           <strong>PV blanc</strong> (et, au besoin, le corrigé type plainte).
         </p>
       ) : null}
 
       <Tabs value={me1Tab} onValueChange={setMe1Tab} className='mt-6 w-full'>
-        <TabsList className='mb-6 flex h-auto min-h-0 w-full flex-wrap justify-start gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1.5'>
+        <TabsList className='mb-6 flex h-auto min-h-0 w-full flex-wrap justify-start gap-1 rounded-xl border border-ij-border bg-ij-surface p-1.5'>
           <TabsTrigger value='blanc' className={tabClass}>
             PV blanc (entraînement)
           </TabsTrigger>

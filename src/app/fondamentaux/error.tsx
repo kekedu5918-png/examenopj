@@ -18,7 +18,7 @@ export default function FondamentauxError({
 
   return (
     <ErrorFallbackLayout>
-      <p className='text-sm font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400'>
+      <p className='text-sm font-semibold uppercase tracking-wide text-ij-warning '>
         Erreur de chargement
       </p>
       <h2 className='mt-3 font-ij-sans text-xl font-bold text-ij-text'>Impossible de charger cette fiche</h2>

@@ -21,7 +21,7 @@ export default function BadgesPage() {
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.dashboard} pad='default'>
       <SectionTitle
         badge='GAMIFICATION'
-        badgeClassName='bg-amber-500/15 text-amber-200'
+        badgeClassName='bg-ij-warning/15 text-ij-warning'
         title='Mes badges'
         subtitle="Chaque session, chaque jour, chaque sans-faute compte. Visualisez les badges déjà débloqués et les prochains à atteindre."
         size='display'

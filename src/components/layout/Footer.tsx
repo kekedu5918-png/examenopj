@@ -8,50 +8,28 @@ const colLink =
 
 export function Footer() {
   return (
-    <footer data-site-footer className='relative mt-auto overflow-hidden border-t border-ij-border'>
-      <div
-        className='pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ij-accent/35 to-transparent'
-        aria-hidden
-      />
-      {/* Background */}
-      <div className='absolute inset-0 bg-ij-surface/90 dark:bg-gradient-to-b dark:from-transparent dark:via-ij-surface/90 dark:to-ij-bg' />
-      <div
-        className='pointer-events-none absolute bottom-0 left-1/2 h-56 w-[min(600px,90vw)] -translate-x-1/2 bg-ij-primary/18 opacity-70 blur-[90px] dark:bg-ij-primary/25 dark:opacity-50'
-        aria-hidden
-      />
-      <div
-        className='pointer-events-none absolute bottom-8 right-[15%] h-40 w-40 rounded-full bg-ij-accent/14 opacity-60 blur-[70px] dark:bg-ij-accent/20'
-        aria-hidden
-      />
+    <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface'>
 
-      <div className='relative mx-auto max-w-6xl px-4 py-14 md:py-16'>
+      <div className='relative mx-auto max-w-6xl px-4 pb-28 pt-10 sm:px-6 md:py-12'>
         {/* Top section */}
-        <div className='mb-12 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end'>
+        <div className='mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end'>
           <div>
             <div className='mb-3'>
               <BrandWordmark href='/' size='footer' />
             </div>
             <p className='max-w-xs text-sm leading-relaxed text-ij-text-muted'>
-              Préparation complète à l&apos;examen OPJ session 2026.
+              Préparation complète à l&apos;examen OPJ session 2027.
               <br />
               Site indépendant · Non affilié à l&apos;administration.
             </p>
           </div>
 
-          {/* Live status */}
-          <div className='flex items-center gap-2 rounded-full border border-ij-success/25 bg-ij-success/10 px-4 py-2 text-xs font-semibold text-ij-success'>
-            <span className='relative flex h-2 w-2'>
-              <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-ij-success opacity-60' />
-              <span className='relative inline-flex h-2 w-2 rounded-full bg-ij-success' />
-            </span>
-            Contenu mis à jour — Juin 2026
-          </div>
         </div>
 
         {/* Links grid */}
-        <div className='grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8'>
+        <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-4'>
           <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-widest text-ij-text'>Apprendre</p>
+            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Apprendre</p>
             <ul className='space-y-2.5'>
               {[
                 { href: '/fondamentaux', label: 'Fondamentaux' },
@@ -68,7 +46,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-widest text-ij-text'>
+            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>
               S&apos;entraîner
             </p>
             <ul className='space-y-2.5'>
@@ -88,7 +66,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-widest text-ij-text'>Premium</p>
+            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Premium</p>
             <ul className='space-y-2.5'>
               {[
                 { href: '/pricing', label: 'Tarifs & abonnements' },
@@ -104,7 +82,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-widest text-ij-text'>Informations</p>
+            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Informations</p>
             <ul className='space-y-2.5'>
               {[
                 { href: '/a-propos', label: 'À propos' },
@@ -123,7 +101,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className='mt-12 flex flex-col items-center justify-between gap-3 border-t border-ij-border pt-8 md:flex-row'>
+        <div className='mt-8 flex flex-col items-center justify-between gap-3 border-t border-ij-border pt-6 md:flex-row'>
           <p className='text-xs text-ij-text-muted' suppressHydrationWarning>
             © {new Date().getFullYear()} ExamenOPJ.fr · Tous droits réservés
           </p>

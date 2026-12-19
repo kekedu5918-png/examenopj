@@ -9,7 +9,7 @@ import { PVCard, PVCartoucheFromDef, PVDivider, PVLine, PVNote } from './pv-card
 
 function AccBlock({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <AccordionItem value={id} className='border-white/10 px-1'>
+    <AccordionItem value={id} className='border-ij-border px-1'>
       <AccordionTrigger className='text-left text-sm hover:no-underline md:text-base'>{title}</AccordionTrigger>
       <AccordionContent>{children}</AccordionContent>
     </AccordionItem>
@@ -239,7 +239,7 @@ export function PanelConstatationsTransport() {
             />
           </div>
           <PVDivider />
-          <p className='text-sm font-bold text-white'>Obligatoire → 2 exports (date) à (lieu)</p>
+          <p className='text-sm font-bold text-ij-text'>Obligatoire → 2 exports (date) à (lieu)</p>
         </PVCard>
       </AccBlock>
 
@@ -382,14 +382,14 @@ export function PanelAuditionsConfrontations() {
             <PVLine m='Déclarations respectives.' />
           </div>
           <PVDivider />
-          <div className='space-y-2 text-sm text-gray-300'>
+          <div className='space-y-2 text-sm text-ij-text'>
             <p>
-              <span className='font-bold text-white'>1 — </span>
+              <span className='font-bold text-ij-text'>1 — </span>
               Si assistance avocat lors de l&apos;audition ou de la confrontation du MEC : PV séparé pour avis
               avocat.
             </p>
             <p>
-              <span className='font-bold text-white'>2 — </span>
+              <span className='font-bold text-ij-text'>2 — </span>
               Lors de la plainte ou de l&apos;audition de la victime, si à ce stade de l&apos;enquête une
               identification est prévue, mentionner l&apos;invitation au droit à assistance avocat pour
               confrontation / séance d&apos;identification.

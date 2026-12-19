@@ -42,12 +42,12 @@ const SOMMAIRE = [
 export function AlphaPvFormalismFiche() {
   return (
     <div className='space-y-5 text-left'>
-      <div className='rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-950/35 via-navy-950/40 to-transparent px-4 py-3 md:px-5'>
-        <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300/90'>Procédure pénale · Synthèse</p>
-        <p className='mt-1 font-display text-lg font-bold text-white md:text-xl'>
+      <div className='rounded-2xl border border-ij-success/25 bg-gradient-to-r from-ij-success/15 via-ij-surface-2/40 to-transparent px-4 py-3 md:px-5'>
+        <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-ij-success/90'>Procédure pénale · Synthèse</p>
+        <p className='mt-1 font-display text-lg font-bold text-ij-text md:text-xl'>
           Formalisme & valeur probante des procès-verbaux
         </p>
-        <p className='mt-2 text-xs leading-relaxed text-slate-400'>
+        <p className='mt-2 text-xs leading-relaxed text-ij-text-muted'>
           Contenu aligné sur ton cours : repères en bulles, schémas de procédure, tableaux et pièges d’examen — pour
           réviser vite sans perdre la précision.
         </p>
@@ -64,17 +64,17 @@ export function AlphaPvFormalismFiche() {
 
       <nav
         aria-label='Sommaire de la fiche'
-        className='rounded-2xl border border-white/[0.08] bg-black/35 p-4 md:p-5'
+        className='rounded-2xl border border-ij-border bg-ij-text/35 p-4 md:p-5'
       >
-        <p className='text-[11px] font-bold uppercase tracking-wider text-slate-500'>Sommaire interactif</p>
+        <p className='text-[11px] font-bold uppercase tracking-wider text-ij-text-muted'>Sommaire interactif</p>
         <ul className='mt-3 grid gap-2 sm:grid-cols-2'>
           {SOMMAIRE.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className='group flex items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-xs text-slate-400 transition hover:border-emerald-500/25 hover:bg-emerald-950/20 hover:text-emerald-100/95'
+                className='group flex items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-xs text-ij-text-muted transition hover:border-ij-success/25 hover:bg-ij-success/20 hover:text-ij-success/95'
               >
-                <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500/50 group-hover:bg-emerald-400' aria-hidden />
+                <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-ij-success/50 group-hover:bg-ij-success' aria-hidden />
                 {item.label}
               </a>
             </li>
@@ -84,7 +84,7 @@ export function AlphaPvFormalismFiche() {
 
       <FormationTip>
         <p>
-          <strong className='text-white'>Méthode :</strong> lisez chaque bloc « Piège examen » comme une question
+          <strong className='text-ij-text'>Méthode :</strong> lisez chaque bloc « Piège examen » comme une question
           piège potentielle à l’écrit ; les tableaux servent de grille de relecture pour vos PV et dossiers.
         </p>
       </FormationTip>
@@ -95,8 +95,8 @@ export function AlphaPvFormalismFiche() {
         <FormationP>
           Le procès-verbal est l&apos;écrit rédigé et signé par un OPJ, un APJ ou un assistant d&apos;enquête, relatant au
           fur et à mesure les diligences (constatations, auditions, perquisitions…). Deux axes : la{' '}
-          <strong className='text-slate-100'>compétence</strong> (qualification judiciaire + territoriale du rédacteur)
-          et le <strong className='text-slate-100'>cadre juridique</strong> de l&apos;enquête.
+          <strong className='text-ij-text'>compétence</strong> (qualification judiciaire + territoriale du rédacteur)
+          et le <strong className='text-ij-text'>cadre juridique</strong> de l&apos;enquête.
         </FormationP>
 
         <FormationH4>Les trois catégories de valeur probante</FormationH4>
@@ -690,7 +690,7 @@ export function AlphaPvFormalismFiche() {
         </FormationExamTrap>
       </FormationChapter>
 
-      <div className='rounded-2xl border border-white/[0.08] bg-gradient-to-br from-slate-900/80 to-black/40 p-5'>
+      <div className='rounded-2xl border border-ij-border bg-gradient-to-br from-ij-surface-2/80 to-ij-text/40 p-5'>
         <FormationH3 className='!mt-0'>Tableau de pilotage — 12 chapitres</FormationH3>
         <FormationTable
           caption='Couverture synthétique'
@@ -713,12 +713,12 @@ export function AlphaPvFormalismFiche() {
         <div className='mt-4'>
           <FormationTip>
             <p>
-              <strong className='text-white'>Pour aller plus loin sur examenopj.fr :</strong> transformez chaque « Piège
+              <strong className='text-ij-text'>Pour aller plus loin sur examenopj.fr :</strong> transformez chaque « Piège
               examen » en fiche flash ou question à brouillon — c&apos;est là que le barème sépare souvent les copies.
             </p>
           </FormationTip>
         </div>
-        <p className='mt-4 text-center text-[11px] leading-relaxed text-slate-500'>
+        <p className='mt-4 text-center text-[11px] leading-relaxed text-ij-text-muted'>
           Référence de travail : articles CPP cités d&apos;après le document centre (version indiquée par votre
           formation — à croiser avec le texte en vigueur au jour de l&apos;examen).
         </p>

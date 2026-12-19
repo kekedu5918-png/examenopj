@@ -4,8 +4,8 @@
   "description": "Fiches, quiz et enquêtes types pour réussir l'examen OPJ. Utilisable hors ligne.",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#0F1117",
-  "theme_color": "#0F1117",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
   "orientation": "portrait-primary",
   "lang": "fr",
   "icons": [

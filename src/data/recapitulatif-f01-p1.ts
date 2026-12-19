@@ -4,7 +4,7 @@ export const recapSectionF01P1 = {
   fascicule: 'F01',
   fasciculePart: 'Partie 1',
   groupTitle: 'F01 — Atteintes aux personnes (partie 1)',
-  headerClass: 'bg-rose-950/80 text-rose-100',
+  headerClass: 'bg-ij-danger/10 text-ij-danger',
   rows: [
     {
       infraction: '**Le meurtre**',
@@ -275,6 +275,7 @@ export const recapSectionF01P1 = {
         '**CONDUCTEUR VTM** / **ITT > 3 MOIS** / **MÊMES COMPORTEMENTS DANGEREUX QUE L\'HOMICIDE ROUTIER** / **CAUSALITÉ**',
       moral: '**ABSENCE D\'INTENTION DE BLESSER** / **FAUTE QUALIFIÉE + CIRCONSTANCE AGGRAVANTE ROUTIÈRE**',
       priorite: 'freq',
+      alsoInFascicules: ['F03'],
     },
     {
       infraction: '**Les blessures routières — ITT ≤ 3 mois**',
@@ -282,6 +283,7 @@ export const recapSectionF01P1 = {
       materiel:
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE** / **CONDUCTEUR DE VTM (ITT ≤ 3 MOIS)**',
       moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
+      alsoInFascicules: ['F03'],
     },
     {
       infraction:
@@ -291,6 +293,7 @@ export const recapSectionF01P1 = {
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE**',
       moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
       priorite: 'freq',
+      alsoInFascicules: ['F03'],
     },
     {
       infraction: '**Le viol commis par un majeur sur un mineur de 15 ans**',

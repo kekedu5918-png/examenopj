@@ -49,14 +49,14 @@ export default async function FreemiumDashboardPage() {
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.dashboard ?? 'blue'} pad='default'>
       <AccountDashboardSection spacing='relaxed'>
         <header className='space-y-2'>
-          <div className='inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-300'>
+          <div className='inline-flex items-center gap-2 rounded-full border border-ij-accent/40 bg-ij-accent-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ij-accent'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Espace gratuit
           </div>
-          <h1 className='text-3xl font-bold text-ds-text-primary dark:text-slate-50'>
+          <h1 className='text-3xl font-bold text-ds-text-primary '>
             {userName ? `Bonjour ${userName},` : 'Bonjour,'} continuons votre préparation
           </h1>
-          <p className='max-w-3xl text-ds-text-muted dark:text-slate-300'>
+          <p className='max-w-3xl text-ds-text-muted '>
             Vous avez accès gratuitement aux fondamentaux, à un quiz quotidien et aux flashcards.
             Passez Premium pour débloquer les enquêtes, l&apos;articulation des PV, le rapport de
             synthèse et les épreuves blanches.
@@ -82,7 +82,7 @@ export default async function FreemiumDashboardPage() {
         </div>
 
         <div className='space-y-3'>
-          <h2 className='text-lg font-semibold text-ds-text-primary dark:text-slate-100'>
+          <h2 className='text-lg font-semibold text-ds-text-primary '>
             Accès libre — démarrez tout de suite
           </h2>
           <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
@@ -93,7 +93,7 @@ export default async function FreemiumDashboardPage() {
         </div>
 
         <div className='space-y-3'>
-          <h2 className='text-lg font-semibold text-ds-text-primary dark:text-slate-100'>
+          <h2 className='text-lg font-semibold text-ds-text-primary '>
             Premium — pour aller au bout de la préparation
           </h2>
           <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
@@ -103,7 +103,7 @@ export default async function FreemiumDashboardPage() {
           </div>
           <Button
             asChild
-            className='bg-gradient-to-r from-blue-600 to-violet-600 font-semibold text-white hover:opacity-90'
+            className='bg-gradient-to-r from-ij-accent to-ij-accent font-semibold text-ij-bg hover:opacity-90'
           >
             <Link href='/pricing' className='inline-flex items-center gap-2'>
               <Trophy className='h-4 w-4' aria-hidden />
@@ -119,13 +119,13 @@ export default async function FreemiumDashboardPage() {
 
 function FreemiumStat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className='flex items-center gap-3 rounded-lg border border-ds-border bg-ds-bg-elevated p-3 dark:border-slate-800 dark:bg-slate-900/70'>
-      <div className='flex h-9 w-9 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300'>
+    <div className='flex items-center gap-3 rounded-lg border border-ds-border bg-ds-bg-elevated p-3'>
+      <div className='flex h-9 w-9 items-center justify-center rounded-md bg-ij-accent-soft text-ij-accent'>
         {icon}
       </div>
       <div className='min-w-0 flex-1'>
         <p className='text-xs font-medium uppercase tracking-wider text-ds-text-muted'>{label}</p>
-        <p className='text-base font-bold text-ds-text-primary dark:text-slate-50'>{value}</p>
+        <p className='text-base font-bold text-ds-text-primary '>{value}</p>
       </div>
     </div>
   );
@@ -153,7 +153,7 @@ const FREE_LINKS = [
   {
     href: '/infractions',
     title: 'Référentiel infractions',
-    description: '55 infractions à maîtriser — éléments légal, matériel, moral.',
+    description: '165 infractions au référentiel — éléments légal, matériel, moral.',
     Icon: FileSearch,
   },
   {
@@ -184,15 +184,15 @@ function FreemiumCard({
   return (
     <Link
       href={href}
-      className='group relative flex h-full flex-col gap-2 rounded-lg border border-ds-border bg-ds-bg-elevated p-4 transition-colors hover:border-blue-400/60 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/5'
+      className='group relative flex h-full flex-col gap-2 rounded-lg border border-ds-border bg-ds-bg-elevated p-4 transition-colors hover:border-ij-accent/60 hover:bg-ij-accent-soft'
     >
-      <div className='flex items-center gap-2 text-blue-600 dark:text-blue-400'>
+      <div className='flex items-center gap-2 text-ij-accent '>
         <Icon className='h-4 w-4' />
-        <p className='text-sm font-semibold text-ds-text-primary group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-300'>
+        <p className='text-sm font-semibold text-ds-text-primary group-hover:text-ij-accent'>
           {title}
         </p>
       </div>
-      <p className='text-xs leading-relaxed text-ds-text-muted dark:text-slate-400'>{description}</p>
+      <p className='text-xs leading-relaxed text-ds-text-muted '>{description}</p>
       <ArrowRight
         className='absolute right-3 top-3 h-4 w-4 text-ds-text-muted opacity-0 transition-opacity group-hover:opacity-100'
         aria-hidden
@@ -204,11 +204,11 @@ function FreemiumCard({
 const PREMIUM_LINKS = [
   {
     label: 'Enquêtes pédagogiques',
-    description: '10 scénarios complets (Alpha → Patrimoniale) avec articulation guidée.',
+    description: '2 enquêtes complètes et 8 fiches thématiques, avec articulation guidée.',
   },
   {
     label: 'Rédaction de PV',
-    description: '7 sujets ME1 corrigés + atelier guidé avec gabarit officiel.',
+    description: '6 sujets de rédaction de PV avec correction + atelier guidé.',
   },
   {
     label: 'Rapport de synthèse',
@@ -230,12 +230,12 @@ const PREMIUM_LINKS = [
 
 function PremiumTeaser({ label, description }: { label: string; description: string }) {
   return (
-    <div className='flex h-full flex-col gap-2 rounded-lg border border-amber-300/50 bg-amber-50/50 p-4 dark:border-amber-500/30 dark:bg-amber-500/5'>
-      <div className='flex items-center gap-2 text-amber-700 dark:text-amber-300'>
+    <div className='flex h-full flex-col gap-2 rounded-lg border border-ij-warning/50 bg-ij-warning/10 p-4'>
+      <div className='flex items-center gap-2 text-ij-warning '>
         <Lock className='h-4 w-4' />
         <p className='text-sm font-semibold'>{label}</p>
       </div>
-      <p className='text-xs leading-relaxed text-ds-text-muted dark:text-slate-400'>{description}</p>
+      <p className='text-xs leading-relaxed text-ds-text-muted '>{description}</p>
     </div>
   );
 }

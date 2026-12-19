@@ -1,7 +1,7 @@
 {
   "_meta": {
     "template_version": 1,
-    "note": "Montants en centimes EUR alignés sur l'UI (9,90 €/mois, pass session 49 €). À charger dans Stripe CLI ou dashboard de test."
+    "note": "Montants en centimes EUR alignés sur l'UI (9,90 €/mois, pass annuel 49 €). À charger dans Stripe CLI ou dashboard de test."
   },
   "fixtures": [
     {
@@ -37,8 +37,8 @@
       "path": "/v1/products",
       "method": "post",
       "params": {
-        "name": "Premium Jusqu'à l'examen",
-        "description": "Accès premium jusqu'au jour de l'épreuve.",
+        "name": "Premium Pass annuel",
+        "description": "Accès premium 12 mois à partir de l'achat.",
         "metadata": {
           "price_card_variant": "examen",
           "support_level": "email"

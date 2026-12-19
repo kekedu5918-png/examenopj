@@ -48,15 +48,15 @@ function SectionShell({
 }) {
   const border =
     accent === 'emerald'
-      ? 'border-emerald-500/35 bg-gradient-to-br from-emerald-950/50 to-emerald-950/20'
+      ? 'border-ij-success/35 bg-gradient-to-br from-ij-success/50 to-ij-success/20'
       : accent === 'sky'
-        ? 'border-sky-500/35 bg-gradient-to-br from-sky-950/45 to-sky-950/15'
+        ? 'border-ij-accent/35 bg-gradient-to-br from-ij-accent-soft to-ij-accent-soft'
         : 'border-ij-border bg-ij-text/[0.03]';
   const iconBg =
     accent === 'emerald'
-      ? 'bg-emerald-500/15 text-emerald-200'
+      ? 'bg-ij-success/15 text-ij-success'
       : accent === 'sky'
-        ? 'bg-sky-500/15 text-sky-200'
+        ? 'bg-ij-accent-soft text-ij-accent'
         : 'bg-ij-text/10 text-ij-text';
 
   return (
@@ -87,11 +87,11 @@ export function InfractionDetailContent({ item, className }: Props) {
     <div className={cn('space-y-5', className)}>
       <div className='relative overflow-hidden rounded-2xl border border-ij-border bg-gradient-to-br from-ij-surface via-ij-surface-2 to-ij-bg p-5 shadow-ij-inset sm:p-6'>
         <div
-          className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl'
+          className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-ij-warning/10 blur-3xl'
           aria-hidden
         />
         <div className='relative flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-100'>
+          <span className='inline-flex items-center gap-1.5 rounded-full border border-ij-warning/25 bg-ij-warning/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Fiche express
           </span>
@@ -116,31 +116,33 @@ export function InfractionDetailContent({ item, className }: Props) {
         <p className='mt-2 font-ij-sans text-xs font-medium text-ij-text-subtle'>{item.groupTitle}</p>
 
         <div className='mt-4 flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-2 rounded-xl border border-cyan-500/25 bg-cyan-950/30 px-3 py-2 font-ij-mono text-xs text-cyan-100'>
-            <Scale className='h-3.5 w-3.5 shrink-0 text-cyan-400/80' aria-hidden />
+          <span className='inline-flex items-center gap-2 rounded-xl border border-ij-accent/25 bg-ij-accent-soft px-3 py-2 font-ij-mono text-xs text-ij-accent'>
+            <Scale className='h-3.5 w-3.5 shrink-0 text-ij-accent/80' aria-hidden />
             {item.legal}
           </span>
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-text/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
-              peineTierTextClass(peine.tier),
-            )}
-          >
-            <Gavel className='h-3.5 w-3.5 shrink-0 opacity-80' aria-hidden />
-            {peine.label}
-          </span>
+          {peine.label !== '—' ? (
+            <span
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-text/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
+                peineTierTextClass(peine.tier),
+              )}
+            >
+              <Gavel className='h-3.5 w-3.5 shrink-0 opacity-80' aria-hidden />
+              {peine.label}
+            </span>
+          ) : null}
         </div>
       </div>
 
       {(item.tentative || item.complicite) && (
         <div className='flex flex-wrap gap-2'>
           {item.tentative ? (
-            <span className='rounded-xl border border-violet-500/35 bg-violet-500/12 px-3 py-1.5 text-xs font-semibold text-violet-100'>
+            <span className='rounded-xl border border-ij-accent/35 bg-ij-accent-soft px-3 py-1.5 text-xs font-semibold text-ij-accent'>
               Tentative : {item.tentative}
             </span>
           ) : null}
           {item.complicite ? (
-            <span className='rounded-xl border border-cyan-500/35 bg-cyan-500/12 px-3 py-1.5 text-xs font-semibold text-cyan-100'>
+            <span className='rounded-xl border border-ij-accent/35 bg-ij-accent-soft px-3 py-1.5 text-xs font-semibold text-ij-accent'>
               Complicité : {item.complicite}
             </span>
           ) : null}
@@ -148,16 +150,16 @@ export function InfractionDetailContent({ item, className }: Props) {
       )}
 
       {item.elementsSource === 'fascicule_audit' ? (
-        <details className='group rounded-xl border border-cyan-500/20 bg-cyan-950/20'>
-          <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-cyan-200/90 [&::-webkit-details-marker]:hidden'>
+        <details className='group rounded-xl border border-ij-accent/20 bg-ij-accent-soft'>
+          <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-ij-accent/90 [&::-webkit-details-marker]:hidden'>
             <span className='inline-flex items-center gap-2'>
               Source audit programme
-              <span className='text-cyan-500/70 transition group-open:rotate-180'>▼</span>
+              <span className='text-ij-accent/70 transition group-open:rotate-180'>▼</span>
             </span>
           </summary>
-          <p className='border-t border-cyan-500/15 px-3 py-2 text-[11px] leading-relaxed text-cyan-100/85'>
+          <p className='border-t border-ij-accent/15 px-3 py-2 text-[11px] leading-relaxed text-ij-accent/85'>
             Éléments matériel / moral issus du référentiel d’audit interne (
-            <code className='rounded bg-black/30 px-1 text-[10px]'>reference/audit/infractions_officielles.json</code>
+            <code className='rounded bg-ij-text/30 px-1 text-[10px]'>reference/audit/infractions_officielles.json</code>
             ). En cas d’écart, le support officiel SDCP et la base d’audit font foi.
           </p>
         </details>
@@ -188,9 +190,9 @@ export function InfractionDetailContent({ item, className }: Props) {
       </div>
 
       {item.noteExamen ? (
-        <div className='rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-950/40 to-amber-950/10 px-4 py-3'>
-          <p className='text-[11px] font-semibold uppercase tracking-wide text-amber-200/90'>Repère examen</p>
-          <p className='mt-1.5 text-sm leading-relaxed text-amber-50/95'>{item.noteExamen}</p>
+        <div className='rounded-xl border border-ij-warning/30 bg-gradient-to-br from-ij-warning/40 to-ij-warning/10 px-4 py-3'>
+          <p className='text-[11px] font-semibold uppercase tracking-wide text-ij-warning/90'>Repère examen</p>
+          <p className='mt-1.5 text-sm leading-relaxed text-ij-warning/95'>{item.noteExamen}</p>
         </div>
       ) : null}
 
@@ -204,7 +206,7 @@ export function InfractionDetailContent({ item, className }: Props) {
           href={legifranceSearchUrl(item.legal)}
           target='_blank'
           rel='noopener noreferrer'
-          className='mt-2 inline-flex items-center gap-2 font-medium text-cyan-400 hover:text-cyan-300'
+          className='mt-2 inline-flex items-center gap-2 font-medium text-ij-accent hover:text-ij-accent'
         >
           Recherche Légifrance
           <ExternalLink className='h-3.5 w-3.5' aria-hidden />
@@ -223,7 +225,7 @@ export function InfractionDetailContent({ item, className }: Props) {
         <Button
           asChild
           variant='outline'
-          className='h-11 rounded-xl border-emerald-500/40 bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/20'
+          className='h-11 rounded-xl border-ij-success/40 bg-ij-success/10 text-ij-success hover:bg-ij-success/20'
         >
           <Link href={`/entrainement/recapitulatif?f=${infractionToRecapFilter(item)}`}>Tableau récapitulatif</Link>
         </Button>

@@ -9,7 +9,7 @@ import { ME1_PV_BLANC_LEFT, ME1_PV_BLANC_RIGHT } from '@/data/pv-me1-plainte-exe
 const STORAGE_KEY = 'examenopj-pv-me1-blanc-v1';
 
 const colClass =
-  'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-gray-100 placeholder:text-slate-600 focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
+  'min-h-[280px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-0 focus:outline-none focus:ring-0 md:min-h-[520px]';
 
 /**
  * Feuille type ME1 (marge + filet + en-têtes) : intérieur entièrement libre pour répéter tout type de PV.
@@ -68,30 +68,30 @@ export function PVBlancMe1Exercise() {
 
   return (
     <div className='space-y-6'>
-      <div className='flex flex-col gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4 print:hidden sm:flex-row sm:flex-wrap sm:items-center'>
-        <p className='max-w-2xl text-xs text-slate-300'>
+      <div className='flex flex-col gap-3 rounded-xl border border-ij-success/25 bg-ij-success/[0.06] p-4 print:hidden sm:flex-row sm:flex-wrap sm:items-center'>
+        <p className='max-w-2xl text-xs text-ij-text'>
           Entraînement : même structure visuelle que le ME1 (colonnes). Aucun modèle de procès-verbal imposé — rédigez le corps comme pour une GAV, une audition, une plainte, etc.
         </p>
         <div className='flex flex-wrap gap-2 sm:ml-auto'>
           <button
             type='button'
             onClick={copyFull}
-            className='rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10'
+            className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 text-xs font-medium text-ij-text hover:bg-ij-surface-2'
           >
             Copier tout
           </button>
           <button
             type='button'
             onClick={resetBlank}
-            className='rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-500/20'
+            className='rounded-lg border border-ij-danger/35 bg-ij-danger/10 px-3 py-1.5 text-xs font-medium text-ij-danger hover:bg-ij-danger/20'
           >
             Réinitialiser le gabarit
           </button>
         </div>
         {!hydrated ? (
-          <span className='text-[11px] text-slate-600'>Chargement du brouillon…</span>
+          <span className='text-[11px] text-ij-text-muted'>Chargement du brouillon…</span>
         ) : (
-          <span className='text-[11px] text-slate-600'>Brouillon sauvegardé localement.</span>
+          <span className='text-[11px] text-ij-text-muted'>Brouillon sauvegardé localement.</span>
         )}
       </div>
 

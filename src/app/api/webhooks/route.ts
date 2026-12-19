@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 
+import { handleChargeRefunded, recordPremiumPassFromCheckout } from '@/features/account/controllers/record-premium-pass';
 import { upsertUserSubscription } from '@/features/account/controllers/upsert-user-subscription';
 import { upsertPrice } from '@/features/pricing/controllers/upsert-price';
 import { upsertProduct } from '@/features/pricing/controllers/upsert-product';
@@ -16,6 +17,8 @@ const relevantEvents = new Set([
   'customer.subscription.updated',
   'customer.subscription.deleted',
   'invoice.payment_failed',
+  'charge.refunded',
+  'checkout.session.expired',
 ]);
 
 function logWebhook(stage: string, eventId: string, type: string, extra?: string) {
@@ -81,7 +84,18 @@ export async function POST(req: Request) {
             customerId: checkoutSession.customer as string,
             isCreateAction: true,
           });
+        } else if (checkoutSession.mode === 'payment') {
+          await recordPremiumPassFromCheckout(checkoutSession);
         }
+        break;
+      }
+      case 'charge.refunded': {
+        await handleChargeRefunded(event.data.object as Stripe.Charge);
+        break;
+      }
+      case 'checkout.session.expired': {
+        const expired = event.data.object as Stripe.Checkout.Session;
+        logWebhook('checkout_expired', event.id, event.type, `session=${expired.id} aucun droit cree`);
         break;
       }
       case 'invoice.payment_failed': {

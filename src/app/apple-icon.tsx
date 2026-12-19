@@ -16,14 +16,14 @@ export default function AppleIcon() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(145deg, #020617 0%, #1e1b4b 100%)',
+          background: '#F6F7F9',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 42, fontWeight: 800, color: '#f8fafc' }}>
-          <span style={{ color: '#4f6ef7' }}>E</span>
+        <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 42, fontWeight: 800, color: '#0B1220' }}>
+          <span style={{ color: '#1D4ED8' }}>E</span>
           <span>O</span>
         </div>
-        <div style={{ marginTop: 8, fontSize: 14, fontWeight: 700, color: '#d4a20b' }}>OPJ</div>
+        <div style={{ marginTop: 8, fontSize: 14, fontWeight: 700, color: '#1D4ED8' }}>OPJ</div>
       </div>
     ),
     { ...size },

@@ -19,14 +19,14 @@ export function DossierPiecesAccordion({ pieces }: { pieces: PieceJointe[] }) {
           <AccordionItem
             key={`${p.numero}-${i}`}
             value={`piece-${i}`}
-            className='rounded-xl border border-white/[0.08] bg-examen-card px-3'
+            className='rounded-xl border border-ij-border bg-ij-surface px-3'
           >
-            <AccordionTrigger className='py-3 text-left text-sm font-semibold text-white hover:no-underline'>
+            <AccordionTrigger className='py-3 text-left text-sm font-semibold text-ij-text hover:no-underline'>
               <span>
-                {p.numero} — <span className='font-normal text-examen-inkMuted'>{p.type}</span>
+                {p.numero} — <span className='font-normal text-ij-text-muted'>{p.type}</span>
               </span>
             </AccordionTrigger>
-            <AccordionContent className='border-t border-white/[0.06] pb-4 pt-4'>
+            <AccordionContent className='border-t border-ij-border pb-4 pt-4'>
               <ModelePVOfficielLayout modele={modele} />
             </AccordionContent>
           </AccordionItem>

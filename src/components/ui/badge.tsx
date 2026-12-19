@@ -4,17 +4,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors',
+  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide transition-colors',
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-zinc-200 text-zinc-900',
-        secondary: 'border-transparent bg-zinc-800 text-zinc-200',
-        destructive: 'border-transparent bg-red-600 text-white',
-        outline: 'border-zinc-700 text-zinc-200',
-        examen: 'border-white/[0.08] bg-white/[0.06] text-examen-ink',
-        examenSuccess: 'border-examen-success/30 bg-examen-success/20 text-examen-success',
-        examenPremium: 'border-examen-premium/40 bg-examen-premium/20 text-violet-200',
+        default: 'border-ij-border bg-ij-surface-2 text-ij-text',
+        secondary: 'border-transparent bg-ij-primary text-white',
+        destructive: 'border-transparent bg-ij-danger text-white',
+        outline: 'border-ij-border-strong text-ij-text',
+        examen: 'border-ij-border bg-ij-surface text-ij-text',
+        examenSuccess: 'border-ij-success/40 bg-ij-success/10 text-ij-success',
+        examenPremium: 'border-ij-accent/40 bg-ij-accent-soft text-ij-accent',
       },
     },
     defaultVariants: {

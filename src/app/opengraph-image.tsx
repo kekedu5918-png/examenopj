@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           alignItems: 'flex-start',
           justifyContent: 'center',
-          background: 'linear-gradient(145deg, #020617 0%, #0f172a 45%, #1e293b 100%)',
+          background: '#F6F7F9',
           padding: 72,
         }}
       >
@@ -31,23 +31,23 @@ export default function OpenGraphImage() {
             marginBottom: 24,
           }}
         >
-          <span style={{ fontSize: 64, fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.03em' }}>EXAMEN</span>
-          <span style={{ fontSize: 64, fontWeight: 800, color: '#d4a20b', letterSpacing: '-0.03em' }}>OPJ</span>
+          <span style={{ fontSize: 64, fontWeight: 800, color: '#0B1220', letterSpacing: '-0.03em' }}>EXAMEN</span>
+          <span style={{ fontSize: 64, fontWeight: 800, color: '#1D4ED8', letterSpacing: '-0.03em' }}>OPJ</span>
           <span
             style={{
               fontSize: 22,
               fontWeight: 700,
-              color: '#fcd34d',
+              color: '#1D4ED8',
               border: '2px solid rgba(212,162,11,0.5)',
               borderRadius: 8,
               padding: '6px 14px',
             }}
           >
-            2026
+            2027
           </span>
         </div>
-        <div style={{ fontSize: 34, color: '#94a3b8', maxWidth: 920, lineHeight: 1.35 }}>{APP_TAGLINE}</div>
-        <div style={{ marginTop: 48, fontSize: 26, color: '#64748b', fontWeight: 600 }}>Cours · Quiz · Flashcards · Méthodologie</div>
+        <div style={{ fontSize: 34, color: '#4A5264', maxWidth: 920, lineHeight: 1.35 }}>{APP_TAGLINE}</div>
+        <div style={{ marginTop: 48, fontSize: 26, color: '#606676', fontWeight: 600 }}>Cours · Quiz · Flashcards · Méthodologie</div>
       </div>
     ),
     { ...size }

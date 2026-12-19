@@ -31,12 +31,12 @@ function lessonObjectiveLine(le: LessonProgressItem): string | null {
 function NodeStatusDot({ status }: { status: LessonProgressItem['status'] }) {
   const cls =
     status === 'locked'
-      ? 'bg-slate-500/40 border-slate-500'
+      ? 'bg-ij-border-strong/40 border-ij-border-strong'
       : status === 'completed'
-        ? 'bg-emerald-500 border-emerald-400'
+        ? 'bg-ij-success border-ij-success'
         : status === 'needs_review'
-          ? 'bg-amber-500 border-amber-400'
-          : 'bg-blue-500 border-blue-400';
+          ? 'bg-ij-warning border-ij-warning'
+          : 'bg-ij-accent border-ij-accent';
   return <span className={cn('inline-block h-3 w-3 shrink-0 rounded-full border-2', cls)} aria-hidden />;
 }
 
@@ -81,33 +81,33 @@ function LessonCard({
   }, [state.ok, moduleSlug, le.clientKey, le.slug, le.type, isLastInModule]);
 
   return (
-    <div className='flex flex-wrap items-center gap-2 rounded-lg border border-ds-border bg-ds-bg-primary/80 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900/60'>
+    <div className='flex flex-wrap items-center gap-2 rounded-lg border border-ds-border bg-ds-bg-primary/80 px-3 py-2 text-sm'>
         <NodeStatusDot status={le.status} />
         <div className='min-w-0 flex-1'>
           {le.status === 'needs_review' ? (
             <p className='mb-1 inline-flex flex-wrap items-center gap-2'>
-              <span className='rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-200'>
+              <span className='rounded-md border border-ij-warning/35 bg-ij-warning/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ij-warning '>
                 Révision recommandée
               </span>
               {le.href ? (
                 <Link
                   href={le.href}
-                  className='text-[11px] font-medium text-cyan-700 underline-offset-2 hover:underline dark:text-cyan-400'
+                  className='text-[11px] font-medium text-ij-accent underline-offset-2 hover:underline '
                 >
                   Revoir la leçon
                 </Link>
               ) : null}
             </p>
           ) : null}
-          <p className='font-medium text-ds-text-primary dark:text-slate-100'>{le.title}</p>
+          <p className='font-medium text-ds-text-primary '>{le.title}</p>
           {objective ? (
-            <p className='mt-0.5 text-xs text-ds-text-muted/90 dark:text-slate-500'>{objective}</p>
+            <p className='mt-0.5 text-xs text-ds-text-muted/90 '>{objective}</p>
           ) : null}
-          <p className='text-xs text-ds-text-muted dark:text-slate-400'>
+          <p className='text-xs text-ds-text-muted '>
             {le.type} · {le.estimatedMinutes} min · +{le.xpReward} XP max
           </p>
-          {state.error ? <p className='mt-1 text-xs text-red-600 dark:text-red-400'>{state.error}</p> : null}
-          {state.ok ? <p className='mt-1 text-xs text-emerald-600 dark:text-emerald-400'>Enregistré.</p> : null}
+          {state.error ? <p className='mt-1 text-xs text-ij-danger '>{state.error}</p> : null}
+          {state.ok ? <p className='mt-1 text-xs text-ij-success '>Enregistré.</p> : null}
         </div>
         {le.href && !locked ? (
           <Button asChild variant='secondary' size='sm' className='shrink-0'>
@@ -127,7 +127,7 @@ function LessonCard({
               min={0}
               max={100}
               defaultValue={85}
-              className='w-16 rounded-md border border-ds-border bg-ds-bg-secondary px-2 py-1 text-xs text-ds-text-primary dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100'
+              className='w-16 rounded-md border border-ds-border bg-ds-bg-secondary px-2 py-1 text-xs text-ds-text-primary'
             />
             <SubmitScoreButton />
           </form>
@@ -141,19 +141,19 @@ function ModuleSection({ mod }: { mod: ModuleFullProgress }) {
   const lastLessonId = mod.lessons[mod.lessons.length - 1]?.lessonId;
 
   return (
-    <section className='rounded-2xl border border-ds-border bg-ds-bg-secondary/90 p-4 dark:border-slate-700 dark:bg-slate-900/40'>
+    <section className='rounded-2xl border border-ds-border bg-ds-bg-secondary/90 p-4'>
       <header className='mb-4 flex flex-wrap items-center gap-3'>
         <span className='text-2xl' aria-hidden>
           {mod.icon}
         </span>
         <div className='min-w-0 flex-1'>
-          <h2 className='text-lg font-semibold text-ds-text-primary dark:text-white'>{mod.title}</h2>
+          <h2 className='text-lg font-semibold text-ds-text-primary '>{mod.title}</h2>
           {mod.description ? (
-            <p className='text-sm text-ds-text-muted dark:text-slate-400'>{mod.description}</p>
+            <p className='text-sm text-ds-text-muted '>{mod.description}</p>
           ) : null}
           <div className='mt-2 flex flex-wrap items-center gap-3'>
             <div
-              className='relative h-2 min-w-[120px] max-w-[220px] flex-1 overflow-hidden rounded-full bg-ds-bg-primary dark:bg-slate-800'
+              className='relative h-2 min-w-[120px] max-w-[220px] flex-1 overflow-hidden rounded-full bg-ds-bg-primary '
               role='progressbar'
               aria-valuenow={mod.completionPercent}
               aria-valuemin={0}
@@ -161,11 +161,11 @@ function ModuleSection({ mod }: { mod: ModuleFullProgress }) {
               aria-label={`Progression du module ${mod.title}`}
             >
               <div
-                className='h-full rounded-full bg-emerald-500/90 transition-[width] duration-300 dark:bg-emerald-500/80'
+                className='h-full rounded-full bg-ij-success/90 transition-[width] duration-300 '
                 style={{ width: `${Math.min(100, Math.max(0, mod.completionPercent))}%` }}
               />
             </div>
-            <p className='text-xs font-medium tabular-nums text-ds-text-muted dark:text-slate-400'>
+            <p className='text-xs font-medium tabular-nums text-ds-text-muted '>
               {mod.completionPercent} % complété
             </p>
           </div>

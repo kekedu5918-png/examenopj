@@ -53,7 +53,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
             title='Méthodologie Épreuve 1 — réservée au Premium'
             description='La méthode détaillée DPG/DPS (plans types, exemples) est incluse dans l’offre Premium. Passez par la page Tarifs pour débloquer l’accès.'
           >
-            <div className='min-h-[80vh] bg-ds-bg-primary dark:bg-navy-950' />
+            <div className='min-h-[80vh] bg-ds-bg-primary ' />
           </ContentPremiumOverlay>
         </InteriorPageShell>
       );
@@ -68,7 +68,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
           <div className='mx-auto max-w-3xl py-2 text-center'>
             <Link
               href='/enquetes'
-              className='text-sm font-medium text-violet-300 underline-offset-4 hover:text-violet-200 hover:underline'
+              className='text-sm font-medium text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'
             >
               Rubrique Enquêtes — planches Alpha (exemple gratuit) et Bravo
             </Link>
@@ -77,7 +77,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
             title='Méthodologie Épreuve 2 — réservée au Premium'
             description='Les phrases types, structures de PV et rapports de synthèse détaillés sont débloqués avec le Premium. Les modèles de PV (aperçu) restent listés sur la page dédiée après souscription.'
           >
-            <div className='min-h-[80vh] bg-ds-bg-primary dark:bg-navy-950' />
+            <div className='min-h-[80vh] bg-ds-bg-primary ' />
           </ContentPremiumOverlay>
         </InteriorPageShell>
       );
@@ -88,64 +88,64 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
   return (
     <InteriorPageShell maxWidth='7xl' glow={SHELL_GLOW.epreuve3} pad='none'>
       <section className='mx-auto max-w-3xl py-10 md:py-14'>
-        <h1 className='font-sans text-3xl font-extrabold tracking-tight text-white md:text-4xl'>
+        <h1 className='font-sans text-3xl font-extrabold tracking-tight text-ij-text md:text-4xl'>
           Épreuve 3 — L&apos;oral de mise en situation
         </h1>
-        <div className='mt-4 flex flex-wrap gap-4 text-sm text-gray-400'>
+        <div className='mt-4 flex flex-wrap gap-4 text-sm text-ij-text-muted'>
           <span>⏱ 40 min de préparation</span>
           <span>👥 Jury : magistrat + commissaire</span>
           <span>📋 Dossier remis le jour J</span>
         </div>
-        <h2 className='mt-8 font-sans text-xl font-bold text-white'>Ce que le jury évalue</h2>
-        <ul className='mt-3 space-y-2 text-sm text-gray-300'>
+        <h2 className='mt-8 font-sans text-xl font-bold text-ij-text'>Ce que le jury évalue</h2>
+        <ul className='mt-3 space-y-2 text-sm text-ij-text'>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-emerald-400'>✓</span>
+            <span className='mt-0.5 text-ij-success'>✓</span>
             La qualification juridique exacte des faits du dossier remis
           </li>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-emerald-400'>✓</span>
+            <span className='mt-0.5 text-ij-success'>✓</span>
             La maîtrise du cadre d&apos;enquête applicable (flagrance, préliminaire, CR)
           </li>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-emerald-400'>✓</span>
+            <span className='mt-0.5 text-ij-success'>✓</span>
             La structuration orale : faits → qualification → actes réalisés → suites
           </li>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-emerald-400'>✓</span>
+            <span className='mt-0.5 text-ij-success'>✓</span>
             La capacité à répondre aux questions sur les actes de procédure effectués
           </li>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-emerald-400'>✓</span>
+            <span className='mt-0.5 text-ij-success'>✓</span>
             La posture professionnelle face à un magistrat et un commissaire
           </li>
         </ul>
-        <h2 className='mt-8 font-sans text-xl font-bold text-white'>Les 3 erreurs les plus fréquentes à l&apos;oral</h2>
-        <ul className='mt-3 space-y-3 text-sm text-gray-300'>
+        <h2 className='mt-8 font-sans text-xl font-bold text-ij-text'>Les 3 erreurs les plus fréquentes à l&apos;oral</h2>
+        <ul className='mt-3 space-y-3 text-sm text-ij-text'>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-rose-400'>✗</span>
+            <span className='mt-0.5 text-ij-danger'>✗</span>
             <span>
-              <strong className='text-white'>Réciter les faits sans qualifier</strong> — le jury attend une analyse
+              <strong className='text-ij-text'>Réciter les faits sans qualifier</strong> — le jury attend une analyse
               juridique
             </span>
           </li>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-rose-400'>✗</span>
+            <span className='mt-0.5 text-ij-danger'>✗</span>
             <span>
-              <strong className='text-white'>Confondre les cadres d&apos;enquête</strong> — citer un acte impossible dans
+              <strong className='text-ij-text'>Confondre les cadres d&apos;enquête</strong> — citer un acte impossible dans
               le cadre donné
             </span>
           </li>
           <li className='flex gap-2'>
-            <span className='mt-0.5 text-rose-400'>✗</span>
+            <span className='mt-0.5 text-ij-danger'>✗</span>
             <span>
-              <strong className='text-white'>Ne pas anticiper les questions du jury</strong> — sur la GAV, la
+              <strong className='text-ij-text'>Ne pas anticiper les questions du jury</strong> — sur la GAV, la
               perquisition, les droits
             </span>
           </li>
         </ul>
-        <div className='mt-6 rounded-xl border border-blue-500/20 bg-blue-500/[0.07] px-5 py-4'>
-          <p className='text-sm text-gray-300'>
-            💡 <strong className='text-white'>À savoir :</strong> L&apos;épreuve 3 valorise exactement ce que les épreuves
+        <div className='mt-6 rounded-xl border border-ij-accent/20 bg-ij-accent-soft px-5 py-4'>
+          <p className='text-sm text-ij-text'>
+            💡 <strong className='text-ij-text'>À savoir :</strong> L&apos;épreuve 3 valorise exactement ce que les épreuves
             1 et 2 ont construit. Un candidat solide en qualification (E1) et en procédure (E2) est naturellement à
             l&apos;aise face au jury.
           </p>
@@ -157,7 +157,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
           title='Méthodologie Épreuve 3 — réservée au Premium'
           description='Le détail de la préparation à l’oral (CR Parquet, structure, exemples) est inclus dans l’offre Premium.'
         >
-          <div className='min-h-[80vh] bg-ds-bg-primary dark:bg-navy-950' />
+          <div className='min-h-[80vh] bg-ds-bg-primary ' />
         </ContentPremiumOverlay>
       ) : (
         <Epreuve3Layout wrapWithShell={false} />

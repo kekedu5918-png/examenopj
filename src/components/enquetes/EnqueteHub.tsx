@@ -27,27 +27,27 @@ function CadreBadge({ cadre }: { cadre: string }) {
   const flag = cadre.toLowerCase().includes('flagrant');
   if (flag && !prelim) {
     return (
-      <span className='inline-flex rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200'>
+      <span className='inline-flex rounded-full border border-ij-success/35 bg-ij-success/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-success'>
         Flagrant délit
       </span>
     );
   }
   if (prelim && flag) {
     return (
-      <span className='inline-flex rounded-full border border-blue-500/35 bg-blue-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-200'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         Flagrance → préliminaire
       </span>
     );
   }
   if (prelim) {
     return (
-      <span className='inline-flex rounded-full border border-blue-500/35 bg-blue-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-200'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         Préliminaire
       </span>
     );
   }
   return (
-    <span className='inline-flex rounded-full border border-white/20 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-300'>
+    <span className='inline-flex rounded-full border border-ij-border bg-ij-surface px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-text'>
       {cadre}
     </span>
   );
@@ -80,8 +80,8 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
             className={cn(
               'rounded-xl border px-3 py-2 text-xs font-semibold transition md:text-sm',
               filtre === f.id
-                ? 'border-violet-500/50 bg-violet-500/15 text-violet-100'
-                : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20',
+                ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent'
+                : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-border-strong',
             )}
           >
             {f.label}
@@ -90,7 +90,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
       </div>
 
       {list.length === 0 ? (
-        <p className='text-sm text-slate-400'>Aucune enquête dans ce filtre.</p>
+        <p className='text-sm text-ij-text-muted'>Aucune enquête dans ce filtre.</p>
       ) : (
         <ul className='grid gap-6 md:grid-cols-2'>
           {list.map((e) => {
@@ -98,60 +98,60 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
             const isPedago = e.contenuMode === 'pedago';
             return (
               <li key={e.id}>
-                <GlassCard hover padding='p-6' className={cn('h-full transition hover:border-violet-500/20')}>
+                <GlassCard hover padding='p-6' className={cn('h-full transition hover:border-ij-accent/20')}>
                   <div className='flex flex-wrap items-center gap-2'>
                     <CadreBadge cadre={e.cadre} />
                     {e.premium ? (
-                      <span className='inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-200'>
+                      <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-ij-warning/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                         <Lock className='size-3' aria-hidden />
                         Premium
                       </span>
                     ) : (
-                      <span className='inline-flex rounded-full border border-gray-500/30 bg-gray-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-300'>
+                      <span className='inline-flex rounded-full border border-ij-border-strong/30 bg-ij-border-strong/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-text'>
                         Exemple gratuit
                       </span>
                     )}
                     {isPedago ? (
-                      <span className='inline-flex rounded-full border border-cyan-500/35 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cyan-200'>
+                      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
                         Péda
                       </span>
                     ) : null}
                   </div>
                   {e.themeCourt ? (
-                    <p className='mt-2 text-xs font-medium uppercase tracking-wide text-slate-400'>{e.themeCourt}</p>
+                    <p className='mt-2 text-xs font-medium uppercase tracking-wide text-ij-text-muted'>{e.themeCourt}</p>
                   ) : null}
-                  <h2 className='mt-3 font-display text-lg font-bold text-white'>
+                  <h2 className='mt-3 font-display text-lg font-bold text-ij-text'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='text-white hover:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50'
+                      className='text-ij-text hover:text-ij-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
                     >
                       {e.titre}
                     </Link>
                   </h2>
-                  <p className='mt-2 line-clamp-3 text-sm text-slate-300'>{e.resume}</p>
+                  <p className='mt-2 line-clamp-3 text-sm text-ij-text'>{e.resume}</p>
                   {!isPedago ? (
-                    <p className='mt-4 text-xs text-slate-400'>
+                    <p className='mt-4 text-xs text-ij-text-muted'>
                       {e.documents.length} document{e.documents.length > 1 ? 's' : ''} (PDF + fac-similé)
                     </p>
                   ) : (
-                    <p className='mt-4 text-xs text-slate-400'>Fiche thématique + liens modules — planches PDF à compléter</p>
+                    <p className='mt-4 text-xs text-ij-text-muted'>Fiche thématique + liens modules — planches PDF à compléter</p>
                   )}
                   <div className='mt-4 flex flex-wrap gap-2'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='rounded-lg border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-[11px] font-semibold text-violet-100 hover:bg-violet-500/25'
+                      className='rounded-lg border border-ij-accent/40 bg-ij-accent-soft px-2.5 py-1 text-[11px] font-semibold text-ij-accent hover:bg-ij-accent-soft'
                     >
                       Fiche
                     </Link>
                     <Link
                       href='/epreuves/epreuve-2'
-                      className='rounded-lg border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[11px] text-slate-200 hover:bg-white/10'
+                      className='rounded-lg border border-ij-border bg-ij-surface px-2.5 py-1 text-[11px] text-ij-text hover:bg-ij-surface-2'
                     >
                       Épreuve 2
                     </Link>
                     <Link
                       href={`/entrainement/articulation?ref=${refQ}`}
-                      className='rounded-lg border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[11px] text-slate-200 hover:bg-white/10'
+                      className='rounded-lg border border-ij-border bg-ij-surface px-2.5 py-1 text-[11px] text-ij-text hover:bg-ij-surface-2'
                     >
                       Articulation
                     </Link>

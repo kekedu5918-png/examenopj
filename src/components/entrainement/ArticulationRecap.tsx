@@ -74,10 +74,10 @@ export function ArticulationRecap({
     <div className='space-y-8'>
       <div
         id='articulation-print-area'
-        className='space-y-6 rounded-xl border border-slate-300 bg-white p-6 font-serif text-black shadow-lg print:border-0 print:shadow-none'
+        className='space-y-6 rounded-xl border border-ij-border bg-ij-surface p-6 font-serif text-ij-text shadow-lg print:border-0 print:shadow-none'
       >
-        <header className='border-b-2 border-black pb-4 text-center print:border-0 print:pb-3 print:text-left'>
-          <p className='mb-2 text-sm font-bold uppercase tracking-wide print:mb-0 print:text-[14pt] print:font-normal print:normal-case print:tracking-normal print:text-black'>
+        <header className='border-b-2 border-ij-text pb-4 text-center print:border-0 print:pb-3 print:text-left'>
+          <p className='mb-2 text-sm font-bold uppercase tracking-wide print:mb-0 print:text-[14pt] print:font-normal print:normal-case print:tracking-normal print:text-ij-text'>
             <span className='print:hidden'>
               Numéro de procédure n°{numeroProcedure?.trim() ? ` ${numeroProcedure.trim()}` : '(à compléter par le candidat)'}
             </span>
@@ -97,7 +97,7 @@ export function ArticulationRecap({
             <CartoucheValidee key={c.id} data={c} hideEdit />
           ))}
         </div>
-        <p className='text-center text-sm text-slate-600 print:hidden'>
+        <p className='text-center text-sm text-ij-text-muted print:hidden'>
           {valides.length} côte{valides.length > 1 ? 's' : ''} PV — Articulé le {dateStr}
         </p>
       </div>
@@ -111,7 +111,7 @@ export function ArticulationRecap({
       ) : null}
 
       <div className='print:hidden'>
-        <p className='mb-3 max-w-xl text-xs leading-relaxed text-slate-500'>
+        <p className='mb-3 max-w-xl text-xs leading-relaxed text-ij-text-muted'>
           Astuce : dans la fenêtre d’impression, décochez « En-têtes et pieds de page » pour un rendu propre.
         </p>
       </div>
@@ -119,14 +119,14 @@ export function ArticulationRecap({
         <button
           type='button'
           onClick={onRecommencer}
-          className='rounded-lg bg-slate-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700'
+          className='rounded-lg bg-ij-border-strong px-4 py-2.5 text-sm font-semibold text-ij-text transition hover:bg-ij-surface'
         >
           Recommencer
         </button>
         <button
           type='button'
           onClick={() => window.print()}
-          className='inline-flex items-center gap-2 rounded-lg border border-slate-500 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50'
+          className='inline-flex items-center gap-2 rounded-lg border border-ij-border-strong bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-2'
         >
           <Printer className='size-4' aria-hidden />
           Imprimer / PDF
@@ -135,7 +135,7 @@ export function ArticulationRecap({
           type='button'
           onClick={handleExportDocx}
           disabled={exporting || valides.length === 0}
-          className='inline-flex items-center gap-2 rounded-lg border border-slate-500 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60'
+          className='inline-flex items-center gap-2 rounded-lg border border-ij-border-strong bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-2 disabled:cursor-not-allowed disabled:opacity-60'
         >
           <FileText className='size-4' aria-hidden />
           {exporting ? 'Génération…' : 'Exporter en Word'}

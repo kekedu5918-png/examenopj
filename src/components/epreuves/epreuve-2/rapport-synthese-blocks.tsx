@@ -10,12 +10,12 @@ function Block({
   items: readonly string[];
 }) {
   return (
-    <div className={`mb-4 rounded-r-xl border border-white/[0.08] bg-white/[0.02] p-6 pl-5 ${borderClass}`}>
-      <h3 className='mb-4 font-display text-lg font-bold text-gray-100'>{title}</h3>
-      <ul className='space-y-2.5 text-sm text-gray-400'>
+    <div className={`mb-4 rounded-r-xl border border-ij-border bg-ij-surface p-6 pl-5 ${borderClass}`}>
+      <h3 className='mb-4 font-display text-lg font-bold text-ij-text'>{title}</h3>
+      <ul className='space-y-2.5 text-sm text-ij-text-muted'>
         {items.map((line) => (
           <li key={line} className='flex gap-2'>
-            <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500/60' aria-hidden />
+            <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ij-accent-soft' aria-hidden />
             <span>{line}</span>
           </li>
         ))}
@@ -60,25 +60,25 @@ const bloc5 = [
 
 export function RapportSyntheseSchema() {
   return (
-    <div className='rounded-2xl border border-white/10 bg-navy-950/40 p-4 md:p-6'>
-      <Block borderClass='border-l-4 border-l-blue-400' title='Bloc 1 — En-tête' items={bloc1} />
-      <Block borderClass='border-l-4 border-l-amber-400' title='Bloc 2 — Rappel des faits' items={bloc2} />
+    <div className='rounded-2xl border border-ij-border bg-ij-surface/40 p-4 md:p-6'>
+      <Block borderClass='border-l-4 border-l-ij-accent' title='Bloc 1 — En-tête' items={bloc1} />
+      <Block borderClass='border-l-4 border-l-ij-warning' title='Bloc 2 — Rappel des faits' items={bloc2} />
       <Block
-        borderClass='border-l-4 border-l-emerald-400'
+        borderClass='border-l-4 border-l-ij-success'
         title="Bloc 3 — Déroulement de l'enquête"
         items={bloc3}
       />
       <Block
-        borderClass='border-l-4 border-l-violet-400'
+        borderClass='border-l-4 border-l-ij-accent'
         title='Bloc 4 — Situation des personnes'
         items={bloc4}
       />
-      <div className='rounded-r-xl border border-white/[0.08] border-l-4 border-l-gold-400 bg-white/[0.02] p-6 pl-5'>
-        <h3 className='mb-4 font-display text-lg font-bold text-gray-100'>Bloc 5 — Conclusion</h3>
-        <ul className='space-y-2.5 text-sm text-gray-400'>
+      <div className='rounded-r-xl border border-ij-border border-l-4 border-l-ij-accent bg-ij-surface p-6 pl-5'>
+        <h3 className='mb-4 font-display text-lg font-bold text-ij-text'>Bloc 5 — Conclusion</h3>
+        <ul className='space-y-2.5 text-sm text-ij-text-muted'>
           {bloc5.map((line) => (
             <li key={line} className='flex gap-2'>
-              <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500/60' aria-hidden />
+              <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ij-warning/60' aria-hidden />
               <span>{line}</span>
             </li>
           ))}

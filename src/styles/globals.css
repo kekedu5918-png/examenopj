@@ -13,228 +13,222 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Cal Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('https://cdn.jsdelivr.net/gh/calcom/font@main/packages/web/fonts/CalSans-SemiBold.woff2')
-    format('woff2');
-}
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Direction artistique v2 « Produit de données » (refonte 2026) — site light-only.
+ * Fond clair neutre froid, cartes blanches à bordure fine, encre quasi noire,
+ * un seul accent bleu vif et sobre, sans-serif compacte partout, modules
+ * denses et alignés, badges de statut, chiffres tabulaires. Le scope `.dark` reprend EXACTEMENT la même palette claire :
+ * même si une classe `dark` traîne sur <html>, le rendu reste clair.
+ * Contrastes vérifiés par `src/styles/__tests__/ij-tokens.test.ts` (AA ≥ 4.5
+ * texte, ≥ 3 UI) sur les deux scopes.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
 @layer base {
   :root {
-    /* Direction artistique « Ordre & maîtrise » */
-    --navy-900: #0c1b33;
-    --navy-800: #152238;
-    --navy-700: #1e3050;
-    --blue-500: #2563eb;
-    --blue-400: #3b82f6;
-    --blue-600: #1d4ed8;
-    --gold-500: #d4a853;
-    --gold-400: #e5be6a;
-    --slate-50: #f8fafc;
-    --slate-100: #f1f5f9;
-    --slate-200: #e2e8f0;
-    --slate-400: #94a3b8;
+    /* Palette de référence (hex legacy, alignée sur les tokens --ij-*) */
+    --navy-900: #0b1220;
+    --navy-800: #131c2e;
+    --navy-700: #1e2a42;
+    --blue-500: #1d4ed8;
+    --blue-400: #2563eb;
+    --blue-600: #1e40af;
+    --gold-500: #1d4ed8;
+    --gold-400: #2563eb;
+    --slate-50: #f6f7f9;
+    --slate-100: #eef1f6;
+    --slate-200: #dde3ec;
+    --slate-400: #5b6b82;
     --slate-600: #475569;
-    --slate-900: #0f172a;
-    --green-500: #22c55e;
-    --red-500: #ef4444;
-    --amber-500: #f59e0b;
-    --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-    --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
+    --slate-900: #0b1220;
+    --green-500: #15803d;
+    --red-500: #1d4ed8;
+    --amber-500: #b45309;
+    --card-bg: #fdfdfe;
+    --card-border: #dde3ec;
+    --card-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 2px 8px rgba(11, 18, 32, 0.05);
+    --card-shadow-hover: 0 2px 4px rgba(11, 18, 32, 0.06), 0 8px 24px rgba(11, 18, 32, 0.08);
 
-    /* Thème clair (shadcn) — sans classe .dark sur <html> */
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    /* shadcn — fond neutre / encre / accent bleu */
+    --background: 220 23% 97%;
+    --foreground: 222 47% 9%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 26% 94%;
+    --muted-foreground: 215 25% 35%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 222 47% 9%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 216 27% 89%;
+    --input: 216 27% 89%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card-foreground: 222 47% 9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 222 47% 9%;
+    --primary-foreground: 220 23% 97%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 220 26% 94%;
+    --secondary-foreground: 222 47% 9%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 221 83% 94%;
+    --accent-foreground: 222 47% 9%;
 
-    --destructive: 0 100% 50%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 35%;
+    --destructive-foreground: 220 23% 97%;
 
-    --ring: 215 20.2% 65.1%;
+    --ring: 224 76% 48%;
 
-    --radius: 0.5rem;
+    --radius: 0.625rem;
   }
 
+  /* Light-only : `.dark` = même palette claire que `:root`. */
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
+    --background: 220 23% 97%;
+    --foreground: 222 47% 9%;
 
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 56.9%;
+    --muted: 220 26% 94%;
+    --muted-foreground: 215 25% 35%;
 
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 221 83% 94%;
+    --accent-foreground: 222 47% 9%;
 
-    --popover: 224 71% 4%;
-    --popover-foreground: 215 20.2% 65.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 9%;
 
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
+    --border: 216 27% 89%;
+    --input: 216 27% 89%;
 
-    --card: 224 71% 4%;
-    --card-foreground: 213 31% 91%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 9%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 1.2%;
+    --primary: 222 47% 9%;
+    --primary-foreground: 220 23% 97%;
 
-    --secondary: 222.2 47.4% 11.2%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 220 26% 94%;
+    --secondary-foreground: 222 47% 9%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 35%;
+    --destructive-foreground: 220 23% 97%;
 
-    --ring: 216 34% 17%;
+    --ring: 224 76% 48%;
 
-    --radius: 0.5rem;
+    --radius: 0.625rem;
   }
 
   /*
-   * Design system OPJ — tokens sémantiques (--ds-*) [LEGACY]
-   * Conservés pour la compat des composants encore non migrés.
-   * Migration progressive vers --ij-* prévue en Phase 1bis.
-   * Usage actuel : bg-ds-bg-primary, text-ds-text-muted, border-ds-border (Tailwind theme ds.*)
+   * Tokens sémantiques legacy (--ds-*) — alignés sur la palette produit v2.
+   * Usage actuel : bg-ds-bg-primary, text-ds-text-muted, border-ds-border.
    */
   :root {
-    --ds-bg-primary: #ffffff;
-    --ds-bg-secondary: #f8fafc;
-    --ds-bg-elevated: #f1f5f9;
-    --ds-border: #e2e8f0;
-    --ds-text-primary: #0f172a;
-    --ds-text-muted: #64748b;
-    --ds-accent: #2563eb;
-    --ds-success: #22c55e;
-    --ds-warning: #f59e0b;
-    /* Alias historique (SiteBackground / hero) — aligné sur ds-bg-primary. */
+    --ds-bg-primary: #f6f7f9;
+    --ds-bg-secondary: #fdfdfe;
+    --ds-bg-elevated: #eef1f6;
+    --ds-border: #dde3ec;
+    --ds-text-primary: #0b1220;
+    --ds-text-muted: #475569;
+    --ds-accent: #1d4ed8;
+    --ds-success: #15803d;
+    --ds-warning: #b45309;
     --ex-canvas: var(--ds-bg-primary);
   }
   .dark {
-    --ds-bg-primary: #0c1b33;
-    --ds-bg-secondary: #152238;
-    --ds-bg-elevated: #1e3050;
-    --ds-border: #334155;
-    --ds-text-primary: #f8fafc;
-    --ds-text-muted: #94a3b8;
-    --ds-accent: #3b82f6;
-    --ds-success: #22c55e;
-    --ds-warning: #fbbf24;
+    --ds-bg-primary: #f6f7f9;
+    --ds-bg-secondary: #fdfdfe;
+    --ds-bg-elevated: #eef1f6;
+    --ds-border: #dde3ec;
+    --ds-text-primary: #0b1220;
+    --ds-text-muted: #475569;
+    --ds-accent: #1d4ed8;
+    --ds-success: #15803d;
+    --ds-warning: #b45309;
     --ex-canvas: var(--ds-bg-primary);
   }
 
   /*
-   * ───────────────────────────────────────────────────────────────────────────
-   * Design system « Institut Judiciaire » (Phase 1) — tokens --ij-*
-   * ───────────────────────────────────────────────────────────────────────────
-   * Direction artistique : papier institutionnel + encre marine + or judiciaire.
-   *
-   * Règles d'or :
-   *   1. JAMAIS de pur blanc (#ffffff) ni de pur noir (#000000) en surface ou
-   *      en texte. Toujours --ij-bg / --ij-text.
-   *   2. Tous les contrastes texte/fond sont vérifiés ≥ 4.5:1 (WCAG AA texte
-   *      normal) et ≥ 3:1 pour les éléments UI / texte large.
-   *      Couvert par `src/styles/__tests__/ij-tokens.test.ts`.
-   *   3. Bordures fines (1px) avec --ij-border ; --ij-border-strong réservé aux
-   *      séparations structurelles (sidebar, header).
-   *   4. Accent or (--ij-accent) utilisé avec parcimonie : CTAs principaux,
-   *      focus rings, jamais en aplats étendus.
-   *
-   * Cohabitation : ces tokens coexistent avec --ds-* legacy. La migration
-   * composant-par-composant est tracée dans `docs/DESIGN_SYSTEM.md` et fera
-   * l'objet de la Phase 1bis.
-   *
-   * Exposition Tailwind : `colors.ij.*`, `boxShadow.ij-*`, `fontFamily.ij-*`
-   * dans tailwind.config.ts.
+   * Tokens --ij-* — triplets R G B (espaces) pour l'opacité Tailwind :
+   * rgb(var(--ij-*) / <alpha-value>).
+   *   bg #F6F7F9 · surface #FDFDFE · surface-2 #EEF1F6
+ *   border #DDE3EC · border-strong #8A99B0
+ *   text/primary #0B1220 · text-muted #475569 · text-subtle #5B6B82
+ *   accent #1D4ED8 · accent-soft #DBEAFE
+ *   success #15803D · warning #B45309 · danger #991B1B · info #1D4ED8
+ * `.dark` reprend la même palette claire.
    */
   :root {
-    /* Triplets R G B (espaces) pour compatibilité opacité Tailwind : rgb(var(--ij-*) / <alpha>) */
-    --ij-bg: 250 249 246;
-    --ij-surface: 244 242 236;
-    --ij-surface-2: 237 234 224;
-    --ij-border: 216 211 196;
-    --ij-border-strong: 168 159 135;
-    --ij-text: 26 26 26;
-    --ij-text-muted: 90 82 70;
-    --ij-text-subtle: 122 112 96;
-    --ij-primary: 26 40 71;
-    --ij-accent: 139 107 31;
-    --ij-accent-soft: 232 217 178;
-    --ij-success: 31 107 58;
-    --ij-warning: 168 93 0;
-    --ij-danger: 160 32 32;
-    --ij-focus-ring: rgba(139, 107, 31, 0.45);
+    --ij-bg: 246 247 249;
+    --ij-surface: 253 254 255;
+    --ij-surface-2: 238 241 246;
+    --ij-border: 221 227 236;
+    --ij-border-strong: 138 153 176;
+    --ij-text: 11 18 32;
+    --ij-text-muted: 71 85 105;
+    --ij-text-subtle: 91 107 130;
+    --ij-primary: 11 18 32;
+    --ij-accent: 29 78 216;
+    --ij-accent-soft: 219 234 254;
+    --ij-success: 21 128 61;
+    --ij-warning: 180 83 9;
+    --ij-danger: 153 27 27;
+    --ij-info: 29 78 216;
+    --ij-memo: 254 243 199;
+    /* Compat anciennes surfaces « glass/glow » : teintes encre/accent très
+       diluées via les opacités /5–/25 des utilitaires existants. */
+    --ij-glass-bg: 11 18 32;
+    --ij-glass-border: 11 18 32;
+    --ij-glow-accent: 29 78 216;
+    --ij-glow-cyan: 238 241 246;
+    --ij-aurora-1: 219 234 254;
+    --ij-aurora-2: 238 241 246;
+    --ij-focus-ring: rgba(29, 78, 216, 0.45);
   }
   .dark {
-    --ij-bg: 14 20 32;
-    --ij-surface: 22 29 44;
-    --ij-surface-2: 31 39 56;
-    --ij-border: 42 49 69;
-    --ij-border-strong: 61 70 96;
-    --ij-text: 242 239 230;
-    --ij-text-muted: 181 172 151;
-    --ij-text-subtle: 134 126 108;
-    --ij-primary: 242 239 230;
-    --ij-accent: 212 168 83;
-    --ij-accent-soft: 58 46 20;
-    --ij-success: 74 222 128;
-    --ij-warning: 251 191 36;
-    --ij-danger: 248 113 113;
-    --ij-focus-ring: rgba(212, 168, 83, 0.55);
-    /* Phase 2H.1 — V3 fiche premium (dark uniquement, opacités via /5–/20 en utilitaires) */
-    --ij-info: 6 182 212;
-    --ij-glass-bg: 255 255 255;
-    --ij-glass-border: 255 255 255;
-    --ij-glow-accent: 212 168 83;
-    --ij-glow-cyan: 6 182 212;
-    --ij-memo: 232 217 178;
-    --ij-aurora-1: 26 18 51;
-    --ij-aurora-2: 51 33 64;
+    --ij-bg: 246 247 249;
+    --ij-surface: 253 254 255;
+    --ij-surface-2: 238 241 246;
+    --ij-border: 221 227 236;
+    --ij-border-strong: 138 153 176;
+    --ij-text: 11 18 32;
+    --ij-text-muted: 71 85 105;
+    --ij-text-subtle: 91 107 130;
+    --ij-primary: 11 18 32;
+    --ij-accent: 29 78 216;
+    --ij-accent-soft: 219 234 254;
+    --ij-success: 21 128 61;
+    --ij-warning: 180 83 9;
+    --ij-danger: 153 27 27;
+    --ij-info: 29 78 216;
+    --ij-memo: 254 243 199;
+    --ij-glass-bg: 11 18 32;
+    --ij-glass-border: 11 18 32;
+    --ij-glow-accent: 29 78 216;
+    --ij-glow-cyan: 238 241 246;
+    --ij-aurora-1: 219 234 254;
+    --ij-aurora-2: 238 241 246;
+    --ij-focus-ring: rgba(29, 78, 216, 0.45);
   }
 
   ::selection {
-    @apply bg-blue-600/25 text-slate-900;
-  }
-  .dark ::selection {
-    @apply bg-blue-500/35 text-white;
+    @apply bg-ij-accent-soft text-ij-text;
   }
   *:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-500/75;
+    @apply outline outline-2 outline-offset-2 outline-ij-accent/70;
   }
   * {
     @apply border-border;
     @apply min-w-0;
   }
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1;
+    @apply bg-ij-bg font-ij-sans text-ij-text;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    font-variant-numeric: tabular-nums;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   html {
     @apply h-full;
+    color-scheme: light;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -244,9 +238,13 @@
   body {
     @apply h-full;
   }
-  /* h1 : Instrument Serif pour les pages hero/marketing */
-  h1 {
-    @apply font-display font-bold tracking-tight text-slate-900 dark:text-white;
+  /* Hiérarchie produit : sans-serif compacte partout, graisse marquée. */
+  h1,
+  h2 {
+    @apply font-ij-sans font-bold tracking-tight text-ij-text;
+  }
+  h3 {
+    @apply font-ij-sans font-semibold tracking-tight text-ij-text;
   }
 }
 
@@ -255,12 +253,12 @@
     font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
   }
 
-  /** Articles de loi : mono + fond léger + bordure gauche institutionnelle */
+  /** Articles de loi : mono + fond papier soutenu + filet accent. */
   .article-loi {
     font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
     font-size: 0.85em;
-    background-color: var(--slate-100);
-    border-left: 3px solid var(--blue-500);
+    background-color: rgb(var(--ij-surface-2));
+    border-left: 3px solid rgb(var(--ij-accent));
     padding: 0.35rem 0.6rem;
     border-radius: 4px;
   }
@@ -277,7 +275,7 @@
 }
 
 @layer components {
-  /* Grille 3 colonnes homepage — dark theme */
+  /* Grille 3 colonnes homepage */
   .home-start-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -286,31 +284,49 @@
     margin: 0 auto;
   }
 
-  /* Carte de parcours homepage — glassmorphism sombre */
+  /* Carte de parcours homepage — papier, filet fin, ombre douce */
   .home-start-card {
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 16px;
+    border: 1px solid rgb(var(--ij-border));
+    border-radius: 12px;
     padding: 1.75rem;
-    background: rgba(255, 255, 255, 0.025);
-    backdrop-filter: blur(12px);
+    background: rgb(var(--ij-surface));
     transition:
       border-color 0.25s ease,
-      background 0.25s ease,
       box-shadow 0.25s ease,
       transform 0.2s ease;
   }
 
   .home-start-card:hover {
-    border-color: rgba(59, 130, 246, 0.38);
-    background: linear-gradient(
-      145deg,
-      rgba(37, 99, 235, 0.1) 0%,
-      rgba(15, 23, 42, 0.08) 100%
-    );
-    box-shadow:
-      0 12px 40px rgba(37, 99, 235, 0.14),
-      0 0 0 1px rgba(255, 255, 255, 0.06);
-    transform: translateY(-3px);
+    border-color: rgb(var(--ij-border-strong));
+    box-shadow: 0 2px 4px rgba(11, 18, 32, 0.06), 0 8px 24px rgba(11, 18, 32, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Module produit de données : carte blanche, bordure fine, rayon modéré. */
+  .module-card {
+    border: 1px solid rgb(var(--ij-border));
+    border-radius: 12px;
+    background: rgb(var(--ij-surface));
+  }
+  .module-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgb(var(--ij-border));
+  }
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* Barre de progression des modules */
@@ -319,10 +335,10 @@
     align-items: center;
     gap: 1rem;
     padding: 0.6rem 1.25rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgb(var(--ij-surface));
+    border: 1px solid rgb(var(--ij-border));
     font-size: 0.8rem;
-    color: #94a3b8;
+    color: rgb(var(--ij-text-muted));
     border-radius: 10px;
     margin-bottom: 1rem;
   }
@@ -330,14 +346,14 @@
   .progress-track {
     flex: 1;
     height: 5px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgb(var(--ij-surface-2));
     border-radius: 999px;
     overflow: hidden;
   }
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    background: rgb(var(--ij-accent));
     border-radius: 999px;
     transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
@@ -346,19 +362,6 @@
     .home-start-grid {
       grid-template-columns: 1fr;
     }
-  }
-}
-
-/* ─────────────────────────────────────────────────────────
-   Typographie globale — défaut H2/H3 = DM Sans.
-   Placé dans @layer base pour que les utilitaires Tailwind (`font-display`,
-   `font-sans`, etc.) puissent surcharger explicitement ce défaut.
-   h1 : reste Instrument Serif pour les pages hero/marketing.
-   ───────────────────────────────────────────────────────── */
-@layer base {
-  h2,
-  h3 {
-    font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   }
 }
 

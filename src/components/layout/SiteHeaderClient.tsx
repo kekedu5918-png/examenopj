@@ -48,10 +48,10 @@ const NAV_UNDERLINE_LAYOUT_ID = 'site-header-nav-underline';
 const navBtn =
   'relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg xl:px-3';
 const navInactive = 'text-ij-text-muted hover:text-ij-text';
-const navActive = 'font-semibold text-ij-text';
+const navActive = 'bg-ij-accent-soft font-semibold text-ij-accent';
 const dropSurface =
-  'min-w-[220px] border-ij-border bg-ij-surface text-ij-text shadow-ij-soft dark:border-ij-border dark:bg-ij-surface-2';
-const dropItemFocus = 'focus:bg-ij-surface-2 dark:focus:bg-ij-surface';
+  'min-w-[220px] rounded-xl border-ij-border bg-ij-surface text-ij-text shadow-ij-card';
+const dropItemFocus = 'focus:bg-ij-surface-2';
 const dropTriggerClass = cn(navBtn, 'border-0 bg-transparent');
 
 function NavUnderline({ reduceMotion }: { reduceMotion: boolean }) {
@@ -148,9 +148,9 @@ export function SiteHeaderClient({
   const entrainerActive = isActiveGroup(pathname, ['/entrainement', '/quiz', '/flashcards']);
 
   const ctaPrimaryClass =
-    'rounded-lg bg-ij-accent px-4 py-2 text-sm font-semibold text-ij-bg no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+    'rounded-md bg-ij-accent px-4 py-2 text-sm font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
   const ctaPrimaryCompactClass =
-    'rounded-lg bg-ij-accent px-2.5 py-1.5 text-[11px] font-semibold text-ij-bg no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+    'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md bg-ij-accent px-3 py-1.5 text-xs font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
 
   return (
     <div className='sticky top-0 z-[1000]'>
@@ -161,19 +161,13 @@ export function SiteHeaderClient({
         data-site-header
         data-scrolled={scrolled ? 'true' : 'false'}
         className={cn(
-          'relative border-b backdrop-blur-xl transition-[background,box-shadow,border-color] duration-300 [-webkit-backdrop-filter:blur(20px)]',
+          'relative border-b transition-[background,box-shadow,border-color] duration-300',
           scrolled
-            ? 'border-ij-border/90 bg-ij-surface/90 shadow-ij-card dark:border-ij-border dark:bg-ij-surface/95 dark:shadow-ij-elevated'
-            : 'border-transparent bg-transparent',
+            ? 'border-ij-border bg-ij-surface/95 shadow-ij-soft backdrop-blur'
+            : 'border-ij-border bg-ij-surface',
         )}
         aria-label='Navigation principale'
       >
-        {scrolled ? (
-          <div
-            className='pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-ij-accent/45 to-transparent'
-            aria-hidden
-          />
-        ) : null}
         <div className='mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-3 px-4 md:px-8'>
           <BrandWordmark href={homeHref} className='min-w-0 shrink' />
 
@@ -278,9 +272,9 @@ export function SiteHeaderClient({
             {!isPremium ? (
               <Link
                 href='/pricing'
-                className='inline-flex items-center gap-1 rounded-full bg-ij-accent px-3 py-1 text-[11px] font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+                className='inline-flex items-center gap-1 rounded-md bg-ij-accent px-3 py-1 text-[11px] font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               >
-                Premium ✨
+                Premium
               </Link>
             ) : null}
             {isLoggedIn ? (
@@ -315,7 +309,7 @@ export function SiteHeaderClient({
           </div>
 
           <div className='flex items-center gap-1 lg:hidden'>
-            <ThemeToggle />
+            <span className='hidden min-[430px]:block'><ThemeToggle /></span>
             {quizStreak > 0 ? (
               <span
                 className='inline-flex items-center gap-0.5 rounded-md border border-ij-warning/35 bg-ij-warning/10 px-1.5 py-0.5 text-[10px] font-semibold text-ij-warning'
@@ -328,7 +322,7 @@ export function SiteHeaderClient({
             {!isPremium ? (
               <Link
                 href='/pricing'
-                className='inline-flex shrink-0 items-center gap-1 rounded-full bg-ij-accent px-2 py-1 text-[10px] font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+                className='hidden shrink-0 items-center gap-1 rounded-md bg-ij-accent px-2 py-1 text-[10px] min-[430px]:inline-flex font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               >
                 Premium
               </Link>
@@ -338,7 +332,7 @@ export function SiteHeaderClient({
             </Link>
             <button
               type='button'
-              className='inline-flex rounded-lg p-2 text-ij-text-muted transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+              className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ij-text-muted transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               aria-expanded={mobileOpen}
               aria-controls={mobileMenuId}
               onClick={() => setMobileOpen(true)}
@@ -358,7 +352,7 @@ export function SiteHeaderClient({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className='fixed inset-0 z-[1001] bg-black/60 lg:hidden'
+              className='fixed inset-0 z-[1001] bg-ij-text/40 lg:hidden'
               aria-label='Fermer le menu'
               onClick={() => setMobileOpen(false)}
             />
@@ -371,14 +365,14 @@ export function SiteHeaderClient({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.28 }}
-              className='fixed right-0 top-0 z-[1002] flex h-full w-[min(88vw,320px)] flex-col border-l border-ij-border bg-ij-surface-2 shadow-ij-elevated lg:hidden'
+              className='fixed right-0 top-0 z-[1002] flex h-full w-[min(88vw,320px)] flex-col border-l border-ij-border bg-ij-surface shadow-ij-elevated lg:hidden'
             >
               <div className='flex items-center justify-between border-b border-ij-border px-4 py-3'>
                 <span className='text-sm font-bold text-ij-text'>Menu</span>
                 <button
                   type='button'
                   onClick={() => setMobileOpen(false)}
-                  className='rounded-lg p-2 text-ij-text-muted transition-colors hover:bg-ij-surface hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface-2'
+                  className='rounded-lg p-2 text-ij-text-muted transition-colors hover:bg-ij-surface hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
                   aria-label='Fermer'
                 >
                   <X className='h-5 w-5' />
@@ -387,21 +381,21 @@ export function SiteHeaderClient({
               <nav className='flex-1 overflow-y-auto px-3 py-4' aria-label='Navigation mobile'>
                 <Link
                   href='/fondamentaux'
-                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
                   onClick={() => setMobileOpen(false)}
                 >
                   Fondamentaux
                 </Link>
                 <Link
                   href='/infractions'
-                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
                   onClick={() => setMobileOpen(false)}
                 >
                   Infractions
                 </Link>
                 <Link
                   href='/enquetes'
-                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
                   onClick={() => setMobileOpen(false)}
                 >
                   Enquêtes
@@ -411,7 +405,7 @@ export function SiteHeaderClient({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                      className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
                       onClick={() => setMobileOpen(false)}
                     >
                       {item.label}
@@ -423,7 +417,7 @@ export function SiteHeaderClient({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                      className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
                       onClick={() => setMobileOpen(false)}
                     >
                       {item.label}
@@ -436,7 +430,7 @@ export function SiteHeaderClient({
                   <div className='flex flex-col gap-2'>
                     <Link
                       href='/account'
-                      className='rounded-lg border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface-2'
+                      className='rounded-md border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
                       onClick={() => setMobileOpen(false)}
                     >
                       Compte
@@ -447,14 +441,14 @@ export function SiteHeaderClient({
                   <div className='flex flex-col gap-2'>
                     <Link
                       href='/login'
-                      className='rounded-lg border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface-2'
+                      className='rounded-md border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
                       onClick={() => setMobileOpen(false)}
                     >
                       Connexion
                     </Link>
                     <Link
                       href='/inscription'
-                      className='rounded-lg bg-ij-accent py-2.5 text-center text-sm font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface-2'
+                      className='rounded-md bg-ij-accent py-2.5 text-center text-sm font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
                       onClick={() => setMobileOpen(false)}
                     >
                       Commencer gratuitement →

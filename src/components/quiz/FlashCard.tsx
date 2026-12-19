@@ -46,7 +46,7 @@ export function FlashCard({
   }
 
   const cardSurface =
-    'flex min-h-[280px] w-full cursor-pointer flex-col rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 shadow-sm dark:border-white/10';
+    'flex min-h-[280px] w-full cursor-pointer flex-col rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 shadow-sm ';
 
   return (
     <div className="flex w-full max-w-lg flex-col gap-6">
@@ -114,7 +114,7 @@ export function FlashCard({
           >
             <button
               type="button"
-              className="absolute inset-0 flex h-full w-full flex-col items-center justify-between rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 text-center shadow-sm [backface-visibility:hidden] dark:border-white/10"
+              className="absolute inset-0 flex h-full w-full flex-col items-center justify-between rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 text-center shadow-sm [backface-visibility:hidden] "
               style={{ transform: 'rotateY(0deg)', WebkitBackfaceVisibility: 'hidden', backfaceVisibility: 'hidden' }}
               onClick={() => setIsFlipped(true)}
               disabled={isFlipped}
@@ -132,7 +132,7 @@ export function FlashCard({
             </button>
 
             <div
-              className="absolute inset-0 flex h-full w-full cursor-default flex-col gap-4 overflow-y-auto rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 shadow-sm [backface-visibility:hidden] dark:border-white/10"
+              className="absolute inset-0 flex h-full w-full cursor-default flex-col gap-4 overflow-y-auto rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 shadow-sm [backface-visibility:hidden] "
               style={{
                 transform: 'rotateY(180deg)',
                 WebkitBackfaceVisibility: 'hidden',
@@ -167,14 +167,14 @@ export function FlashCard({
           >
             <button
               type="button"
-              className="flex-1 rounded-xl border border-green-500/40 bg-green-500/10 py-3 text-sm font-semibold text-green-800 transition hover:bg-green-500/15 dark:text-green-200"
+              className="flex-1 rounded-xl border border-ij-success/40 bg-ij-success/10 py-3 text-sm font-semibold text-ij-success transition hover:bg-ij-success/15 "
               onClick={handleKnew}
             >
               ✓ Je savais
             </button>
             <button
               type="button"
-              className="flex-1 rounded-xl border border-red-500/40 bg-red-500/10 py-3 text-sm font-semibold text-red-800 transition hover:bg-red-500/15 dark:text-red-200"
+              className="flex-1 rounded-xl border border-ij-danger/40 bg-ij-danger/10 py-3 text-sm font-semibold text-ij-danger transition hover:bg-ij-danger/15 "
               onClick={handleDidntKnow}
             >
               ✗ À revoir

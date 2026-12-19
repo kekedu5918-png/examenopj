@@ -17,7 +17,7 @@ export function AccountSectionCard({ id, title, description, footer, children, c
     <section
       id={id}
       className={cn(
-        'm-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-ds-border/90 bg-gradient-to-b from-ds-bg-elevated to-ds-bg-secondary/80 shadow-sm ring-1 ring-black/[0.04] dark:from-zinc-900/95 dark:to-zinc-950/90 dark:ring-white/[0.08]',
+        'm-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-ds-border/90 bg-gradient-to-b from-ds-bg-elevated to-ds-bg-secondary/80 shadow-sm ring-1 ring-ij-text/[0.04]',
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function AccountSectionCard({ id, title, description, footer, children, c
         <div className={cn(description ? 'mt-5' : 'mt-4')}>{children}</div>
       </div>
       {footer != null ? (
-        <div className='flex justify-end border-t border-ds-border/80 bg-ds-bg-primary/30 px-5 py-4 dark:border-zinc-800 dark:bg-black/20'>
+        <div className='flex justify-end border-t border-ds-border/80 bg-ds-bg-primary/30 px-5 py-4'>
           {footer}
         </div>
       ) : null}

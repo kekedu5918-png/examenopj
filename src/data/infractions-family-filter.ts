@@ -42,5 +42,6 @@ export function fasciculeToFamily(fasc: RecapFasciculeId): Exclude<InfractionFam
 
 export function matchesInfractionFamily(item: InfractionCatalogItem, family: InfractionFamily): boolean {
   if (family === 'all') return true;
-  return fasciculeToFamily(item.fascicule) === family;
+  if (fasciculeToFamily(item.fascicule) === family) return true;
+  return (item.alsoInFascicules ?? []).some((f) => fasciculeToFamily(f) === family);
 }

@@ -1,4 +1,9 @@
-const OPJ_WRITTEN_EXAM_UTC_MS = Date.UTC(2026, 5, 11);
+import { EXAM_OFFICIAL_DATE } from '@/constants/site';
+
+/** Prochain examen daté : 8 janvier 2027. Second examen en juin 2027. */
+const OPJ_WRITTEN_EXAM_UTC_MS: number | null = EXAM_OFFICIAL_DATE
+  ? Date.UTC(EXAM_OFFICIAL_DATE.getFullYear(), EXAM_OFFICIAL_DATE.getMonth(), EXAM_OFFICIAL_DATE.getDate())
+  : null;
 
 /** « Aujourd’hui » civil à Paris (évite SSR UTC ≠ navigateur → mismatch #425). */
 function parisCalendarStartUtcMs(d: Date): number {
@@ -14,7 +19,8 @@ function parisCalendarStartUtcMs(d: Date): number {
   return Date.UTC(y, m - 1, day);
 }
 
-export function getDaysUntilOpjWrittenExam(now: Date = new Date()): number {
+export function getDaysUntilOpjWrittenExam(now: Date = new Date()): number | null {
+  if (OPJ_WRITTEN_EXAM_UTC_MS === null) return null;
   const start = parisCalendarStartUtcMs(now);
   return Math.max(0, Math.ceil((OPJ_WRITTEN_EXAM_UTC_MS - start) / 86_400_000));
 }

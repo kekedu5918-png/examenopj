@@ -89,10 +89,10 @@ export function PricingCard({
 
   return (
     <WithSexyBorder variant={metadata.price_card_variant} className='w-full flex-1'>
-      <div className='flex w-full flex-col rounded-md border border-zinc-800 bg-black p-4 lg:p-8'>
+      <div className='flex w-full flex-col rounded-lg border border-ij-border bg-ij-surface p-4 shadow-ij-soft lg:p-8'>
         <div className='p-4'>
-          <div className='mb-1 text-center font-alt text-xl font-bold'>{product.name}</div>
-          <div className='flex justify-center gap-0.5 text-zinc-400'>
+          <div className='mb-1 text-center font-ij-display text-xl font-semibold text-ij-text'>{product.name}</div>
+          <div className='flex justify-center gap-0.5 text-ij-text-muted'>
             <span className='font-semibold'>
               {yearPrice && isBillingIntervalYearly
                 ? '$' + yearPrice / 100
@@ -145,8 +145,8 @@ export function PricingCard({
 function CheckItem({ text }: { text: string }) {
   return (
     <div className='flex items-center gap-2'>
-      <IoCheckmark className='my-auto flex-shrink-0 text-slate-500' />
-      <p className='text-sm font-medium text-white first-letter:capitalize'>{text}</p>
+      <IoCheckmark className='my-auto flex-shrink-0 text-ij-accent' />
+      <p className='text-sm font-medium text-ij-text first-letter:capitalize'>{text}</p>
     </div>
   );
 }

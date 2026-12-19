@@ -16,9 +16,9 @@ export const HOME_PAGE_FAQ_ITEMS: readonly HomeFaqItem[] = [
       "L'examen OPJ comporte 3 épreuves : l'Épreuve 1 (DPG/DPS, 3h, coef. 2), l'Épreuve 2 (procédure pénale et rédaction de PV, 4h) et l'Épreuve 3 (oral, mise en situation, 40 min de préparation).",
   },
   {
-    question: 'Le contenu d’ExamenOPJ est-il à jour pour la session 2026 ?',
+    question: 'Le contenu d’ExamenOPJ est-il à jour pour la session 2027 ?',
     answer:
-      "Oui. ExamenOPJ est rédigé par un gardien de la paix actuellement en formation OPJ en présentiel. Les fiches sont mises à jour au fil des cours, et les réformes législatives 2025 sont intégrées dans plusieurs fiches identifiées par un badge « Mise à jour 2025 ».",
+      "Le contenu est aligné sur le programme officiel et les réformes législatives récentes sont intégrées dans plusieurs fiches identifiées par un badge « Mise à jour 2025 ». La date officielle de l'examen 2027 n'étant pas encore publiée, le site sera mis à jour dès son annonce.",
   },
   {
     question: 'Quelle est la différence entre l’accès gratuit et Premium ?',

@@ -1,4 +1,5 @@
 import { isUserInSignupTrialPeriod } from '@/features/access/trial-window';
+import { getPremiumPass } from '@/features/account/controllers/get-premium-pass';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getSubscription } from '@/features/account/controllers/get-subscription';
 
@@ -18,12 +19,12 @@ export type ContentAccessSnapshot = {
 };
 
 /**
- * Accès contenu : abonnement Stripe actif → tout débloqué.
+ * Accès contenu : abonnement Stripe actif ou Pass annuel actif → tout débloqué.
  * Sinon 7 jours complets dès l’inscription (date `auth.users`), puis freemium.
  */
 export async function getContentAccess(): Promise<ContentAccessSnapshot> {
-  const subscription = await getSubscription();
-  if (subscription) {
+  const [subscription, pass] = await Promise.all([getSubscription(), getPremiumPass()]);
+  if (subscription || pass) {
     return { tier: 'full', maxQuizQuestionsPerDay: null, maxFlashcardsPerDay: null };
   }
 

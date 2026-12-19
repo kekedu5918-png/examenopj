@@ -41,22 +41,22 @@ export function AccountMenu({ signOut }: { signOut: () => Promise<ActionResponse
         <button
           type='button'
           aria-label='Menu compte'
-          className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 outline-none ring-offset-2 ring-offset-examen-canvas transition hover:bg-white/[0.08] hover:text-white focus-visible:ring-2 focus-visible:ring-examen-accent/50'
+          className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ij-text/90 outline-none ring-offset-2 ring-offset-ij-bg transition hover:bg-ij-surface-2 hover:text-ij-text focus-visible:ring-2 focus-visible:ring-ij-accent/50'
         >
           <UserRound className='h-6 w-6' strokeWidth={1.75} aria-hidden />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align='end' sideOffset={8} className='min-w-[12rem] border-white/10 bg-examen-raised text-examen-ink'>
-        <DropdownMenuItem asChild className='focus:bg-white/10'>
+      <DropdownMenuContent align='end' sideOffset={8} className='min-w-[12rem] border-ij-border bg-ij-surface text-ij-text'>
+        <DropdownMenuItem asChild className='focus:bg-ij-surface'>
           <Link href='/account'>Mon espace</Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className='focus:bg-white/10'>
+        <DropdownMenuItem asChild className='focus:bg-ij-surface'>
           <Link href='/dashboard/progression'>Statistiques</Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className='focus:bg-white/10'>
+        <DropdownMenuItem asChild className='focus:bg-ij-surface'>
           <Link href='/account'>Mon compte</Link>
         </DropdownMenuItem>
-        <DropdownMenuItem className='focus:bg-white/10' onClick={handleLogoutClick}>
+        <DropdownMenuItem className='focus:bg-ij-surface' onClick={handleLogoutClick}>
           Déconnexion
         </DropdownMenuItem>
       </DropdownMenuContent>

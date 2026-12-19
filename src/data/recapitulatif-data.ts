@@ -24,15 +24,15 @@ export const PRIORITE_ORDER: Record<RecapPriorite, number> = {
 
 export const PRIORITE_EXAMEN_BADGE: Record<RecapPriorite, { label: string; className: string }> = {
   core: {
-    label: 'Prioritaire',
+    label: 'Incontournable',
     className: 'border-ij-danger/45 bg-ij-danger/15 text-ij-text',
   },
   freq: {
-    label: 'Très probable',
+    label: 'Forte chance',
     className: 'border-ij-warning/45 bg-ij-warning/12 text-ij-text',
   },
   secours: {
-    label: 'À sécuriser',
+    label: 'À connaître',
     className: 'border-ij-border bg-ij-text/[0.08] text-ij-text-muted',
   },
 };
@@ -43,6 +43,8 @@ export type RecapRow = {
   materiel: string;
   moral: string;
   priorite?: RecapPriorite;
+  /** Familles supplémentaires où la fiche doit aussi être visible (double classement, sans doublon). */
+  alsoInFascicules?: RecapFasciculeId[];
   /** Ex. « Très souvent cité au programme » — mention éditoriale. */
   noteExamen?: string;
 };
@@ -67,7 +69,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'La mise en danger de la personne',
-    headerClass: 'bg-rose-900/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**Le risque causé à autrui**',
@@ -116,7 +118,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'Les atteintes aux libertés de la personne',
-    headerClass: 'bg-rose-900/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**L\'enlèvement et la séquestration**',
@@ -131,7 +133,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'Les atteintes à la dignité de la personne',
-    headerClass: 'bg-rose-800/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**Les discriminations**',
@@ -220,7 +222,7 @@ export const recapSections: RecapSection[] = [
     fascicule: 'F01',
     fasciculePart: 'Partie 2',
     groupTitle: 'Les atteintes à la personnalité',
-    headerClass: 'bg-rose-800/70 text-rose-50',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**L\'atteinte à l\'intimité de la vie privée**',
@@ -303,7 +305,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-vol',
     fascicule: 'F02',
     groupTitle: 'LE VOL',
-    headerClass: 'bg-sky-950/80 text-sky-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Le vol**',
@@ -320,7 +322,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-voisines',
     fascicule: 'F02',
     groupTitle: 'INFRACTIONS VOISINES DU VOL',
-    headerClass: 'bg-sky-900/70 text-sky-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**L\'extorsion**',
@@ -369,7 +371,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-recel',
     fascicule: 'F02',
     groupTitle: 'RECEL ET NON-JUSTIFICATION DE RESSOURCES',
-    headerClass: 'bg-cyan-900/70 text-cyan-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Le recel**',
@@ -391,7 +393,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-destruc',
     fascicule: 'F02',
     groupTitle: 'DESTRUCTIONS, DÉGRADATIONS ET DÉTÉRIORATIONS',
-    headerClass: 'bg-indigo-900/70 text-indigo-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Destruction/dégradation/détérioration — dommage important**',
@@ -482,7 +484,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-stad',
     fascicule: 'F02',
     groupTitle: 'ATTEINTES AUX STAD',
-    headerClass: 'bg-violet-900/70 text-violet-50',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Accès ou maintien frauduleux dans un STAD**',
@@ -522,7 +524,7 @@ export const recapSections: RecapSection[] = [
     id: 'f02-contrefacon',
     fascicule: 'F02',
     groupTitle: 'CONTREFAÇONS ET FALSIFICATIONS',
-    headerClass: 'bg-teal-900/70 text-teal-50',
+    headerClass: 'bg-ij-success/10 text-ij-success',
     rows: [
       {
         infraction: '**Contrefaçons et falsifications de chèques ou autre instrument de paiement**',
@@ -595,6 +597,7 @@ export type InfractionCatalogItem = {
   materiel: string;
   moral: string;
   priorite?: RecapPriorite;
+  alsoInFascicules?: RecapFasciculeId[];
   noteExamen?: string;
   flashcardsCat?: 'atteintes-aux-personnes' | 'atteintes-aux-biens';
   /** Renseigné côté UI via correspondance flashcards (OUI / NON) */
@@ -620,7 +623,13 @@ export function fasciculeToRecapFilter(f: RecapFasciculeId): Exclude<RecapFascic
   return (e?.[0] ?? 'f02') as Exclude<RecapFasciculeFilter, 'all'>;
 }
 
-/** Liste plate pour la page Infractions (hors placeholder « À compléter »). */
+/**
+ * Liste plate pour la page Infractions (hors placeholder « À compléter »).
+ * ⚠️ Les ids sont positionnels (`<section>-r<index>`) et la progression
+ * « Je maîtrise » des comptes y est rattachée : ne jamais insérer, réordonner
+ * ni supprimer une ligne au milieu d'une section. Ajouter en fin de section
+ * uniquement, ou prévoir une migration de correspondance des ids.
+ */
 export function getInfractionsCatalog(): InfractionCatalogItem[] {
   const out: InfractionCatalogItem[] = [];
   for (const s of recapSections) {
@@ -636,6 +645,7 @@ export function getInfractionsCatalog(): InfractionCatalogItem[] {
         materiel: row.materiel,
         moral: row.moral,
         priorite: row.priorite ?? 'secours',
+        alsoInFascicules: row.alsoInFascicules,
         noteExamen: row.noteExamen,
         flashcardsCat:
           s.fascicule === 'F01'

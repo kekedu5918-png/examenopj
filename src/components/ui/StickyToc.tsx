@@ -52,9 +52,9 @@ export function StickyToc({ items, title = 'Sommaire', className }: Props) {
       <aside className={cn('hidden lg:block', className)}>
         <nav
           aria-label={title}
-          className='sticky top-24 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4'
+          className='sticky top-24 rounded-2xl border border-ij-border bg-ij-surface p-4'
         >
-          <p className='mb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-600'>{title}</p>
+          <p className='mb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-ij-text-muted'>{title}</p>
           <ol className='space-y-0.5'>
             {items.map((item, i) => {
               const active = activeId === item.id;
@@ -65,14 +65,14 @@ export function StickyToc({ items, title = 'Sommaire', className }: Props) {
                     className={cn(
                       'flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-all duration-150',
                       active
-                        ? 'bg-cyan-500/10 text-cyan-200'
-                        : 'text-slate-500 hover:bg-white/[0.04] hover:text-slate-300',
+                        ? 'bg-ij-accent-soft text-ij-accent'
+                        : 'text-ij-text-muted hover:bg-ij-surface-2 hover:text-ij-text',
                     )}
                   >
                     <span
                       className={cn(
                         'flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-black transition-all',
-                        active ? 'bg-cyan-500/60 text-white' : 'bg-white/[0.06] text-slate-600',
+                        active ? 'bg-ij-accent-soft text-ij-text' : 'bg-ij-surface text-ij-text-muted',
                       )}
                     >
                       {i + 1}
@@ -100,8 +100,8 @@ export function StickyToc({ items, title = 'Sommaire', className }: Props) {
               className={cn(
                 'shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition',
                 active
-                  ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-200'
-                  : 'border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200',
+                  ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent'
+                  : 'border-ij-border text-ij-text-muted hover:border-ij-border-strong hover:text-ij-text',
               )}
             >
               {item.label}

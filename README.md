@@ -1,192 +1,88 @@
-<p align="center">
-  <h1 align="center">next-supabase-stripe-starter</h1>
-  <p align="center">
-    <a href="https://twitter.com/KolbySisk"><img src="/delete-me/github-banner.png" /></a>
-  </p>
-</p>
+# ExamenOPJ — examenopj.fr
 
-<p align="center">
-  <a href="https://twitter.com/kolbysisk" rel="nofollow"><img src="https://img.shields.io/badge/created%20by-@kolbysisk-e57060.svg" alt="Created by Kolby Sisk"></a>
-  <a href="https://opensource.org/licenses/MIT" rel="nofollow"><img src="https://img.shields.io/github/license/kolbysisk/next-supabase-stripe-starter" alt="License"></a>
-</p>
+Plateforme indépendante de révision pour l'examen d'officier de police judiciaire (OPJ),
+session 2027 (examens du 8 janvier et de juin 2027). Elle n'est affiliée ni à la Police
+nationale ni à l'administration et ne remplace ni la formation officielle ni les textes
+de référence publiés sur Légifrance.
 
-<p align="center">
-  <a href="https://next-supabase-stripe-starter-demo-mnqz.vercel.app" style="font-weight: bold; font-size: 20px; text-decoration: underline;">See the demo</a>
-</p>
+## Contenu
 
-## Introduction
+- **Référentiel infractions** : 165 fiches classées par famille (personnes, biens,
+  circulation routière, nation/État/paix publique, stupéfiants, mineurs et famille, armes),
+  tableau filtrable par classification, nature et chances de tomber à l'épreuve,
+  mode « Par cœur » mot pour mot avec auto-test, recherche sans accents.
+- **Fondamentaux** : 46 fiches en accès libre.
+- **Entraînement** : quiz corrigés, flashcards avec répétition espacée, ateliers PV
+  et rapport de synthèse, articulation interactive.
+- **Enquêtes** : 2 enquêtes complètes + 8 fiches d'enquête thématiques (Premium).
 
-Bootstrap your SaaS with a modern tech stack built to move quick. Follow the guide to get started.
+## Offre
 
-### What's included
+| Plan | Prix | Accès |
+| --- | --- | --- |
+| Gratuit | 0 € | Fondamentaux, référentiel en consultation, 5 quiz/jour |
+| Premium mensuel | 9,90 €/mois | Tout le contenu, sans engagement |
+| Pass annuel | 49 € paiement unique | Tout le contenu pendant 12 mois à partir de l'achat |
 
-- Next.js 15
-- [Supabase](https://supabase.com) - Postgres database & user authentication
-- [Stripe](https://stripe.com) - [Checkout](https://stripe.com/docs/payments/checkout), [subscriptions](https://stripe.com/docs/billing/subscriptions/overview), and [customer portal](https://stripe.com/docs/customer-management)
-- [React Email](https://react.email/) - Easily build emails and send them with [Resend](https://resend.com)
-- [Tailwindcss](https://tailwindcss.com/) - CSS framework
-- [shadcn/ui](https://ui.shadcn.com) - Prebuilt accessible components
-- Webhooks to automatically synchronize Stripe with Supabase
-- Stripe fixture to bootstrap product data
-- Supabase migrations to bootstrap and manage your db schema
-- Responsive, performant, and accessible prebuilt pages
-- Animated button borders! Now you can look cool without nerds saying you shipped too late
+Essai gratuit de 7 jours à l'inscription, sans carte bancaire.
 
-## Getting started
+## Stack
 
-### 1. Setup Supabase
+- **Next.js 14** (App Router) + React 18 + TypeScript + Tailwind CSS
+- **Supabase** : Postgres, Auth (e-mail/mot de passe, Google, GitHub), RLS sur toutes les tables
+- **Stripe** : Checkout, abonnement mensuel, pass annuel en paiement unique,
+  portail client, webhooks signés et idempotents (droits premium, remboursements)
+- **Resend** : e-mails transactionnels et rappels (cron Vercel quotidien)
+- **Vercel** : hébergement, déploiements preview par branche
+- **PostHog** : mesure d'audience, uniquement après consentement
 
-1. Go to [supabase.com](https://supabase.com) and create a project
-1. Go to Project Settings → Database → Database password and click reset database password then click generate a new password. (I know you already made one, but this fixes a [bug with their CLI where it doesn't like special characters in the password](https://github.com/supabase/supabase/issues/15184))
-1. Save this password somewhere, you can't see it after closing the box
+## Démarrage local
 
-### 2. Setup Stripe
-
-1. Go to [stripe.com](https://stripe.com) and create a project
-1. Go to [Customer Portal Settings](https://dashboard.stripe.com/test/settings/billing/portal) and click the `Active test link` button
-
-### 3. Setup Resend
-
-1. Go to [resend.com](https://resend.com) and create an account
-1. Go to the [API Keys page](https://resend.com/api-keys) and create an API Key
-1. Add the [Supabase Resend integration](https://supabase.com/partners/integrations/resend)
-
-### 4. Deploy
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FKolbySisk%2Fnext-supabase-stripe-starter&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_DB_PASSWORD,NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY,STRIPE_SECRET_KEY,STRIPE_WEBHOOK_SECRET,RESEND_API_KEY&demo-title=AI%20Twitter%20Banner%20Demo&demo-url=https%3A%2F%2Fai-twitter-banner.vercel.app&integration-ids=oac_VqOgBHqhEoFTPzGkPd7L0iH6)
-
-1. Next click the deploy button ⬆️
-1. On the form create a new repo and add the Supabase integration
-1. Add the environment variables that you have available. For the stripe webhook secret just put any value - we will come back to update this after configuring the webhook
-1. Click Deploy
-1. While you wait, clone your new repo and open it in your code editor. Then create a file named `.env.local`. Copy and pase the contents of `.env.local.example` into this file and add the correct values. They should be the same values you added in above.
-
-![Vercel env config](/delete-me/deplyoment-env.png)
-
-### 5. Stripe Webhook
-
-1. After deploying go to your Vercel dashboard and find your Vercel URL
-1. Next go to your Stripe dashboard, click `Developers` in the top nav, and then the `Webhooks` tab
-1. Add an endpoint. Enter your Vercel URL followed by `/api/webhooks`
-1. Click `Select events`
-1. Check `Select all events`
-1. Scroll to the bottom of the page and click `Add endpoint`
-1. Click to `Reveal` signing secret and copy it
-1. Go to your `Vercel project settings` → `Environment Variables`
-1. Update the value of the `STRIPE_WEBHOOK_SECRET` env with your newly acquired webhook secret. Press `Save`
-
-### 6. Run Supabase Migration
-
-Now we're going to run the initial [Supabase Migration](https://supabase.com/docs/reference/cli/supabase-migration-new) to create your database tables.
-
-1. Run `bunx supabase login`
-1. Run `bunx supabase init`
-1. Open your `package.json` and update both `UPDATE_THIS_WITH_YOUR_SUPABASE_PROJECT_ID` strings with your supabase project id
-1. Run `bun run supabase:link`
-1. Run `bun run migration:up`
-
-### 7. Run Stripe Fixture
-
-[Stripe fixtures](https://stripe.com/docs/cli/fixtures) are an easy way to configure your product offering without messing around in the Stripe UI.
-
-1. Install the [Stripe CLI](https://stripe.com/docs/stripe-cli#install). For Macs run: `brew install stripe/stripe-cli/stripe`
-1. Run (make sure to update the command with your Stripe sk) `stripe fixtures ./stripe-fixtures.json --api-key UPDATE_THIS_WITH_YOUR_STRIPE_SK`
-
-### 8. Last steps
-
-1. Do a `Search All` in your code editor for `UPDATE_THIS` and update all instances with the relevant value (**except for .env.local.example!**)
-1. Delete the `delete-me` dir
-
-### 9. Check it out!
-
-You did it! You should be able to look in your Stripe dashboard and see your products, and you should also see the same data has been populated in your Supabase database. Now let's test everything.
-
-1. Run `bun i`
-1. Run `bun run dev`.
-1. Go to the app and click `Get started for free` - this will take you to the login page
-1. We haven't configured auth providers, so for now click `Continue with Email` and submit your email address
-1. Click the link sent to your email and you should be redirected back to your app - authenticated
-1. Click `Get Started` on one of the plans. This will take you to a Stripe checkout page (In test mode)
-1. Enter `4242424242424242` as your credit card number. Fill out the rest of the form with any valid data and click Subscribe
-1. You should be redirect to the Account page where you can see your active subscription
-1. Click the `Manage your subscription` button
-
-**That's the end of the setup. The following are guides to help you code in your new codebase.**
-
----
-
-## Guides
-
-### Managing products
-
-Your products and prices are managed via the `stripe-fixtures.json` file. You can delete your test data in Stripe on the [Developers page](https://dashboard.stripe.com/test/developers), make the changes you'd like, and then run the fixture command from above. When changes are made in Stripe the webhook hits the api route at `src/app/api/webhooks`. The handler will synchronize the data sent from Stripe to your Supabase database.
-
-The `metadata` field in your fixture is where we can store info about the product that can be used in your app. For example, say you have a basic product, and one of the features of the product includes a max number of team invites. You can add a field to the metadata like `team_invites`. Then update the Zod schema in `src/features/pricing/models/product-metadata.ts`
-
-Then you can make use of it like this:
-
-```ts
-const products = await getProducts();
-const productMetadata = productMetadataSchema.parse(products[0].metadata); // Now it's typesafe 🙌!
-productMetadata.teamInvites; // The value you set in the fixture
+```bash
+npm install
+cp .env.local.example .env.local   # renseigner les variables ci-dessous
+npm run dev
 ```
 
-### Managing your database schema
+### Variables d'environnement (noms uniquement)
 
-[Migrations](https://supabase.com/docs/reference/cli/supabase-migration-new) are a powerful concept for managing your database schema. Any changes you make to your database schema should be done through migrations.
+| Variable | Rôle |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL du projet Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé publique Supabase (RLS appliquée) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clé service-role, serveur uniquement (webhooks, cron) |
+| `STRIPE_SECRET_KEY` | Clé secrète Stripe |
+| `STRIPE_WEBHOOK_SECRET` | Secret de signature du webhook Stripe |
+| `NEXT_PUBLIC_SITE_URL` | URL publique du site |
+| `RESEND_API_KEY` / `RESEND_FROM_EMAIL` | Envoi d'e-mails |
+| `CRON_SECRET` | Protection du cron de rappels |
+| `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` | Mesure d'audience (optionnel) |
 
-Say you want to add a table named `invites`.
+Ne jamais commiter de valeur de secret : seuls les noms figurent ici.
 
-First run `npm run migration:new add-invites-table`
-Then edit your file to include:
+## Base de données
 
-```sql
-create table invites (
-  id uuid not null primary key default gen_random_uuid(),
-  email text not null,
-);
-alter table invites enable row level security;
+Les migrations vivent dans `supabase/migrations/` et sont la source de vérité du schéma.
+Toute nouvelle table doit activer RLS et définir ses politiques dans la même migration.
+Le code tolère l'absence temporaire d'une table récente (lecture dégradée) pour permettre
+de déployer le code avant d'appliquer la migration.
+
+## Stripe
+
+Les produits et prix de référence sont décrits dans `stripe-fixtures.json`
+(mensuel 990 centimes récurrent, pass annuel 4 900 centimes en paiement unique,
+métadonnée `price_card_variant`). Le webhook doit déclarer au minimum :
+`checkout.session.completed`, `checkout.session.expired`, `charge.refunded`,
+les événements produits/prix/abonnements et `invoice.payment_failed`.
+
+## Qualité
+
+```bash
+npm test          # Vitest
+npx tsc --noEmit  # Typecheck
+npm run build     # Build de production
+npm run lint      # ESLint
 ```
 
-Then run `npm run migration:up` and your table will be added.
-
-### Configuring auth providers
-
-There are many auth providers you can choose from. [See the Supabase docs](https://supabase.com/docs/guides/auth#providers) for the full the list and their respective guides to configure them.
-
-### Styling
-
-- [Learn more about shadcn/ui components](https://ui.shadcn.com/docs)
-- [Learn more about theming with shadcn/ui](https://ui.shadcn.com/docs/theming)
-- [Learn more about the Tailwindcss theme config](https://tailwindcss.com/docs/theme)
-
-### Emails
-
-Le dépôt n’inclut pas encore d’envoi d’e-mails actif. Pour ajouter [Resend](https://resend.com) + [React Email](https://react.email/), réinstallez le package `resend`, créez un client (ex. `libs/resend/resend-client.ts`) et appelez-le depuis une route API ou une Server Action. Référence : [React Email docs](https://react.email/docs/introduction).
-
-### File structure
-
-The file structure uses the group by `feature` concept. This is where you will colocate code related to a specific feature, with the exception of UI code. Typically you want to keep your UI code in the `app` dir, with the exception of reusable components. Most of the time reusable components will be agnostic to a feature and should live in the `components` dir. The `components/ui` dir is where `shadcn/ui` components are generated to.
-
-### Going live
-
-Follow these steps when you're ready to go live:
-
-1. Activate your Stripe account and set the dashboard to live mode
-1. Repeat the steps above to create a Stripe webhook in live mode, this time using your live url
-1. Update Vercel env variables with your live Stripe pk, sk, and whsec
-1. After Vercel has redeployed with your new env variables, run the fixture command using your Stripe sk
-
----
-
-## Support
-
-If you need help with the setup, or developing in the codebase, feel free to reach out to me on Twitter [@kolbysisk](https://twitter.com/KolbySisk) - I'm always happy to help.
-
-## Contribute
-
-PRs are always welcome.
-
----
-
-This project was inspired by Vercel's [nextjs-subscription-payments](https://github.com/vercel/nextjs-subscription-payments).
+Les compteurs affichés (fiches, questions) sont calculés depuis les données réelles.
+Aucune preuve sociale inventée : pas de faux avis, pas de faux utilisateurs.

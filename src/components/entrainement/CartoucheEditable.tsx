@@ -85,10 +85,10 @@ export function CartoucheEditable({
   const canSubmit = date.trim() && heure.trim() && qualite && titre.trim() && contenu.trim();
 
   return (
-    <div ref={innerRef} className='rounded-sm border border-slate-300 bg-white font-serif text-black shadow-sm'>
+    <div ref={innerRef} className='rounded-sm border border-ij-border bg-ij-surface font-serif text-ij-text shadow-sm'>
       <div className='grid grid-cols-1 md:grid-cols-[130px_1fr]'>
-        <div className='flex flex-row flex-wrap items-center justify-center gap-3 border-b border-slate-300 bg-slate-100 px-3 py-4 md:flex-col md:justify-center md:border-r md:border-b-0 md:py-6'>
-          <span className='rounded border border-slate-400 bg-white px-3 py-1 text-xl font-bold tabular-nums'>
+        <div className='flex flex-row flex-wrap items-center justify-center gap-3 border-b border-ij-border bg-ij-surface-2 px-3 py-4 md:flex-col md:justify-center md:border-r md:border-b-0 md:py-6'>
+          <span className='rounded border border-ij-border-strong bg-ij-surface px-3 py-1 text-xl font-bold tabular-nums'>
             {coteLabel(numero)}
           </span>
           <div className='flex w-full max-w-[280px] flex-col gap-2 md:w-auto md:max-w-none'>
@@ -100,7 +100,7 @@ export function CartoucheEditable({
               value={date}
               onChange={(e) => setDate(e.target.value)}
               placeholder='JJ/MM/AA'
-              className='w-full rounded border border-slate-400 bg-white px-2 py-1.5 text-center text-sm outline-none focus:border-blue-500'
+              className='w-full rounded border border-ij-border-strong bg-ij-surface px-2 py-1.5 text-center text-sm outline-none focus:border-ij-accent'
             />
             <label className='sr-only' htmlFor={`art-heure-${numero}`}>
               Heure
@@ -110,7 +110,7 @@ export function CartoucheEditable({
               value={heure}
               onChange={(e) => setHeure(e.target.value)}
               placeholder='HHhMM'
-              className='w-full rounded border border-slate-400 bg-white px-2 py-1.5 text-center text-sm outline-none focus:border-blue-500'
+              className='w-full rounded border border-ij-border-strong bg-ij-surface px-2 py-1.5 text-center text-sm outline-none focus:border-ij-accent'
             />
             <label className='sr-only' htmlFor={`art-qual-${numero}`}>
               Qualité
@@ -127,7 +127,7 @@ export function CartoucheEditable({
                   setQualiteSelect(v);
                 }
               }}
-              className='w-full rounded border border-slate-400 bg-white px-2 py-1.5 text-center text-sm outline-none focus:border-blue-500'
+              className='w-full rounded border border-ij-border-strong bg-ij-surface px-2 py-1.5 text-center text-sm outline-none focus:border-ij-accent'
             >
               {QUALITE_OPTIONS.map((q) => (
                 <option key={q} value={q}>
@@ -141,14 +141,14 @@ export function CartoucheEditable({
                 value={qualiteAutre}
                 onChange={(e) => setQualiteAutre(e.target.value)}
                 placeholder='Précisez la qualité'
-                className='w-full rounded border border-slate-400 bg-white px-2 py-1.5 text-sm outline-none focus:border-blue-500'
+                className='w-full rounded border border-ij-border-strong bg-ij-surface px-2 py-1.5 text-sm outline-none focus:border-ij-accent'
               />
             ) : null}
           </div>
         </div>
         <div className='flex flex-col gap-3 px-4 py-4 md:py-5'>
           <div>
-            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600' htmlFor={`art-titre-${numero}`}>
+            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-ij-text-muted' htmlFor={`art-titre-${numero}`}>
               Titre du PV
             </label>
             <input
@@ -156,11 +156,11 @@ export function CartoucheEditable({
               value={titre}
               onChange={(e) => setTitre(e.target.value)}
               placeholder='SAISINE – PLAINTE DE…'
-              className='w-full rounded border border-slate-400 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500'
+              className='w-full rounded border border-ij-border-strong bg-ij-surface px-3 py-2 text-sm outline-none focus:border-ij-accent'
             />
           </div>
           <div className='min-h-0 flex-1'>
-            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600' htmlFor={`art-contenu-${numero}`}>
+            <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-ij-text-muted' htmlFor={`art-contenu-${numero}`}>
               Contenu (une idée par ligne ; « - » ajouté si absent)
             </label>
             <textarea
@@ -171,11 +171,11 @@ export function CartoucheEditable({
                 '- Résumé des faits\n- Qualification\n- Cadre juridique\n- Actions menées\n- Annexes'
               }
               rows={6}
-              className='min-h-[120px] w-full resize-y rounded border border-slate-400 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500'
+              className='min-h-[120px] w-full resize-y rounded border border-ij-border-strong bg-ij-surface px-3 py-2 text-sm outline-none focus:border-ij-accent'
             />
           </div>
           {!canSubmit ? (
-            <p className='text-xs text-amber-700'>Remplissez tous les champs pour valider.</p>
+            <p className='text-xs text-ij-warning'>Remplissez tous les champs pour valider.</p>
           ) : null}
           <div className='flex flex-wrap gap-3 pt-1'>
             <button
@@ -183,8 +183,8 @@ export function CartoucheEditable({
               onClick={handleValidate}
               disabled={!canSubmit}
               className={cn(
-                'rounded-lg px-4 py-2.5 text-sm font-bold text-white transition',
-                canSubmit ? 'bg-emerald-600 hover:bg-emerald-700' : 'cursor-not-allowed bg-slate-400',
+                'rounded-lg px-4 py-2.5 text-sm font-bold text-ij-text transition',
+                canSubmit ? 'bg-ij-success hover:bg-ij-success' : 'cursor-not-allowed bg-ij-border',
               )}
             >
               Valider cette côte
@@ -193,7 +193,7 @@ export function CartoucheEditable({
               <button
                 type='button'
                 onClick={onTerminer}
-                className='rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-amber-700'
+                className='rounded-lg bg-ij-warning px-4 py-2.5 text-sm font-bold text-ij-bg transition hover:bg-ij-warning'
               >
                 Terminer l&apos;articulation
               </button>

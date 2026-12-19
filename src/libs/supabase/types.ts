@@ -262,6 +262,78 @@ export interface Database {
         };
         Relationships: [];
       };
+      premium_passes: {
+        Row: {
+          access_until: string;
+          amount_total: number | null;
+          created_at: string;
+          currency: string | null;
+          id: string;
+          metadata: Json | null;
+          price_id: string | null;
+          purchased_at: string;
+          refunded_at: string | null;
+          status: string;
+          stripe_charge_id: string | null;
+          stripe_checkout_session_id: string;
+          stripe_customer_id: string | null;
+          stripe_payment_intent_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          access_until: string;
+          amount_total?: number | null;
+          created_at?: string;
+          currency?: string | null;
+          id: string;
+          metadata?: Json | null;
+          price_id?: string | null;
+          purchased_at?: string;
+          refunded_at?: string | null;
+          status?: string;
+          stripe_charge_id?: string | null;
+          stripe_checkout_session_id: string;
+          stripe_customer_id?: string | null;
+          stripe_payment_intent_id?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          access_until?: string;
+          amount_total?: number | null;
+          created_at?: string;
+          currency?: string | null;
+          id?: string;
+          metadata?: Json | null;
+          price_id?: string | null;
+          purchased_at?: string;
+          refunded_at?: string | null;
+          status?: string;
+          stripe_charge_id?: string | null;
+          stripe_checkout_session_id?: string;
+          stripe_customer_id?: string | null;
+          stripe_payment_intent_id?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'premium_passes_price_id_fkey';
+            columns: ['price_id'];
+            isOneToOne: false;
+            referencedRelation: 'prices';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'premium_passes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          }
+        ];
+      };
       prices: {
         Row: {
           active: boolean | null;
@@ -739,6 +811,35 @@ export interface Database {
           created_at?: string;
         };
         Relationships: [];
+      };
+      user_infraction_mastery: {
+        Row: {
+          infraction_id: string;
+          mastered: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          infraction_id: string;
+          mastered?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          infraction_id?: string;
+          mastered?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_infraction_mastery_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          }
+        ];
       };
       user_node_progress: {
         Row: {

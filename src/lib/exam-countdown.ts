@@ -1,8 +1,10 @@
-/** Date de l’examen OPJ — session juin 2026 (référence produit). */
-export const EXAM_OPJ_DATE_2026 = new Date('2026-06-11T08:00:00+02:00');
+import { EXAM_DATE_NOTICE, EXAM_OFFICIAL_DATE } from '@/constants/site';
 
-/** Jours restants avant l’examen (≥ 0). */
-export function getDaysUntilExam(date: Date = EXAM_OPJ_DATE_2026): number {
+/**
+ * Jours restants avant le prochain examen daté (8 janvier 2027).
+ */
+export function getDaysUntilExam(date: Date | null = EXAM_OFFICIAL_DATE): number | null {
+  if (!date) return null;
   const now = new Date();
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const startOfExam = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
@@ -11,5 +13,6 @@ export function getDaysUntilExam(date: Date = EXAM_OPJ_DATE_2026): number {
 
 export function formatExamCountdownBadge(): string {
   const d = getDaysUntilExam();
-  return `Session 2026 — J-${d} avant l'examen`;
+  if (d === null) return EXAM_DATE_NOTICE;
+  return `Session 2027 — J-${d} avant l'examen`;
 }

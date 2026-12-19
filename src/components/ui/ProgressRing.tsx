@@ -20,8 +20,8 @@ export function ProgressRing({
   max,
   size = 80,
   strokeWidth = 8,
-  colorClass = 'stroke-cyan-400',
-  trackClass = 'stroke-white/10',
+  colorClass = 'stroke-ij-accent',
+  trackClass = 'stroke-ij-bg',
   children,
   className,
 }: Props) {

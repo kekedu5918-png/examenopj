@@ -1,20 +1,20 @@
 /** Dégradés distincts par numéro de fascicule F01–F15 (cercle module). */
 export const MODULE_NUM_GRADIENTS: readonly string[] = [
-  'from-[#3B82F6] to-[#06B6D4]', // F01 bleu
-  'from-[#7C3AED] to-[#EC4899]', // F02 violet
-  'from-[#EA580C] to-[#FBBF24]', // F03 orange
-  'from-[#059669] to-[#34D399]', // F04 émeraude
-  'from-[#DC2626] to-[#F87171]', // F05 rouge
-  'from-[#0EA5E9] to-[#6366F1]', // F06 ciel / indigo
-  'from-[#A855F7] to-[#38BDF8]', // mauve / cyan
-  'from-[#D97706] to-[#F472B6]', // ambre / rose
-  'from-[#2563EB] to-[#A78BFA]', // bleu / lavande
-  'from-[#14B8A6] to-[#84CC16]', // teal / lime
-  'from-[#E11D48] to-[#FB923C]', // rose / orange
-  'from-[#4F46E5] to-[#22D3EE]', // indigo / cyan
-  'from-[#B45309] to-[#FDE047]', // brun / jaune
-  'from-[#15803D] to-[#2DD4BF]', // vert
-  'from-[#BE185D] to-[#7C3AED]', // fuchsia / violet
+  'from-ij-accent to-ij-accent', // F01 bleu
+  'from-ij-accent to-ij-accent', // F02 violet
+  'from-ij-accent to-ij-accent-soft', // F03 orange
+  'from-ij-accent to-ij-accent', // F04 émeraude
+  'from-ij-accent to-ij-accent', // F05 rouge
+  'from-ij-accent to-ij-accent', // F06 ciel / indigo
+  'from-ij-accent to-ij-accent', // mauve / cyan
+  'from-ij-accent to-ij-accent', // ambre / rose
+  'from-ij-accent to-ij-accent-soft', // bleu / lavande
+  'from-ij-accent to-ij-accent', // teal / lime
+  'from-ij-accent to-ij-accent', // rose / orange
+  'from-ij-accent to-ij-accent', // indigo / cyan
+  'from-ij-accent to-ij-accent-soft', // brun / jaune
+  'from-ij-accent-soft to-ij-accent', // vert
+  'from-ij-accent to-ij-accent', // fuchsia / violet
 ];
 
 export function getModuleNumGradient(numero: number): string {

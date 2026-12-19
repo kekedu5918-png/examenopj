@@ -79,8 +79,8 @@ export function SessionProgress({
           'sticky top-0 z-50 flex h-12 w-full shrink-0 items-center gap-2 border-b px-2 md:gap-3 md:px-4',
           'border-[var(--ds-border)] bg-[color-mix(in_srgb,var(--ds-bg-primary)_88%,transparent)] backdrop-blur-md',
           'supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--ds-bg-primary)_78%,transparent)]',
-          'dark:border-white/10 dark:bg-[color-mix(in_srgb,var(--ds-bg-primary)_90%,transparent)]',
-          'dark:supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--ds-bg-primary)_82%,transparent)]',
+          ' ',
+          '',
         )}
       >
         <button
@@ -94,7 +94,7 @@ export function SessionProgress({
 
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-1">
           <div
-            className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--ds-bg-elevated)] ring-1 ring-[var(--ds-border)] dark:ring-white/10"
+            className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--ds-bg-elevated)] ring-1 ring-[var(--ds-border)] "
             role="progressbar"
             aria-valuenow={Math.round(progressPct)}
             aria-valuemin={0}
@@ -161,7 +161,7 @@ export function SessionProgress({
                     className={cn(
                       'h-4 w-4 md:h-[18px] md:w-[18px]',
                       full
-                        ? 'fill-red-500 text-red-500'
+                        ? 'fill-ij-danger text-ij-danger'
                         : 'fill-none text-[var(--ds-text-muted)] opacity-80',
                     )}
                     strokeWidth={full ? 0 : 1.75}
@@ -172,13 +172,13 @@ export function SessionProgress({
             })}
           </div>
 
-          <span className="font-mono text-[11px] font-semibold tabular-nums text-amber-600 dark:text-amber-400 md:text-xs">
+          <span className="font-mono text-[11px] font-semibold tabular-nums text-ij-warning  md:text-xs">
             ⚡{xpGained} XP
           </span>
 
           {streak > 0 ? (
             <span
-              className="text-[11px] font-semibold tabular-nums text-orange-600 dark:text-orange-400 md:text-xs"
+              className="text-[11px] font-semibold tabular-nums text-ij-warning  md:text-xs"
               aria-label={`Série : ${streak}`}
             >
               🔥{streak}
@@ -196,7 +196,7 @@ export function SessionProgress({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-end">
-            <Button type="button" variant="outline" className="border-red-500/50 text-red-700 hover:bg-red-500/10 dark:text-red-300" onClick={handleQuitConfirm}>
+            <Button type="button" variant="outline" className="border-ij-danger/50 text-ij-danger hover:bg-ij-danger/10 " onClick={handleQuitConfirm}>
               Quitter
             </Button>
             <Button type="button" onClick={() => setQuitOpen(false)}>

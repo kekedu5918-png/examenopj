@@ -27,7 +27,7 @@ export default async function EntrainementFlashcardsPage() {
   return (
     <Suspense
       fallback={
-        <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.flashcards} pad='default' innerClassName='flex min-h-[40vh] items-center justify-center text-gray-400'>
+        <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.flashcards} pad='default' innerClassName='flex min-h-[40vh] items-center justify-center text-ij-text-muted'>
           Chargement des flashcards…
         </InteriorPageShell>
       }

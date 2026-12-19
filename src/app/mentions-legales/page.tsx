@@ -29,13 +29,13 @@ export default function MentionsLegalesPage() {
           Siège social : Paris, France
           <br />
           Directeur de la publication : l&apos;auteur du site (contact disponible via la page{' '}
-          <a href='/contact' className='text-cyan-400 underline-offset-2 hover:underline'>
+          <a href='/contact' className='text-ij-accent underline-offset-2 hover:underline'>
             Contact
           </a>
           ).
           <br />
           Contact :{' '}
-          <a href='/contact' className='text-cyan-400 underline-offset-2 hover:underline'>
+          <a href='/contact' className='text-ij-accent underline-offset-2 hover:underline'>
             formulaire de contact
           </a>
           .
@@ -48,7 +48,7 @@ export default function MentionsLegalesPage() {
           —{' '}
           <a
             href='https://vercel.com/legal/privacy-policy'
-            className='text-cyan-400 underline-offset-2 hover:underline'
+            className='text-ij-accent underline-offset-2 hover:underline'
             target='_blank'
             rel='noopener noreferrer'
           >
@@ -83,7 +83,7 @@ export default function MentionsLegalesPage() {
         </p>
       </LegalSection>
 
-      <p className='text-xs text-slate-500'>Dernière mise à jour : avril 2026.</p>
+      <p className='text-xs text-ij-text-muted'>Dernière mise à jour : avril 2026.</p>
     </LegalProse>
     </InteriorPageShell>
   );

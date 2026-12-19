@@ -17,14 +17,14 @@ export function RecapBulletCell({
 }) {
   const parts = splitRecapElements(text);
   if (parts.length === 0) {
-    return <span className='text-gray-500'>—</span>;
+    return <span className='text-ij-text-muted'>—</span>;
   }
   const isMicro = density === 'micro';
   const isCompact = compact || density === 'compact' || isMicro;
   return (
     <ul
       className={cn(
-        'list-none text-gray-200',
+        'list-none text-ij-text',
         isMicro ? 'space-y-0.5 text-[11px] leading-snug' : isCompact ? 'space-y-1 text-xs leading-snug' : 'space-y-2.5 text-sm leading-relaxed',
       )}
     >
@@ -32,7 +32,7 @@ export function RecapBulletCell({
         <li key={i} className='flex gap-1.5 align-top sm:gap-2'>
           <span
             className={cn(
-              'mt-0.5 shrink-0 select-none text-emerald-400/90',
+              'mt-0.5 shrink-0 select-none text-ij-success/90',
               isMicro ? 'text-[10px]' : '',
             )}
             aria-hidden

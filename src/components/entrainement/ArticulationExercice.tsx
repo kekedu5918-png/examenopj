@@ -232,27 +232,27 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
           role='dialog'
           aria-modal
           aria-labelledby='draft-title'
-          className='fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4'
+          className='fixed inset-0 z-50 flex items-center justify-center bg-ij-text/70 p-4'
         >
-          <div className='max-w-md rounded-2xl border border-white/15 bg-navy-900 p-6 shadow-xl'>
-            <h2 id='draft-title' className='font-display text-lg font-bold text-white'>
+          <div className='max-w-md rounded-2xl border border-ij-border bg-ij-surface p-6 shadow-xl'>
+            <h2 id='draft-title' className='font-display text-lg font-bold text-ij-text'>
               Reprendre votre brouillon ?
             </h2>
-            <p className='mt-2 text-sm text-gray-400'>
+            <p className='mt-2 text-sm text-ij-text-muted'>
               Une articulation en cours a été enregistrée dans ce navigateur.
             </p>
             <div className='mt-6 flex flex-wrap gap-3'>
               <button
                 type='button'
                 onClick={reprendreBrouillon}
-                className='rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700'
+                className='rounded-lg bg-ij-success px-4 py-2 text-sm font-semibold text-ij-bg hover:bg-ij-success'
               >
                 Oui, reprendre
               </button>
               <button
                 type='button'
                 onClick={ignorerBrouillon}
-                className='rounded-lg border border-white/20 px-4 py-2 text-sm font-medium text-white hover:bg-white/10'
+                className='rounded-lg border border-ij-border px-4 py-2 text-sm font-medium text-ij-text hover:bg-ij-surface-2'
               >
                 Non, tout effacer
               </button>
@@ -261,19 +261,19 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
         </div>
       ) : null}
 
-      <header className='mb-8 rounded-xl border border-white/10 bg-white/[0.04] p-6 text-gray-200'>
-        <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-500/25 bg-cyan-500/10 text-cyan-300'>
+      <header className='mb-8 rounded-xl border border-ij-border bg-ij-surface p-6 text-ij-text'>
+        <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ij-accent/25 bg-ij-accent-soft text-ij-accent'>
           <FileText className='size-5' aria-hidden />
         </span>
-        <h1 className='mt-2 font-display text-2xl font-bold text-white'>Exercice : Articulation de procédure</h1>
-        <p className='mt-3 text-sm leading-relaxed text-gray-400'>
+        <h1 className='mt-2 font-display text-2xl font-bold text-ij-text'>Exercice : Articulation de procédure</h1>
+        <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>
           Construisez votre articulation cartouche par cartouche. Remplissez le titre, le contenu, la date, l&apos;heure
           et la qualité de chaque côte PV. Le numéro s&apos;incrémente automatiquement.
           {referenceEnqueteId ? (
             <>
               {' '}
-              <span className='text-cyan-200/90'>
-                Modèle attendu des titres (Alpha / Bravo) après « Terminer » si <code className='rounded bg-white/10 px-1'>?ref=</code>{' '}
+              <span className='text-ij-accent/90'>
+                Modèle attendu des titres (Alpha / Bravo) après « Terminer » si <code className='rounded bg-ij-surface px-1'>?ref=</code>{' '}
                 correspond.
               </span>
             </>
@@ -281,7 +281,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
         </p>
         <div className='mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]'>
           <div>
-            <label htmlFor='numero-procedure' className='text-xs font-semibold uppercase tracking-wide text-amber-200'>
+            <label htmlFor='numero-procedure' className='text-xs font-semibold uppercase tracking-wide text-ij-warning'>
               Numéro de procédure
             </label>
             <input
@@ -289,11 +289,11 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
               value={numeroProcedure}
               onChange={(e) => setNumeroProcedure(e.target.value)}
               placeholder='n°(à compléter par le candidat)'
-              className='mt-1 w-full rounded-lg border border-amber-300/30 bg-navy-950 px-3 py-2 text-sm text-white outline-none placeholder:text-amber-100/40 focus:border-amber-300/70'
+              className='mt-1 w-full rounded-lg border border-ij-warning/30 bg-ij-surface px-3 py-2 text-sm text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-warning/70'
             />
           </div>
           <div>
-            <label htmlFor='titre-art' className='text-xs font-semibold uppercase tracking-wide text-gray-500'>
+            <label htmlFor='titre-art' className='text-xs font-semibold uppercase tracking-wide text-ij-text-muted'>
               Titre de votre articulation (optionnel)
             </label>
             <input
@@ -301,12 +301,12 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
               value={titreArticulation}
               onChange={(e) => setTitreArticulation(e.target.value)}
               placeholder='ARTICULATION DE PROCÉDURE — ENQUÊTE « … » n° …'
-              className='mt-1 w-full rounded-lg border border-white/15 bg-navy-950 px-3 py-2 text-sm text-white outline-none placeholder:text-gray-600 focus:border-cyan-500/50'
+              className='mt-1 w-full rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent/50'
             />
           </div>
         </div>
-        <p className='mt-4 flex items-start gap-2 text-sm text-amber-200/90'>
-          <Lightbulb className='mt-0.5 size-4 shrink-0 text-amber-300/90' aria-hidden />
+        <p className='mt-4 flex items-start gap-2 text-sm text-ij-warning/90'>
+          <Lightbulb className='mt-0.5 size-4 shrink-0 text-ij-warning/90' aria-hidden />
           <span>
             Conseil : commencez par la saisine (plainte ou constatation), puis suivez l&apos;ordre chronologique de vos
             actes d&apos;enquête.

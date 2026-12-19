@@ -11,11 +11,11 @@ export function ModelePVNotesSection({ notes }: { notes: string[] }) {
   if (notes.length === 0) return null;
 
   return (
-    <section className='mt-10 rounded-xl border border-amber-500/20 bg-amber-500/[0.06]'>
+    <section className='mt-10 rounded-xl border border-ij-warning/20 bg-ij-warning/[0.06]'>
       <button
         type='button'
         onClick={() => setOpen((v) => !v)}
-        className='flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-amber-100/95'
+        className='flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-ij-warning/95'
         aria-expanded={open}
       >
         <span className='flex items-center gap-2'>
@@ -24,8 +24,8 @@ export function ModelePVNotesSection({ notes }: { notes: string[] }) {
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition', open && 'rotate-180')} aria-hidden />
       </button>
       {open ? (
-        <div className='border-t border-amber-500/15 px-4 pb-4 pt-2'>
-          <ul className='list-disc space-y-2 pl-5 text-sm leading-relaxed text-examen-ink'>
+        <div className='border-t border-ij-warning/15 px-4 pb-4 pt-2'>
+          <ul className='list-disc space-y-2 pl-5 text-sm leading-relaxed text-ij-text'>
             {notes.map((n, idx) => (
               <li key={idx}>{n}</li>
             ))}

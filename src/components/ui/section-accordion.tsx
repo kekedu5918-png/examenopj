@@ -22,11 +22,11 @@ interface SectionAccordionProps {
 }
 
 const BADGE_COLORS = {
-  blue: 'border-blue-500/20 bg-blue-500/10 text-blue-400',
-  green: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400',
-  amber: 'border-amber-500/20 bg-amber-500/10 text-amber-400',
-  red: 'border-red-500/20 bg-red-500/10 text-red-400',
-  gray: 'border-zinc-700 bg-zinc-800 text-zinc-400',
+  blue: 'border-ij-accent/20 bg-ij-accent-soft text-ij-accent',
+  green: 'border-ij-success/20 bg-ij-success/10 text-ij-success',
+  amber: 'border-ij-warning/20 bg-ij-warning/10 text-ij-warning',
+  red: 'border-ij-danger/20 bg-ij-danger/10 text-ij-danger',
+  gray: 'border-ij-border bg-ij-surface text-ij-text-muted',
 } as const;
 
 /** Accordéon listing (épreuves, guide) — distinct du Radix `accordion.tsx` (cartouches PV). */
@@ -51,7 +51,7 @@ export function SectionAccordion({ items, allowMultiple = false, className = '' 
             key={item.id}
             className={cn(
               'overflow-hidden rounded-xl border transition-colors',
-              isOpen ? 'border-zinc-600 bg-zinc-900/80' : 'border-zinc-800 bg-zinc-900/40 hover:border-zinc-700'
+              isOpen ? 'border-ij-border bg-ij-surface' : 'border-ij-border bg-ij-surface/40 hover:border-ij-border'
             )}
           >
             <button
@@ -70,19 +70,19 @@ export function SectionAccordion({ items, allowMultiple = false, className = '' 
                     {item.badge}
                   </span>
                 ) : null}
-                <span className={cn('text-sm font-semibold', isOpen ? 'text-zinc-100' : 'text-zinc-300')}>
+                <span className={cn('text-sm font-semibold', isOpen ? 'text-ij-text' : 'text-ij-text')}>
                   {item.trigger}
                 </span>
               </div>
               <ChevronDown
                 className={cn(
-                  'h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-200',
+                  'h-4 w-4 shrink-0 text-ij-text-muted transition-transform duration-200',
                   isOpen && 'rotate-180'
                 )}
               />
             </button>
             {isOpen ? (
-              <div className='border-t border-zinc-800 px-5 pb-5 pt-1 text-left'>{item.content}</div>
+              <div className='border-t border-ij-border px-5 pb-5 pt-1 text-left'>{item.content}</div>
             ) : null}
           </div>
         );

@@ -21,14 +21,14 @@ export function AnimatedCounter({ value, suffix = '', label, icon, className }: 
       className={cn('flex flex-col items-center text-center', className)}
       aria-label={`${value}${suffix} ${label}`}
     >
-      <div className='mb-3 text-examen-accent [&_svg]:h-5 [&_svg]:w-5' aria-hidden>
+      <div className='mb-3 text-ij-accent [&_svg]:h-5 [&_svg]:w-5' aria-hidden>
         {icon}
       </div>
-      <p className='text-5xl font-black tabular-nums tracking-tight text-white'>
+      <p className='text-5xl font-black tabular-nums tracking-tight text-ij-text'>
         {value}
         {suffix ? <span className='inline-block'>{suffix}</span> : null}
       </p>
-      <p className='mt-1 text-sm font-medium uppercase tracking-widest text-examen-inkMuted'>{label}</p>
+      <p className='mt-1 text-sm font-medium uppercase tracking-widest text-ij-text-muted'>{label}</p>
     </div>
   );
 }

@@ -37,10 +37,10 @@ export async function PricingPageServer() {
         </Suspense>
         <TrackOnMount event={AnalyticsEvents.pricingViewed} />
         <header className='relative mb-12 text-center'>
-          <h1 className='bg-gradient-to-br from-white via-slate-100 to-violet-200/90 bg-clip-text font-sans text-3xl font-extrabold tracking-tight text-transparent md:text-4xl'>
+          <h1 className='bg-gradient-to-br from-ij-text via-ij-text to-ij-accent bg-clip-text font-ij-display text-3xl font-semibold tracking-tight text-transparent md:text-4xl'>
             Choisissez votre accès
           </h1>
-          <p className='mx-auto mt-4 max-w-xl text-lg text-slate-400'>
+          <p className='mx-auto mt-4 max-w-xl text-lg text-ij-text-muted'>
             Gratuit pour démarrer. Premium pour réussir — configuration Stripe en cours sur ce déploiement.
           </p>
         </header>

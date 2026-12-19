@@ -71,7 +71,7 @@ export function EngagementPreferencesCard() {
 
   if (loadError) {
     return (
-      <p className='text-sm text-amber-800 dark:text-amber-200' role='alert'>
+      <p className='text-sm text-ij-warning ' role='alert'>
         Préférences indisponibles pour le moment. Réessayez plus tard ou vérifiez votre connexion.
       </p>
     );
@@ -79,7 +79,7 @@ export function EngagementPreferencesCard() {
 
   return (
     <div className='space-y-3'>
-      <div className='flex items-start gap-3 rounded-lg border border-ds-border bg-ds-bg-primary/60 p-3 dark:bg-slate-900/40'>
+      <div className='flex items-start gap-3 rounded-lg border border-ds-border bg-ds-bg-primary/60 p-3 '>
         <Bell className='mt-0.5 h-5 w-5 shrink-0 text-ds-text-muted' aria-hidden />
         <div className='min-w-0 flex-1 space-y-2'>
           <label className='flex cursor-pointer items-start gap-3'>
@@ -88,7 +88,7 @@ export function EngagementPreferencesCard() {
               checked={optIn}
               disabled={saving}
               onChange={(e) => void onToggle(e.target.checked)}
-              className='mt-1 h-4 w-4 shrink-0 rounded border-ds-border text-cyan-600 focus:ring-cyan-500/30 dark:border-slate-600'
+              className='mt-1 h-4 w-4 shrink-0 rounded border-ds-border text-ij-accent focus:ring-ij-accent/30 '
             />
             <span>
               <span className='block text-sm font-medium text-ds-text-primary'>Rappels par e-mail</span>

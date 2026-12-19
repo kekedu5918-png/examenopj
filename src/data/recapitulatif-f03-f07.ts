@@ -5,7 +5,7 @@ export const recapSectionsF03F07 = [
     id: 'f03-circulation',
     fascicule: 'F03' as const,
     groupTitle: 'Les infractions à la circulation routière',
-    headerClass: 'bg-sky-950/80 text-sky-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**La conduite sous l’empire d’un état alcoolique**',
@@ -116,7 +116,7 @@ export const recapSectionsF03F07 = [
     id: 'f04-etat',
     fascicule: 'F04' as const,
     groupTitle: 'Crimes et délits contre la Nation, l’État et la paix publique',
-    headerClass: 'bg-indigo-950/80 text-indigo-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**Les discriminations commises par une personne exerçant une fonction publique**',
@@ -186,6 +186,22 @@ export const recapSectionsF03F07 = [
         priorite: 'secours' as const,
       },
       {
+        infraction:
+          '**Les menaces de crime ou délit envers une personne dépositaire de l’autorité publique, chargée d’une mission de service public ou assimilée**',
+        legal: 'Art. 433-3 C.P.',
+        materiel:
+          '**MENACE DE COMMETTRE UN CRIME OU UN DÉLIT** / **DESTINATAIRE DE LA MENACE DÉTERMINÉ** / **MENACE MOTIVÉE PAR LES FONCTIONS DE LA VICTIME** / **QUALITÉ DE LA VICTIME CONNUE DE L’AUTEUR**',
+        moral: '**VOLONTÉ DE PORTER ATTEINTE À UNE PERSONNE (OU À SES PROCHES) EN RAISON DE SES FONCTIONS**',
+      },
+      {
+        infraction:
+          '**Les menaces, violences ou actes d’intimidation aux fins d’obtention d’une dérogation aux règles de fonctionnement d’un service public**',
+        legal: 'Art. 433-3-1 C.P.',
+        materiel:
+          '**MENACES, VIOLENCES OU TOUT ACTE D’INTIMIDATION** / **DIRIGÉS CONTRE UNE PERSONNE PARTICIPANT À L’EXÉCUTION D’UNE MISSION DE SERVICE PUBLIC** / **DANS LE BUT D’OBTENIR UNE APPLICATION DÉROGATOIRE DES RÈGLES DE FONCTIONNEMENT DU SERVICE PUBLIC** / **AU BÉNÉFICE DE SOI-MÊME OU D’AUTRUI**',
+        moral: '**VOLONTÉ D’EXERCER UNE PRESSION SUR LA VICTIME EN VUE D’OBTENIR UNE APPLICATION DÉROGATOIRE DES RÈGLES**',
+      },
+      {
         infraction: '**L’outrage**',
         legal: 'Art. 433-5 C.P. (prévoit et réprime)',
         materiel:
@@ -198,6 +214,12 @@ export const recapSectionsF03F07 = [
         materiel:
           '**RÉSISTANCE PAR VIOLENCE OU VOIE DE FAIT** / **À AUTORITÉ PUBLIQUE OU MISSION DE SP** / **AGISSANT POUR L’EXÉCUTION DES LOIS, ORDRES, DÉCISIONS DE JUSTICE**',
         moral: '**VOLONTÉ DE RÉSISTER** / **CONNAISSANCE DE LA QUALITÉ DE LA PERSONNE**',
+      },
+      {
+        infraction: '**La provocation directe à la rébellion**',
+        legal: 'Art. 433-10 C.P.',
+        materiel: '**ACTE DE PROVOCATION DIRECTE** / **MANIFESTÉ PAR DIVERS MOYENS**',
+        moral: '**VOLONTÉ D’INCITER UN TIERS À COMMETTRE UN ACTE DE RÉBELLION**',
       },
       {
         infraction: '**L’usurpation de titres ou qualités (personne chargée de service public)**',
@@ -244,6 +266,20 @@ export const recapSectionsF03F07 = [
         moral: '**INTENTION FRAUDULEUSE**',
       },
       {
+        infraction: '**La délivrance indue de document administratif**',
+        legal: 'Art. 441-5 C.P.',
+        materiel: '**DOCUMENT ADMINISTRATIF** / **PROCURÉ FRAUDULEUSEMENT À AUTRUI**',
+        moral: '**ACCOMPLISSEMENT DE LA REMISE EN TOUTE CONNAISSANCE DE CAUSE**',
+      },
+      {
+        infraction: '**L’obtention indue de document administratif**',
+        legal: 'Art. 441-6 C.P.',
+        materiel:
+          '**DOCUMENT ADMINISTRATIF OU ASSIMILÉ OBTENU FRAUDULEUSEMENT** / **OU ALLOCATION, PRESTATION, PAIEMENT OU AVANTAGE INDU OBTENU PAR UNE FAUSSE DÉCLARATION OU UNE DÉCLARATION INCOMPLÈTE**',
+        moral:
+          '**CONSCIENCE DE SE FAIRE DÉLIVRER INDÛMENT DES DOCUMENTS, ALLOCATION, PRESTATION, PAIEMENT OU AVANTAGE** / **VOLONTÉ D’UTILISER UN MOYEN FRAUDULEUX** / **FAUSSE DÉCLARATION OU DÉCLARATION INCOMPLÈTE FAITE VOLONTAIREMENT**',
+      },
+      {
         infraction: '**Les faux certificats ou attestations**',
         legal: 'Art. 441-7 C.P. — établissement et usage (définit et réprime)',
         materiel:
@@ -263,7 +299,7 @@ export const recapSectionsF03F07 = [
     id: 'f05-stupefiants',
     fascicule: 'F05' as const,
     groupTitle: 'Usage et trafic de stupéfiants',
-    headerClass: 'bg-purple-950/80 text-purple-100',
+    headerClass: 'bg-ij-accent-soft text-ij-accent',
     rows: [
       {
         infraction: '**L’usage illicite de stupéfiants**',
@@ -343,7 +379,7 @@ export const recapSectionsF03F07 = [
     id: 'f06-mineurs',
     fascicule: 'F06' as const,
     groupTitle: 'Atteintes aux mineurs et à la famille',
-    headerClass: 'bg-rose-950/80 text-rose-100',
+    headerClass: 'bg-ij-danger/10 text-ij-danger',
     rows: [
       {
         infraction: '**L’abandon de famille**',
@@ -496,7 +532,7 @@ export const recapSectionsF03F07 = [
     id: 'f07-armes',
     fascicule: 'F07' as const,
     groupTitle: 'Armes et munitions',
-    headerClass: 'bg-amber-950/80 text-amber-100',
+    headerClass: 'bg-ij-warning/10 text-ij-warning',
     rows: [
       {
         infraction:
