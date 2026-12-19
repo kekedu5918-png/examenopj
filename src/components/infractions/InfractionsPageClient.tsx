@@ -24,6 +24,7 @@ import {
   type InfractionFamily,
   matchesInfractionFamily,
 } from '@/data/infractions-family-filter';
+import { peinesSearchText } from '@/data/infractions-peines';
 import {
   type InfractionCatalogItem,
   infractionToRecapFilter,
@@ -185,7 +186,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       if (prioriteTier !== 'all' && (item.priorite ?? 'secours') !== prioriteTier) return false;
       if (natureFilter !== 'all' && getInfractionNature(item) !== natureFilter) return false;
       if (!q) return true;
-      const hay = `${stripForSearch(item.infraction)} ${stripForSearch(item.legal)} ${stripForSearch(item.groupTitle)} ${stripForSearch(item.materiel)} ${stripForSearch(item.moral)}`;
+      const hay = `${stripForSearch(item.infraction)} ${stripForSearch(item.legal)} ${stripForSearch(item.groupTitle)} ${stripForSearch(item.materiel)} ${stripForSearch(item.moral)} ${stripForSearch(peinesSearchText(item.peines))}`;
       return hay.includes(q);
     });
     const byCatalogOrder = (a: InfractionCatalogItem, b: InfractionCatalogItem) =>

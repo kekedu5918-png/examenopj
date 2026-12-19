@@ -3,7 +3,22 @@
  * Préserve le corps markdown. Ignore les slugs dans SYNTHESE_ENRICH_SKIP_SLUGS.
  *
  * Usage : node scripts/enrich-cours-v3-from-synthese.mjs
+ *
+ * ⚠️ RÉGÉNÉRATION BLOQUÉE (19/12/2026) : la source
+ * `content/_sources/synthese-46-chapitres` contient encore les erreurs
+ * factuelles corrigées sur le site après audit des fascicules officiels
+ * (peines, garde à vue, nullités, articles…). Relancer ce script
+ * réinjecterait ces fautes dans `content/cours`. Le script refuse donc de
+ * s'exécuter tant que la source n'a pas été corrigée et relue contre les
+ * fascicules officiels. Pour forcer en connaissance de cause :
+ *   ALLOW_SYNTHESE_REGEN=1 node scripts/enrich-cours-v3-from-synthese.mjs
  */
+if (process.env.ALLOW_SYNTHESE_REGEN !== '1') {
+  console.error(
+    'Régénération bloquée : content/_sources/synthese-46-chapitres contient des erreurs factuelles corrigées sur le site (audit fascicules officiels 19/12/2026). Corriger et relire la source, puis relancer avec ALLOW_SYNTHESE_REGEN=1.',
+  );
+  process.exit(1);
+}
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

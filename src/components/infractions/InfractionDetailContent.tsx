@@ -185,6 +185,59 @@ export function InfractionDetailContent({ item, className }: Props) {
         </SectionShell>
       </div>
 
+      {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
+        <details className='group rounded-2xl border border-ij-border bg-ij-text/[0.02]'>
+          <summary className='flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden'>
+            <span className='flex min-w-0 items-center gap-2 text-sm font-semibold text-ij-text-muted'>
+              <Gavel className='h-4 w-4 shrink-0' aria-hidden />
+              Peines et circonstances aggravantes
+              <span className='hidden text-xs font-normal text-ij-text-subtle sm:inline'>référence, pas par cœur</span>
+            </span>
+            <span className='flex shrink-0 items-center gap-2'>
+              {item.peines.peineSimple ? (
+                <span className='font-ij-mono text-xs font-semibold text-ij-text-muted'>{item.peines.peineSimple}</span>
+              ) : null}
+              <span className='text-ij-text-subtle transition group-open:rotate-180' aria-hidden>▼</span>
+            </span>
+          </summary>
+          <div className='space-y-3 border-t border-ij-border px-4 py-3 text-sm'>
+            {item.peines.peineSimple ? (
+              <p className='text-ij-text'>
+                <span className='font-semibold'>Peine simple : </span>
+                {item.peines.peineSimple}
+              </p>
+            ) : null}
+            {item.peines.aggravantes.length > 0 ? (
+              <ul className='space-y-1.5'>
+                {item.peines.aggravantes.map((a, i) => (
+                  <li key={i} className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
+                    <span className='min-w-0 text-ij-text-muted'>{a.circonstance}</span>
+                    <span className='shrink-0 font-ij-mono text-xs font-semibold text-ij-text'>{a.peine}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <div className='flex flex-wrap gap-2 pt-1'>
+              {item.peines.tentative !== null ? (
+                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-muted'>
+                  Tentative {item.peines.tentative ? 'punissable' : 'non punissable'}
+                </span>
+              ) : null}
+              {item.peines.complicite ? (
+                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-muted'>
+                  Complicité : {item.peines.complicite}
+                </span>
+              ) : null}
+              {item.peines.immunite ? (
+                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-muted'>
+                  Immunité : {item.peines.immunite}
+                </span>
+              ) : null}
+            </div>
+          </div>
+        </details>
+      ) : null}
+
       <div className='overflow-hidden rounded-2xl border border-ij-border/70 bg-gradient-to-r from-ij-surface/40 to-ij-bg/40 p-4'>
         <InfractionAudioCoach legal={item.legal} materiel={item.materiel} moral={item.moral} />
       </div>

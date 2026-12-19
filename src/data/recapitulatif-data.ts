@@ -1,3 +1,4 @@
+import { getInfractionPeines, type InfractionPeines } from '@/data/infractions-peines';
 import { recapSectionF01P1 } from '@/data/recapitulatif-f01-p1';
 import { recapSectionsF03F07 } from '@/data/recapitulatif-f03-f07';
 
@@ -605,6 +606,11 @@ export type InfractionCatalogItem = {
   complicite?: string;
   /** Matériel / moral issus de l’audit fascicule (`infractions_officielles.json`) lorsque la ligne est validée. */
   elementsSource?: 'site' | 'fascicule_audit';
+  /**
+   * Peines et circonstances aggravantes (fascicules F01-F07, sections IV/V).
+   * Référence consultable, secondaire : pas à apprendre par cœur.
+   */
+  peines?: InfractionPeines;
 };
 
 /** Lien « Voir le récap » depuis une ligne du référentiel. */
@@ -647,6 +653,7 @@ export function getInfractionsCatalog(): InfractionCatalogItem[] {
         priorite: row.priorite ?? 'secours',
         alsoInFascicules: row.alsoInFascicules,
         noteExamen: row.noteExamen,
+        peines: getInfractionPeines(row.infraction),
         flashcardsCat:
           s.fascicule === 'F01'
             ? 'atteintes-aux-personnes'
