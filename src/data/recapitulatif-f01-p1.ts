@@ -80,7 +80,7 @@ export const recapSectionF01P1 = {
     },
     {
       infraction: '**Les violences habituelles sur conjoint ou concubin**',
-      legal: 'Art. 222-14-3 C.P.',
+      legal: 'Art. 222-14 al. 6 C.P. (définit ; répression al. 2 à 5)',
       materiel:
         '**UN ACTE POSITIF** / **DES VIOLENCES HABITUELLES** / **UN LIEN PARTICULIER ENTRE LA VICTIME ET L\'AUTEUR** / **UN RÉSULTAT DOMMAGEABLE**',
       moral:
@@ -119,7 +119,7 @@ export const recapSectionF01P1 = {
     {
       infraction:
         '**Les agressions sexuelles imposées à un mineur de 15 ans par violence, contrainte, menace ou surprise**',
-      legal: 'Art. 222-27 C.P.',
+      legal: 'Art. 222-22 C.P. (définition) — Art. 222-29-1 C.P. (prévoit et réprime : 10 ans / 150 000 €)',
       materiel:
         '**UN ACTE DE NATURE SEXUELLE AUTRE QU\'UNE PÉNÉTRATION OU QU\'UN ACTE BUCCO-GÉNITAL OU BUCCO-ANAL** / **UNE VICTIME MINEURE DE MOINS DE 15 ANS** / **L\'ABSENCE DE CONSENTEMENT**',
       moral:
@@ -219,7 +219,7 @@ export const recapSectionF01P1 = {
     {
       infraction:
         '**Les violences avec arme sur dépositaire d\'autorité publique, sapeur-pompier ou agent de transport public**',
-      legal: 'Art. 222-14-4 C.P.',
+      legal: 'Art. 222-14-1 C.P. (définit et réprime : délit 10 ans / 150 000 € si ITT ≤ 8 j ; crime au-delà selon le résultat)',
       materiel:
         '**UNE COMMISSION EN BANDE ORGANISÉE OU AVEC GUET-APENS** / **DES VIOLENCES COMMISES AVEC USAGE OU MENACE D\'UNE ARME** / **UNE VICTIME PARTICULIÈRE** / **UN CONTEXTE** / **UN RÉSULTAT DOMMAGEABLE**',
       moral:

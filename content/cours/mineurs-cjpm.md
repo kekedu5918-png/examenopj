@@ -65,7 +65,7 @@ blocs:
   memo: >-
     < 13 = mesures éducatives uniquement · 13-16 = peine divisée par 2 (obligatoire) · 16-18 =
     atténuation facultative (motivation spéciale pour l'écarter) · GAV mineur = enregistrement AV
-    systématique + représentant légal OBLIGATOIRE.
+    systématique + représentants légaux informés et droit d'accompagnement (audition possible en leur absence 2h après avis, sauf exceptions) + avocat obligatoire dès le début · GAV 13-16 : prolongation de 24h seulement si peine ≥ 5 ans.
 plan:
   - num: '1'
     titre: Principes fondateurs du CJPM
@@ -97,16 +97,18 @@ timeline:
     detail: Avocat commis d'office (IMMÉDIAT + entretien 30 min)
 ---
 
-![p. 55](/fondamentaux/mineurs-cjpm-tableau-p55.jpg)
+![p. 63](/fondamentaux/traites-dignite-personne-tableau-p63.jpg)
 
 # Mineurs, famille, mœurs, proxénétisme
 
-## 32.1 Le harcèlement moral (art. 222-33-2)
+> Code de la justice pénale des mineurs — L. 11-1 et suiv.
 
-Cadre Article Caractérisation / Peine Cadre professionnel 222-33-2 Agissements répétés ayant pour objet ou pour effet une dégradation des conditions de travail... — 2 ans + 30 000 € Cadre conjugal 222-33-2-1 Par conjoint/concubin/PACS ou ex — 3 ans + 45 000 € Harcèlement scolaire 222-33-2-2 Aggravation si ITT > 8 j, viol, violences... Jusqu'à 10 ans si suicide Harcèlement moral général 222-33-2-2 Hors cadre pro/conjugal - 1 an + 15 000 €. Aggravations
+## 32.1 Principes fondateurs
 
-## 32.2 Traite des êtres humains et exploitation (art. 225-4-1 et suiv.)
+Tranche Article Règle < 13 ans L. 11-1 CJPM Présumés non capables de discernement. Aucune peine. Mesures éducatives si discernement 13-16 ans L. 11-1, 121-5 CJPM Discernement présumé. Atténuation de peine OBLIGATOIRE (1/2) 16-18 ans L. 11-1, 121-7 CJPM Atténuation FACULTATIVE. Motivation spéciale pour écarter Discernement R. 11-1 CJPM Appréciation souveraine. Éléments: déclarations, entourage, circonstances, antécédents, expertise
 
-Infraction Article Peine Traite EH simple 225-4-1 CP 10 ans + 150 000 € Traite EH aggravée 225-4-2 et suiv. 15 / 20 / 30 ans / perpétuité selon aggravantes Proxénétisme simple 225-5 CP 7 ans + 150 000 € Proxénétisme aggravé 225-7 à 225-10 10 à 30 ans selon aggravantes (mineur, bande organisée...) Recours à la prostitution (adulte) 611-1 CP (contravention) Contravention classe 5 — 3 750 € en récidive
+## 32.2 Règles procédurales spécifiques aux mineurs
 
-Infraction Article Peine Recours à la prostitution de mineur 225-12-1 CP 3 ans + 45 000 € Conditions de travail/hébergement indignes 225-13 et 225-14 CP 5 ans + 150 000 € Bizutage 225-16-1 CP 6 mois + 7 500 € Atteinte à l'intégrité du cadavre 225-17 al. 1 CP 1 an + 15 000 € Violation/profanation de tombeaux 225-17 al. 2 CP 1 an + 15 000 €
+Aspect Règle Précisions GAV mineurs Régime renforcé Représentants légaux informés, droit d'accompagnement aux auditions (audition possible en leur absence 2h après avis, sauf exceptions L. 311-2 CJPM, adulte approprié). Enregistrement audiovisuel systématique. Assistance avocat obligatoire dès le début GAV 13-16 ans 24h + prolongation de 24h uniquement si crime ou délit puni d'au moins 5 ans d'emprisonnement, présentation obligatoire au magistrat GAV 16-18 ans 24h + prolongation de 24h si peine ≥ 1 an, présentation obligatoire au magistrat Examen médical Obligatoire d'office Pour les 13-16 ans dès le début et en cas de prolongation ; pour les 16-18 ans, droit de le demander (d'office possible) Audition libre Régime adapté Notification renforcée, rep. légal avisé Juridictions Spéciales Juge des enfants, TPE, CA des mineurs Peines encourues Atténuées 13-16 ans: 1/2 max légal. 16-18 ans: atténuation facultative Mesures éducatives Privilégiées Avertissement judiciaire, liberté surveillée, placement, réparation...
+
+> JURISPRUDENCE Cass. crim. 26/03/2008 — Le défaut d'enregistrement audiovisuel d'une audition de mineur placé en GAV, en l'absence d'impossibilité technique documentée au PV, est une cause de nullité (bascule dans l'ordre public).

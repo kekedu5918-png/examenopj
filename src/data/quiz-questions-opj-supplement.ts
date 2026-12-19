@@ -312,17 +312,17 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
   },
   {
     id: 'opj-s-027',
-    question: 'Le mandat de dépôt est ordonné par :',
+    question: 'Le mandat de dépôt (art. 122 al. 8 C.P.P.) est décerné par :',
     options: [
       'Le procureur de la République',
-      'Le juge d’instruction ou le juge des libertés et de la détention selon les cas et procédures',
-      'Le maire',
+      'Le juge des libertés et de la détention, en exécution de l’ordonnance de placement en détention provisoire (art. 145)',
+      'Le juge d’instruction, qui le décerne lui-même',
       'L’OPJ seul',
     ],
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
-    explication: 'Préciser selon phase (instruction / contrôle régulier de la détention) : rappeler votre fascicule procédure.',
+    explication: 'Art. 122 al. 8 et 135 C.P.P. : le mandat de dépôt est l’ordre du JLD au chef d’établissement pénitentiaire ; le JI demande le placement, il ne décerne pas le mandat.',
   },
   {
     id: 'opj-s-028',

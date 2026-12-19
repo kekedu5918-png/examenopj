@@ -127,12 +127,12 @@ export const flashcardsF03: Flashcard[] = [
   ...pair(
     'fc-f03-refus-depist',
     'Contrôles routiers',
-    'Refus de se soumettre aux vérifications (alcool / stupéfiants)',
-    '**Refus des épreuves de dépistage ou analyses prévues par le C.R.**',
-    '*Art. L.234-8* (alcool) et *L.235-3* (stupéfiants) *du Code de la route*.',
-    `**ÉLÉMENT MATÉRIEL :** conducteur ou accompagnateur ; refus des vérifications (éthylomètre, prise de sang, analyses sanguines ou salivaires…).
+    'Refus de se soumettre aux vérifications',
+    '**Refuser les vérifications concernant son véhicule ou sa personne (permis, immatriculation, assurance, équipements…) — hors alcool et stupéfiants.**',
+    '*Art. L. 233-2 / I du Code de la route* — délit — 3 mois et 3 750 €. À l’exclusion des vérifications relatives à l’alcoolémie (*L. 234-8*) ou à l’usage de stupéfiants (*L. 235-3*), infractions autonomes.',
+    `**ÉLÉMENT MATÉRIEL :** conducteur ; refus verbal ou passif, après information sur le motif du contrôle ; vérifications concernant la personne (permis valable, titre d’autorisation de conduire) ou le véhicule (certificat d’immatriculation, attestation d’assurance, contrôle technique, équipements réglementaires) — *R. 233-1 et R. 233-3 C.R.*
 
-**ÉLÉMENT MORAL :** refus délibéré en connaissance de cause.`,
+**ÉLÉMENT MORAL :** refuser volontairement et en connaissance de cause de se soumettre aux vérifications.`,
     'NON',
     'OUI',
   ),

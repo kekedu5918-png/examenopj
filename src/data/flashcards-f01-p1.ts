@@ -144,7 +144,7 @@ export const flashcardsF01P1: Flashcard[] = [
     'Violences volontaires',
     'Les violences habituelles sur conjoint ou concubin',
     "**Violences répétées sur conjoint, concubin ou partenaire de Pacs.**",
-    "*L'article 222-14-3 C.P.* — circonstance aggravante autonome (caractère habituel).",
+    "*L'article 222-14 al. 6 C.P.* définit les violences habituelles au sein du couple ou commises par un « ex » (répression : al. 2 à 5, selon le résultat). *222-14-3* vise les violences psychologiques.",
     `**ÉLÉMENT MATÉRIEL :** violences commises de façon habituelle / sur conjoint, concubin ou partenaire de Pacs.
 
 **ÉLÉMENT MORAL :** volonté de commettre des violences de manière répétée.`

@@ -195,7 +195,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   {
     id: 'f01p1-18',
     question: 'Les violences habituelles sur conjoint, concubin ou partenaire de Pacs sont prévues par :',
-    options: ['Art. 222-11', 'Art. 222-14-3', 'Art. 222-7', 'Art. 222-32'],
+    options: ['Art. 222-11', 'Art. 222-14 al. 6', 'Art. 222-7', 'Art. 222-32'],
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
@@ -262,7 +262,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   {
     id: 'f01p1-25',
     question: "La participation à un groupement violent est réprimée par :",
-    options: ['Art. 222-14-4 C.P.', 'Art. 222-14-2 C.P.', 'Art. 450-1 C.P.', 'Art. 222-16 C.P.'],
+    options: ['Art. 222-14-1 C.P.', 'Art. 222-14-2 C.P.', 'Art. 450-1 C.P.', 'Art. 222-16 C.P.'],
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',

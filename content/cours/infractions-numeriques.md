@@ -87,20 +87,6 @@ plan:
     duree: 14 min
 ---
 
-![p. 64](/fondamentaux/infractions-numeriques-tableau-p64.jpg)
-
 # Infractions numériques, cyberdélinquance
 
-> Art. 410-1 à 450-5 CP
-
-## 42.1 Atteintes aux intérêts fondamentaux de la Nation
-
-Infraction Article Peine Trahison, espionnage 411-1 et suiv. 15 ans à perpétuité Atteintes à la défense nationale 413-1 et suiv. 5 ans à perpétuité Atteintes à la République 412-1 15 ans à perpétuité
-
-## 42.2 Atteintes à l'administration publique par agents
-
-Infraction Article Peine Concussion 432-10 CP 5 ans + 500 000 € Corruption passive 432-11 CP 10 ans + 1 M € Trafic d'influence passif 432-11 CP 10 ans + 1 M € Prise illégale d'intérêts 432-12 CP 5 ans + 500 000 € Favoritisme 432-14 CP 2 ans + 200 000 € Détournement de fonds publics 432-15 CP 10 ans + 1 M € Abus d'autorité contre particuliers (discrimination) 432-7 CP 5 ans + 75 000 € Atteinte à l'inviolabilité du domicile par agent 432-8 CP 2 ans + 30 000 € Atteinte au secret des correspondances par agent 432-9 CP 3 ans + 45 000 €
-
-## 42.3 Atteintes à l'action de la justice
-
-Infraction Article Peine Outrage à magistrat, juré, fonctionnaire 433-5 CP 1 an + 15 000 € (2 ans si magistrats) Rébellion 433-6 CP 1 an + 15 000 € (aggrav. jusqu'à 10 ans) Refus de déférer à convocation 434-15-1 CP 6 mois + 7 500 € Évasion 434-27 CP 3 ans + 45 000 € (aggrav. jusqu'à 7 ans) Non-dénonciation crime 434-1 CP 3 ans + 45 000 € Non-dénonciation mauvais traitement mineur 434-3 CP 3 ans + 45 000 € (5 si MDS 15) Entrave à exercice de la justice 434-7-1 et suiv. Variable Usurpation de fonction 433-12 CP 3 ans + 45 000 € Usurpation de titre 433-17 CP 1 an + 15 000 €
+> Art. 226-1 à 226-32 CP Infraction Article Peine Précisions Atteinte à l'intimité de la vie privée 226-1 CP 1 an + 45 000 € Captation paroles/image lieu privé, localisation GPS sans consentement Conservation/diffusion d'enreg. obtenu par atteinte 226-2 CP 1 an + 45 000 € Prolongement de 226-1 Diffusion images sexuelles ('revenge porn') 226-2-1 CP 2 ans + 60 000 € Sans accord de la personne Atteinte au secret des correspondances 226-15 CP 1 an + 45 000 € Ouvrir, intercepter, détourner Atteinte à l'inviolabilité du domicile par particulier 226-4 CP 1 an + 15 000 € Introduction ou maintien dans domicile d'autrui Collecte/traitement de données à caractère perso. illicite 226-16 à 226-22 CP 5 ans + 300 000 € Violation RGPD, fichiers non déclarés... Violation du secret professionnel 226-13 CP 1 an + 15 000 € Révélation d'information à caractère secret

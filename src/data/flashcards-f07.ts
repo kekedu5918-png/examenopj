@@ -69,7 +69,7 @@ export const flashcardsF07: Flashcard[] = [
     'Port et transport',
     'Port ou transport hors domicile sans titre ou sans motif légitime (A ou B)',
     '**Sortir avec une arme A ou B sans autorisation de port ou sans motif légitime de transport.**',
-    '*Art. 222-54 du Code pénal* (prévoit et réprime — F07) — notion de domicile élargie (jurisprudence).',
+    '*Art. 222-54 du Code pénal* (prévoit et réprime — F07) — simple : 7 ans / 100 000 € — notion de domicile élargie (jurisprudence).',
     `**MATÉRIEL :** port ou transport de matériels, armes, éléments ou munitions A ou B ; hors domicile ; absence de titre ou de motif légitime ; dérogations *L. 315-1* et *L. 315-2 C.S.I.*
 
 **MORAL :** conscience de ne pas respecter le cadre légal du déplacement.`,
@@ -81,7 +81,7 @@ export const flashcardsF07: Flashcard[] = [
     'Port et transport',
     'Port ou transport sans motif légitime — armes C ou D listées',
     '**Hors domicile : armes de cat. C ou armes D inscrites sur liste, sans motif légitime (F07 — élément légal commun).**',
-    '*Art. L. 317-8 du Code de la sécurité intérieure* — exception des armes de faible dangerosité listées (fascicule).',
+    '*Art. L. 317-8 du Code de la sécurité intérieure* — catégorie C (2°) : 2 ans / 30 000 € ; catégorie D listées (3°) : 1 an / 15 000 € — exception des armes de faible dangerosité listées (fascicule).',
     `**MATÉRIEL :** port ou transport hors domicile ; armes C, ou armes D figurant sur liste, munitions ou éléments ; sans motif légitime ; hors dérogations *L. 315-1*, *L. 315-2* et règlements d’application.
 
 **MORAL :** volonté de porter ou transporter ; conscience de l’absence de motif légitime.`,

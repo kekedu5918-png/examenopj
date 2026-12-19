@@ -17,8 +17,8 @@ derniereMiseAJour: '2025-12-01'
 articlesCles:
   - Art. R. 311-2 CSI — Classification légale des armes (A1, A2, B, C, D)
   - Art. 222-52 CP — Acquisition/détention non autorisée A ou B (5-7 ans)
-  - Art. 222-54 CP — Port/transport sans motif A ou B (5 ans)
-  - Art. L. 317-8 CSI — Port/transport sans motif C ou D (3 ans)
+  - Art. 222-54 CP — Port/transport sans autorisation ni motif légitime A ou B (7 ans + 100 000 €)
+  - Art. L. 317-8 CSI — Port/transport sans motif légitime C (2 ans + 30 000 €) ou D listées (1 an + 15 000 €)
   - Voir références détaillées dans le corps de la fiche.
 stats:
   - num: '4'
@@ -59,12 +59,13 @@ blocs:
     l'arrêté du 04/07/2025 — à ne pas confondre avec les armes à impulsion électrique à distance qui
     restent en catégorie B (autorisation requise).
   pointCle: >-
-    Le port ou transport sans motif légitime d'armes de catégories A ou B est puni de 5 ans + 75 000
-    € (art. 222-54 CP) ; pour les catégories C ou D, c'est 3 ans + 45 000 € (art. L. 317-8 CSI) — la
+    Le port ou transport sans autorisation ni motif légitime d'armes de catégories A ou B est puni
+    de 7 ans + 100 000 € (art. 222-54 CP) ; pour la catégorie C, c'est 2 ans + 30 000 € et pour les
+    armes de catégorie D figurant sur liste, 1 an + 15 000 € (art. L. 317-8, 2° et 3° CSI) — la
     notion de "motif légitime" est appréciée in concreto (profession, sport...).
   memo: >-
     A/B = autorisation · C = déclaration · D = libre · TASER contact = D · TASER distance = B · Port
-    A/B sans motif = 5 ans · Port C/D sans motif = 3 ans.
+    A/B sans motif = 7 ans · Port C sans motif = 2 ans · Port D listées sans motif = 1 an.
 plan:
   - num: '1'
     titre: Classification légale (art. R. 311-2 CSI)
@@ -77,10 +78,18 @@ plan:
     duree: 10 min
 ---
 
+![p. 62](/fondamentaux/atteintes-nation-terrorisme-tableau-p62.jpg)
+
 # Armes, matériels de guerre, munitions
 
-> Art. 227-1 à 227-33 CP (livre II, titre II)
+> Art. 222-52 à 222-67 CP | L. 311-1 et suiv. CSI
 
-## 40.1 Tableau synthétique complet
+## 40.1 La classification légale des armes (art. R. 311-2 CSI)
 
-Infraction Article Peine Abandon de famille (non-paiement pension) 227-3 CP 2 ans + 15 000 € Non-notification changement domicile créancier 227-4-3 CP 6 mois + 7 500 € Non-respect ordonnance de protection 227-4-2 CP 2 ans + 15 000 € Non-représentation d'enfant mineur 227-5 CP 1 an + 15 000 € Défaut notif. transfert domicile (DVH) 227-6 CP 6 mois + 7 500 € Soustraction mineur par ascendant 227-7 CP 1 an + 15 000 € (3 ans si hors France) Soustraction mineur par tiers sans fraude 227-8 CP 3 ans + 45 000 € Soustraction avec fraude/violence 227-8 CP al. 2 5 ans + 75 000 € Privation aliments/soins MDS 15 ans 227-15 CP 7 ans + 100 000 € (plus si mort) Soustraction parent à obligations légales 227-17 CP 2 ans + 30 000 € Provocation mineur usage stupéfiants 227-18 CP 5 ans + 100 000 € Provocation mineur trafic stupéfiants 227-18-1 CP 7 ans + 150 000 € Provocation mineur conso alcool 227-19 CP 2 ans + 45 000 € (4 ans si habit.) Provocation mineur à commettre crime/délit 227-21 CP 7 ans + 150 000 € Corruption de mineur 227-22 CP 5 ans + 75 000 € (aggrav. 7/10 ans) Propositions sexuelles MDS 15 ans par e-com. 227-22-1 CP 2 ans + 30 000 € (aggrav. 5/7 ans) Exploitation image pornographique mineur 227-23 CP 5 ans + 75 000 € Consultation images pédoporno en ligne 227-23 al. 5 CP 2 ans + 30 000 € Messages violents/porno vus par mineur 227-24 CP 3 ans + 75 000 € Atteinte sexuelle MDS 15 ans 227-25 CP 10 ans + 150 000 € Atteinte sexuelle 15-18 par autorité 227-27 CP 7 ans + 100 000 € Incitation mineur à mutilation sexuelle 227-24-1 CP 5 ans + 75 000 €
+Cat. Régime Exemples A1 Armes interdites (civiles) Armes d'épaule semi-auto > 3 coups, matériels de guerre partie A, répétition à pompe à canon rayé, couteaux à lame fixe avec pointe/denture, coup de poing américain A2 Matériels de guerre Armes automatiques, munitions perforantes/explosives, matériels combat, gaz combat B Soumises à AUTORISATION Armes de poing, armes à feu certains calibres (5,56×45; 7,62×39; 5,45×39...), armes à impulsion électrique à distance, aérosols lacrymogènes > 100 ml C Soumises à DÉCLARATION Armes épaule semi-auto ≤ 3 coups, répétition manuelle ≤ 11 coups, un coup par canon, armes alarme/signalisation D Acquisition/détention LIBRE Armes non à feu camouflées, poignards, couteaux-poignards, matraques, projecteurs hypodermiques, aérosols ≤ 100 ml, armes historiques < 01/01/1900, TASER contact. Arrêté du 04/07/2025 modifié
+
+## 40.2 Principales infractions en matière d'armes
+
+Infraction Article Peine Acquisition/détention/cession non autorisée A ou B 222-52 CP 5 à 7 ans + 75 000 à 100 000 € Port/transport sans autorisation ni motif légitime A ou B 222-54 CP 7 ans + 100 000 € Port/transport sans motif légitime C L. 317-8 2° CSI 2 ans + 30 000 € ; D listées L. 317-8 3° CSI 1 an + 15 000 € Acquisition/détention C sans déclaration L. 317-6 CSI 2 ans + 30 000 € Importation sans autorisation A ou B 222-53 CP 5 ans + 75 000 €
+
+Infraction Article Peine Fabrication, commerce, stockage non autorisés L. 317-2 et suiv. CSI 5 à 10 ans Refus communication documents L. 317-5 CSI 1 an + 15 000 € Trafic armes en bande organisée 222-52 al. 2 CP 20 à 30 ans réclusion Port d'arme prohibée (armes blanches, etc.) L. 317-7 CSI 3 ans + 45 000 €

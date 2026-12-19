@@ -153,7 +153,8 @@ export const NATURE_BY_ID: Record<string, InfractionNatureValue> = {
   'f01-p1-r6': 'delit', // 222-11 : 3 ans
   'f01-p1-r21': 'delit', // 222-20 : 1 an
   'f01-p1-r23': 'delit', // 222-14 : délits selon ITT (crime seulement en mutilation/mort aggravées)
-  'f01-p1-r24': 'delit', // 222-14-4 : flashcards du repo, jusqu'à 7 ans
+  'f01-p1-r8': 'delit', // 222-14 al. 6 : délit selon ITT (crime seulement en mutilation/mort)
+  'f01-p1-r24': 'delit', // 222-14-1 : délit ITT ≤ 8 j, 10 ans (crime au-delà selon le résultat)
   'f01-p1-r26': 'delit', // 222-14-5 : 5 ans
   'f01-p1-r32': 'delit', // 222-19-1 : 3 ans (aggravée conducteur)
   'f01-p1-r35': 'delit', // 222-29 : 7 ans
@@ -181,14 +182,11 @@ export const NATURE_BY_ID: Record<string, InfractionNatureValue> = {
  * - f01-p1-r9 : administration de substances, peine selon le résultat (renvoi violences).
  * - f01-p1-r39 : enregistrement d'images de violences, « CRIME ou DÉLIT » selon
  *   l'infraction principale (tableau F01).
- * - f01-p1-r8 : violences habituelles conjoint, article 222-14-3 absent des
- *   tableaux de classification des fascicules du repo.
  * - f04-etat-r6 (433-2) et f04-etat-r10 (433-3-1) : peine absente des
  *   sources du repo, nature non déduite plutôt que devinée.
  */
 export const NATURE_MIXTE_IDS: ReadonlySet<string> = new Set([
   'f01-p1-r7',
-  'f01-p1-r8',
   'f01-p1-r9',
   'f01-p1-r39',
   'f04-etat-r6',

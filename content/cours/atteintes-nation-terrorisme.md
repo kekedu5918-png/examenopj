@@ -17,7 +17,7 @@ derniereMiseAJour: '2025-12-01'
 articlesCles:
   - Art. 432-11 CP — Corruption passive + trafic d'influence (10 ans + 1 M€)
   - Art. 432-14 CP — Favoritisme (2 ans + 200 000 €)
-  - Art. 433-5 CP — Outrage (1 an / 2 ans si magistrats)
+  - "Art. 433-5 CP — Outrage (mission de service public : 7 500 € + TIG ; dépositaire de l'autorité publique / sapeur-pompier : 1 an + 15 000 € ; en réunion : 6 mois + 7 500 € ou 2 ans + 30 000 € selon la victime)"
   - Art. 433-6 CP — Rébellion (voies de fait)
   - Art. 434-1 CP — Non-dénonciation de crime (3 ans)
 stats:
@@ -28,7 +28,7 @@ stats:
   - num: 3 ans
     label: 3 ans + 45 000 € pour non-dénonciation de crime (art. 434…
   - num: '1'
-    label: 1 an + 15 000 € pour outrage à magistrat/juré/fonctionnai…
+    label: 1 an + 15 000 € pour outrage à dépositaire de l'autorité publique (433-5 al. 2) ; 7 500 € + TIG si mission de service public (al. 1)…
 schemaMemo:
   type: arbre
   titre: 3 catégories d'infractions
@@ -52,12 +52,14 @@ blocs:
     ascendants/descendants/frère-sœur/conjoint de l'auteur, ni aux avocats, médecins et autres
     personnes tenues au secret professionnel.
   pointCle: >-
-    L'outrage à agent (art. 433-5 CP) est puni d'1 an + 15 000 € en règle générale, mais porté à 2
-    ans si commis envers un magistrat ou un juré — l'outrage se distingue de la rébellion (art.
-    433-6 CP) qui implique des voies de fait contre l'agent.
+    L'outrage (art. 433-5 CP) est puni de 7 500 € d'amende et d'un TIG s'il vise une personne
+    chargée d'une mission de service public (al. 1), et d'1 an + 15 000 € s'il vise un dépositaire
+    de l'autorité publique ou un sapeur-pompier (al. 2) ; en réunion (al. 4) : 6 mois + 7 500 €
+    (référence al. 1) ou 2 ans + 30 000 € (référence al. 2). Il se distingue de la rébellion (art.
+    433-6 CP), résistance violente contre l'agent.
   memo: >-
     Corruption passive = 10 ans + 1 M€ · Favoritisme = 2 ans + 200 k€ · Non-dénonciation crime = 3
-    ans (sauf famille + secret pro) · Outrage magistrat = 2 ans · Rébellion = voies de fait (≠
+    ans (sauf famille + secret pro) · Outrage : mission SP = 7 500 € + TIG · dépositaire = 1 an + 15 000 € · réunion = 6 mois ou 2 ans selon la victime · Rébellion = voies de fait (≠
     outrage = paroles).
 plan:
   - num: '1'
@@ -71,18 +73,20 @@ plan:
     duree: 10 min
 ---
 
-![p. 62](/fondamentaux/atteintes-nation-terrorisme-tableau-p62.jpg)
+![p. 64](/fondamentaux/infractions-numeriques-tableau-p64.jpg)
 
 # Atteintes à la nation, terrorisme, paix publique
 
-> Art. 222-52 à 222-67 CP | L. 311-1 et suiv. CSI
+> Art. 410-1 à 450-5 CP
 
-## 39.1 La classification légale des armes (art. R. 311-2 CSI)
+## 39.1 Atteintes aux intérêts fondamentaux de la Nation
 
-Cat. Régime Exemples A1 Armes interdites (civiles) Armes d'épaule semi-auto > 3 coups, matériels de guerre partie A, répétition à pompe à canon rayé, couteaux à lame fixe avec pointe/denture, coup de poing américain A2 Matériels de guerre Armes automatiques, munitions perforantes/explosives, matériels combat, gaz combat B Soumises à AUTORISATION Armes de poing, armes à feu certains calibres (5,56×45; 7,62×39; 5,45×39...), armes à impulsion électrique à distance, aérosols lacrymogènes > 100 ml C Soumises à DÉCLARATION Armes épaule semi-auto ≤ 3 coups, répétition manuelle ≤ 11 coups, un coup par canon, armes alarme/signalisation D Acquisition/détention LIBRE Armes non à feu camouflées, poignards, couteaux-poignards, matraques, projecteurs hypodermiques, aérosols ≤ 100 ml, armes historiques < 01/01/1900, TASER contact. Arrêté du 04/07/2025 modifié
+Infraction Article Peine Trahison, espionnage 411-1 et suiv. 15 ans à perpétuité Atteintes à la défense nationale 413-1 et suiv. 5 ans à perpétuité Atteintes à la République 412-1 15 ans à perpétuité
 
-## 39.2 Principales infractions en matière d'armes
+## 39.2 Atteintes à l'administration publique par agents
 
-Infraction Article Peine Acquisition/détention/cession non autorisée A ou B 222-52 CP 5 à 7 ans + 75 000 à 100 000 € Port/transport sans motif légitime A ou B 222-54 CP 5 ans + 75 000 € Port/transport sans motif légitime C ou D L. 317-8 CSI 3 ans + 45 000 € Acquisition/détention C sans déclaration L. 317-6 CSI 2 ans + 30 000 € Importation sans autorisation A ou B 222-53 CP 5 ans + 75 000 €
+Infraction Article Peine Concussion 432-10 CP 5 ans + 500 000 € Corruption passive 432-11 CP 10 ans + 1 M € Trafic d'influence passif 432-11 CP 10 ans + 1 M € Prise illégale d'intérêts 432-12 CP 5 ans + 500 000 € Favoritisme 432-14 CP 2 ans + 200 000 € Détournement de fonds publics 432-15 CP 10 ans + 1 M € Abus d'autorité contre particuliers (discrimination) 432-7 CP 5 ans + 75 000 € Atteinte à l'inviolabilité du domicile par agent 432-8 CP 2 ans + 30 000 € Atteinte au secret des correspondances par agent 432-9 CP 3 ans + 45 000 €
 
-Infraction Article Peine Fabrication, commerce, stockage non autorisés L. 317-2 et suiv. CSI 5 à 10 ans Refus communication documents L. 317-5 CSI 1 an + 15 000 € Trafic armes en bande organisée 222-52 al. 2 CP 20 à 30 ans réclusion Port d'arme prohibée (armes blanches, etc.) L. 317-7 CSI 3 ans + 45 000 €
+## 39.3 Atteintes à l'action de la justice
+
+Infraction Article Peine Outrage 433-5 CP al. 1 (mission de service public) 7 500 € + TIG ; al. 2 (dépositaire de l'autorité publique, sapeur-pompier) 1 an + 15 000 € ; en réunion (al. 4) 6 mois + 7 500 € (réf. al. 1) ou 2 ans + 30 000 € (réf. al. 2) Rébellion 433-6/433-7 CP 2 ans + 30 000 € (réunion : 3 ans + 45 000 € ; armée : 5 ans + 75 000 € ; armée en réunion : 10 ans + 150 000 €) Refus de déférer à convocation 434-15-1 CP 6 mois + 7 500 € Évasion 434-27 CP 3 ans + 45 000 € (aggrav. jusqu'à 7 ans) Non-dénonciation crime 434-1 CP 3 ans + 45 000 € Non-dénonciation mauvais traitement mineur 434-3 CP 3 ans + 45 000 € (5 si MDS 15) Entrave à exercice de la justice 434-7-1 et suiv. Variable Usurpation de fonction 433-12 CP 3 ans + 45 000 € Usurpation de titre 433-17 CP 1 an + 15 000 €

@@ -94,26 +94,31 @@ plan:
     duree: 14 min
 ---
 
-![p. 46](/fondamentaux/prescription-extinction-tableau-p46.jpg)
+![p. 37](/fondamentaux/classification-tripartite-application-loi-tableau-p37.jpg)
+![p. 38](/fondamentaux/classification-tripartite-application-loi-tableau-p38.jpg)
 
 # Prescription, amnistie, extinction de l'action
 
-## 25.1 Les termes de la récidive
+> Art. 111-1 à 113-12 CP
 
-La récidive suppose: (1) une première condamnation définitive passée en force de chose jugée (1er terme); (2) une seconde infraction ultérieure (2nd terme). La condamnation peut être française ou d'un État membre de l'UE. LES 4 CAS DE RÉCIDIVE (articles 132-8 à 132-11 CP) 132-8: Crime/Délit 10 ans → CRIME Pas de délai - Générale - Perpétuelle PERPÉTUITÉ ou 30 ans selon peine encourue du 2nd crime 132-9 al. 1: Crime/Délit 10 ans → DÉLIT 10 ans Délai 10 ans - Générale - Temporaire DOUBLEMENT empr. et amende 132-9 al. 2: Crime/Délit 10 ans → DÉLIT 1-10 ans Délai 5 ans - Générale - Temporaire DOUBLEMENT empr. et amende 132-10: DÉLIT → délit identique/assimilé Délai 5 ans - SPÉCIALE - Temporaire DOUBLEMENT empr. et amende 132-11: Contravention 5e cl. → identique Délai 1 an - Spéciale Amende portée à 3 000 €
+## 25.1 La classification tripartite des infractions
 
-*Schéma 7 — Les 4 cas de récidive (articles 132-8 à 132-11)*
+L'article 111-1 CP classe les infractions en trois catégories selon leur gravité: crimes, délits, contraventions. Cette classification produit des effets sur la compétence juridictionnelle, les règles procédurales, la prescription, la tentative et la complicité. Critère CRIMES DÉLITS CONTRAVENTIONS Juridiction Cour d'assises / CCD Tribunal correctionnel Tribunal de police Flagrance Possible si flagrance Possible si empr. encourue NON applicable Instruction OBLIGATOIRE Facultative Exceptionnelle (requête PR) Prescription action publique 20 ans 6 ans 1 an Prescription peine 20 ans 6 ans 3 ans Tentative TOUJOURS punissable Si texte le prévoit JAMAIS punissable Complicité Punissable Punissable Si texte prévoit expressément Extradition Possible Possible Non applicable Peine principale Réclusion/détention perpét. ou 30, 20, 15, 10 ans + amende Empr. ≤ 10 ans + amende ≥ 3750 € Amende ≤ 3000 €
 
-## 25.2 Les délits assimilés pour la récidive correctionnelle
+> JURISPRUDENCE Imprescriptibilité absolue — Les crimes contre l'humanité sont imprescriptibles (art. 133-2 CP). Les crimes de guerre: action publique imprescriptible depuis la loi du 26 juillet 2019 pour les crimes commis après 2008.
 
-Groupe d'assimilation Article Vol, extorsion, chantage, escroquerie, abus de confiance Art. 132-16 CP
+## 25.2 Prescriptions dérogatoires
 
-Groupe d'assimilation Article Agressions sexuelles et atteintes sexuelles Art. 132-16-1 CP Homicide involontaire, atteintes involontaires — LOI 2025-622 Art. 132-16-2 CP — ajout homicide et blessures routiers Violences volontaires et délits avec circ. aggravante de violences Art. 132-16-4 CP Délits trafic d'armes Art. 132-16-4-1 CP Recel et délit ayant procuré les choses recelées Art. 321-5 CP
+Durée Infractions concernées 30 ans Trafic stupéfiants (706-26), association de malfaiteurs visant crimes stup., prolifération armes destruction massive, eugénisme/clonage, disparition forcée, crimes sur mineurs (706-47 CPP) 30 ans Crimes de guerre (art. 462-10 CP) 20 ans Délits trafic stup., prolifération, crimes de guerre (délits), agressions sexuelles/atteintes sexuelles aggravées sur mineur -15 ans
 
-## 25.3 Le concours d'infractions (art. 132-2 à 132-4)
+Durée Infractions concernées 20 ans Délits de guerre. Délits terrorisme 10 ans Délits 223-15-2/3 CP (abus faiblesse), certains délits 706-47 CPP sur mineurs 3 mois Diffamation (art. 65 loi 29/07/1881) 1 an Délits de presse discriminatoires (art. 65-3 loi 1881)
 
-> DÉFINITION – CONCOURS RÉEL D'INFRACTIONS Situation où plusieurs infractions sont commises par une même personne avant qu'une condamnation définitive soit intervenue pour l'une d'elles. Distinguer du cas où les infractions sont commises après une première condamnation définitive (= récidive). Situation Règle Poursuite unique Chaque infraction examinée. Peines de MÊME NATURE: une seule peine dans la limite du maximum légal le plus élevé. Peines de NATURES DIFFÉRENTES: cumul possible (ex. empr. + amende) Pluralité de poursuites Peines s'exécutent cumulativement dans la limite du maximum. Confusion totale ou partielle possible (art. 132-4) Principe NON-CUMUL atténué — confusion possible (sauf obligatoire si dépasse maximum)
+> CLÉ Point de départ de la prescription: jour de commission pour infraction instantanée (ex. vol). Pour infraction continue: au moment où l'état délictueux a cessé (ex. recel). Pour abus de confiance: au moment où la victime s'est aperçue du détournement. Pour infractions sur mineurs: à la majorité.
 
-## 25.4 Le cumul en récidive — personnes physiques
+## 25.3 Application de la loi dans le temps
 
-Cas de récidive Délai Conséquence 132-8: Crime/délit 10 ans → CRIME Pas de délai Perpétuité si 20/30 ans. 30 ans si 15 ans 132-9 al. 1: Crime/délit 10 ans → DÉLIT 10 ans 10 ans Doublement empr. et amende 132-9 al. 2: Crime/délit 10 ans → DÉLIT 1-10 ans 5 ans Doublement empr. et amende 132-10: DÉLIT < 10 ans → délit identique/assimilé 5 ans Doublement empr. et amende 132-11 al. 1: Contravention 5e classe identique 1 an Amende portée à 3 000 € 132-11 al. 2: Loi prévoit que récidive 5e = délit 3 ans Peines délictuelles
+Principe Article Règle Non-rétroactivité Art. 112-1 CP La loi nouvelle ne s'applique pas aux faits antérieurs à son entrée en vigueur Rétroactivité in mitius Art. 112-1 al. 3 Application de la loi nouvelle plus douce aux faits antérieurs non définitivement jugés Lois de procédure Art. 112-2 CP Application immédiate aux procédures en cours — sauf sanctions plus sévères Lois de compétence/or ganisation Art. 112-2 CP Application immédiate — pas de rétroactivité à proprement parler Prescription Art. 112-2 CP Application immédiate sauf allongement après prescription déjà acquise Loi d'amnistie Art. 133-9 CP Efface la condamnation. S'applique immédiatement
+
+## 25.4 Application de la loi dans l'espace
+
+> Art. 113-2 à 113-12 CP Critère Principe Précisions Territoire Loi française applicable Exceptions: immunités FRANCE (territoire) Métropole, DOM, COM, espace aérien, mer territoriale (12 milles) Navires/aéronefs français = territoire français. Loi applicable à bord Fait constitutif en France Suffit à déclencher la loi française Ex. abus de confiance: remise en France, détournement étranger Immunité Chef d'État étranger, agents diplomatiques + famille Immunité totale temporaire / totale ÉTRANGER - Français auteur Crime: oui. Délit: si incriminé dans pays du fait Double incrimination en matière délictuelle (art. 113-6) ÉTRANGER - Français victime Crime: oui. Délit puni empr.: oui Art. 113-7 CP ÉTRANGER - Auteur étranger Crime/délit ≥ 5 ans + non-extradable par la France Art. 113-8-2 CP Intérêts fondamentaux Loi française applicable indépendamment du lieu Terrorisme, contrefaçon sceau, atteintes aux intérêts fondamentaux Infractions sexuelles/mineurs Dérogations extensives Agressions sexuelles, proxénétisme, traite, atteintes sexuelles Critère Principe Précisions Violences contre personne française Si avec mort, mutilation, infirmité, ITT > 8 j Également en raison refus de mariage forcé

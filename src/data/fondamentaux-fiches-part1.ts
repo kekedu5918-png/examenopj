@@ -65,22 +65,22 @@ export const FONDAMENTAUX_PART1: Fiche[] = [
     lienQuiz: '/quiz?mode=module&f=f11',
     regles: [
       {
-        label: 'Cas n°1 — Police judiciaire (art. 78-2 al. 1)',
+        label: 'Cas n°1 — Police judiciaire, initiative des policiers (art. 78-2 al. 2 à 6)',
         detail:
-          "Raisons plausibles de soupçonner que la personne a commis ou tenté de commettre une infraction, ou se prépare à commettre un crime ou délit, ou est susceptible de fournir des renseignements sur une infraction.",
-        article: 'Art. 78-2 al. 1 C.P.P.',
+          "Raisons plausibles de soupçonner que la personne se trouve dans l'un des cinq cas : a commis ou tenté de commettre une infraction (al. 2), se prépare à commettre un crime ou délit (al. 3), est susceptible de fournir des renseignements utiles en cas de crime ou délit (al. 4), a violé les obligations d'un contrôle judiciaire, d'une ARSE ou d'une mesure du JAP (al. 5), fait l'objet de recherches ordonnées par une autorité judiciaire (al. 6).",
+        article: 'Art. 78-2 al. 2 à 6 C.P.P.',
       },
       {
-        label: 'Cas n°2 — Préventif (art. 78-2 al. 2)',
+        label: 'Cas n°2 — Sur réquisitions du PR (art. 78-2 al. 7) et préventif (al. 8)',
         detail:
-          "Sur réquisitions écrites du PR, dans les lieux et pour une durée fixés par le PR, pour rechercher des auteurs d'infractions spécifiques.",
-        article: 'Art. 78-2 al. 2 C.P.P.',
+          "Al. 7 : sur réquisitions écrites du PR, dans les lieux et pour une période déterminés, pour rechercher les infractions précisées par le PR. Al. 8 : contrôle préventif de toute personne, quel que soit son comportement, pour prévenir une atteinte à l'ordre public, notamment à la sécurité des personnes ou des biens.",
+        article: 'Art. 78-2 al. 7 et 8 C.P.P.',
       },
       {
-        label: 'Cas n°3 — Zone frontière (art. 78-2 al. 4)',
+        label: 'Cas n°3 — Zone frontière (art. 78-2 al. 9 à 17)',
         detail:
-          'Dans une zone de 20 km de la frontière terrestre + ports, aéroports et gares ferroviaires ou routières internationales.',
-        article: 'Art. 78-2 al. 4 C.P.P.',
+          'Bande des 20 km le long de la frontière terrestre Schengen et abords des ports et aéroports désignés par arrêté (al. 10) : contrôles ni permanents ni systématiques.',
+        article: 'Art. 78-2 al. 9 à 17 C.P.P.',
       },
       {
         label: "Vérification d'identité (art. 78-3)",
@@ -130,7 +130,7 @@ export const FONDAMENTAUX_PART1: Fiche[] = [
       },
       {
         label: 'Qui peut placer en GAV ?',
-        detail: "Uniquement l'OPJ (art. 63 al. 1). L'APJ ne peut pas. L'APJ peut cependant seconder l'OPJ.",
+        detail: "Décidée par l'OPJ, d'office ou sur instruction du magistrat (procureur de la République, art. 63/I ; juge d'instruction, art. 154). L'APJ ne peut pas la décider ; il peut seconder l'OPJ.",
         article: 'Art. 63 al. 1 C.P.P.',
         alerte: true,
       },
@@ -156,8 +156,8 @@ export const FONDAMENTAUX_PART1: Fiche[] = [
       {
         label: 'Mineurs de 13 à 16 ans — garde à vue (durées)',
         detail:
-          "Peuvent être placés en garde à vue si les conditions générales sont réunies. Durée initiale maximale : 24 h. Prolongation d'une nouvelle durée de 24 h (48 h au total) uniquement si l'infraction soupçonnée est punie d'une peine criminale ou d'une peine d'emprisonnement d'au moins cinq ans (seuil distinct du droit commun majeur : art. 63-II CPP, alinéas relatifs à la garde à vue des mineurs). Présence du représentant légal ou personne désignée, avocat obligatoire, examen médical, enregistrement : art. 63-2. Ne pas appliquer par analogie le plafond du majeur sans relire le texte mineurs.",
-        article: 'Art. 61-8, 63-II (mineurs), 63-2 C.P.P.',
+          "Peuvent être placés en garde à vue si les conditions générales sont réunies. Durée initiale maximale : 24 h. Prolongation d'une nouvelle durée de 24 h (48 h au total) uniquement si l'infraction soupçonnée est punie d'une peine criminale ou d'une peine d'emprisonnement d'au moins cinq ans (seuil distinct du droit commun majeur : art. 63-II CPP, alinéas relatifs à la garde à vue des mineurs). Représentants légaux informés et droit d'accompagnement (audition possible en leur absence 2 h après avis, sauf exceptions des art. L. 311-2 CJPM), avocat obligatoire dès le début, examen médical d'office, enregistrement audiovisuel obligatoire, présentation obligatoire au magistrat pour la prolongation.",
+        article: 'Art. L. 413-6 à L. 413-12 CJPM',
         alerte: true,
       },
       {
@@ -273,8 +273,8 @@ export const FONDAMENTAUX_PART1: Fiche[] = [
     categorie: 'procedure',
     titre: 'Les mandats de justice',
     accroche:
-      'Les mandats sont des actes écrits par lesquels le juge d\'instruction ordonne la comparution, la remise en liberté ou l\'incarcération d\'une personne.',
-    source: 'Art. 122 à 136 C.P.P.',
+      'Les cinq mandats définis à l\'article 122 C.P.P. : recherche (al. 2), comparution (al. 4), amener (al. 5), arrêt (al. 6) et dépôt (al. 8, décerné par le JLD).',
+    source: 'Art. 122 C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f12',
     regles: [
@@ -287,42 +287,42 @@ export const FONDAMENTAUX_PART1: Fiche[] = [
       },
       {
         label: 'Mandat de comparution',
-        detail: 'Ordonne à la personne de se présenter devant le JI à la date fixée. Aucune contrainte physique immédiate.',
-        article: 'Art. 122 C.P.P.',
+        detail: 'Met en demeure la personne de se présenter devant le juge à la date et l\'heure indiquées. Aucune coercition ne peut être mise en œuvre pour son exécution.',
+        article: 'Art. 122 al. 4 C.P.P.',
       },
       {
         label: "Mandat d'amener",
-        detail: "Ordonne à la force publique d'amener immédiatement la personne devant le JI. Contrainte physique possible.",
-        article: 'Art. 122 C.P.P.',
+        detail: "Ordre à la force publique de conduire immédiatement la personne devant le juge. Ce n'est pas un titre de détention.",
+        article: 'Art. 122 al. 5 C.P.P.',
       },
       {
         label: 'Mandat de dépôt',
         detail:
-          "Ordonné par le JI pour incarcérer le mis en examen en maison d'arrêt dans l'attente de son procès. Suppose une détention provisoire.",
-        article: 'Art. 122 C.P.P.',
+          "Ordre du juge des libertés et de la détention au chef d'établissement pénitentiaire de recevoir et de détenir la personne mise en examen ayant fait l'objet d'une ordonnance de placement en détention provisoire (art. 145). Il ne peut être décerné qu'en exécution de cette ordonnance (art. 135). Le JI le demande, il ne le décerne pas.",
+        article: 'Art. 122 al. 8 C.P.P.',
         alerte: true,
       },
       {
         label: "Mandat d'arrêt",
         detail:
-          "Ordonné contre un mis en examen en fuite ou résidant à l'étranger. Permet de l'appréhender et de l'incarcérer.",
-        article: 'Art. 122 C.P.P.',
+          "Ordre à la force publique de rechercher la personne, de la conduire à la maison d'arrêt indiquée et de l'y détenir. Décerné contre une personne en fuite ou résidant hors du territoire, dans les conditions de l'art. 131.",
+        article: 'Art. 122 al. 6 C.P.P.',
       },
       {
         label: 'Attention — À retenir pour l\'examen',
         detail:
-          "5 mandats = Recherche / Comparution / Amener / Dépôt / Arrêt. Le JI est le seul à les délivrer. L'OPJ exécute, il ne délivre pas de mandat.",
+          "5 mandats (art. 122) = Recherche al. 2 / Comparution al. 4 / Amener al. 5 / Arrêt al. 6 / Dépôt al. 8. Le dépôt est décerné par le JLD, la recherche aussi par le PR (art. 70 flagrance, 77-4 préliminaire). L'OPJ exécute, il ne délivre pas de mandat.",
         alerte: true,
       },
     ],
     tableau: {
       colonnes: ['Mandat', 'Objectif', 'Contrainte physique', 'Délivré par'],
       lignes: [
-        ['Recherche', 'Localiser & présenter', 'Oui si trouvé', 'JI'],
-        ['Comparution', 'Convoquer', 'Non', 'JI'],
-        ['Amener', 'Amener immédiatement', 'Oui', 'JI'],
-        ['Dépôt', 'Incarcérer', 'Oui (emprisonnement)', 'JI + JLD'],
-        ['Arrêt', 'Appréhender (fugitif)', 'Oui', 'JI'],
+        ['Recherche (122 al. 2)', 'Rechercher et placer en GAV', 'Oui si trouvé', 'JI ; PR (70 / 77-4)'],
+        ['Comparution (122 al. 4)', 'Se présenter à date et heure fixées', 'Non', 'JI'],
+        ['Amener (122 al. 5)', 'Conduire immédiatement devant le juge', 'Oui', 'JI'],
+        ['Arrêt (122 al. 6)', 'Rechercher, conduire et détenir', 'Oui', 'JI'],
+        ['Dépôt (122 al. 8)', 'Recevoir et détenir (DP art. 145)', 'Oui (détention)', 'JLD'],
       ],
     },
   },

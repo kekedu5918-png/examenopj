@@ -405,7 +405,7 @@ export function AlphaCadresFlagranceFiche() {
           headers={['Critère', 'Flagrant délit (FD)', 'Enquête préliminaire (EP)']}
           rows={[
             ['Fondement', 'Art. 53-73 C.P.P.', 'Art. 75-78 C.P.P.'],
-            ['Durée', '8j + 8j (max 16j)', '2 ans + 1 an (max 5 ans)'],
+            ['Durée', '8j + 8j (max 16j)', '2 ans + 1 an + 1 an renouvelable une fois, exceptionnel (max 5 ans, art. 75-3) ; CO/PNAT 3 ans + 2 ans'],
             ['Perquisitions de nuit', 'Oui', 'Non (sauf exceptions)'],
             ['Consentement perquisition', 'Non requis', 'Requis (sauf autorisation JL)'],
             ['Coercition', 'Possible de plein droit', 'Limitée'],

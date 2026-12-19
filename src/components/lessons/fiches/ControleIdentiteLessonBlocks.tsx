@@ -10,24 +10,24 @@ import { TimelineStep, type TimelineStepItem } from '@/components/lessons/Timeli
 const CAS: TimelineStepItem[] = [
   {
     number: 1,
-    title: 'Police judiciaire (al. 1)',
+    title: 'Police judiciaire (al. 2 à 6)',
     description:
-      'Soupçon plausible d’infraction, ou renseignements utiles à l’enquête — fondement juridique explicite.',
-    article: 'Art. 78-2 al. 1',
+      'À l’initiative des policiers, raisons plausibles dans l’un des cinq cas : commis/tenté (al. 2), se prépare (al. 3), renseignements utiles (al. 4), violation d’obligations (al. 5), recherches judiciaires (al. 6).',
+    article: 'Art. 78-2 al. 2 à 6',
   },
   {
     number: 2,
-    title: 'Préventif (al. 2)',
+    title: 'Réquisitions PR (al. 7) / préventif (al. 8)',
     description:
-      'Sur réquisitions écrites du PR : lieux et durée fixés pour rechercher certains auteurs d’infractions.',
-    article: 'Art. 78-2 al. 2',
+      'Al. 7 : réquisitions écrites du PR, lieux, période et infractions précisés. Al. 8 : prévenir une atteinte à l’ordre public, toute personne quel que soit son comportement.',
+    article: 'Art. 78-2 al. 7 et 8',
   },
   {
     number: 3,
-    title: 'Zone frontière / points d’entrée',
+    title: 'Zone frontière (al. 9 à 17)',
     description:
-      'Bande des 20 km + ports, aéroports et gares internationaux — cadre spécifique.',
-    article: 'Art. 78-2 al. 4',
+      'Bande des 20 km + abords des ports et aéroports désignés (al. 10) — ni permanent ni systématique.',
+    article: 'Art. 78-2 al. 9 à 17',
   },
 ];
 

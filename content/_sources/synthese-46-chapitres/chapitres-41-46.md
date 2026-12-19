@@ -84,7 +84,7 @@ Perpétuité pour atteinte aux intérêts fondamentaux de la Nation (trahison, e
 
 3 ans + 45 000 € pour non-dénonciation de crime (art. 434-1 CP)
 
-1 an + 15 000 € pour outrage à magistrat/juré/fonctionnaire (art. 433-5 CP)
+Outrage (art. 433-5 CP) : mission de service public 7 500 € + TIG (al. 1) ; dépositaire de l'autorité publique / sapeur-pompier 1 an + 15 000 € (al. 2)
 
 🔷 Schéma mémo — 3 catégories d'infractions
 text
@@ -103,10 +103,10 @@ Les atteintes à l'administration publique commises par des agents publics (art.
 La non-dénonciation de crime (art. 434-1 CP) est punissable à condition que la personne pouvait aviser sans risque pour elle ou ses proches — elle n'est pas applicable aux ascendants/descendants/frère-sœur/conjoint de l'auteur, ni aux avocats, médecins et autres personnes tenues au secret professionnel.
 
 🔑 Point clé
-L'outrage à agent (art. 433-5 CP) est puni d'1 an + 15 000 € en règle générale, mais porté à 2 ans si commis envers un magistrat ou un juré — l'outrage se distingue de la rébellion (art. 433-6 CP) qui implique des voies de fait contre l'agent.
+L'outrage (art. 433-5 CP) est puni de 7 500 € + TIG (mission de service public, al. 1) ou d'1 an + 15 000 € (dépositaire de l'autorité publique ou sapeur-pompier, al. 2) ; en réunion (al. 4) : 6 mois + 7 500 € (réf. al. 1) ou 2 ans + 30 000 € (réf. al. 2). Il se distingue de la rébellion (art. 433-6 CP), résistance violente contre l'agent.
 
 💡 Mémo
-Corruption passive = 10 ans + 1 M€ · Favoritisme = 2 ans + 200 k€ · Non-dénonciation crime = 3 ans (sauf famille + secret pro) · Outrage magistrat = 2 ans · Rébellion = voies de fait (≠ outrage = paroles).
+Corruption passive = 10 ans + 1 M€ · Favoritisme = 2 ans + 200 k€ · Non-dénonciation crime = 3 ans (sauf famille + secret pro) · Outrage : mission SP = 7 500 € + TIG, dépositaire = 1 an + 15 000 € · Rébellion = résistance violente (≠ outrage = paroles).
 
 📂 Plan détaillé
 ▶ Section 1 — Atteintes aux intérêts fondamentaux de la Nation
@@ -116,14 +116,14 @@ Trahison et espionnage (411-1 et suiv.) : 15 ans à perpétuité. Atteintes à l
 Concussion (432-10 CP) : 5 ans + 500 000 €. Corruption passive + trafic d'influence passif (432-11 CP) : 10 ans + 1 000 000 €. Prise illégale d'intérêts (432-12 CP) : 5 ans + 500 000 €. Favoritisme (432-14 CP) : 2 ans + 200 000 €. Détournement fonds publics (432-15 CP) : 10 ans + 1 000 000 €. Abus d'autorité contre particuliers/discrimination (432-7 CP) : 5 ans + 75 000 €. Atteinte à l'inviolabilité du domicile par agent (432-8 CP) : 2 ans + 30 000 €.
 
 ▶ Section 3 — Atteintes à l'action de la justice
-Outrage à magistrat/juré/fonctionnaire (433-5 CP) : 1 an + 15 000 € (2 ans si magistrats). Rébellion (433-6 CP) : 1 an + 15 000 € (aggravations jusqu'à 10 ans). Refus de déférer à convocation (434-15-1 CP) : 6 mois + 7 500 €. Évasion (434-27 CP) : 3 ans + 45 000 € (jusqu'à 7 ans avec aggravantes). Non-dénonciation crime (434-1 CP) : 3 ans + 45 000 €. Non-dénonciation mauvais traitements mineur (434-3 CP) : 3 ans + 45 000 € (5 ans si MDS 15). Usurpation de fonction (433-12 CP) : 3 ans + 45 000 €. Usurpation de titre (433-17 CP) : 1 an + 15 000 €.
+Outrage (433-5 CP) : mission de service public 7 500 € + TIG (al. 1), dépositaire de l'autorité publique / sapeur-pompier 1 an + 15 000 € (al. 2), en réunion 6 mois + 7 500 € ou 2 ans + 30 000 € selon la victime (al. 4). Rébellion (433-6/433-7 CP) : 2 ans + 30 000 € (réunion 3 ans + 45 000 €, armée 5 ans + 75 000 €, armée en réunion 10 ans + 150 000 €). Refus de déférer à convocation (434-15-1 CP) : 6 mois + 7 500 €. Évasion (434-27 CP) : 3 ans + 45 000 € (jusqu'à 7 ans avec aggravantes). Non-dénonciation crime (434-1 CP) : 3 ans + 45 000 €. Non-dénonciation mauvais traitements mineur (434-3 CP) : 3 ans + 45 000 € (5 ans si MDS 15). Usurpation de fonction (433-12 CP) : 3 ans + 45 000 €. Usurpation de titre (433-17 CP) : 1 an + 15 000 €.
 
 📜 Articles clés
 Art. 432-11 CP — Corruption passive + trafic d'influence (10 ans + 1 M€)
 
 Art. 432-14 CP — Favoritisme (2 ans + 200 000 €)
 
-Art. 433-5 CP — Outrage (1 an / 2 ans si magistrats)
+Art. 433-5 CP — Outrage (mission SP : 7 500 € + TIG ; dépositaire : 1 an + 15 000 € ; réunion : 6 mois ou 2 ans selon la victime)
 
 Art. 433-6 CP — Rébellion (voies de fait)
 

@@ -15,10 +15,10 @@ tags:
 loi2025: false
 derniereMiseAJour: '2025-12-01'
 articlesCles:
-  - Art. 78-2 al. 1 CPP — Contrôle d'identité judiciaire
-  - Art. 78-2 al. 2 CPP — Contrôle réquisitionné (PR)
-  - Art. 78-3 CPP — Vérification d'identité (4h max, nullité textuelle)
-  - Art. 55-1 CPP — Relevé signalétique
+  - Art. 78-2 al. 2 à 6 CPP — Contrôles de police judiciaire à l'initiative des policiers (5 cas)
+  - Art. 78-2 al. 7 et 8 CPP — Réquisitions écrites du PR (al. 7), contrôle préventif (al. 8)
+  - Art. 78-2 al. 9 à 17 CPP — Contrôles en zone frontière (ports/aéroports al. 10)
+  - Art. 78-3 CPP — Vérification d'identité (4h max ; nullité subordonnée au grief, art. 802)
   - Art. L. 611-1 CESEDA — Contrôle administratif du séjour
 stats:
   - num: '6'
@@ -28,29 +28,26 @@ stats:
   - num: 8 h
     label: 8 heures pour les ressortissants étrangers en matière de…
   - num: '4'
-    label: Nullité textuelle automatique si 4h dépassées sans GAV ni…
+    label: Nullité textuelle (art. 78-3) si 4h dépassées — grief requis (art. 802)
 schemaMemo:
   type: tableau
   titre: Les 6 contrôles (J.R.P.A.F.S.)
   rows:
-    - Type: Judiciaire
-      Base: Art. 78-2 al. 1
-      Motif: Raisons plausibles d'infraction
+    - Type: Judiciaire (initiative policiers)
+      Base: Art. 78-2 al. 2 à 6
+      Motif: Raisons plausibles — 5 cas limitatifs (commis/tenté al. 2, se prépare al. 3, renseignements al. 4, violation obligations al. 5, recherches autorité judiciaire al. 6)
     - Type: Réquisitionné
-      Base: Art. 78-2 al. 2
-      Motif: Réquisition écrite du PR
+      Base: Art. 78-2 al. 7
+      Motif: Réquisitions écrites du PR (lieux, durée, infractions recherchées)
     - Type: Préventif
-      Base: Art. 78-2 al. 3
-      Motif: Prévenir atteinte à l'ordre public
+      Base: Art. 78-2 al. 8
+      Motif: Prévenir une atteinte à l'ordre public, notamment sécurité des personnes ou des biens
     - Type: Administratif
       Base: Art. L.611-1 CESEDA
       Motif: Régularité du séjour
-    - Type: Frontalier
-      Base: Art. 78-2 al. 4
-      Motif: Zone 20 km frontière
-    - Type: Schengen
-      Base: Art. 78-2 al. 5
-      Motif: Gares, zones frontalières
+    - Type: Zone frontière
+      Base: Art. 78-2 al. 9 à 17
+      Motif: Bande des 20 km, zones portuaires/aéroportuaires (al. 10) — ni permanent ni systématique
 blocs:
   definition: >-
     Le contrôle d'identité est l'acte par lequel un OPJ ou APJ (sur instructions) invite une
@@ -58,24 +55,25 @@ blocs:
     conduire à une vérification d'identité en cas de refus ou d'impossibilité.
   piege: >-
     Le dépassement du délai de 4 heures de vérification d'identité sans décision de placement en GAV
-    ni libération est une nullité textuelle prévue expressément par l'art. 78-3 CPP — pas besoin de
-    démontrer un grief.
+    ni libération viole une formalité prescrite à peine de nullité par l'art. 78-3 CPP ; la
+    nullité ne peut toutefois être prononcée que si l'irrégularité a porté atteinte aux intérêts
+    de la partie concernée (art. 802 CPP), hors nullités d'ordre public.
   pointCle: >-
     Lors d'une vérification d'identité, la fouille à corps est interdite sans raison plausible
     d'infraction ; en revanche, un relevé signalétique (art. 55-1 CPP) et un avis à un proche sont
     possibles.
   memo: >-
     Vérification d'identité = 4h max · Info PR dès que possible · Fouille = NON · Relevé
-    signalétique = OUI · Dépassement 4h → nullité textuelle.
+    signalétique = OUI · Dépassement 4h → nullité textuelle, prononcée seulement en cas de grief (art. 802).
 plan:
   - num: '1'
-    titre: Contrôle judiciaire (art. 78-2 al. 1)
+    titre: Contrôles de police judiciaire (art. 78-2 al. 2 à 6)
     duree: 10 min
   - num: '2'
-    titre: Contrôle réquisitionné (art. 78-2 al. 2)
+    titre: Contrôle sur réquisitions du PR (art. 78-2 al. 7)
     duree: 12 min
   - num: '3'
-    titre: Contrôles préventif, administratif, frontalier
+    titre: Préventif (al. 8), administratif, zone frontière (al. 9 à 17)
     duree: 10 min
   - num: '4'
     titre: Vérification d'identité (art. 78-3 CPP)
@@ -89,21 +87,21 @@ timeline:
     detail: 4h max ──────── Si infraction apparaît → GAV immédiat
   - temps: Étape 3
     event: → Libération obligatoire (ou GAV) à 4h — NU…
-    detail: → Libération obligatoire (ou GAV) à 4h — NULLITÉ TEXTUELLE si dépassé
+    detail: → Libération obligatoire (ou GAV) à 4h — nullité textuelle si dépassé, grief requis (art. 802)
 ---
 
-![p. 23](/fondamentaux/controle-identite-tableau-p23.jpg)
+![p. 24](/fondamentaux/requisition-commission-rogatoire-tableau-p24.jpg)
 
 # Identité, rétention, interpellation
 
-> Art. 60, 60-1, 60-2, 60-3 CPP (flagrance) | 77-1 et suiv. (préliminaire)
+> Art. 78-1 à 78-6 CPP
 
-## 8.1 Principe et typologie
+## 8.1 Les contrôles d'identité
 
-> DÉFINITION – RÉQUISITION Acte par lequel les enquêteurs sollicitent d'un organisme ou d'une personne (expert, opérateur télécom, administration, laboratoire...) l'accomplissement d'un acte technique ou la remise d'informations. La réquisition est adressée à la personne compétente et doit être précise quant à son objet et à sa base légale. Article Objet Conditions Art. 60 Examens techniques / constatations Expert ou laboratoire. Recherche d'indices matériels ou biologiques Art. 60-1 Remise de documents Opérateurs privés ou publics. Documents nécessaires à la manifestation de la vérité Art. 60-2 Interception télécoms Contenu / traçage. Ordonnance JLD obligatoire Art. 60-3 Ouverture scellés informatiques Pour copie ou exploitation. Sans altération Art. 77-1 Équivalent préliminaire Autorisation PR préalable requise Art. 77-1-1 Remise documents en préliminaire Autorisation PR. Vidéoprotection comprise Art. 77-1-2 Télécoms en préliminaire Sur ordonnance JLD Art. 99-5 Scellés informatiques / CR Commission rogatoire du JI, même cadre que 60-3
+Type de contrôle Base Précisions Police judiciaire, initiative des policiers (78-2 al. 2 à 6) Raisons plausibles de soupçonner que la personne se trouve dans l'un des 5 cas : commis/tenté une infraction (al. 2), se prépare à commettre un crime ou délit (al. 3), susceptible de fournir des renseignements utiles en cas de crime ou délit (al. 4), violation d'obligations/interdictions CJ, ARSE ou mesure JAP (al. 5), recherches ordonnées par une autorité judiciaire (al. 6) Sur réquisitions du PR (78-2 al. 7) Réquisitions écrites du PR Lieux et période déterminés, infractions à rechercher précisées ; toute personne peut être contrôlée Préventif (78-2 al. 8) Prévenir une atteinte à l'ordre public, notamment à la sécurité des personnes ou des biens Toute personne, quel que soit son comportement, dans un lieu public ou ouvert au public Contrôle administratif Vérification régularité séjour Art. L. 611-1 CESEDA Zone frontière (78-2 al. 9 à 17) Bande des 20 km le long de la frontière terrestre Schengen, abords des ports et aéroports désignés par arrêté (al. 10) Contrôles ni permanents ni systématiques
 
-> ATTENTION Nullités textuelles: les articles 60-1 et 77-1-1 (remise de documents) prévoient la nullité à peine de non-respect de certaines formalités. En particulier, le dépassement du périmètre autorisé (ex: réquisition de vidéoprotection dépassant la seule remise d'enregistrements) est une nullité textuelle.
+## 8.2 La vérification d'identité (art. 78-3 CPP)
 
-## 8.2 Formalisme de la réquisition
+Lorsque la personne refuse ou se trouve dans l'impossibilité de justifier de son identité, elle peut être retenue pour vérification sur place ou conduite dans un local de police. Durée max: 4 heures à compter de l'interpellation (8 heures pour les ressortissants de certains États en matière de séjour). Aspect Règle Durée maximale 4 heures (8h matière séjour) Autorité OPJ ou sur instructions OPJ Information PR Dès que possible pendant la vérification Droit au silence Notifié Avis à proche Possible Fouille à corps NON (sans raison plausible d'infraction) Relevé signalétique Possible (art. 55-1 CPP) Passage automatique en GAV Si raisons plausibles d'infraction apparaissent
 
-Chaque réquisition doit comporter: (1) l'identification du requérant (OPJ ou, sur autorisation, APJ/AE); (2) la base légale précise; (3) l'objet précis et délimité; (4) le cadre d'enquête (flagrance, préliminaire, CR); (5) la mention de l'autorisation préalable du PR ou JLD lorsque requise; (6) le délai de réponse le cas échéant.
+> ATTENTION Nullité textuelle: le dépassement du délai de 4 heures sans décision de placement en GAV ni de libération viole une formalité prescrite à peine de nullité par l'art. 78-3 CPP ; la nullité ne peut être prononcée que si l'irrégularité a porté atteinte aux intérêts de la partie concernée (art. 802 CPP), hors nullités d'ordre public. PARTIE III LA PHASE JURIDICTIONNELLE Cette partie couvre l'interface entre l'enquête et le jugement. Elle traite de l'action publique et civile, de l'instruction, du JLD, du contrôle judiciaire, de la détention provisoire, des modes de saisine des juridictions, et du contrôle de légalité via les nullités. C'est le passage du terrain vers la salle d'audience — phase décisive où la rigueur procédurale est sanctionnée.

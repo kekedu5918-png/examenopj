@@ -58,11 +58,12 @@ export const recapSectionsF03F07 = [
         priorite: 'freq' as const,
       },
       {
-        infraction: '**Le refus de se soumettre aux vérifications (alcool / stupéfiants)**',
-        legal: 'Art. L. 234-8 C.R. (alcool) / Art. L. 235-3 C.R. (stupéfiants)',
+        infraction: '**Le refus de se soumettre aux vérifications**',
+        legal: 'Art. L. 233-2 / I C.R. (définit et réprime)',
         materiel:
-          '**CONDUCTEUR OU ACCOMPAGNATEUR** / **REFUS DES VÉRIFICATIONS** (éthylomètre, prise de sang ; analyses sanguines ou salivaires pour stupéfiants)',
-        moral: '**VOLONTÉ DÉLIBÉRÉE DE REFUSER LES VÉRIFICATIONS**',
+          '**CONDUCTEUR** / **REFUS** (verbal ou passif, après information sur le motif du contrôle) / **VÉRIFICATIONS CONCERNANT LA PERSONNE** (permis de conduire valable, titre justifiant une autorisation de conduire) **OU LE VÉHICULE** (certificat d’immatriculation, attestation d’assurance, contrôle technique, équipements réglementaires : éclairage, plaques, gilet, triangle…) — règles administratives et techniques de conduite et de circulation (*R. 233-1 et R. 233-3 C.R.*) / **EXCLUSION : vérifications relatives à l’alcoolémie ou à l’usage de stupéfiants**, infractions autonomes (*L. 234-8 et L. 235-3 C.R.*)',
+        moral:
+          '**REFUSER VOLONTAIREMENT ET EN CONNAISSANCE DE CAUSE DE SE SOUMETTRE AUX VÉRIFICATIONS** / Peine : 3 mois d’emprisonnement et 3 750 € d’amende (tentative : non ; complicité : oui)',
       },
       {
         infraction: '**Le défaut de permis de conduire**',
@@ -143,8 +144,9 @@ export const recapSectionsF03F07 = [
         infraction: '**La concussion**',
         legal: 'Art. 432-10 C.P. (prévoit et réprime)',
         materiel:
-          '**RECEVOIR, EXIGER OU ORDONNER** une somme **NON DUE** ou **EXCÉDANT** ce qui est dû / **AU TITRE DE DROITS, CONTRIBUTIONS, IMPÔTS OU TAXES** / **AUTORITÉ PUBLIQUE** ou **MISSION DE SP**',
-        moral: '**CONSCIENCE DE PERCEVOIR OU ORDONNER DES SOMMES INDUES**',
+          '**AUTEUR PARTICULIER** : dépositaire de l’autorité publique ou chargé d’une mission de service public / **PERCEPTION INDUE (al. 1)** : **RECEVOIR, EXIGER OU ORDONNER DE PERCEVOIR**, à titre de **DROITS, CONTRIBUTIONS, IMPÔTS OU TAXES PUBLICS**, une somme **NON DUE** ou **EXCÉDANT** ce qui est dû / **EXONÉRATION OU FRANCHISE INDUE (al. 2)** : **ACCORDER ILLÉGALEMENT**, sous une forme quelconque et pour quelque motif que ce soit, une **EXONÉRATION OU UNE FRANCHISE** de droits, contributions, impôts ou taxes publics',
+        moral:
+          '**CONSCIENCE QUE LA SOMME RÉCLAMÉE OU REÇUE N’ÉTAIT PAS DUE OU EXCÉDAIT CE QUI ÉTAIT DÛ** / **ACCORDER VOLONTAIREMENT UNE EXONÉRATION OU UNE FRANCHISE EN VIOLATION DES TEXTES LÉGAUX OU RÉGLEMENTAIRES**',
       },
       {
         infraction: '**La corruption passive**',
@@ -435,15 +437,16 @@ export const recapSectionsF03F07 = [
         infraction: '**La privation d’aliments ou de soins à mineur de quinze ans (mise en péril)**',
         legal: 'Art. 227-15 C.P. (définit et réprime)',
         materiel:
-          '**MINEUR DE 15 ANS** / **PRIVATION D’ALIMENTS OU DE SOINS** indispensable / **PAR PERSONNE AYANT L’OBLIGATION OU MINEUR CAPABLE** (trois hypothèses du texte)',
-        moral: '**VOLONTÉ OU DOL** (*dol général ou intention homicide suivant cas*)',
+          '**VICTIME MINEURE DE QUINZE ANS** (moins de 15 ans) / **QUALITÉ DE L’AUTEUR** : ascendant, personne exerçant l’autorité parentale ou ayant autorité sur le mineur / **PRIVATION D’ALIMENTS OU DE SOINS** (nourriture insuffisante en quantité ou qualité ; défaut de soins quotidiens, hygiène, soins médicaux) — notamment maintenir un enfant de moins de six ans sur la voie publique ou dans un espace de transport collectif pour solliciter la générosité des passants (*al. 2*) / **COMPROMISSION DE LA SANTÉ DU MINEUR** : privations au point de compromettre sa santé (il suffit qu’elles soient susceptibles de l’altérer)',
+        moral:
+          '**CONSCIENCE QUE LES PRIVATIONS RISQUENT DE CAUSER UN DOMMAGE À L’ENFANT** (ni volonté de nuire ni volonté de causer un dommage requises)',
       },
       {
-        infraction: '**La soustraction d’un parent à ses obligations légales (délaissement)**',
+        infraction: '**La soustraction d’un parent à ses obligations légales**',
         legal: 'Art. 227-17 C.P. (définit et réprime)',
         materiel:
-          '**PÈRE OU MÈRE** / **ENFANT DE MOINS DE 15 ANS** dont ils ont **L’AUTORITÉ PARENTALE OU LA GARDE** / **DÉLAISSER** cet enfant **EN FRAUDE AUX OBLIGATIONS LÉGALES** à son égard',
-        moral: '**VOLONTÉ DE SE SOUSTRAIRE À SES OBLIGATIONS**',
+          '**ENFANT MINEUR** (moins de 18 ans, sans condition d’âge) / **AUTEUR : LE PÈRE OU LA MÈRE** (à l’exclusion des autres ascendants ; seul le lien de filiation compte, sans référence à l’autorité parentale ni à la garde) / **SE SOUSTRAIRE À SES OBLIGATIONS LÉGALES** (abandon moral ou matériel, même en restant au domicile) / **AU POINT DE COMPROMETTRE LA SANTÉ, LA SÉCURITÉ, LA MORALITÉ OU L’ÉDUCATION** de l’enfant / **SANS MOTIF LÉGITIME**',
+        moral: '**CONSCIENCE DE SE SOUSTRAIRE À SES OBLIGATIONS LÉGALES**',
       },
       {
         infraction: '**La provocation directe d’un mineur à l’usage illicite de stupéfiants**',
@@ -486,8 +489,9 @@ export const recapSectionsF03F07 = [
         infraction: '**Les propositions sexuelles à un mineur de quinze ans par moyen électronique**',
         legal: 'Art. 227-22-1 C.P. (prévoit et réprime)',
         materiel:
-          '**MAJEUR** / **MINEUR DE 15 ANS** / **MOYEN DE COMMUNICATION ÉLECTRONIQUE** / **PROPOSITION DE RENCONTRE AYANT POUR OBJECTIF OU SACHANT QU’ELLE POURRAIT AVOIR POUR EFFET UNE ATTAINTE SEXUELLE**',
-        moral: '**CONSCIENCE DU CONTEXTE**',
+          '**AUTEUR MAJEUR** / **PROPOSITIONS SEXUELLES EXPLICITES PAR UN MOYEN DE COMMUNICATION ÉLECTRONIQUE** / **VICTIME MINEURE DE QUINZE ANS OU SE PRÉSENTANT COMME TELLE** / **CIRCONSTANCE AGGRAVANTE (al. 2)** : propositions **SUIVIES D’UNE RENCONTRE** (la rencontre n’est pas un élément de l’infraction simple)',
+        moral:
+          '**VOLONTÉ DE FAIRE DES PROPOSITIONS SEXUELLES VIA UN MOYEN DE COMMUNICATION ÉLECTRONIQUE À UN MINEUR DE QUINZE ANS** (sait ou suppose la minorité)',
       },
       {
         infraction: '**La captation, la détention ou la diffusion d’images à caractère pornographique de mineurs**',
@@ -513,10 +517,10 @@ export const recapSectionsF03F07 = [
       },
       {
         infraction: '**Les atteintes sexuelles sur mineur de quinze ans par un majeur**',
-        legal: 'Art. 227-25 C.P.',
+        legal: 'Art. 227-25 C.P. (prévoit et réprime) / Art. 227-27-2-1 C.P. (atteinte incestueuse)',
         materiel:
-          '**MAJEUR ET MINEUR DE 15 ANS** / **ATTEINTE SEXUELLE** sans violence, contrainte, menace ou surprise (*hors agressions plus graves spécialisées*)',
-        moral: '**CONSCIENCE DU CARACTÈRE SEXUEL ET DE LA MINORITÉ**',
+          '**ATTEINTE SEXUELLE** (contact physique, sans violence, contrainte, menace ni surprise ; hors viol et agressions sexuelles des art. 222-22 à 222-33-1) / **AUTEUR MAJEUR** / **VICTIME MINEURE DE QUINZE ANS** / **ÉCART D’ÂGE INFÉRIEUR À CINQ ANS** : si la différence d’âge est d’au moins cinq ans, les faits sont exclus du 227-25 et relèvent du viol (*222-23-1*) ou de l’agression sexuelle (*222-29-2*) commis par un majeur sur un mineur de 15 ans',
+        moral: '**CONSCIENCE DE L’ACTE ACCOMPLI** (auteur conscient de l’âge réel de la victime)',
       },
       {
         infraction:

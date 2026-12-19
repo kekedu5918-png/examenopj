@@ -86,11 +86,11 @@ export const flashcardsF04: Flashcard[] = [
     'fc-f04-432-10',
     'Corruption et finances publiques',
     'Concussion',
-    '**Percevoir ou ordonner de percevoir une somme indue au titre d’impôts ou taxes.**',
-    '*Art. 432-10 du Code pénal*.',
-    `**MATÉRIEL :** recevoir, exiger ou ordonner de percevoir une somme non due ou excessive ; au titre de droits, contributions, impôts ou taxes ; agent public ou mission de SP.
+    '**Percevoir une somme indue au titre d’impôts ou taxes — ou accorder illégalement une exonération ou une franchise de ces droits.**',
+    '*Art. 432-10 du Code pénal* — 5 ans / 500 000 € (amende pouvant être portée au double du produit de l’infraction) ; tentative punissable (*al. 3*).',
+    `**MATÉRIEL :** auteur dépositaire de l’autorité publique ou chargé d’une mission de service public ; perception indue (al. 1) : recevoir, exiger ou ordonner de percevoir, à titre de droits, contributions, impôts ou taxes publics, une somme non due ou excédant ce qui est dû ; ou exonération/franchise indue (al. 2) : accorder illégalement, sous une forme quelconque et pour quelque motif que ce soit, une exonération ou une franchise de ces droits.
 
-**MORAL :** conscience du caractère indu.`,
+**MORAL :** conscience que la somme n’était pas due ou excédait ce qui était dû ; ou accorder volontairement l’exonération ou la franchise en violation des textes légaux ou réglementaires.`,
   ),
   ...pair(
     'fc-f04-corr-pass',
@@ -117,7 +117,7 @@ export const flashcardsF04: Flashcard[] = [
     'Atteintes aux agents',
     'Outrage',
     '**Propos ou écrits non publics portant atteinte à la dignité d’un agent de SP.**',
-    '*Art. 433-5 du Code pénal* — non public ; *à distinguer* des injures publiques (loi 1881).',
+    '*Art. 433-5 du Code pénal* — mission de service public (al. 1) : 7 500 € + TIG ; dépositaire de l’autorité publique ou sapeur-pompier (al. 2) : 1 an / 15 000 € ; en réunion (al. 4) : 6 mois / 7 500 € (réf. al. 1) ou 2 ans / 30 000 € (réf. al. 2) ; *à distinguer* des injures publiques (loi 1881).',
     `**MATÉRIEL :** paroles, gestes, menaces, écrits ou images non publics, envoi d’objets ; personne en mission de SP ; dans l’exercice ou à l’occasion ; atteinte à la dignité ou au respect de la fonction.
 
 **MORAL :** volonté d’atteindre la fonction ; connaissance de la qualité de la victime.`,
@@ -129,7 +129,7 @@ export const flashcardsF04: Flashcard[] = [
     'Atteintes aux agents',
     'Rébellion',
     '**Résistance violente ou voie de fait aux agents légitimement en fonction.**',
-    '*Art. 433-6* (définition) et *433-7* (peines) *du Code pénal* — ca armes, réunion…',
+    '*Art. 433-6* (définition) et *433-7* (peines) *du Code pénal* — simple : 2 ans / 30 000 € ; en réunion : 3 ans / 45 000 € ; armée (*433-8 al. 1*) : 5 ans / 75 000 € ; armée en réunion (*433-8 al. 2*) : 10 ans / 150 000 €.',
     `**MATÉRIEL :** opposition par violence ou voie de fait ; personne dépositaire de l’autorité publique ou mission de SP ; agissant pour faire respecter la loi ou une décision.
 
 **MORAL :** volonté de résister ; connaissance de la qualité de la victime.`,
@@ -161,11 +161,11 @@ export const flashcardsF04: Flashcard[] = [
     'Faux et falsifications',
     'Faux et usage de faux (441-1)',
     '**Altération frauduleuse de la vérité dans un écrit causant ou pouvant causer un préjudice.**',
-    '*Art. 441-1 du Code pénal* — usage de faux : infraction autonome, même peine.',
+    '*Art. 441-1 du Code pénal* — 3 ans / 45 000 € ; usage de faux : infraction autonome, même peine ; tentative punissable (*441-9*).',
     `**MATÉRIEL :** support d’expression de la pensée ; altération frauduleuse ; préjudice réel ou possible ; moyens définis par la loi (contrefaçon, suppression…).
 
 **MORAL :** conscience de la falsification ; intention de tromper.`,
-    'NON',
+    'OUI',
     'OUI',
   ),
   ...pair(

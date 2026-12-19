@@ -494,7 +494,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
   },
   {
     id: 'f08-03',
-    question: 'Le contrôle d’identité par l’OPJ ou l’APJ (art. 78-2 al. 1 C.P.P.) peut notamment intervenir :',
+    question: 'Le contrôle d’identité à l’initiative des policiers (art. 78-2 al. 2 à 6 C.P.P.) peut notamment intervenir :',
     options: [
       'Sur la seule base de l’apparence physique ou de supposées origines',
       'Lorsqu’il existe des raisons plausibles de soupçonner que la personne a commis ou tenté une infraction, ou peut fournir des renseignements utiles',

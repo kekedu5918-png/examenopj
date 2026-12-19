@@ -66,8 +66,9 @@ describe('tableau des infractions', () => {
     const priorites = countByPriorite(catalog);
     const natures = countByNature(catalog);
     expect(priorites.core + priorites.freq + priorites.secours).toBe(165);
-    // Nature classée depuis les fascicules : 159/165, 6 mixtes ou sans source.
-    expect(natures).toEqual({ crime: 11, delit: 146, contravention: 2, 'a-verifier': 6 });
+    // Nature classée depuis les fascicules : 160/165, 5 mixtes ou sans source
+    // (222-14 al. 6 classé délit comme 222-14, F01 p.61-63).
+    expect(natures).toEqual({ crime: 11, delit: 147, contravention: 2, 'a-verifier': 5 });
     expect(priorites.core).toBeGreaterThan(0);
     expect(priorites.freq).toBeGreaterThan(0);
   });

@@ -125,6 +125,7 @@ plan:
 ---
 
 ![p. 56](/fondamentaux/vols-escroquerie-extorsion-schema-p56.jpg)
+![p. 57](/fondamentaux/stupefiants-usage-tableau-p57.jpg)
 
 # Vol, escroquerie, abus de confiance, extorsion
 
@@ -143,3 +144,7 @@ Qualification Article Peine VOL SIMPLE 311-3 3 ans + 45 000 € VOL AVEC 1 circ.
 ## 34.3 Principales circonstances aggravantes du vol (art. 311-4)
 
 • Effraction, escalade, usage de fausse clé (art. 132-73, 132-74) • Précédé, accompagné ou suivi de violences • Commis dans un local d'habitation ou destiné à l'entrepôt de fonds/valeurs • Sur personne vulnérable • Par dépositaire autorité • En réunion • Par plusieurs personnes agissant comme auteur ou complice • Par usage ou menace d'arme (même arme factice) • Dans un véhicule transport commun (voyageurs/marchandises) • Précédé, accompagné, suivi d'un autre vol • Sur un mineur • Avec fausse qualité • Dans ou abords immédiats d'un établissement scolaire • Sous l'empire alcool/stupéfiants • NOUVEAU (loi 2025-623): matériel médical/paramédical; établissement de santé; au préjudice d'un professionnel de santé
+
+Infraction Article Peine Caractéristiques EXTORSION 312-1 CP 7 ans + 100 000 € Moyens (violence/menace/contrainte) + remise + objet. Obtenir ce qui ne peut être librement consenti Extorsion aggravée 312-2 à 312-9 10 à 30 ans réclusion Arme, bande organisée, mineur, mutilation, mort... CHANTAGE 312-10 CP 5 ans + 75 000 € Menace de révélations/imputations diffamatoires pour obtenir une remise
+
+Infraction Article Peine Caractéristiques Demande de fonds sous contrainte 312-12-1 CP 6 mois + 7 500 € Comportement menaçant pour obtenir fonds/valeurs/bien ESCROQUERIE 313-1 CP 5 ans + 375 000 € Tromperie (usage faux nom/qualité, manœuvres frauduleuses) + remise + préjudice Escroquerie aggravée 313-2 7 à 10 ans + 1 000 000 € Par dépositaire autorité, en bande, vulnérable, appel public à l'épargne FILOUTERIE 313-5 CP 6 mois + 7 500 € Impossibilité/refus de payer + remise (resto, hôtel, taxi, carburant, etc.) ABUS DE CONFIANCE 314-1 CP 5 ans + 375 000 € Remise préalable précaire + détournement + préjudice Abus de confiance aggravé 314-2 et 314-3 7 à 10 ans + 1 500 000 € Par personnalité qualifiée (mandataire justice, officier public...), vulnérable
