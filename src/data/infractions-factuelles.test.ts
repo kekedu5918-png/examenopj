@@ -1,6 +1,5 @@
 import { readFileSync } from 'fs';
 import path from 'path';
-
 import { describe, expect, it } from 'vitest';
 
 import { flashcardsF01P1 } from '@/data/flashcards-f01-p1';
