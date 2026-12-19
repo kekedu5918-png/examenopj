@@ -19,12 +19,12 @@ describe('getSiteUrl', () => {
     expect(getSiteUrl()).toBe('http://localhost:3000');
   });
 
-  it('utilise examenopj.fr en production si NEXT_PUBLIC_SITE_URL est absent', async () => {
+  it('utilise www.examenopj.fr en production si NEXT_PUBLIC_SITE_URL est absent', async () => {
     vi.unstubAllEnvs();
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
     vi.stubEnv('NODE_ENV', 'production');
     vi.resetModules();
     const { getSiteUrl } = await import('@/utils/site-url');
-    expect(getSiteUrl()).toBe('https://examenopj.fr');
+    expect(getSiteUrl()).toBe('https://www.examenopj.fr');
   });
 });

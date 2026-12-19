@@ -156,17 +156,12 @@ const nextConfig = {
       { source: '/about-us', destination: '/a-propos', permanent: true },
       { source: '/guide', destination: '/entrainement', permanent: true },
       { source: '/methode', destination: '/entrainement', permanent: true },
-      // Domaine canonique : tout le trafic Vercel / www → examenopj.fr
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.examenopj.fr' }],
-        destination: 'https://examenopj.fr/:path*',
-        permanent: true,
-      },
+      // Domaine canonique : www.examenopj.fr (Vercel redirige l'apex vers www ;
+      // ne pas rediriger www vers l'apex ici, cela cree une boucle de redirection).
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'examenopj.vercel.app' }],
-        destination: 'https://examenopj.fr/:path*',
+        destination: 'https://www.examenopj.fr/:path*',
         permanent: true,
       },
     ];
