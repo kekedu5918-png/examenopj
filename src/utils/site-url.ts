@@ -8,5 +8,5 @@ export function getSiteUrl(): string {
     return 'http://localhost:3000';
   }
   // Production (ex. Vercel) : domaine custom par défaut si la variable n’est pas définie
-  return 'https://examenopj.fr';
+  return 'https://www.examenopj.fr';
 }
