@@ -3,8 +3,8 @@ title: 'Stupéfiants : trafic, bandes, blanchiment'
 chapitre: 36
 partie: 5
 description: >-
-  Seul le trafic (222-34 à 222-40 CP) relève de la criminalité organisée (706-73 3° CPP, GAV
-  96h…) ; l'usage simple (L. 3421-1 CSP) n'en relève pas…
+  Trafic de stupéfiants : importation, transport, détention en vue de la vente, bandes organisées et
+  blanchiment pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

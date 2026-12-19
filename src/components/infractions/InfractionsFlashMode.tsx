@@ -254,7 +254,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
         </div>
 
         {filtersOpen ? (
-          <div className='fixed inset-0 z-50 flex flex-col bg-ij-bg/95 p-4 lg:hidden'>
+          <div className='fixed inset-0 z-[1210] flex flex-col bg-ij-bg/95 p-4 lg:hidden'>
             <div className='mb-4 flex justify-end'>
               <button type='button' aria-label='Fermer les filtres' onClick={() => setFiltersOpen(false)}>
                 <X className='h-6 w-6 text-ij-text' />

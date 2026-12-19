@@ -3,9 +3,8 @@ title: L'enquête préliminaire
 chapitre: 2
 partie: 1
 description: >-
-  L'enquête préliminaire est le cadre procédural de droit commun applicable en l'absence de
-  flagrance, aux pouvoirs plus limités mais à la durée bien plus longue, ouverte d'initiative ou sur
-  instructio…
+  Enquête préliminaire : cadre de droit commun, assentiment, pouvoirs de l'OPJ et contrôle du
+  parquet pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie I

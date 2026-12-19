@@ -3,9 +3,8 @@ title: Mise en examen, juge d'instruction
 chapitre: 13
 partie: 3
 description: >-
-  L'**ARSE** suppose que la personne encourt une peine d'emprisonnement **correctionnel d'au moins 2
-  ans** ou une peine plus grave (art. 142-5 al. 1), avant d'envisager la **détention provisoire** :
-  ce…
+  Mise en examen et juge d'instruction : indices graves ou concordants, ARSE, détention provisoire
+  et droits pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie III

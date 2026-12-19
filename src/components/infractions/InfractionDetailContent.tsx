@@ -12,6 +12,7 @@ import {
   type InfractionCatalogItem,
   infractionToRecapFilter,
   PRIORITE_EXAMEN_BADGE,
+  recapFilterUrlParam,
   type RecapPriorite,
 } from '@/data/recapitulatif-data';
 import { cn } from '@/utils/cn';
@@ -278,7 +279,7 @@ export function InfractionDetailContent({ item, className }: Props) {
           variant='outline'
           className='h-11 rounded-xl border-ij-success/40 bg-ij-success/10 text-ij-success hover:bg-ij-success/20'
         >
-          <Link href={`/entrainement/recapitulatif?f=${infractionToRecapFilter(item)}`}>Tableau récapitulatif</Link>
+          <Link href={`/entrainement/recapitulatif?f=${recapFilterUrlParam(infractionToRecapFilter(item))}`}>Tableau récapitulatif</Link>
         </Button>
       </div>
     </div>

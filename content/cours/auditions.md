@@ -3,9 +3,8 @@ title: Auditions, mineurs, expertises
 chapitre: 7
 partie: 2
 description: >-
-  L'audition libre est une mesure sans contrainte permettant d'entendre un suspect pour les besoins
-  de l'enquête sans recourir à la GAV, à condition que la personne consente à rester et soit
-  informée q…
+  Auditions, mineurs et expertises : audition libre, témoins, victimes et suspects, garanties et
+  formalisme pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie II

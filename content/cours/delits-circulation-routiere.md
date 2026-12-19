@@ -3,9 +3,8 @@ title: Infractions à la circulation routière
 chapitre: 37
 partie: 5
 description: >-
-  La conduite sous l'empire d'un état alcoolique (art. L. 234-1 CR) est l'infraction commise par
-  tout conducteur présentant un taux ≥ 0,40 mg/l d'air expiré ou ≥ 0,80 g/l de sang, désormais punie
-  de 4…
+  Infractions routières : alcoolémie, stupéfiants, homicide et blessures routiers, peines et
+  retraits de permis pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

@@ -3,9 +3,8 @@ title: La responsabilité pénale des personnes physiques
 chapitre: 18
 partie: 4
 description: >-
-  La responsabilité pénale repose sur deux composantes cumulatives : la culpabilité (faute pénale
-  intentionnelle ou non intentionnelle) et l'imputabilité (capacité de discernement et
-  libre-arbitre), co…
+  Responsabilité pénale des personnes physiques : culpabilité, imputabilité et causes d'exonération
+  pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

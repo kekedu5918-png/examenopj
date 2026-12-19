@@ -36,6 +36,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL('/login?error=auth_callback', siteUrl));
   }
 
+  // Reprise d'une offre choisie avant auth (confirmation e-mail / OAuth) :
+  // retour direct à la page tarifs en mode checkout, sans passer par
+  // l'onboarding ni le contrôle d'abonnement qui perdait l'offre.
+  if (nextPath.startsWith('/pricing')) {
+    return NextResponse.redirect(new URL(nextPath, siteUrl));
+  }
+
   const { data: userSubscription } = await supabase
     .from('subscriptions')
     .select('id')

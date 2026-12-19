@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 
+import { upsertPrice } from '@/features/pricing/controllers/upsert-price';
 import { getStripeAdmin } from '@/libs/stripe/stripe-admin';
 import { getSupabaseAdminClient } from '@/libs/supabase/supabase-admin';
 import type { Database } from '@/libs/supabase/types';
@@ -26,8 +27,22 @@ export async function upsertUserSubscription({
   const { id: userId } = customerData!;
 
   const subscription = await getStripeAdmin().subscriptions.retrieve(subscriptionId, {
-    expand: ['default_payment_method'],
+    expand: ['default_payment_method', 'items.data.price.product'],
   });
+
+  // `subscriptions.price_id` référence `prices` : sans sync catalogue préalable,
+  // l'upsert échouait en FK et l'abonnement payé n'apparaissait jamais.
+  // On synchronise produit + prix d'abord (best effort, price_id conservé).
+  const subscriptionPrice = subscription.items.data[0]?.price;
+  let syncedPriceId: string | null = null;
+  if (subscriptionPrice) {
+    try {
+      await upsertPrice(subscriptionPrice);
+      syncedPriceId = subscriptionPrice.id;
+    } catch (e) {
+      console.error('[stripe webhook] sync prix abonnement impossible, price_id null', subscriptionPrice.id, e);
+    }
+  }
 
   // Upsert the latest status of the subscription object.
   const subscriptionData: Database['public']['Tables']['subscriptions']['Insert'] = {
@@ -35,7 +50,7 @@ export async function upsertUserSubscription({
     user_id: userId,
     metadata: subscription.metadata,
     status: subscription.status,
-    price_id: subscription.items.data[0].price.id,
+    price_id: syncedPriceId,
     cancel_at_period_end: subscription.cancel_at_period_end,
     cancel_at: subscription.cancel_at ? toDateTime(subscription.cancel_at).toISOString() : null,
     canceled_at: subscription.canceled_at ? toDateTime(subscription.canceled_at).toISOString() : null,

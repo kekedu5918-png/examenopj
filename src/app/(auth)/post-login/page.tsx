@@ -14,13 +14,19 @@ type PostLoginPageProps = {
  * envoie les cookies, puis le serveur renvoie vers la bonne page (sans enchaîner refresh + push).
  */
 export default async function PostLoginPage({ searchParams = {} }: PostLoginPageProps) {
+  const nextPath = safeInternalPath(searchParams.next, '/account');
   const session = await getSession();
   if (!session) {
-    redirect('/login');
+    redirect(`/login?next=${encodeURIComponent(nextPath)}`);
+  }
+
+  // Reprise d'une offre choisie avant auth : le checkout passe avant
+  // l'onboarding et le statut premium (l'essai 7 jours ne doit pas l'avaler).
+  if (nextPath.startsWith('/pricing')) {
+    redirect(nextPath);
   }
 
   const premium = await hasPremiumAccess();
-  const nextPath = safeInternalPath(searchParams.next, '/account');
 
   if (!premium) {
     redirect(nextPath);

@@ -2,7 +2,7 @@
  * Date ISO (YYYY-MM-DD) utilisée si `NEXT_PUBLIC_SITE_LAST_UPDATED_ISO` est absent.
  * En CI / Vercel : définir `NEXT_PUBLIC_SITE_LAST_UPDATED_ISO` au moment du build pour refléter la release.
  */
-const FALLBACK_SITE_LAST_UPDATED_ISO = '2026-04-08';
+const FALLBACK_SITE_LAST_UPDATED_ISO = '2026-12-19';
 
 export function getSiteLastUpdatedIso(): string {
   const env = process.env.NEXT_PUBLIC_SITE_LAST_UPDATED_ISO?.trim();
@@ -51,7 +51,7 @@ export function getPremiumPassAccessUntil(purchasedAt: Date = new Date()): Date 
   return until;
 }
 
-/** Alias historique : null tant que la date officielle 2027 n'est pas publiée. */
+/** Alias historiques : prochaine échéance datée, le 8 janvier 2027. */
 export const WRITTEN_EXAM_DATE: Date | null = EXAM_OFFICIAL_DATE;
 export const ORAL_FIRST_SLOT_DATE: Date | null = null;
 export const EXAM_DATE: Date | null = EXAM_OFFICIAL_DATE;

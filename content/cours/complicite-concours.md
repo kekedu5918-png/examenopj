@@ -3,9 +3,8 @@ title: Complicité, coaction, concours d'infractions
 chapitre: 21
 partie: 4
 description: >-
-  La complicité (art. 121-7 CP) est la participation punissable d'une personne à l'infraction
-  principale d'autrui par provocation, fourniture d'instructions ou aide/assistance, moyennant la
-  réunion d'u…
+  Complicité, coaction et concours d'infractions : conditions, répression de l'emprunt de
+  criminalité et cumul de peines pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

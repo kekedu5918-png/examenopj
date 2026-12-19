@@ -3,9 +3,8 @@ title: Actualisation législative 2025
 chapitre: 44
 partie: 6
 description: >-
-  Les nouveautés législatives 2025 constituent des évolutions majeures du droit pénal et de la
-  procédure pénale, toutes susceptibles d'être testées à l'examen OPJ de juin 2026, intégrées dans
-  les fasci…
+  Actualisation législative 2025 pour l'examen OPJ : nouvelles infractions, peines et évolutions de
+  procédure à intégrer dans vos réponses.
 tags:
   - fondamentaux
   - Partie VI

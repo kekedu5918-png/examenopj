@@ -315,7 +315,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
               animate={{ opacity: 0.55 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.18 }}
-              className='fixed inset-0 z-[1100] bg-ij-primary'
+              className='fixed inset-0 z-[1200] bg-ij-primary'
               aria-label='Fermer'
               onClick={() => setDrawerItem(null)}
             />
@@ -327,7 +327,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
               animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
               transition={{ duration: reduceMotion ? 0 : 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className='fixed inset-y-0 right-0 z-[1110] flex w-full max-w-[min(100vw,560px)] flex-col border-l border-ij-border bg-ij-surface shadow-2xl'
+              className='fixed inset-y-0 right-0 z-[1210] flex w-full max-w-[min(100vw,560px)] flex-col border-l border-ij-border bg-ij-surface shadow-2xl'
             >
               <div className='flex items-center justify-between border-b border-ij-border px-4 py-3'>
                 <h2 id='infraction-drawer-title' className='text-sm font-bold uppercase tracking-wide text-ij-text-subtle'>Fiche infraction</h2>

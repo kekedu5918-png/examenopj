@@ -3,9 +3,8 @@ title: Homicides, atteintes à la vie
 chapitre: 27
 partie: 5
 description: >-
-  Le meurtre (art. 221-1 CP) est le fait de donner volontairement la mort à autrui, caractérisé par
-  un acte positif de violence entraînant le décès et par le dol spécial — l'intention homicide — qui
-  le…
+  Homicides et atteintes à la vie : meurtre, assassinat, empoisonnement et homicide involontaire
+  pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

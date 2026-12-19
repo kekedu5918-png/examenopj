@@ -3,9 +3,8 @@ title: Prescription, amnistie, extinction de l'action
 chapitre: 25
 partie: 4
 description: >-
-  La classification tripartite des infractions (art. 111-1 CP) distingue crimes, délits et
-  contraventions selon leur gravité, produisant des effets déterminants sur la compétence
-  juridictionnelle, les…
+  Prescription, amnistie et extinction de l'action publique : délais, interruption, suspension et
+  effets pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

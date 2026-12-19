@@ -5,6 +5,7 @@ import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { getSession } from '@/features/account/controllers/get-session';
 import { hasPremiumAccess } from '@/features/account/controllers/has-premium-access';
+import { OFFERS, parseOfferParam, resumeCheckoutPath, signupPathForOffer } from '@/features/pricing/offers';
 import { safeInternalPath } from '@/utils/safe-internal-path';
 
 import { OAuthSection } from '../oauth-buttons';
@@ -12,7 +13,7 @@ import { OAuthSection } from '../oauth-buttons';
 import { LoginForm } from './login-form';
 
 type LoginPageProps = {
-  searchParams?: { next?: string; error?: string };
+  searchParams?: { next?: string; error?: string; offer?: string };
 };
 
 function loginQueryBanner(error: string | undefined): string | null {
@@ -27,9 +28,22 @@ function loginQueryBanner(error: string | undefined): string | null {
 }
 
 export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
+  // Offre choisie sur la page tarifs : après connexion, reprise du checkout.
+  const offer = parseOfferParam(searchParams.offer);
   const session = await getSession();
   const premium = session ? await hasPremiumAccess() : false;
-  const nextPath = safeInternalPath(searchParams.next, '/account');
+  const nextPath = safeInternalPath(
+    searchParams.next,
+    offer ? resumeCheckoutPath(offer) : '/account',
+  );
+
+  if (session && offer) {
+    redirect(resumeCheckoutPath(offer));
+  }
+
+  if (session && nextPath.startsWith('/pricing')) {
+    redirect(nextPath);
+  }
 
   if (session && premium) {
     redirect('/account');
@@ -46,12 +60,18 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
     <main className='w-full max-w-md'>
       <div className='w-full space-y-4 rounded-xl border border-ij-border bg-ij-surface p-6 shadow-ij-card'>
         <h1 className='text-2xl font-bold text-ds-text-primary'>Connexion</h1>
+        {offer ? (
+          <p className='text-sm text-ij-text-muted'>
+            Vous avez choisi : {OFFERS[offer].name} ({OFFERS[offer].priceLabel} {OFFERS[offer].periodLabel}).
+            Connectez-vous, le paiement sécurisé Stripe suivra immédiatement.
+          </p>
+        ) : null}
         {banner ? (
           <p className='rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'>
             {banner}{' '}
             {searchParams.error !== 'auth_callback' ? (
               <>
-                <Link href='/inscription' className='underline underline-offset-2'>
+                <Link href={signupPathForOffer(offer)} className='underline underline-offset-2'>
                   Créer un compte
                 </Link>
                 .
@@ -59,11 +79,11 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
             ) : null}
           </p>
         ) : null}
-        <OAuthSection />
+        <OAuthSection nextPath={offer ? resumeCheckoutPath(offer) : undefined} />
         <LoginForm nextPath={nextPath} />
         <p className='text-center text-sm text-ij-text'>
           Pas encore de compte ?{' '}
-          <Link href='/inscription' className='text-ij-warning underline underline-offset-2'>
+          <Link href={signupPathForOffer(offer)} className='text-ij-warning underline underline-offset-2'>
             S&apos;inscrire gratuitement
           </Link>
         </p>

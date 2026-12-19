@@ -1,10 +1,21 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
+import { INFRACTION_LEGACY_REDIRECTS } from '@/data/infraction-legacy-redirects';
 import { updateSession } from '@/libs/supabase/supabase-middleware-client';
 
 export async function middleware(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith('/cours-texte')) {
     return new NextResponse(null, { status: 404, statusText: 'Not Found' });
+  }
+  // Anciens slugs codés des fiches infractions -> slug lisible, en 301.
+  const infractionMatch = request.nextUrl.pathname.match(/^\/infractions\/([^/]+)$/);
+  if (infractionMatch) {
+    const readableSlug = INFRACTION_LEGACY_REDIRECTS[decodeURIComponent(infractionMatch[1]!)];
+    if (readableSlug) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/infractions/${readableSlug}`;
+      return NextResponse.redirect(url, 301);
+    }
   }
   return await updateSession(request);
 }

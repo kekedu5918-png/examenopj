@@ -622,6 +622,35 @@ export function infractionToRecapFilter(item: InfractionCatalogItem): Exclude<Re
   return (e?.[0] ?? 'f02') as Exclude<RecapFasciculeFilter, 'all'>;
 }
 
+/**
+ * Paramètre d'URL public du filtre récap : libellé lisible du thème, jamais
+ * le code interne. Les anciennes valeurs codées restent acceptées en lecture.
+ */
+export const RECAP_FILTER_URL_PARAMS: Record<Exclude<RecapFasciculeFilter, 'all'>, string> = {
+  f01p1: 'personnes-partie-1',
+  f01p2: 'personnes-partie-2',
+  f02: 'biens',
+  f03: 'circulation-routiere',
+  f04: 'nation-etat-paix-publique',
+  f05: 'stupefiants',
+  f06: 'mineurs-et-famille',
+  f07: 'armes-et-munitions',
+};
+
+export function recapFilterUrlParam(filter: Exclude<RecapFasciculeFilter, 'all'>): string {
+  return RECAP_FILTER_URL_PARAMS[filter];
+}
+
+export function parseRecapFilterUrlParam(value: string | null | undefined): RecapFasciculeFilter {
+  if (!value) return 'all';
+  const v = value.toLowerCase();
+  if (v === 'all') return 'all';
+  const readable = Object.entries(RECAP_FILTER_URL_PARAMS).find(([, param]) => param === v);
+  if (readable) return readable[0] as RecapFasciculeFilter;
+  if (v === 'f01') return 'f01p1';
+  return v in RECAP_FILTER_URL_PARAMS ? (v as RecapFasciculeFilter) : 'all';
+}
+
 /** @deprecated Utiliser infractionToRecapFilter pour F01 P1/P2. */
 export function fasciculeToRecapFilter(f: RecapFasciculeId): Exclude<RecapFasciculeFilter, 'all'> {
   if (f === 'F01') return 'f01p1';

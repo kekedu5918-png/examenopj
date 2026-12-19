@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useId, useLayoutEffect, useState } from 'rea
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, Flame, Menu, X } from 'lucide-react';
+import { ChevronDown, Flame, Menu, Search, X } from 'lucide-react';
 
 import { SITE_HEADER_ENTRAINER_LINKS, SITE_HEADER_EPREUVES_LINKS } from '@/app/navigation';
 import { AccountMenu } from '@/components/account-menu';
@@ -379,6 +379,27 @@ export function SiteHeaderClient({
                 </button>
               </div>
               <nav className='flex-1 overflow-y-auto px-3 py-4' aria-label='Navigation mobile'>
+                <form action='/recherche' method='get' role='search' className='pb-3'>
+                  <label htmlFor='menu-mobile-recherche' className='sr-only'>
+                    Rechercher une infraction ou une fiche fondamentaux
+                  </label>
+                  <div className='flex items-center gap-2 rounded-xl border border-ij-border bg-ij-bg p-1.5 focus-within:border-ij-accent'>
+                    <Search className='ml-2 size-5 shrink-0 text-ij-text-subtle' aria-hidden />
+                    <input
+                      id='menu-mobile-recherche'
+                      name='q'
+                      type='search'
+                      placeholder='Rechercher : garde à vue…'
+                      className='min-h-11 min-w-0 flex-1 bg-transparent text-base text-ij-text outline-none placeholder:text-ij-text-subtle'
+                    />
+                    <button
+                      type='submit'
+                      className='inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+                    >
+                      OK
+                    </button>
+                  </div>
+                </form>
                 <Link
                   href='/fondamentaux'
                   className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
@@ -424,6 +445,16 @@ export function SiteHeaderClient({
                     </Link>
                   ))}
                 </MobileAccordion>
+                <Link
+                  href='/pricing'
+                  className='flex min-h-11 items-center justify-between border-b border-ij-border py-3 text-sm font-semibold text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Tarifs
+                  <span className='text-xs font-medium text-ij-text-muted'>
+                    Essai 7 jours · 4,99 €/mois
+                  </span>
+                </Link>
               </nav>
               <div className='border-t border-ij-border p-4'>
                 {isLoggedIn ? (

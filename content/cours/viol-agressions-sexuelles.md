@@ -2,7 +2,9 @@
 title: "Viol et agressions sexuelles"
 chapitre: 31
 partie: 5
-description: "Viol et agressions : consentement (loi 2025-1057), actes bucco-anaux, qualifications aggravées, mineurs — C. pén. 222-22 à 222-33 ; ne pas confondre avec loi 2025-532 (stupéfiants)."
+description: >-
+  Viol et agressions sexuelles : consentement, qualifications aggravées, mineurs et peines
+  applicables pour l'examen OPJ.
 tags: ["droit pénal spécial", "fondamentaux", "C. pén.", "violences sexuelles", "2025"]
 loi2025: true
 derniereMiseAJour: "2025-12-01"

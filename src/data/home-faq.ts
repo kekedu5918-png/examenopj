@@ -1,4 +1,5 @@
 /** FAQ page d’accueil — unique source pour UI + JSON-LD FAQPage. */
+import { OFFRE_ESSAI_JOURS, OFFRE_FAQ_DIFFERENCE } from '@/constants/offre';
 export type HomeFaqItem = {
   question: string;
   answer: string;
@@ -18,11 +19,15 @@ export const HOME_PAGE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: 'Le contenu d’ExamenOPJ est-il à jour pour la session 2027 ?',
     answer:
-      "Le contenu est aligné sur le programme officiel et les réformes législatives récentes sont intégrées dans plusieurs fiches identifiées par un badge « Mise à jour 2025 ». La date officielle de l'examen 2027 n'étant pas encore publiée, le site sera mis à jour dès son annonce.",
+      "Oui : le contenu est aligné sur le programme officiel, réformes législatives récentes comprises, pour les examens du 8 janvier 2027 et de juin 2027. Le compte à rebours du site vise le 8 janvier, première échéance.",
   },
   {
     question: 'Quelle est la différence entre l’accès gratuit et Premium ?',
+    answer: OFFRE_FAQ_DIFFERENCE,
+  },
+  {
+    question: `Comment fonctionne l’essai de ${OFFRE_ESSAI_JOURS} jours ?`,
     answer:
-      "L'accès gratuit permet de tester le rythme avec un sous-ensemble de fiches fondamentaux et un quota de quiz quotidien. L'accès Premium débloque l'ensemble du programme : fondamentaux complets, référentiel infractions, enquêtes types, quiz illimités et outils de révision avancés selon les conditions affichées sur la page Tarifs.",
+      `La création d’un compte gratuit débloque automatiquement ${OFFRE_ESSAI_JOURS} jours d’accès complet, identique au Premium, sans carte bancaire. À la fin de l’essai, le compte repasse en accès gratuit (fondamentaux, infractions et mode Par cœur en accès libre, 5 quiz et 5 flashcards par jour) sauf si vous passez Premium à 4,99 €/mois ou en Pass annuel à 30 €.`,
   },
 ];

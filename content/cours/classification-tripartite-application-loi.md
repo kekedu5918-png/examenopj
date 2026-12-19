@@ -3,9 +3,8 @@ title: La classification tripartite et application de la loi
 chapitre: 17
 partie: 4
 description: >-
-  La classification tripartite des infractions (art. 111-1 CP) distingue crimes, délits et
-  contraventions selon leur gravité, produisant des effets déterminants sur la compétence
-  juridictionnelle, les…
+  Classification tripartite des infractions et application de la loi pénale dans le temps et
+  l'espace, socle du droit pénal pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

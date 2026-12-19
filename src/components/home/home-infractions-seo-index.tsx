@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import type { InfractionCatalogItem } from '@/data/recapitulatif-data';
+import { buildInfractionSlugMap } from '@/utils/infraction-slug';
 import { getSiteUrl } from '@/utils/site-url';
 
 function stripInfractionTitle(raw: string): string {
@@ -15,6 +16,7 @@ type Props = {
 export function HomeInfractionsSeoIndex({ catalog }: Props) {
   const base = getSiteUrl();
   const sample = catalog.slice(0, 72);
+  const slugMap = buildInfractionSlugMap(catalog);
 
   return (
     <section
@@ -36,7 +38,7 @@ export function HomeInfractionsSeoIndex({ catalog }: Props) {
           {sample.map((row) => (
             <li key={row.id} className='break-inside-avoid py-0.5'>
               <Link
-                href={`/infractions/${encodeURIComponent(row.id)}`}
+                href={`/infractions/${encodeURIComponent(slugMap.get(row.id) ?? row.id)}`}
                 className='text-ij-text-muted transition hover:text-ij-accent'
               >
                 {stripInfractionTitle(row.infraction)}

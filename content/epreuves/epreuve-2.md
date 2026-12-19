@@ -1,6 +1,6 @@
 ---
 title: "Épreuve 2 — Procédure (articulation, PV, rapport)"
-description: "Enchaînement des actes, forme des PV, synthèse parquet."
+description: "Épreuve 2 de l'examen OPJ : procédure pénale rédigée, enchaînement des actes, forme des procès-verbaux et rapport de synthèse au parquet."
 duration: "4 h"
 ---
 

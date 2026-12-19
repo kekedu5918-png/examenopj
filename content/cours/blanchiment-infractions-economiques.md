@@ -3,9 +3,8 @@ title: Blanchiment, économie, DPS transversal
 chapitre: 43
 partie: 5
 description: >-
-  Le recel (art. 321-1 CP) est le fait de dissimuler, détenir, transmettre une chose ou d'en faire
-  office d'intermédiaire, en sachant qu'elle provient d'un crime ou d'un délit — infraction de
-  conséquen…
+  Blanchiment et infractions économiques : éléments constitutifs, saisies et articulation avec
+  l'infraction d'origine pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

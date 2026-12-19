@@ -3,9 +3,8 @@ title: Atteintes à l'autorité, corruptions, fausses
 chapitre: 38
 partie: 5
 description: >-
-  Les atteintes à l'administration publique commises par des agents publics (art. 432-7 à 432-15 CP)
-  couvrent les abus d'autorité (discrimination, atteinte au domicile), la corruption passive, le
-  trafi…
+  Atteintes à l'autorité publique, corruption et faux : abus d'autorité, trafic d'influence et
+  infractions des agents publics pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

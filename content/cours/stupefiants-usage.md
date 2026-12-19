@@ -3,8 +3,8 @@ title: 'Stupéfiants : usage, détention, courses'
 chapitre: 35
 partie: 5
 description: >-
-  Seul le trafic (222-34 à 222-40 CP) relève de la criminalité organisée (706-73 3° CPP, GAV
-  96h…) ; l'usage simple (L. 3421-1 CSP) n'en relève pas…
+  Usage de stupéfiants : détention pour usage personnel, sanctions, injonction thérapeutique et
+  distinctions avec le trafic pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

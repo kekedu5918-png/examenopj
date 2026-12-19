@@ -3,9 +3,8 @@ title: Armes, matériels de guerre, munitions
 chapitre: 40
 partie: 5
 description: >-
-  La classification légale des armes (art. R. 311-2 CSI) répartit les armes en 5 sous-catégories
-  (A1, A2, B, C, D) selon leur dangerosité et leur usage, déterminant le régime applicable à leur
-  acquisit…
+  Armes, matériels de guerre et munitions : catégories A à D, acquisition, détention et port, et les
+  infractions associées pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

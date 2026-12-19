@@ -1,37 +1,30 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, X } from 'lucide-react';
 
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
+import { formatFrDate } from '@/features/account/account-plan-status';
 import type { CreateCheckoutResult } from '@/features/pricing/actions/create-checkout-action';
-import type { Price } from '@/features/pricing/types';
+import { canPurchaseOffer, type OfferId, OFFERS, signupPathForOffer } from '@/features/pricing/offers';
 import { AnalyticsEvents, track } from '@/lib/analytics/events';
 import { cn } from '@/utils/cn';
 
-type CreateCheckoutFn = (args: { price: Price }) => Promise<CreateCheckoutResult>;
-
-function formatEurFromUnitAmount(unitAmount: number | null | undefined): string | null {
-  if (unitAmount == null) return null;
-  try {
-    return new Intl.NumberFormat('fr-FR', {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(unitAmount / 100);
-  } catch {
-    return null;
-  }
-}
+type CreateCheckoutFn = (args: { offer: OfferId }) => Promise<CreateCheckoutResult>;
 
 export type PricingThreeColumnPageProps = {
   isLoggedIn: boolean;
-  monthlyPrice: Price | null;
-  examPrice: Price | null;
+  /** Offre présélectionnée (retour d'inscription/connexion ou lien direct). */
+  initialOffer?: OfferId | null;
+  /** Reprise automatique du checkout après auth (`?offer=…&checkout=1`). */
+  autoCheckout?: boolean;
+  /** Date de fin du Pass annuel actif, si l'utilisateur en a un (anti double achat). */
+  passActiveUntil?: string | null;
+  subscriptionActive?: boolean;
+  checkoutCancelled?: boolean;
   createCheckoutAction: CreateCheckoutFn;
 };
 
@@ -63,41 +56,56 @@ function ExamSessionNotice() {
 
 export function PricingThreeColumnPage({
   isLoggedIn,
-  monthlyPrice,
-  examPrice,
+  initialOffer = null,
+  autoCheckout = false,
+  passActiveUntil = null,
+  subscriptionActive = false,
+  checkoutCancelled = false,
   createCheckoutAction,
 }: PricingThreeColumnPageProps) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [billing, setBilling] = useState<'monthly' | 'session'>('session');
+  const [billing, setBilling] = useState<'monthly' | 'session'>(
+    initialOffer === 'mensuel' ? 'monthly' : 'session',
+  );
   const groupId = useId();
+  const autoCheckoutDone = useRef(false);
 
-  const monthlyLabel = formatEurFromUnitAmount(monthlyPrice?.unit_amount) ?? '4,99 €';
-  const examLabel = formatEurFromUnitAmount(examPrice?.unit_amount) ?? '30 €';
+  // Prix affichés : source de vérité OFFERS (4,99 € / 30 €), indépendante de
+  // l'état de la synchronisation Stripe -> Supabase.
+  const monthlyLabel = OFFERS.mensuel.priceLabel;
+  const examLabel = OFFERS.pass.priceLabel;
+  const selectedOffer: OfferId = billing === 'monthly' ? 'mensuel' : 'pass';
+  const purchaseVerdict = canPurchaseOffer(selectedOffer, {
+    passActive: !!passActiveUntil,
+    subscriptionActive,
+  });
 
-  async function checkout(price: Price | null) {
+  async function checkout(offer: OfferId) {
     setError(null);
-    if (!price) {
-      setError('Paiement : configuration Stripe en cours. Réessayez plus tard ou contactez-nous.');
-      return;
-    }
     if (!isLoggedIn) {
-      window.location.href = '/inscription';
+      // Offre préservée : après inscription/connexion, retour ici en reprise auto.
+      window.location.href = signupPathForOffer(offer);
       return;
     }
     setPending(true);
     try {
-      const result = await createCheckoutAction({ price });
+      const result = await createCheckoutAction({ offer });
       if (!result.ok) {
-        window.location.href = result.redirectTo;
+        if ('redirectTo' in result && result.redirectTo) {
+          window.location.href = result.redirectTo;
+          return;
+        }
+        setError(result.error ?? 'Paiement indisponible.');
+        setPending(false);
         return;
       }
       // Évite React #310 : PostHog/track peut mettre à jour le contexte pendant une transition ;
       // on reporte tracking + navigation au prochain tour (hors cycle de rendu React).
       const url = result.url;
       const payload = {
-        price_id: price.id,
-        billing: price.type === 'recurring' ? ('monthly' as const) : ('one_time' as const),
+        offer,
+        billing: offer === 'mensuel' ? ('monthly' as const) : ('one_time' as const),
       };
       window.setTimeout(() => {
         track(AnalyticsEvents.checkoutStart, payload);
@@ -108,6 +116,19 @@ export function PricingThreeColumnPage({
       setPending(false);
     }
   }
+
+  // Reprise automatique après inscription/connexion avec une offre choisie.
+  useEffect(() => {
+    if (!autoCheckout || !isLoggedIn || !initialOffer || autoCheckoutDone.current) return;
+    autoCheckoutDone.current = true;
+    const verdict = canPurchaseOffer(initialOffer, {
+      passActive: !!passActiveUntil,
+      subscriptionActive,
+    });
+    if (!verdict.allowed) return; // état actif déjà affiché, pas de double achat
+    void checkout(initialOffer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoCheckout, isLoggedIn, initialOffer]);
 
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.pricing} pad='default' innerClassName='py-14 md:py-20'>
@@ -130,6 +151,20 @@ export function PricingThreeColumnPage({
       {error ? (
         <p className='mb-8 rounded-lg border border-ij-danger/40 bg-ij-danger/10 px-4 py-3 text-sm text-ij-danger' role='alert'>
           {error}
+        </p>
+      ) : null}
+
+      {checkoutCancelled && !error ? (
+        <p className='mb-8 rounded-lg border border-ij-warning/40 bg-ij-warning/10 px-4 py-3 text-sm text-ij-warning' role='status'>
+          Paiement annulé : aucun montant n’a été débité. Votre offre reste sélectionnée ci-dessous si vous
+          souhaitez réessayer.
+        </p>
+      ) : null}
+
+      {passActiveUntil ? (
+        <p className='mb-8 rounded-lg border border-ij-success/40 bg-ij-success/10 px-4 py-3 text-sm text-ij-success' role='status'>
+          Votre Pass annuel est actif jusqu’au {formatFrDate(passActiveUntil)} : tout le contenu Premium est
+          débloqué, aucun nouvel achat de Pass n’est nécessaire.
         </p>
       ) : null}
 
@@ -233,18 +268,37 @@ export function PricingThreeColumnPage({
             <RowOk>Rapport de synthèse type examen</RowOk>
             <RowOk>Mises à jour au fil de la formation</RowOk>
           </ul>
-          <button
-            type='button'
-            disabled={pending}
-            onClick={() => checkout(billing === 'monthly' ? monthlyPrice : examPrice)}
-            className={cn(
-              'mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-ij-text shadow-lg shadow-ij-accent/35 transition',
-              'bg-gradient-to-r from-ij-accent to-ij-accent hover:from-ij-accent hover:to-ij-accent disabled:cursor-not-allowed disabled:opacity-60',
-            )}
-          >
-            {pending ? 'Redirection…' : 'Passer Premium'}
-            {!pending ? <ArrowRight className='h-4 w-4' aria-hidden /> : null}
-          </button>
+          {!purchaseVerdict.allowed ? (
+            <Link
+              href='/account'
+              className='mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-ij-success/50 bg-ij-success/10 py-3.5 text-sm font-bold text-ij-success transition hover:bg-ij-success/15'
+            >
+              {purchaseVerdict.reason === 'pass_actif' && passActiveUntil
+                ? `Pass annuel actif jusqu’au ${formatFrDate(passActiveUntil)}`
+                : 'Abonnement mensuel déjà actif — voir mon compte'}
+            </Link>
+          ) : (
+            <button
+              type='button'
+              disabled={pending}
+              onClick={() => checkout(selectedOffer)}
+              className={cn(
+                'mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-ij-text shadow-lg shadow-ij-accent/35 transition',
+                'bg-gradient-to-r from-ij-accent to-ij-accent hover:from-ij-accent hover:to-ij-accent disabled:cursor-not-allowed disabled:opacity-60',
+              )}
+            >
+              {pending
+                ? 'Redirection…'
+                : isLoggedIn
+                  ? billing === 'monthly'
+                    ? `S’abonner — ${monthlyLabel}/mois`
+                    : `Prendre le Pass annuel — ${examLabel}`
+                  : billing === 'monthly'
+                    ? `Créer un compte et s’abonner — ${monthlyLabel}/mois`
+                    : `Créer un compte et prendre le Pass — ${examLabel}`}
+              {!pending ? <ArrowRight className='h-4 w-4' aria-hidden /> : null}
+            </button>
+          )}
           <p className='mt-3 text-center text-xs text-ij-text-muted'>
             {billing === 'monthly' ? 'Sans engagement · Résiliable à tout moment' : 'Paiement unique · Pass annuel, 12 mois d’accès'}
           </p>

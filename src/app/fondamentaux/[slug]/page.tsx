@@ -10,6 +10,7 @@ import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { resolveCourseBasename } from '@/lib/content/courses';
 import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
 import { loadCourseFicheV3 } from '@/lib/fondamentaux/load-course-fiche-v3';
+import { fitSeoDescription } from '@/utils/seo-description';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export async function generateStaticParams() {
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!base) return {};
   const ficheV3 = await loadCourseFicheV3(base);
   if (ficheV3) {
-    const { title, description } = ficheV3.data;
+    const { title } = ficheV3.data;
+    const description = fitSeoDescription(ficheV3.data.description);
     return {
       title: `${title} | Fondamentaux | Examen OPJ`,
       description,
@@ -32,7 +34,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
   const { data } = await readMarkdownFile(`cours/${base}.md`);
   const title = typeof data.title === 'string' ? data.title : params.slug;
-  const description = typeof data.description === 'string' ? data.description : `Fiche fondamentaux — ${title}`;
+  const description = fitSeoDescription(
+    typeof data.description === 'string' ? data.description : `Fiche fondamentaux — ${title}`,
+  );
   return {
     title: `${title} | Fondamentaux | Examen OPJ`,
     description,

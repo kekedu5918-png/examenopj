@@ -3,9 +3,8 @@ title: Traite, atteintes à la dignité, prostitution (hors 31/32)
 chapitre: 41
 partie: 5
 description: >-
-  Le harcèlement moral (art. 222-33-2 CP) est le fait d'imposer à une personne, par des agissements
-  répétés, des conditions qui ont pour objet ou pour effet une dégradation de ses conditions de
-  travail…
+  Traite des êtres humains, atteintes à la dignité et prostitution : qualifications, aggravations et
+  protection des victimes pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

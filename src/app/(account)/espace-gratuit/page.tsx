@@ -57,9 +57,9 @@ export default async function FreemiumDashboardPage() {
             {userName ? `Bonjour ${userName},` : 'Bonjour,'} continuons votre préparation
           </h1>
           <p className='max-w-3xl text-ds-text-muted '>
-            Vous avez accès gratuitement aux fondamentaux, à un quiz quotidien et aux flashcards.
-            Passez Premium pour débloquer les enquêtes, l&apos;articulation des PV, le rapport de
-            synthèse et les épreuves blanches.
+            Vous avez accès gratuitement aux 46 fondamentaux, aux 165 infractions et au mode Par
+            cœur, à un quiz quotidien et aux flashcards. Passez Premium pour débloquer l&apos;atelier
+            rédaction de PV, le rapport de synthèse, les enquêtes complètes et l&apos;illimité.
           </p>
         </header>
 
@@ -159,8 +159,14 @@ const FREE_LINKS = [
   {
     href: '/entrainement',
     title: 'Hub entraînement',
-    description: 'Quiz, flashcards, articulation, rédaction PV — tout au même endroit.',
+    description: 'Quiz, flashcards et articulation — tout au même endroit.',
     Icon: Search,
+  },
+  {
+    href: '/dashboard/progression',
+    title: 'Ma progression',
+    description: 'Votre avancement, vos séries et vos prochaines révisions.',
+    Icon: Trophy,
   },
   {
     href: '/account',
@@ -219,12 +225,12 @@ const PREMIUM_LINKS = [
     description: `Aucun plafond — actuellement ${FREEMIUM_QUIZ_QUESTIONS_PER_DAY} questions/jour en gratuit.`,
   },
   {
-    label: 'Parcours guidé',
-    description: "Modules à débloquer pas à pas, jusqu'à l'épreuve blanche.",
+    label: 'Méthodologies épreuves 1 et 2',
+    description: 'Plans types, phrases types et structures de PV détaillés.',
   },
   {
-    label: 'Suivi statistique avancé',
-    description: 'Streak serveur, badges, taux de maîtrise par thème.',
+    label: 'Flashcards illimitées',
+    description: `Aucun plafond — actuellement ${FREEMIUM_FLASHCARDS_PER_DAY} cartes/jour en gratuit.`,
   },
 ] as const;
 

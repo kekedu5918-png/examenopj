@@ -3,9 +3,8 @@ title: Tentative, récidive, circonstances, causes d'aggravation
 chapitre: 22
 partie: 4
 description: >-
-  La tentative (art. 121-5 CP) est la manifestation extérieure d'une résolution criminelle par un
-  commencement d'exécution qui n'a été interrompu que par des circonstances indépendantes de la
-  volonté d…
+  Tentative, récidive et circonstances aggravantes : commencement d'exécution, désistement et
+  majorations de peines pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

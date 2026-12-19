@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Check } from 'lucide-react';
 
 import { AccountLearningShortcuts } from '@/components/account/AccountLearningShortcuts';
 import { AccountSectionCard } from '@/components/account/AccountSectionCard';
@@ -9,39 +10,38 @@ import { AccountCheckoutSuccessAnalytics } from '@/components/analytics/Checkout
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { Button } from '@/components/ui/button';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
+import {
+  buildAccountPlanStatus,
+  PREMIUM_UNLOCKED_ITEMS,
+} from '@/features/account/account-plan-status';
+import { getPremiumPass } from '@/features/account/controllers/get-premium-pass';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getSubscription } from '@/features/account/controllers/get-subscription';
-import { PricingCard } from '@/features/pricing/components/price-card';
-import { getProducts } from '@/features/pricing/controllers/get-products';
-import { Price, ProductWithPrices } from '@/features/pricing/types';
+import { OFFERS, parseOfferParam } from '@/features/pricing/offers';
 
-export default async function AccountPage() {
-  const [session, subscription, products] = await Promise.all([getSession(), getSubscription(), getProducts()]);
+export default async function AccountPage({
+  searchParams = {},
+}: {
+  searchParams?: { checkout?: string; offer?: string };
+}) {
+  const [session, subscription, pass] = await Promise.all([
+    getSession(),
+    getSubscription(),
+    getPremiumPass(),
+  ]);
 
   if (!session) {
     redirect('/login');
   }
 
-  let userProduct: ProductWithPrices | undefined;
-  let userPrice: Price | undefined;
+  const plan = buildAccountPlanStatus({
+    pass,
+    subscription,
+    accountCreatedAt: session.user.created_at,
+  });
 
-  if (subscription?.prices?.products) {
-    const { products: linkedProduct, ...priceRow } = subscription.prices;
-    userPrice = priceRow as Price;
-    userProduct = { ...linkedProduct, prices: [userPrice] };
-  } else if (subscription) {
-    for (const product of products) {
-      if (product.prices && product.prices.length > 0) {
-        for (const price of product.prices) {
-          if (price.id === subscription.price_id) {
-            userProduct = product;
-            userPrice = price;
-            break;
-          }
-        }
-      }
-    }
-  }
+  const checkoutSuccess = searchParams.checkout === 'success';
+  const purchasedOffer = parseOfferParam(searchParams.offer);
 
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.account} pad='default'>
@@ -55,6 +55,34 @@ export default async function AccountPage() {
         <p className='mx-auto mb-10 max-w-lg text-center text-sm leading-relaxed text-ds-text-muted'>
           Pilotage de votre préparation : accès pédagogique, communications et facturation — tout au même endroit.
         </p>
+
+        {checkoutSuccess ? (
+          <div
+            className='mb-6 rounded-2xl border border-ij-success/40 bg-ij-success/10 px-5 py-5'
+            role='status'
+          >
+            <h2 className='text-base font-bold text-ij-success'>
+              Paiement confirmé — bienvenue en Premium
+              {purchasedOffer ? ` (${OFFERS[purchasedOffer].name}, ${OFFERS[purchasedOffer].priceLabel})` : ''}
+            </h2>
+            <p className='mt-1 text-sm text-ds-text-muted'>
+              {plan.hasPaidAccess
+                ? 'Votre accès Premium est actif. Voici ce qui est débloqué :'
+                : 'Votre paiement Stripe est bien reçu. L’activation peut prendre quelques secondes le temps de la confirmation Stripe : rechargez cette page si votre formule ci-dessous n’est pas encore à jour. Voici ce qui sera débloqué :'}
+            </p>
+            <ul className='mt-3 space-y-1.5'>
+              {PREMIUM_UNLOCKED_ITEMS.map((item) => (
+                <li key={item} className='flex gap-2 text-sm text-ds-text-primary'>
+                  <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-success' aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <Button size='sm' className='mt-4' asChild>
+              <Link href='/dashboard'>Commencer à réviser</Link>
+            </Button>
+          </div>
+        ) : null}
 
         <div className='flex flex-col gap-5'>
           <AccountSectionCard
@@ -76,29 +104,56 @@ export default async function AccountPage() {
             title='Votre formule'
             description='Abonnement et facturation sécurisés via Stripe.'
             footer={
-              subscription ? (
+              plan.subscriptionActive ? (
                 <Button size='sm' variant='secondary' asChild>
                   <Link href='/manage-subscription'>Gérer mon abonnement</Link>
                 </Button>
+              ) : plan.passActive ? (
+                <Button size='sm' variant='secondary' asChild>
+                  <Link href='/dashboard'>Accéder au contenu Premium</Link>
+                </Button>
               ) : (
                 <Button size='sm' variant='secondary' asChild>
-                  <Link href='/pricing'>Souscrire un abonnement</Link>
+                  <Link href='/pricing'>
+                    {plan.trialActive ? 'Passer Premium avant la fin de l’essai' : 'Voir les offres Premium'}
+                  </Link>
                 </Button>
               )
             }
           >
-            {userProduct && userPrice ? (
-              <PricingCard product={userProduct} price={userPrice} />
+            {plan.lines.length > 0 ? (
+              <div className='space-y-4'>
+                {plan.lines.map((line) => (
+                  <div
+                    key={line.kind}
+                    className='rounded-xl border border-ij-success/30 bg-ij-success/5 px-4 py-3'
+                  >
+                    <p className='flex items-center gap-2 text-sm font-bold text-ds-text-primary'>
+                      <Check className='h-4 w-4 shrink-0 text-ij-success' aria-hidden />
+                      {line.title}
+                    </p>
+                    <p className='mt-1 text-sm text-ds-text-muted'>{line.detail}</p>
+                  </div>
+                ))}
+                {plan.passActive && plan.subscriptionActive ? (
+                  <p className='text-sm text-ds-text-muted'>
+                    Vous cumulez un Pass annuel et un abonnement mensuel : l’abonnement fait doublon, vous
+                    pouvez le résilier sans perdre l’accès couvert par le Pass.
+                  </p>
+                ) : null}
+              </div>
             ) : (
               <div className='space-y-3 text-sm text-ds-text-muted '>
-                <p>Vous n&apos;avez pas d&apos;abonnement actif (ou la synchronisation Stripe n&apos;est pas encore à jour).</p>
+                <p>
+                  Vous êtes sur le plan gratuit : ni Pass annuel, ni abonnement mensuel, ni essai en cours.
+                </p>
                 <p className='text-ds-text-muted/90 '>
-                  Les tarifs et le paiement passent par Stripe ; après souscription, le statut apparaît ici une fois les
-                  webhooks reçus. Vérifiez la page{' '}
+                  Premium : 4,99&nbsp;€/mois sans engagement, ou Pass annuel 30&nbsp;€ en paiement unique pour
+                  12 mois d’accès. Détail sur la page{' '}
                   <Link className='font-medium text-ij-accent underline underline-offset-2 hover:text-ij-accent ' href='/pricing'>
                     Tarifs
-                  </Link>{' '}
-                  (à partir de 4,99&nbsp;€/mois).
+                  </Link>
+                  .
                 </p>
               </div>
             )}

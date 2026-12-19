@@ -7,27 +7,22 @@ import { DashboardSidebar } from '@/components/account/DashboardSidebar';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { getSession } from '@/features/account/controllers/get-session';
-import { hasPremiumAccess } from '@/features/account/controllers/has-premium-access';
 import { cn } from '@/utils/cn';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Espace membre : compte requis + abonnement ou essai gratuit à l’inscription. */
+/**
+ * Espace membre : compte requis. La progression est accessible au
+ * freemium comme au Premium — les contenus Premium gardent leurs
+ * propres gardes (atelier PV, rapport, enquêtes, méthodologies).
+ * `/espace-gratuit` reste le hub d'orientation des comptes gratuits.
+ */
 export default async function DashboardLayout({ children }: PropsWithChildren) {
   const session = await getSession();
   if (!session) {
     redirect('/login');
-  }
-
-  const premium = await hasPremiumAccess();
-  if (!premium) {
-    /**
-     * Avant : redirection brutale vers `/pricing` (paywall sec).
-     * Maintenant : hub freemium contextualisé `/espace-gratuit` (Vague 3).
-     */
-    redirect('/espace-gratuit');
   }
 
   const bottomNav = process.env.NEXT_PUBLIC_ACCOUNT_BOTTOM_NAV === '1';

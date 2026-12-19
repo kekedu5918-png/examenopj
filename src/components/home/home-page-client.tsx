@@ -1,9 +1,16 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check, Search } from 'lucide-react';
 
+import {
+  OFFRE_ESSAI_LABEL,
+  OFFRE_GRATUIT_FEATURES,
+  OFFRE_PASS_FEATURES,
+  OFFRE_PREMIUM_FEATURES,
+} from '@/constants/offre';
+
 /**
  * Page d'accueil — DA v2 « Produit de données » : modules denses et alignés,
- * recherche centrale réelle (GET /infractions?q=…), cartes blanches à bordure
+ * recherche centrale réelle (GET /recherche?q=…, infractions + fondamentaux), cartes blanches à bordure
  * fine, badges de statut, chiffres tabulaires, sans-serif compacte.
  * Composant serveur. Tous les compteurs et statuts sont réels ; aucun avis inventé.
  */
@@ -84,39 +91,39 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
   const tools = [
     {
       name: 'Fiches infractions',
-      detail: `Élément légal, matériel et moral, pièges de l’épreuve 1 — ${formatCount(catalogTotal)} infractions au référentiel.`,
-      status: 'Disponible',
+      detail: `Élément légal, matériel et moral, pièges de l’épreuve 1 — ${formatCount(catalogTotal)} infractions au référentiel, mode Par cœur mot pour mot inclus.`,
+      status: 'Accès libre',
       href: '/infractions',
     },
     {
       name: 'Fondamentaux & procédure',
       detail:
         'Cadres d’enquête, contrôle d’identité, garde à vue, nullités : le socle de procédure pénale, fiche par fiche. 46 fiches en accès libre.',
-      status: 'Disponible',
+      status: 'Accès libre',
       href: '/fondamentaux',
     },
     {
       name: 'Quiz d’entraînement',
-      detail: `${formatCount(quizTotal)} questions avec correction détaillée, pour vérifier ce qui est réellement acquis.`,
-      status: 'Disponible',
+      detail: `${formatCount(quizTotal)} questions avec correction détaillée, pour vérifier ce qui est réellement acquis. 5 questions par jour en gratuit, illimité en Premium.`,
+      status: '5 / jour gratuit',
       href: '/entrainement/quiz',
     },
     {
       name: 'Flashcards',
-      detail: 'Répétition espacée sur les définitions, délais et qualifications à ne pas confondre le jour J.',
-      status: 'Disponible',
+      detail: 'Répétition espacée sur les définitions, délais et qualifications à ne pas confondre le jour J. 5 cartes par jour en gratuit, illimité en Premium.',
+      status: '5 / jour gratuit',
       href: '/entrainement/flashcards',
     },
     {
       name: 'Atelier rédaction de PV',
-      detail: 'Modèles de procès-verbaux et articulation de procédure, comme travaillés en formation présentielle.',
-      status: 'Disponible',
+      detail: 'Modèles de procès-verbaux, articulation de procédure et correction, comme travaillés en formation présentielle.',
+      status: 'Premium',
       href: '/entrainement/redaction-pv',
     },
     {
       name: 'Enquêtes & cas pratiques',
-      detail: '2 enquêtes complètes, de la saisine au rapport de synthèse, et 8 fiches thématiques associées.',
-      status: '2 complètes + 8 fiches',
+      detail: '2 enquêtes complètes, de la saisine au rapport de synthèse, et 8 fiches thématiques associées. Enquête Alpha en exemple gratuit.',
+      status: 'Alpha gratuit · Premium',
       href: '/enquetes',
     },
     {
@@ -183,13 +190,8 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
       name: 'Gratuit',
       price: '0 €',
       period: 'pour démarrer',
-      detail: 'Tester le rythme et la méthode, sans carte bancaire.',
-      features: [
-        '46 fiches fondamentaux en accès libre',
-        '5 questions de quiz par jour',
-        'Parcours guidé étape par étape',
-        'Sans carte bancaire',
-      ],
+      detail: 'Le socle complet en accès libre, sans carte bancaire.',
+      features: [...OFFRE_GRATUIT_FEATURES],
       cta: 'Créer mon accès gratuit',
       href: '/inscription',
       highlighted: false,
@@ -198,13 +200,8 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
       name: 'Premium mensuel',
       price: '4,99 €',
       period: '/ mois',
-      detail: 'Tout le programme, sans engagement de durée.',
-      features: [
-        'Tout le contenu — 15 thèmes du programme',
-        '2 enquêtes complètes + 8 fiches thématiques',
-        'Modèles de PV et articulation',
-        'Quiz illimités + répétition espacée',
-      ],
+      detail: 'Les ateliers et l’illimité, sans engagement de durée.',
+      features: [...OFFRE_PREMIUM_FEATURES],
       cta: 'Voir les tarifs',
       href: '/pricing',
       highlighted: false,
@@ -214,12 +211,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
       price: '30 €',
       period: '12 mois d’accès',
       detail: 'Un seul paiement, 12 mois pour préparer les examens du 8 janvier et de juin 2027.',
-      features: [
-        'Tout le contenu Premium',
-        'Quiz illimités + répétition espacée',
-        '12 mois d’accès à partir de l’achat',
-        'Mises à jour du programme incluses',
-      ],
+      features: [...OFFRE_PASS_FEATURES],
       cta: 'Voir les tarifs',
       href: '/pricing',
       highlighted: true,
@@ -248,9 +240,9 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
               Une méthode structurée, alignée sur le programme officiel, pour les candidats de la session 2027 :
               savoir quoi réviser, dans quel ordre, et comment le rendre le jour J — infractions, procédure, PV, oral.
             </p>
-            <form action='/infractions' method='get' role='search' className='mt-6'>
+            <form action='/recherche' method='get' role='search' className='mt-6'>
               <label htmlFor='home-search' className='sr-only'>
-                Rechercher une infraction dans le référentiel
+                Rechercher une infraction ou une fiche fondamentaux
               </label>
               <div className='flex items-center gap-2 rounded-xl border border-ij-border bg-ij-surface p-1.5 shadow-ij-soft focus-within:border-ij-accent'>
                 <Search className='ml-2 size-5 shrink-0 text-ij-text-subtle' aria-hidden />
@@ -258,7 +250,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
                   id='home-search'
                   name='q'
                   type='search'
-                  placeholder={`Rechercher parmi ${formatCount(catalogTotal)} infractions…`}
+                  placeholder={`Rechercher : ${formatCount(catalogTotal)} infractions, 46 fiches…`}
                   className='min-h-11 min-w-0 flex-1 bg-transparent text-base text-ij-text outline-none placeholder:text-ij-text-subtle'
                 />
                 <button
@@ -268,7 +260,27 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
                   Rechercher
                 </button>
               </div>
-              <p className='mt-2 text-xs text-ij-text-subtle'>Ex. : escroquerie, garde à vue, vol avec violence…</p>
+              <p className='mt-2 text-xs text-ij-text-subtle'>
+                Ex. :{' '}
+                <Link href='/recherche?q=escroquerie' className='underline underline-offset-2 hover:text-ij-text'>
+                  escroquerie
+                </Link>
+                ,{' '}
+                <Link
+                  href='/recherche?q=garde%20%C3%A0%20vue'
+                  className='underline underline-offset-2 hover:text-ij-text'
+                >
+                  garde à vue
+                </Link>
+                ,{' '}
+                <Link
+                  href='/recherche?q=vol%20avec%20violence'
+                  className='underline underline-offset-2 hover:text-ij-text'
+                >
+                  vol avec violence
+                </Link>
+                …
+              </p>
             </form>
             <div className='mt-5 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4'>
               <Link
@@ -286,7 +298,9 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
                 <ArrowRight className='size-3.5' aria-hidden />
               </Link>
             </div>
-            <p className='mt-3 text-sm text-ij-text-muted'>Sans carte bancaire · Accès immédiat · puis 4,99 €/mois si vous passez Premium</p>
+            <p className='mt-3 text-sm text-ij-text-muted'>
+              {OFFRE_ESSAI_LABEL} · puis gratuit, ou Premium à 4,99 €/mois
+            </p>
           </div>
 
           <div className='lg:col-span-5'>
@@ -506,7 +520,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
           number='05'
           eyebrow='Tarifs'
           title='Commencer gratuitement, passer Premium quand c’est utile'
-          intro='Accès gratuit pour démarrer. Premium pour aller au bout, au mois ou en pass annuel.'
+          intro={`Fondamentaux, infractions et mode Par cœur sont en accès libre. ${OFFRE_ESSAI_LABEL}. Premium ajoute les ateliers PV et rapport, les enquêtes complètes et l’illimité.`}
           headingId='home-tarifs-title'
           href='/pricing'
           hrefLabel='Détail des tarifs'
@@ -573,8 +587,8 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
             Le temps de préparation commence avant l’annonce officielle.
           </h2>
           <p className='mt-3 max-w-2xl leading-relaxed text-white/80 sm:text-lg'>
-            Créez un accès gratuit, parcourez les fondamentaux et lancez un premier quiz : la méthode se juge en la
-            pratiquant.
+            Créez un accès gratuit : {OFFRE_ESSAI_LABEL.charAt(0).toLowerCase() + OFFRE_ESSAI_LABEL.slice(1)}, puis
+            fondamentaux, infractions et mode Par cœur restent en accès libre. La méthode se juge en la pratiquant.
           </p>
           <div className='mt-9 flex flex-col gap-3 sm:flex-row sm:items-center'>
             <Link
@@ -613,12 +627,12 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
       >
         <div className='mx-auto flex max-w-xl items-center gap-4'>
           <p className='shrink-0 text-sm leading-tight text-ij-text-muted'>
-            Gratuit
-            <span className='block tabular-nums'>puis 4,99 €/mois</span>
+            Essai 7 jours complet
+            <span className='block tabular-nums'>sans carte · puis gratuit</span>
           </p>
           <Link
             href='/inscription'
-            aria-label='Commencer gratuitement, puis 4,99 € par mois en Premium'
+            aria-label='Commencer gratuitement avec 7 jours d’essai complet, sans carte bancaire'
             className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-ij-accent px-5 py-3 font-semibold text-white motion-safe:transition-opacity hover:opacity-90 ${focusRing}`}
           >
             Commencer gratuitement

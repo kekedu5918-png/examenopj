@@ -3,9 +3,8 @@ title: Mineurs, famille, mœurs, proxénétisme
 chapitre: 32
 partie: 5
 description: >-
-  Le Code de la Justice Pénale des Mineurs (CJPM) est le régime pénal spécifique applicable aux
-  personnes mineures, fondé sur la primauté éducative, la présomption d'irresponsabilité pour les
-  moins de…
+  Mineurs, famille et mœurs : code de la justice pénale des mineurs, seuils d'âge, mesures et
+  infractions associées pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

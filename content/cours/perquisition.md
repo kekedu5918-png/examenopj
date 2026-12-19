@@ -3,9 +3,8 @@ title: Perquisitions, visites et saisies
 chapitre: 6
 partie: 2
 description: >-
-  La perquisition est un acte d'investigation par lequel les enquêteurs pénètrent dans un domicile,
-  local ou véhicule pour rechercher des objets, documents ou données utiles à la manifestation de la
-  vé…
+  Perquisitions, visites et saisies : horaires, assentiment, présence, scellés et nullités selon le
+  cadre d'enquête pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie II

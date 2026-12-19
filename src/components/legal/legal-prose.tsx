@@ -15,6 +15,19 @@ export function LegalProse({
   );
 }
 
+/**
+ * Valeur d'identité juridique : affiche la donnée quand elle est renseignée
+ * dans `LEGAL_IDENTITY`, sinon un repère discret et sans ambiguïté.
+ */
+export function LegalValue({ value, label }: { value: string | null; label: string }) {
+  if (value) return <>{value}</>;
+  return (
+    <span className='rounded border border-dashed border-ij-border px-1.5 py-0.5 text-xs text-ij-text-muted'>
+      à compléter : {label}
+    </span>
+  );
+}
+
 export function LegalSection({ title, children }: PropsWithChildren<{ title: string }>) {
   return (
     <section className='space-y-3'>
