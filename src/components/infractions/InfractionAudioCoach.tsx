@@ -147,24 +147,24 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
   return (
     <div
       className={cn(
-        'rounded-2xl border border-ij-accent/30 bg-gradient-to-br from-ij-accent-soft to-transparent p-4',
+        'rounded-2xl border border-[#1b4d3e]/30 bg-[#e8efe9] p-4',
         className,
       )}
     >
       <div className='flex flex-wrap items-start justify-between gap-3'>
         <div className='flex items-start gap-2'>
-          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ij-accent-soft text-ij-accent'>
+          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e8efe9] text-[#1b4d3e]'>
             <Headphones className='h-4 w-4' aria-hidden />
           </span>
           <div>
-            <h3 className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Révision vocale</h3>
-            <p className='mt-1 max-w-md text-[11px] leading-relaxed text-ij-text-subtle'>
-              Séquence unique : <strong className='font-medium text-ij-text-muted'>légal</strong>, puis{' '}
-              <strong className='font-medium text-ij-text-muted'>matériel</strong>, puis{' '}
-              <strong className='font-medium text-ij-text-muted'>moral</strong> — rien d’autre. Pour un ton plus naturel et
-              souple, privilégiez <strong className='font-medium text-ij-text-muted'>Chrome ou Edge</strong> et une voix{' '}
-              <strong className='font-medium text-ij-text-muted'>Microsoft / Google française</strong> ou marquée{' '}
-              <strong className='font-medium text-ij-text-muted'>Neural</strong> dans le menu.
+            <h3 className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>Révision vocale</h3>
+            <p className='mt-1 max-w-md text-[11px] leading-relaxed text-[#6b6b70]'>
+              Séquence unique : <strong className='font-medium text-[#5f5f64]'>légal</strong>, puis{' '}
+              <strong className='font-medium text-[#5f5f64]'>matériel</strong>, puis{' '}
+              <strong className='font-medium text-[#5f5f64]'>moral</strong> — rien d’autre. Pour un ton plus naturel et
+              souple, privilégiez <strong className='font-medium text-[#5f5f64]'>Chrome ou Edge</strong> et une voix{' '}
+              <strong className='font-medium text-[#5f5f64]'>Microsoft / Google française</strong> ou marquée{' '}
+              <strong className='font-medium text-[#5f5f64]'>Neural</strong> dans le menu.
             </p>
           </div>
         </div>
@@ -175,24 +175,24 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
           type='button'
           size='sm'
           variant='secondary'
-          className='gap-1.5 border-ij-accent/30 bg-ij-accent-soft text-ij-accent hover:bg-ij-accent-soft'
+          className='gap-1.5 border-[#1b4d3e]/30 bg-[#e8efe9] text-[#1b4d3e] hover:bg-[#e8efe9]'
           onClick={() => runFromIndex(0)}
         >
           <Play className='h-3.5 w-3.5' aria-hidden />
           Lire / relancer
         </Button>
-        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-ij-border' onClick={pauseResume}>
+        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-[#e6e6e1]' onClick={pauseResume}>
           <Pause className='h-3.5 w-3.5' aria-hidden />
           Pause / reprendre
         </Button>
-        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-ij-border' onClick={stop}>
+        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-[#e6e6e1]' onClick={stop}>
           <Square className='h-3.5 w-3.5' aria-hidden />
           Stop
         </Button>
-        <label className='ml-1 flex cursor-pointer items-center gap-2 font-ij-sans text-xs text-ij-text-subtle'>
+        <label className='ml-1 flex cursor-pointer items-center gap-2 font-ij-sans text-xs text-[#6b6b70]'>
           <input
             type='checkbox'
-            className='rounded border-ij-border bg-ij-surface'
+            className='rounded border-[#e6e6e1] bg-[#ffffff]'
             checked={loop}
             onChange={(e) => setLoop(e.target.checked)}
           />
@@ -202,14 +202,14 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
 
       <div className='mt-4 grid gap-3 sm:grid-cols-2'>
         <div>
-          <label className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-subtle' htmlFor={`${idBase}-voice`}>
+          <label className='text-[10px] font-semibold uppercase tracking-wide text-[#6b6b70]' htmlFor={`${idBase}-voice`}>
             Voix (français)
           </label>
           <select
             id={`${idBase}-voice`}
             value={voiceUri}
             onChange={(e) => setVoiceUri(e.target.value)}
-            className='mt-1 w-full rounded-lg border border-ij-border bg-ij-surface-2/80 px-2 py-2 font-ij-sans text-xs text-ij-text'
+            className='mt-1 w-full rounded-lg border border-[#e6e6e1] bg-[#f1f1ee]/80 px-2 py-2 font-ij-sans text-xs text-[#111113]'
           >
             {voices.length === 0 ? <option value=''>Chargement des voix…</option> : null}
             {voices.map((v) => (
@@ -220,7 +220,7 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
           </select>
         </div>
         <div>
-          <label className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-subtle' htmlFor={`${idBase}-rate`}>
+          <label className='text-[10px] font-semibold uppercase tracking-wide text-[#6b6b70]' htmlFor={`${idBase}-rate`}>
             Débit ({rate.toFixed(2)})
           </label>
           <input
@@ -231,14 +231,14 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
             step={0.02}
             value={rate}
             onChange={(e) => setRate(parseFloat(e.target.value))}
-            className='mt-2 w-full accent-ij-accent'
+            className='mt-2 w-full accent-[#1b4d3e]'
           />
-          <p className='mt-1 text-[10px] text-ij-text-subtle'>Un léger débit vers 0,96 reste lisible et moins « robot ».</p>
+          <p className='mt-1 text-[10px] text-[#6b6b70]'>Un léger débit vers 0,96 reste lisible et moins « robot ».</p>
         </div>
       </div>
 
       {playing && phase ? (
-        <p className='mt-3 flex items-center gap-2 text-xs text-ij-accent/90'>
+        <p className='mt-3 flex items-center gap-2 text-xs text-[#1b4d3e]/90'>
           <RotateCcw className='h-3.5 w-3.5 shrink-0 animate-spin' style={{ animationDuration: '3s' }} aria-hidden />
           {phase}
         </p>

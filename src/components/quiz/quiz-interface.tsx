@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 import { LANDING_EASE } from '@/components/home/motion';
 import { QuizCard } from '@/components/quiz/QuizCard';
@@ -17,6 +17,7 @@ export type QuizMcqSessionResult = {
   totalQuestions: number;
   xpGained: number;
   mistakeTopics: string[];
+  mistakeIds?: string[];
 };
 
 type QuizInterfaceProps = {
@@ -29,11 +30,15 @@ type QuizInterfaceProps = {
 };
 
 export function QuizInterface({ questions, onComplete, onQuit, streak }: QuizInterfaceProps) {
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [lives, setLives] = useState(3);
   const [xpGained, setXpGained] = useState(0);
   const [mistakeTopics, setMistakeTopics] = useState<string[]>([]);
+  const [mistakeIds, setMistakeIds] = useState<string[]>([]);
+  const [answerStreak, setAnswerStreak] = useState(0);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); }, [index]);
 
   const total = questions.length;
   const q = questions[index];
@@ -51,6 +56,9 @@ export function QuizInterface({ questions, onComplete, onQuit, streak }: QuizInt
 
     setCorrectCount(newCorrect);
     setXpGained(newXp);
+    setAnswerStreak((v) => (isCorrect ? v + 1 : 0));
+    const newMistakeIds = !isCorrect && !mistakeIds.includes(q.id) ? [...mistakeIds, q.id] : mistakeIds;
+    if (!isCorrect) setMistakeIds(newMistakeIds);
     if (!isCorrect) {
       setLives((l) => Math.max(0, l - 1));
       setMistakeTopics(newMistakes);
@@ -64,6 +72,7 @@ export function QuizInterface({ questions, onComplete, onQuit, streak }: QuizInt
         totalQuestions: total,
         xpGained: newXp,
         mistakeTopics: newMistakes,
+        mistakeIds: newMistakeIds,
       });
       return;
     }
@@ -73,7 +82,7 @@ export function QuizInterface({ questions, onComplete, onQuit, streak }: QuizInt
 
   if (!q || total === 0) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-ds-border bg-ds-bg-secondary/95 p-8 text-center text-ds-text-muted">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-[#e6e6e1] bg-[#ffffff]/95 p-8 text-center text-[#5f5f64]">
         Aucune question pour cette sélection.
       </div>
     );
@@ -87,15 +96,16 @@ export function QuizInterface({ questions, onComplete, onQuit, streak }: QuizInt
         lives={lives}
         xpGained={xpGained}
         streak={streak}
+        answerStreak={answerStreak}
         onQuit={onQuit}
       />
 
       <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-6">
         <motion.div
           key={q.id}
-          initial={{ opacity: 0, x: 32 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.28, ease }}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.28, ease }}
         >
           <QuizCard
             question={q.question}

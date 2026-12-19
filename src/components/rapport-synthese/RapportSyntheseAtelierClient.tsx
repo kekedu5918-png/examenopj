@@ -21,7 +21,7 @@ import type { ModelePV } from '@/types/pv';
 type SujetRapportAvecPieces = SujetRapportSynthese & { piecesModeles: ModelePV[] };
 
 const colClass =
-  'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
+  'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-[#111113] placeholder:text-[#6b6b70] focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
 
 function formatElapsed(totalSec: number): string {
   const h = Math.floor(totalSec / 3600);
@@ -67,11 +67,11 @@ export function RapportSyntheseAtelierClient() {
 
   if (loadError) {
     return (
-      <div className='rounded-2xl border border-ij-border bg-ij-surface p-8 text-center'>
-        <p className='text-sm font-medium text-ij-text'>{loadError}</p>
+      <div className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-8 text-center'>
+        <p className='text-sm font-medium text-[#111113]'>{loadError}</p>
         <Link
           href='/pricing'
-          className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-ij-accent to-ij-primary px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
+          className='mt-6 inline-flex rounded-lg bg-[#1b4d3e] px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
         >
           Passer Premium
         </Link>
@@ -82,7 +82,7 @@ export function RapportSyntheseAtelierClient() {
   if (!sujets || sujets.length === 0) {
     return (
       <div
-        className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface'
+        className='min-h-[60vh] animate-pulse rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee]'
         aria-label='Chargement de l’atelier rapport de synthèse'
       />
     );
@@ -187,13 +187,13 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
 
   return (
     <div className='grid gap-6 xl:grid-cols-[280px_1fr]'>
-      <aside className='space-y-4 rounded-2xl border border-ij-border bg-ij-surface p-4 xl:sticky xl:top-24 xl:self-start'>
+      <aside className='space-y-4 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-4 xl:sticky xl:top-24 xl:self-start'>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Chrono continu</p>
-          <p className='mt-1 font-mono-label text-2xl font-bold tabular-nums text-ij-accent'>{formatElapsed(chrono)}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Chrono continu</p>
+          <p className='mt-1 font-mono-label text-2xl font-bold tabular-nums text-[#1b4d3e]'>{formatElapsed(chrono)}</p>
         </div>
         <div>
-          <label htmlFor='rs-sujet' className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>
+          <label htmlFor='rs-sujet' className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>
             Sujet
           </label>
           <select
@@ -203,7 +203,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
               setSujetId(e.target.value);
               setCorrection(null);
             }}
-            className='mt-2 w-full rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'
+            className='mt-2 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-sm text-[#111113]'
           >
             {sujets.map((s) => (
               <option key={s.id} value={s.id}>
@@ -213,16 +213,16 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
           </select>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Durée conseillée</p>
-          <p className='mt-1 text-sm text-ij-text'>{sujet.dureeConseillee} min — {sujet.difficulte}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Durée conseillée</p>
+          <p className='mt-1 text-sm text-[#111113]'>{sujet.dureeConseillee} min — {sujet.difficulte}</p>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Contexte</p>
-          <p className='mt-2 max-h-48 overflow-y-auto text-xs leading-relaxed text-ij-text-muted'>{sujet.contexte}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Contexte</p>
+          <p className='mt-2 max-h-48 overflow-y-auto text-xs leading-relaxed text-[#5f5f64]'>{sujet.contexte}</p>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>Structure attendue</p>
-          <ol className='mt-2 list-decimal space-y-1 pl-4 text-[11px] text-ij-text-muted'>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Structure attendue</p>
+          <ol className='mt-2 list-decimal space-y-1 pl-4 text-[11px] text-[#5f5f64]'>
             {sujet.structureAttendue.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -232,7 +232,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
 
       <div className='min-w-0'>
         <Tabs value={tab} onValueChange={setTab} className='w-full'>
-          <TabsList className='mb-4 grid h-auto w-full grid-cols-3 gap-1 bg-ij-surface p-1'>
+          <TabsList className='mb-4 grid h-auto w-full grid-cols-3 gap-1 bg-[#ffffff] p-1'>
             <TabsTrigger value='dossier'>Dossier</TabsTrigger>
             <TabsTrigger value='rediger'>Rédiger</TabsTrigger>
             <TabsTrigger value='correction'>Correction</TabsTrigger>
@@ -246,15 +246,15 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                   <AccordionItem
                     key={`${piece.numero}-${i}`}
                     value={`piece-${i}`}
-                    className='rounded-xl border border-ij-border bg-ij-surface px-3'
+                    className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-3'
                   >
-                    <AccordionTrigger className='py-3 text-left text-sm font-semibold text-ij-text hover:no-underline'>
+                    <AccordionTrigger className='py-3 text-left text-sm font-semibold text-[#111113] hover:no-underline'>
                       <span>
                         {piece.numero} —{' '}
-                        <span className='font-normal text-ij-text-muted'>{piece.type}</span>
+                        <span className='font-normal text-[#5f5f64]'>{piece.type}</span>
                       </span>
                     </AccordionTrigger>
-                    <AccordionContent className='border-t border-ij-border pb-4 pt-4'>
+                    <AccordionContent className='border-t border-[#e6e6e1] pb-4 pt-4'>
                       <ModelePVOfficielLayout modele={modele} />
                     </AccordionContent>
                   </AccordionItem>
@@ -268,7 +268,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                 type='button'
                 variant='outline'
                 size='sm'
-                className='border-ij-border'
+                className='border-[#e6e6e1]'
                 onClick={() =>
                   void navigator.clipboard.writeText(fullRapport).then(
                     () => toast({ title: 'Rapport copié' }),
@@ -281,7 +281,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
               <Button
                 type='button'
                 size='sm'
-                className='bg-ij-accent text-ij-bg hover:bg-ij-accent'
+                className='bg-[#1b4d3e] text-[#f7f7f5] hover:bg-[#1b4d3e]'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >
@@ -311,20 +311,20 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                 }
               />
             </div>
-            {!hydrated ? <p className='mt-2 text-xs text-ij-text-muted'>Chargement du brouillon…</p> : null}
+            {!hydrated ? <p className='mt-2 text-xs text-[#5f5f64]'>Chargement du brouillon…</p> : null}
           </TabsContent>
           <TabsContent value='correction' className='mt-0'>
-            <div className='rounded-xl border border-ij-border bg-ij-surface p-4'>
+            <div className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4'>
               {!correction ? (
-                <p className='text-sm text-ij-text-muted'>
+                <p className='text-sm text-[#5f5f64]'>
                   Lancez une correction depuis l’onglet « Rédiger » ou recliquez ci-dessous.
                 </p>
               ) : (
-                <div className='whitespace-pre-wrap text-sm leading-relaxed text-ij-text'>{correction}</div>
+                <div className='whitespace-pre-wrap text-sm leading-relaxed text-[#111113]'>{correction}</div>
               )}
               <Button
                 type='button'
-                className='mt-4 bg-ij-accent text-ij-bg hover:bg-ij-accent'
+                className='mt-4 bg-[#1b4d3e] text-[#f7f7f5] hover:bg-[#1b4d3e]'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >

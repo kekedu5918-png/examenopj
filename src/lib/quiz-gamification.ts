@@ -1,6 +1,10 @@
 /**
  * Gamification légère (localStorage) — streak de quiz et badges côté client.
+ * Le jour de référence est le jour Europe/Paris (socle `habit.ts`), aligné
+ * sur le journal serveur : même série quel que soit le fuseau de l'appareil.
  */
+
+import { parisDayId } from './habit';
 
 const STREAK_KEY = 'examenopj:quiz-streak-days';
 const LAST_DAY_KEY = 'examenopj:quiz-last-activity-day';
@@ -8,8 +12,7 @@ const TOTAL_KEY = 'examenopj:quiz-total-completed';
 const BADGES_KEY = 'examenopj:quiz-badges';
 
 function todayId(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return parisDayId(new Date());
 }
 
 /** Catalogue centralisé des badges gamification — utilisé par toasts et page Badges. */
@@ -36,10 +39,10 @@ export const BADGE_CATALOG: readonly BadgeDefinition[] = [
   { id: 'ten-quizzes', label: '10 quiz', description: '10 sessions complétées — la régularité s’installe.', icon: '🏅' },
   { id: 'fifty-quizzes', label: '50 quiz', description: '50 sessions — vous êtes en plein rythme d’examen.', icon: '🥈' },
   { id: 'hundred-quizzes', label: '100 quiz', description: 'Cap des 100 sessions franchi — performance d’élite.', icon: '🥇' },
-  { id: 'streak-3', label: '3 jours d’affilée', description: 'Trois jours consécutifs : la série démarre.', icon: '🔥' },
-  { id: 'streak-7', label: 'Perfect Week', description: '7 jours d’affilée — habitude installée.', icon: '⭐' },
-  { id: 'streak-14', label: 'Quinzaine', description: '14 jours d’affilée — discipline solide.', icon: '💪' },
-  { id: 'streak-30', label: 'Mois complet', description: '30 jours sans interruption — résultat garanti.', icon: '🏆' },
+  { id: 'streak-3', label: '3 jours d’activité', description: 'Trois jours d’activité : la série démarre (repos protégé).', icon: '🔥' },
+  { id: 'streak-7', label: 'Semaine régulière', description: '7 jours d’activité — habitude installée.', icon: '⭐' },
+  { id: 'streak-14', label: 'Quinzaine', description: '14 jours d’activité — régularité solide.', icon: '💪' },
+  { id: 'streak-30', label: '30 jours d’activité', description: '30 jours d’activité cumulée.', icon: '🏆' },
   { id: 'theme-100', label: 'Sans-faute thème', description: '100 % sur un quiz par thème — vous maîtrisez le sujet.', icon: '🎖️' },
 ] as const;
 
@@ -65,7 +68,8 @@ export function recordQuizCompleted(): { streak: number; totalQuizzes: number; n
         const prev = new Date(`${lastDay}T12:00:00`);
         const cur = new Date(`${day}T12:00:00`);
         const diffDays = Math.round((cur.getTime() - prev.getTime()) / (24 * 60 * 60 * 1000));
-        if (diffDays === 1) streak += 1;
+        // Série tolérante : un jour de repos protégé (écart de 2 jours) ne casse pas la série.
+        if (diffDays === 1 || diffDays === 2) streak += 1;
         else streak = 1;
       }
       localStorage.setItem(LAST_DAY_KEY, day);

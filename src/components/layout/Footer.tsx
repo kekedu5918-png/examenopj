@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface'>
 
-      <div className='relative mx-auto max-w-6xl px-4 pb-28 pt-10 sm:px-6 md:py-12'>
+      <div className='relative mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12'>
         {/* Top section */}
         <div className='mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end'>
           <div>

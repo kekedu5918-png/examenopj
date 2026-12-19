@@ -36,7 +36,7 @@ const TOKENS = [
   { name: '--ij-accent', light: '#1D4ED8', dark: '#1D4ED8', role: 'Accent bleu unique (AA)' },
   { name: '--ij-accent-soft', light: '#FAE8E4', dark: '#FAE8E4', role: 'Teinte accent claire' },
   { name: '--ij-success', light: '#15803D', dark: '#15803D', role: 'Validation' },
-  { name: '--ij-warning', light: '#B45309', dark: '#B45309', role: 'Alerte' },
+  { name: '--ij-warning', light: '#4338CA', dark: '#4338CA', role: 'Alerte' },
   { name: '--ij-danger', light: '#991B1B', dark: '#991B1B', role: 'Erreur' },
 ] as const;
 

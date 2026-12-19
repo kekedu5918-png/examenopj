@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
 import { SyntheseAutoTest } from '@/components/fondamentaux/synthese/SyntheseAutoTest';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -63,6 +64,7 @@ export function SyntheseThemePage({
 }) {
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.fondamentaux} pad='default'>
+      <ReadingProgressTracker slug={theme.slug} title={theme.titre} kind='Synthèse' />
       <nav className='mb-6 text-sm text-ij-text-muted'>
         <Link href='/fondamentaux' className='text-ij-accent'>
           Fondamentaux

@@ -14,7 +14,7 @@ export function EnqueteRasterPages({ urls, altPrefix }: Props) {
           <img
             src={src}
             alt={`${altPrefix} — page ${i + 1}`}
-            className='mx-auto h-auto w-full max-w-[900px] border border-ij-text/5'
+            className='mx-auto h-auto w-full max-w-[900px] border border-[#111113]/5'
             loading={i === 0 ? 'eager' : 'lazy'}
             decoding='async'
           />

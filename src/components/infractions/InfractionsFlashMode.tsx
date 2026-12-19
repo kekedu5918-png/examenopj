@@ -128,16 +128,16 @@ export function InfractionsFlashMode({ filtered }: Props) {
     const dash = (c * pct) / 100;
     return (
       <div className='mx-auto flex max-w-2xl flex-col items-center px-4 py-10'>
-        <h2 className='font-ij-display text-2xl font-bold text-ij-text'>Session terminée</h2>
+        <h2 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>Session terminée</h2>
         <div className='relative mt-8 h-36 w-36'>
           <svg className='-rotate-90' viewBox='0 0 120 120' aria-hidden>
-            <circle cx='60' cy='60' r='52' fill='none' stroke='rgb(var(--ij-border))' strokeWidth='10' />
+            <circle cx='60' cy='60' r='52' fill='none' stroke='#e6e6e1' strokeWidth='10' />
             <motion.circle
               cx='60'
               cy='60'
               r='52'
               fill='none'
-              stroke='rgb(var(--ij-accent))'
+              stroke='#1b4d3e'
               strokeWidth='10'
               strokeLinecap='round'
               initial={{ strokeDasharray: `0 ${c}` }}
@@ -146,20 +146,28 @@ export function InfractionsFlashMode({ filtered }: Props) {
             />
           </svg>
           <div className='absolute inset-0 flex flex-col items-center justify-center'>
-            <span className='text-3xl font-bold text-ij-text'>{mastered}</span>
-            <span className='font-ij-sans text-xs text-ij-text-subtle'>/ {total} maîtrisées</span>
+            <span className='[font-family:Georgia,serif] text-4xl font-bold text-[#111113]'>{mastered}</span>
+            <span className='font-ij-sans text-xs text-[#6b6b70]'>/ {total} maîtrisées</span>
           </div>
         </div>
-        <p className='mt-6 text-center font-ij-sans text-ij-text'>
+        <p className='mt-6 text-center font-ij-sans text-[#111113]'>
           {summary.su} connues · {summary.arevoir} à revoir
         </p>
-        <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
+        <section aria-label='Et demain' className='mt-8 w-full max-w-lg rounded-2xl border border-[#e6e6e1] bg-white px-5 py-4 shadow-ij-card'>
+          <h3 className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>Et demain</h3>
+          <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+            {summary.arevoir > 0
+              ? `${summary.arevoir} fiche${summary.arevoir > 1 ? 's' : ''} « à revoir » ${summary.arevoir > 1 ? 'restent' : 'reste'} en file : relancez-${summary.arevoir > 1 ? 'les' : 'la'} demain, à froid, avant d’en ajouter de nouvelles.`
+              : 'Aucune fiche « à revoir » après cette session. Demain, un nouveau paquet suffira à entretenir.'}
+          </p>
+        </section>
+        <div className='mt-6 flex flex-col gap-3 sm:flex-row'>
           <button
             type='button'
             onClick={() => {
               setOnlyArevoir(true);
             }}
-            className='rounded-xl bg-ij-warning/20 px-5 py-2.5 font-ij-sans text-sm font-semibold text-ij-warning ring-1 ring-ij-warning/35'
+            className='inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#111113] ring-1 ring-[#e6e6e1]'
           >
             Relancer les « À revoir »
           </button>
@@ -168,13 +176,13 @@ export function InfractionsFlashMode({ filtered }: Props) {
             onClick={() => {
               setOnlyArevoir(false);
             }}
-            className='rounded-xl border border-ij-border bg-ij-text/[0.06] px-5 py-2.5 font-ij-sans text-sm font-semibold text-ij-text'
+            className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] bg-white px-5 py-2.5 text-sm font-semibold text-[#111113]'
           >
             Recommencer tout
           </button>
           <Link
             href='/infractions?vue=tableau'
-            className='rounded-xl bg-ij-accent px-5 py-2.5 text-center font-ij-sans text-sm font-semibold text-ij-bg'
+            className='inline-flex min-h-11 items-center justify-center rounded-xl bg-[#1b4d3e] px-5 py-2.5 text-center text-sm font-semibold text-white'
           >
             Voir le tableau complet
           </Link>
@@ -185,7 +193,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
 
   if (!deck.length) {
     return (
-      <div className='mx-auto max-w-2xl px-4 py-12 text-center font-ij-sans text-ij-text-subtle'>
+      <div className='mx-auto max-w-2xl px-4 py-12 text-center font-ij-sans text-[#6b6b70]'>
         <p>Aucune infraction dans ce jeu avec les filtres choisis.</p>
         <button
           type='button'
@@ -193,7 +201,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
             setOnlyArevoir(false);
             rebuildDeck();
           }}
-          className='mt-4 font-ij-sans text-ij-accent underline'
+          className='mt-4 font-ij-sans text-[#1b4d3e] underline'
         >
           Réinitialiser les filtres
         </button>
@@ -203,38 +211,38 @@ export function InfractionsFlashMode({ filtered }: Props) {
 
   return (
     <div className='mx-auto flex max-w-4xl flex-col gap-6 px-4 pb-16 lg:flex-row'>
-      <aside className='hidden w-full shrink-0 space-y-4 rounded-xl border border-ij-border/80 bg-ij-text/[0.03] p-4 lg:block lg:w-56'>
-        <p className='font-ij-sans text-xs font-bold uppercase tracking-wider text-ij-text-subtle'>Filtres</p>
+      <aside className='hidden w-full shrink-0 space-y-4 rounded-xl border border-[#e6e6e1]/80 bg-[#111113]/[0.03] p-4 lg:block lg:w-56'>
+        <p className='font-ij-sans text-xs font-bold uppercase tracking-wider text-[#6b6b70]'>Filtres</p>
         <div className='space-y-2'>
-          <p className='font-ij-sans text-xs text-ij-text-subtle'>Thème</p>
+          <p className='font-ij-sans text-xs text-[#6b6b70]'>Thème</p>
           {(['all', 'F01', 'F02'] as const).map((f) => (
-            <label key={f} className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-ij-text'>
+            <label key={f} className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-[#111113]'>
               <input
                 type='radio'
                 name='flash-fasc'
                 checked={fasc === f}
                 onChange={() => setFasc(f)}
-                className='rounded border-ij-border bg-ij-text/10 text-ij-accent'
+                className='rounded border-[#e6e6e1] bg-[#111113]/10 text-[#1b4d3e]'
               />
               {f === 'all' ? 'Tous' : f === 'F01' ? 'Personnes' : 'Biens'}
             </label>
           ))}
         </div>
-        <label className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-ij-text'>
+        <label className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-[#111113]'>
           <input
             type='checkbox'
             checked={onlyArevoir}
             onChange={(e) => setOnlyArevoir(e.target.checked)}
-            className='rounded border-ij-border bg-ij-text/10 text-ij-accent'
+            className='rounded border-[#e6e6e1] bg-[#111113]/10 text-[#1b4d3e]'
           />
           Mode révision ciblée (À revoir)
         </label>
-        <label className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-ij-text'>
+        <label className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-[#111113]'>
           <input
             type='checkbox'
             checked={shuffle}
             onChange={(e) => setShuffle(e.target.checked)}
-            className='rounded border-ij-border bg-ij-text/10 text-ij-accent'
+            className='rounded border-[#e6e6e1] bg-[#111113]/10 text-[#1b4d3e]'
           />
           Ordre aléatoire
         </label>
@@ -245,7 +253,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
           <button
             type='button'
             onClick={() => setFiltersOpen(true)}
-            className='inline-flex items-center gap-2 rounded-xl border border-ij-border bg-ij-text/[0.05] px-3 py-2 font-ij-sans text-sm text-ij-text'
+            className='inline-flex items-center gap-2 rounded-xl border border-[#e6e6e1] bg-[#111113]/[0.05] px-3 py-2 font-ij-sans text-sm text-[#111113]'
             aria-expanded={filtersOpen}
           >
             <Filter className='h-4 w-4' />
@@ -254,15 +262,15 @@ export function InfractionsFlashMode({ filtered }: Props) {
         </div>
 
         {filtersOpen ? (
-          <div className='fixed inset-0 z-[1210] flex flex-col bg-ij-bg/95 p-4 lg:hidden'>
+          <div className='fixed inset-0 z-[1210] flex flex-col bg-[#f7f7f5]/95 p-4 lg:hidden'>
             <div className='mb-4 flex justify-end'>
               <button type='button' aria-label='Fermer les filtres' onClick={() => setFiltersOpen(false)}>
-                <X className='h-6 w-6 text-ij-text' />
+                <X className='h-6 w-6 text-[#111113]' />
               </button>
             </div>
             <div className='space-y-4'>
               {(['all', 'F01', 'F02'] as const).map((f) => (
-                <label key={f} className='flex items-center gap-2 font-ij-sans text-ij-text'>
+                <label key={f} className='flex items-center gap-2 font-ij-sans text-[#111113]'>
                   <input
                     type='radio'
                     name='flash-fasc-m'
@@ -272,18 +280,18 @@ export function InfractionsFlashMode({ filtered }: Props) {
                   {f === 'all' ? 'Tous' : f === 'F01' ? 'Personnes' : 'Biens'}
                 </label>
               ))}
-              <label className='flex items-center gap-2 font-ij-sans text-ij-text'>
+              <label className='flex items-center gap-2 font-ij-sans text-[#111113]'>
                 <input type='checkbox' checked={onlyArevoir} onChange={(e) => setOnlyArevoir(e.target.checked)} />
                 À revoir uniquement
               </label>
-              <label className='flex items-center gap-2 font-ij-sans text-ij-text'>
+              <label className='flex items-center gap-2 font-ij-sans text-[#111113]'>
                 <input type='checkbox' checked={shuffle} onChange={(e) => setShuffle(e.target.checked)} />
                 Aléatoire
               </label>
               <button
                 type='button'
                 onClick={() => setFiltersOpen(false)}
-                className='w-full rounded-xl bg-ij-accent py-3 font-ij-sans font-semibold text-ij-bg'
+                className='w-full rounded-xl bg-[#1b4d3e] py-3 font-ij-sans font-semibold text-[#f7f7f5]'
               >
                 Appliquer
               </button>
@@ -292,12 +300,12 @@ export function InfractionsFlashMode({ filtered }: Props) {
         ) : null}
 
         <div className='mb-4 text-center'>
-          <p className='font-ij-sans text-sm text-ij-text-subtle'>
+          <p className='font-ij-sans text-sm text-[#6b6b70]'>
             {index + 1} / {total} infractions
           </p>
-          <div className='mt-2 h-2 overflow-hidden rounded-full bg-ij-text/[0.08]'>
+          <div className='mt-2 h-2 overflow-hidden rounded-full bg-[#111113]/[0.08]'>
             <motion.div
-              className='h-full rounded-full bg-ij-accent'
+              className='h-full rounded-full bg-[#1b4d3e]'
               initial={false}
               animate={{ width: `${Math.min(100, progress * 100)}%` }}
               transition={{ duration: 0.35 }}
@@ -323,52 +331,52 @@ export function InfractionsFlashMode({ filtered }: Props) {
             aria-label={flipped ? 'Masquer le détail' : 'Afficher le détail'}
           >
             <div
-              className='absolute inset-0 flex flex-col justify-between rounded-2xl border border-ij-border/80 bg-gradient-to-br from-ij-surface via-ij-surface-2 to-ij-bg p-5 shadow-ij-elevated backface-hidden sm:p-7'
+              className='absolute inset-0 flex flex-col justify-between rounded-2xl border border-[#e6e6e1]/80 bg-white p-5 shadow-ij-elevated backface-hidden sm:p-7'
               style={{ backfaceVisibility: 'hidden' }}
             >
               {current ? (
                 <>
                   <div>
                     <div className='flex flex-wrap gap-2'>
-                      <span className='rounded-lg border border-ij-border bg-ij-text/[0.06] px-2 py-0.5 font-ij-sans text-[10px] font-bold uppercase tracking-wide text-ij-text-subtle'>
+                      <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.06] px-2 py-0.5 font-ij-sans text-[10px] font-bold uppercase tracking-wide text-[#6b6b70]'>
                         {current.fascicule === 'F01' ? 'Personnes' : 'Biens'}
                       </span>
-                      <span className='rounded-lg border border-ij-accent/35 bg-ij-accent/15 px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-ij-accent'>
+                      <span className='rounded-lg border border-[#1b4d3e]/35 bg-[#e8efe9] px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-[#1b4d3e]'>
                         {current.groupTitle}
                       </span>
                     </div>
-                    <h3 className='mt-4 font-ij-display text-xl font-bold leading-snug text-ij-text sm:text-2xl'>
+                    <h3 className='mt-4 font-ij-display text-xl font-bold leading-snug text-[#111113] sm:text-2xl'>
                       <FlashcardRichText text={current.infraction} inline />
                     </h3>
-                    <p className='mt-3 inline-flex w-fit items-center gap-2 rounded-xl border border-ij-accent/25 bg-ij-accent-soft px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono),ui-monospace,monospace] text-xs text-ij-accent'>
+                    <p className='mt-3 inline-flex w-fit items-center gap-2 rounded-xl border border-[#1b4d3e]/25 bg-[#e8efe9] px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono),ui-monospace,monospace] text-xs text-[#1b4d3e]'>
                       {current.legal}
                     </p>
                   </div>
-                  <p className='pt-4 text-center font-ij-sans text-[11px] text-ij-text-subtle'>Toucher ou Espace · révéler la fiche</p>
+                  <p className='pt-4 text-center font-ij-sans text-[11px] text-[#6b6b70]'>Toucher ou Espace · révéler la fiche</p>
                 </>
               ) : null}
             </div>
             <div
-              className='absolute inset-0 flex flex-col rounded-2xl border border-ij-border/80 bg-gradient-to-br from-ij-surface via-ij-surface-2 to-ij-bg p-3 shadow-ij-elevated sm:p-4'
+              className='absolute inset-0 flex flex-col rounded-2xl border border-[#e6e6e1]/80 bg-white p-3 shadow-ij-elevated sm:p-4'
               style={{
                 backfaceVisibility: 'hidden',
                 transform: 'rotateY(180deg)',
               }}
             >
               {current ? (
-                <div className='flex h-full min-h-0 flex-col font-ij-sans text-ij-text'>
+                <div className='flex h-full min-h-0 flex-col font-ij-sans text-[#111113]'>
                   <div className='grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-success/20 bg-ij-success/25 p-2.5 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-success/95'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1a7f4b]/20 bg-white p-2.5 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#1a7f4b]'>
                         <Layers className='h-3 w-3 shrink-0' aria-hidden />
                         Matériel
                       </p>
-                      <p className='mt-1.5 line-clamp-4 text-[11px] leading-snug text-ij-text-muted sm:line-clamp-5'>
+                      <p className='mt-1.5 line-clamp-4 text-[11px] leading-snug text-[#5f5f64] sm:line-clamp-5'>
                         {condenseMaterielKeys(current.materiel)}
                       </p>
                     </div>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-accent/20 bg-ij-accent-soft p-2.5 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-accent/95'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1b4d3e]/20 bg-[#e8efe9] p-2.5 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#1b4d3e]/95'>
                         <Gavel className='h-3 w-3 shrink-0' aria-hidden />
                         Peine
                       </p>
@@ -381,8 +389,8 @@ export function InfractionsFlashMode({ filtered }: Props) {
                         {derivePeineFromLegal(current.legal).label}
                       </p>
                     </div>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-accent/25 bg-ij-accent-soft p-2.5 sm:col-span-2 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-accent/95'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1b4d3e]/25 bg-[#e8efe9] p-2.5 sm:col-span-2 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#1b4d3e]/95'>
                         <BookMarked className='h-3 w-3 shrink-0' aria-hidden />
                         Moral (programme)
                       </p>
@@ -390,19 +398,19 @@ export function InfractionsFlashMode({ filtered }: Props) {
                         <RecapBulletCell text={current.moral} density='micro' />
                       </div>
                     </div>
-                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-ij-warning/20 bg-ij-warning/20 p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
-                      <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-warning/95'>
+                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-[#9a6b12]/20 bg-white p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
+                      <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#9a6b12]'>
                         <Lightbulb className='h-3 w-3' aria-hidden />
                         Repère
                       </p>
-                      <p className='mt-1 line-clamp-3 text-[10px] leading-snug text-ij-warning/90 sm:mt-0'>
+                      <p className='mt-1 line-clamp-3 text-[10px] leading-snug text-[#9a6b12] sm:mt-0'>
                         {current.noteExamen
                           ? current.noteExamen
                           : `${stripMdBold(current.legal).slice(0, 140)}${stripMdBold(current.legal).length > 140 ? '…' : ''}`}
                       </p>
                     </div>
                   </div>
-                  <p className='mt-2 shrink-0 text-center text-[10px] text-ij-text-subtle'>Toucher · retourner la carte</p>
+                  <p className='mt-2 shrink-0 text-center text-[10px] text-[#6b6b70]'>Toucher · retourner la carte</p>
                 </div>
               ) : null}
             </div>
@@ -415,7 +423,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               initial={MOTION_INITIAL_FOR_SEO}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className='mt-4 text-center font-ij-sans text-xs text-ij-text-subtle'
+              className='mt-4 text-center font-ij-sans text-xs text-[#6b6b70]'
             >
               Espace / Entrée · retourner · ← → ou H L · naviguer · 1 « Su » · 2 « À revoir »
             </motion.p>
@@ -431,7 +439,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
             }}
             disabled={index <= 0}
             aria-label='Infraction précédente'
-            className='inline-flex items-center gap-1 rounded-xl border border-ij-border px-4 py-2.5 font-ij-sans text-sm font-semibold text-ij-text disabled:opacity-35'
+            className='inline-flex items-center gap-1 rounded-xl border border-[#e6e6e1] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#111113] disabled:opacity-35'
           >
             <ChevronLeft className='h-4 w-4' />
             Précédent
@@ -443,7 +451,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               markSu();
             }}
             aria-label='Marquer comme sue'
-            className='inline-flex items-center gap-1 rounded-xl bg-ij-success px-4 py-2.5 font-ij-sans text-sm font-semibold text-ij-bg hover:bg-ij-success'
+            className='inline-flex items-center gap-1 rounded-xl bg-[#1a7f4b] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#f7f7f5] hover:bg-[#1a7f4b]'
           >
             <Check className='h-4 w-4' />
             Su
@@ -455,7 +463,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               markArevoir();
             }}
             aria-label='Marquer à revoir'
-            className='inline-flex items-center gap-1 rounded-xl bg-ij-warning/90 px-4 py-2.5 font-ij-sans text-sm font-semibold text-ij-bg hover:bg-ij-warning'
+            className='inline-flex items-center gap-1 min-h-11 rounded-xl bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95'
           >
             À revoir
           </button>
@@ -466,7 +474,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               goNext();
             }}
             aria-label='Infraction suivante'
-            className='inline-flex items-center gap-1 rounded-xl border border-ij-border px-4 py-2.5 font-ij-sans text-sm font-semibold text-ij-text'
+            className='inline-flex items-center gap-1 rounded-xl border border-[#e6e6e1] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#111113]'
           >
             Suivant
             <ChevronRight className='h-4 w-4' />

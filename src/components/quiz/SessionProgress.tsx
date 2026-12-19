@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, Heart } from 'lucide-react';
+import { ArrowLeft, Flame, Heart, Zap } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,6 +21,7 @@ export interface SessionProgressProps {
   lives: number;
   xpGained: number;
   streak: number;
+  answerStreak?: number;
   onQuit: () => void;
 }
 
@@ -37,6 +38,7 @@ export function SessionProgress({
   lives,
   xpGained,
   streak,
+  answerStreak = 0,
   onQuit,
 }: SessionProgressProps) {
   const reduceMotion = useReducedMotion();
@@ -77,8 +79,8 @@ export function SessionProgress({
         transition={headerTransition}
         className={cn(
           'sticky top-0 z-50 flex h-12 w-full shrink-0 items-center gap-2 border-b px-2 md:gap-3 md:px-4',
-          'border-[var(--ds-border)] bg-[color-mix(in_srgb,var(--ds-bg-primary)_88%,transparent)] backdrop-blur-md',
-          'supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--ds-bg-primary)_78%,transparent)]',
+          'border-[#e6e6e1] bg-[color-mix(in_srgb,#f7f7f5_88%,transparent)] backdrop-blur-md',
+          'supports-[backdrop-filter]:bg-[color-mix(in_srgb,#f7f7f5_78%,transparent)]',
           ' ',
           '',
         )}
@@ -86,7 +88,7 @@ export function SessionProgress({
         <button
           type="button"
           onClick={() => setQuitOpen(true)}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--ds-text-muted)] transition hover:bg-[var(--ds-bg-elevated)] hover:text-[var(--ds-text-primary)] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[var(--ds-accent)]"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[#1b4d3e]"
           aria-label="Quitter la session"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden />
@@ -94,7 +96,7 @@ export function SessionProgress({
 
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-1">
           <div
-            className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--ds-bg-elevated)] ring-1 ring-[var(--ds-border)] "
+            className="h-1.5 w-full overflow-hidden rounded-full bg-[#f1f1ee] ring-1 ring-[#e6e6e1] "
             role="progressbar"
             aria-valuenow={Math.round(progressPct)}
             aria-valuemin={0}
@@ -102,13 +104,13 @@ export function SessionProgress({
             aria-label={`Progression ${current} sur ${total}`}
           >
             <motion.div
-              className="h-full rounded-full bg-[var(--ds-accent)]"
+              className="h-full rounded-full bg-[#1b4d3e]"
               initial={false}
               animate={{ width: `${progressPct}%` }}
               transition={barTransition}
             />
           </div>
-          <p className="text-center text-[10px] font-medium tabular-nums text-[var(--ds-text-muted)] md:text-xs">
+          <p className="text-center text-[10px] font-medium tabular-nums text-[#5f5f64] md:text-xs">
             {current}/{total}
           </p>
         </div>
@@ -161,8 +163,8 @@ export function SessionProgress({
                     className={cn(
                       'h-4 w-4 md:h-[18px] md:w-[18px]',
                       full
-                        ? 'fill-ij-danger text-ij-danger'
-                        : 'fill-none text-[var(--ds-text-muted)] opacity-80',
+                        ? 'fill-[#1b4d3e] text-[#1b4d3e]'
+                        : 'fill-none text-[#5f5f64] opacity-80',
                     )}
                     strokeWidth={full ? 0 : 1.75}
                     aria-hidden
@@ -172,31 +174,36 @@ export function SessionProgress({
             })}
           </div>
 
-          <span className="font-mono text-[11px] font-semibold tabular-nums text-ij-warning  md:text-xs">
-            ⚡{xpGained} XP
+          <span className="inline-flex items-center gap-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs" aria-label={`${xpGained} points de session, non cumulés`}>
+            <Zap className="h-3.5 w-3.5" aria-hidden />{xpGained} pts
           </span>
+          {answerStreak >= 5 ? (
+            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#1a7f4b] md:text-xs" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
+              <Flame className="h-3.5 w-3.5" aria-hidden />{answerStreak} d’affilée
+            </span>
+          ) : null}
 
           {streak > 0 ? (
             <span
-              className="text-[11px] font-semibold tabular-nums text-ij-warning  md:text-xs"
+              className="text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs"
               aria-label={`Série : ${streak}`}
             >
-              🔥{streak}
+              <Flame className="inline h-3.5 w-3.5" aria-hidden />{streak}
             </span>
           ) : null}
         </motion.div>
       </motion.header>
 
       <Dialog open={quitOpen} onOpenChange={setQuitOpen}>
-        <DialogContent className="border-[var(--ds-border)] bg-[var(--ds-bg-primary)] text-[var(--ds-text-primary)] sm:max-w-md [&>button]:hidden">
+        <DialogContent className="border-[#e6e6e1] bg-white text-[#111113] sm:max-w-md [&>button]:hidden">
           <DialogHeader>
             <DialogTitle>Quitter la session ?</DialogTitle>
-            <DialogDescription className="text-[var(--ds-text-muted)]">
-              Ta progression de cette session sera perdue.
+            <DialogDescription className="text-[#5f5f64]">
+              Votre progression de cette session sera perdue.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-end">
-            <Button type="button" variant="outline" className="border-ij-danger/50 text-ij-danger hover:bg-ij-danger/10 " onClick={handleQuitConfirm}>
+            <Button type="button" variant="outline" className="border-[#c0392b]/50 text-[#c0392b] hover:bg-white " onClick={handleQuitConfirm}>
               Quitter
             </Button>
             <Button type="button" onClick={() => setQuitOpen(false)}>

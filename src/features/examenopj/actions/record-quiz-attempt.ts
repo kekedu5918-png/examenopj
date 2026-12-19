@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 
 import { quizAttemptToLessonClientKey } from '@/data/learning-path-quiz-bridge';
 import { updateStreakAfterSession } from '@/features/gamification/actions/update-streak';
+import { recordQuizHabit } from '@/features/habit/record-habit';
 import { completeLesson, getLessonIdByClientKey, UNLOCK_MIN_SCORE_PCT } from '@/lib/learningPath';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { Database } from '@/libs/supabase/types';
@@ -43,9 +44,11 @@ export async function recordQuizAttempt(input: RecordQuizAttemptInput): Promise<
     percent: Math.round(input.percent * 100) / 100,
   };
 
-  const { error } = await (supabase as unknown as SupabaseClient<Database>)
+  const { data: inserted, error } = await (supabase as unknown as SupabaseClient<Database>)
     .from('quiz_attempts')
-    .insert(row);
+    .insert(row)
+    .select('id')
+    .single();
 
   if (error) {
     console.error('[recordQuizAttempt]', error);
@@ -66,6 +69,15 @@ export async function recordQuizAttempt(input: RecordQuizAttemptInput): Promise<
       }
     }
   }
+
+  // Socle honnête DA H : journal + XP idempotent serveur (tolérant avant migration)
+  await recordQuizHabit({
+    userId: user.id,
+    sessionId: String((inserted as { id?: unknown } | null)?.id ?? `${user.id}-${Date.now()}`),
+    score: input.score,
+    total: input.total,
+    percent: input.percent,
+  });
 
   // Mise à jour du streak et badges (fire-and-forget, sans bloquer)
   updateStreakAfterSession(input.total).catch((e) =>

@@ -23,8 +23,8 @@ export function InfractionDetailBubble({ item, open, onOpenChange }: Props) {
       <DialogContent
         className={cn(
           'left-[50%] top-[50%] max-h-[min(92vh,880px)] w-[min(100vw-1rem,720px)] translate-x-[-50%] translate-y-[-50%]',
-          'overflow-y-auto rounded-[1.75rem] border border-ij-accent/25 bg-gradient-to-b from-ij-surface via-ij-surface-2 to-ij-bg',
-          'p-0 shadow-[0_0_0_1px_rgba(18,26,43,0.10),0_32px_90px_-24px_rgba(18,26,43,0.10),0_0_60px_-18px_rgba(18,26,43,0.10)]',
+          'overflow-y-auto rounded-[1.75rem] border border-[#1b4d3e]/25 bg-white',
+          'p-0 shadow-ij-card',
           'sm:max-w-3xl',
         )}
       >

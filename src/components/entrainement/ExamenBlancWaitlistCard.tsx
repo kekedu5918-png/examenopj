@@ -38,9 +38,9 @@ export function ExamenBlancWaitlistCard() {
   }
 
   return (
-    <div className='rounded-[12px] border border-dashed border-ij-border bg-ij-surface p-6 md:p-8'>
-      <h2 className='font-display text-xl font-bold text-ij-text md:text-2xl'>Examen blanc — Mode chronométré</h2>
-      <p className='mt-2 text-sm leading-relaxed text-ij-text-muted md:text-base'>
+    <div className='rounded-[12px] border border-dashed border-[#e6e6e1] bg-[#ffffff] p-6 md:p-8'>
+      <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>Examen blanc — Mode chronométré</h2>
+      <p className='mt-2 text-sm leading-relaxed text-[#5f5f64] md:text-base'>
         3 heures en conditions réelles. Soyez notifié à l&apos;ouverture.
       </p>
       <form onSubmit={onSubmit} className='mt-6 flex flex-col gap-3 sm:flex-row sm:items-stretch'>
@@ -56,25 +56,25 @@ export function ExamenBlancWaitlistCard() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder='votre@email.fr'
-          className='min-h-11 flex-1 rounded-lg border border-ij-border bg-ij-bg px-4 py-2.5 text-sm text-ij-text placeholder:text-ij-text-muted/70 focus:border-ij-accent/40 focus:outline-none focus:ring-2 focus:ring-ij-accent/25'
+          className='min-h-11 flex-1 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-2.5 text-sm text-[#111113] placeholder:text-[#5f5f64]/70 focus:border-[#1b4d3e]/40 focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]/25'
         />
         <button
           type='submit'
           disabled={status === 'loading'}
-          className='rounded-lg bg-ij-accent px-6 py-2.5 text-sm font-semibold text-ij-bg transition hover:bg-ij-accent disabled:opacity-60'
+          className='rounded-lg bg-[#1b4d3e] px-6 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:bg-[#1b4d3e] disabled:opacity-60'
         >
           {status === 'loading' ? 'Envoi…' : 'Me prévenir'}
         </button>
       </form>
       {message ? (
         <p
-          className={`mt-3 text-sm ${status === 'ok' ? 'text-ij-success' : 'text-ij-danger'}`}
+          className={`mt-3 text-sm ${status === 'ok' ? 'text-[#1a7f4b]' : 'text-[#c0392b]'}`}
           role={status === 'err' ? 'alert' : 'status'}
         >
           {message}
         </p>
       ) : null}
-      <p className='mt-4 text-xs text-ij-text-muted'>
+      <p className='mt-4 text-xs text-[#5f5f64]'>
         Liste d’intérêt pour les sessions blanches — pas de chiffre public affiché.
       </p>
     </div>

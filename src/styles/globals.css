@@ -15,10 +15,10 @@
 
 /*
  * ─────────────────────────────────────────────────────────────────────────────
- * Direction artistique v2 « Produit de données » (refonte 2026) — site light-only.
- * Fond clair neutre froid, cartes blanches à bordure fine, encre quasi noire,
- * un seul accent bleu vif et sobre, sans-serif compacte partout, modules
- * denses et alignés, badges de statut, chiffres tabulaires. Le scope `.dark` reprend EXACTEMENT la même palette claire :
+ * Direction H (validée par Kevin) — site light-only.
+ * Fond #f7f7f5, surface blanche, encre #111113, muted #6b6b70, filet #e6e6e1,
+ * un seul accent discret vert bouteille #1b4d3e (soft #e8efe9), aucun fond
+ * coloré ni bleu. Serif Georgia pour titres et questions, sans pour l'interface. Le scope `.dark` reprend EXACTEMENT la même palette claire :
  * même si une classe `dark` traîne sur <html>, le rendu reste clair.
  * Contrastes vérifiés par `src/styles/__tests__/ij-tokens.test.ts` (AA ≥ 4.5
  * texte, ≥ 3 UI) sur les deux scopes.
@@ -27,185 +27,185 @@
 @layer base {
   :root {
     /* Palette de référence (hex legacy, alignée sur les tokens --ij-*) */
-    --navy-900: #0b1220;
-    --navy-800: #131c2e;
-    --navy-700: #1e2a42;
-    --blue-500: #1d4ed8;
-    --blue-400: #2563eb;
-    --blue-600: #1e40af;
-    --gold-500: #1d4ed8;
-    --gold-400: #2563eb;
-    --slate-50: #f6f7f9;
-    --slate-100: #eef1f6;
-    --slate-200: #dde3ec;
-    --slate-400: #5b6b82;
-    --slate-600: #475569;
-    --slate-900: #0b1220;
-    --green-500: #15803d;
-    --red-500: #1d4ed8;
-    --amber-500: #b45309;
-    --card-bg: #fdfdfe;
-    --card-border: #dde3ec;
-    --card-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 2px 8px rgba(11, 18, 32, 0.05);
-    --card-shadow-hover: 0 2px 4px rgba(11, 18, 32, 0.06), 0 8px 24px rgba(11, 18, 32, 0.08);
+    --navy-900: #111113;
+    --navy-800: #1c1c1f;
+    --navy-700: #2b2b2e;
+    --blue-500: #1b4d3e;
+    --blue-400: #27614e;
+    --blue-600: #143c30;
+    --gold-500: #1b4d3e;
+    --gold-400: #27614e;
+    --slate-50: #f7f7f5;
+    --slate-100: #f0f0ec;
+    --slate-200: #e6e6e1;
+    --slate-400: #5f5f64;
+    --slate-600: #6b6b70;
+    --slate-900: #111113;
+    --green-500: #1b4d3e;
+    --red-500: #1b4d3e;
+    --amber-500: #92600a;
+    --card-bg: #fffffe;
+    --card-border: #e6e6e1;
+    --card-shadow: 0 1px 2px rgba(17, 17, 19, 0.05), 0 2px 8px rgba(17, 17, 19, 0.05);
+    --card-shadow-hover: 0 2px 4px rgba(17, 17, 19, 0.06), 0 8px 24px rgba(17, 17, 19, 0.08);
 
-    /* shadcn — fond neutre / encre / accent bleu */
-    --background: 220 23% 97%;
-    --foreground: 222 47% 9%;
+    /* shadcn — fond H / encre / accent vert bouteille */
+    --background: 60 9% 96%;
+    --foreground: 240 6% 7%;
 
-    --muted: 220 26% 94%;
-    --muted-foreground: 215 25% 35%;
+    --muted: 60 8% 93%;
+    --muted-foreground: 240 3% 42%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 9%;
+    --popover-foreground: 240 6% 7%;
 
-    --border: 216 27% 89%;
-    --input: 216 27% 89%;
+    --border: 60 10% 89%;
+    --input: 60 10% 89%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 9%;
+    --card-foreground: 240 6% 7%;
 
-    --primary: 222 47% 9%;
-    --primary-foreground: 220 23% 97%;
+    --primary: 240 6% 7%;
+    --primary-foreground: 60 9% 96%;
 
-    --secondary: 220 26% 94%;
-    --secondary-foreground: 222 47% 9%;
+    --secondary: 60 8% 93%;
+    --secondary-foreground: 240 6% 7%;
 
-    --accent: 221 83% 94%;
-    --accent-foreground: 222 47% 9%;
+    --accent: 140 18% 92%;
+    --accent-foreground: 240 6% 7%;
 
     --destructive: 0 70% 35%;
-    --destructive-foreground: 220 23% 97%;
+    --destructive-foreground: 60 9% 96%;
 
-    --ring: 224 76% 48%;
+    --ring: 160 48% 20%;
 
     --radius: 0.625rem;
   }
 
   /* Light-only : `.dark` = même palette claire que `:root`. */
   .dark {
-    --background: 220 23% 97%;
-    --foreground: 222 47% 9%;
+    --background: 60 9% 96%;
+    --foreground: 240 6% 7%;
 
-    --muted: 220 26% 94%;
-    --muted-foreground: 215 25% 35%;
+    --muted: 60 8% 93%;
+    --muted-foreground: 240 3% 42%;
 
-    --accent: 221 83% 94%;
-    --accent-foreground: 222 47% 9%;
+    --accent: 140 18% 92%;
+    --accent-foreground: 240 6% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 9%;
+    --popover-foreground: 240 6% 7%;
 
-    --border: 216 27% 89%;
-    --input: 216 27% 89%;
+    --border: 60 10% 89%;
+    --input: 60 10% 89%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 9%;
+    --card-foreground: 240 6% 7%;
 
-    --primary: 222 47% 9%;
-    --primary-foreground: 220 23% 97%;
+    --primary: 240 6% 7%;
+    --primary-foreground: 60 9% 96%;
 
-    --secondary: 220 26% 94%;
-    --secondary-foreground: 222 47% 9%;
+    --secondary: 60 8% 93%;
+    --secondary-foreground: 240 6% 7%;
 
     --destructive: 0 70% 35%;
-    --destructive-foreground: 220 23% 97%;
+    --destructive-foreground: 60 9% 96%;
 
-    --ring: 224 76% 48%;
+    --ring: 160 48% 20%;
 
     --radius: 0.625rem;
   }
 
   /*
-   * Tokens sémantiques legacy (--ds-*) — alignés sur la palette produit v2.
+   * Tokens sémantiques legacy (--ds-*) — alignés sur la palette H.
    * Usage actuel : bg-ds-bg-primary, text-ds-text-muted, border-ds-border.
    */
   :root {
-    --ds-bg-primary: #f6f7f9;
-    --ds-bg-secondary: #fdfdfe;
-    --ds-bg-elevated: #eef1f6;
-    --ds-border: #dde3ec;
-    --ds-text-primary: #0b1220;
-    --ds-text-muted: #475569;
-    --ds-accent: #1d4ed8;
-    --ds-success: #15803d;
-    --ds-warning: #b45309;
+    --ds-bg-primary: #f7f7f5;
+    --ds-bg-secondary: #fffffe;
+    --ds-bg-elevated: #f0f0ec;
+    --ds-border: #e6e6e1;
+    --ds-text-primary: #111113;
+    --ds-text-muted: #6b6b70;
+    --ds-accent: #1b4d3e;
+    --ds-success: #1b4d3e;
+    --ds-warning: #92600a;
     --ex-canvas: var(--ds-bg-primary);
   }
   .dark {
-    --ds-bg-primary: #f6f7f9;
-    --ds-bg-secondary: #fdfdfe;
-    --ds-bg-elevated: #eef1f6;
-    --ds-border: #dde3ec;
-    --ds-text-primary: #0b1220;
-    --ds-text-muted: #475569;
-    --ds-accent: #1d4ed8;
-    --ds-success: #15803d;
-    --ds-warning: #b45309;
+    --ds-bg-primary: #f7f7f5;
+    --ds-bg-secondary: #fffffe;
+    --ds-bg-elevated: #f0f0ec;
+    --ds-border: #e6e6e1;
+    --ds-text-primary: #111113;
+    --ds-text-muted: #6b6b70;
+    --ds-accent: #1b4d3e;
+    --ds-success: #1b4d3e;
+    --ds-warning: #92600a;
     --ex-canvas: var(--ds-bg-primary);
   }
 
   /*
    * Tokens --ij-* — triplets R G B (espaces) pour l'opacité Tailwind :
    * rgb(var(--ij-*) / <alpha-value>).
-   *   bg #F6F7F9 · surface #FDFDFE · surface-2 #EEF1F6
- *   border #DDE3EC · border-strong #8A99B0
- *   text/primary #0B1220 · text-muted #475569 · text-subtle #5B6B82
- *   accent #1D4ED8 · accent-soft #DBEAFE
- *   success #15803D · warning #B45309 · danger #991B1B · info #1D4ED8
+   *   bg #F7F7F5 · surface #FFFFFE · surface-2 #F0F0EC
+ *   border #E6E6E1 · border-strong #8A99B0
+ *   text/primary #111113 · text-muted #6b6b70 · text-subtle #5F5F64
+ *   accent #1B4D3E · accent-soft #DBEAFE
+ *   success #1B4D3E · warning #92600A · danger #991B1B · info #1B4D3E
  * `.dark` reprend la même palette claire.
    */
   :root {
-    --ij-bg: 246 247 249;
-    --ij-surface: 253 254 255;
-    --ij-surface-2: 238 241 246;
-    --ij-border: 221 227 236;
-    --ij-border-strong: 138 153 176;
-    --ij-text: 11 18 32;
-    --ij-text-muted: 71 85 105;
-    --ij-text-subtle: 91 107 130;
-    --ij-primary: 11 18 32;
-    --ij-accent: 29 78 216;
-    --ij-accent-soft: 219 234 254;
-    --ij-success: 21 128 61;
-    --ij-warning: 180 83 9;
+    --ij-bg: 247 247 245;
+    --ij-surface: 255 255 254;
+    --ij-surface-2: 240 240 236;
+    --ij-border: 230 230 225;
+    --ij-border-strong: 184 184 176;
+    --ij-text: 17 17 19;
+    --ij-text-muted: 107 107 112;
+    --ij-text-subtle: 95 95 100;
+    --ij-primary: 17 17 19;
+    --ij-accent: 27 77 62;
+    --ij-accent-soft: 232 239 233;
+    --ij-success: 27 77 62;
+    --ij-warning: 146 96 10;
     --ij-danger: 153 27 27;
-    --ij-info: 29 78 216;
-    --ij-memo: 254 243 199;
+    --ij-info: 27 77 62;
+    --ij-memo: 232 239 233;
     /* Compat anciennes surfaces « glass/glow » : teintes encre/accent très
        diluées via les opacités /5–/25 des utilitaires existants. */
-    --ij-glass-bg: 11 18 32;
-    --ij-glass-border: 11 18 32;
-    --ij-glow-accent: 29 78 216;
-    --ij-glow-cyan: 238 241 246;
-    --ij-aurora-1: 219 234 254;
-    --ij-aurora-2: 238 241 246;
-    --ij-focus-ring: rgba(29, 78, 216, 0.45);
+    --ij-glass-bg: 17 17 19;
+    --ij-glass-border: 17 17 19;
+    --ij-glow-accent: 27 77 62;
+    --ij-glow-cyan: 240 240 236;
+    --ij-aurora-1: 232 239 233;
+    --ij-aurora-2: 240 240 236;
+    --ij-focus-ring: rgba(27, 77, 62, 0.45);
   }
   .dark {
-    --ij-bg: 246 247 249;
-    --ij-surface: 253 254 255;
-    --ij-surface-2: 238 241 246;
-    --ij-border: 221 227 236;
-    --ij-border-strong: 138 153 176;
-    --ij-text: 11 18 32;
-    --ij-text-muted: 71 85 105;
-    --ij-text-subtle: 91 107 130;
-    --ij-primary: 11 18 32;
-    --ij-accent: 29 78 216;
-    --ij-accent-soft: 219 234 254;
-    --ij-success: 21 128 61;
-    --ij-warning: 180 83 9;
+    --ij-bg: 247 247 245;
+    --ij-surface: 255 255 254;
+    --ij-surface-2: 240 240 236;
+    --ij-border: 230 230 225;
+    --ij-border-strong: 184 184 176;
+    --ij-text: 17 17 19;
+    --ij-text-muted: 107 107 112;
+    --ij-text-subtle: 95 95 100;
+    --ij-primary: 17 17 19;
+    --ij-accent: 27 77 62;
+    --ij-accent-soft: 232 239 233;
+    --ij-success: 27 77 62;
+    --ij-warning: 146 96 10;
     --ij-danger: 153 27 27;
-    --ij-info: 29 78 216;
-    --ij-memo: 254 243 199;
-    --ij-glass-bg: 11 18 32;
-    --ij-glass-border: 11 18 32;
-    --ij-glow-accent: 29 78 216;
-    --ij-glow-cyan: 238 241 246;
-    --ij-aurora-1: 219 234 254;
-    --ij-aurora-2: 238 241 246;
-    --ij-focus-ring: rgba(29, 78, 216, 0.45);
+    --ij-info: 27 77 62;
+    --ij-memo: 232 239 233;
+    --ij-glass-bg: 17 17 19;
+    --ij-glass-border: 17 17 19;
+    --ij-glow-accent: 27 77 62;
+    --ij-glow-cyan: 240 240 236;
+    --ij-aurora-1: 232 239 233;
+    --ij-aurora-2: 240 240 236;
+    --ij-focus-ring: rgba(27, 77, 62, 0.45);
   }
 
   ::selection {
@@ -238,14 +238,23 @@
   body {
     @apply h-full;
   }
-  /* Hiérarchie produit : sans-serif compacte partout, graisse marquée. */
+  /* H : serif Georgia pour les titres, sans pour l'interface. */
   h1,
   h2 {
-    @apply font-ij-sans font-bold tracking-tight text-ij-text;
+    @apply font-ij-serif font-bold tracking-tight text-ij-text;
   }
   h3 {
     @apply font-ij-sans font-semibold tracking-tight text-ij-text;
   }
+  /* Structure H : sidebar desktop (15rem) + barre d'état, barre flottante mobile.
+     Le chrome est fixe (SiteHeaderClient) ; le corps réserve l'espace. */
+  @media (min-width: 1024px) {
+    body { padding-left: 15rem; padding-top: 3.5rem; }
+  }
+  @media (max-width: 1023.98px) {
+    body { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+  }
+  body[data-session-focus='1'] { padding: 0 !important; }
 }
 
 @layer utilities {
@@ -265,6 +274,22 @@
 
   .will-change-transform {
     will-change: transform;
+  }
+
+  /* Entrée sobre GPU (transform/opacity uniquement) ; neutralisée en reduced-motion. */
+  @keyframes h-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .h-rise { animation: h-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .h-eyebrow {
+    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgb(var(--ij-accent));
+  }
+  .h-card {
+    border: 1px solid rgb(var(--ij-border)); border-radius: 16px;
+    background: rgb(var(--ij-surface));
+    box-shadow: 0 1px 2px rgba(17, 17, 19, 0.04);
   }
 
   /* Animation shimmer bouton CTA */
@@ -287,7 +312,7 @@
   /* Carte de parcours homepage — papier, filet fin, ombre douce */
   .home-start-card {
     border: 1px solid rgb(var(--ij-border));
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 1.75rem;
     background: rgb(var(--ij-surface));
     transition:
@@ -298,14 +323,14 @@
 
   .home-start-card:hover {
     border-color: rgb(var(--ij-border-strong));
-    box-shadow: 0 2px 4px rgba(11, 18, 32, 0.06), 0 8px 24px rgba(11, 18, 32, 0.08);
-    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(17, 17, 19, 0.05), 0 10px 28px rgba(17, 17, 19, 0.07);
+    transform: translateY(-1px);
   }
 
   /* Module produit de données : carte blanche, bordure fine, rayon modéré. */
   .module-card {
     border: 1px solid rgb(var(--ij-border));
-    border-radius: 12px;
+    border-radius: 16px;
     background: rgb(var(--ij-surface));
   }
   .module-head {
@@ -378,6 +403,7 @@
    * <body><div class="flex min-h-screen flex-col">…</div></body>),
    * donc on cible via data-attributes posés explicitement.
    */
+  [data-site-header],
   header[data-site-header],
   footer[data-site-footer],
   [data-print-hide],
@@ -389,6 +415,7 @@
 
   html,
   body {
+    padding: 0 !important;
     background: white !important;
     color: black !important;
   }
@@ -418,3 +445,8 @@
     margin-bottom: 2mm;
   }
 }
+
+/* Session focalisée (quiz/flashcards) : aucun chrome, question au premier écran. */
+body[data-session-focus='1'] [data-site-header],
+body[data-session-focus='1'] [data-site-footer],
+body[data-session-focus='1'] [data-floating-flashcards] { display: none !important; }

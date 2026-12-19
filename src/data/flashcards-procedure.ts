@@ -22,6 +22,7 @@ import {
  * autorités, sanctions. Sourcées des fiches du site (synthèse garde à vue
  * et audition libre, fondamentaux procédure) — rien d'inventé.
  * Recto : nom (question ou thème) + article. Verso : réponse dans `materiel`.
+ * Lot utilité quotidienne, 19 décembre 2026.
  */
 function proc(
   id: string,

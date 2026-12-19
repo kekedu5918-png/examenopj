@@ -49,7 +49,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                   <div
                     className={cn(
                       'h-0.5 flex-1 rounded-full',
-                      currentStep > index ? 'bg-ij-success' : 'bg-ij-border ',
+                      currentStep > index ? 'bg-[#1a7f4b]' : 'bg-[#e6e6e1] ',
                       isFuture && 'opacity-50',
                     )}
                     aria-hidden
@@ -60,10 +60,10 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
 
                 <div className='relative flex shrink-0 items-center justify-center px-0.5'>
                   {isPast ? (
-                    <CheckCircle className='size-5 text-ij-success' strokeWidth={2} aria-hidden />
+                    <CheckCircle className='size-5 text-[#1a7f4b]' strokeWidth={2} aria-hidden />
                   ) : isActive ? (
                     <motion.span
-                      className='block size-5 rounded-full bg-[var(--ds-accent,cyan-500)] shadow-sm ring-2 ring-[var(--ds-accent,cyan-500)]/35'
+                      className='block size-5 rounded-full bg-[#1b4d3e] shadow-sm ring-2 ring-[#1b4d3e]/35'
                       initial={false}
                       animate={reduceMotion ? { scale: 1.2 } : { scale: [1.2, 1.28, 1.2] }}
                       transition={
@@ -75,7 +75,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                     />
                   ) : (
                     <span
-                      className='block size-5 rounded-full border-2 border-ij-border-strong opacity-50 '
+                      className='block size-5 rounded-full border-2 border-[#c9c9c2] opacity-50 '
                       aria-hidden
                     />
                   )}
@@ -85,7 +85,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                   <div
                     className={cn(
                       'h-0.5 flex-1 rounded-full',
-                      currentStep > index + 1 ? 'bg-ij-success' : 'bg-ij-border ',
+                      currentStep > index + 1 ? 'bg-[#1a7f4b]' : 'bg-[#e6e6e1] ',
                       isFuture && 'opacity-50',
                     )}
                     aria-hidden
@@ -98,8 +98,8 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
               <span
                 className={cn(
                   'mt-1.5 max-w-[4.5rem] text-center text-[10px] font-medium leading-tight',
-                  isActive && 'text-[var(--ds-accent,cyan-600)] ',
-                  isPast && 'text-ij-success ',
+                  isActive && 'text-[#1b4d3e] ',
+                  isPast && 'text-[#1a7f4b] ',
                   isFuture && 'text-muted-foreground opacity-60',
                 )}
               >

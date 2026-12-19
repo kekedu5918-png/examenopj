@@ -41,7 +41,7 @@ const PRIVATE_ITEMS: readonly Item[] = [
   {
     href: '/dashboard/progression',
     label: 'Progression',
-    description: 'Streak, XP, statistiques',
+    description: 'Série, scores, statistiques',
     Icon: LineChart,
   },
   {
@@ -102,22 +102,22 @@ function NavLink({ item, pathname }: { item: Item; pathname: string }) {
       className={cn(
         'group flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
         active
-          ? 'bg-ij-accent-soft text-ij-accent'
-          : 'text-ds-text-muted hover:bg-ds-bg-elevated hover:text-ds-text-primary',
+          ? 'bg-[#e8efe9] text-[#1b4d3e]'
+          : 'text-[#5f5f64] hover:bg-[#f1f1ee] hover:text-[#111113]',
       )}
     >
       <Icon
         className={cn(
           'mt-0.5 h-4 w-4 shrink-0',
-          active ? 'text-ij-accent ' : 'text-ds-text-muted group-hover:text-ds-text-primary',
+          active ? 'text-[#1b4d3e] ' : 'text-[#5f5f64] group-hover:text-[#111113]',
         )}
       />
       <div className='min-w-0 flex-1'>
         <p className='font-medium leading-tight'>{item.label}</p>
-        <p className='mt-0.5 text-[11px] leading-tight text-ds-text-muted/80'>{item.description}</p>
+        <p className='mt-0.5 text-[11px] leading-tight text-[#5f5f64]/80'>{item.description}</p>
       </div>
       {item.external ? (
-        <span className='mt-1 text-[10px] uppercase tracking-wider text-ds-text-muted/70'>↗</span>
+        <span className='mt-1 text-[10px] uppercase tracking-wider text-[#5f5f64]/70'>↗</span>
       ) : null}
     </Link>
   );
@@ -139,13 +139,13 @@ export function DashboardSidebar({ className }: { className?: string }) {
       aria-label='Navigation espace membre'
     >
       <nav className='space-y-1'>
-        <p className='px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-ds-text-muted'>
+        <p className='px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#5f5f64]'>
           Mon espace
         </p>
         {PRIVATE_ITEMS.map((item) => (
           <NavLink key={item.href} item={item} pathname={pathname} />
         ))}
-        <p className='px-3 pb-2 pt-4 text-[11px] font-semibold uppercase tracking-wider text-ds-text-muted'>
+        <p className='px-3 pb-2 pt-4 text-[11px] font-semibold uppercase tracking-wider text-[#5f5f64]'>
           Accès rapide
         </p>
         {PUBLIC_ITEMS.map((item) => (

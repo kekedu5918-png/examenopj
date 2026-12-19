@@ -7,7 +7,7 @@ function parseItalicSegment(segment: string, keyBase: string): ReactNode {
   return parts.map((p, i) => {
     if (p.length >= 2 && p.startsWith('*') && p.endsWith('*')) {
       return (
-        <em key={`${keyBase}-i-${i}`} className='italic text-ij-accent'>
+        <em key={`${keyBase}-i-${i}`} className='italic text-[#1b4d3e]'>
           {p.slice(1, -1)}
         </em>
       );
@@ -21,7 +21,7 @@ function parseLine(line: string, lineIndex: number): ReactNode {
   return parts.map((p, i) => {
     if (p.length >= 4 && p.startsWith('**') && p.endsWith('**')) {
       return (
-        <strong key={`${lineIndex}-b-${i}`} className='font-bold text-ij-text'>
+        <strong key={`${lineIndex}-b-${i}`} className='font-bold text-[#111113]'>
           {p.slice(2, -2)}
         </strong>
       );
@@ -57,7 +57,7 @@ export function FlashcardRichText({
         line.trim() === '' ? (
           <br key={i} />
         ) : (
-          <p key={i} className='mb-1.5 text-base leading-relaxed text-ij-text last:mb-0'>
+          <p key={i} className='mb-1.5 text-base leading-relaxed text-[#111113] last:mb-0'>
             {parseLine(line, i)}
           </p>
         )

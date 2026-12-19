@@ -87,13 +87,13 @@ export const metadata: Metadata = {
   },
   other: {
     'mobile-web-app-capable': 'yes',
-    'msapplication-TileColor': '#F6F7F9',
+    'msapplication-TileColor': '#f7f7f5',
   },
 };
 
 export const viewport: Viewport = {
   /** Site light-only : fond neutre froid, aligné sur --ij-bg. */
-  themeColor: '#F6F7F9',
+  themeColor: '#f7f7f5',
   colorScheme: 'light',
 };
 

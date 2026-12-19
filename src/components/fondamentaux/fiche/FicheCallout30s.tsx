@@ -12,7 +12,7 @@ export function FicheCallout30s({ text }: FicheCallout30sProps) {
       role='note'
       className={cn(
         'mt-10 rounded-xl border border-ij-info/35',
-        'bg-gradient-to-br from-ij-info/15 via-ij-info/8 to-ij-surface/40',
+        'bg-ij-accent-soft',
         'px-5 py-4 text-sm text-ij-text',
       )}
       data-testid='fiche-callout-30s'

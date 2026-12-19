@@ -17,23 +17,23 @@ export function CartoucheValidee({ data, onEdit, flash, hideEdit }: Props) {
 
   return (
     <article
-      className={`relative overflow-hidden rounded-sm border border-ij-border bg-ij-surface font-serif text-ij-text shadow-sm transition-[box-shadow] duration-300 ${
-        flash ? 'ring-2 ring-ij-success ring-offset-2' : ''
-      } border-l-2 border-l-ij-success`}
+      className={`relative overflow-hidden rounded-sm border border-[#e6e6e1] bg-[#ffffff] font-serif text-[#111113] shadow-sm transition-[box-shadow] duration-300 ${
+        flash ? 'ring-2 ring-[#1a7f4b] ring-offset-2' : ''
+      } border-l-2 border-l-[#1a7f4b]`}
     >
       {onEdit ? (
         <button
           type='button'
           onClick={onEdit}
-          className='absolute right-2 top-2 rounded-md p-1.5 text-ij-text-muted transition hover:bg-ij-surface-2 hover:text-ij-text print:hidden'
+          className='absolute right-2 top-2 rounded-md p-1.5 text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] print:hidden'
           title='Modifier cette côte'
           aria-label='Modifier cette côte'
         >
           <Pencil className='size-4' />
         </button>
       ) : null}
-      <div className='grid grid-cols-1 border-b border-ij-border md:grid-cols-[130px_1fr] md:border-b-0 print:grid-cols-[130px_1fr] print:border-b-0'>
-        <div className='flex flex-col items-center justify-center gap-2 border-ij-border bg-ij-surface-2 px-3 py-4 md:border-r md:border-b-0 md:py-6 print:border-r print:border-ij-text print:bg-ij-surface print:px-2 print:py-3'>
+      <div className='grid grid-cols-1 border-b border-[#e6e6e1] md:grid-cols-[130px_1fr] md:border-b-0 print:grid-cols-[130px_1fr] print:border-b-0'>
+        <div className='flex flex-col items-center justify-center gap-2 border-[#e6e6e1] bg-[#f1f1ee] px-3 py-4 md:border-r md:border-b-0 md:py-6 print:border-r print:border-[#111113] print:bg-[#ffffff] print:px-2 print:py-3'>
           <span className='text-xl font-bold tabular-nums'>{coteLabel(data.id)}</span>
           <div className='flex w-full flex-col items-center gap-1 text-center text-sm'>
             <p>{data.date}</p>

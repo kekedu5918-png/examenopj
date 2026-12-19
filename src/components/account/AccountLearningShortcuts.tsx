@@ -18,8 +18,8 @@ const items = [
   },
   {
     href: '/dashboard/progression',
-    label: 'Progression & XP',
-    hint: 'Historique, XP et régularité',
+    label: 'Progression',
+    hint: 'Historique, scores et régularité',
     Icon: BookOpen,
   },
 ] as const;
@@ -33,23 +33,23 @@ export function AccountLearningShortcuts() {
           <Link
             href={href}
             className={cn(
-              'group flex h-full flex-col rounded-xl border border-ds-border bg-ds-bg-primary/70 p-4 transition-all',
-              'hover:border-ij-accent/35 hover:shadow-md hover:shadow-ij-text/5',
-              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ij-accent/60',
+              'group flex h-full flex-col rounded-xl border border-[#e6e6e1] bg-[#f7f7f5]/70 p-4 transition-all',
+              'hover:border-[#1b4d3e]/35 hover:shadow-md hover:shadow-[#111113]/5',
+              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b4d3e]/60',
               ' ',
             )}
           >
             <span className='flex items-start justify-between gap-2'>
-              <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ds-border/80 bg-ds-bg-secondary text-ds-text-primary'>
+              <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6e6e1]/80 bg-[#ffffff] text-[#111113]'>
                 <Icon className='h-[18px] w-[18px]' aria-hidden />
               </span>
               <ArrowUpRight
-                className='h-4 w-4 shrink-0 text-ds-text-muted opacity-0 transition group-hover:opacity-100'
+                className='h-4 w-4 shrink-0 text-[#5f5f64] opacity-0 transition group-hover:opacity-100'
                 aria-hidden
               />
             </span>
-            <span className='mt-3 block text-sm font-semibold text-ds-text-primary'>{label}</span>
-            <span className='mt-1 block text-xs leading-snug text-ds-text-muted'>{hint}</span>
+            <span className='mt-3 block text-sm font-semibold text-[#111113]'>{label}</span>
+            <span className='mt-1 block text-xs leading-snug text-[#5f5f64]'>{hint}</span>
           </Link>
         </li>
       ))}

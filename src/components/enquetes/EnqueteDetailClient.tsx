@@ -35,7 +35,7 @@ function CadrePill({ cadre }: { cadre: string }) {
   const transversal = c.includes('transversal');
   if (transversal) {
     return (
-      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ij-accent'>
+      <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1b4d3e]'>
         Transversal
       </span>
     );
@@ -45,8 +45,8 @@ function CadrePill({ cadre }: { cadre: string }) {
       className={cn(
         'inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
         mixed
-          ? 'border-ij-accent/35 bg-ij-accent-soft text-ij-accent'
-          : 'border-ij-success/35 bg-ij-success/15 text-ij-success',
+          ? 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]'
+          : 'border-[#1a7f4b]/35 bg-white text-[#1a7f4b]',
       )}
     >
       {mixed ? 'Évolution du cadre' : 'Flagrant / saisine'}
@@ -62,7 +62,7 @@ function renderDoc(
   const data = docRenders[doc.id] ?? null;
   if (!data) {
     return (
-      <p className='rounded-lg border border-ij-warning/30 bg-ij-warning/10 p-4 text-sm text-ij-warning'>
+      <p className='rounded-lg border border-[#9a6b12]/30 bg-white p-4 text-sm text-[#9a6b12]'>
         Ce document n’est pas encore disponible en ligne. Il sera ajouté au fil de la formation.
       </p>
     );
@@ -92,12 +92,12 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
 
   const docTabsBlock = (
     <Tabs value={tab} onValueChange={setTab} className='w-full'>
-      <TabsList className='mb-6 hidden h-auto w-full min-w-0 flex-wrap justify-start gap-1 rounded-xl border border-ij-border bg-ij-surface p-1.5 md:flex'>
+      <TabsList className='mb-6 hidden h-auto w-full min-w-0 flex-wrap justify-start gap-1 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-1.5 md:flex'>
         {tabs.map((t) => (
           <TabsTrigger
             key={t.id}
             value={t.id}
-            className='rounded-lg px-3 py-2 text-xs font-semibold data-[state=active]:bg-ij-accent-soft data-[state=active]:text-ij-text md:text-sm'
+            className='rounded-lg px-3 py-2 text-xs font-semibold data-[state=active]:bg-[#e8efe9] data-[state=active]:text-[#111113] md:text-sm'
           >
             {t.label}
           </TabsTrigger>
@@ -112,7 +112,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
           id='enquete-doc-select'
           value={tab}
           onChange={(e) => setTab(e.target.value)}
-          className='w-full rounded-xl border border-ij-border bg-ij-surface px-3 py-2.5 text-sm text-ij-text'
+          className='w-full rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-sm text-[#111113]'
         >
           {tabs.map((t) => (
             <option key={t.id} value={t.id}>
@@ -133,33 +133,33 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
   if (isPedago) {
     return (
       <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
-          <nav className='mb-8 text-sm text-ij-text-muted'>
-            <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
+          <nav className='mb-8 text-sm text-[#5f5f64]'>
+            <Link href='/fondamentaux' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
               Cours
             </Link>
             <span className='mx-2'>/</span>
-            <Link href='/enquetes' className='text-ij-accent hover:text-ij-accent'>
+            <Link href='/enquetes' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
               Enquêtes
             </Link>
             <span className='mx-2'>/</span>
-            <span className='text-ij-text-muted'>{enquete.code}</span>
+            <span className='text-[#5f5f64]'>{enquete.code}</span>
           </nav>
 
-          <header className='mb-8 border-b border-ij-border pb-8'>
-            <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>Parcours enquête — {enquete.themeCourt}</p>
-            <h1 className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>{enquete.titre}</h1>
-            <p className='mt-2 text-lg text-ij-text'>
+          <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
+            <p className='text-xs font-bold uppercase tracking-[0.2em] text-[#1b4d3e]'>Parcours enquête — {enquete.themeCourt}</p>
+            <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>{enquete.titre}</h1>
+            <p className='mt-2 text-lg text-[#111113]'>
               {enquete.cadre}
             </p>
             <div className='mt-4 flex flex-wrap items-center gap-2'>
               <CadrePill cadre={enquete.cadre} />
               {enquete.premium ? (
-                <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-ij-warning/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+                <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>
                   <Lock className='size-3' aria-hidden />
                   Premium
                 </span>
               ) : null}
-              <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+              <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
                 Enquête complète corrigée
               </span>
             </div>
@@ -172,55 +172,55 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
 
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
-        <nav className='mb-8 text-sm text-ij-text-muted'>
-          <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
+        <nav className='mb-8 text-sm text-[#5f5f64]'>
+          <Link href='/fondamentaux' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
             Cours
           </Link>
           <span className='mx-2'>/</span>
-          <Link href='/enquetes' className='text-ij-accent hover:text-ij-accent'>
+          <Link href='/enquetes' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
             Enquêtes
           </Link>
           <span className='mx-2'>/</span>
-          <span className='text-ij-text-muted'>{enquete.code}</span>
+          <span className='text-[#5f5f64]'>{enquete.code}</span>
         </nav>
 
-        <header className='mb-8 border-b border-ij-border pb-8'>
-          <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
+        <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
+          <p className='text-xs font-bold uppercase tracking-[0.2em] text-[#1b4d3e]'>
             {enquete.id === 'alpha' ? 'Référentiel + planches — Alpha' : 'Planches — Entraînement'}
           </p>
-          <h1 className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>
+          <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>
             Enquête {enquete.code}
           </h1>
-          <p className='mt-2 text-lg text-ij-text'>
+          <p className='mt-2 text-lg text-[#111113]'>
             {enquete.qualification}
-            <span className='text-ij-text-muted'> — </span>
-            <span className='text-ij-text-muted'>{enquete.cadre}</span>
+            <span className='text-[#5f5f64]'> — </span>
+            <span className='text-[#5f5f64]'>{enquete.cadre}</span>
           </p>
           <div className='mt-4 flex flex-wrap items-center gap-2'>
             <CadrePill cadre={enquete.cadre} />
             {enquete.premium ? (
-              <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-ij-warning/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+              <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>
                 <Lock className='size-3' aria-hidden />
                 Premium
               </span>
             ) : null}
           </div>
-          <dl className='mt-6 grid gap-3 text-sm text-ij-text-muted sm:grid-cols-2'>
+          <dl className='mt-6 grid gap-3 text-sm text-[#5f5f64] sm:grid-cols-2'>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-ij-text-muted'>OPJ</dt>
-              <dd className='text-ij-text'>{enquete.personnages.opj}</dd>
+              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>OPJ</dt>
+              <dd className='text-[#111113]'>{enquete.personnages.opj}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-ij-text-muted'>Procédure</dt>
-              <dd className='text-ij-text'>{enquete.procedure}</dd>
+              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>Procédure</dt>
+              <dd className='text-[#111113]'>{enquete.procedure}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-ij-text-muted'>Date</dt>
-              <dd className='text-ij-text'>{enquete.date}</dd>
+              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>Date</dt>
+              <dd className='text-[#111113]'>{enquete.date}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-ij-text-muted'>Lieu</dt>
-              <dd className='text-ij-text'>{enquete.lieu}</dd>
+              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>Lieu</dt>
+              <dd className='text-[#111113]'>{enquete.lieu}</dd>
             </div>
           </dl>
         </header>
@@ -231,17 +231,17 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             onValueChange={(v) => setAlphaView(v as 'formation' | 'planches')}
             className='w-full'
           >
-            <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-ij-border bg-gradient-to-r from-ij-danger/20 via-ij-surface-2/40 to-ij-accent-soft p-2 sm:grid-cols-2'>
+            <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-[#e6e6e1] bg-white p-2 sm:grid-cols-2'>
               <TabsTrigger
                 value='formation'
-                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-ij-danger/25 data-[state=active]:text-ij-danger data-[state=active]:shadow-lg data-[state=active]:shadow-ij-text/10'
+                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-[#c0392b] data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
               >
                 <GraduationCap className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
                 Programme formation (document centre)
               </TabsTrigger>
               <TabsTrigger
                 value='planches'
-                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-ij-accent-soft data-[state=active]:text-ij-text data-[state=active]:shadow-lg data-[state=active]:shadow-ij-text/10'
+                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-[#e8efe9] data-[state=active]:text-[#111113] data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
               >
                 <FileStack className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
                 Planches PDF — sujet & corrigés
@@ -253,7 +253,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             </TabsContent>
 
             <TabsContent value='planches' className='mt-0 outline-none'>
-              <p className='mb-4 rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm text-ij-text-muted'>
+              <p className='mb-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-sm text-[#5f5f64]'>
                 Sujet, articulation, PV et rapport : entraîne-toi planche par planche. Pense à chronométrer comme à
                 l’examen.
               </p>

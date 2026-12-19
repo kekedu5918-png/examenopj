@@ -62,7 +62,7 @@ export function EngagementPreferencesCard() {
 
   if (loading) {
     return (
-      <div className='flex items-center gap-2 text-sm text-ds-text-muted' role='status' aria-live='polite'>
+      <div className='flex items-center gap-2 text-sm text-[#5f5f64]' role='status' aria-live='polite'>
         <Loader2 className='h-4 w-4 animate-spin' aria-hidden />
         Chargement des préférences…
       </div>
@@ -71,7 +71,7 @@ export function EngagementPreferencesCard() {
 
   if (loadError) {
     return (
-      <p className='text-sm text-ij-warning ' role='alert'>
+      <p className='text-sm text-[#9a6b12] ' role='alert'>
         Préférences indisponibles pour le moment. Réessayez plus tard ou vérifiez votre connexion.
       </p>
     );
@@ -79,8 +79,8 @@ export function EngagementPreferencesCard() {
 
   return (
     <div className='space-y-3'>
-      <div className='flex items-start gap-3 rounded-lg border border-ds-border bg-ds-bg-primary/60 p-3 '>
-        <Bell className='mt-0.5 h-5 w-5 shrink-0 text-ds-text-muted' aria-hidden />
+      <div className='flex items-start gap-3 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5]/60 p-3 '>
+        <Bell className='mt-0.5 h-5 w-5 shrink-0 text-[#5f5f64]' aria-hidden />
         <div className='min-w-0 flex-1 space-y-2'>
           <label className='flex cursor-pointer items-start gap-3'>
             <input
@@ -88,16 +88,16 @@ export function EngagementPreferencesCard() {
               checked={optIn}
               disabled={saving}
               onChange={(e) => void onToggle(e.target.checked)}
-              className='mt-1 h-4 w-4 shrink-0 rounded border-ds-border text-ij-accent focus:ring-ij-accent/30 '
+              className='mt-1 h-4 w-4 shrink-0 rounded border-[#e6e6e1] text-[#1b4d3e] focus:ring-[#1b4d3e]/30 '
             />
             <span>
-              <span className='block text-sm font-medium text-ds-text-primary'>Rappels par e-mail</span>
-              <span className='mt-0.5 block text-xs text-ds-text-muted'>
+              <span className='block text-sm font-medium text-[#111113]'>Rappels par e-mail</span>
+              <span className='mt-0.5 block text-xs text-[#5f5f64]'>
                 Révisions à venir, série d’entraînement — uniquement utile pour l’examen OPJ.
               </span>
             </span>
           </label>
-          <p className='text-xs leading-relaxed text-ds-text-muted'>
+          <p className='text-xs leading-relaxed text-[#5f5f64]'>
             Pas de publicité. Désactivation possible à tout moment. Les envois respectent votre choix et le RGPD ; votre
             adresse ne sert qu’à ces messages si vous cochez la case.
           </p>

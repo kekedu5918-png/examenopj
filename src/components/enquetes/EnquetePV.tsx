@@ -13,19 +13,19 @@ export function EnquetePV({ render, code }: Props) {
 
   return (
     <DocumentSheet pdfHref={render.pdfUrl} variant='paper'>
-      <div className='font-serif text-ij-text'>
-        <p className='mb-4 text-center text-xs text-ij-text/55'>
+      <div className='font-serif text-[#111113]'>
+        <p className='mb-4 text-center text-xs text-[#111113]/55'>
           Procès-verbal — enquête {code}
         </p>
         {corps ? (
-          <div className='mb-8 whitespace-pre-wrap border-b border-ij-text/10 pb-8 text-sm leading-relaxed'>
+          <div className='mb-8 whitespace-pre-wrap border-b border-[#111113]/10 pb-8 text-sm leading-relaxed'>
             {corps}
           </div>
         ) : null}
         {showScan ? (
           <EnqueteRasterPages urls={render.pageUrls} altPrefix={`PV ${code}`} />
         ) : (
-          <p className='text-center text-xs text-ij-text/50'>Fac-similé masqué : transcription ci-dessus — PDF téléchargeable.</p>
+          <p className='text-center text-xs text-[#111113]/50'>Fac-similé masqué : transcription ci-dessus — PDF téléchargeable.</p>
         )}
       </div>
     </DocumentSheet>

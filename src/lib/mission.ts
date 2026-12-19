@@ -1,0 +1,288 @@
+/**
+ * Mission du jour : 3 quêtes générées uniquement depuis des données réelles
+ * (cartes dues SM-2, file d'erreurs, thème le plus faible, définitions
+ * maîtrisées, leçon suivante du parcours), compatibles avec le quota gratuit
+ * (5 questions de quiz + 5 flashcards par jour, voir
+ * `src/features/access/get-content-access.ts`).
+ *
+ * Fonction pure : l'appelant (serveur ou client) fournit l'état réel, la
+ * mission est déterministe pour un jour Paris donné. Les identifiants de
+ * quête sont stables (`<jour>:<kind>`) pour l'idempotence XP/journal.
+ */
+
+import { type ParisDayId,XP_RULES } from './habit';
+
+/** Quotas gratuits journaliers (miroir de get-content-access, sans import serveur). */
+export const FREE_QUIZ_QUESTIONS_PER_DAY = 5;
+export const FREE_FLASHCARDS_PER_DAY = 5;
+
+/** Plafonds de cible en accès complet (session raisonnable, pas un marathon). */
+export const MISSION_PREMIUM_CAPS = { dueCards: 10, quizQuestions: 10, definitions: 5 } as const;
+export const MISSION_FREE_DEFINITIONS_TARGET = 3;
+
+export type DueCard = {
+  cardId: string;
+  /** `flashcard_reviews.next_review_at` (ISO) ou `null` si jamais planifiée. */
+  nextReviewAt: string | null;
+  /** `flashcard_reviews.interval_days` (SM-2). */
+  intervalDays: number;
+  /** `flashcard_reviews.scope` : une même carte peut exister en plusieurs scopes. */
+  scope?: string;
+};
+
+/**
+ * Révisions dues dédupliquées : `flashcard_reviews` est unique par
+ * (user, card_id, scope), donc une même carte peut apparaître plusieurs fois.
+ * On garde une seule entrée par carte (échéance la plus ancienne, puis
+ * intervalle le plus court), uniquement celles dues à `now`, triées de la
+ * plus en retard à la moins en retard.
+ */
+export function dedupeDueCards(cards: readonly DueCard[], now: Date = new Date()): DueCard[] {
+  const byCard = new Map<string, DueCard>();
+  for (const card of cards) {
+    const cardId = card.cardId?.trim();
+    if (!cardId || !card.nextReviewAt) continue;
+    const dueAt = new Date(card.nextReviewAt).getTime();
+    if (!Number.isFinite(dueAt) || dueAt > now.getTime()) continue;
+    const existing = byCard.get(cardId);
+    if (
+      !existing ||
+      dueAt < new Date(existing.nextReviewAt as string).getTime() ||
+      (dueAt === new Date(existing.nextReviewAt as string).getTime() &&
+        card.intervalDays < existing.intervalDays)
+    ) {
+      byCard.set(cardId, { ...card, cardId });
+    }
+  }
+  return [...byCard.values()].sort((a, b) => {
+    const byDue =
+      new Date(a.nextReviewAt as string).getTime() - new Date(b.nextReviewAt as string).getTime();
+    return byDue !== 0 ? byDue : a.intervalDays - b.intervalDays;
+  });
+}
+
+export type MissionQuestKind =
+  | 'due_cards'
+  | 'quiz_mistakes'
+  | 'quiz_weak_theme'
+  | 'quiz_global'
+  | 'definitions'
+  | 'lesson'
+  | 'reading';
+
+export type MissionQuest = {
+  /** Stable pour le jour : `<parisDay>:<kind>` (idempotence XP/journal). */
+  id: string;
+  kind: MissionQuestKind;
+  label: string;
+  detail: string;
+  href: string;
+  /** Objectif chiffré de la quête (jamais au-delà du quota restant en gratuit). */
+  target: number;
+  /** Progression réelle du jour, plafonnée à `target` pour l'affichage. */
+  progress: number;
+  unit: 'cartes' | 'questions' | 'définitions' | 'leçon' | 'fiche';
+  xpReward: number;
+  status: 'todo' | 'done';
+};
+
+export type DailyMission = {
+  parisDay: ParisDayId;
+  quests: MissionQuest[];
+  completedCount: number;
+  totalXpReward: number;
+  /** Bonus crédité quand les 3 quêtes sont terminées. */
+  completionBonusXp: number;
+  isComplete: boolean;
+};
+
+export type DailyMissionInput = {
+  parisDay: ParisDayId;
+  /** Accès complet (Premium/essai) : cibles élargies, pas de plafond quota. */
+  hasFullAccess: boolean;
+  /** Cartes dues brutes (dédupliquées ici) ou déjà dédupliquées. */
+  dueCards: readonly DueCard[];
+  now?: Date;
+  /** Questions en file d'erreurs (réelle, ex. `examenopj:quiz-mistake-queue`). */
+  mistakeCount: number;
+  /** Thème déjà travaillé au record le plus faible, ou `null` si aucun historique. */
+  weakestTheme: { numero: number; titre: string; bestPercent: number } | null;
+  masteredDefinitions: number;
+  totalDefinitions: number;
+  /** Prochaine leçon du parcours (href réel), ou `null`. */
+  nextLesson: { title: string; href: string } | null;
+  /** Consommation réelle du jour, pour plafonner les cibles au quota restant. */
+  usedToday: { quizQuestions: number; flashcards: number };
+  /** Progression réelle du jour par type d'activité. */
+  doneToday: {
+    flashcardsReviewed: number;
+    quizQuestions: number;
+    definitionsMastered: number;
+    lessonsCompleted: number;
+    /** Fiches fondamentaux lues aujourd'hui (quête de repli). */
+    fichesRead?: number;
+  };
+};
+
+function quest(
+  parisDay: ParisDayId,
+  kind: MissionQuestKind,
+  fields: Omit<MissionQuest, 'id' | 'kind' | 'xpReward' | 'status' | 'progress'> & {
+    rawProgress: number;
+  },
+): MissionQuest {
+  const progress = Math.min(fields.target, Math.max(0, fields.rawProgress));
+  const { rawProgress: _raw, ...rest } = fields;
+  return {
+    ...rest,
+    id: `${parisDay}:${kind}`,
+    kind,
+    progress,
+    xpReward: XP_RULES.missionQuest.perQuest,
+    status: progress >= fields.target ? 'done' : 'todo',
+  };
+}
+
+/**
+ * Construit les 3 quêtes du jour, par priorité :
+ * 1. révisions dues (SM-2) si le quota flashcards le permet, sinon définitions ;
+ * 2. quiz (erreurs > thème faible > global) si le quota quiz le permet, sinon leçon/définitions ;
+ * 3. définitions par cœur, sinon leçon du parcours, sinon quiz/cartes selon quota.
+ * Aucune quête ne demande plus que le quota gratuit restant : si un quota est
+ * épuisé, la quête correspondante est remplacée, jamais affichée bloquée.
+ */
+export function buildDailyMission(input: DailyMissionInput): DailyMission {
+  const { parisDay, hasFullAccess } = input;
+  const due = dedupeDueCards(input.dueCards, input.now ?? new Date());
+  const quizRemaining = hasFullAccess
+    ? MISSION_PREMIUM_CAPS.quizQuestions
+    : Math.max(0, FREE_QUIZ_QUESTIONS_PER_DAY - Math.max(0, input.usedToday.quizQuestions));
+  const flashRemaining = hasFullAccess
+    ? MISSION_PREMIUM_CAPS.dueCards
+    : Math.max(0, FREE_FLASHCARDS_PER_DAY - Math.max(0, input.usedToday.flashcards));
+  const definitionsLeft = Math.max(0, input.totalDefinitions - input.masteredDefinitions);
+  const definitionsTarget = Math.min(
+    definitionsLeft,
+    hasFullAccess ? MISSION_PREMIUM_CAPS.definitions : MISSION_FREE_DEFINITIONS_TARGET,
+  );
+
+  const quests: MissionQuest[] = [];
+  const usedKinds = new Set<MissionQuestKind>();
+  const push = (q: MissionQuest) => {
+    if (usedKinds.has(q.kind) || quests.length >= 3) return;
+    usedKinds.add(q.kind);
+    quests.push(q);
+  };
+
+  const dueCardsQuest = (): MissionQuest | null => {
+    if (due.length === 0 || flashRemaining <= 0) return null;
+    const target = Math.min(due.length, flashRemaining);
+    return quest(parisDay, 'due_cards', {
+      label: 'Réviser ce qui est dû',
+      detail:
+        target < due.length
+          ? `${target} cartes sur ${due.length} dues${hasFullAccess ? '' : ' (quota gratuit du jour)'}`
+          : `${due.length} carte${due.length > 1 ? 's' : ''} due${due.length > 1 ? 's' : ''} aujourd’hui`,
+      href: '/entrainement/flashcards',
+      target,
+      rawProgress: input.doneToday.flashcardsReviewed,
+      unit: 'cartes',
+    });
+  };
+
+  const quizQuest = (): MissionQuest | null => {
+    if (quizRemaining <= 0) return null;
+    if (input.mistakeCount > 0) {
+      const target = Math.min(input.mistakeCount, quizRemaining);
+      return quest(parisDay, 'quiz_mistakes', {
+        label: 'Retravailler vos erreurs',
+        detail: `${target} question${target > 1 ? 's' : ''} sur ${input.mistakeCount} en file d’erreurs`,
+        href: '/entrainement/quiz',
+        target,
+        rawProgress: input.doneToday.quizQuestions,
+        unit: 'questions',
+      });
+    }
+    if (input.weakestTheme && input.weakestTheme.bestPercent < 80) {
+      return quest(parisDay, 'quiz_weak_theme', {
+        label: `Renforcer : ${input.weakestTheme.titre}`,
+        detail: `Votre record sur ce thème : ${Math.round(input.weakestTheme.bestPercent)} % · ${quizRemaining} questions`,
+        href: `/entrainement/quiz?mode=module&f=${input.weakestTheme.numero}`,
+        target: quizRemaining,
+        rawProgress: input.doneToday.quizQuestions,
+        unit: 'questions',
+      });
+    }
+    return quest(parisDay, 'quiz_global', {
+      label: 'Quiz global du jour',
+      detail: `${quizRemaining} questions, correction immédiate`,
+      href: '/entrainement/quiz',
+      target: quizRemaining,
+      rawProgress: input.doneToday.quizQuestions,
+      unit: 'questions',
+    });
+  };
+
+  const definitionsQuest = (): MissionQuest | null => {
+    if (definitionsTarget <= 0) return null;
+    return quest(parisDay, 'definitions', {
+      label: 'Par cœur : nouvelles définitions',
+      detail: `${input.masteredDefinitions}/${input.totalDefinitions} définitions maîtrisées`,
+      href: '/infractions?vue=mot-pour-mot',
+      target: definitionsTarget,
+      rawProgress: input.doneToday.definitionsMastered,
+      unit: 'définitions',
+    });
+  };
+
+  const lessonQuest = (): MissionQuest | null => {
+    if (!input.nextLesson) return null;
+    return quest(parisDay, 'lesson', {
+      label: `Parcours : ${input.nextLesson.title}`,
+      detail: 'Valider la leçon à 80 % ou plus',
+      href: input.nextLesson.href,
+      target: 1,
+      rawProgress: input.doneToday.lessonsCompleted,
+      unit: 'leçon',
+    });
+  };
+
+  const readingQuest = (): MissionQuest =>
+    quest(parisDay, 'reading', {
+      label: 'Lire une fiche fondamentaux',
+      detail: 'Une fiche de cours, hors quota quiz et flashcards',
+      href: '/fondamentaux',
+      target: 1,
+      rawProgress: input.doneToday.fichesRead ?? 0,
+      unit: 'fiche',
+    });
+
+  // Priorités, puis compléments jusqu'à 3 quêtes réalisables aujourd'hui.
+  for (const build of [dueCardsQuest, quizQuest, definitionsQuest, lessonQuest]) {
+    const q = build();
+    if (q) push(q);
+    if (quests.length >= 3) break;
+  }
+  // Filets de sécurité si des sources manquent (ex. tout est maîtrisé) :
+  // quiz global ou définitions restent proposables tant qu'un quota le permet.
+  if (quests.length < 3 && quizRemaining > 0 && !usedKinds.has('quiz_global')) {
+    const q = quizQuest();
+    if (q) push(q);
+  }
+  if (quests.length < 3) {
+    const q = definitionsQuest() ?? lessonQuest() ?? dueCardsQuest();
+    if (q) push(q);
+  }
+  // Dernier repli hors quota : garantit 3 quêtes même quota gratuit épuisé.
+  if (quests.length < 3) push(readingQuest());
+
+  const completedCount = quests.filter((q) => q.status === 'done').length;
+  return {
+    parisDay,
+    quests,
+    completedCount,
+    totalXpReward: quests.reduce((sum, q) => sum + q.xpReward, 0),
+    completionBonusXp: XP_RULES.missionComplete.bonus,
+    isComplete: quests.length > 0 && completedCount === quests.length,
+  };
+}

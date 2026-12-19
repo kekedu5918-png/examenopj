@@ -32,7 +32,7 @@ export default async function CadresEnquetesParcoursPage() {
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.parcours} pad='default'>
       <SectionTitle
         badge='PARCOURS'
-        badgeClassName='text-ij-warning'
+        badgeClassName='text-[#9a6b12]'
         title={title}
         titleGradient
         size='display'

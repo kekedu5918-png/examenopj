@@ -28,9 +28,9 @@ const GLOW: Record<
 };
 
 const PAD = {
-  default: 'pt-10 pb-20 md:pt-14 md:pb-24',
-  compact: 'pt-8 pb-16 md:pt-12 md:pb-20',
-  tight: 'pt-6 pb-12 md:pt-10 md:pb-16',
+  default: 'pt-6 pb-16 md:pt-12 md:pb-24',
+  compact: 'pt-5 pb-14 md:pt-10 md:pb-20',
+  tight: 'pt-4 pb-12 md:pt-8 md:pb-16',
   none: '',
 } as const;
 
@@ -97,7 +97,7 @@ export function InteriorPageShell({
       ) : null}
       <div
         className={cn(
-          'relative mx-auto w-full px-4',
+          'relative mx-auto w-full px-4 sm:px-6',
           MAX_WIDTH[maxWidth],
           PAD[pad],
           innerClassName,

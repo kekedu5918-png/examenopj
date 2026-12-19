@@ -33,7 +33,7 @@ export default async function EntrainementQuizPage() {
       fallback={
         <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.quiz} pad='default' innerClassName='flex min-h-[50vh] items-center justify-center'>
           <p className='sr-only'>Chargement du quiz…</p>
-          <div className='h-10 w-10 animate-pulse rounded-full bg-ij-surface' aria-hidden />
+          <div className='h-10 w-10 animate-pulse rounded-full bg-[#f1f1ee]' aria-hidden />
         </InteriorPageShell>
       }
     >
