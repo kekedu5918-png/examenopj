@@ -39,7 +39,7 @@ export default async function EnqueteDetailPage({ params }: Props) {
     return (
       <ContentPremiumOverlay
         title={`Enquête ${enquete.code} — réservée au Premium`}
-        description="Cette enquête (planches ou fiche complète) est débloquée avec l’offre Premium. L’enquête Alpha reste disponible comme exemple gratuit."
+        description="Cette enquête complète et corrigée est débloquée avec l’offre Premium. L’enquête Alpha reste disponible comme exemple gratuit."
       >
         {inner}
       </ContentPremiumOverlay>

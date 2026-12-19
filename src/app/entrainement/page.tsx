@@ -12,6 +12,7 @@ import {
   Route,
   Sparkles,
   Target,
+  Timer,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -151,6 +152,15 @@ const cardsE3: HubCard[] = [
 ];
 
 const cardsTransversal: HubCard[] = [
+  {
+    href: '/entrainement/examen-blanc',
+    Icon: Timer,
+    title: 'Examen blanc chronométré',
+    desc: 'Trois sujets fictifs au format des épreuves, minuteur, grille sur 20 et corrigé type (Premium).',
+    badge: 'Premium',
+    badgeClass: 'bg-ij-warning/20 text-ij-warning',
+    exam: 'transversal',
+  },
   {
     href: '/entrainement/parcours/cadres-enquetes',
     Icon: Route,

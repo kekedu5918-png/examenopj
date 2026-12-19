@@ -37,7 +37,8 @@ export const OFFRE_GRATUIT_FEATURES: readonly string[] = [
 export const OFFRE_PREMIUM_FEATURES: readonly string[] = [
   'Atelier rédaction de PV, modèles et correction',
   'Rapport de synthèse avec correction',
-  '2 enquêtes complètes + 8 fiches thématiques',
+  '9 enquêtes complètes Premium, corrigées, Alpha gratuite',
+  'Examen blanc chronométré, 3 épreuves corrigées',
   'Méthodologies détaillées des épreuves 1 et 2',
   'Quiz et flashcards illimités',
 ];
@@ -53,4 +54,4 @@ export const OFFRE_PASS_FEATURES: readonly string[] = [
 export const OFFRE_FAQ_DIFFERENCE =
   `L’accès gratuit donne déjà les 46 fiches fondamentaux, les 165 infractions avec le mode Par cœur mot pour mot, l’enquête Alpha en exemple, ainsi que 5 questions de quiz et 5 flashcards par jour. ` +
   `À l’inscription, ${OFFRE_ESSAI_JOURS} jours d’accès complet sont offerts, sans carte bancaire. ` +
-  `Premium (4,99 €/mois ou Pass annuel 30 €) débloque ensuite l’atelier rédaction de PV et sa correction, le rapport de synthèse, les 2 enquêtes complètes et leurs 8 fiches thématiques, les méthodologies détaillées des épreuves 1 et 2, et le quiz comme les flashcards en illimité.`;
+  `Premium (4,99 €/mois ou Pass annuel 30 €) débloque ensuite l’atelier rédaction de PV et sa correction, le rapport de synthèse, les 9 enquêtes complètes Premium, corrigées, l’examen blanc chronométré des 3 épreuves, les méthodologies détaillées des épreuves 1 et 2, et le quiz comme les flashcards en illimité.`;
