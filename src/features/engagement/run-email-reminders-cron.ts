@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 
-import { getSupabaseAdminClient } from '@/libs/supabase/supabase-admin';
+import { getSupabaseAdminClient, hasSupabaseAdminKey } from '@/libs/supabase/supabase-admin';
 import { getSiteUrl } from '@/utils/site-url';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -49,14 +49,14 @@ export type EmailRemindersCronResult = {
  * Garde-fous : `MAX_BATCH`, pas d’envoi sans clé Resend (dry-run avec décompte).
  */
 export async function runEmailRemindersCron(): Promise<EmailRemindersCronResult> {
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!hasSupabaseAdminKey()) {
     return {
       ok: false,
       mode: 'disabled',
       eligible: 0,
       sent: 0,
       failed: 0,
-      message: 'SUPABASE_SERVICE_ROLE_KEY manquant',
+      message: 'SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY) manquant',
     };
   }
 
