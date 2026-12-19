@@ -23,9 +23,10 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
       'La chambre de l’instruction',
       'Le juge d’instruction',
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Art. 67 C.P.P. : la prolongation de 8 jours de la flagrance est décidée par le procureur de la République, pour un crime ou un délit puni d'au moins 5 ans d'emprisonnement.",
   },
   {
     id: 'opj-s-003',
@@ -34,6 +35,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Dès le placement en garde à vue, la personne est immédiatement informée de ses droits (art. 63-1 C.P.P.) : faire prévenir un proche ou l'employeur (63-2), examen médical (63-3) et assistance d'un avocat (63-3-1).",
   },
   {
     id: 'opj-s-004',
@@ -44,9 +46,10 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
       'Uniquement avec ordonnance du juge d’instruction',
       'Uniquement avec assentiment du procureur',
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Art. 59 C.P.P. : les perquisitions au domicile ont lieu entre 6 h et 21 h, y compris en flagrance, sauf exceptions prévues par la loi ou autorisation du JLD dans les cas dérogatoires.",
   },
   {
     id: 'opj-s-005',
@@ -55,6 +58,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "En enquête préliminaire, l'audition des témoins et des personnes susceptibles de fournir des renseignements repose sur l'article 78 C.P.P. L'article 62 vise, lui, l'enquête de flagrance.",
   },
   {
     id: 'opj-s-006',
@@ -68,6 +72,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 2,
     domaine: 'DPS',
+    explication: "L'article 311-1 C. pén. définit le vol comme la soustraction frauduleuse de la chose d'autrui : ni violence ni menace ne sont requises, contrairement au vol aggravé ou à l'extorsion.",
   },
   {
     id: 'opj-s-007',
@@ -81,6 +86,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 2,
     domaine: 'DPS',
+    explication: "L'escroquerie (art. 313-1 C. pén.) suppose une tromperie — fausse qualité, abus de qualité vraie ou manœuvres frauduleuses — qui détermine la victime à remettre un bien, des fonds ou un avantage.",
   },
   {
     id: 'opj-s-008',
@@ -94,6 +100,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 2,
     domaine: 'DPS',
+    explication: "L'abus de confiance (art. 314-1 C. pén.) est le détournement de fonds ou de biens remis à charge de les rendre, de les représenter ou d'en faire un usage déterminé.",
   },
   {
     id: 'opj-s-009',
@@ -107,6 +114,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 2,
     domaine: 'DPS',
+    explication: "Le recel (art. 321-1 C. pén.) consiste à dissimuler, détenir ou transmettre une chose provenant d'un crime ou d'un délit, ou à bénéficier sciemment de son produit, en connaissance de son origine frauduleuse.",
   },
   {
     id: 'opj-s-010',
@@ -120,6 +128,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Des violences volontaires ayant entraîné une ITT supérieure à huit jours constituent un délit (art. 222-11 C. pén.) ; en deçà de ce seuil, sans circonstance aggravante, il s'agit d'une contravention.",
   },
   {
     id: 'opj-s-011',
@@ -133,6 +142,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "L'article 223-6 al. 2 C. pén. punit l'abstention volontaire de porter assistance à une personne en péril alors qu'on pouvait agir, personnellement ou en provoquant un secours, sans risque pour soi ou pour les tiers.",
   },
   {
     id: 'opj-s-012',
@@ -146,6 +156,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "L'outrage (art. 433-5 C. pén.) vise les paroles, gestes, menaces, écrits ou images non rendus publics, adressés à une personne dépositaire de l'autorité publique dans l'exercice ou à l'occasion de ses fonctions et de nature à porter atteinte à sa dignité ou au respect dû à sa fonction.",
   },
   {
     id: 'opj-s-013',
@@ -159,6 +170,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "La rébellion (art. 433-6 C. pén.) est le fait d'opposer une résistance violente à une personne dépositaire de l'autorité publique agissant pour l'exécution des lois, des ordres de l'autorité publique ou des décisions de justice.",
   },
   {
     id: 'opj-s-014',
@@ -167,6 +179,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 5,
     domaine: 'DPS',
+    explication: "L'usage illicite de stupéfiants est réprimé par l'article L. 3421-1 du code de la santé publique, et non par le code pénal, qui sanctionne le trafic.",
   },
   {
     id: 'opj-s-015',
@@ -180,6 +193,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 5,
     domaine: 'DPS',
+    explication: "Le trafic regroupe la production, la fabrication, l'importation, l'exportation, le transport, la détention, l'offre et la cession de stupéfiants (art. 222-34 à 222-39 C. pén.), par opposition à la simple consommation personnelle.",
   },
   {
     id: 'opj-s-016',
@@ -193,6 +207,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Le délit de fuite (art. L. 231-1 C. route) suppose un accident, quel qu'il soit, et la volonté du conducteur de ne pas s'arrêter pour tenter d'échapper à sa responsabilité pénale ou civile.",
   },
   {
     id: 'opj-s-017',
@@ -220,6 +235,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "En enquête préliminaire, la perquisition au domicile requiert l'assentiment exprès de l'occupant ; à défaut, elle ne peut avoir lieu que sur autorisation écrite et motivée du juge des libertés et de la détention dans les cas prévus par l'article 76 al. 4 C.P.P.",
   },
   {
     id: 'opj-s-019',
@@ -233,6 +249,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "En instruction, les requêtes en nullité d'intérêt privé sont enfermées dans des délais de forclusion (art. 173-1 C.P.P.) : passé ce délai, la partie ne peut plus invoquer l'irrégularité des actes antérieurs.",
   },
   {
     id: 'opj-s-020',
@@ -241,6 +258,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'action publique se prescrit par six années révolues en matière de délit (art. 8 C.P.P.), contre vingt ans pour les crimes et un an pour les contraventions.",
   },
   {
     id: 'opj-s-021',
@@ -249,6 +267,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "Selon l'article 121-4 C. pén., la tentative est toujours punissable pour les crimes, punissable pour les délits seulement si la loi le prévoit, et jamais pour les contraventions.",
   },
   {
     id: 'opj-s-022',
@@ -262,6 +281,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "Il y a concours idéal lorsqu'un même fait matériel réalise plusieurs infractions : il ne donne lieu qu'à une seule déclaration de culpabilité, sous la qualification la plus grave.",
   },
   {
     id: 'opj-s-023',
@@ -275,6 +295,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "L'action publique (art. 1er C.P.P.) a pour objet l'application des peines : elle est exercée au nom de la société par le ministère public, à distinguer de l'action civile en réparation.",
   },
   {
     id: 'opj-s-024',
@@ -288,6 +309,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "L'OPJ habilité peut placer en garde à vue une personne contre laquelle il existe des raisons plausibles de soupçonner une infraction punie d'emprisonnement, si la mesure est l'unique moyen d'atteindre un des objectifs de l'article 62-2 C.P.P., sous le contrôle du procureur.",
   },
   {
     id: 'opj-s-025',
@@ -301,6 +323,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Le faux (art. 441-1 C. pén.) est l'altération frauduleuse de la vérité dans un écrit ou tout autre support d'expression de la pensée, de nature à causer un préjudice ; son usage est réprimé par l'article 441-2.",
   },
   {
     id: 'opj-s-026',
@@ -309,6 +332,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "L'association de malfaiteurs (art. 450-1 C. pén.) est le groupement formé ou l'entente établie en vue de préparer un ou plusieurs crimes ou délits punis d'au moins cinq ans d'emprisonnement.",
   },
   {
     id: 'opj-s-027',
@@ -336,6 +360,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "La légitime défense (art. 122-5 C. pén.) suppose une agression injustifiée, actuelle ou imminente, et une riposte simultanée, nécessaire et proportionnée à la gravité de l'atteinte.",
   },
   {
     id: 'opj-s-029',
@@ -349,6 +374,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Pour un mineur, l'hospitalisation et les soins relèvent en principe des titulaires de l'autorité parentale ; en cas de danger ou de désaccord, l'autorité judiciaire compétente, notamment le juge des enfants, peut être saisie pour décider des mesures de protection.",
   },
   {
     id: 'opj-s-030',
@@ -362,6 +388,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Si la personne entendue ne comprend pas suffisamment le français, elle a droit à l'assistance d'un interprète, et cette assistance ainsi que l'identité de l'interprète sont mentionnées au procès-verbal.",
   },
   {
     id: 'opj-s-031',
@@ -375,6 +402,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 2,
     domaine: 'DPS',
+    explication: "La destruction, la dégradation ou la détérioration volontaire d'un bien appartenant à autrui est réprimée par l'article 322-1 C. pén., la gravité variant selon le dommage et les circonstances.",
   },
   {
     id: 'opj-s-032',
@@ -388,6 +416,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "User de menaces ou de pressions pour déterminer une partie, une victime ou un témoin à faire une fausse déposition ou à s'abstenir de déposer constitue la subornation de témoin (art. 434-15 C. pén.).",
   },
   {
     id: 'opj-s-033',
@@ -401,6 +430,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Le principe du contradictoire, composante du procès équitable (article préliminaire C.P.P.), garantit à chaque partie la connaissance des pièces et moyens de l'autre et la possibilité de les discuter.",
   },
   {
     id: 'opj-s-034',
@@ -414,6 +444,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 5,
     domaine: 'DPS',
+    explication: "L'usage vise la consommation personnelle (art. L. 3421-1 C. santé pub.) ; dès qu'il y a cession, offre, transport ou détention en vue d'un trafic, on bascule dans les infractions de trafic des articles 222-37 et suivants C. pén.",
   },
   {
     id: 'opj-s-035',
@@ -427,5 +458,6 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "La confrontation met face à face des personnes dont les déclarations divergent ou doivent être comparées, afin de faire préciser ou contester leurs dépositions ; elle est relatée par procès-verbal.",
   },
 ];

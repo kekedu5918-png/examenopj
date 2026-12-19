@@ -8,4 +8,6 @@ export type ContentStudyMode = 'materiel' | 'moral' | 'mixed';
 export type PreparedFlashcard = {
   card: Flashcard;
   facet: FlashcardFacet;
+  /** Carte due aujourd'hui dans la file de répétition espacée. */
+  due?: boolean;
 };

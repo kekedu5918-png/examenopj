@@ -28,6 +28,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "L'ivresse manifeste (art. L.234-1 II C.R.) se constate aux signes extérieurs : élocution, équilibre, coordination, comportement. Aucun seuil chiffré n'est exigé, contrairement à la conduite sous l'empire d'un état alcoolique, qui repose sur le taux.",
   },
   {
     id: 'f03-q03',
@@ -36,6 +37,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "La conduite après usage de stupéfiants est prévue par l'art. L.235-1 C.R. : l'usage doit être établi par analyse sanguine ou salivaire. L'alcool au volant, lui, relève de l'art. L.234-1.",
   },
   {
     id: 'f03-q04',
@@ -54,6 +56,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Refus d'obtempérer simple : art. L.233-1 C.R. — ne pas s'arrêter malgré la sommation d'un agent habilité et identifiable. L'art. L.233-2 vise, lui, le refus des vérifications (permis, assurance…).",
   },
   {
     id: 'f03-q06',
@@ -71,6 +74,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Le défaut de permis de conduire est réprimé par l'art. L.221-2 C.R. : conduire sans le permis de la catégorie, ou malgré annulation, invalidation, suspension ou rétention. L'art. L.221-1 pose seulement l'obligation d'être titulaire du titre.",
   },
   {
     id: 'f03-q08',
@@ -79,6 +83,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Circuler sans assurance obligatoire de responsabilité civile : art. L.324-2 C.R. C'est le défaut de couverture du véhicule mis en circulation qui est sanctionné.",
   },
   {
     id: 'f03-q09',
@@ -87,6 +92,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Inciter, organiser ou promouvoir un rodéo motorisé (réseaux sociaux, appels à rassemblement…) : art. L.236-2 C.R. Le rodéo lui-même, côté conducteur, relève de l'art. L.236-1.",
   },
   {
     id: 'f03-q10',
@@ -104,6 +110,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Non : la conduite sous l'empire d'un état alcoolique est un délit dont la tentative n'est pas prévue par un texte spécial, elle n'est donc pas punissable. Soit on conduit avec le taux délictuel, soit l'infraction n'est pas constituée.",
   },
   {
     id: 'f03-q12',
@@ -112,6 +119,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Oui : le délit de fuite est un délit, la complicité par aide ou assistance, provocation ou instructions (art. 121-6 et 121-7 C.P.) y est punissable — par exemple aider sciemment le conducteur à échapper à sa responsabilité.",
   },
   {
     id: 'f03-q13',
@@ -125,6 +133,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Les délits de plaques forment une série dans le code de la route : art. L.317-2, L.317-3, L.317-4 et L.317-4-1 C.R. (fausses plaques, plaques d'un autre véhicule, usage en vue de poursuites contre un tiers…).",
   },
   {
     id: 'f03-q14',
@@ -133,6 +142,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Refus d'obtempérer avec mise en danger d'autrui (risque de mort ou de blessures graves pour les autres usagers) : forme aggravée de l'art. L.233-1-1 C.R. Sans mise en danger, on reste sur le refus simple de l'art. L.233-1.",
   },
   {
     id: 'f03-q15',
@@ -141,6 +151,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 3,
     domaine: 'DPS',
+    explication: "Le rodéo motorisé est défini à l'art. L.236-1 C.R. : répéter intentionnellement des manœuvres dangereuses, en violation des obligations de prudence ou de sécurité, portant atteinte à la sécurité des usagers ou troublant la tranquillité publique.",
   },
   {
     id: 'f03-q16',

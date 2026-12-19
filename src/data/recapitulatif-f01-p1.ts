@@ -288,7 +288,7 @@ export const recapSectionF01P1 = {
     {
       infraction:
         '**Les atteintes involontaires à l\'intégrité par conducteur de VTM — ITT ≤ 3 mois (sans violence routière)**',
-      legal: 'Art. 222-19-1 C.P.',
+      legal: 'Art. 222-20-1 C.P.',
       materiel:
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE**',
       moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',

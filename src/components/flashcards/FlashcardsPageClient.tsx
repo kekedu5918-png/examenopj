@@ -19,12 +19,20 @@ import {
   getDailyFlashcardReviewCount,
 } from '@/features/access/daily-quota-client';
 import type { ContentAccessSnapshot } from '@/features/access/get-content-access';
+import { getFlashcardSchedule } from '@/features/examenopj/actions/get-flashcard-schedule';
 import { recordFlashcardReview } from '@/features/examenopj/actions/record-flashcard-review';
 import { cn } from '@/utils/cn';
 
 import { FlashcardInterface } from './FlashcardInterface';
 import { FlashcardResult } from './FlashcardResult';
-import { recordFlashcardAnswer } from './flashcards-progress';
+import {
+  type FlashcardSchedule,
+  loadFlashcardSchedule,
+  mergeSchedules,
+  orderByDue,
+  recordFlashcardAnswer,
+  saveFlashcardSchedule,
+} from './flashcards-progress';
 import type { ContentStudyMode, FlashcardFacet, PreparedFlashcard } from './types';
 
 function shuffle<T>(items: T[]): T[] {
@@ -37,6 +45,7 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 function cardHasPlayableFacet(c: Flashcard, mode: ContentStudyMode): boolean {
+  if (c.domaine === 'Procédure pénale') return (c.materiel?.length ?? 0) > 0;
   const hasMM = !!c.materielMoralComplet?.trim();
   const hasM = (c.materiel?.length ?? 0) > 0;
   const hasMo = !!c.moral?.trim();
@@ -50,6 +59,7 @@ function filterCardsByMode(cards: Flashcard[], mode: ContentStudyMode): Flashcar
 }
 
 function pickFacet(card: Flashcard, mode: ContentStudyMode): FlashcardFacet {
+  if (card.domaine === 'Procédure pénale') return 'materiel';
   const hasMM = !!card.materielMoralComplet?.trim();
   const hasM = (card.materiel?.length ?? 0) > 0;
   const hasMo = !!card.moral?.trim();
@@ -72,19 +82,22 @@ function pickFacet(card: Flashcard, mode: ContentStudyMode): FlashcardFacet {
   return opts[Math.floor(Math.random() * opts.length)]!;
 }
 
-function prepareDeck(cards: Flashcard[], mode: ContentStudyMode): PreparedFlashcard[] {
-  const prepared: PreparedFlashcard[] = cards.map((card) => ({
-    card,
-    facet: pickFacet(card, mode),
-  }));
-  return shuffle(prepared);
+function prepareDeck(
+  cards: Flashcard[],
+  mode: ContentStudyMode,
+  schedule: FlashcardSchedule,
+): PreparedFlashcard[] {
+  const { due, fresh, later } = orderByDue(cards, schedule);
+  const ordered = [...due, ...shuffle(fresh), ...later];
+  const dueIds = new Set(due.map((c) => c.id));
+  return ordered.map((card) => ({ card, facet: pickFacet(card, mode), due: dueIds.has(card.id) }));
 }
 
 function fasciculeMeta(num: number) {
   return fasciculesList.find((f) => f.numero === num);
 }
 
-type CategoryFilter = 'all' | 'atteintes-aux-biens' | 'atteintes-aux-personnes';
+type CategoryFilter = 'all' | 'atteintes-aux-biens' | 'atteintes-aux-personnes' | 'procedure-penale';
 
 function progressScopeFromUI(category: CategoryFilter, fascicule: number | 'all'): string {
   if (category !== 'all') return `c:${category}`;
@@ -102,6 +115,7 @@ function cardMatchesProgressScope(card: Flashcard, scope: string): boolean {
 const CAT_QUERY: Record<string, CategoryFilter> = {
   'atteintes-aux-biens': 'atteintes-aux-biens',
   'atteintes-aux-personnes': 'atteintes-aux-personnes',
+  'procedure-penale': 'procedure-penale',
 };
 
 type FlashcardsPageClientProps = {
@@ -136,6 +150,26 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   const [sessionReviewIds, setSessionReviewIds] = useState<string[]>([]);
   const [sessionDontKnowIds, setSessionDontKnowIds] = useState<string[]>([]);
   const [fcQuotaTick, setFcQuotaTick] = useState(0);
+  const [schedule, setSchedule] = useState<FlashcardSchedule>({});
+  const scheduleRef = useRef<FlashcardSchedule>({});
+  scheduleRef.current = schedule;
+
+  useEffect(() => {
+    const local = loadFlashcardSchedule();
+    setSchedule(local);
+    let cancelled = false;
+    void getFlashcardSchedule().then((remote) => {
+      if (cancelled || Object.keys(remote).length === 0) return;
+      setSchedule((prev) => {
+        const merged = mergeSchedules(prev, remote);
+        saveFlashcardSchedule(merged);
+        return merged;
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const exitToResultRef = useRef(false);
   const lastModeRef = useRef<ContentStudyMode>('mixed');
@@ -203,7 +237,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       if (cards.length === 0) return;
       lastModeRef.current = mode;
       lastScopeRef.current = scope;
-      let prepared = prepareDeck(cards, mode);
+      let prepared = prepareDeck(cards, mode, scheduleRef.current);
       if (maxFlashcardsPerDay != null) {
         const rem = Math.max(0, maxFlashcardsPerDay - getDailyFlashcardReviewCount());
         if (rem === 0) return;
@@ -242,6 +276,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       const current = d[i]!;
       const id = current.card.id;
       recordFlashcardAnswer(progressScope, id, kind);
+      setSchedule(loadFlashcardSchedule());
       void recordFlashcardReview({ cardId: id, scope: progressScope, bucket: kind });
 
       if (kind === 'know') setKnow((n) => n + 1);
@@ -315,6 +350,11 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     setIndex(0);
   };
 
+  const dueCounts = useMemo(() => {
+    const { due, fresh } = orderByDue(playableForMode, schedule);
+    return { due: due.length, fresh: fresh.length };
+  }, [playableForMode, schedule]);
+
   const prepared = index < deck.length ? deck[index] : null;
   const fascMeta = prepared ? fasciculeMeta(prepared.card.fascicule) : null;
 
@@ -357,6 +397,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                       { value: 'all', label: 'Toutes les cartes' },
                       { value: 'atteintes-aux-biens', label: 'Atteintes aux biens' },
                       { value: 'atteintes-aux-personnes', label: 'Atteintes aux personnes' },
+                      { value: 'procedure-penale', label: 'Procédure pénale' },
                     ] as const
                   ).map((cat) => (
                     <button
@@ -414,6 +455,12 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
               ) : null}
 
               {/* ── Contenu à réviser ── */}
+              {categoryFilter === 'procedure-penale' ? (
+                <p className='rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm text-ij-text-muted'>
+                  Délais, seuils, autorités et sanctions, en mode Par cœur : les cartes dues reviennent
+                  d’abord, puis les nouvelles.
+                </p>
+              ) : (
               <div className='space-y-3'>
                 <p className='text-[10px] font-black uppercase tracking-[0.15em] text-ij-text-muted'>Contenu à réviser</p>
                 <div className='grid grid-cols-3 gap-3'>
@@ -448,6 +495,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                 </div>
               </div>
 
+              )}
               {/* ── Messages d'état ── */}
               {filteredSource.length === 0 ? (
                 <p className='rounded-xl border border-ij-warning/20 bg-ij-warning/[0.07] px-4 py-3 text-sm text-ij-warning/90'>
@@ -464,7 +512,17 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
               {playableForMode.length > 0 ? (
                 <div className='space-y-4'>
                   <div className='flex items-center justify-between rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm'>
-                    <span className='text-ij-text-muted'>Cartes disponibles</span>
+                    <span className='text-ij-text-muted'>
+                      {dueCounts.due > 0 ? (
+                        <>
+                          <span className='font-bold text-ij-accent'>{dueCounts.due} à revoir aujourd’hui</span>
+                          {' · '}
+                          {dueCounts.fresh} nouvelles
+                        </>
+                      ) : (
+                        <>Aucune carte due · {dueCounts.fresh} nouvelles</>
+                      )}
+                    </span>
                     <div className='flex items-center gap-2'>
                       <span className='font-bold tabular-nums text-ij-warning'>{playableForMode.length}</span>
                       <span className='text-ij-text-muted'>·</span>

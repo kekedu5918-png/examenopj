@@ -178,7 +178,7 @@ export const flashcardsF01P1Supplement: Flashcard[] = [
     'Atteintes involontaires à l’intégrité',
     'Les atteintes involontaires à l\'intégrité par conducteur de VTM — ITT ≤ 3 mois (sans violence routière)',
     '**Imprudence du conducteur de VTM, ITT ≤ 3 mois, sans les circonstances du homicide/blessures routiers.**',
-    '*Art. 222-19-1 C.P.* — 2 ans / 30 000 €.',
+    '*Art. 222-20-1 C.P.* — 2 ans / 30 000 €.',
     `**ÉLÉMENT MATÉRIEL :** conducteur VTM / faute simple / ITT ≤ 3 mois / **sans** les comportements du 221-18 / causalité.
 
 **ÉLÉMENT MORAL :** pas d’intention de blesser.`,
