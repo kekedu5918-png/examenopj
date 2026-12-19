@@ -33,14 +33,14 @@ export function ViewToggle({ className }: Props) {
   useEffect(() => {
     if (!mounted || vueFromUrl != null) return;
     const ls = parseInfractionsVue(window.localStorage.getItem(LS_KEY));
-    if (ls && ls !== 'liste') {
+    if (ls && ls !== 'tableau') {
       const p = new URLSearchParams(searchParams.toString());
       p.set('vue', ls);
       router.replace(`${pathname}?${p.toString()}`, { scroll: false });
     }
   }, [mounted, pathname, router, searchParams, vueFromUrl]);
 
-  const mode: InfractionsViewMode = vueFromUrl ?? 'liste';
+  const mode: InfractionsViewMode = vueFromUrl ?? 'tableau';
 
   const setMode = useCallback(
     (next: InfractionsViewMode) => {
@@ -50,7 +50,7 @@ export function ViewToggle({ className }: Props) {
         /* ignore */
       }
       const p = new URLSearchParams(searchParams.toString());
-      if (next === 'liste') p.delete('vue');
+      if (next === 'tableau') p.delete('vue');
       else p.set('vue', next);
       const qs = p.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });

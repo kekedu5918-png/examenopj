@@ -1,0 +1,129 @@
+import type { InfractionCatalogItem, RecapPriorite } from '@/data/recapitulatif-data';
+import { PRIORITE_ORDER } from '@/data/recapitulatif-data';
+import { derivePeineFromLegal, stripMdBold } from '@/utils/infraction-display-derive';
+
+export type InfractionNature = 'crime' | 'delit' | 'contravention' | 'a-verifier';
+export type InfractionSortKey = 'priorite' | 'classification' | 'nom' | 'article' | 'nature';
+export type SortDirection = 'asc' | 'desc';
+
+export const PRIORITE_META: Record<
+  RecapPriorite,
+  { label: string; shortLabel: string; dots: 1 | 2 | 3; description: string }
+> = {
+  core: {
+    label: 'Incontournable',
+    shortLabel: 'Incontournable',
+    dots: 3,
+    description: 'À savoir par cœur en premier : qualification centrale et très transversale.',
+  },
+  freq: {
+    label: 'Forte chance',
+    shortLabel: 'Forte chance',
+    dots: 2,
+    description: 'Forte chance d’être mobilisée dans un cas pratique ou à l’oral : à maîtriser juste après les incontournables.',
+  },
+  secours: {
+    label: 'À connaître',
+    shortLabel: 'À connaître',
+    dots: 1,
+    description: 'Dans le référentiel à connaître, sans signal renforcé de priorité dans nos données éditoriales.',
+  },
+};
+
+export const NATURE_META: Record<InfractionNature, { label: string; order: number }> = {
+  crime: { label: 'Crime', order: 0 },
+  delit: { label: 'Délit', order: 1 },
+  contravention: { label: 'Contravention', order: 2 },
+  'a-verifier': { label: 'Nature à vérifier', order: 3 },
+};
+
+/**
+ * Nature déduite uniquement du libellé de peine déjà présent dans la fiche.
+ * Si la peine n'est pas renseignée dans le champ légal, on ne devine pas.
+ */
+export function getInfractionNature(item: Pick<InfractionCatalogItem, 'legal'>): InfractionNature {
+  const peine = derivePeineFromLegal(item.legal);
+  if (peine.label === '—') return 'a-verifier';
+  if (peine.tier === 'crime') return 'crime';
+  if (peine.tier === 'contravention') return 'contravention';
+  return 'delit';
+}
+
+export function getPriorite(item: Pick<InfractionCatalogItem, 'priorite'>): RecapPriorite {
+  return item.priorite ?? 'secours';
+}
+
+const FASCICULE_ORDER: Record<InfractionCatalogItem['fascicule'], number> = {
+  F01: 1,
+  F02: 2,
+  F03: 3,
+  F04: 4,
+  F05: 5,
+  F06: 6,
+  F07: 7,
+};
+
+function compareText(a: string, b: string): number {
+  return stripMdBold(a).localeCompare(stripMdBold(b), 'fr', { numeric: true, sensitivity: 'base' });
+}
+
+export function compareInfractions(
+  a: InfractionCatalogItem,
+  b: InfractionCatalogItem,
+  sortKey: InfractionSortKey,
+  direction: SortDirection = 'asc',
+): number {
+  const dir = direction === 'asc' ? 1 : -1;
+  let cmp = 0;
+
+  if (sortKey === 'priorite') {
+    cmp = PRIORITE_ORDER[getPriorite(a)] - PRIORITE_ORDER[getPriorite(b)];
+    if (cmp === 0) cmp = FASCICULE_ORDER[a.fascicule] - FASCICULE_ORDER[b.fascicule];
+    if (cmp === 0) cmp = compareText(a.groupTitle, b.groupTitle);
+    if (cmp === 0) cmp = compareText(a.infraction, b.infraction);
+  } else if (sortKey === 'classification') {
+    cmp = FASCICULE_ORDER[a.fascicule] - FASCICULE_ORDER[b.fascicule];
+    if (cmp === 0) cmp = compareText(a.groupTitle, b.groupTitle);
+    if (cmp === 0) cmp = PRIORITE_ORDER[getPriorite(a)] - PRIORITE_ORDER[getPriorite(b)];
+    if (cmp === 0) cmp = compareText(a.infraction, b.infraction);
+  } else if (sortKey === 'nom') {
+    cmp = compareText(a.infraction, b.infraction);
+  } else if (sortKey === 'article') {
+    cmp = compareText(a.legal, b.legal);
+    if (cmp === 0) cmp = compareText(a.infraction, b.infraction);
+  } else {
+    cmp = NATURE_META[getInfractionNature(a)].order - NATURE_META[getInfractionNature(b)].order;
+    if (cmp === 0) cmp = PRIORITE_ORDER[getPriorite(a)] - PRIORITE_ORDER[getPriorite(b)];
+    if (cmp === 0) cmp = compareText(a.infraction, b.infraction);
+  }
+
+  return cmp * dir;
+}
+
+export function sortInfractions(
+  items: InfractionCatalogItem[],
+  sortKey: InfractionSortKey,
+  direction: SortDirection = 'asc',
+): InfractionCatalogItem[] {
+  return [...items].sort((a, b) => compareInfractions(a, b, sortKey, direction));
+}
+
+export function countByPriorite(items: InfractionCatalogItem[]): Record<RecapPriorite, number> {
+  return items.reduce<Record<RecapPriorite, number>>(
+    (acc, item) => {
+      acc[getPriorite(item)] += 1;
+      return acc;
+    },
+    { core: 0, freq: 0, secours: 0 },
+  );
+}
+
+export function countByNature(items: InfractionCatalogItem[]): Record<InfractionNature, number> {
+  return items.reduce<Record<InfractionNature, number>>(
+    (acc, item) => {
+      acc[getInfractionNature(item)] += 1;
+      return acc;
+    },
+    { crime: 0, delit: 0, contravention: 0, 'a-verifier': 0 },
+  );
+}

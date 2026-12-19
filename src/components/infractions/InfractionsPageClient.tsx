@@ -4,13 +4,13 @@ import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, BookOpen, Check, Gavel, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Check, Gavel, Info, MessageCircle, RotateCcw, Search, Trophy } from 'lucide-react';
 
 import { ContentReviewStrip } from '@/components/content/ContentReviewStrip';
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { InfractionDetailBubble } from '@/components/infractions/InfractionDetailBubble';
 import { getCardVariants, getGridContainerVariants } from '@/components/infractions/infractions-motion';
-import { InfractionsTable } from '@/components/infractions/InfractionsTable';
+import { InfractionsTable, PriorityBadge } from '@/components/infractions/InfractionsTable';
 import { useInfractionMaitrise } from '@/components/infractions/use-infraction-maitrise';
 import { type InfractionsViewMode, parseInfractionsVue, ViewToggle } from '@/components/infractions/ViewToggle';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
@@ -26,7 +26,6 @@ import {
 import {
   type InfractionCatalogItem,
   infractionToRecapFilter,
-  PRIORITE_EXAMEN_BADGE,
   PRIORITE_ORDER,
   type RecapPriorite,
 } from '@/data/recapitulatif-data';
@@ -34,6 +33,14 @@ import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
 import { derivePeineFromLegal, peineTierTextClass } from '@/utils/infraction-display-derive';
+import {
+  countByNature,
+  countByPriorite,
+  getInfractionNature,
+  type InfractionNature,
+  NATURE_META,
+  PRIORITE_META,
+} from '@/utils/infractions-table';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
 function stripForSearch(s: string): string {
@@ -89,8 +96,18 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const searchParams = useSearchParams();
 
   const [query, setQuery] = useState(initialQuery);
-  const [familyFilter, setFamilyFilter] = useState<InfractionFamily>('all');
-  const [prioriteTier, setPrioriteTier] = useState<RecapPriorite | 'all'>('all');
+  const [familyFilter, setFamilyFilter] = useState<InfractionFamily>(() => {
+    const f = searchParams.get('famille');
+    return INFRACTION_FAMILY_OPTIONS.some((o) => o.id === f) ? (f as InfractionFamily) : 'all';
+  });
+  const [prioriteTier, setPrioriteTier] = useState<RecapPriorite | 'all'>(() => {
+    const v = searchParams.get('priorite');
+    return v === 'core' || v === 'freq' || v === 'secours' ? v : 'all';
+  });
+  const [natureFilter, setNatureFilter] = useState<InfractionNature | 'all'>(() => {
+    const v = searchParams.get('nature');
+    return v === 'crime' || v === 'delit' || v === 'contravention' || v === 'a-verifier' ? v : 'all';
+  });
   const [selected, setSelected] = useState<InfractionCatalogItem | null>(null);
   const [deepLinkReady, setDeepLinkReady] = useState(false);
 
@@ -98,7 +115,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const shouldReduceMotion = usePrefersReducedMotion();
   const maitrise = useInfractionMaitrise();
 
-  const vue = useMemo(() => parseInfractionsVue(searchParams.get('vue')) ?? 'liste', [searchParams]);
+  const vue = useMemo(() => parseInfractionsVue(searchParams.get('vue')) ?? 'tableau', [searchParams]);
   const focusId = searchParams.get('focus');
 
   useEffect(() => {
@@ -116,6 +133,22 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       window.history.replaceState(null, '', path);
     }
   }, [debouncedQuery]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const next = new URL(window.location.href);
+    const setOrDelete = (key: string, value: string) => {
+      if (value === 'all') next.searchParams.delete(key);
+      else next.searchParams.set(key, value);
+    };
+    setOrDelete('famille', familyFilter);
+    setOrDelete('priorite', prioriteTier);
+    setOrDelete('nature', natureFilter);
+    const path = `${next.pathname}${next.search}${next.hash}`;
+    if (path !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.replaceState(null, '', path);
+    }
+  }, [familyFilter, natureFilter, prioriteTier]);
 
   const catalogIndex = useMemo(() => {
     const m = new Map<string, number>();
@@ -149,6 +182,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     const list = catalog.filter((item) => {
       if (!matchesInfractionFamily(item, familyFilter)) return false;
       if (prioriteTier !== 'all' && (item.priorite ?? 'secours') !== prioriteTier) return false;
+      if (natureFilter !== 'all' && getInfractionNature(item) !== natureFilter) return false;
       if (!q) return true;
       const hay = `${stripForSearch(item.infraction)} ${stripForSearch(item.legal)} ${stripForSearch(item.groupTitle)} ${stripForSearch(item.materiel)} ${stripForSearch(item.moral)}`;
       return hay.includes(q);
@@ -164,7 +198,29 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       if (pa !== pb) return pa - pb;
       return byCatalogOrder(a, b);
     });
-  }, [catalog, catalogIndex, debouncedQuery, familyFilter, prioriteTier]);
+  }, [catalog, catalogIndex, debouncedQuery, familyFilter, natureFilter, prioriteTier]);
+
+  const familyCounts = useMemo(() => {
+    const counts = new Map<InfractionFamily, number>();
+    for (const opt of INFRACTION_FAMILY_OPTIONS) {
+      counts.set(opt.id, opt.id === 'all' ? catalog.length : catalog.filter((i) => matchesInfractionFamily(i, opt.id)).length);
+    }
+    return counts;
+  }, [catalog]);
+  const prioriteCounts = useMemo(() => countByPriorite(catalog), [catalog]);
+  const natureCounts = useMemo(() => countByNature(catalog), [catalog]);
+  const masteredCount = useMemo(
+    () => (maitrise.ready ? catalog.filter((i) => maitrise.has(i.id)).length : 0),
+    [catalog, maitrise],
+  );
+  const masteredPct = catalog.length ? Math.round((masteredCount / catalog.length) * 100) : 0;
+  const hasActiveFilters = Boolean(query.trim()) || familyFilter !== 'all' || prioriteTier !== 'all' || natureFilter !== 'all';
+  const resetFilters = () => {
+    setQuery('');
+    setFamilyFilter('all');
+    setPrioriteTier('all');
+    setNatureFilter('all');
+  };
 
   const openInListe = (id: string) => {
     const p = new URLSearchParams(searchParams.toString());
@@ -184,77 +240,149 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         titleAs='h1'
         titleGradient
         size='display'
-        subtitle={`${catalog.length} infractions à maîtriser pour l’épreuve 1. Pour chacune : élément légal, matériel, moral et repères d’examen. Filtre par famille (personnes, biens, etc.) et probabilité ; la recherche affine ta sélection.`}
-        className='mb-6'
+        subtitle={`${catalog.length} infractions en tableau : classe par classification, cherche sans accents, repère les incontournables et coche ce que tu maîtrises. Simple, rapide, fait pour réviser sur téléphone.`}
+        className='mb-5'
       />
 
-      <ViewToggle className='mb-6' />
-
-      <ContentReviewStrip className='mb-8' />
-
-      <GlassCard radius='3xl' topGlow className='mb-8 space-y-4 p-6' padding=''>
-        <div className='flex flex-col gap-4 lg:flex-row lg:items-end'>
-          <div className='min-w-0 flex-1 space-y-2'>
-            <label htmlFor='inf-search' className='text-sm font-medium text-ij-text'>
-              Rechercher une infraction
-            </label>
-            <input
-              id='inf-search'
-              data-testid='infractions-search'
-              type='search'
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder='Ex. : extorsion, 223-1, vol…'
-              className='w-full rounded-xl border border-ij-border bg-ij-surface-2 px-4 py-3 text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent/40 focus:ring-2 focus:ring-ij-accent/20'
-            />
-          </div>
-          <div className='w-full shrink-0 space-y-1 lg:w-56'>
-            <label htmlFor='inf-strate' className='text-xs font-medium text-ij-text-muted'>
-              Probabilité à l’examen
-            </label>
-            <select
-              id='inf-strate'
-              value={prioriteTier}
-              onChange={(e) => setPrioriteTier(e.target.value as RecapPriorite | 'all')}
-              className='w-full rounded-xl border border-ij-border bg-ij-surface-2 px-3 py-3 text-sm text-ij-text outline-none focus:border-ij-accent/40 focus:ring-2 focus:ring-ij-accent/20'
-            >
-              <option value='all'>Toutes (ordre du programme officiel)</option>
-              <option value='core'>Uniquement prioritaires</option>
-              <option value='freq'>Uniquement très probables</option>
-              <option value='secours'>Uniquement à sécuriser</option>
-            </select>
-          </div>
+      <div className='mb-5 grid gap-3 sm:grid-cols-3'>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 shadow-ij-card'>
+          <p className='text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>À savoir par cœur</p>
+          <p className='mt-1 text-3xl font-black tabular-nums text-ij-text'>{prioriteCounts.core}</p>
+          <p className='text-sm text-ij-text-muted'>incontournables en premier</p>
         </div>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 shadow-ij-card'>
+          <p className='text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Forte chance</p>
+          <p className='mt-1 text-3xl font-black tabular-nums text-ij-text'>{prioriteCounts.freq}</p>
+          <p className='text-sm text-ij-text-muted'>à maîtriser juste après</p>
+        </div>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 shadow-ij-card'>
+          <div className='flex items-center justify-between gap-3'>
+            <p className='text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Ta progression</p>
+            <Trophy className='h-5 w-5 text-ij-success' aria-hidden />
+          </div>
+          <p className='mt-1 text-3xl font-black tabular-nums text-ij-text'>
+            {masteredCount}<span className='text-base font-bold text-ij-text-muted'>/{catalog.length}</span>
+          </p>
+          <div className='mt-2 h-2.5 overflow-hidden rounded-full bg-ij-bg' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
+            <div className='h-full rounded-full bg-ij-success transition-[width] duration-500 motion-reduce:transition-none' style={{ width: `${masteredPct}%` }} />
+          </div>
+          <p className='mt-1.5 text-sm text-ij-text-muted'>{masteredPct} % cochées « je maîtrise »</p>
+        </div>
+      </div>
+
+      <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+        <ViewToggle />
+        <details className='group max-w-xl text-sm text-ij-text-muted'>
+          <summary className='inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-ij-border bg-ij-surface px-4 py-2 font-semibold text-ij-text transition hover:border-ij-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 [&::-webkit-details-marker]:hidden'>
+            <Info className='h-4 w-4 text-ij-accent' aria-hidden />
+            Comment lire les chances ?
+          </summary>
+          <div className='mt-3 space-y-2 rounded-2xl border border-ij-border bg-ij-surface p-4 leading-relaxed shadow-ij-card'>
+            <p><strong className='text-ij-text'>Ce n’est pas une prédiction du sujet.</strong> Aucune statistique d’annales n’est inventée : c’est une priorité de révision éditoriale, issue du champ « priorité examen » déjà présent dans les fiches et des listes DPG/DPS à savoir par cœur.</p>
+            <p><strong className='text-ij-text'>●●● Incontournable</strong> : {PRIORITE_META.core.description}</p>
+            <p><strong className='text-ij-text'>●●○ Forte chance</strong> : {PRIORITE_META.freq.description}</p>
+            <p><strong className='text-ij-text'>●○○ À connaître</strong> : {PRIORITE_META.secours.description} Elle peut donc quand même tomber : on la révise après les deux premiers niveaux.</p>
+          </div>
+        </details>
+      </div>
+
+      <ContentReviewStrip className='mb-5' />
+
+      <GlassCard radius='3xl' className='sticky top-[4.75rem] z-30 mb-5 space-y-4 border-ij-border bg-ij-surface/95 p-4 shadow-ij-card backdrop-blur sm:p-5' padding=''>
+        <div className='relative'>
+          <label htmlFor='inf-search' className='sr-only'>Rechercher une infraction, un article ou un thème</label>
+          <Search className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ij-text-subtle' aria-hidden />
+          <input
+            id='inf-search'
+            data-testid='infractions-search'
+            type='search'
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder='Chercher : extorsion, 223-1, sequestration…'
+            className='min-h-12 w-full rounded-2xl border border-ij-border bg-ij-bg py-3 pl-12 pr-4 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
+          />
+        </div>
+
         <div>
-          <p className='mb-2 text-xs font-medium text-ij-text-muted'>Famille d’infractions</p>
-          <p className='mb-2 text-[11px] text-ij-text-muted'>Coche une ou plusieurs familles pour restreindre la liste.</p>
-          <div className='flex flex-wrap gap-2'>
+          <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Classification</p>
+          <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' aria-label='Filtrer par classification'>
             {INFRACTION_FAMILY_OPTIONS.map((opt) => (
               <button
                 key={opt.id}
                 type='button'
                 title={opt.hint}
+                aria-pressed={familyFilter === opt.id}
                 onClick={() => setFamilyFilter(opt.id)}
-                className={`rounded-xl border px-3 py-2 text-left text-sm font-medium transition ${
+                className={cn(
+                  'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                   familyFilter === opt.id
-                    ? 'border-ij-accent/50 bg-ij-accent/15 text-ij-text'
-                    : 'border-ij-border bg-ij-bg/50 text-ij-text-muted hover:border-ij-border hover:bg-ij-text/[0.03]'
-                }`}
+                    ? 'border-ij-accent bg-ij-accent text-white'
+                    : 'border-ij-border bg-ij-bg text-ij-text-muted hover:border-ij-accent/40 hover:text-ij-text',
+                )}
               >
-                {opt.label}
+                {opt.id === 'all' ? 'Toutes' : opt.label}
+                <span className={cn('rounded-full px-1.5 py-0.5 text-[11px] font-black tabular-nums', familyFilter === opt.id ? 'bg-white/20 text-white' : 'bg-ij-surface text-ij-text-subtle')}>
+                  {familyCounts.get(opt.id) ?? 0}
+                </span>
               </button>
             ))}
           </div>
         </div>
-        <p className='flex flex-wrap items-center gap-2 font-ij-sans text-sm text-ij-text-muted'>
-          <BookOpen className='h-4 w-4 text-ij-accent/80' aria-hidden />
-          <span>
-            {filtered.length} infraction{filtered.length > 1 ? 's' : ''}
-            {prioriteTier === 'all'
-              ? ' — ordre : thèmes du programme officiel'
-              : ' — filtre probabilité actif ; sous-ordre : programme officiel'}
-          </span>
-        </p>
+
+        <div className='grid gap-4 lg:grid-cols-2'>
+          <div>
+            <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Chances à l’épreuve</p>
+            <div className='flex flex-wrap gap-2' aria-label='Filtrer par priorité de révision'>
+              <button type='button' aria-pressed={prioriteTier === 'all'} onClick={() => setPrioriteTier('all')} className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', prioriteTier === 'all' ? 'border-ij-text bg-ij-text text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}>
+                Toutes · {catalog.length}
+              </button>
+              {(['core', 'freq', 'secours'] as RecapPriorite[]).map((tier) => (
+                <button
+                  key={tier}
+                  type='button'
+                  aria-pressed={prioriteTier === tier}
+                  onClick={() => setPrioriteTier(tier)}
+                  className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', prioriteTier === tier ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}
+                >
+                  {'●'.repeat(PRIORITE_META[tier].dots)}{'○'.repeat(3 - PRIORITE_META[tier].dots)} {PRIORITE_META[tier].label} · {prioriteCounts[tier]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Nature</p>
+            <div className='flex flex-wrap gap-2' aria-label='Filtrer par nature'>
+              <button type='button' aria-pressed={natureFilter === 'all'} onClick={() => setNatureFilter('all')} className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', natureFilter === 'all' ? 'border-ij-text bg-ij-text text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}>
+                Toutes
+              </button>
+              {(['crime', 'delit', 'contravention', 'a-verifier'] as InfractionNature[])
+                .filter((n) => natureCounts[n] > 0)
+                .map((nature) => (
+                  <button
+                    key={nature}
+                    type='button'
+                    aria-pressed={natureFilter === nature}
+                    onClick={() => setNatureFilter(nature)}
+                    className={cn('min-h-11 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60', natureFilter === nature ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:text-ij-text')}
+                  >
+                    {NATURE_META[nature].label} · {natureCounts[nature]}
+                  </button>
+                ))}
+            </div>
+          </div>
+        </div>
+
+        <div className='flex flex-wrap items-center justify-between gap-3 border-t border-ij-border/70 pt-3'>
+          <p className='flex items-center gap-2 text-sm font-semibold text-ij-text' aria-live='polite'>
+            <BookOpen className='h-4 w-4 text-ij-accent' aria-hidden />
+            {filtered.length} infraction{filtered.length > 1 ? 's' : ''} affichée{filtered.length > 1 ? 's' : ''}
+          </p>
+          {hasActiveFilters ? (
+            <button type='button' onClick={resetFilters} className='inline-flex min-h-11 items-center gap-2 rounded-full border border-ij-border bg-ij-bg px-4 py-2 text-sm font-semibold text-ij-text-muted transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
+              <RotateCcw className='h-4 w-4' aria-hidden /> Réinitialiser
+            </button>
+          ) : null}
+        </div>
       </GlassCard>
 
       <InfractionsViewBody
@@ -273,7 +401,13 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       />
 
       {filtered.length === 0 ? (
-        <p className='py-12 text-center text-ij-text-subtle'>Aucune infraction ne correspond à ta recherche.</p>
+        <div className='rounded-3xl border border-dashed border-ij-border bg-ij-surface px-6 py-14 text-center'>
+          <p className='text-lg font-bold text-ij-text'>Rien ne correspond à ces filtres</p>
+          <p className='mx-auto mt-2 max-w-md text-sm leading-relaxed text-ij-text-muted'>Essaie un autre mot, un numéro d’article, ou réinitialise pour revoir les {catalog.length} infractions.</p>
+          <button type='button' onClick={resetFilters} className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
+            <RotateCcw className='h-4 w-4' aria-hidden /> Tout réafficher
+          </button>
+        </div>
       ) : null}
     </InteriorPageShell>
   );
@@ -366,8 +500,6 @@ function InfractionsListView({
                 >
                   <AnimatePresence initial={false} mode='popLayout'>
                     {g.items.map((item) => {
-                      const pTier = (item.priorite ?? 'secours') as RecapPriorite;
-                      const badge = PRIORITE_EXAMEN_BADGE[pTier];
                       const isFocused = focusId === item.id;
                       const mastered = hasMaitrise(item.id);
                       return (
@@ -413,14 +545,7 @@ function InfractionsListView({
                                         <h2 className='font-ij-display text-lg font-bold leading-snug text-ij-text md:text-xl'>
                                           <FlashcardRichText text={item.infraction} inline />
                                         </h2>
-                                        <span
-                                          className={cn(
-                                            'rounded-lg border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide',
-                                            badge.className,
-                                          )}
-                                        >
-                                          {badge.label}
-                                        </span>
+                                        <PriorityBadge item={item} compact />
                                       </div>
                                       <p className='font-[family-name:var(--font-jetbrains-mono),ui-monospace,monospace] text-xs text-ij-accent/90'>
                                         {item.legal}
@@ -518,7 +643,7 @@ function InfractionsViewBody({
 }) {
   return (
     <>
-      {vue === 'tableau' ? <InfractionsTable rows={filtered} onOpenInListe={openInListe} /> : null}
+      {vue === 'tableau' ? <InfractionsTable rows={filtered} onOpenInListe={openInListe} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} /> : null}
 
       {vue === 'liste' ? (
         <InfractionsListView

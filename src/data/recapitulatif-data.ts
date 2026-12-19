@@ -24,15 +24,15 @@ export const PRIORITE_ORDER: Record<RecapPriorite, number> = {
 
 export const PRIORITE_EXAMEN_BADGE: Record<RecapPriorite, { label: string; className: string }> = {
   core: {
-    label: 'Prioritaire',
+    label: 'Incontournable',
     className: 'border-ij-danger/45 bg-ij-danger/15 text-ij-text',
   },
   freq: {
-    label: 'Très probable',
+    label: 'Forte chance',
     className: 'border-ij-warning/45 bg-ij-warning/12 text-ij-text',
   },
   secours: {
-    label: 'À sécuriser',
+    label: 'À connaître',
     className: 'border-ij-border bg-ij-text/[0.08] text-ij-text-muted',
   },
 };

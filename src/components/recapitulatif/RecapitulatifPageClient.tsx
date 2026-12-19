@@ -201,9 +201,9 @@ export function RecapitulatifPageClient({
             {(
               [
                 ['all', 'Toutes', ''] as const,
-                ['core', 'Prioritaire', PRIORITE_EXAMEN_BADGE.core.className] as const,
-                ['freq', 'Très probable', PRIORITE_EXAMEN_BADGE.freq.className] as const,
-                ['secours', 'À sécuriser', PRIORITE_EXAMEN_BADGE.secours.className] as const,
+                ['core', 'Incontournable', PRIORITE_EXAMEN_BADGE.core.className] as const,
+                ['freq', 'Forte chance', PRIORITE_EXAMEN_BADGE.freq.className] as const,
+                ['secours', 'À connaître', PRIORITE_EXAMEN_BADGE.secours.className] as const,
               ] as const
             ).map(([v, label, badgeCn]) => (
               <button
