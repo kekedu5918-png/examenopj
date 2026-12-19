@@ -116,7 +116,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
         esc(PRIORITE_META[getPriorite(r)].label),
         esc(condenseMaterielKeys(r.materiel)),
         esc(stripMdBold(r.moral)),
-        esc(derivePeineFromLegal(r.legal).label),
+        esc(r.peines?.peineSimple ?? derivePeineFromLegal(r.legal).label),
       ].join(';');
     });
     const blob = new Blob(['\ufeff' + header.join(';') + '\n' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
@@ -270,7 +270,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     <td className='px-4 py-3 align-middle font-ij-mono text-[13px] font-semibold leading-snug text-ij-accent'>{item.legal}</td>
                     <td className='px-4 py-3 align-middle'>
                       <span className='block text-sm font-bold text-ij-text'>{getInfractionNature(item) === 'a-verifier' ? '—' : NATURE_META[getInfractionNature(item)].label}</span>
-                      <span className='mt-0.5 block font-ij-mono text-xs text-ij-text-muted'>{peine.label}</span>
+                      <span className='mt-0.5 block font-ij-mono text-xs text-ij-text-muted'>{item.peines?.peineSimple ?? peine.label}</span>
                     </td>
                     <td className='px-3 py-3 text-center align-middle'>
                       <button

@@ -1,0 +1,581 @@
+[
+  {
+    "fascicule": "F05",
+    "infraction": "L’usage illicite de stupéfiants",
+    "legal": "Art. L. 3421-1 al. 1 C.S.P. (définit et réprime)",
+    "peineSimple": "1 an d’emprisonnement et 3 750 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Infraction commise dans l’exercice ou à l’occasion de l’exercice de ses fonctions par une personne dépositaire de l’autorité publique ou chargée d’une mission de service public, ou par le personnel d’une entreprise de transport routier, ferroviaire, maritime ou aérien, de marchandises ou de voyageurs exerçant des fonctions mettant en cause la sécurité du transport (art. L. 3421-1 al. 2 C.S.P.)",
+        "peine": "5 ans d’emprisonnement et 75 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « L’usage illicite de stupéfiants », IV-V, p. 6"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "La provocation d’un majeur à l’usage ou au trafic de stupéfiants (ou présentation sous un jour favorable)",
+    "legal": "Art. L. 3421-4 al. 1 et 2 C.S.P. (définit et réprime)",
+    "peineSimple": "5 ans d’emprisonnement et 75 000 € d’amende (délit, art. L. 3421-4 al. 1 et 2 C.S.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Provocation directe commise dans des établissements d’enseignement ou d’éducation ou dans les locaux de l’administration, ainsi que, lors des entrées ou sorties des élèves ou du public ou dans un temps très voisin de celles-ci, aux abords de ces établissements ou locaux (art. L. 3421-4 al. 3 C.S.P.)",
+        "peine": "7 ans d’emprisonnement et 100 000 € d’amende"
+      },
+      {
+        "circonstance": "Délit commis par voie de la presse écrite ou audiovisuelle (art. L. 3421-4 al. 4 C.S.P.)",
+        "peine": "Dispositions particulières des lois régissant la presse applicables pour la détermination des personnes responsables (pas de peine chiffrée distincte dans le tableau)"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « La provocation d’un majeur à l’usage ou au trafic de stupéfiants », IV-V, p. 9"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "La direction ou l’organisation d’un trafic de stupéfiants",
+    "legal": "Art. 222-34 al. 1 C.P. (définit et réprime)",
+    "peineSimple": "Réclusion criminelle à perpétuité et 7 500 000 € d’amende, période de sûreté (crime)",
+    "aggravantes": [],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « La direction ou l’organisation d’un trafic de stupéfiants », IV-V, p. 11-12 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "La production ou la fabrication illicites de stupéfiants",
+    "legal": "Art. 222-35 al. 1 C.P. (réprime)",
+    "peineSimple": "20 ans de réclusion criminelle et 7 500 000 € d’amende, période de sûreté (crime)",
+    "aggravantes": [
+      {
+        "circonstance": "Faits commis en bande organisée (art. 222-35 al. 2 C.P.)",
+        "peine": "30 ans de réclusion criminelle et 7 500 000 € d’amende, période de sûreté"
+      },
+      {
+        "circonstance": "Infraction commise par un majeur agissant avec l’aide ou assistance, directe ou indirecte, d’un mineur pour le transport, la détention, l’offre, la cession, l’acquisition ou la vente de stupéfiants, par un majeur (art. 222-37-1 al. 1 C.P.) (art. 222-37-1, 2° C.P.)",
+        "peine": "30 ans de réclusion criminelle et 7 500 000 € d’amende, période de sûreté"
+      },
+      {
+        "circonstance": "Cumul : bande organisée (art. 222-35 al. 2 C.P.) et majeur agissant avec l’aide ou assistance, directe ou indirecte, d’un mineur pour le transport, la détention, l’offre, la cession, l’acquisition ou la vente de stupéfiants, par un majeur (art. 222-37-1 al. 1 C.P.) (art. 222-37-1, 3° C.P.)",
+        "peine": "Réclusion criminelle à perpétuité et 7 500 000 € d’amende, période de sûreté"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « La production ou la fabrication illicites de stupéfiants », IV-V, p. 14"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "L’importation ou l’exportation illicites de stupéfiants",
+    "legal": "Art. 222-36 al. 1 C.P. (réprime)",
+    "peineSimple": "10 ans d’emprisonnement et 7 500 000 € d’amende, période de sûreté (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Infraction commise par un majeur agissant avec l’aide ou assistance, directe ou indirecte, d’un mineur pour le transport, la détention, l’offre, la cession, l’acquisition ou la vente de stupéfiants, par un majeur (art. 222-37-1 al. 1 C.P.) (art. 222-37-1, 1° C.P.)",
+        "peine": "15 ans de réclusion criminelle et 7 500 000 € d’amende, période de sûreté (crime)"
+      },
+      {
+        "circonstance": "Faits commis en bande organisée (art. 222-36 al. 2 C.P.)",
+        "peine": "30 ans de réclusion criminelle et 7 500 000 € d’amende, période de sûreté (crime)"
+      },
+      {
+        "circonstance": "Cumul : bande organisée (art. 222-36 al. 2 C.P.) et majeur agissant avec l’aide ou assistance, directe ou indirecte, d’un mineur pour le transport, la détention, l’offre, la cession, l’acquisition ou la vente de stupéfiants, par un majeur (art. 222-37-1 al. 1 C.P.) (art. 222-37-1, 3° C.P.)",
+        "peine": "Réclusion criminelle à perpétuité et 7 500 000 € d’amende, période de sûreté (crime)"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « L’importation ou l’exportation illicites de stupéfiants », IV-V, p. 17"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "Le transport, la détention, l’offre, la cession, l’acquisition ou l’emploi illicites de stupéfiants",
+    "legal": "Art. 222-37 al. 1 C.P. (réprime)",
+    "peineSimple": "10 ans d’emprisonnement et 7 500 000 € d’amende, période de sûreté (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Infraction commise par un majeur agissant avec l’aide ou assistance, directe ou indirecte, d’un mineur pour le transport, la détention, l’offre, la cession, l’acquisition ou la vente de stupéfiants, par un majeur (art. 222-37-1 al. 1 C.P.) (art. 222-37-1, 1° C.P.)",
+        "peine": "15 ans de réclusion criminelle et 7 500 000 € d’amende, période de sûreté (crime)"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « Le transport, la détention, l’offre, la cession, l’acquisition ou l’emploi illicites de stupéfiants », IV-V, p. 20-21"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "La facilitation de l’usage illicite de stupéfiants",
+    "legal": "Art. 222-37 al. 2 C.P. (définit et réprime)",
+    "peineSimple": "10 ans d’emprisonnement et 7 500 000 € d’amende, période de sûreté (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Infraction commise par un majeur agissant avec l’aide ou assistance, directe ou indirecte, d’un mineur pour le transport, la détention, l’offre, la cession, l’acquisition ou la vente de stupéfiants, par un majeur (art. 222-37-1 al. 1 C.P.) (art. 222-37-1, 1° C.P.)",
+        "peine": "15 ans de réclusion criminelle et 7 500 000 € d’amende, période de sûreté (crime)"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « La facilitation à l’usage illicite de stupéfiants », IV-V, p. 23"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "La cession ou l’offre illicite de stupéfiants en vue d’une consommation personnelle",
+    "legal": "Art. 222-39 al. 1 C.P. (définit et réprime)",
+    "peineSimple": "5 ans d’emprisonnement et 75 000 € d’amende, période de sûreté (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Stupéfiants offerts ou cédés à des mineurs (art. 222-39 al. 2 C.P.)",
+        "peine": "10 ans d’emprisonnement et 75 000 € d’amende, période de sûreté"
+      },
+      {
+        "circonstance": "Stupéfiants offerts ou cédés dans des établissements d’enseignement ou d’éducation ou dans les locaux de l’administration, ainsi que, lors des entrées ou sorties des élèves ou du public ou dans un temps très voisin de celles-ci, aux abords de ces établissements ou locaux (art. 222-39 al. 2 C.P.)",
+        "peine": "10 ans d’emprisonnement et 75 000 € d’amende, période de sûreté"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « La cession ou l’offre illicites de stupéfiants à une personne en vue de sa consommation personnelle », IV-V, p. 29"
+  },
+  {
+    "fascicule": "F05",
+    "infraction": "Le blanchiment du produit du trafic de stupéfiants",
+    "legal": "Art. 222-38 al. 1 C.P. (définit et réprime)",
+    "peineSimple": "10 ans d’emprisonnement et 750 000 € d’amende, période de sûreté (délit) ; l’amende peut être élevée jusqu’à la totalité de la valeur des biens ou des fonds sur lesquels ont porté les opérations de blanchiment",
+    "aggravantes": [
+      {
+        "circonstance": "Infraction ayant porté sur des biens ou des fonds provenant de l’un des crimes mentionnés aux articles 222-34, 222-35 et 222-36 al. 2 C.P. (art. 222-38 al. 2 C.P.)",
+        "peine": "Peines prévues aux articles 222-34, 222-35 et 222-36 al. 2 C.P. (crime)"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F05 SDCP, version au 01/12/2025, chapitre « Le blanchiment du produit du trafic de stupéfiants », IV-V, p. 26"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "L’abandon de famille",
+    "legal": "Art. 227-3 C.P. (définit et réprime)",
+    "peineSimple": "2 ans d’emprisonnement et 15 000 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « L’abandon de famille », IV-V, p. 5 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "Le non-respect d’une ordonnance de protection du juge aux affaires familiales (violences)",
+    "legal": "Art. 227-4-2 C.P. (définit et réprime)",
+    "peineSimple": "3 ans d’emprisonnement et 45 000 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « Le non-respect des obligations ou interdictions imposées par une ordonnance de protection », IV-V, p. 11 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "Le défaut de notification de changement de domicile au créancier d’une pension (ordonnance de protection)",
+    "legal": "Art. 227-4-3 C.P. (définit et réprime)",
+    "peineSimple": "6 mois d’emprisonnement et 7 500 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « Le défaut de notification de changement de domicile au créancier », IV-V, p. 13 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La non-représentation d’enfant mineur",
+    "legal": "Art. 227-5 C.P. (définit et réprime)",
+    "peineSimple": "1 an d’emprisonnement et 15 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Enfant mineur retenu au-delà de cinq jours sans que ceux qui ont droit de réclamer qu’il leur soit représenté sachent où il se trouve (art. 227-9 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      },
+      {
+        "circonstance": "Enfant mineur retenu indûment hors du territoire de la République (art. 227-9 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      },
+      {
+        "circonstance": "Personne coupable déchue de l’autorité parentale ou ayant fait l’objet d’une décision de retrait de l’exercice de cette autorité (art. 227-10 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La non-représentation d’enfant mineur », IV-V, p. 17"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "Le défaut de notification de transfert de domicile d’enfant",
+    "legal": "Art. 227-6 C.P. (définit et réprime)",
+    "peineSimple": "6 mois d’emprisonnement et 7 500 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « Le défaut de notification de transfert de domicile », IV-V, p. 20 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La soustraction d’enfant mineur par ascendant",
+    "legal": "Art. 227-7 C.P. (définit et réprime)",
+    "peineSimple": "1 an d’emprisonnement et 15 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Enfant mineur retenu au-delà de cinq jours sans que ceux qui ont droit de réclamer qu’il leur soit représenté sachent où il se trouve (art. 227-9 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      },
+      {
+        "circonstance": "Enfant mineur retenu indûment hors du territoire de la République (art. 227-9 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      },
+      {
+        "circonstance": "Personne coupable déchue de l’autorité parentale ou ayant fait l’objet d’une décision de retrait de l’exercice de cette autorité (art. 227-10 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La soustraction d’enfant mineur par ascendant », IV-V, p. 22"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La soustraction d’enfant mineur sans violence ni fraude (non-ascendant)",
+    "legal": "Art. 227-8 C.P. (définit et réprime)",
+    "peineSimple": "5 ans d’emprisonnement et 75 000 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La soustraction d’enfant mineur sans fraude ni violence par une personne autre qu’un ascendant », IV-V, p. 24 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La privation d’aliments ou de soins à mineur de quinze ans (mise en péril)",
+    "legal": "Art. 227-15 C.P. (définit et réprime)",
+    "peineSimple": "7 ans d’emprisonnement et 100 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Personne s’étant rendue coupable sur le même mineur du délit de non-déclaration de la naissance d’un enfant à l’officier d’état civil (art. 433-18-1 C.P.) (art. 227-15 al. 3 C.P.)",
+        "peine": "10 ans d’emprisonnement et 300 000 € d’amende (délit)"
+      },
+      {
+        "circonstance": "Privation d’aliments ou de soins ayant entraîné la mort de la victime (art. 227-16 C.P.)",
+        "peine": "30 ans de réclusion criminelle (crime)"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La privation d’aliments ou de soins à mineur de quinze ans », IV-V, p. 27-28"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La soustraction d’un parent à ses obligations légales",
+    "legal": "Art. 227-17 C.P. (définit et réprime)",
+    "peineSimple": "2 ans d’emprisonnement et 30 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Soustraction ayant directement conduit à la commission, par le mineur, d’au moins un crime ou de plusieurs délits ayant donné lieu à une condamnation définitive (art. 227-17 al. 2 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      },
+      {
+        "circonstance": "Personne s’étant rendue coupable sur le même mineur ou au détriment de ce dernier des délits prévus aux articles 227-3, 227-4, 227-4-3, 227-5 à 227-7, 227-17-1 et 433-18-1 C.P. (art. 227-17 al. 3 C.P.)",
+        "peine": "3 ans d’emprisonnement et 45 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La soustraction d’un parent à ses obligations légales », IV-V, p. 30-31"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La provocation directe d’un mineur à l’usage illicite de stupéfiants",
+    "legal": "Art. 227-18 al. 1 C.P. (définit et réprime)",
+    "peineSimple": "5 ans d’emprisonnement et 100 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Mineur de quinze ans (art. 227-18 al. 2 C.P.)",
+        "peine": "7 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Faits commis dans des établissements d’enseignement ou d’éducation ou dans les locaux de l’administration, ainsi que, lors des entrées ou sorties des élèves ou du public ou dans un temps très voisin de celles-ci, aux abords de ces établissements ou locaux (art. 227-18 al. 2 C.P.)",
+        "peine": "7 ans d’emprisonnement et 150 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La provocation d’un mineur à l’usage ou au trafic de stupéfiants », IV-V, p. 33"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La provocation directe d’un mineur au trafic de stupéfiants",
+    "legal": "Art. 227-18-1 al. 1 C.P. (définit et réprime)",
+    "peineSimple": "7 ans d’emprisonnement et 150 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Mineur de quinze ans (art. 227-18-1 al. 2 C.P.)",
+        "peine": "10 ans d’emprisonnement et 300 000 € d’amende"
+      },
+      {
+        "circonstance": "Faits commis dans des établissements d’enseignement ou d’éducation ou dans les locaux de l’administration, ainsi que, lors des entrées ou sorties des élèves ou du public ou dans un temps très voisin de celles-ci, aux abords de ces établissements ou locaux (art. 227-18-1 al. 2 C.P.)",
+        "peine": "10 ans d’emprisonnement et 300 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La provocation d’un mineur à l’usage ou au trafic de stupéfiants », IV-V, p. 33"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La provocation directe d’un mineur à la consommation excessive d’alcool",
+    "legal": "Art. 227-19 C.P. (prévoit et réprime)",
+    "peineSimple": "Consommation excessive (art. 227-19 al. 1 C.P.) : 1 an d’emprisonnement et 15 000 € d’amende ; consommation habituelle (art. 227-19 al. 2 C.P.) : 2 ans d’emprisonnement et 45 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Provocation adressée à un mineur de quinze ans (art. 227-19 al. 3 C.P.)",
+        "peine": "Doublement du maximum des peines encourues"
+      },
+      {
+        "circonstance": "Provocation commise dans des établissements d’enseignement ou d’éducation ou dans les locaux de l’administration, ainsi que, lors des entrées ou sorties des élèves ou du public ou dans un temps très voisin de celles-ci, aux abords de ces établissements ou locaux (art. 227-19 al. 3 C.P.)",
+        "peine": "Doublement du maximum des peines encourues"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La provocation directe d’un mineur à la consommation de boissons alcooliques », IV-V, p. 36"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La provocation directe d’un mineur à commettre un crime ou un délit",
+    "legal": "Art. 227-21 al. 1 C.P. (prévoit et réprime)",
+    "peineSimple": "5 ans d’emprisonnement et 150 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Provocation adressée à un mineur de quinze ans (art. 227-21 al. 2 C.P.)",
+        "peine": "7 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Mineur provoqué à commettre habituellement des crimes ou délits (art. 227-21 al. 2 C.P.)",
+        "peine": "7 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Provocation commise dans des établissements d’enseignement ou d’éducation ou dans les locaux de l’administration, ainsi que, lors des entrées ou sorties des élèves ou du public ou dans un temps très voisin de celles-ci, aux abords de ces établissements ou locaux (art. 227-21 al. 2 C.P.)",
+        "peine": "7 ans d’emprisonnement et 150 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La provocation directe d’un mineur à commettre un crime ou un délit », IV-V, p. 38"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La corruption de mineur",
+    "legal": "Art. 227-22 al. 1 et 2 C.P. (prévoit et réprime)",
+    "peineSimple": "5 ans d’emprisonnement et 75 000 € d’amende (délit, art. 227-22 al. 1 et 2 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Mineur mis en contact avec l’auteur des faits grâce à l’utilisation, pour la diffusion de messages à destination d’un public non déterminé, d’un réseau de communications électroniques (art. 227-22 al. 1 C.P.)",
+        "peine": "7 ans d’emprisonnement et 100 000 € d’amende"
+      },
+      {
+        "circonstance": "Faits commis dans des établissements d’enseignement ou d’éducation ou dans les locaux de l’administration, ainsi que, lors des entrées ou sorties des élèves ou du public ou dans un temps très voisin de celles-ci, aux abords de ces établissements ou locaux (art. 227-22 al. 1 C.P.)",
+        "peine": "7 ans d’emprisonnement et 100 000 € d’amende"
+      },
+      {
+        "circonstance": "Mineur âgé de moins de quinze ans (art. 227-22 al. 3 C.P., 1re circonstance)",
+        "peine": "10 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Faits commis en bande organisée (art. 227-22 al. 3 C.P., 2e circonstance)",
+        "peine": "10 ans d’emprisonnement et 1 000 000 € d’amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La corruption de mineur », IV-V, p. 40-41"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "Les propositions sexuelles à un mineur de quinze ans par moyen électronique",
+    "legal": "Art. 227-22-1 C.P. (prévoit et réprime)",
+    "peineSimple": "2 ans d’emprisonnement et 30 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Propositions suivies d’une rencontre (art. 227-22-1 al. 2 C.P.)",
+        "peine": "5 ans d’emprisonnement et 75 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « Propositions sexuelles à mineur de quinze ans par un moyen de communication électronique », IV-V, p. 43"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La captation, la détention ou la diffusion d’images à caractère pornographique de mineurs",
+    "legal": "Art. 227-23 C.P. — plusieurs figures (à l’al. 1 notamment : prévoit et réprime la captation en vue de diffusion)",
+    "peineSimple": "5 ans d’emprisonnement et 75 000 € d’amende (délit) — fabrication en vue de diffusion (art. 227-23 al. 1 C.P.), diffusion (al. 2) et consultation ou détention (al. 4), selon le tableau du fascicule",
+    "aggravantes": [
+      {
+        "circonstance": "Utilisation, pour la diffusion de l’image ou de la représentation du mineur à destination d’un public non déterminé, d’un réseau de communications électroniques (art. 227-23 al. 3 C.P.)",
+        "peine": "7 ans d’emprisonnement et 100 000 € d’amende"
+      },
+      {
+        "circonstance": "Fabrication en vue de la diffusion, diffusion, consultation ou détention commises en bande organisée (art. 227-23 al. 5 C.P.)",
+        "peine": "10 ans d’emprisonnement et 500 000 € d’amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « L’exploitation de l’image ou de la représentation à caractère pornographique d’un mineur », IV-V, p. 47"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La diffusion d’un message à caractère violent, terroriste, pornographique ou dangereux susceptible d’être vu par un mineur",
+    "legal": "Art. 227-24 al. 1 C.P. (prévoit et réprime)",
+    "peineSimple": "3 ans d’emprisonnement et 75 000 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La diffusion d’un message à caractère violent, incitant au terrorisme, pornographique ou dangereux susceptible d’être vu ou perçu par un mineur », IV-V, p. 50-51 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "La provocation à la pédopornographie",
+    "legal": "Art. 227-28-3 C.P. (prévoit et réprime)",
+    "peineSimple": "Provocation portant sur un délit : 3 ans d’emprisonnement et 45 000 € d’amende ; provocation portant sur un crime : 7 ans d’emprisonnement et 100 000 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": false,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « La provocation à la pédopornographie », IV-V, p. 53 (IV : aucune circonstance aggravante ; complicité : non)"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "Les atteintes sexuelles sur mineur de quinze ans par un majeur",
+    "legal": "Art. 227-25 C.P. (prévoit et réprime) / Art. 227-27-2-1 C.P. (atteinte incestueuse)",
+    "peineSimple": "7 ans d’emprisonnement et 100 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Atteinte commise par une personne majeure ayant sur la victime une autorité de droit ou de fait (art. 227-26 C.P.)",
+        "peine": "10 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Atteinte commise par une personne qui abuse de l’autorité que lui confèrent ses fonctions (art. 227-26 C.P.)",
+        "peine": "10 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Atteinte commise par plusieurs personnes agissant en qualité d’auteur ou de complice (art. 227-26 C.P.)",
+        "peine": "10 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Mineur mis en contact avec l’auteur des faits grâce à l’utilisation, pour la diffusion de messages à destination d’un public non déterminé, d’un réseau de communication électronique (art. 227-26 C.P.)",
+        "peine": "10 ans d’emprisonnement et 150 000 € d’amende"
+      },
+      {
+        "circonstance": "Atteinte commise par une personne agissant en état d’ivresse manifeste ou sous l’emprise manifeste de produits stupéfiants (art. 227-26 C.P.)",
+        "peine": "10 ans d’emprisonnement et 150 000 € d’amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « Les atteintes sexuelles par un majeur sur un mineur de quinze ans », IV-V, p. 55-56"
+  },
+  {
+    "fascicule": "F06",
+    "infraction": "Les atteintes sexuelles sur mineur de plus de quinze ans avec abus d’autorité",
+    "legal": "Art. 227-27 C.P. (prévoit et réprime)",
+    "peineSimple": "5 ans d’emprisonnement et 45 000 € d’amende (délit)",
+    "aggravantes": [],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F06 SDCP, version au 01/12/2025, chapitre « Les atteintes sexuelles par un majeur sur un mineur de plus de quinze ans », IV-V, p. 58 (IV : aucune circonstance aggravante)"
+  },
+  {
+    "fascicule": "F07",
+    "infraction": "L’acquisition, la détention ou la cession de matériels de guerre, armes, éléments d’arme ou munitions des catégories A ou B sans autorisation",
+    "legal": "Art. 222-52 C.P. (réprime — v. al. 1 à 3 selon hypothèses)",
+    "peineSimple": "5 ans d’emprisonnement et 75 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Auteur antérieurement condamné pour une ou plusieurs infractions mentionnées aux articles 706-73 et 706-73-1 du code de procédure pénale à une peine égale ou supérieure à un an d’emprisonnement ferme (art. 222-52 al. 2 C.P.)",
+        "peine": "7 ans d’emprisonnement et 100 000 € d’amende"
+      },
+      {
+        "circonstance": "Infraction commise par au moins deux personnes agissant en qualité d’auteur ou de complice (art. 222-52 al. 3 C.P.)",
+        "peine": "10 ans d’emprisonnement et 500 000 € d’amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F07 SDCP, version au 01/12/2025, chapitre « L’acquisition, la détention ou la cession d’une ou de plusieurs armes de catégorie A ou B ou des munitions correspondantes sans autorisation », IV-V, p. 28-29"
+  },
+  {
+    "fascicule": "F07",
+    "infraction": "Le port ou le transport sans autorisation ou sans motif légitime (catégories A ou B)",
+    "legal": "Art. 222-54 C.P. (prévoit et réprime — v. al. 1 à 3)",
+    "peineSimple": "7 ans d’emprisonnement et 100 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Auteur antérieurement condamné pour une ou plusieurs infractions mentionnées aux articles 706-73 et 706-73-1 du code de procédure pénale à une peine égale ou supérieure à un an d’emprisonnement ferme (art. 222-54 al. 2 C.P.)",
+        "peine": "10 ans d’emprisonnement et 500 000 € d’amende"
+      },
+      {
+        "circonstance": "Transport d’armes effectué par au moins deux personnes ou deux personnes au moins trouvées ensemble porteuses d’armes (art. 222-54 al. 3 C.P.)",
+        "peine": "10 ans d’emprisonnement et 500 000 € d’amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": null,
+    "immunite": null,
+    "source": "Fascicule F07 SDCP, version au 01/12/2025, chapitre « Le port sans autorisation ou le transport sans motif légitime de matériels de guerre, d’armes, d’éléments d’arme ou de munitions de la catégorie A ou B », IV-V, p. 31-32 (complicité non mentionnée dans le chapitre)"
+  },
+  {
+    "fascicule": "F07",
+    "infraction": "Le port ou le transport sans motif légitime d’armes, munitions ou éléments des catégories C ou D (hors faible dangerosité non visée)",
+    "legal": "Art. L. 317-8 C.S.I. (prévoit et réprime)",
+    "peineSimple": "Catégorie C (art. L. 317-8, 2° C.S.I.) : 2 ans d’emprisonnement et 30 000 € d’amende ; catégorie D (art. L. 317-8, 3° C.S.I.) : 1 an d’emprisonnement et 15 000 € d’amende (délit)",
+    "aggravantes": [
+      {
+        "circonstance": "Transport d’armes effectué par au moins deux personnes ou deux personnes au moins trouvées porteuses d’armes — catégorie C (art. L. 317-9, 2° C.S.I.)",
+        "peine": "5 ans d’emprisonnement et 75 000 € d’amende"
+      },
+      {
+        "circonstance": "Transport d’armes effectué par au moins deux personnes ou deux personnes au moins trouvées porteuses d’armes — catégorie D (art. L. 317-9, 3° C.S.I.)",
+        "peine": "2 ans d’emprisonnement et 30 000 € d’amende"
+      }
+    ],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "Fascicule F07 SDCP, version au 01/12/2025, chapitre « Le port sans autorisation ou le transport sans motif légitime d’armes, de munitions ou de leurs éléments de la catégorie C ou D », IV-V, p. 34 (tentative et complicité non mentionnées dans le chapitre)"
+  }
+]

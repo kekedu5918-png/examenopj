@@ -1,0 +1,1190 @@
+[
+  {
+    "fascicule": "F02",
+    "infraction": "Le vol",
+    "legal": "Art. 311-1 C.P. définit le vol — Art. 311-3 C.P. en prévoit la répression",
+    "peineSimple": "3 ans d'emprisonnement et 45 000 € d'amende (art. 311-3 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 311-4 al. 1 C.P. — une des circonstances suivantes : plusieurs personnes agissant en qualité d'auteur ou de complice, sans bande organisée ; personne dépositaire de l'autorité publique ou chargée d'une mission de service public, dans l'exercice ou à l'occasion de ses fonctions ou de sa mission ; personne prenant indûment cette qualité ; violences sur autrui sans ITT (précédant, accompagnant ou suivant le vol) ; matériel médical ou paramédical, ou établissement de santé, ou au préjudice d'un professionnel de santé à l'occasion ou en raison de ses fonctions ; local d'habitation ou lieu utilisé ou destiné à l'entrepôt de fonds, valeurs, marchandises ou matériels ; véhicule affecté au transport collectif de voyageurs ou lieu destiné à l'accès à un tel transport ; acte de destruction, dégradation ou détérioration (précédant, accompagnant ou suivant) ; personne dissimulant volontairement tout ou partie de son visage afin de ne pas être identifiée ; établissement d'enseignement ou d'éducation, ou abords lors des entrées/sorties des élèves ou dans un temps très voisin ; vol destiné à alimenter le commerce illégal d'animaux",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 311-4 al. 14 C.P. — deux des circonstances de l'art. 311-4",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 311-4 al. 14 C.P. — trois des circonstances de l'art. 311-4",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 311-4-1 al. 1 C.P. — commis par un majeur avec l'aide d'un ou plusieurs mineurs agissant comme auteurs ou complices",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 311-4-1 al. 2 C.P. — majeur aidé d'un ou plusieurs mineurs âgés de moins de treize ans",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 311-4-2 al. 2 à 4 C.P. — une des circonstances suivantes : objet mobilier classé ou inscrit (code du patrimoine) ou document d'archives privées classé ; découverte archéologique (fouilles ou fortuite) ; bien culturel du domaine public mobilier ou exposé/conservé/déposé, même temporairement, dans un musée de France, une bibliothèque, une médiathèque, un service d'archives, un lieu dépendant d'une personne publique ou privée assurant une mission d'intérêt général, ou un édifice affecté au culte",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende ou la moitié de la valeur du bien"
+      },
+      {
+        "circonstance": "Art. 311-4-2 al. 5 et 6 C.P. — une des choses de l'art. 311-4-2, avec une des circonstances de l'art. 311-4",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende ou la moitié de la valeur du bien"
+      },
+      {
+        "circonstance": "Art. 311-5 al. 1 C.P. — une des circonstances suivantes : violences sur autrui ayant entraîné une ITT de huit jours au plus ; facilité par l'état d'une personne dont la particulière vulnérabilité de la victime (âge, maladie, infirmité, déficience physique ou psychique, grossesse) apparente ou connue de l'auteur ; local d'habitation ou lieu destiné à l'entrepôt de fonds, valeurs, marchandises ou matériels, en pénétrant par ruse, effraction ou escalade",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 311-5 al. 5 C.P. — deux des circonstances de l'art. 311-5 ou commis dans une des circonstances de l'art. 311-4 (tableau V)",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 311-6 C.P. — violences sur autrui ayant entraîné une ITT de plus de huit jours",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 311-7 C.P. — violences sur autrui ayant entraîné une mutilation ou une infirmité permanente",
+        "peine": "15 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 311-8 C.P. — commis(e) avec usage ou menace d'une arme, ou par une personne porteuse d'une arme soumise à autorisation ou dont le port est prohibé",
+        "peine": "20 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 311-9 al. 1 C.P. — commis en bande organisée",
+        "peine": "15 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 311-9 al. 2 C.P. — bande organisée, précédé, accompagné ou suivi de violences sur autrui",
+        "peine": "20 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 311-9 al. 3 C.P. — bande organisée et commis(e) avec usage ou menace d'une arme, ou par une personne porteuse d'une arme soumise à autorisation ou dont le port est prohibé",
+        "peine": "30 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 311-10 C.P. — précédé, accompagné ou suivi de violences ayant entraîné la mort, ou de tortures ou d'actes de barbarie",
+        "peine": "réclusion à perpétuité et 150 000 € d'amende + période de sûreté"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Le vol », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "L'extorsion",
+    "legal": "Art. 312-1 C.P. — définit et réprime l'extorsion",
+    "peineSimple": "7 ans d'emprisonnement et 100 000 € d'amende (art. 312-1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 312-2 C.P. — une des circonstances suivantes : violences sur autrui ayant entraîné une ITT de huit jours au plus ; au préjudice d'une personne dont la particulière vulnérabilité de la victime (âge, maladie, infirmité, déficience physique ou psychique, grossesse) apparente ou connue de l'auteur ; personne dissimulant volontairement tout ou partie de son visage afin de ne pas être identifiée ; établissement d'enseignement ou d'éducation, ou abords lors des entrées/sorties des élèves ou dans un temps très voisin",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 312-3 C.P. — violences sur autrui ayant entraîné une ITT de plus de huit jours",
+        "peine": "15 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 312-4 C.P. — violences sur autrui ayant entraîné une mutilation ou une infirmité permanente",
+        "peine": "20 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 312-5 C.P. — commis(e) avec usage ou menace d'une arme, ou par une personne porteuse d'une arme soumise à autorisation ou dont le port est prohibé",
+        "peine": "30 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 312-6 al. 1 C.P. — commise en bande organisée",
+        "peine": "20 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 312-6 al. 2 C.P. — bande organisée et violences sur autrui ayant entraîné une mutilation ou une infirmité permanente",
+        "peine": "30 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 312-6 al. 3 C.P. — bande organisée et commis(e) avec usage ou menace d'une arme, ou par une personne porteuse d'une arme soumise à autorisation ou dont le port est prohibé",
+        "peine": "réclusion à perpétuité + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 312-7 C.P. — violences ayant entraîné la mort, ou tortures ou actes de barbarie",
+        "peine": "réclusion à perpétuité et 150 000 € d'amende + période de sûreté"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « L'extorsion », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Le chantage",
+    "legal": "Art. 312-10 C.P. — définit et réprime le chantage",
+    "peineSimple": "5 ans d'emprisonnement et 75 000 € d'amende (art. 312-10 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 312-10 al. 3 C.P. — chantage exercé par un service de communication au public en ligne, au moyen d'images ou de vidéos à caractère sexuel ou en vue d'en obtenir",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 312-11 C.P. — l'auteur a mis sa menace à exécution",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Le chantage », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "La demande de fonds sous contrainte",
+    "legal": "Art. 312-12-1 C.P. — définit et réprime la demande de fonds sous contrainte",
+    "peineSimple": "6 mois d'emprisonnement et 3 750 € d'amende (art. 312-12-1 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « La demande de fonds sous contrainte », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "L'escroquerie",
+    "legal": "Art. 313-1 C.P. — définit et réprime l'escroquerie",
+    "peineSimple": "5 ans d'emprisonnement et 375 000 € d'amende (art. 313-1 al. 2 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 313-2 al. 2 à 6 C.P. — une des circonstances suivantes : personne dépositaire de l'autorité publique ou chargée d'une mission de service public, dans l'exercice ou à l'occasion de ses fonctions ou de sa mission ; personne prenant indûment cette qualité ; personne faisant appel au public en vue de l'émission de titres ou de la collecte de fonds à des fins d'entraide humanitaire ou sociale ; au préjudice d'une personne dont la particulière vulnérabilité de la victime (âge, maladie, infirmité, déficience physique ou psychique, grossesse) apparente ou connue de l'auteur ; au préjudice d'une personne dont l'état de sujétion psychologique ou physique (art. 223-15-3) est connu de l'auteur ; au préjudice d'une personne publique, d'un organisme de protection sociale ou d'un organisme chargé d'une mission de service public, pour l'obtention d'une allocation, prestation, paiement ou avantage indu",
+        "peine": "7 ans d'emprisonnement et 750 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 313-2 al. 7 C.P. — commise en bande organisée",
+        "peine": "10 ans d'emprisonnement et 1 000 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « L'escroquerie », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Les filouteries",
+    "legal": "Art. 313-5 C.P. — définit et réprime la filouterie",
+    "peineSimple": "6 mois d'emprisonnement et 7 500 € d'amende (art. 313-5 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Les filouteries », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "L'abus de confiance",
+    "legal": "Art. 314-1 C.P. — définit et réprime l'abus de confiance",
+    "peineSimple": "5 ans d'emprisonnement et 375 000 € d'amende (art. 314-1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 314-1-1 C.P. — commis en bande organisée",
+        "peine": "7 ans d'emprisonnement et 750 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 314-2 C.P. — une des circonstances suivantes : personne faisant appel au public afin d'obtenir la remise de fonds ou de valeurs, pour son propre compte ou comme dirigeant ou préposé de droit ou de fait d'une entreprise industrielle ou commerciale ; personne se livrant ou prêtant habituellement son concours, même à titre accessoire, à des opérations portant sur les biens des tiers pour le compte desquels elle recouvre des fonds ou des valeurs ; au préjudice d'une association faisant appel au public en vue de la collecte de fonds à des fins d'entraide humanitaire ou sociale ; au préjudice d'une personne dont la particulière vulnérabilité de la victime (âge, maladie, infirmité, déficience physique ou psychique, grossesse) apparente ou connue de l'auteur",
+        "peine": "7 ans d'emprisonnement et 750 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 314-3 C.P. — par un mandataire de justice ou un officier public ou ministériel, dans l'exercice ou à l'occasion de ses fonctions, ou en raison de sa qualité",
+        "peine": "10 ans d'emprisonnement et 1 500 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « L'abus de confiance », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Le recel",
+    "legal": "Art. 321-1 C.P. — définit et réprime le recel",
+    "peineSimple": "5 ans d'emprisonnement et 375 000 € d'amende (art. 321-1 C.P. ; amende pouvant être élevée jusqu'à la moitié de la valeur des biens recelés, art. 321-3)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 321-2 C.P. — une des deux circonstances suivantes : commis de façon habituelle ou en utilisant les facilités que procure l'exercice d'une activité professionnelle ; commis en bande organisée",
+        "peine": "10 ans d'emprisonnement et 750 000 € d'amende (amende pouvant être élevée jusqu'à la moitié de la valeur des biens recelés, art. 321-3)"
+      },
+      {
+        "circonstance": "Art. 321-4 C.P. — infraction d'origine punie d'une peine privative de liberté supérieure à celle encourue au titre des art. 321-1 ou 321-2",
+        "peine": "peines attachées à l'infraction d'origine et, le cas échéant, aux seules circonstances aggravantes dont le receleur a eu connaissance"
+      }
+    ],
+    "tentative": null,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Le recel », IV-V — tentative : oui pour le recel aggravé crime uniquement, non pour le recel simple (V) ; champ tentative laissé à null faute de réponse unique"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "La non-justification de ressources",
+    "legal": "Art. 321-6 al. 1 C.P. — définit et réprime la non-justification de ressources",
+    "peineSimple": "3 ans d'emprisonnement et 75 000 € d'amende (art. 321-6 C.P. ; confiscation obligatoire des biens saisis dont l'origine n'est pas justifiée)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 321-6-1 al. 1 C.P. — crimes et délits commis par un mineur sur lequel la personne a autorité",
+        "peine": "5 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 321-6-1 al. 2 C.P. — infractions constituant les crimes ou délits de traite des êtres humains, d'extorsion ou d'association de malfaiteurs, les délits et crimes en matière d'armes et de produits explosifs visés au IV (art. 222-52 et 222-53 C.P., L. 2339-2, L. 2339-3, L. 2339-10, L. 2341-4, L. 2353-4 et L. 2353-5 du code de la défense, L. 317-2 et L. 317-7 du code de la sécurité intérieure), ou les crimes ou délits de trafic de stupéfiants (y compris relations habituelles avec des usagers de stupéfiants)",
+        "peine": "7 ans d'emprisonnement et 200 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 321-6-1 al. 3 C.P. — infraction mentionnée à l'al. 2 commise par un ou plusieurs mineurs",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « La non-justification de ressources », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Destruction/dégradation/détérioration — dommage important",
+    "legal": "Art. 322-1 I C.P. — définit et réprime les atteintes sans danger pour les personnes entraînant un dommage important",
+    "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende (art. 322-1 I C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-2 C.P. — bien détruit, dégradé ou détérioré : registre, minute ou acte original de l'autorité publique",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-3 C.P. — une des circonstances suivantes : commise par plusieurs personnes agissant en qualité d'auteur ou de complice ; facilitée par l'état d'une personne dont la particulière vulnérabilité de la victime (âge, maladie, infirmité, déficience physique ou psychique, grossesse) apparente ou connue de l'auteur ; au préjudice d'un magistrat, d'un juré, d'un avocat, d'un officier public ou ministériel, d'un militaire de la gendarmerie, d'un fonctionnaire de la police nationale, des douanes, de l'administration pénitentiaire ou de toute autre personne dépositaire de l'autorité publique ou chargée d'une mission de service public, en vue d'influencer son comportement dans l'exercice de ses fonctions ou de sa mission ; au préjudice du conjoint, d'un ascendant ou descendant en ligne directe ou de toute autre personne vivant habituellement au domicile des personnes mentionnées au 3°, en raison de leurs fonctions ou de leur qualité ; au préjudice d'un témoin, d'une victime ou d'une partie civile, pour l'empêcher de dénoncer, porter plainte ou déposer, ou en raison de sa dénonciation, plainte ou déposition ; dans un local d'habitation ou un lieu utilisé ou destiné à l'entrepôt de fonds, valeurs, marchandises ou matériels, en pénétrant par ruse, effraction ou escalade ; à l'encontre d'un lieu classifié au titre du secret de la défense nationale ; par une personne dissimulant volontairement tout ou partie de son visage afin de ne pas être identifiée ; bien destiné à l'utilité ou la décoration publique appartenant à une personne publique ou chargée d'une mission de service public ; matériel destiné à prodiguer des soins de premiers secours ; bien destiné à la vaccination ; à l'encontre d'un établissement scolaire, éducatif ou de loisirs ou d'un véhicule transportant des enfants",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-3 C.P. — deux des circonstances de l'art. 322-3",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destruction, dégradation et détérioration ne présentant pas un danger pour les personnes et entraînant un dommage important », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Destruction/dégradation/détérioration — dommage léger",
+    "legal": "Art. R. 635-1 C.P. — définit et réprime les atteintes sans danger pour les personnes entraînant un dommage léger",
+    "peineSimple": "1 500 € d'amende (art. R. 635-1 C.P., contravention)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations ne présentant pas un danger pour les personnes et entraînant un dommage léger », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Tags",
+    "legal": "Art. 322-1 II C.P. — définit et réprime les « tags »",
+    "peineSimple": "3 750 € d'amende et travail d'intérêt général (art. 322-1 II C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-2 C.P. (circonstance prévue au 2°) — bien détruit, dégradé ou détérioré : registre, minute ou acte original de l'autorité publique",
+        "peine": "7 500 € d'amende et travail d'intérêt général"
+      },
+      {
+        "circonstance": "Art. 322-3 C.P. — une des circonstances prévues au 1° et suivants : commise par plusieurs personnes agissant en qualité d'auteur ou de complice ; facilitée par l'état d'une personne dont la particulière vulnérabilité de la victime (âge, maladie, infirmité, déficience physique ou psychique, grossesse) apparente ou connue de l'auteur ; au préjudice d'un magistrat, d'un juré, d'un avocat, d'un officier public ou ministériel, d'un militaire de la gendarmerie, d'un fonctionnaire de la police nationale, des douanes, de l'administration pénitentiaire ou de toute autre personne dépositaire de l'autorité publique ou chargée d'une mission de service public, en vue d'influencer son comportement dans l'exercice de ses fonctions ou de sa mission ; au préjudice du conjoint, d'un ascendant ou descendant en ligne directe ou de toute autre personne vivant habituellement au domicile des personnes mentionnées au 3°, en raison de leurs fonctions ou de leur qualité ; au préjudice d'un témoin, d'une victime ou d'une partie civile, pour l'empêcher de dénoncer, porter plainte ou déposer, ou en raison de sa dénonciation, plainte ou déposition ; dans un local d'habitation ou un lieu utilisé ou destiné à l'entrepôt de fonds, valeurs, marchandises ou matériels, en pénétrant par ruse, effraction ou escalade ; à l'encontre d'un lieu classifié au titre du secret de la défense nationale ; par une personne dissimulant volontairement tout ou partie de son visage afin de ne pas être identifiée ; bien destiné à l'utilité ou la décoration publique appartenant à une personne publique ou chargée d'une mission de service public ; matériel destiné à prodiguer des soins de premiers secours ; bien destiné à la vaccination",
+        "peine": "15 000 € d'amende et travail d'intérêt général"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations par inscriptions, signes et dessins communément appelés « tags » », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Destructions portant sur des biens culturels",
+    "legal": "Art. 322-3-1 C.P. — définit et réprime les atteintes portant sur des biens culturels publics ou classés",
+    "peineSimple": "7 ans d'emprisonnement et 100 000 € d'amende ou la moitié de la valeur du bien (art. 322-3-1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-3-1 al. 6 C.P. — avec la circonstance du 1° de l'art. 322-3 : commise par plusieurs personnes agissant en qualité d'auteur ou de complice",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende ou la moitié de la valeur du bien"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations portant sur des biens culturels publics ou classés », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Destructions dangereuses — intentionnelle",
+    "legal": "Art. 322-6 al. 1 C.P. — définit et réprime les atteintes volontaires et dangereuses pour les personnes",
+    "peineSimple": "10 ans d'emprisonnement et 150 000 € d'amende (art. 322-6 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-6 al. 2 C.P. — incendie de bois, forêts, landes, maquis, plantations ou reboisements d'autrui dans des conditions de nature à exposer les personnes à un dommage corporel ou à créer un dommage irréversible à l'environnement",
+        "peine": "15 ans de réclusion"
+      },
+      {
+        "circonstance": "Art. 322-7 al. 1 C.P. — ITT d'autrui de huit jours au plus",
+        "peine": "15 ans de réclusion et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-8 al. 1 C.P. — une des circonstances des 1° à 3° : commise en bande organisée ; ITT d'autrui de plus de huit jours ; commise en raison de la qualité de magistrat, militaire de la gendarmerie nationale, fonctionnaire de la police nationale, des douanes ou de l'administration pénitentiaire, ou de toute autre personne dépositaire de l'autorité publique ou chargée d'une mission de service public, ou de sapeur-pompier ou marin-pompier, de la personne propriétaire ou utilisatrice du bien",
+        "peine": "20 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 322-7 al. 2 C.P. — incendie de bois, forêts, landes, maquis, plantations ou reboisements d'autrui (circonstance de l'al. 1 de l'art. 322-7)",
+        "peine": "20 ans de réclusion et 200 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-9 al. 1 C.P. — mutilation ou infirmité permanente d'autrui",
+        "peine": "30 ans de réclusion et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 322-8 al. 5 C.P. — incendie de bois, forêts, landes, maquis, plantations ou reboisements d'autrui (circonstance de l'al. 1 de l'art. 322-8)",
+        "peine": "30 ans de réclusion et 200 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 322-10 C.P. — mort d'autrui",
+        "peine": "réclusion criminelle à perpétuité et 150 000 € d'amende + période de sûreté"
+      },
+      {
+        "circonstance": "Art. 322-9 al. 2 C.P. — incendie de bois, forêts, landes, maquis, plantations ou reboisements d'autrui (circonstance de l'al. 1 de l'art. 322-9)",
+        "peine": "réclusion criminelle à perpétuité et 200 000 € d'amende + période de sûreté"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations dangereuses pour les personnes (infraction intentionnelle) », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Destructions dangereuses — non intentionnelle",
+    "legal": "Art. 322-5 al. 1 C.P. — définit et réprime les atteintes dangereuses pour les personnes commises par imprudence ou manquement",
+    "peineSimple": "1 an d'emprisonnement et 15 000 € d'amende (art. 322-5 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-5 al. 2 C.P. — violation manifestement délibérée d'une obligation particulière de sécurité ou de prudence prévue par la loi ou le règlement",
+        "peine": "2 ans d'emprisonnement et 30 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 3 C.P. — incendie de bois, forêts, landes, maquis, plantations ou reboisements d'autrui, appliqué à l'al. 1",
+        "peine": "2 ans d'emprisonnement et 30 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 3 C.P. — incendie de bois, forêts, landes, maquis, plantations ou reboisements d'autrui, appliqué à l'al. 2",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 4 C.P. — incendie intervenu dans des conditions de nature à exposer les personnes à un dommage corporel ou à créer un dommage irréversible à l'environnement, appliqué à l'al. 1",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 4 C.P. — incendie intervenu dans des conditions de nature à exposer les personnes à un dommage corporel ou à créer un dommage irréversible à l'environnement, appliqué à l'al. 2",
+        "peine": "5 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 5 C.P. — incendie ayant provoqué pour autrui une ITT pendant au moins huit jours (texte du fascicule), appliqué à l'al. 1",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 5 C.P. — incendie ayant provoqué pour autrui une ITT pendant au moins huit jours (texte du fascicule), appliqué à l'al. 2",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 6 C.P. — incendie ayant provoqué la mort d'une ou plusieurs personnes, appliqué à l'al. 1",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 322-5 al. 6 C.P. — incendie ayant provoqué la mort d'une ou plusieurs personnes, appliqué à l'al. 2",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": false,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations dangereuses pour les personnes (infraction non intentionnelle) », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Diffusion de procédés pour fabriquer des engins",
+    "legal": "Art. 322-6-1 al. 1 C.P. — définit et réprime la diffusion de procédés permettant la fabrication d'engins de destruction",
+    "peineSimple": "3 ans d'emprisonnement et 45 000 € d'amende (art. 322-6-1 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-6-1 al. 2 C.P. — diffusion au moyen d'un réseau de communication électronique à destination d'un public non déterminé",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Diffusion de procédés permettant la fabrication d'engins de destruction », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Détention/transport de substances en vue de destructions",
+    "legal": "Art. 322-11-1 al. 1 C.P. — définit et réprime la détention ou le transport de substances incendiaires ou explosifs en vue d'infractions au 322-6 ou d'atteintes aux personnes",
+    "peineSimple": "7 ans d'emprisonnement et 100 000 € d'amende (art. 322-11-1 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-11-1 al. 2 C.P. — faits commis en bande organisée",
+        "peine": "10 ans d'emprisonnement et 500 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Détention ou transport de substances ou produits incendiaires ou explosifs en vue de la préparation de destruction, dégradation ou détérioration dangereuses ou d'une atteinte aux personnes », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Détention/transport de substances sans motif légitime",
+    "legal": "Art. 322-11-1 al. 3 C.P. — définit et réprime la détention ou le transport sans motif légitime de substances ou produits incendiaires ou explosifs",
+    "peineSimple": "3 ans d'emprisonnement et 45 000 € d'amende (art. 322-11-1 1° et 2° C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Détention ou transport de substances ou produits incendiaires ou explosifs sans motif légitime permettant de commettre des destructions, dégradations ou détériorations dangereuses », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Menaces de destruction sans condition",
+    "legal": "Art. 322-12 C.P. — définit et réprime les menaces d'atteintes aux biens sans condition",
+    "peineSimple": "6 mois d'emprisonnement et 7 500 € d'amende (art. 322-12 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Menaces de destruction, de dégradation ou de détérioration sans condition », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Menaces de destruction avec condition",
+    "legal": "Art. 322-13 al. 1 C.P. — définit et réprime les menaces d'atteintes aux biens avec condition",
+    "peineSimple": "1 an d'emprisonnement et 15 000 € d'amende (art. 322-13 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 322-13 al. 2 C.P. — menace de destruction, dégradation ou détérioration dangereuses pour les personnes",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Menaces de destruction, de dégradation ou de détérioration avec condition », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Fausses alertes",
+    "legal": "Art. 322-14 C.P. — définit et réprime les fausses alertes",
+    "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende (art. 322-14 al. 1 et 2 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Fausses alertes », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Accès ou maintien frauduleux dans un STAD",
+    "legal": "Art. 323-1 C.P. — définit et réprime l'accès ou le maintien frauduleux dans un STAD",
+    "peineSimple": "3 ans d'emprisonnement et 100 000 € d'amende (art. 323-1 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 323-1 al. 2 C.P. — suppression ou modification de données contenues dans le système, ou altération du fonctionnement du système",
+        "peine": "5 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-1 al. 3 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-1 C.P. — commise en bande organisée",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-2 C.P. — infraction ayant pour effet d'exposer autrui à un risque immédiat de mort ou de blessures de nature à entraîner une mutilation ou une infirmité permanente, ou de faire obstacle aux secours destinés à faire échapper une personne à un péril imminent ou à combattre un sinistre présentant un danger pour la sécurité des personnes",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Accès ou maintien frauduleux dans un système de traitement automatisé de données », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Entrave au fonctionnement d'un STAD",
+    "legal": "Art. 323-2 C.P. — définit et réprime le fait d'entraver ou de fausser le fonctionnement d'un STAD",
+    "peineSimple": "5 ans d'emprisonnement et 150 000 € d'amende (art. 323-2 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 323-2 al. 2 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-1 C.P. — commise en bande organisée",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-2 C.P. — infraction ayant pour effet d'exposer autrui à un risque immédiat de mort ou de blessures de nature à entraîner une mutilation ou une infirmité permanente, ou de faire obstacle aux secours destinés à faire échapper une personne à un péril imminent ou à combattre un sinistre présentant un danger pour la sécurité des personnes",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Entrave au fonctionnement d'un système de traitement automatisé de données », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Introduction/suppression/modification frauduleuse de données",
+    "legal": "Art. 323-3 C.P. — définit et réprime l'introduction, l'extraction, la détention, la reproduction, la transmission, la suppression ou la modification frauduleuses de données",
+    "peineSimple": "5 ans d'emprisonnement et 150 000 € d'amende (art. 323-3 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 323-3 al. 2 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-1 C.P. — commise en bande organisée",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-2 C.P. — infraction ayant pour effet d'exposer autrui à un risque immédiat de mort ou de blessures de nature à entraîner une mutilation ou une infirmité permanente, ou de faire obstacle aux secours destinés à faire échapper une personne à un péril imminent ou à combattre un sinistre présentant un danger pour la sécurité des personnes",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Introduction, suppression ou modification frauduleuse de données », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Importation/détention/offre/cession/mise à disposition de données adaptées",
+    "legal": "Art. 323-3-1 C.P. — définit et réprime la mise à disposition de moyens adaptés pour commettre les infractions aux art. 323-1 à 323-3",
+    "peineSimple": "peines prévues respectivement pour l'infraction elle-même ou pour l'infraction la plus sévèrement réprimée (art. 323-3-1 C.P.) : art. 323-1 al. 1, 3 ans d'emprisonnement et 100 000 € d'amende ; art. 323-2 al. 1 et 323-3 al. 1, 5 ans d'emprisonnement et 150 000 € d'amende",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 323-1 al. 2 C.P. — suppression ou modification de données contenues dans le système, ou altération du fonctionnement du système",
+        "peine": "5 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-1 al. 3 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-2 al. 2 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-3 al. 2 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-1 C.P. — commise en bande organisée",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-4-2 C.P. — infraction ayant pour effet d'exposer autrui à un risque immédiat de mort ou de blessures de nature à entraîner une mutilation ou une infirmité permanente, ou de faire obstacle aux secours destinés à faire échapper une personne à un péril imminent ou à combattre un sinistre présentant un danger pour la sécurité des personnes",
+        "peine": "10 ans d'emprisonnement et 300 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Importation, détention, offre, cession, mise à disposition de toutes données adaptées pour commettre les infractions d'atteintes aux systèmes de traitement automatisé de données », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Association de malfaiteurs en informatique",
+    "legal": "Art. 323-4 C.P. — définit et réprime l'association de malfaiteurs en informatique",
+    "peineSimple": "peines prévues respectivement pour l'infraction elle-même ou pour l'infraction la plus sévèrement réprimée (art. 323-4 C.P.) : art. 323-1 al. 1, 3 ans d'emprisonnement et 100 000 € d'amende ; art. 323-2 al. 1 et 323-3 al. 1, 5 ans d'emprisonnement et 100 000 € d'amende (montant tel qu'imprimé au tableau V)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 323-1 al. 2 C.P. — suppression ou modification de données contenues dans le système, ou altération du fonctionnement du système",
+        "peine": "5 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-1 al. 3 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-2 al. 2 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 323-3 al. 2 C.P. — commise à l'encontre d'un système de traitement automatisé de données à caractère personnel mis en œuvre par l'État",
+        "peine": "7 ans d'emprisonnement et 300 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Association de malfaiteurs en informatique », IV-V"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Contrefaçons et falsifications de chèques ou autre instrument de paiement",
+    "legal": "Art. L. 163-3 C.M.F. — incrimine les agissements concernant les chèques et instruments au sens de l'art. L. 133-4 C.M.F.",
+    "peineSimple": "5 ans d'emprisonnement et 375 000 € d'amende (art. L. 163-3 du code monétaire et financier)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. L. 163-4-2 du code monétaire et financier — faits commis en bande organisée",
+        "peine": "10 ans d'emprisonnement et 1 000 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Contrefaçons et falsifications de chèques ou autre instrument de paiement », IV-V — tentative : oui (V), la tentative des délits du 3° de l'art. L. 163-3 n'étant pas expressément prévue"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "La conduite sous l’empire d’un état alcoolique",
+    "legal": "Art. L. 234-1 / I et V du C.R.",
+    "peineSimple": "délit (art. L. 234-1/I et V C.R.) : 3 ans d'emprisonnement et 9 000 € d'amende ; contravention (art. R. 234-1/I 1° et 2° et V C.R.) : 750 € d'amende (amende forfaitaire)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « La conduite sous l'empire d'un état alcoolique », IV-V — IV : aucune circonstance aggravante ; peineSimple = valeur du tableau V du fascicule F03 (3 ans), écart 3/4 ans non tranché"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "La conduite en état d’ivresse manifeste",
+    "legal": "Art. L. 234-1 / II et V du C.R.",
+    "peineSimple": "3 ans d'emprisonnement et 9 000 € d'amende (art. L. 234-1/II C.R.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « La conduite en état d'ivresse », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "La conduite après usage de stupéfiants",
+    "legal": "Art. L. 235-1 / I du C.R.",
+    "peineSimple": "3 ans d'emprisonnement et 9 000 € d'amende (art. L. 235-1/I, 1ère phrase, C.R.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. L. 235-1/I, 2ème phrase, C.R. — personne se trouvant également sous l'empire d'un état alcoolique caractérisé par une concentration d'alcool dans le sang ou l'air expiré égale ou supérieure aux taux fixés par les dispositions législatives ou réglementaires du code de la route",
+        "peine": "5 ans d'emprisonnement et 15 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « La conduite après usage de substances ou plantes classées comme stupéfiants », IV-V"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le délit de fuite",
+    "legal": "Art. 434-10 C.P. et L. 231-1 C.R.",
+    "peineSimple": "3 ans d'emprisonnement et 75 000 € d'amende (art. 434-10 al. 1 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le délit de fuite », IV-V — IV : aucune circonstance aggravante ; le IV rappelle le doublement des peines des art. 221-6 et 222-19 C.P. prévu par l'art. 434-10 al. 2 (véhicule ou engin terrestre sans moteur, fluvial ou maritime)"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "L’homicide routier",
+    "legal": "Art. 221-18 C.P. (loi n° 2025-622 du 09/07/2025)",
+    "peineSimple": null,
+    "aggravantes": [],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "hors fascicule"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le refus d’obtempérer",
+    "legal": "Art. L. 233-1 / I C.R. (simple) / Art. L. 233-1-1 C.R. (mise en danger — aggravé)",
+    "peineSimple": "2 ans d'emprisonnement et 15 000 € d'amende (art. L. 233-1/I C.R.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. L. 233-1-1/I al. 1 C.R. — circonstances exposant directement autrui à un risque de mort ou de blessures de nature à entraîner une mutilation ou une infirmité permanente",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. L. 233-1-1/I al. 2 C.R. — circonstances exposant directement les fonctionnaires ou agents chargés de constater les infractions (art. L. 233-1/I) à un risque de mort ou de blessures de nature à entraîner une mutilation ou une infirmité permanente",
+        "peine": "7 ans d'emprisonnement et 1 000 000 € d'amende (montant tel qu'imprimé au tableau V)"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le refus d'obtempérer », IV-V"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le refus de se soumettre aux vérifications",
+    "legal": "Art. L. 233-2 / I C.R. (définit et réprime)",
+    "peineSimple": "3 mois d'emprisonnement et 3 750 € d'amende (art. L. 233-2/I C.R.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le refus de se soumettre aux vérifications », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le défaut de permis de conduire",
+    "legal": "Art. L.221-2 C.R.",
+    "peineSimple": "1 an d'emprisonnement et 15 000 € d'amende (art. L. 221-2/I C.R.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. L. 221-2-1/I C.R. — défaut de permis de conduire avec usage d'un permis faux ou falsifié",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le défaut de permis de conduire », IV-V"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le défaut d’assurance",
+    "legal": "Art. L. 324-2 / I C.R.",
+    "peineSimple": "3 750 € d'amende (art. L. 324-2/I C.R.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le défaut d'assurance », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Les délits relatifs aux plaques et inscriptions",
+    "legal": "Art. L. 317-2 / I, L. 317-3 / I, L. 317-4 / I et L. 317-4-1 / I C.R.",
+    "peineSimple": "art. L. 317-2/I, L. 317-3/I et L. 317-4/I C.R. : 5 ans d'emprisonnement et 3 750 € d'amende ; art. L. 317-4-1/I C.R. : 7 ans d'emprisonnement et 30 000 € d'amende",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Les délits relatifs aux plaques et inscriptions apposées sur les véhicules », IV-V — IV : aucune circonstance aggravante ; les deux peines du tableau V relèvent de la qualification simple"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le grand excès de vitesse",
+    "legal": "Art. L. 413-1 / I C.R.",
+    "peineSimple": "3 mois d'emprisonnement et 3 750 € d'amende (art. L. 413-1/I C.R.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le délit de grand excès de vitesse », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le rodéo motorisé",
+    "legal": "Art. L. 236-1 C.R.",
+    "peineSimple": "1 an d'emprisonnement et 15 000 € d'amende (art. L. 236-1/I C.R.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. L. 236-1/II C.R. (premier degré d'aggravation) — faits commis en réunion",
+        "peine": "2 ans d'emprisonnement et 30 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. L. 236-1/III C.R. (deuxième degré d'aggravation) — une des circonstances suivantes : usage de stupéfiants établi par analyse sanguine ou salivaire, ou refus de se soumettre aux vérifications ; état alcoolique caractérisé par une concentration d'alcool égale ou supérieure aux taux fixés par le code de la route, ou refus de se soumettre aux vérifications ; conducteur non titulaire du permis exigé, ou permis annulé, invalidé, suspendu ou retenu",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. L. 236-1/IV C.R. (troisième degré d'aggravation) — cumul d'au moins deux des circonstances du III",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le rodéo motorisé », IV-V"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "L’incitation, l’organisation et la promotion de rodéos motorisés",
+    "legal": "Art. L. 236-2 C.R.",
+    "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende (art. L. 236-2 C.R.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « L'incitation, l'organisation et la promotion des rodéos motorisés », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Les discriminations commises par une personne exerçant une fonction publique",
+    "legal": "Art. 432-7 C.P. (prévoit et réprime)",
+    "peineSimple": "5 ans d'emprisonnement et 75 000 € d'amende (art. 432-7 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les discriminations », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Les atteintes à l’inviolabilité du domicile (par une personne publique)",
+    "legal": "Art. 432-8 C.P. (prévoit et réprime)",
+    "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende (art. 432-8 C.P.)",
+    "aggravantes": [],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les atteintes à l'inviolabilité du domicile », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Les atteintes au secret des correspondances (par une personne publique)",
+    "legal": "Art. 432-9 C.P. (prévoit et réprime)",
+    "peineSimple": "3 ans d'emprisonnement et 45 000 € d'amende (art. 432-9 al. 1 et al. 2 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les atteintes au secret des correspondances », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La concussion",
+    "legal": "Art. 432-10 C.P. (prévoit et réprime)",
+    "peineSimple": "5 ans d'emprisonnement et 500 000 € d'amende, montant pouvant être porté au double du produit tiré de l'infraction (art. 432-10 al. 1 et 2 C.P.)",
+    "aggravantes": [],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La concussion », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La corruption passive",
+    "legal": "Art. 432-11 al. 1 et 2 C.P. (prévoit et réprime)",
+    "peineSimple": "10 ans d'emprisonnement et 1 000 000 € d'amende, montant pouvant être porté au double du produit tiré de l'infraction (art. 432-11 al. 1 et 2 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 432-11 al. 4 C.P. — infractions commises en bande organisée",
+        "peine": "10 ans d'emprisonnement et 2 000 000 € d'amende (montant pouvant être porté au double du produit tiré de l'infraction)"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La corruption », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Le trafic d’influence passif (personne publique, mission de SP ou mandat électif)",
+    "legal": "Art. 432-11 al. 1 et 3 C.P. (définit et réprime)",
+    "peineSimple": "10 ans d'emprisonnement et 1 000 000 € d'amende, montant pouvant être porté au double du produit tiré de l'infraction (art. 432-11 al. 1 et 3 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 432-11 al. 4 C.P. — infractions commises en bande organisée",
+        "peine": "10 ans d'emprisonnement et 2 000 000 € d'amende (montant pouvant être porté au double du produit tiré de l'infraction)"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le trafic d'influence », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Le trafic d’influence actif (corrupteur d’influence — particulier)",
+    "legal": "Art. 433-2 C.P.",
+    "peineSimple": null,
+    "aggravantes": [],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "hors fascicule"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La prise illégale d’intérêts",
+    "legal": "Art. 432-12 C.P. (prévoit et réprime)",
+    "peineSimple": null,
+    "aggravantes": [],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "hors fascicule"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La soustraction et le détournement de biens publics",
+    "legal": "Art. 432-15 C.P. (prévoit et réprime)",
+    "peineSimple": null,
+    "aggravantes": [],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "hors fascicule"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Les menaces de crime ou délit envers une personne dépositaire de l’autorité publique, chargée d’une mission de service public ou assimilée",
+    "legal": "Art. 433-3 C.P.",
+    "peineSimple": "3 ans d'emprisonnement et 45 000 € d'amende (art. 433-3 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 433-3 al. 5 C.P. — menace de mort ou menace d'atteinte aux biens dangereuse pour les personnes",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 433-3 al. 6 C.P. — usage de menaces, de violences ou de tout autre acte d'intimidation pour obtenir de la personne qu'elle accomplisse ou s'abstienne d'accomplir un acte de sa fonction, de sa mission ou de son mandat, ou facilité par sa fonction, sa mission ou son mandat, ou qu'elle abuse de son autorité vraie ou supposée en vue de faire obtenir d'une autorité ou d'une administration publique des distinctions, des emplois, des marchés ou toute autre décision favorable",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Menaces de crime ou délit envers une personne dépositaire de l'autorité publique, chargée d'une mission de service public, ou assimilée », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Les menaces, violences ou actes d’intimidation aux fins d’obtention d’une dérogation aux règles de fonctionnement d’un service public",
+    "legal": "Art. 433-3-1 C.P.",
+    "peineSimple": "5 ans d'emprisonnement et 75 000 € d'amende (art. 433-3-1 al. 1 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Menaces, violences, ou actes d'intimidation aux fins d'obtention d'une dérogation aux règles de fonctionnement d'un service public », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "L’outrage",
+    "legal": "Art. 433-5 C.P. (prévoit et réprime)",
+    "peineSimple": "art. 433-5 al. 1 C.P. : 7 500 € d'amende et travail d'intérêt général ; art. 433-5 al. 2 C.P. : 1 an d'emprisonnement et 15 000 € d'amende",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 433-5 al. 3 C.P. (en référence à l'al. 1) — outrage adressé à une personne chargée d'une mission de service public, faits commis à l'intérieur d'un établissement de santé, d'un centre de santé, d'une maison de santé, d'une maison de naissance, d'un cabinet d'exercice libéral d'une profession de santé, d'une officine de pharmacie, d'un laboratoire de biologie médicale, d'un établissement ou service social ou médico-social, du domicile du patient ou d'un établissement scolaire ou éducatif, ou à l'occasion des entrées ou sorties des élèves, aux abords d'un tel établissement",
+        "peine": "6 mois d'emprisonnement et 7 500 € d'amende"
+      },
+      {
+        "circonstance": "Art. 433-5 al. 4 C.P. (en référence à l'al. 1) — outrage commis en réunion",
+        "peine": "6 mois d'emprisonnement et 7 500 € d'amende"
+      },
+      {
+        "circonstance": "Art. 433-5 al. 4 C.P. (en référence à l'al. 2) — outrage commis en réunion",
+        "peine": "2 ans d'emprisonnement et 30 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « L'outrage », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La rébellion",
+    "legal": "Art. 433-6 C.P. (définition) / Art. 433-7 C.P. (répression)",
+    "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende (art. 433-7 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 433-7 al. 2 C.P. — rébellion commise en réunion",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 433-8 al. 1 C.P. — auteur porteur d'une arme, apparente ou cachée",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 433-8 al. 2 C.P. — rébellion armée commise en réunion",
+        "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 433-9 C.P. — auteur détenu",
+        "peine": "cumul des peines de la rébellion et de l'infraction pour laquelle l'auteur est détenu"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La rébellion », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La provocation directe à la rébellion",
+    "legal": "Art. 433-10 C.P.",
+    "peineSimple": "2 mois d'emprisonnement et 7 500 € d'amende (art. 433-10 al. 1 C.P.)",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La provocation directe à la rébellion », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "L’usurpation de titres ou qualités (personne chargée de service public)",
+    "legal": "Art. 433-17 C.P.",
+    "peineSimple": null,
+    "aggravantes": [],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "hors fascicule"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La non-dénonciation de crime",
+    "legal": "Art. 434-1 C.P. (prévoit et réprime)",
+    "peineSimple": "3 ans d'emprisonnement et 45 000 € d'amende (art. 434-1 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 434-2 C.P. — crime non dénoncé constituant une atteinte aux intérêts fondamentaux de la Nation ou un acte de terrorisme (immunité familiale de l'art. 434-1 inapplicable)",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": true,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La non-dénonciation de crime », IV-V — immunité familiale : oui, sauf pour les crimes commis sur mineurs (V)"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Le témoignage mensonger",
+    "legal": "Art. 434-13 C.P. (définit et réprime)",
+    "peineSimple": "5 ans d'emprisonnement et 75 000 € d'amende (art. 434-13 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 434-14 1° C.P. — témoignage mensonger provoqué par la remise d'un don ou d'une récompense quelconque",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 434-14 2° C.P. — personne contre laquelle ou en faveur de laquelle le témoignage mensonger a été commis passible d'une peine criminelle",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      }
+    ],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le témoignage mensonger », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Le faux et l’usage de faux",
+    "legal": "Art. 441-1 C.P. (définit et réprime)",
+    "peineSimple": "3 ans d'emprisonnement et 45 000 € d'amende (art. 441-1 al. 2 C.P., faux et usage de faux)",
+    "aggravantes": [],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le faux et l'usage de faux », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Le faux dans un document administratif",
+    "legal": "Art. 441-2 C.P. — faux et usage (définit et réprime)",
+    "peineSimple": "5 ans d'emprisonnement et 75 000 € d'amende (art. 441-2 al. 1 et 2 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 441-2 1° C.P. — faux ou usage de faux commis par une personne dépositaire de l'autorité publique ou chargée d'une mission de service public agissant dans l'exercice de ses fonctions",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 441-2 2° C.P. — faux ou usage de faux commis de manière habituelle",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 441-2 3° C.P. — faux ou usage de faux commis dans le dessein de faciliter la commission d'un crime ou de procurer l'impunité à son auteur",
+        "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le faux commis dans un document administratif », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Le faux dans une écriture publique ou authentique",
+    "legal": "Art. 441-4 C.P. (définit et réprime)",
+    "peineSimple": "10 ans d'emprisonnement et 150 000 € d'amende (art. 441-4 al. 1 et 2 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 441-4 al. 3 C.P. — faux ou usage de faux commis par une personne dépositaire de l'autorité publique ou chargée d'une mission de service public agissant dans l'exercice de ses fonctions ou de sa mission",
+        "peine": "15 ans de réclusion et 225 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le faux commis dans une écriture publique ou authentique », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "La délivrance indue de document administratif",
+    "legal": "Art. 441-5 C.P.",
+    "peineSimple": "5 ans d'emprisonnement et 75 000 € d'amende (art. 441-5 al. 1 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 441-5 1° C.P. — infraction commise par une personne dépositaire de l'autorité publique ou chargée d'une mission de service public agissant dans l'exercice de ses fonctions",
+        "peine": "7 ans de réclusion (terme tel qu'imprimé au tableau V, qualification délit) et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 441-5 2° C.P. — infraction commise de manière habituelle",
+        "peine": "7 ans de réclusion (terme tel qu'imprimé au tableau V, qualification délit) et 100 000 € d'amende"
+      },
+      {
+        "circonstance": "Art. 441-5 3° C.P. — infraction commise dans le dessein de faciliter la commission d'un crime ou de procurer l'impunité à son auteur",
+        "peine": "7 ans de réclusion (terme tel qu'imprimé au tableau V, qualification délit) et 100 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La délivrance indue de document administratif », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "L’obtention indue de document administratif",
+    "legal": "Art. 441-6 C.P.",
+    "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende (art. 441-6 al. 1 et 2 C.P.)",
+    "aggravantes": [],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « L'obtention indue de document administratif », IV-V — IV : aucune circonstance aggravante"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Les faux certificats ou attestations",
+    "legal": "Art. 441-7 C.P. — établissement et usage (définit et réprime)",
+    "peineSimple": "1 an d'emprisonnement et 15 000 € d'amende (art. 441-7 1°, 2° et 3° C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Art. 441-7 al. 5 C.P. — infraction commise en vue de porter préjudice au Trésor public ou au patrimoine d'autrui, ou en vue d'obtenir un titre de séjour ou le bénéfice d'une protection contre l'éloignement",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les faux certificats ou attestations », IV-V"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "L’association de malfaiteurs",
+    "legal": "Art. 450-1 C.P. (définit et réprime — infraction formelle)",
+    "peineSimple": "art. 450-1 al. 2 C.P. (crime) : 15 ans de réclusion et 225 000 € d'amende ; art. 450-1 al. 3 C.P. (délit) : 10 ans d'emprisonnement et 150 000 € d'amende ; art. 450-1 al. 4 C.P. (délit) : 5 ans d'emprisonnement et 75 000 € d'amende",
+    "aggravantes": [],
+    "tentative": false,
+    "complicite": true,
+    "immunite": null,
+    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La participation à une association de malfaiteurs », IV-V — IV : aucune circonstance aggravante ; les trois peines du tableau V relèvent de la qualification simple"
+  }
+]
