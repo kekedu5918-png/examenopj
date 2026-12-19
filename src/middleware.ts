@@ -4,6 +4,14 @@ import { INFRACTION_LEGACY_REDIRECTS } from '@/data/infraction-legacy-redirects'
 import { updateSession } from '@/libs/supabase/supabase-middleware-client';
 
 export async function middleware(request: NextRequest) {
+  // Documents Premium : jamais en accès direct, uniquement via /api/premium/docs après vérification du droit.
+  if (
+    /^\/enquetes\/bravo-[^/]+\.pdf$/.test(request.nextUrl.pathname) ||
+    /^\/enquetes\/raster\/bravo-[^/]+\.png$/.test(request.nextUrl.pathname) ||
+    request.nextUrl.pathname === '/docs/rapport-synthese-officiel.pdf'
+  ) {
+    return new NextResponse(null, { status: 404, statusText: 'Not Found' });
+  }
   if (request.nextUrl.pathname.startsWith('/cours-texte')) {
     return new NextResponse(null, { status: 404, statusText: 'Not Found' });
   }
@@ -30,5 +38,6 @@ export const config = {
      * - public files (images, fonts, etc.)
      */
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?)$).*)',
+    '/enquetes/raster/bravo-:path*',
   ],
 };

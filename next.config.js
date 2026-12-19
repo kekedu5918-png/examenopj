@@ -7,6 +7,8 @@ const withPWA = require('next-pwa')({
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
+  // Documents Premium : jamais précachés, servis uniquement via /api/premium/docs.
+  publicExcludes: ['!enquetes/bravo-*.pdf', '!enquetes/raster/bravo-*.png', '!docs/rapport-synthese-officiel.pdf'],
   runtimeCaching: [
     {
       urlPattern:
@@ -44,7 +46,7 @@ const nextConfig = {
     // Documents Premium servis par /api/premium/docs après vérification du droit :
     // les embarquer dans la fonction, jamais dans public/.
     outputFileTracingIncludes: {
-      '/api/premium/docs/[...path]': ['./private-docs/**/*'],
+      '/api/premium/docs/[...path]': ['./public/enquetes/bravo-*.pdf', './public/enquetes/raster/bravo-*.png', './public/docs/rapport-synthese-officiel.pdf'],
     },
   },
   async headers() {

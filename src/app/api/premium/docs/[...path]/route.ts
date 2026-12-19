@@ -7,7 +7,7 @@ import { hasPremiumAccess } from '@/features/account/controllers/has-premium-acc
 /**
  * Documents Premium (PDF et fac-similés Bravo, modèle rapport de synthèse)
  * servis uniquement après vérification du droit Premium.
- * Les fichiers vivent hors de `public/` : aucune URL publique directe.
+ * L'accès direct aux fichiers est bloqué par le middleware ; seule cette route les sert.
  */
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +32,7 @@ export async function GET(_req: Request, { params }: { params: { path: string[] 
   if (!(await hasPremiumAccess())) {
     return NextResponse.json({ error: 'premium_required' }, { status: 403, headers: { 'Cache-Control': 'no-store, private' } });
   }
-  const file = path.join(process.cwd(), 'private-docs', rel);
+  const file = path.join(process.cwd(), 'public', rel);
   try {
     const data = await readFile(file);
     return new NextResponse(data, {
