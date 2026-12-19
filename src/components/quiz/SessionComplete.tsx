@@ -77,7 +77,7 @@ export function SessionComplete({
         particleCount: 130,
         spread: 72,
         origin: { x: 0.5, y: 0.65 },
-        colors: ['#B42318', '#121A2B', '#9A5404', '#166534'],
+        colors: ['#1D4ED8', '#0B1220', '#B45309', '#15803D'],
       });
     });
 

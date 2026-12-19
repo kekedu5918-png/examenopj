@@ -7,29 +7,29 @@ import { Slot } from '@radix-ui/react-slot';
 import { SexyBoarder } from '../sexy-boarder';
 
 const buttonVariants = cva(
-  'w-fit inline-flex items-center justify-center whitespace-nowrap text-sm rounded-md font-ij-sans font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg disabled:pointer-events-none disabled:opacity-50',
+  'w-fit inline-flex items-center justify-center whitespace-nowrap text-sm rounded-lg font-ij-sans font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-ij-accent font-semibold text-ij-bg hover:bg-ij-accent',
-        destructive: 'bg-ij-danger font-semibold text-ij-bg hover:bg-ij-danger/90',
-        outline: 'border border-ij-text/70 bg-transparent font-semibold text-ij-text hover:bg-ij-surface-2',
+        default: 'bg-ij-accent font-semibold text-white hover:opacity-90',
+        destructive: 'bg-ij-danger font-semibold text-white hover:bg-ij-danger/90',
+        outline: 'border border-ij-border bg-ij-surface font-semibold text-ij-text hover:border-ij-border-strong',
         secondary: 'border border-ij-border bg-ij-surface font-semibold text-ij-text hover:bg-ij-surface-2',
         ghost: 'text-ij-text hover:bg-ij-surface-2',
         link: 'font-semibold text-ij-accent underline-offset-4 hover:underline',
-        orange: 'bg-ij-accent font-semibold text-ij-bg hover:bg-ij-accent',
-        sexy: 'bg-ij-primary font-semibold text-ij-bg transition-all hover:bg-ij-text/90',
+        orange: 'bg-ij-accent font-semibold text-white hover:opacity-90',
+        sexy: 'bg-ij-primary font-semibold text-white transition-all hover:opacity-90',
         examen:
-          'rounded-md bg-ij-accent font-semibold text-ij-bg shadow-ij-soft hover:bg-ij-accent',
+          'rounded-lg bg-ij-accent font-semibold text-white hover:opacity-90',
         examenOutline:
-          'rounded-md border border-ij-text/70 bg-transparent font-semibold text-ij-text hover:bg-ij-surface-2',
+          'rounded-lg border border-ij-border bg-ij-surface font-semibold text-ij-text hover:border-ij-border-strong',
         examenSecondary:
-          'rounded-md border border-ij-border bg-ij-surface font-semibold text-ij-text hover:bg-ij-surface-2',
+          'rounded-lg border border-ij-border bg-ij-surface font-semibold text-ij-text hover:border-ij-border-strong',
       },
       size: {
         default: 'h-10 px-4',
-        sm: 'h-8 rounded-md px-3 text-xs',
-        lg: 'h-10 rounded-md px-8',
+        sm: 'h-8 rounded-lg px-3 text-xs',
+        lg: 'h-11 rounded-lg px-6',
         icon: 'h-9 w-9',
       },
     },

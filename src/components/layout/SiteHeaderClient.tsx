@@ -48,9 +48,9 @@ const NAV_UNDERLINE_LAYOUT_ID = 'site-header-nav-underline';
 const navBtn =
   'relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg xl:px-3';
 const navInactive = 'text-ij-text-muted hover:text-ij-text';
-const navActive = 'font-semibold text-ij-text';
+const navActive = 'bg-ij-accent-soft font-semibold text-ij-accent';
 const dropSurface =
-  'min-w-[220px] rounded-md border-ij-border bg-ij-surface text-ij-text shadow-ij-card';
+  'min-w-[220px] rounded-xl border-ij-border bg-ij-surface text-ij-text shadow-ij-card';
 const dropItemFocus = 'focus:bg-ij-surface-2';
 const dropTriggerClass = cn(navBtn, 'border-0 bg-transparent');
 
@@ -148,9 +148,9 @@ export function SiteHeaderClient({
   const entrainerActive = isActiveGroup(pathname, ['/entrainement', '/quiz', '/flashcards']);
 
   const ctaPrimaryClass =
-    'rounded-md bg-ij-accent px-4 py-2 text-sm font-semibold text-ij-bg no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+    'rounded-md bg-ij-accent px-4 py-2 text-sm font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
   const ctaPrimaryCompactClass =
-    'rounded-md bg-ij-accent px-2.5 py-1.5 text-[11px] font-semibold text-ij-bg no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+    'rounded-md bg-ij-accent px-2.5 py-1.5 text-[11px] font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
 
   return (
     <div className='sticky top-0 z-[1000]'>
@@ -163,8 +163,8 @@ export function SiteHeaderClient({
         className={cn(
           'relative border-b transition-[background,box-shadow,border-color] duration-300',
           scrolled
-            ? 'border-ij-border bg-ij-bg/95 shadow-ij-soft'
-            : 'border-ij-border bg-ij-bg',
+            ? 'border-ij-border bg-ij-surface/95 shadow-ij-soft backdrop-blur'
+            : 'border-ij-border bg-ij-surface',
         )}
         aria-label='Navigation principale'
       >
@@ -272,7 +272,7 @@ export function SiteHeaderClient({
             {!isPremium ? (
               <Link
                 href='/pricing'
-                className='inline-flex items-center gap-1 rounded-md bg-ij-accent px-3 py-1 text-[11px] font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+                className='inline-flex items-center gap-1 rounded-md bg-ij-accent px-3 py-1 text-[11px] font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               >
                 Premium
               </Link>
@@ -322,7 +322,7 @@ export function SiteHeaderClient({
             {!isPremium ? (
               <Link
                 href='/pricing'
-                className='inline-flex shrink-0 items-center gap-1 rounded-md bg-ij-accent px-2 py-1 text-[10px] font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+                className='inline-flex shrink-0 items-center gap-1 rounded-md bg-ij-accent px-2 py-1 text-[10px] font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
               >
                 Premium
               </Link>

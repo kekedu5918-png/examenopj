@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           alignItems: 'flex-start',
           justifyContent: 'center',
-          background: '#FAF8F3',
+          background: '#F6F7F9',
           padding: 72,
         }}
       >
@@ -31,13 +31,13 @@ export default function OpenGraphImage() {
             marginBottom: 24,
           }}
         >
-          <span style={{ fontSize: 64, fontWeight: 800, color: '#121A2B', letterSpacing: '-0.03em' }}>EXAMEN</span>
-          <span style={{ fontSize: 64, fontWeight: 800, color: '#B42318', letterSpacing: '-0.03em' }}>OPJ</span>
+          <span style={{ fontSize: 64, fontWeight: 800, color: '#0B1220', letterSpacing: '-0.03em' }}>EXAMEN</span>
+          <span style={{ fontSize: 64, fontWeight: 800, color: '#1D4ED8', letterSpacing: '-0.03em' }}>OPJ</span>
           <span
             style={{
               fontSize: 22,
               fontWeight: 700,
-              color: '#B42318',
+              color: '#1D4ED8',
               border: '2px solid rgba(212,162,11,0.5)',
               borderRadius: 8,
               padding: '6px 14px',

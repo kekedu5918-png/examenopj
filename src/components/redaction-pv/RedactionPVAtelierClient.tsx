@@ -95,7 +95,7 @@ function NoteCircle({ note }: { note: number }) {
   const c = 2 * Math.PI * r;
   const pct = Math.min(20, Math.max(0, note)) / 20;
   const dash = c * pct;
-  const color = note >= 15 ? '#166534' : note >= 10 ? '#9A5404' : '#991B1B';
+  const color = note >= 15 ? '#15803D' : note >= 10 ? '#B45309' : '#991B1B';
   return (
     <div className='relative mx-auto h-36 w-36'>
       <svg className='-rotate-90 transform' viewBox='0 0 120 120' aria-hidden>

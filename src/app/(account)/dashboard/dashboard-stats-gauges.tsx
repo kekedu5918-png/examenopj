@@ -57,19 +57,19 @@ export function DashboardStatsGauges({ stats }: Props) {
       pct: stats.fiches.progress,
       label: 'Fiches parcours (leçons validées)',
       detail: `${stats.fiches.done} / ${stats.fiches.total} leçons`,
-      colorHex: '#9A5404',
+      colorHex: '#B45309',
     },
     {
       pct: stats.quiz.scoreMoyen,
       label: 'Score quiz moyen',
       detail: `${stats.quiz.attemptCount} session${stats.quiz.attemptCount > 1 ? 's' : ''} (${stats.quiz.uniqueSessions} profil${stats.quiz.uniqueSessions > 1 ? 's' : ''})`,
-      colorHex: '#B42318',
+      colorHex: '#1D4ED8',
     },
     {
       pct: stats.parcours.progress,
       label: 'Parcours cadres',
       detail: `${stats.parcours.done} / ${stats.parcours.total} étapes`,
-      colorHex: '#166534',
+      colorHex: '#15803D',
     },
   ];
 

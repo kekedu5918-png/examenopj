@@ -8,11 +8,11 @@ const colLink =
 
 export function Footer() {
   return (
-    <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface-2/50'>
+    <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface'>
 
-      <div className='relative mx-auto max-w-6xl px-4 pb-28 pt-14 md:py-16'>
+      <div className='relative mx-auto max-w-6xl px-4 pb-28 pt-10 sm:px-6 md:py-12'>
         {/* Top section */}
-        <div className='mb-12 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end'>
+        <div className='mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end'>
           <div>
             <div className='mb-3'>
               <BrandWordmark href='/' size='footer' />
@@ -27,7 +27,7 @@ export function Footer() {
         </div>
 
         {/* Links grid */}
-        <div className='grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8'>
+        <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-4'>
           <div>
             <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Apprendre</p>
             <ul className='space-y-2.5'>
@@ -101,7 +101,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className='mt-12 flex flex-col items-center justify-between gap-3 border-t border-ij-border pt-8 md:flex-row'>
+        <div className='mt-8 flex flex-col items-center justify-between gap-3 border-t border-ij-border pt-6 md:flex-row'>
           <p className='text-xs text-ij-text-muted' suppressHydrationWarning>
             © {new Date().getFullYear()} ExamenOPJ.fr · Tous droits réservés
           </p>

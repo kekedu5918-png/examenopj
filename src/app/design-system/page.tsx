@@ -12,7 +12,7 @@ import { notFound } from 'next/navigation';
  *   - prévisualiser tous les tokens --ij-* (palette claire unique, scope .dark identique)
  *   - servir de cible stable au snapshot Playwright
  *     (`e2e/design-system-snapshot.spec.ts`)
- *   - valider visuellement Fraunces / Inter Tight / JetBrains Mono
+ *   - valider visuellement Inter Tight / JetBrains Mono
  *
  * Aucun composant existant n'est consommé ici (pas de Header/Footer global) :
  * la page reste autosuffisante et utilise du markup nu pour ne pas dépendre
@@ -24,19 +24,19 @@ export const metadata: Metadata = {
 };
 
 const TOKENS = [
-  { name: '--ij-bg', light: '#FAF8F3', dark: '#FAF8F3', role: 'Papier chaud (fond)' },
+  { name: '--ij-bg', light: '#F6F7F9', dark: '#F6F7F9', role: 'Fond neutre froid' },
   { name: '--ij-surface', light: '#FDFCF9', dark: '#FDFCF9', role: 'Cartes / panels' },
   { name: '--ij-surface-2', light: '#F4F1EA', dark: '#F4F1EA', role: 'Zones soutenues' },
   { name: '--ij-border', light: '#E2DCD0', dark: '#E2DCD0', role: 'Filets fins' },
   { name: '--ij-border-strong', light: '#A69C88', dark: '#A69C88', role: 'Séparation forte' },
-  { name: '--ij-text', light: '#121A2B', dark: '#121A2B', role: 'Encre bleu nuit (texte)' },
+  { name: '--ij-text', light: '#0B1220', dark: '#0B1220', role: 'Encre quasi noire (texte)' },
   { name: '--ij-text-muted', light: '#4A5264', dark: '#4A5264', role: 'Texte secondaire' },
   { name: '--ij-text-subtle', light: '#606676', dark: '#606676', role: 'Métadonnées' },
-  { name: '--ij-primary', light: '#121A2B', dark: '#121A2B', role: 'Encre primaire / aplats sombres' },
-  { name: '--ij-accent', light: '#B42318', dark: '#B42318', role: 'Accent rouge unique (AA)' },
+  { name: '--ij-primary', light: '#0B1220', dark: '#0B1220', role: 'Encre primaire / aplats sombres' },
+  { name: '--ij-accent', light: '#1D4ED8', dark: '#1D4ED8', role: 'Accent bleu unique (AA)' },
   { name: '--ij-accent-soft', light: '#FAE8E4', dark: '#FAE8E4', role: 'Teinte accent claire' },
-  { name: '--ij-success', light: '#166534', dark: '#166534', role: 'Validation' },
-  { name: '--ij-warning', light: '#9A5404', dark: '#9A5404', role: 'Alerte' },
+  { name: '--ij-success', light: '#15803D', dark: '#15803D', role: 'Validation' },
+  { name: '--ij-warning', light: '#B45309', dark: '#B45309', role: 'Alerte' },
   { name: '--ij-danger', light: '#991B1B', dark: '#991B1B', role: 'Erreur' },
 ] as const;
 
@@ -229,7 +229,7 @@ export default function DesignSystemPage() {
             }}
           >
             Light-only — preview des tokens <code className='font-ij-mono'>--ij-*</code> &amp; des fontes
-            (Fraunces / Inter Tight / JetBrains Mono). Page interne non indexée, accessible
+            (Inter Tight / JetBrains Mono). Page interne non indexée, accessible
             uniquement en développement.
           </p>
         </header>
@@ -259,13 +259,13 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <Mockup
-            bg='#FAF8F3'
-            text='#121A2B'
+            bg='#F6F7F9'
+            text='#0B1220'
             muted='#4A5264'
             border='#E2DCD0'
             surface='#FDFCF9'
-            accent='#B42318'
-            accentText='#FAF8F3'
+            accent='#1D4ED8'
+            accentText='#F6F7F9'
             scheme='light'
           />
         </section>
@@ -295,13 +295,13 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <Mockup
-            bg='#FAF8F3'
-            text='#121A2B'
+            bg='#F6F7F9'
+            text='#0B1220'
             muted='#4A5264'
             border='#E2DCD0'
             surface='#FDFCF9'
-            accent='#B42318'
-            accentText='#FAF8F3'
+            accent='#1D4ED8'
+            accentText='#F6F7F9'
             scheme='dark'
           />
         </section>
@@ -320,7 +320,7 @@ export default function DesignSystemPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
             <div>
               <p className='font-ij-mono' style={{ fontSize: 11, color: 'rgb(var(--ij-text-subtle))', margin: 0 }}>
-                font-ij-display — Fraunces
+                font-ij-display — Inter Tight
               </p>
               <p className='font-ij-display' style={{ fontSize: 32, fontWeight: 600, margin: '4px 0 0', letterSpacing: '-0.015em' }}>
                 Procédure pénale

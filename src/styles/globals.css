@@ -15,10 +15,10 @@
 
 /*
  * ─────────────────────────────────────────────────────────────────────────────
- * Direction artistique « Papier & encre » (refonte 2026) — site light-only.
- * Papier chaud, texte encre bleu nuit profonde, un seul accent rouge vif et
- * sobre, hiérarchie éditoriale serif (Fraunces), filets fins, chiffres
- * tabulaires. Le scope `.dark` reprend EXACTEMENT la même palette claire :
+ * Direction artistique v2 « Produit de données » (refonte 2026) — site light-only.
+ * Fond clair neutre froid, cartes blanches à bordure fine, encre quasi noire,
+ * un seul accent bleu vif et sobre, sans-serif compacte partout, modules
+ * denses et alignés, badges de statut, chiffres tabulaires. Le scope `.dark` reprend EXACTEMENT la même palette claire :
  * même si une classe `dark` traîne sur <html>, le rendu reste clair.
  * Contrastes vérifiés par `src/styles/__tests__/ij-tokens.test.ts` (AA ≥ 4.5
  * texte, ≥ 3 UI) sur les deux scopes.
@@ -27,185 +27,185 @@
 @layer base {
   :root {
     /* Palette de référence (hex legacy, alignée sur les tokens --ij-*) */
-    --navy-900: #121a2b;
-    --navy-800: #1a2438;
-    --navy-700: #24304a;
-    --blue-500: #b42318;
-    --blue-400: #c93a2c;
-    --blue-600: #93200f;
-    --gold-500: #b42318;
-    --gold-400: #c93a2c;
-    --slate-50: #faf8f3;
-    --slate-100: #f4f1ea;
-    --slate-200: #e2dcd0;
-    --slate-400: #606676;
-    --slate-600: #4a5264;
-    --slate-900: #121a2b;
-    --green-500: #166534;
-    --red-500: #b42318;
-    --amber-500: #9a5404;
-    --card-bg: #fdfcf9;
-    --card-border: #e2dcd0;
-    --card-shadow: 0 1px 2px rgba(18, 26, 43, 0.05), 0 2px 8px rgba(18, 26, 43, 0.05);
-    --card-shadow-hover: 0 2px 4px rgba(18, 26, 43, 0.06), 0 8px 24px rgba(18, 26, 43, 0.08);
+    --navy-900: #0b1220;
+    --navy-800: #131c2e;
+    --navy-700: #1e2a42;
+    --blue-500: #1d4ed8;
+    --blue-400: #2563eb;
+    --blue-600: #1e40af;
+    --gold-500: #1d4ed8;
+    --gold-400: #2563eb;
+    --slate-50: #f6f7f9;
+    --slate-100: #eef1f6;
+    --slate-200: #dde3ec;
+    --slate-400: #5b6b82;
+    --slate-600: #475569;
+    --slate-900: #0b1220;
+    --green-500: #15803d;
+    --red-500: #1d4ed8;
+    --amber-500: #b45309;
+    --card-bg: #fdfdfe;
+    --card-border: #dde3ec;
+    --card-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 2px 8px rgba(11, 18, 32, 0.05);
+    --card-shadow-hover: 0 2px 4px rgba(11, 18, 32, 0.06), 0 8px 24px rgba(11, 18, 32, 0.08);
 
-    /* shadcn — papier / encre / accent rouge */
-    --background: 45 38% 97%;
-    --foreground: 221 41% 12%;
+    /* shadcn — fond neutre / encre / accent bleu */
+    --background: 220 23% 97%;
+    --foreground: 222 47% 9%;
 
-    --muted: 40 33% 94%;
-    --muted-foreground: 222 16% 34%;
+    --muted: 220 26% 94%;
+    --muted-foreground: 215 25% 35%;
 
-    --popover: 45 50% 98%;
-    --popover-foreground: 221 41% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 9%;
 
-    --border: 40 27% 86%;
-    --input: 40 27% 86%;
+    --border: 216 27% 89%;
+    --input: 216 27% 89%;
 
-    --card: 45 50% 98%;
-    --card-foreground: 221 41% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 9%;
 
-    --primary: 221 41% 12%;
-    --primary-foreground: 45 38% 97%;
+    --primary: 222 47% 9%;
+    --primary-foreground: 220 23% 97%;
 
-    --secondary: 40 33% 94%;
-    --secondary-foreground: 221 41% 12%;
+    --secondary: 220 26% 94%;
+    --secondary-foreground: 222 47% 9%;
 
-    --accent: 8 67% 94%;
-    --accent-foreground: 221 41% 12%;
+    --accent: 221 83% 94%;
+    --accent-foreground: 222 47% 9%;
 
     --destructive: 0 70% 35%;
-    --destructive-foreground: 45 38% 97%;
+    --destructive-foreground: 220 23% 97%;
 
-    --ring: 4 76% 40%;
+    --ring: 224 76% 48%;
 
-    --radius: 0.375rem;
+    --radius: 0.625rem;
   }
 
   /* Light-only : `.dark` = même palette claire que `:root`. */
   .dark {
-    --background: 45 38% 97%;
-    --foreground: 221 41% 12%;
+    --background: 220 23% 97%;
+    --foreground: 222 47% 9%;
 
-    --muted: 40 33% 94%;
-    --muted-foreground: 222 16% 34%;
+    --muted: 220 26% 94%;
+    --muted-foreground: 215 25% 35%;
 
-    --accent: 8 67% 94%;
-    --accent-foreground: 221 41% 12%;
+    --accent: 221 83% 94%;
+    --accent-foreground: 222 47% 9%;
 
-    --popover: 45 50% 98%;
-    --popover-foreground: 221 41% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 9%;
 
-    --border: 40 27% 86%;
-    --input: 40 27% 86%;
+    --border: 216 27% 89%;
+    --input: 216 27% 89%;
 
-    --card: 45 50% 98%;
-    --card-foreground: 221 41% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 9%;
 
-    --primary: 221 41% 12%;
-    --primary-foreground: 45 38% 97%;
+    --primary: 222 47% 9%;
+    --primary-foreground: 220 23% 97%;
 
-    --secondary: 40 33% 94%;
-    --secondary-foreground: 221 41% 12%;
+    --secondary: 220 26% 94%;
+    --secondary-foreground: 222 47% 9%;
 
     --destructive: 0 70% 35%;
-    --destructive-foreground: 45 38% 97%;
+    --destructive-foreground: 220 23% 97%;
 
-    --ring: 4 76% 40%;
+    --ring: 224 76% 48%;
 
-    --radius: 0.375rem;
+    --radius: 0.625rem;
   }
 
   /*
-   * Tokens sémantiques legacy (--ds-*) — alignés sur la palette papier/encre.
+   * Tokens sémantiques legacy (--ds-*) — alignés sur la palette produit v2.
    * Usage actuel : bg-ds-bg-primary, text-ds-text-muted, border-ds-border.
    */
   :root {
-    --ds-bg-primary: #faf8f3;
-    --ds-bg-secondary: #fdfcf9;
-    --ds-bg-elevated: #f4f1ea;
-    --ds-border: #e2dcd0;
-    --ds-text-primary: #121a2b;
-    --ds-text-muted: #4a5264;
-    --ds-accent: #b42318;
-    --ds-success: #166534;
-    --ds-warning: #9a5404;
+    --ds-bg-primary: #f6f7f9;
+    --ds-bg-secondary: #fdfdfe;
+    --ds-bg-elevated: #eef1f6;
+    --ds-border: #dde3ec;
+    --ds-text-primary: #0b1220;
+    --ds-text-muted: #475569;
+    --ds-accent: #1d4ed8;
+    --ds-success: #15803d;
+    --ds-warning: #b45309;
     --ex-canvas: var(--ds-bg-primary);
   }
   .dark {
-    --ds-bg-primary: #faf8f3;
-    --ds-bg-secondary: #fdfcf9;
-    --ds-bg-elevated: #f4f1ea;
-    --ds-border: #e2dcd0;
-    --ds-text-primary: #121a2b;
-    --ds-text-muted: #4a5264;
-    --ds-accent: #b42318;
-    --ds-success: #166534;
-    --ds-warning: #9a5404;
+    --ds-bg-primary: #f6f7f9;
+    --ds-bg-secondary: #fdfdfe;
+    --ds-bg-elevated: #eef1f6;
+    --ds-border: #dde3ec;
+    --ds-text-primary: #0b1220;
+    --ds-text-muted: #475569;
+    --ds-accent: #1d4ed8;
+    --ds-success: #15803d;
+    --ds-warning: #b45309;
     --ex-canvas: var(--ds-bg-primary);
   }
 
   /*
    * Tokens --ij-* — triplets R G B (espaces) pour l'opacité Tailwind :
    * rgb(var(--ij-*) / <alpha-value>).
-   *   bg #FAF8F3 · surface #FDFCF9 · surface-2 #F4F1EA
-   *   border #E2DCD0 · border-strong #A69C88
-   *   text/primary #121A2B · text-muted #4A5264 · text-subtle #606676
-   *   accent #B42318 · accent-soft #FAE8E4
-   *   success #166534 · warning #9A5404 · danger #991B1B · info #1E3A5F
-   * Jamais de pur blanc ni de pur noir. `.dark` reprend la même palette.
+   *   bg #F6F7F9 · surface #FDFDFE · surface-2 #EEF1F6
+ *   border #DDE3EC · border-strong #8A99B0
+ *   text/primary #0B1220 · text-muted #475569 · text-subtle #5B6B82
+ *   accent #1D4ED8 · accent-soft #DBEAFE
+ *   success #15803D · warning #B45309 · danger #991B1B · info #1D4ED8
+ * `.dark` reprend la même palette claire.
    */
   :root {
-    --ij-bg: 250 248 243;
-    --ij-surface: 253 252 249;
-    --ij-surface-2: 244 241 234;
-    --ij-border: 226 220 208;
-    --ij-border-strong: 166 156 136;
-    --ij-text: 18 26 43;
-    --ij-text-muted: 74 82 100;
-    --ij-text-subtle: 96 102 118;
-    --ij-primary: 18 26 43;
-    --ij-accent: 180 35 24;
-    --ij-accent-soft: 250 232 228;
-    --ij-success: 22 101 52;
-    --ij-warning: 154 84 4;
+    --ij-bg: 246 247 249;
+    --ij-surface: 253 254 255;
+    --ij-surface-2: 238 241 246;
+    --ij-border: 221 227 236;
+    --ij-border-strong: 138 153 176;
+    --ij-text: 11 18 32;
+    --ij-text-muted: 71 85 105;
+    --ij-text-subtle: 91 107 130;
+    --ij-primary: 11 18 32;
+    --ij-accent: 29 78 216;
+    --ij-accent-soft: 219 234 254;
+    --ij-success: 21 128 61;
+    --ij-warning: 180 83 9;
     --ij-danger: 153 27 27;
-    --ij-info: 30 58 95;
-    --ij-memo: 243 234 214;
+    --ij-info: 29 78 216;
+    --ij-memo: 254 243 199;
     /* Compat anciennes surfaces « glass/glow » : teintes encre/accent très
        diluées via les opacités /5–/25 des utilitaires existants. */
-    --ij-glass-bg: 18 26 43;
-    --ij-glass-border: 18 26 43;
-    --ij-glow-accent: 180 35 24;
-    --ij-glow-cyan: 244 241 234;
-    --ij-aurora-1: 250 232 228;
-    --ij-aurora-2: 244 241 234;
-    --ij-focus-ring: rgba(180, 35, 24, 0.45);
+    --ij-glass-bg: 11 18 32;
+    --ij-glass-border: 11 18 32;
+    --ij-glow-accent: 29 78 216;
+    --ij-glow-cyan: 238 241 246;
+    --ij-aurora-1: 219 234 254;
+    --ij-aurora-2: 238 241 246;
+    --ij-focus-ring: rgba(29, 78, 216, 0.45);
   }
   .dark {
-    --ij-bg: 250 248 243;
-    --ij-surface: 253 252 249;
-    --ij-surface-2: 244 241 234;
-    --ij-border: 226 220 208;
-    --ij-border-strong: 166 156 136;
-    --ij-text: 18 26 43;
-    --ij-text-muted: 74 82 100;
-    --ij-text-subtle: 96 102 118;
-    --ij-primary: 18 26 43;
-    --ij-accent: 180 35 24;
-    --ij-accent-soft: 250 232 228;
-    --ij-success: 22 101 52;
-    --ij-warning: 154 84 4;
+    --ij-bg: 246 247 249;
+    --ij-surface: 253 254 255;
+    --ij-surface-2: 238 241 246;
+    --ij-border: 221 227 236;
+    --ij-border-strong: 138 153 176;
+    --ij-text: 11 18 32;
+    --ij-text-muted: 71 85 105;
+    --ij-text-subtle: 91 107 130;
+    --ij-primary: 11 18 32;
+    --ij-accent: 29 78 216;
+    --ij-accent-soft: 219 234 254;
+    --ij-success: 21 128 61;
+    --ij-warning: 180 83 9;
     --ij-danger: 153 27 27;
-    --ij-info: 30 58 95;
-    --ij-memo: 243 234 214;
-    --ij-glass-bg: 18 26 43;
-    --ij-glass-border: 18 26 43;
-    --ij-glow-accent: 180 35 24;
-    --ij-glow-cyan: 244 241 234;
-    --ij-aurora-1: 250 232 228;
-    --ij-aurora-2: 244 241 234;
-    --ij-focus-ring: rgba(180, 35, 24, 0.45);
+    --ij-info: 29 78 216;
+    --ij-memo: 254 243 199;
+    --ij-glass-bg: 11 18 32;
+    --ij-glass-border: 11 18 32;
+    --ij-glow-accent: 29 78 216;
+    --ij-glow-cyan: 238 241 246;
+    --ij-aurora-1: 219 234 254;
+    --ij-aurora-2: 238 241 246;
+    --ij-focus-ring: rgba(29, 78, 216, 0.45);
   }
 
   ::selection {
@@ -238,10 +238,10 @@
   body {
     @apply h-full;
   }
-  /* Hiérarchie éditoriale : Fraunces pour h1/h2, Inter Tight pour h3. */
+  /* Hiérarchie produit : sans-serif compacte partout, graisse marquée. */
   h1,
   h2 {
-    @apply font-ij-display font-semibold tracking-tight text-ij-text;
+    @apply font-ij-sans font-bold tracking-tight text-ij-text;
   }
   h3 {
     @apply font-ij-sans font-semibold tracking-tight text-ij-text;
@@ -298,8 +298,35 @@
 
   .home-start-card:hover {
     border-color: rgb(var(--ij-border-strong));
-    box-shadow: 0 2px 4px rgba(18, 26, 43, 0.06), 0 8px 24px rgba(18, 26, 43, 0.08);
+    box-shadow: 0 2px 4px rgba(11, 18, 32, 0.06), 0 8px 24px rgba(11, 18, 32, 0.08);
     transform: translateY(-2px);
+  }
+
+  /* Module produit de données : carte blanche, bordure fine, rayon modéré. */
+  .module-card {
+    border: 1px solid rgb(var(--ij-border));
+    border-radius: 12px;
+    background: rgb(var(--ij-surface));
+  }
+  .module-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgb(var(--ij-border));
+  }
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* Barre de progression des modules */

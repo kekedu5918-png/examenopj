@@ -1,6 +1,6 @@
 import { PropsWithChildren } from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Inter_Tight, JetBrains_Mono } from 'next/font/google';
 
 import { AnalyticsProviders } from '@/components/analytics/AnalyticsProviders';
 import { FloatingQuickFlashcards } from '@/components/layout/FloatingQuickFlashcards';
@@ -30,17 +30,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 /**
- * Direction artistique « Papier & encre » : Fraunces (display éditorial) +
- * Inter Tight (UI/body) + JetBrains Mono (articles de loi, chiffres).
+ * Direction artistique v2 « Produit de données » : Inter Tight partout
+ * (titres et UI), JetBrains Mono pour articles de loi et chiffres.
  * Self-host via next/font (pas de FOUT, pas de requête runtime Google Fonts).
  */
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-fraunces',
-  weight: ['400', '500', '600', '700'],
-});
-
 const interTight = Inter_Tight({
   subsets: ['latin'],
   display: 'swap',
@@ -94,13 +87,13 @@ export const metadata: Metadata = {
   },
   other: {
     'mobile-web-app-capable': 'yes',
-    'msapplication-TileColor': '#FAF8F3',
+    'msapplication-TileColor': '#F6F7F9',
   },
 };
 
 export const viewport: Viewport = {
-  /** Site light-only : papier chaud, aligné sur --ij-bg. */
-  themeColor: '#FAF8F3',
+  /** Site light-only : fond neutre froid, aligné sur --ij-bg. */
+  themeColor: '#F6F7F9',
   colorScheme: 'light',
 };
 
@@ -111,7 +104,6 @@ export default async function RootLayout({ children }: PropsWithChildren) {
       className={cn(
         'bg-ij-bg',
         jetbrainsMono.variable,
-        fraunces.variable,
         interTight.variable,
       )}
       suppressHydrationWarning

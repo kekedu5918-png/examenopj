@@ -110,15 +110,35 @@ export default async function DashboardPage() {
 
       <header>
         <div className='flex flex-wrap items-center gap-2'>
-          <h1 className='text-3xl font-bold text-ds-text-primary '>Bienvenue sur ExamenOPJ</h1>
+          <h1 className='text-2xl font-extrabold tracking-tight text-ds-text-primary sm:text-3xl'>Bienvenue sur ExamenOPJ</h1>
           <Badge variant='examen' className='text-xs'>
             {fasciculesList.length} thèmes au programme
           </Badge>
         </div>
-        <p className='mt-2 max-w-3xl text-ds-text-muted '>
+        <p className='mt-1.5 max-w-3xl text-sm leading-relaxed text-ds-text-muted'>
           Chaque fiche cours indique le poids du thème aux Épreuves 1–3 et renvoie vers quiz, articulation et sujets blancs
           associés. Utilisez les raccourcis ci-dessous pour enchaîner théorie et entraînement.
         </p>
+        <form action='/infractions' method='get' role='search' className='mt-4 max-w-xl'>
+          <label htmlFor='dashboard-search' className='sr-only'>
+            Rechercher une infraction dans le référentiel
+          </label>
+          <div className='flex items-center gap-2 rounded-xl border border-ij-border bg-ij-surface p-1.5 focus-within:border-ij-accent'>
+            <input
+              id='dashboard-search'
+              name='q'
+              type='search'
+              placeholder='Rechercher une infraction, une qualification…'
+              className='min-h-11 min-w-0 flex-1 bg-transparent px-2 text-base text-ij-text outline-none placeholder:text-ij-text-subtle'
+            />
+            <button
+              type='submit'
+              className='inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90'
+            >
+              Rechercher
+            </button>
+          </div>
+        </form>
       </header>
 
       {/* Streak widget */}
@@ -128,7 +148,7 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-4'>
+      <div className='grid gap-3 sm:grid-cols-2 xl:grid-cols-4'>
         {[
           { titre: 'Parcours OPJ', href: '/dashboard/parcours' },
           { titre: 'Fondamentaux', href: '/fondamentaux' },
@@ -139,7 +159,7 @@ export default async function DashboardPage() {
           { titre: 'Ma progression', href: '/dashboard/progression' },
           { titre: 'Recherche', href: '/dashboard/recherche' },
         ].map((item) => (
-          <Button key={item.href} asChild variant='secondary' className='justify-start'>
+          <Button key={item.href} asChild variant='secondary' className='min-h-11 w-full justify-start'>
             <Link href={item.href}>{item.titre}</Link>
           </Button>
         ))}
@@ -271,7 +291,7 @@ export default async function DashboardPage() {
         </Button>
       </div>
 
-      <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
+      <div className='grid gap-3 md:grid-cols-2 xl:grid-cols-3'>
         {featuredModules.map((module) => (
           <Card
             key={module.numero}

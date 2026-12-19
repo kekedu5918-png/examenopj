@@ -71,7 +71,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
       const r = await cadresMarkLessonCompleteAction(step.slug);
       if (r.ok) {
         if (step.kind === 'intro' || step.kind === 'synthese') {
-          void confetti({ particleCount: 90, spread: 60, origin: { y: 0.65 }, colors: ['#B42318', '#121A2B', '#F3EAD6'] });
+          void confetti({ particleCount: 90, spread: 60, origin: { y: 0.65 }, colors: ['#1D4ED8', '#0B1220', '#DBEAFE'] });
           setPhase('done');
         } else {
           setPhase('quiz');
@@ -96,7 +96,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
             gravity: 0.9,
             scalar: 1.05,
             origin: { x: 0.5, y: 0.55 },
-            colors: ['#B42318', '#121A2B', '#9A5404', '#166534', '#F3EAD6'],
+            colors: ['#1D4ED8', '#0B1220', '#B45309', '#15803D', '#DBEAFE'],
           });
           setPhase('done');
         }

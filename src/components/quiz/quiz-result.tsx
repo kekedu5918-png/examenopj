@@ -21,10 +21,10 @@ type QuizResultProps = {
 function ConfettiDots({ show }: { show: boolean }) {
   if (!show) return null;
   const dots = [
-    { x: '-40px', y: '-60px', color: '#B42318', delay: 0 },
-    { x: '40px', y: '-70px', color: '#121A2B', delay: 0.08 },
-    { x: '-60px', y: '-20px', color: '#166534', delay: 0.12 },
-    { x: '60px', y: '-30px', color: '#9A5404', delay: 0.06 },
+    { x: '-40px', y: '-60px', color: '#1D4ED8', delay: 0 },
+    { x: '40px', y: '-70px', color: '#0B1220', delay: 0.08 },
+    { x: '-60px', y: '-20px', color: '#15803D', delay: 0.12 },
+    { x: '60px', y: '-30px', color: '#B45309', delay: 0.06 },
     { x: '-20px', y: '-80px', color: '#606676', delay: 0.1 },
     { x: '20px', y: '-55px', color: '#C93A2C', delay: 0.04 },
   ];
@@ -56,7 +56,7 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
   const ResultIcon = pct >= 90 ? Medal : pct >= 70 ? Target : pct >= 50 ? ThumbsUp : BookOpen;
   const msg = pct >= 90 ? 'Excellent ! 🏆' : pct >= 70 ? 'Très bien !' : pct >= 50 ? 'Pas mal, continuez !' : 'Reprenez les fiches';
   const scoreColor = pct >= 70 ? 'text-ij-success' : pct >= 50 ? 'text-ij-warning' : 'text-ij-danger';
-  const ringColor = pct >= 70 ? ['#166534', '#121A2B'] : pct >= 50 ? ['#9A5404', '#B42318'] : ['#991B1B', '#9A5404'];
+  const ringColor = pct >= 70 ? ['#15803D', '#0B1220'] : pct >= 50 ? ['#B45309', '#1D4ED8'] : ['#991B1B', '#B45309'];
   const wrong = total - correct;
   const r = 52;
   const circumference = 2 * Math.PI * r;
