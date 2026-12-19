@@ -21,7 +21,12 @@ export const metadata: Metadata = {
   ...openGraphForPage('/fondamentaux', title, description),
 };
 
-export default async function FondamentauxPage() {
+export default async function FondamentauxPage({
+  searchParams,
+}: {
+  searchParams: { q?: string };
+}) {
+  const initialQuery = typeof searchParams.q === 'string' ? searchParams.q : '';
   const items = await getCourseSummaries();
   const countLoi2025 = items.filter((i) => i.loi2025).length;
   const countAvecDuree = items.filter((i) => i.dureeLectureMinutes != null).length;
@@ -37,21 +42,21 @@ export default async function FondamentauxPage() {
         size='display'
         titleGradient
         titleAs='h1'
-        className='mb-8'
+        className='mb-5 sm:mb-8'
       />
 
-      <GlassCard className='mb-10 p-5' padding='' topGlow>
+      <GlassCard className='mb-10 hidden p-5 sm:block' padding='' topGlow>
         <p className='font-ij-sans text-sm font-semibold text-ij-text'>Comment lire cette rubrique</p>
         <ul className='mt-3 list-inside list-disc space-y-1 font-ij-sans text-sm text-ij-text-muted'>
           <li>
             Chaque fiche va droit au but : ce que l’examinateur attend, les pièges classiques, les articles clés.
           </li>
-          <li>Accès complet aux fiches détaillées et aux parcours d’entraînement avec le compte Premium.</li>
+          <li>Les 46 fiches sont en accès libre, sans compte. Premium ajoute les ateliers PV et rapport, les enquêtes complètes et le quiz illimité.</li>
         </ul>
       </GlassCard>
 
       <div
-        className='mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4'
+        className='mb-8 hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4'
         data-testid='fondamentaux-kpi'
         aria-label='Indicateurs du hub fondamentaux'
       >
@@ -73,7 +78,7 @@ export default async function FondamentauxPage() {
         </div>
       </div>
 
-      <CoursFichesListClient items={items} basePath='/fondamentaux' />
+      <CoursFichesListClient items={items} basePath='/fondamentaux' initialQuery={initialQuery} />
     </InteriorPageShell>
   );
 }

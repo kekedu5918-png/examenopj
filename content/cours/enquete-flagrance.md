@@ -2,7 +2,9 @@
 title: "L'enquête de flagrance"
 chapitre: 1
 partie: 1
-description: "Cadre d'exception art. 53–74 CPP : quatre hypothèses, durées 8+8 jours, pouvoirs renforcés, immunités et sorties — qualification stricte et nullités d'ordre public possibles."
+description: >-
+  Enquête de flagrance : quatre hypothèses de l'article 53 du CPP, pouvoirs renforcés, durées et
+  nullités pour l'examen OPJ.
 tags: ["procédure", "fondamentaux", "CPP", "F11", "enquete-flagrance"]
 loi2025: false
 derniereMiseAJour: "2025-12-01"

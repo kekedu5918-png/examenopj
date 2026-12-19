@@ -14,6 +14,8 @@ type Props = {
   items: CourseSummary[];
   /** Base URL des fiches (ex. `/fondamentaux`) */
   basePath?: string;
+  /** Recherche initiale (ex. arrivée depuis /recherche ou un lien partagé). */
+  initialQuery?: string;
 };
 
 const PARTIE_OPTIONS: { value: string; label: string }[] = [
@@ -26,8 +28,8 @@ const PARTIE_OPTIONS: { value: string; label: string }[] = [
   { value: '6', label: 'Partie VI' },
 ];
 
-export function CoursFichesListClient({ items, basePath = '/fondamentaux' }: Props) {
-  const [q, setQ] = useState('');
+export function CoursFichesListClient({ items, basePath = '/fondamentaux', initialQuery = '' }: Props) {
+  const [q, setQ] = useState(initialQuery);
   const [partieFilter, setPartieFilter] = useState('');
   const listRef = useRef<HTMLUListElement>(null);
   const shouldReduceMotion = usePrefersReducedMotion();
@@ -85,14 +87,20 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux' }: Pro
 
   const rm = shouldReduceMotion ? 'true' : 'false';
 
+  const hasActiveFilters = Boolean(q.trim()) || Boolean(partieFilter);
+  const resetFilters = () => {
+    setQ('');
+    setPartieFilter('');
+  };
+
   return (
-    <div className='space-y-6'>
+    <div className='space-y-4 sm:space-y-6'>
       <p className='font-ij-sans text-sm text-ij-text-muted' data-testid='fondamentaux-count-total'>
-        <span className='font-medium text-ij-text'>{items.length} fiches</span> — liste complète, ordre officiel du
-        programme OPJ
+        <span className='font-medium text-ij-text'>{items.length} fiches en accès libre</span> — ordre
+        officiel du programme OPJ
       </p>
-      <div className='rounded-2xl border border-ij-border bg-ij-surface p-5'>
-        <div className='mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+      <div className='rounded-2xl border border-ij-border bg-ij-surface p-3 sm:p-5'>
+        <div className='flex flex-col gap-3 sm:mb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4'>
           <div className='min-w-0 flex-1'>
             <label htmlFor='fondamentaux-filter' className='mb-2 block font-ij-sans text-sm font-medium text-ij-text'>
               Filtrer les fiches
@@ -107,8 +115,8 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux' }: Pro
               className='w-full rounded-xl border border-ij-border bg-ij-surface-2/80 px-4 py-3 font-ij-sans text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent/40 focus:ring-2 focus:ring-ij-accent/20'
             />
           </div>
-          <div className='flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-end'>
-            <div className='w-full sm:w-56'>
+          <div className='flex w-full items-end gap-2 sm:w-auto sm:gap-4'>
+            <div className='min-w-0 flex-1 sm:w-56 sm:flex-none'>
               <label htmlFor='fondamentaux-partie' className='mb-2 block font-ij-sans text-sm font-medium text-ij-text'>
                 Partie (programme)
               </label>
@@ -126,17 +134,28 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux' }: Pro
                 ))}
               </select>
             </div>
-            <p
-              className='shrink-0 rounded-xl border border-ij-border/80 bg-ij-surface-2/50 px-3 py-2 text-center font-ij-sans text-sm text-ij-text-muted sm:py-3'
-              aria-live='polite'
-              data-testid='fondamentaux-filter-count'
-            >
-              Affichage :{' '}
-              <span className='font-semibold tabular-nums text-ij-text'>{filtered.length}</span>
-              <span className='text-ij-text-subtle'> / </span>
-              <span className='tabular-nums text-ij-text'>{items.length}</span> fiche
-              {filtered.length > 1 ? 's' : ''}
-            </p>
+            <div className='flex shrink-0 items-center gap-2'>
+              <p
+                className='flex-1 rounded-xl border border-ij-border/80 bg-ij-surface-2/50 px-3 py-2 text-center font-ij-sans text-sm text-ij-text-muted sm:py-3'
+                aria-live='polite'
+                data-testid='fondamentaux-filter-count'
+              >
+                <span className='font-semibold tabular-nums text-ij-text'>{filtered.length}</span>
+                <span className='text-ij-text-subtle'> / </span>
+                <span className='tabular-nums text-ij-text'>{items.length}</span> fiche
+                {filtered.length > 1 ? 's' : ''}
+                {q.trim() ? <span> pour « {q.trim()} »</span> : null}
+              </p>
+              {hasActiveFilters ? (
+                <button
+                  type='button'
+                  onClick={resetFilters}
+                  className='inline-flex min-h-11 shrink-0 items-center rounded-xl border border-ij-border bg-ij-surface px-3 py-2 font-ij-sans text-sm font-semibold text-ij-text-muted transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+                >
+                  Réinitialiser
+                </button>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>
@@ -238,7 +257,18 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux' }: Pro
       </ul>
 
       {filtered.length === 0 ? (
-        <p className='py-8 text-center font-ij-sans text-sm text-ij-text-muted'>Aucune fiche ne correspond au filtre.</p>
+        <div className='rounded-2xl border border-dashed border-ij-border bg-ij-surface px-6 py-10 text-center'>
+          <p className='font-ij-sans font-bold text-ij-text'>
+            Aucune fiche ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'}
+          </p>
+          <button
+            type='button'
+            onClick={resetFilters}
+            className='mt-4 inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 font-ij-sans text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+          >
+            Tout réafficher
+          </button>
+        </div>
       ) : null}
     </div>
   );

@@ -3,9 +3,8 @@ title: L'information judiciaire
 chapitre: 3
 partie: 1
 description: >-
-  L'instruction préparatoire est la phase d'information judiciaire menée par un juge indépendant,
-  agissant à charge et à décharge, visant à établir si les charges sont suffisantes pour renvoyer
-  une per…
+  Information judiciaire : saisine du juge d'instruction, actes d'instruction, parties et clôture
+  pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie I

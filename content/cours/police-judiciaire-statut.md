@@ -3,9 +3,8 @@ title: Acteurs, statut, direction et contrôle de la police judiciaire
 chapitre: 4
 partie: 1
 description: >-
-  L'OPJ est le fonctionnaire habilité par le procureur général près la cour d'appel pour constater
-  les infractions, rassembler les preuves, rechercher les auteurs et mener toutes enquêtes sous
-  l'autori…
+  Police judiciaire : statut de l'OPJ, habilitation, direction, contrôle et prérogatives des acteurs
+  pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie I

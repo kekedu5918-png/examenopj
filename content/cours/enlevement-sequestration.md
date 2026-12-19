@@ -3,8 +3,8 @@ title: Enlèvement, séquestration
 chapitre: 29
 partie: 5
 description: >-
-  Sans ordre des autorités : arrestation, enlèvement, détention ou séquestration (224-1) ; aggravations
-  224-2 à 224-5-2 ; rançon et prise d’otage (224-4) ; vigilance qualification / violences (222-x).
+  Enlèvement et séquestration : éléments constitutifs, aggravations selon la durée et libération de
+  la victime pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

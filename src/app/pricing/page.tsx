@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   ...openGraphForPage('/pricing', title, description),
 };
 
-export default async function PricingPage() {
-  return <PricingPageServer />;
+export default async function PricingPage({
+  searchParams = {},
+}: {
+  searchParams?: { offer?: string; checkout?: string };
+}) {
+  return <PricingPageServer searchParams={searchParams} />;
 }

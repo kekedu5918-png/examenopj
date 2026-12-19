@@ -3,9 +3,8 @@ title: Dernière ligne droite, session 2026
 chapitre: 46
 partie: 6
 description: >-
-  Cette fiche finale rassemble les 70 notions, articles, durées et chiffres clés à connaître
-  impérativement pour l'oral OPJ session juin 2026 — constituant le socle minimum de maîtrise exigé
-  par le jur…
+  Dernière ligne droite avant l'examen OPJ : notions, articles, durées et chiffres clés à
+  verrouiller pour les épreuves de 2027.
 tags:
   - fondamentaux
   - Partie VI

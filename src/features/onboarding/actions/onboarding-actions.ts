@@ -144,6 +144,34 @@ export async function initializeOnboarding(): Promise<{ ok: boolean; alreadyComp
   return { ok: true, alreadyCompleted: false };
 }
 
+/**
+ * « Passer pour l'instant » : marque l'onboarding comme terminé sans plan
+ * personnalisé, pour ne pas le réimposer à chaque connexion. Le dashboard
+ * gère l'absence de plan (getOnboardingPlan renvoie null).
+ */
+export async function skipOnboarding(): Promise<{ ok: boolean }> {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return { ok: false };
+
+  const { error } = await supabase
+    .from('onboarding_progress')
+    .upsert(
+      { user_id: user.id, completed: true, completed_at: new Date().toISOString() },
+      { onConflict: 'user_id' },
+    );
+
+  if (error) {
+    console.error('[skipOnboarding]', error);
+    return { ok: false };
+  }
+
+  return { ok: true };
+}
+
 export async function checkOnboardingCompleted(): Promise<boolean> {
   const supabase = await createSupabaseServerClient();
   const {

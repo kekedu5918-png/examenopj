@@ -3,9 +3,8 @@ title: Cour d'assises, appel, procédures spéciales
 chapitre: 15
 partie: 3
 description: >-
-  Les juridictions répressives sont les juridictions spécialisées dans le jugement des infractions
-  pénales, organisées selon la classification tripartite crimes/délits/contraventions, avec des
-  règles d…
+  Cour d'assises et appel : composition, déroulement du procès criminel, voies de recours et
+  procédures spéciales pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie III

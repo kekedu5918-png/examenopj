@@ -4,7 +4,7 @@ import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, BookOpen, Check, Gavel, Info, MessageCircle, RotateCcw, Search, Trophy } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Check, ChevronDown, Gavel, Info, MessageCircle, RotateCcw, Search, Trophy, X } from 'lucide-react';
 
 import { ContentReviewStrip } from '@/components/content/ContentReviewStrip';
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
@@ -29,12 +29,14 @@ import {
   type InfractionCatalogItem,
   infractionToRecapFilter,
   PRIORITE_ORDER,
+  recapFilterUrlParam,
   type RecapPriorite,
 } from '@/data/recapitulatif-data';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
 import { derivePeineFromLegal, peineTierTextClass } from '@/utils/infraction-display-derive';
+import { buildInfractionSlugMap, resolveInfractionSlug } from '@/utils/infraction-slug';
 import {
   countByNature,
   countByPriorite,
@@ -111,6 +113,8 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     return v === 'crime' || v === 'delit' || v === 'contravention' || v === 'a-verifier' ? v : 'all';
   });
   const [selected, setSelected] = useState<InfractionCatalogItem | null>(null);
+  /** Filtres chances/nature repliés sur mobile pour montrer le contenu dès l'arrivée. */
+  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
   const [deepLinkReady, setDeepLinkReady] = useState(false);
 
   const debouncedQuery = useDebouncedValue(query, 150);
@@ -118,7 +122,13 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const maitrise = useInfractionMaitrise();
 
   const vue = useMemo(() => parseInfractionsVue(searchParams.get('vue')) ?? 'tableau', [searchParams]);
-  const focusId = searchParams.get('focus');
+  // URL publique : slug lisible (?inf=meurtre) ; les anciens identifiants codés restent acceptés en lecture.
+  const slugMap = useMemo(() => buildInfractionSlugMap(catalog), [catalog]);
+  const focusParam = searchParams.get('focus');
+  const focusId = useMemo(
+    () => (focusParam ? (resolveInfractionSlug(catalog, focusParam)?.item.id ?? null) : null),
+    [catalog, focusParam],
+  );
 
   useEffect(() => {
     setQuery(initialQuery);
@@ -160,10 +170,10 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
 
   useEffect(() => {
     if (typeof window === 'undefined' || catalog.length === 0) return;
-    const id = new URLSearchParams(window.location.search).get('inf');
-    if (id) {
-      const found = catalog.find((x) => x.id === id);
-      if (found) setSelected(found);
+    const infParam = new URLSearchParams(window.location.search).get('inf');
+    if (infParam) {
+      const resolved = resolveInfractionSlug(catalog, infParam);
+      if (resolved) setSelected(resolved.item);
     }
     setDeepLinkReady(true);
   }, [catalog]);
@@ -171,13 +181,13 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   useEffect(() => {
     if (typeof window === 'undefined' || !deepLinkReady) return;
     const u = new URL(window.location.href);
-    if (selected) u.searchParams.set('inf', selected.id);
+    if (selected) u.searchParams.set('inf', slugMap.get(selected.id) ?? selected.id);
     else u.searchParams.delete('inf');
     const nextPath = `${u.pathname}${u.search}${u.hash}`;
     if (nextPath !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
       window.history.replaceState(null, '', nextPath);
     }
-  }, [selected, deepLinkReady]);
+  }, [selected, deepLinkReady, slugMap]);
 
   const filtered = useMemo(() => {
     const q = stripForSearch(debouncedQuery.trim());
@@ -217,6 +227,8 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   );
   const masteredPct = catalog.length ? Math.round((masteredCount / catalog.length) * 100) : 0;
   const hasActiveFilters = Boolean(query.trim()) || familyFilter !== 'all' || prioriteTier !== 'all' || natureFilter !== 'all';
+  const activeAdvancedCount =
+    (prioriteTier !== 'all' ? 1 : 0) + (natureFilter !== 'all' ? 1 : 0);
   const resetFilters = () => {
     setQuery('');
     setFamilyFilter('all');
@@ -227,7 +239,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const openInListe = (id: string) => {
     const p = new URLSearchParams(searchParams.toString());
     p.set('vue', 'liste');
-    p.set('focus', id);
+    p.set('focus', slugMap.get(id) ?? id);
     router.replace(`${pathname}?${p.toString()}`, { scroll: false });
   };
 
@@ -246,7 +258,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         className='mb-4'
       />
 
-      <div className='mb-4 grid grid-cols-3 gap-2 sm:gap-3'>
+      <div className='mb-4 hidden grid-cols-3 gap-2 sm:grid sm:gap-3'>
         <button type='button' onClick={() => { setPrioriteTier('core'); document.getElementById('infractions-filtres')?.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth', block: 'start' }); }} className='rounded-2xl border border-ij-danger/25 bg-ij-surface p-3 text-left shadow-ij-card transition hover:border-ij-danger/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:p-4' aria-label={`Voir les ${prioriteCounts.core} infractions incontournables`}>
           <p className='text-[10px] font-bold uppercase leading-tight tracking-wide text-ij-danger sm:text-xs'>●●● Par cœur</p>
           <p className='mt-1 text-2xl font-black tabular-nums text-ij-text sm:text-3xl'>{prioriteCounts.core}</p>
@@ -279,7 +291,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
 
       <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
         <ViewToggle />
-        <details className='group max-w-xl text-sm text-ij-text-muted'>
+        <details className='group hidden max-w-xl text-sm text-ij-text-muted sm:block'>
           <summary className='inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-ij-border bg-ij-surface px-4 py-2 font-semibold text-ij-text transition hover:border-ij-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 [&::-webkit-details-marker]:hidden'>
             <Info className='h-4 w-4 text-ij-accent' aria-hidden />
             Comment lire les chances ?
@@ -307,8 +319,18 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder='Rechercher : vol, 223-1…'
-            className='min-h-12 w-full rounded-2xl border border-ij-border bg-ij-bg py-3 pl-12 pr-4 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
+            className='min-h-12 w-full rounded-2xl border border-ij-border bg-ij-bg py-3 pl-12 pr-12 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
           />
+          {query ? (
+            <button
+              type='button'
+              onClick={() => setQuery('')}
+              aria-label='Effacer la recherche'
+              className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-2xl text-ij-text-muted transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/60'
+            >
+              <X className='h-5 w-5' aria-hidden />
+            </button>
+          ) : null}
         </div>
 
         <div>
@@ -339,7 +361,49 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
 
       </GlassCard>
 
-      <GlassCard radius='3xl' className='mb-4 space-y-3 border-ij-border bg-ij-surface p-3 shadow-ij-card sm:p-4' padding=''>
+      <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
+        <p className='flex items-center gap-2 text-sm font-semibold text-ij-text' aria-live='polite'>
+          <BookOpen className='h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
+          {filtered.length} infraction{filtered.length > 1 ? 's' : ''} affichée
+          {filtered.length > 1 ? 's' : ''}
+          {query.trim() ? (
+            <span className='font-medium text-ij-text-muted'>pour « {query.trim()} »</span>
+          ) : null}
+          {hasActiveFilters && !query.trim() ? (
+            <span className='font-medium text-ij-text-muted'>(filtres actifs)</span>
+          ) : null}
+        </p>
+        <div className='flex items-center gap-2'>
+          {hasActiveFilters ? (
+            <button type='button' onClick={resetFilters} className='inline-flex min-h-11 items-center gap-2 rounded-full border border-ij-border bg-ij-surface px-4 py-2 text-sm font-semibold text-ij-text-muted transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
+              <RotateCcw className='h-4 w-4' aria-hidden /> Réinitialiser
+            </button>
+          ) : null}
+          <button
+            type='button'
+            onClick={() => setAdvancedFiltersOpen((o) => !o)}
+            aria-expanded={advancedFiltersOpen}
+            className='inline-flex min-h-11 items-center gap-2 rounded-full border border-ij-border bg-ij-surface px-4 py-2 text-sm font-semibold text-ij-text transition hover:border-ij-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:hidden'
+          >
+            Filtres
+            {activeAdvancedCount > 0 ? (
+              <span className='rounded-full bg-ij-accent px-1.5 py-0.5 text-[11px] font-black tabular-nums text-white'>
+                {activeAdvancedCount}
+              </span>
+            ) : null}
+            <ChevronDown className={cn('h-4 w-4 transition-transform', advancedFiltersOpen && 'rotate-180')} aria-hidden />
+          </button>
+        </div>
+      </div>
+
+      <GlassCard
+        radius='3xl'
+        className={cn(
+          'mb-4 space-y-3 border-ij-border bg-ij-surface p-3 shadow-ij-card sm:block sm:p-4',
+          !advancedFiltersOpen && 'hidden',
+        )}
+        padding=''
+      >
         <div className='grid gap-3 lg:grid-cols-2'>
           <div>
             <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text-subtle'>Chances à l’épreuve</p>
@@ -385,17 +449,6 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           ) : null}
         </div>
 
-        <div className='flex flex-wrap items-center justify-between gap-3 border-t border-ij-border/70 pt-3'>
-          <p className='flex items-center gap-2 text-sm font-semibold text-ij-text' aria-live='polite'>
-            <BookOpen className='h-4 w-4 text-ij-accent' aria-hidden />
-            {filtered.length} infraction{filtered.length > 1 ? 's' : ''} affichée{filtered.length > 1 ? 's' : ''}
-          </p>
-          {hasActiveFilters ? (
-            <button type='button' onClick={resetFilters} className='inline-flex min-h-11 items-center gap-2 rounded-full border border-ij-border bg-ij-bg px-4 py-2 text-sm font-semibold text-ij-text-muted transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
-              <RotateCcw className='h-4 w-4' aria-hidden /> Réinitialiser
-            </button>
-          ) : null}
-        </div>
       </GlassCard>
 
       <InfractionsViewBody
@@ -602,7 +655,7 @@ function InfractionsListView({
                                   Je maîtrise
                                 </button>
                                 <Link
-                                  href={`/entrainement/recapitulatif?f=${infractionToRecapFilter(item)}`}
+                                  href={`/entrainement/recapitulatif?f=${recapFilterUrlParam(infractionToRecapFilter(item))}`}
                                   onClick={(e) => e.stopPropagation()}
                                   className='inline-flex items-center justify-center gap-2 rounded-xl border border-ij-success/30 bg-ij-success/10 px-4 py-2.5 text-center text-sm font-semibold text-ij-success transition hover:bg-ij-success/18'
                                 >

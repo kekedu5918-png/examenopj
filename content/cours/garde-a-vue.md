@@ -3,9 +3,8 @@ title: La garde à vue
 chapitre: 5
 partie: 2
 description: >-
-  La GAV est la mesure de contrainte par laquelle une personne soupçonnée est maintenue à la
-  disposition des enquêteurs dans les locaux de police ou gendarmerie, nécessitant des raisons
-  plausibles de s…
+  Garde à vue : placement, durées, droits de la personne, avocat, médecin et notifications, fiche
+  complète pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie II

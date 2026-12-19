@@ -3,9 +3,8 @@ title: Usage des armes par les forces de l'ordre
 chapitre: 20
 partie: 4
 description: >-
-  L'usage des armes (art. **L. 435-1 CSI**) s'applique aux **fonctionnaires actifs de la police
-  nationale**, **policiers adjoints** et **réservistes** concernés par le texte, pour les armes
-  **individue…
+  Usage des armes par les forces de l'ordre : cadre légal de l'article L. 435-1 du CSI, conditions
+  et contrôle pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

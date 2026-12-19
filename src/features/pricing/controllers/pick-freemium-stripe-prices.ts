@@ -1,45 +1,19 @@
-import { stripeMetadataToStringRecord } from '@/features/pricing/models/product-metadata';
+import { pickOfferPrices } from '@/features/pricing/offers';
 import type { Price, ProductWithPrices } from '@/features/pricing/types';
 
 /**
- * Sélectionne les prix Stripe à utiliser depuis la page tarifs (métadonnée `price_card_variant`).
+ * Sélectionne les prix Stripe synchronisés des offres vendues.
+ * Délègue à `pickOfferPrices` (montants exacts 4,99 € / 30 €, variants
+ * `mensuel` et `examen`/`annuel` pour le Pass). `yearly` est conservé pour
+ * compatibilité et vaut le prix du Pass annuel (paiement unique, pas un
+ * abonnement annuel) : l'ancien code le calculait mais la page tarifs
+ * l'ignorait, d'où le fallback permanent si le variant valait `annuel`.
  */
 export function pickFreemiumStripePrices(products: ProductWithPrices[]): {
   monthly: Price | null;
   exam: Price | null;
   yearly: Price | null;
 } {
-  let monthly: Price | null = null;
-  let exam: Price | null = null;
-  let yearly: Price | null = null;
-
-  for (const product of products) {
-    const meta = stripeMetadataToStringRecord(product.metadata);
-    const variant = meta?.price_card_variant;
-    const prices = product.prices ?? [];
-
-    if (variant === 'mensuel') {
-      monthly =
-        prices.find((p) => p.type === 'recurring' && p.interval === 'month') ??
-        prices.find((p) => p.type === 'recurring') ??
-        prices[0] ??
-        null;
-    }
-    if (variant === 'examen') {
-      exam =
-        prices.find((p) => p.type === 'one_time') ??
-        prices.find((p) => p.type === 'recurring') ??
-        prices[0] ??
-        null;
-    }
-    if (variant === 'annuel') {
-      yearly =
-        prices.find((p) => p.type === 'recurring' && p.interval === 'year') ??
-        prices.find((p) => p.type === 'recurring') ??
-        prices[0] ??
-        null;
-    }
-  }
-
-  return { monthly, exam, yearly };
+  const { mensuel, pass } = pickOfferPrices(products);
+  return { monthly: mensuel, exam: pass, yearly: pass };
 }

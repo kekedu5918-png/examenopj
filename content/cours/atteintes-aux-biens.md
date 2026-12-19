@@ -3,9 +3,8 @@ title: Atteintes aux biens, recel, destructions
 chapitre: 33
 partie: 5
 description: >-
-  Le recel (art. 321-1 CP) est le fait de dissimuler, détenir, transmettre une chose ou d'en faire
-  office d'intermédiaire, en sachant qu'elle provient d'un crime ou d'un délit — infraction de
-  conséquen…
+  Atteintes aux biens : vol, recel, destructions et dégradations, éléments constitutifs et peines à
+  connaître pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

@@ -1,35 +1,89 @@
 'use server';
 
+import { formatFrDate } from '@/features/account/account-plan-status';
 import { getOrCreateCustomer } from '@/features/account/controllers/get-or-create-customer';
+import { getPremiumPass } from '@/features/account/controllers/get-premium-pass';
 import { getSession } from '@/features/account/controllers/get-session';
-import { Price } from '@/features/pricing/types';
+import { getSubscription } from '@/features/account/controllers/get-subscription';
+import { resolveOfferPrice } from '@/features/pricing/controllers/resolve-offer-price';
+import {
+  canPurchaseOffer,
+  type OfferId,
+  OFFERS,
+  parseOfferParam,
+  signupPathForOffer,
+} from '@/features/pricing/offers';
+import type { Price } from '@/features/pricing/types';
 import { getStripeAdmin } from '@/libs/stripe/stripe-admin';
 import { getURL } from '@/utils/get-url';
 
 /** Retour JSON (pas `redirect`) pour que le client fasse la navigation : évite les conflits avec `useTransition` / erreur React #310. */
 export type CreateCheckoutResult =
   | { ok: true; url: string }
-  | { ok: false; redirectTo: string };
+  | { ok: false; redirectTo: string; error?: string }
+  | { ok: false; error: string };
 
-export async function createCheckoutAction({ price }: { price: Price }): Promise<CreateCheckoutResult> {
-  // 1. Get the user from session
-  const session = await getSession();
-
-  if (!session?.user) {
-    return { ok: false, redirectTo: `${getURL()}/inscription` };
+/**
+ * Crée une session Stripe Checkout pour une offre (`mensuel` | `pass`).
+ *
+ * Le client choisit une offre, jamais un prix : l'identifiant Stripe est
+ * résolu côté serveur (`resolveOfferPrice`, montant exact vérifié), ce qui
+ * fonctionne même si la sync Stripe -> Supabase est vide et empêche de vendre
+ * un prix arbitraire. L'ancien paramètre `price` reste accepté pour
+ * compatibilité mais seul son type sert à déduire l'offre.
+ *
+ * Anti double achat côté serveur : Pass actif -> pas de nouveau checkout Pass
+ * (idem abonnement mensuel actif), redirection vers le compte avec message.
+ */
+export async function createCheckoutAction(args: {
+  offer?: OfferId | string;
+  price?: Price;
+}): Promise<CreateCheckoutResult> {
+  const offer: OfferId | null =
+    parseOfferParam(args.offer) ??
+    (args.price ? (args.price.type === 'recurring' ? 'mensuel' : 'pass') : null);
+  if (!offer) {
+    return { ok: false, error: 'Offre inconnue. Choisissez une formule sur la page Tarifs.' };
   }
+  const def = OFFERS[offer];
 
+  const session = await getSession();
+  if (!session?.user) {
+    // Offre préservée à travers l'inscription, reprise automatique après auth.
+    return { ok: false, redirectTo: `${getURL()}${signupPathForOffer(offer)}` };
+  }
   if (!session.user.email) {
     throw Error('Could not get email');
   }
 
-  // 2. Retrieve or create the customer in Stripe
+  const [pass, subscription] = await Promise.all([getPremiumPass(), getSubscription()]);
+  const verdict = canPurchaseOffer(offer, {
+    passActive: !!pass,
+    subscriptionActive: !!subscription,
+  });
+  if (!verdict.allowed) {
+    const error =
+      verdict.reason === 'pass_actif' && pass
+        ? `Votre Pass annuel est déjà actif jusqu’au ${formatFrDate(pass.access_until)} : aucun nouvel achat nécessaire.`
+        : 'Votre abonnement Premium mensuel est déjà actif : gérez-le depuis votre compte.';
+    return { ok: false, redirectTo: `${getURL()}/account`, error };
+  }
+
+  const resolved = await resolveOfferPrice(offer);
+  if (!resolved) {
+    return {
+      ok: false,
+      error:
+        `Le paiement ${def.name} (${def.priceLabel}) est momentanément indisponible : ` +
+        'aucun prix Stripe actif ne correspond à cette offre. Réessayez plus tard ou contactez-nous.',
+    };
+  }
+
   const customer = await getOrCreateCustomer({
     userId: session.user.id,
     email: session.user.email,
   });
 
-  // 3. Create a checkout session in Stripe
   const checkoutSession = await getStripeAdmin().checkout.sessions.create({
     payment_method_types: ['card'],
     billing_address_collection: 'required',
@@ -37,16 +91,23 @@ export async function createCheckoutAction({ price }: { price: Price }): Promise
     customer_update: {
       address: 'auto',
     },
+    client_reference_id: session.user.id,
+    // Métadonnées posées par le serveur : le webhook reconnaît le Pass même
+    // si la métadonnée produit est absente dans Stripe.
+    metadata: { offer, price_card_variant: def.stripeVariants[0] },
+    ...(def.checkoutMode === 'subscription'
+      ? { subscription_data: { metadata: { offer, price_card_variant: def.stripeVariants[0] } } }
+      : {}),
     line_items: [
       {
-        price: price.id,
+        price: resolved.priceId,
         quantity: 1,
       },
     ],
-    mode: price.type === 'recurring' ? 'subscription' : 'payment',
+    mode: def.checkoutMode,
     allow_promotion_codes: true,
-    success_url: `${getURL()}/account?checkout=success`,
-    cancel_url: `${getURL()}/pricing?checkout=cancelled`,
+    success_url: `${getURL()}/account?checkout=success&offer=${offer}`,
+    cancel_url: `${getURL()}/pricing?checkout=cancelled&offer=${offer}`,
   });
 
   if (!checkoutSession?.url) {

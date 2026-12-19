@@ -4,8 +4,8 @@ import { type FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 
 import { describeAuthError } from '@/app/(auth)/auth-error-message';
+import { PasswordField } from '@/app/(auth)/auth-fields';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { createSupabaseBrowserClient } from '@/libs/supabase/supabase-browser';
 
 export function ResetPasswordForm() {
@@ -76,29 +76,26 @@ export function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className='space-y-4'>
       {errorText ? (
-        <p className='rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'>
+        <p
+          role='alert'
+          className='rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'
+        >
           {errorText}
         </p>
       ) : null}
-      <Input
-        name='password'
-        type='password'
-        placeholder='Nouveau mot de passe (min. 6 caractères)'
-        required
-        minLength={6}
+      <PasswordField
+        label='Nouveau mot de passe'
         autoComplete='new-password'
+        minLength={6}
+        hint='6 caractères minimum.'
         disabled={pending || ready === null}
-        className='min-h-11'
       />
-      <Input
+      <PasswordField
+        label='Confirmez le nouveau mot de passe'
         name='confirm'
-        type='password'
-        placeholder='Confirmez le nouveau mot de passe'
-        required
-        minLength={6}
         autoComplete='new-password'
+        minLength={6}
         disabled={pending || ready === null}
-        className='min-h-11'
       />
       <Button
         type='submit'

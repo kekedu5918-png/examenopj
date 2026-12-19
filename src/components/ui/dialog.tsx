@@ -20,7 +20,7 @@ const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn('fixed inset-0 z-50 bg-ij-text/80 data-[state=open]:animate-in data-[state=closed]:animate-out', className)}
+    className={cn('fixed inset-0 z-[1200] bg-ij-text/80 data-[state=open]:animate-in data-[state=closed]:animate-out', className)}
     {...props}
   />
 ));
@@ -35,14 +35,14 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border border-ij-border bg-ij-surface p-6 shadow-lg',
+        'fixed left-[50%] top-[50%] z-[1210] grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border border-ij-border bg-ij-surface p-6 shadow-lg',
         className
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className='absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100'>
-        <X className='h-4 w-4' />
+      <DialogPrimitive.Close className='absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ij-border bg-ij-surface text-ij-text shadow-ij-card transition-colors hover:bg-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60' aria-label='Fermer'>
+        <X className='h-5 w-5' aria-hidden />
         <span className='sr-only'>Close</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>

@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { ENQUETES } from '@/data/enquetes-data';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { listMarkdownBasenames, slugFromBasename } from '@/lib/content/markdown';
+import { buildInfractionSlugMap } from '@/utils/infraction-slug';
 import { getSiteUrl } from '@/utils/site-url';
 
 function priorityForPath(path: string): number {
@@ -74,8 +75,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const infractionSlugEntries: MetadataRoute.Sitemap = getInfractionsCatalog().map((row) => {
-    const p = `/infractions/${row.id}`;
+  const infractionsCatalog = getInfractionsCatalog();
+  const infractionSlugMap = buildInfractionSlugMap(infractionsCatalog);
+  const infractionSlugEntries: MetadataRoute.Sitemap = infractionsCatalog.map((row) => {
+    const p = `/infractions/${infractionSlugMap.get(row.id)}`;
     return {
       url: `${base}${p}`,
       lastModified: now,

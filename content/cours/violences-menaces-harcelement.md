@@ -3,9 +3,8 @@ title: Violences, menaces, harcèlement
 chapitre: 30
 partie: 5
 description: >-
-  Les tortures et actes de barbarie (art. 222-1 CP) sont des actes cruels, inhumains ou dégradants
-  infligés volontairement à une personne, punie de 15 ans de réclusion criminelle, constituant un
-  crime…
+  Violences, menaces et harcèlement : ITT, aggravations, tortures et harcèlement moral ou sexuel
+  pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

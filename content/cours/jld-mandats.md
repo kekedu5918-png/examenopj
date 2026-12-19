@@ -3,9 +3,8 @@ title: JLD, détention provisoire, mandats de justice
 chapitre: 12
 partie: 3
 description: >-
-  Le JLD est un magistrat du siège du tribunal judiciaire statuant sur les mesures privatives ou
-  restrictives de liberté, saisi par le JI ou le PR, dont le rôle est central dans la protection des
-  liber…
+  Juge des libertés et de la détention, détention provisoire et mandats de justice : rôles, délais
+  et recours pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie III

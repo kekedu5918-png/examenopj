@@ -3,9 +3,8 @@ title: Vol, escroquerie, abus de confiance, extorsion
 chapitre: 34
 partie: 5
 description: >-
-  Le vol (art. 311-1 CP) est la soustraction frauduleuse de la chose d'autrui — nécessitant un acte
-  de soustraction contre le gré du propriétaire/possesseur, portant sur une chose mobilière
-  appartenant…
+  Vol, escroquerie, abus de confiance et extorsion : éléments constitutifs, aggravations et peines
+  pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

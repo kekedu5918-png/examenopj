@@ -3,9 +3,8 @@ title: Outils, méthode et entraînement oral
 chapitre: 45
 partie: 6
 description: >-
-  L'oral OPJ évalue la capacité à mener une procédure de manière structurée et conforme — le jury
-  n'attend pas une récitation mais une démonstration de méthode, de rigueur procédurale et de
-  maîtrise de…
+  Outils et méthode pour l'oral de l'examen OPJ : structurer une procédure, répondre au jury et
+  s'entraîner efficacement.
 tags:
   - fondamentaux
   - Partie VI

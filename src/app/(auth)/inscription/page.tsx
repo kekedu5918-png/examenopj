@@ -5,14 +5,26 @@ import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { getSession } from '@/features/account/controllers/get-session';
 import { hasPremiumAccess } from '@/features/account/controllers/has-premium-access';
+import { loginPathForOffer, OFFERS, parseOfferParam, resumeCheckoutPath } from '@/features/pricing/offers';
 
 import { OAuthSection } from '../oauth-buttons';
 import { AlreadySignedInPanel } from '../signup/already-signed-in';
 import { SignUpForm } from '../signup/signup-form';
 
-export default async function InscriptionPage() {
+export default async function InscriptionPage({
+  searchParams = {},
+}: {
+  searchParams?: { offer?: string };
+}) {
+  // Offre choisie sur la page tarifs : préservée à travers l'inscription,
+  // reprise automatique du checkout ensuite (jamais perdue, jamais en boucle).
+  const offer = parseOfferParam(searchParams.offer);
   const session = await getSession();
   const premium = session ? await hasPremiumAccess() : false;
+
+  if (session && offer) {
+    redirect(resumeCheckoutPath(offer));
+  }
 
   if (session && premium) {
     redirect('/account');
@@ -30,22 +42,24 @@ export default async function InscriptionPage() {
         <p className='text-sm text-ij-text-muted'>
           {alreadyConnectedNoPremium
             ? 'Poursuivez avec le contenu gratuit ou passez au Premium.'
-            : "Dès la création du compte : 7 jours d’accès complet automatique (identique au Premium), puis freemium ou abonnement. Aucune carte bancaire pour s’inscrire."}
+            : offer
+              ? `Vous avez choisi : ${OFFERS[offer].name} (${OFFERS[offer].priceLabel} ${OFFERS[offer].periodLabel}). Créez votre compte, le paiement sécurisé Stripe suivra immédiatement.`
+              : "Dès la création du compte : 7 jours d’accès complet automatique (identique au Premium), puis freemium ou abonnement. Aucune carte bancaire pour s’inscrire."}
         </p>
 
         {alreadyConnectedNoPremium ? (
-          <AlreadySignedInPanel />
+          <AlreadySignedInPanel offer={offer} />
         ) : (
           <>
-            <OAuthSection />
-            <SignUpForm />
+            <OAuthSection nextPath={offer ? resumeCheckoutPath(offer) : undefined} />
+            <SignUpForm offer={offer} />
           </>
         )}
 
         {!alreadyConnectedNoPremium ? (
           <p className='text-center text-sm text-ij-text'>
             Déjà inscrit ?{' '}
-            <Link href='/login' className='text-ij-accent underline underline-offset-2'>
+            <Link href={loginPathForOffer(offer)} className='text-ij-accent underline underline-offset-2'>
               Se connecter
             </Link>
           </p>

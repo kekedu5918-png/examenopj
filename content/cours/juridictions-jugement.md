@@ -3,9 +3,8 @@ title: Renvoi, jugement, juridictions répressives
 chapitre: 14
 partie: 3
 description: >-
-  Les modes de saisine sont les actes juridiques par lesquels le Procureur de la République ou la
-  victime portent une affaire devant la juridiction de jugement, chacun adapté à la nature et à la
-  gravit…
+  Renvoi et jugement : tribunal de police, correctionnel et cour d'assises, compétences et
+  déroulement pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie III

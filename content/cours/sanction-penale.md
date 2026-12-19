@@ -3,9 +3,8 @@ title: Sanction pénale, mesures, règles communes de sûreté
 chapitre: 26
 partie: 4
 description: >-
-  L'échelle des peines est l'ensemble des sanctions pénales hiérarchisées selon la classification
-  tripartite des infractions, allant de la réclusion criminelle à perpétuité (crimes) à l'amende
-  contrave…
+  Sanction pénale : échelle des peines, mesures de sûreté et règles communes d'exécution pour
+  l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

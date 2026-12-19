@@ -3,9 +3,8 @@ title: Action publique, opportunité, politique pénale
 chapitre: 10
 partie: 3
 description: >-
-  L'action publique est l'action exercée par le Ministère public au nom de la société pour faire
-  prononcer une peine contre l'auteur d'une infraction, tandis que l'action civile permet à la
-  victime d'o…
+  Action publique, opportunité des poursuites et politique pénale : rôle du parquet, alternatives et
+  classement sans suite pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie III

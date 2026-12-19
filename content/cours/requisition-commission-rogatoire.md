@@ -3,9 +3,8 @@ title: Réquisition, commission rogatoire, actes d'enquête
 chapitre: 9
 partie: 2
 description: >-
-  La réquisition est l'acte par lequel les enquêteurs sollicitent d'un organisme ou d'une personne
-  (expert, opérateur télécom, administration, laboratoire) l'accomplissement d'un acte technique ou
-  la r…
+  Réquisitions, commission rogatoire et actes d'enquête : qui peut requérir, formes, délais et
+  exécution pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie II

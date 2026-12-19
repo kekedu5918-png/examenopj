@@ -3,9 +3,8 @@ title: 'Parquet, instruction : cadre général'
 chapitre: 11
 partie: 3
 description: >-
-  L'instruction préparatoire est la phase d'information judiciaire menée par un juge indépendant,
-  agissant à charge et à décharge, visant à établir si les charges sont suffisantes pour renvoyer
-  une per…
+  Parquet et instruction : cadre général, direction de la police judiciaire, réquisitions et
+  relations avec l'OPJ pour l'examen.
 tags:
   - fondamentaux
   - Partie III

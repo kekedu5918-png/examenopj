@@ -34,9 +34,10 @@ function GitHubIcon() {
 type OAuthButtonProps = {
   provider: Provider;
   className?: string;
+  nextPath?: string;
 };
 
-function OAuthButton({ provider, className }: OAuthButtonProps) {
+function OAuthButton({ provider, className, nextPath }: OAuthButtonProps) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
@@ -44,7 +45,7 @@ function OAuthButton({ provider, className }: OAuthButtonProps) {
     setError(null);
     track(AnalyticsEvents.signupStart, { source: provider });
     startTransition(async () => {
-      const res = await signInWithOAuth(provider);
+      const res = await signInWithOAuth(provider, nextPath);
       if (res?.error) {
         setError("Connexion " + providerLabels[provider] + " indisponible. Réessayez ou utilisez l'e-mail.");
       }
@@ -78,11 +79,17 @@ function OAuthButton({ provider, className }: OAuthButtonProps) {
  * Bloc OAuth + séparateur. Affiche Google par défaut.
  * Activez d'autres fournisseurs en ajoutant les boutons dans `providers`.
  */
-export function OAuthSection({ disabled = false }: { disabled?: boolean }) {
+export function OAuthSection({
+  disabled = false,
+  nextPath,
+}: {
+  disabled?: boolean;
+  nextPath?: string;
+}) {
   if (disabled) return null;
   return (
     <div className='space-y-3'>
-      <OAuthButton provider='google' />
+      <OAuthButton provider='google' nextPath={nextPath} />
       <div className='relative my-2'>
         <div className='absolute inset-0 flex items-center'>
           <span className='w-full border-t border-ds-border ' />

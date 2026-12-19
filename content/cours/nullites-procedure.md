@@ -3,9 +3,8 @@ title: La nullité des actes de procédure
 chapitre: 16
 partie: 3
 description: >-
-  Le régime des nullités a pour objet d'assurer le respect des règles procédurales en annulant
-  l'acte vicié et éventuellement les actes subséquents, afin de détruire les effets juridiques et
-  les preuve…
+  Nullités de procédure : nullités textuelles et substantielles, grief, délais et effets sur les
+  actes pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie III

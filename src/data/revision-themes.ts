@@ -156,7 +156,7 @@ export const REVISION_THEMES: RevisionTheme[] = [
       etape('cours', [{ href: '/fondamentaux/violences-menaces-harcelement', label: 'Lecture guidée' }]),
       etape('rubriques', [
         { href: '/infractions?q=violences', label: 'Référentiel — violences' },
-        { href: '/entrainement/recapitulatif?f=f01p1', label: 'Récap partie 1' },
+        { href: '/entrainement/recapitulatif?f=personnes-partie-1', label: 'Récap partie 1' },
       ]),
       etape('exercices', [
         { href: '/quiz?f=f01', label: 'Quiz thème 01' },

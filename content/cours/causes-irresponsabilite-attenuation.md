@@ -2,7 +2,9 @@
 title: "Les causes d'irresponsabilité et d'atténuation"
 chapitre: 19
 partie: 4
-description: "Trouble psychique, contrainte, erreur, faits justificatifs (ordre, LD, nécessité), minorité, lanceur d'alerte — arts. 122-1 à 122-9 C. pén."
+description: >-
+  Causes d'irresponsabilité et d'atténuation : trouble psychique, contrainte, erreur et faits
+  justificatifs pour l'examen OPJ.
 tags: ["droit pénal général", "fondamentaux", "C. pén.", "irresponsabilité", "2F.1.a"]
 loi2025: false
 derniereMiseAJour: "2025-12-01"

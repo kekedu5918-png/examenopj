@@ -3,9 +3,8 @@ title: Atteintes involontaires, mise en danger
 chapitre: 28
 partie: 5
 description: >-
-  L'homicide involontaire (art. 221-6 CP) est le fait de causer la mort d'autrui par maladresse,
-  imprudence, inattention, négligence ou manquement à une obligation de sécurité (faute non
-  intentionnelle…
+  Atteintes involontaires à l'intégrité et mise en danger : faute, causalité, ITT et peines pour
+  l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

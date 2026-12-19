@@ -3,9 +3,8 @@ title: Personne morale, mineurs (général DPG)
 chapitre: 23
 partie: 4
 description: >-
-  La responsabilité pénale des personnes morales (art. 121-2 CP) est engagée lorsqu'une infraction
-  est commise par un organe ou un représentant de la PM pour le compte de celle-ci, à l'exclusion de
-  l'É…
+  Responsabilité pénale des personnes morales et régime général des mineurs : conditions, peines et
+  seuils pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie IV

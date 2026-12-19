@@ -1,6 +1,6 @@
 ---
 title: "Épreuve 1 — Qualification juridique"
-description: "DPG / DPS : éléments légal, matériel, moral — PRQC pour chaque qualification."
+description: "Épreuve 1 de l'examen OPJ : qualification juridique des infractions, éléments légal, matériel et moral, méthode PRQC et gestion du temps."
 duration: "3 h"
 ---
 

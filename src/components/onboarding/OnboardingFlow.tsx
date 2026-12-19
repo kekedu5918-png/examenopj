@@ -8,7 +8,11 @@ import { OnboardingStepIndicator } from '@/components/onboarding/OnboardingStepI
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { completeDiagnostic, saveOnboardingStage } from '@/features/onboarding/actions/onboarding-actions';
+import {
+  completeDiagnostic,
+  saveOnboardingStage,
+  skipOnboarding,
+} from '@/features/onboarding/actions/onboarding-actions';
 import {
   DIAGNOSTIC_QUESTIONS,
   DIAGNOSTIC_SESSION_STORAGE_KEY,
@@ -683,6 +687,8 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
 // Composant racine
 // ─────────────────────────────────────────────────────────
 export function OnboardingFlow() {
+  const router = useRouter();
+  const [skipping, setSkipping] = useState(false);
   const [stage, setStage] = useState<0 | 1 | 2 | 3 | 4>(0);
   const [formationPhase, setFormationPhase] = useState<FormationPhase>('mid');
   const [weaknesses, setWeaknesses] = useState<string[]>([]);
@@ -772,9 +778,27 @@ export function OnboardingFlow() {
     );
   }
 
+  const handleSkip = () => {
+    setSkipping(true);
+    startTransition(async () => {
+      await skipOnboarding().catch(() => ({ ok: false }));
+      router.push('/account');
+    });
+  };
+
   return (
     <>
       <OnboardingStepIndicator currentStep={stage} />
+      <div className='mx-auto flex w-full max-w-lg justify-end px-4 pt-4'>
+        <button
+          type='button'
+          onClick={handleSkip}
+          disabled={skipping}
+          className='inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-ij-text-muted underline underline-offset-4 transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 disabled:opacity-50'
+        >
+          {skipping ? 'Un instant…' : 'Passer pour l’instant →'}
+        </button>
+      </div>
       {stage === 0 && <Stage0Welcome onStart={() => setStage(1)} />}
       {stage === 1 && <Stage1Phase onNext={handleStage1} />}
       {stage === 2 && (

@@ -3,8 +3,8 @@
 import { type FormEvent, useState } from 'react';
 import Link from 'next/link';
 
+import { EmailField } from '@/app/(auth)/auth-fields';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { createSupabaseBrowserClient } from '@/libs/supabase/supabase-browser';
 
 export function ForgotPasswordForm() {
@@ -49,15 +49,7 @@ export function ForgotPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} className='space-y-4'>
-      <Input
-        name='email'
-        type='email'
-        placeholder='E-mail de votre compte'
-        required
-        autoComplete='email'
-        disabled={pending}
-        className='min-h-11'
-      />
+      <EmailField label='Adresse e-mail de votre compte' disabled={pending} autoFocus />
       <Button type='submit' className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent' disabled={pending}>
         {pending ? 'Envoi…' : 'Recevoir le lien de réinitialisation'}
       </Button>

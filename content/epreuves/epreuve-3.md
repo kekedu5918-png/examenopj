@@ -1,6 +1,6 @@
 ---
 title: "Épreuve 3 — Oral de mise en situation"
-description: "Préparation, dossier tiré au sort, jury magistrat + commissaire."
+description: "Épreuve 3 de l'examen OPJ : oral sur dossier tiré au sort, préparation, présentation au jury et questions de procédure."
 duration: "40 min de préparation + oral"
 ---
 

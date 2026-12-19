@@ -3,9 +3,8 @@ title: Identité, rétention, interpellation
 chapitre: 8
 partie: 2
 description: >-
-  Le contrôle d'identité est l'acte par lequel un OPJ ou APJ (sur instructions) invite une personne
-  à justifier de son identité selon des bases légales strictement définies, pouvant conduire à une
-  véri…
+  Contrôle d'identité, rétention et interpellation : cadres légaux, durées, droits de la personne et
+  formalisme pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie II

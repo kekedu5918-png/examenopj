@@ -3,9 +3,8 @@ title: Infractions numériques, cyberdélinquance
 chapitre: 42
 partie: 5
 description: >-
-  Les atteintes à la vie privée (art. 226-1 CP) couvrent la captation de paroles/images dans un lieu
-  privé, la localisation GPS sans consentement, l'interception de correspondances et la diffusion
-  non…
+  Infractions numériques et cyberdélinquance : atteintes aux systèmes, vie privée en ligne et
+  preuves numériques pour l'examen OPJ.
 tags:
   - fondamentaux
   - Partie V

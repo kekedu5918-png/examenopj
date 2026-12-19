@@ -2,6 +2,7 @@ import type Stripe from 'stripe';
 
 import { getPremiumPassAccessUntil } from '@/constants/site';
 import { isFullyRefunded } from '@/features/access/premium-pass';
+import { upsertPrice } from '@/features/pricing/controllers/upsert-price';
 import { getStripeAdmin } from '@/libs/stripe/stripe-admin';
 import { getSupabaseAdminClient } from '@/libs/supabase/supabase-admin';
 import type { Database } from '@/libs/supabase/types';
@@ -37,12 +38,34 @@ export async function recordPremiumPassFromCheckout(
   const price = line?.price;
   const product = price && typeof price.product === 'object' ? price.product : null;
   const variant = product && 'metadata' in product ? product.metadata?.price_card_variant : undefined;
+  // Reconnaissance du Pass : métadonnées posées par notre serveur à la
+  // création du checkout (fiables même si le produit Stripe n'a pas de
+  // métadonnée), sinon variant produit historique `examen` ou `annuel`.
+  const isPass =
+    session.metadata?.offer === 'pass' ||
+    session.metadata?.price_card_variant === 'examen' ||
+    variant === 'examen' ||
+    variant === 'annuel';
 
-  if (variant !== 'examen') {
+  if (!isPass) {
     console.info(
       `[stripe webhook] pass_skip session=${session.id} variant=${variant ?? 'inconnue'} (pas le Pass annuel)`,
     );
     return false;
+  }
+
+  // `premium_passes.price_id` référence `prices` : si la sync catalogue est
+  // vide, l'insertion du Pass échouait en FK après un paiement réel. On
+  // synchronise produit + prix depuis la session expandée ; en dernier
+  // recours on enregistre le Pass sans price_id plutôt que perdre le droit.
+  let syncedPriceId: string | null = null;
+  if (price) {
+    try {
+      await upsertPrice(price);
+      syncedPriceId = price.id;
+    } catch (e) {
+      console.error('[stripe webhook] sync prix du Pass impossible, price_id null', price.id, e);
+    }
   }
 
   const admin = getSupabaseAdminClient();
@@ -71,7 +94,7 @@ export async function recordPremiumPassFromCheckout(
     stripe_checkout_session_id: session.id,
     stripe_payment_intent_id: idOf(session.payment_intent),
     stripe_charge_id: charge?.id ?? null,
-    price_id: price?.id ?? null,
+    price_id: syncedPriceId,
     amount_total: session.amount_total,
     currency: session.currency,
     status: fullyRefunded ? 'refunded' : 'active',

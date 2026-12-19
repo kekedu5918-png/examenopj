@@ -31,7 +31,7 @@ export function InfractionDetailBubble({ item, open, onOpenChange }: Props) {
         <DialogTitle className='sr-only'>
           <FlashcardRichText text={item.infraction} inline />
         </DialogTitle>
-        <div className='p-5 sm:p-8'>
+        <div className='p-5 pt-16 sm:p-8 sm:pt-16'>
           <InfractionDetailContent item={item} />
         </div>
       </DialogContent>

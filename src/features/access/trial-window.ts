@@ -21,11 +21,27 @@ export function getTrialEndsAt(createdAt: string): Date | null {
 }
 
 /** L’utilisateur est encore dans les 7 jours gratuits complets (hors abonnement). */
-export function isUserInSignupTrialPeriod(createdAt: string | null | undefined): boolean {
+export function isUserInSignupTrialPeriod(
+  createdAt: string | null | undefined,
+  now: Date = new Date(),
+): boolean {
   if (!createdAt) return false;
   const ends = getTrialEndsAt(createdAt);
   if (!ends) return false;
-  return Date.now() < ends.getTime();
+  return now.getTime() < ends.getTime();
+}
+
+/** État de l'essai d'inscription pour la page compte : actif, jours restants, date de fin. */
+export function getTrialStatus(
+  createdAt: string | null | undefined,
+  now: Date = new Date(),
+): { active: boolean; daysLeft: number; endsAt: Date } | null {
+  if (!createdAt) return null;
+  const endsAt = getTrialEndsAt(createdAt);
+  if (!endsAt) return null;
+  const msLeft = endsAt.getTime() - now.getTime();
+  if (msLeft <= 0) return { active: false, daysLeft: 0, endsAt };
+  return { active: true, daysLeft: Math.ceil(msLeft / MS_PER_DAY), endsAt };
 }
 
 /**

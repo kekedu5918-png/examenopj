@@ -46,7 +46,7 @@ export const COURS_REVISION_FIL: CoursRevisionEtape[] = [
     dureeIndicative: '3 à 5 jours',
     objectifs: ['Tableau récap + référentiel infractions (personnes)', 'Flashcards densifiées sur les peines et qualifications'],
     liens: [
-      { href: '/entrainement/recapitulatif?f=f01p1', label: 'Récap partie 1 — personnes' },
+      { href: '/entrainement/recapitulatif?f=personnes-partie-1', label: 'Récap partie 1 — personnes' },
       { href: '/infractions?q=violences', label: 'Référentiel — violences' },
     ],
   },
