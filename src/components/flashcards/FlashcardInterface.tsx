@@ -146,7 +146,10 @@ export function FlashcardInterface({
     return () => window.removeEventListener('keydown', handler);
   }, [toggleFlip, onAnswer, onPrevious, onNext, flipped]);
 
-  const b = facetBadge[facet];
+  const isProcedure = card.domaine === 'Procédure pénale';
+  const b = isProcedure
+    ? { text: 'PROCÉDURE', className: 'bg-ij-accent-soft text-ij-accent border-ij-accent/35', glow: 'rgba(29,78,216,0.1)' }
+    : facetBadge[facet];
   const progressPct = total > 0 ? ((counts.know + counts.review + counts.dontKnow) / total) * 100 : 0;
 
   return (
@@ -178,6 +181,11 @@ export function FlashcardInterface({
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-2'>
             <span className='rounded-full bg-ij-surface px-2.5 py-1 text-xs text-ij-text-muted'>{fasciculeLabel}</span>
+            {prepared.due ? (
+              <span className='rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-1 text-xs font-bold text-ij-accent'>
+                À revoir aujourd’hui
+              </span>
+            ) : null}
           </div>
           <div className='flex gap-2 text-xs font-semibold'>
             <span className='flex items-center gap-1 rounded-full border border-ij-success/20 bg-ij-success/[0.07] px-2.5 py-1 text-ij-success'>
@@ -241,7 +249,7 @@ export function FlashcardInterface({
                 ) : null}
 
                 <p className='max-w-xs text-center text-sm font-medium text-ij-warning/80'>
-                  {facetFrontChallenge[facet]}
+                  {isProcedure ? 'Tu connais la réponse par cœur ?' : facetFrontChallenge[facet]}
                 </p>
               </div>
 

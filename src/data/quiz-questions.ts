@@ -80,6 +80,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     fascicule: 9,
     domaine: 'DPG',
     article: 'Art. 122-7 C. pén.',
+    explication: "L'état de nécessité est prévu par l'article 122-7 C. pén. : n'est pas pénalement responsable la personne qui accomplit un acte nécessaire à la sauvegarde d'elle-même, d'autrui ou d'un bien face à un danger actuel ou imminent, sauf disproportion.",
   },
   {
     id: 'f09-07',
@@ -100,6 +101,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     fascicule: 9,
     domaine: 'DPG',
     article: 'Art. 8 C.P.P.',
+    explication: "L'action publique se prescrit par six années révolues en matière de délit (art. 8 C.P.P.), à compter du jour où l'infraction a été commise, sous réserve des actes interruptifs.",
   },
   {
     id: 'f09-09',
@@ -109,6 +111,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     fascicule: 9,
     domaine: 'DPG',
     article: 'Art. 9 C.P.P.',
+    explication: "L'action publique se prescrit par une année révolue en matière de contravention (art. 9 C.P.P.).",
   },
   {
     id: 'f09-10',
@@ -128,6 +131,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "La bande organisée est définie par l'article 132-71 C. pén. comme tout groupement formé ou toute entente établie en vue de la préparation, caractérisée par un ou plusieurs faits matériels, d'une ou plusieurs infractions.",
   },
   {
     id: 'f10-02',
@@ -136,6 +140,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "La préméditation est définie par l'article 132-72 C. pén. comme le dessein formé avant l'action de commettre un crime ou un délit déterminé.",
   },
   {
     id: 'f10-03',
@@ -144,6 +149,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "L'effraction est définie par l'article 132-73 C. pén. : le forcement, la dégradation ou la destruction de tout dispositif de fermeture, ou le passage par une ouverture non destinée à l'entrée.",
   },
   {
     id: 'f10-04',
@@ -152,6 +158,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "Le guet-apens est défini par l'article 132-71-1 C. pén. comme le fait d'attendre, pendant un temps plus ou moins long, dans un ou plusieurs lieux, un individu pour exercer contre lui des violences ou commettre un crime ou un délit.",
   },
   {
     id: 'f10-05',
@@ -184,6 +191,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Le JLD est le juge des libertés et de la détention : magistrat du siège chargé notamment de la détention provisoire, des prolongations de garde à vue dans les cas spéciaux et de certaines autorisations d'actes d'enquête attentatoires aux libertés.",
   },
   {
     id: 'f12-03',
@@ -192,6 +200,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "La garde à vue d'un majeur dure au maximum vingt-quatre heures à titre initial (art. 63 C.P.P.), prolongeable de vingt-quatre heures par le procureur si les conditions légales sont réunies.",
   },
   {
     id: 'f12-04',
@@ -220,6 +229,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "L'instruction préparatoire présente classiquement trois caractères : elle est écrite, secrète (art. 11 C.P.P.) et non contradictoire, même si les droits des parties y ont été progressivement renforcés.",
   },
   {
     id: 'f14-01',
@@ -233,6 +243,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "La CRPC est la comparution sur reconnaissance préalable de culpabilité (art. 495-7 et s. C.P.P.) : le procureur propose une peine à la personne qui reconnaît les faits, peine ensuite homologuée par le juge.",
   },
   {
     id: 'f14-02',
@@ -241,6 +252,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Le principe de l'opportunité des poursuites appartient au procureur de la République (art. 40-1 C.P.P.), qui décide de poursuivre, de mettre en œuvre une alternative ou de classer sans suite.",
   },
   {
     id: 'f14-03',
@@ -307,6 +319,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Sans assentiment de l'occupant, la perquisition en enquête préliminaire suppose une décision écrite et motivée du JLD, limitée aux crimes, aux délits punis d'au moins trois ans d'emprisonnement et à la recherche de biens confiscables (art. 76 al. 4 C.P.P.).",
   },
   {
     id: 'f11-03',
@@ -320,6 +333,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Le mandat de recherche (art. 122 C.P.P.) est l'ordre donné à la force publique de rechercher la personne et de la placer en garde à vue dès qu'elle est trouvée, en vue de sa présentation au juge d'instruction.",
   },
   {
     id: 'f13-01',
@@ -333,6 +347,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "Les contraventions sont jugées par le tribunal de police (art. 521 C.P.P.), juridiction de droit commun en matière contraventionnelle.",
   },
   {
     id: 'f13-02',
@@ -341,6 +356,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "Les délits sont jugés par le tribunal correctionnel (art. 381 C.P.P.), sauf compétence spéciale d'une autre juridiction.",
   },
   {
     id: 'f13-03',
@@ -382,6 +398,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "La Cour de cassation est juge du droit : elle contrôle la légalité des décisions et la régularité de la procédure, sans réexaminer l'appréciation souveraine des faits par les juges du fond.",
   },
   {
     id: 'f13-06',
@@ -451,6 +468,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 2,
     domaine: 'DPS',
+    explication: "Le recel (art. 321-1 C. pén.) exige la connaissance de l'origine frauduleuse de la chose, provenant d'un crime ou d'un délit, et un comportement de dissimulation, détention, transmission ou bénéfice du produit.",
   },
   {
     id: 'f02-05',
@@ -478,6 +496,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "La Convention européenne des droits de l'homme garantit notamment le droit à la vie, l'interdiction de la torture, le droit à la liberté et à la sécurité, le procès équitable et le respect de la vie privée ; elle s'impose aux juridictions françaises.",
   },
   {
     id: 'f08-02',
@@ -491,6 +510,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Toute ingérence de l'autorité publique dans les libertés doit être prévue par la loi, poursuivre un but légitime et rester proportionnée, c'est-à-dire adaptée et limitée à ce qui est nécessaire.",
   },
   {
     id: 'f08-03',
@@ -504,6 +524,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Le contrôle d'identité d'initiative (art. 78-2 C.P.P.) suppose des raisons plausibles de soupçonner que la personne a commis ou tenté de commettre une infraction, s'y prépare, ou peut fournir des renseignements utiles à l'enquête.",
   },
   {
     id: 'f08-04',
@@ -517,6 +538,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "La rétention pour vérification d'identité (art. 78-3 C.P.P.) ne peut excéder quatre heures, le temps strictement nécessaire à l'établissement de l'identité.",
   },
   {
     id: 'f08-05',
@@ -530,6 +552,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "La Déclaration de 1789, intégrée au bloc de constitutionnalité, consacre notamment la légalité des délits et des peines et leur proportionnalité (art. 8) ainsi que la présomption d'innocence (art. 9).",
   },
   {
     id: 'f10-06',
@@ -557,6 +580,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "Les peines complémentaires (art. 131-10 C. pén.) s'ajoutent à la peine principale lorsque la loi le prévoit : interdiction d'exercer une activité, fermeture d'établissement, confiscation, stage, etc.",
   },
   {
     id: 'f10-08',
@@ -586,6 +610,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "La personnalisation de la peine permet au juge d'adapter la peine à la personnalité de l'auteur et aux circonstances de l'infraction, dans les limites fixées par la loi (art. 132-24 C. pén.).",
   },
 ];
 
@@ -618,6 +643,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La garde à vue est une mesure d'enquête, non une sanction : elle permet les auditions, confrontations et vérifications nécessaires à la manifestation de la vérité, dans le respect des droits de la personne (art. 62-2 C.P.P.).",
   },
   {
     id: 'cours-03',
@@ -631,6 +657,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Hors flagrance et hors assentiment exprès de l'occupant, la perquisition au domicile nécessite une autorisation judiciaire, en principe celle du juge des libertés et de la détention en enquête préliminaire (art. 76 C.P.P.).",
   },
   {
     id: 'cours-04',
@@ -644,6 +671,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "L'action civile en réparation du dommage causé par l'infraction peut être exercée devant la juridiction répressive saisie de l'action publique ou séparément devant le juge civil (art. 2 et 3 C.P.P.).",
   },
   {
     id: 'cours-05',
@@ -657,6 +685,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Le ministère public exerce l'action publique au nom de la société ; celle-ci étant d'ordre public, il ne peut y renoncer ni transiger, sauf exceptions légales, tout en conservant l'opportunité des poursuites.",
   },
   {
     id: 'cours-06',
@@ -670,6 +699,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'élément matériel est le comportement incriminé par la loi — acte positif ou omission — avec ses circonstances factuelles ; il se distingue de l'élément moral, qui vise l'intention ou la faute de l'auteur.",
   },
   {
     id: 'cours-07',
@@ -683,6 +713,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "La tentative punissable (art. 121-5 C. pén.) suppose un commencement d'exécution, suspendu ou ayant manqué son effet en raison de circonstances indépendantes de la volonté de l'auteur, dans les cas où la loi la réprime.",
   },
   {
     id: 'cours-08',
@@ -696,6 +727,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 15,
     domaine: 'Procédure pénale',
+    explication: "Une nullité substantielle sanctionne la violation d'une formalité essentielle, notamment lorsqu'elle porte atteinte aux droits de la défense ; hors nullités textuelles, le prononcé suppose en principe un grief (art. 802 C.P.P.).",
   },
   {
     id: 'cours-09',
@@ -709,6 +741,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "La distinction crime / délit détermine notamment la juridiction de jugement (cour d'assises ou tribunal correctionnel), le caractère obligatoire ou facultatif de l'instruction et les délais de prescription.",
   },
   {
     id: 'cours-10',
@@ -722,6 +755,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "En se constituant partie civile, la victime devient partie au procès pénal et peut demander réparation du préjudice résultant directement de l'infraction devant la juridiction répressive (art. 2 C.P.P.).",
   },
   {
     id: 'cours-11',
@@ -735,6 +769,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "La provocation punissable vise les actes d'incitation à commettre une infraction : comme mode de complicité, par dons, promesses, menaces, abus d'autorité ou instructions (art. 121-7 C. pén.), ou comme infraction autonome lorsque la loi le prévoit.",
   },
   {
     id: 'cours-12',
@@ -748,6 +783,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "L'audition du gardé à vue recueille ses déclarations après notification de ses droits, notamment le droit de se taire et l'assistance d'un avocat (art. 63-1 et 63-4-1 C.P.P.).",
   },
   {
     id: 'cours-13',
@@ -776,6 +812,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Le procès-verbal doit relater fidèlement et de manière vérifiable les faits constatés, les personnes, lieux, dates et heures, ainsi que les opérations effectuées et leurs suites : c'est la trace écrite qui fonde la procédure.",
   },
   {
     id: 'cours-15',
@@ -789,6 +826,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La notification d'une mesure garantit que la personne en comprend la nature, les motifs et les droits qui s'y attachent ; elle conditionne la loyauté de la procédure et l'exercice effectif des droits.",
   },
   {
     id: 'cours-16',
@@ -816,6 +854,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "L'enregistrement audiovisuel assure la traçabilité et la loyauté des auditions ou interpellations qu'il concerne, sans se substituer au procès-verbal qui en relate le déroulement.",
   },
   {
     id: 'cours-18',
@@ -829,6 +868,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La réquisition à un tiers (art. 60-1, 77-1-1 ou 99-3 C.P.P. selon le cadre) est écrite, précise les documents ou informations demandés et reste circonscrite aux nécessités de l'enquête.",
   },
   {
     id: 'cours-19',
@@ -842,6 +882,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Le rapport de synthèse présente de façon structurée les faits, les investigations menées et les pièces du dossier, pour permettre au parquet ou à la juridiction d'apprécier les suites à donner.",
   },
   {
     id: 'cours-20',
@@ -855,6 +896,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "En cas de doute sur la qualification ou la compétence, l'OPJ rend compte sans délai au procureur ou au magistrat instructeur en lui transmettant les éléments factuels décisifs, la décision d'orientation appartenant au magistrat.",
   },
   {
     id: 'cours-21',
@@ -868,19 +910,21 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La saisie de données informatiques doit être précisément cadrée — périmètre, moyens, copie et traçabilité — et son exploitation limitée à la finalité de l'enquête, dans le respect des droits des personnes concernées.",
   },
   {
     id: 'cours-22',
     question: 'Un témoin entendu librement (hors statut de gardé à vue) :',
     options: [
       'A systématiquement droit à un avocat pendant l’audition',
-      'Doit être informé de son obligation de dire la vérité et des sanctions du faux témoignage ; les droits diffèrent du GAV',
+      'Doit décliner son identité et dire la vérité, sans avocat systématique ; ses droits diffèrent de ceux du gardé à vue',
       'Ne peut jamais être confronté',
       'A les mêmes droits qu’un mis en examen',
     ],
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Le témoin entendu par l'OPJ doit décliner son identité et déposer ; il ne prête pas serment à ce stade et n'a pas d'avocat systématique, contrairement au gardé à vue.",
   },
   {
     id: 'cours-23',
@@ -908,6 +952,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 15,
     domaine: 'Procédure pénale',
+    explication: "Un acte d'enquête irrégulier peut entraîner la nullité de l'acte et des actes subséquents, selon la nature de l'irrégularité et l'existence d'un grief pour les droits de la défense (art. 802 C.P.P.).",
   },
   {
     id: 'cours-25',
@@ -921,6 +966,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "La qualification portée au procès-verbal est provisoire : elle repose sur les faits constatés et ne lie ni le procureur, qui apprécie les poursuites, ni la juridiction, qui peut requalifier.",
   },
   {
     id: 'cours-26',
@@ -934,6 +980,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Lorsqu'un mineur est concerné, la procédure s'adapte à son âge et à sa vulnérabilité : information des titulaires de l'autorité parentale, assistance d'un avocat et garanties renforcées selon le cadre applicable.",
   },
   {
     id: 'cours-27',
@@ -947,6 +994,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Face à des infractions en série ou des victimes vulnérables, structurer le dossier par personnes, faits et chronologie permet des qualifications précises et des actes d'enquête défendables devant le magistrat.",
   },
   {
     id: 'cours-28',
@@ -960,6 +1008,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "L'articulation attendue enchaîne les faits, leur qualification, le cadre procédural, les actes d'enquête réalisés ou à réaliser, puis les suites judiciaires envisagées.",
   },
 ];
 

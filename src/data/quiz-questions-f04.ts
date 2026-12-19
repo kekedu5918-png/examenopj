@@ -8,6 +8,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "La discrimination commise par une personne dépositaire de l'autorité publique ou chargée d'une mission de service public (refus d'un droit, d'un bien, d'un service…) est réprimée par l'art. 432-7 C.P.",
   },
   {
     id: 'f04-q02',
@@ -16,6 +17,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "L'agent public qui s'introduit ou tente de s'introduire dans le domicile d'autrui contre son gré, hors les cas prévus par la loi : art. 432-8 C.P. La qualité publique de l'auteur fait la qualification.",
   },
   {
     id: 'f04-q03',
@@ -24,6 +26,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Détourner, supprimer, ouvrir ou prendre frauduleusement connaissance de correspondances par un agent public : art. 432-9 C.P., atteinte au secret des correspondances commise dans l'exercice des fonctions.",
   },
   {
     id: 'f04-q04',
@@ -46,6 +49,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Trafic d'influence passif : art. 432-11 2° C.P. — l'agent public sollicite ou agrée un avantage pour abuser de son influence afin de faire obtenir une décision favorable. Le 1° vise la corruption, c'est-à-dire l'acte de sa propre fonction.",
   },
   {
     id: 'f04-q06',
@@ -54,6 +58,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Trafic d'influence actif : art. 433-2 C.P., côté particulier qui propose un avantage à l'agent pour qu'il abuse de son influence. Le versant passif, côté agent, est à l'art. 432-11.",
   },
   {
     id: 'f04-q07',
@@ -80,6 +85,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Ne pas informer les autorités d'un crime dont on a connaissance et dont il est encore possible de prévenir ou limiter les effets (ou dont les auteurs sont susceptibles de commettre de nouveaux crimes) : art. 434-1 C.P.",
   },
   {
     id: 'f04-q10',
@@ -88,6 +94,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Le témoignage mensonger fait sous serment devant une juridiction ou un officier de police judiciaire agissant sur commission rogatoire relève de l'art. 434-13 C.P. Sans serment, pas de faux témoignage.",
   },
   {
     id: 'f04-q11',
@@ -96,6 +103,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Faux ou usage de faux dans un document administratif délivré par une administration publique aux fins de constater un droit, une identité ou une qualité : art. 441-2 C.P., délit aggravé par rapport au faux de droit commun (441-1).",
   },
   {
     id: 'f04-q12',
@@ -104,6 +112,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Le faux dans une écriture publique ou authentique (acte notarié, acte d'état civil…) est un crime : art. 441-4 C.P. La confiance attachée à l'acte authentique explique ce saut de gravité.",
   },
   {
     id: 'f04-q13',
@@ -112,6 +121,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Établir ou utiliser une attestation ou un certificat faisant état de faits matériellement inexacts, ou falsifier un certificat originairement sincère : art. 441-7 C.P.",
   },
   {
     id: 'f04-q14',
@@ -129,6 +139,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 4,
     domaine: 'DPS',
+    explication: "Corruption passive : art. 432-11 1° C.P. — l'agent public sollicite ou agrée un avantage pour accomplir (ou s'abstenir d'accomplir) un acte de sa fonction. Si l'avantage vise à abuser de son influence sur une autre autorité, c'est le trafic d'influence (2°).",
   },
   {
     id: 'f04-q16',

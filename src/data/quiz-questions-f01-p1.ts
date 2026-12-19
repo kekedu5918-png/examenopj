@@ -23,6 +23,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Le meurtre suppose l'animus necandi : la volonté de donner la mort. Sans intention homicide, on bascule dans l'homicide involontaire (art. 221-6 C.P.), même si les coups étaient graves.",
   },
   {
     id: 'f01p1-03',
@@ -67,6 +68,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Art. 221-6 C.P. : une faute d'imprudence ou de négligence, un décès et un lien de causalité certain, le tout sans intention de tuer. Pas de faute, pas d'infraction : le simple accident ne suffit pas.",
   },
   {
     id: 'f01p1-06',
@@ -86,6 +88,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     fascicule: 1,
     domaine: 'DPS',
     hardcoreAliases: ['222-11', 'article 222-11', '222-11 cp', 'art. 222-11 c.p.'],
+    explication: "Le seuil qui change tout : ITT pénale supérieure à 8 jours = délit de l'art. 222-11 C.P. À 8 jours ou moins, on retombe sur la contravention (R.625-1) sauf circonstance aggravante (222-13).",
   },
   {
     id: 'f01p1-08',
@@ -100,6 +103,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Sans circonstance aggravante, des violences avec ITT ≤ 8 jours ou sans ITT relèvent de la contravention de 5e classe (art. R.625-1 C.P.). C'est la circonstance aggravante qui les fait basculer en délit (art. 222-13 C.P.).",
   },
   {
     id: 'f01p1-09',
@@ -122,6 +126,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "L'agression sexuelle autre que le viol est réprimée par l'art. 222-27 C.P. (définition à l'art. 222-22) : acte de nature sexuelle imposé par violence, contrainte, menace ou surprise, mais sans pénétration — sinon, c'est le viol (222-23).",
   },
   {
     id: 'f01p1-11',
@@ -135,6 +140,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Art. 222-32 C.P. : exposer ses parties sexuelles en l'imposant à la vue d'autrui, dans un lieu accessible aux regards du public. Aucun contact ni pénétration requis : c'est le regard forcé qui consomme l'infraction.",
   },
   {
     id: 'f01p1-12',
@@ -143,6 +149,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Oui : le viol est un crime, et la tentative de crime est toujours punissable dès le commencement d'exécution (art. 121-5 C.P.). Pas besoin d'attendre la pénétration pour poursuivre.",
   },
   {
     id: 'f01p1-13',
@@ -152,6 +159,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Menace matérialisée (écrit, image, objet…) de commettre un crime ou un délit contre les personnes, sans condition : art. 222-17 al. 1 C.P. Avec une condition (« si tu ne… »), on passe à l'art. 222-18.",
   },
   {
     id: 'f01p1-14',
@@ -160,6 +168,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Même logique, un cran au-dessus : la menace de mort matérialisée et sans condition relève de l'art. 222-17 al. 2 C.P. L'alinéa 1 vise les autres crimes et délits contre les personnes.",
   },
   {
     id: 'f01p1-15',
@@ -183,6 +192,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Tout se joue sur la substance : nuisible pour la santé = art. 222-15 C.P. ; de nature à entraîner la mort, administrée avec l'intention de tuer = empoisonnement (art. 221-5 C.P.).",
   },
   {
     id: 'f01p1-17',
@@ -191,6 +201,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Blessures involontaires avec ITT supérieure à 3 mois : délit de l'art. 222-19 C.P. En dessous du seuil, on est en principe sur la contravention R.625-2, sauf violation manifestement délibérée (222-20).",
   },
   {
     id: 'f01p1-18',
@@ -199,6 +210,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Les violences habituelles au sein du couple (conjoint, concubin, partenaire de Pacs, y compris « ex ») sont définies à l'art. 222-14 al. 6 C.P., la répression variant selon le résultat (al. 2 à 5). Le mot-clé : l'habitude, la répétition.",
   },
   {
     id: 'f01p1-19',
@@ -212,6 +224,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "L'ITT pénale mesure la gêne notable dans les actes de la vie courante (se laver, s'habiller, se déplacer…), appréciée par un médecin. Elle ne se confond ni avec l'arrêt de travail ni avec l'ITT civile.",
   },
   {
     id: 'f01p1-20',
@@ -225,6 +238,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Art. 222-33 C.P. : propos ou comportements à connotation sexuelle répétés qui portent atteinte à la dignité ou créent une situation intimidante, hostile ou offensante — ou, même en un acte unique, une pression grave pour obtenir un acte de nature sexuelle.",
   },
   {
     id: 'f01p1-21',
@@ -242,6 +256,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Blessures routières graves : conducteur de VTM, ITT supérieure à 3 mois et au moins une circonstance de violence routière (alcool, stupéfiants, grand excès de vitesse…) = art. 221-19 C.P. Sans cette circonstance, le conducteur resterait sur l'art. 222-19-1.",
   },
   {
     id: 'f01p1-23',
@@ -250,6 +265,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Les tortures et actes de barbarie ouvrent la section des violences : art. 222-1 C.P. Il faut la volonté de causer une souffrance aiguë, au-delà de simples violences.",
   },
   {
     id: 'f01p1-24',
@@ -258,6 +274,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Violences habituelles sur mineur de 15 ans ou personne particulièrement vulnérable : art. 222-14 C.P., avec une répression graduée selon le résultat (ITT, mutilation, mort). L'habitude et la qualité de la victime font la qualification.",
   },
   {
     id: 'f01p1-25',
@@ -280,6 +297,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "L'embuscade (art. 222-15-1 C.P.) est une infraction d'obstacle : attendre une victime désignée (policier, gendarme, pompier…) dans le but caractérisé de commettre des violences avec arme suffit, même si les violences n'ont pas lieu.",
   },
   {
     id: 'f01p1-27',
@@ -288,6 +306,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Viol commis par un majeur sur un mineur de 15 ans : art. 222-23-1 C.P., sans qu'il soit besoin de prouver violence, contrainte, menace ou surprise (sous réserve de l'écart d'âge d'au moins cinq ans).",
   },
   {
     id: 'f01p1-28',
@@ -296,6 +315,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Le viol incestueux sur mineur relève de l'art. 222-23-2 C.P. : il combine la minorité de la victime, un lien de parenté (direct ou indirect) et une autorité de droit ou de fait de l'auteur.",
   },
   {
     id: 'f01p1-29',
@@ -313,15 +333,17 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Enregistrer sciemment des images de violences (happy slapping), c'est l'art. 222-33-3 C.P. : le filmeur est poursuivi comme complice des violences filmées.",
   },
   {
     id: 'f01p1-31',
     question:
       'Les atteintes involontaires par conducteur de VTM (ITT ≤ 3 mois) SANS circonstance de violence routière relèvent de :',
-    options: ['Art. 221-20 C.P.', 'Art. 222-19-1 C.P.', 'Art. R.625-2 C.P. uniquement', 'Art. 221-18 C.P.'],
+    options: ['Art. 221-20 C.P.', 'Art. 222-20-1 C.P.', 'Art. R.625-2 C.P. uniquement', 'Art. 221-18 C.P.'],
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Art. 222-20-1 C.P. : atteintes involontaires à l'intégrité par conducteur de véhicule terrestre à moteur, ITT ≤ 3 mois, sans circonstance de violence routière — délit puni de 2 ans et 30 000 €.",
   },
   {
     id: 'f01p1-32',
@@ -330,6 +352,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Agression sexuelle (sans pénétration) imposée par violence, contrainte, menace ou surprise à une personne particulièrement vulnérable : art. 222-29 C.P., forme aggravée de l'art. 222-27.",
   },
   {
     id: 'f01p1-33',
@@ -339,6 +362,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Violences sur un policier (ou autre membre des forces de sécurité intérieure) en fonction, qualité connue, même sans ITT ou avec ITT ≤ 8 jours : délit spécial de l'art. 222-14-5 C.P., et non la simple contravention R.625-1.",
   },
   {
     id: 'f01p1-34',
@@ -352,6 +376,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 1,
     domaine: 'DPS',
+    explication: "Filmer et diffuser, ce sont deux infractions distinctes : l'enregistrement relève de l'art. 222-33-3 al. 1 C.P., la diffusion de l'al. 2. Celui qui partage la vidéo engage sa propre responsabilité, même s'il n'a pas filmé.",
   },
   {
     id: 'f01p1-35',

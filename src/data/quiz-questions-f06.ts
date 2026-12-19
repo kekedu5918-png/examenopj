@@ -17,6 +17,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Violer les obligations ou interdictions d'une ordonnance de protection rendue par le juge aux affaires familiales (ne pas approcher, quitter le domicile…) : art. 227-4-2 C.P.",
   },
   {
     id: 'f06-q03',
@@ -25,6 +26,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Dans le cadre d'une ordonnance de protection, ne pas notifier son changement de domicile au créancier de la pension : art. 227-4-3 C.P., voisin immédiat du non-respect de l'ordonnance elle-même (227-4-2).",
   },
   {
     id: 'f06-q04',
@@ -33,6 +35,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Refuser de représenter un enfant mineur à la personne qui a le droit de le réclamer : art. 227-5 C.P. C'est le refus de remettre l'enfant, pas son enlèvement.",
   },
   {
     id: 'f06-q05',
@@ -41,6 +44,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Ne pas notifier, dans le délai d'un mois, le transfert de domicile de l'enfant aux personnes pouvant exercer un droit de visite ou d'hébergement : art. 227-6 C.P.",
   },
   {
     id: 'f06-q06',
@@ -49,6 +53,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Soustraction d'enfant par un ascendant (parent, grand-parent…) des mains de ceux qui exercent l'autorité parentale ou auxquels l'enfant a été confié : art. 227-7 C.P.",
   },
   {
     id: 'f06-q07',
@@ -57,6 +62,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Soustraction d'enfant par un non-ascendant, sans fraude ni violence : art. 227-8 C.P. La qualité de l'auteur change le texte : ascendant = 227-7, tiers = 227-8.",
   },
   {
     id: 'f06-q08',
@@ -65,6 +71,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Priver un mineur de 15 ans d'aliments ou de soins au point de compromettre sa santé : art. 227-15 C.P. C'est la mise en péril de l'enfant par privation qui est sanctionnée.",
   },
   {
     id: 'f06-q09',
@@ -82,6 +89,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "La corruption de mineur est prévue par l'art. 227-22 C.P. : favoriser la corruption d'un mineur ou assister sciemment à des réunions comportant des exhibitions ou relations sexuelles auxquelles un mineur participe ou assiste.",
   },
   {
     id: 'f06-q11',
@@ -99,6 +107,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Images ou représentations à caractère pornographique de mineurs (captation, détention, diffusion, offre, consultation habituelle…) : le texte central est l'art. 227-23 C.P.",
   },
   {
     id: 'f06-q13',
@@ -107,6 +116,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Atteinte sexuelle d'un majeur sur un mineur de 15 ans, sans violence, contrainte, menace ni surprise : art. 227-25 C.P. Avec violence, contrainte, menace ou surprise, on basculerait en agression sexuelle ou viol.",
   },
   {
     id: 'f06-q14',
@@ -115,6 +125,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Atteinte sexuelle sur un mineur de plus de 15 ans commise par une personne abusant de l'autorité que lui confèrent ses fonctions : art. 227-27 C.P. L'abus d'autorité remplace ici le critère d'âge.",
   },
   {
     id: 'f06-q15',
@@ -123,6 +134,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Fabriquer, transporter ou diffuser un message à caractère violent, terroriste, pornographique ou de nature à porter gravement atteinte à la dignité humaine, susceptible d'être vu par un mineur : art. 227-24 C.P.",
   },
   {
     id: 'f06-q16',
@@ -131,6 +143,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "Provoquer à commettre les faits d'images pédopornographiques de l'art. 227-23, c'est la provocation à la pédopornographie de l'art. 227-28-3 C.P.",
   },
   {
     id: 'f06-q17',
@@ -157,5 +170,6 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 6,
     domaine: 'DPS',
+    explication: "L'art. 227-18 C.P. exige une provocation directe d'un mineur à l'usage illicite de stupéfiants. L'art. L.3421-4 C.S.P., lui, vise la provocation en général (majeur) et la présentation sous un jour favorable : la cible mineure et le caractère direct font la différence.",
   },
 ];

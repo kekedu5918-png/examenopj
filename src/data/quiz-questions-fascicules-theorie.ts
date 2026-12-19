@@ -19,6 +19,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Toute ingérence dans une liberté conventionnelle doit passer un triple test : prévue par la loi accessible et prévisible, poursuivant un but légitime, et nécessaire dans une société démocratique, c'est-à-dire proportionnée au but visé.",
   },
   {
     id: 'f08-q-002',
@@ -33,6 +34,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "C'est le principe de légalité des délits et des peines : art. 8 de la Déclaration de 1789, art. 7 de la Convention européenne des droits de l'homme et art. 111-3 du Code pénal. Nul ne peut être puni d'une peine non prévue par la loi avant les faits.",
   },
   {
     id: 'f08-q-003',
@@ -40,13 +42,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'À quoi sert principalement la Question prioritaire de constitutionnalité (Q.P.C.) dans la pratique du droit répressif ?',
     options: [
       'Remplacer le pourvoi en cassation',
-      'Permettre au juge du fond de renvoyer une disposition légale devant le Conseil constitutionnel si les droits et libertés garantis par la Constitution sont en jeu',
+      'Faire contrôler une disposition légale déjà en vigueur : le juge du fond transmet la question à la Cour de cassation ou au Conseil d’État, qui peut la renvoyer au Conseil constitutionnel',
       'Suspendre automatiquement toute procédure pénale pendant cinq ans',
       'Confier le contrôle des lois exclusivement au Parquet',
     ],
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Art. 61-1 de la Constitution : le juge du fond transmet la QPC à la Cour de cassation ou au Conseil d'État, qui décide du renvoi au Conseil constitutionnel.",
   },
   {
     id: 'f08-q-004',
@@ -61,6 +64,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "L'art. 66 de la Constitution fait de l'autorité judiciaire la gardienne de la liberté individuelle : le procureur contrôle la garde à vue et le juge des libertés et de la détention statue sur les privations de liberté les plus lourdes, comme la détention provisoire.",
   },
   {
     id: 'f08-q-005',
@@ -75,6 +79,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Le contrôle d'identité (art. 78-2 C.P.P.) est une simple demande de justification, sans rétention ; si la personne ne peut ou ne veut justifier son identité, la vérification (art. 78-3) permet une rétention de 4 heures maximum, le procureur étant avisé dès le début.",
   },
   {
     id: 'f08-q-006',
@@ -82,13 +87,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Quel est le rôle institutionnel majeur du Contrôleur général des lieux de privation de liberté (C.G.L.P.L.) évoqué dans l’esprit des supports officiels sur les libertés ?',
     options: [
       'Prononcer des peines pénales à la place du juge',
-      'Contrôler a posteriori les conditions de détention et en rendre compte (protection contre les traitements inhumains ou dégradants)',
+      'Visiter, souvent de façon inopinée, les lieux de privation de liberté et rendre compte des conditions de détention (protection contre les traitements inhumains ou dégradants)',
       'Diriger les enquêtes de police judiciaire',
       'Remplacer le procureur de la République lors des GAV',
     ],
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Le Contrôleur général visite les lieux de privation de liberté, souvent de façon inopinée, pour prévenir les traitements inhumains ou dégradants et formuler des recommandations.",
   },
   {
     id: 'f08-q-007',
@@ -103,6 +109,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Liberté de manifestation et laïcité ne sont pas absolues : l'autorité de police peut encadrer, voire interdire, mais seulement par des mesures nécessaires et proportionnées à un risque réel de trouble à l'ordre public, sous contrôle du juge.",
   },
   {
     id: 'f08-q-008',
@@ -117,6 +124,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "L'art. 8 de la Convention européenne protège la vie privée : écoutes et géolocalisation sont des ingérences qui exigent une base légale précise, une autorisation judiciaire selon le cadre (art. 100 et 230-32 C.P.P.) et une stricte proportionnalité.",
   },
 
   // ─── F09 Loi pénale & responsabilité ───
@@ -133,6 +141,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "La classification tripartite (art. 111-1 C.P.) commande la juridiction : crimes devant la cour d'assises (ou la cour criminelle départementale pour les crimes punis de 15 ou 20 ans commis par des majeurs), délits devant le tribunal correctionnel, contraventions devant le tribunal de police.",
   },
   {
     id: 'f09-q-011',
@@ -147,6 +156,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'art. 121-4 C.P. dispose que la tentative de crime est toujours punissable, dès lors qu'elle est caractérisée par un commencement d'exécution interrompu indépendamment de la volonté de l'auteur (art. 121-5).",
   },
   {
     id: 'f09-q-012',
@@ -161,6 +171,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "Pour les délits, l'art. 121-4 al. 2 C.P. exige que la tentative soit expressément prévue par le texte d'incrimination ; à défaut, elle n'est pas punissable.",
   },
   {
     id: 'f09-q-013',
@@ -175,6 +186,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "Le conducteur qui facilite sciemment l'infraction est complice par aide ou assistance au sens de l'art. 121-7 C.P., sans qu'une présence sur les lieux soit exigée ; le complice encourt les peines prévues pour l'auteur (art. 121-6).",
   },
   {
     id: 'f09-q-014',
@@ -189,6 +201,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'art. 112-1 al. 3 C.P. (rétroactivité in mitius) rend la loi pénale nouvelle plus douce applicable aux faits antérieurs non encore jugés définitivement ; une condamnation passée en force de chose jugée n'est en revanche pas remise en cause.",
   },
   {
     id: 'f09-q-015',
@@ -203,6 +216,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'art. 121-2 C.P. engage la responsabilité pénale des personnes morales pour les infractions commises pour leur compte par leurs organes ou représentants, sans exclure celle des personnes physiques auteurs ou complices des mêmes faits.",
   },
   {
     id: 'f09-q-016',
@@ -217,6 +231,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'art. 122-1 al. 1 C.P. prévoit l'irresponsabilité pénale lorsque le trouble psychique a aboli le discernement ou le contrôle des actes ; la juridiction peut alors prononcer des mesures de sûreté (art. 706-135 C.P.P.), comme l'hospitalisation complète ou des interdictions.",
   },
   {
     id: 'f09-q-017',
@@ -231,6 +246,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "Concours idéal : un même fait matériel reçoit plusieurs qualifications, on retient la plus sévère. Concours réel : plusieurs infractions distinctes commises avant toute condamnation définitive, régies par les art. 132-2 et suivants C.P.",
   },
 
   // ─── F10 Sanction ───
@@ -247,6 +263,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "La récidive légale (art. 132-8 à 132-11 C.P.) suppose une première condamnation définitive, puis une nouvelle infraction dans le délai légal (10 ans ou 5 ans selon les cas) et, pour la récidive spéciale, de même nature ou assimilée.",
   },
   {
     id: 'f10-q-021',
@@ -261,6 +278,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "En concours idéal de qualifications, un seul fait matériel ne peut fonder qu'une seule peine : le juge retient la qualification la plus sévère, c'est la règle de l'absorption, dans le respect de la légalité des peines.",
   },
   {
     id: 'f10-q-022',
@@ -268,13 +286,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'En quoi la « réitération » diffère-t-elle typiquement de la « récidive légale » au tableau de la personnalisation de la peine ?',
     options: [
       'Ce sont des termes strictement identiques',
-      'La réitération ne suppose pas les mêmes conditions de condamnation définitive préalable que la récidive légale',
+      'La réitération suppose une condamnation définitive antérieure, mais hors des conditions de délai et de nature exigées pour la récidive légale',
       'La réitération impose automatiquement la perpétuité',
       'Seule la récidive existe dans le code',
     ],
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "Art. 132-16-7 C.P. : la réitération suppose une condamnation définitive antérieure, mais hors des conditions de délai et de nature de la récidive légale ; le maximum légal encouru est doublé.",
   },
   {
     id: 'f10-q-023',
@@ -289,6 +308,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "La peine complémentaire (art. 131-10 C.P.), comme l'interdiction d'exercer une activité professionnelle, s'ajoute à la peine principale pour prévenir la réitération et protéger les victimes ou la société ; elle ne peut être prononcée que si un texte la prévoit.",
   },
 
   // ─── F11 Actes PJ / cadres ───
@@ -305,6 +325,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Un contrôle d'identité fondé sur la seule apparence ou l'origine supposée est discriminatoire et illégal : l'art. 78-2 C.P.P. exige des motifs objectifs, comme des raisons plausibles de soupçonner une infraction ou un comportement en lien avec l'ordre public.",
   },
   {
     id: 'f11-q-031',
@@ -319,6 +340,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "En enquête préliminaire, la perquisition sans assentiment exprès exige l'autorisation écrite et motivée du juge des libertés et de la détention (art. 76 al. 4 C.P.P.), pour un crime, un délit puni d'au moins 3 ans d'emprisonnement ou la recherche de biens confiscables.",
   },
   {
     id: 'f11-q-032',
@@ -333,6 +355,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "L'enquête de flagrance dure 8 jours, prolongeables de 8 jours sous conditions (art. 53 C.P.P.), alors que la garde à vue de droit commun est plafonnée à 24 heures renouvelables une fois : ce sont deux délais distincts, l'un de cadre d'enquête, l'autre de privation de liberté.",
   },
   {
     id: 'f11-q-033',
@@ -347,6 +370,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La perquisition au cabinet ou au domicile d'un avocat ne peut être faite que par un magistrat, en présence du bâtonnier ou de son délégué, et seuls les documents sans lien avec l'exercice des droits de la défense peuvent être saisis (art. 56-1 C.P.P.).",
   },
   {
     id: 'f11-q-034',
@@ -361,6 +385,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La personne entendue librement n'est pas contrainte : elle est informée qu'elle peut quitter les lieux à tout moment (art. 61-1 C.P.P.) et, si elle est soupçonnée, bénéficie notamment du droit à l'assistance d'un avocat.",
   },
   {
     id: 'f11-q-035',
@@ -375,6 +400,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La commission rogatoire est délivrée par le seul juge d'instruction, qui délègue une partie de ses pouvoirs d'investigation à l'officier de police judiciaire (art. 151 C.P.P.) ; le procureur, lui, dirige l'enquête de police mais ne décerne pas de commission rogatoire.",
   },
   {
     id: 'f11-q-036',
@@ -389,6 +415,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "L'officier agissant sur commission rogatoire doit exhiber l'original de la commission lors des actes accomplis en vertu de cette délégation (art. 152 C.P.P.) ; le procès-verbal en fait mention.",
   },
   {
     id: 'f11-q-037',
@@ -403,6 +430,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Les perquisitions domiciliaires sont en principe interdites entre 21 h et 6 h (art. 59 C.P.P.), mais l'art. 59-1 permet, en flagrance de crime contre les personnes, une perquisition de nuit autorisée par le juge des libertés et de la détention s'il existe un risque imminent pour la vie ou l'intégrité, ou de disparition immédiate des preuves.",
   },
   {
     id: 'f11-q-038',
@@ -417,6 +445,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Certains actes d'enquête préliminaire dépassent les pouvoirs propres de l'officier et exigent l'autorisation préalable du procureur, voire du juge des libertés et de la détention selon l'acte et sa durée (réquisitions de données, géolocalisation) ; à défaut, l'acte est exposé à la nullité.",
   },
   {
     id: 'f11-q-039',
@@ -431,6 +460,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Le mineur bénéficie des garanties du code de la justice pénale des mineurs : information des représentants légaux, assistance obligatoire d'un avocat, examen médical et durées de garde à vue adaptées selon l'âge et la peine encourue.",
   },
   {
     id: 'f11-q-040',
@@ -445,6 +475,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Le procès-verbal doit mentionner l'identité des personnes, les droits notifiés et l'heure des actes, et relater fidèlement les déclarations, signées après relecture : c'est ce formalisme qui lui donne valeur probante (art. 429 C.P.P.).",
   },
 
   // ─── F12 Instruction, mandats, CJ, ARSE, DP ───
@@ -461,6 +492,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "L'instruction préparatoire est classiquement écrite, secrète (art. 11 C.P.P.) et non contradictoire, même si les droits des parties et le contradictoire ont été renforcés, notamment en fin d'information (art. 175).",
   },
   {
     id: 'f12-q-051',
@@ -470,6 +502,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Le mandat d'amener (art. 122 al. 5 C.P.P.) ordonne de conduire la personne devant le juge d'instruction pour être interrogée ; si l'interrogatoire immédiat est impossible, la rétention ne peut excéder 24 heures, sans équivaloir à une détention provisoire.",
   },
   {
     id: 'f12-q-052',
@@ -484,6 +517,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 0,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Le mandat de recherche (art. 122 al. 2 C.P.P.) est décerné par le juge d'instruction dans l'information, et par le procureur en flagrance (art. 70) ou en préliminaire (art. 77-4) pour un crime ou un délit puni d'au moins 3 ans d'emprisonnement.",
   },
   {
     id: 'f12-q-053',
@@ -513,6 +547,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "L'assignation à résidence avec surveillance électronique (art. 142-5 C.P.P.) suppose une infraction punie d'au moins 2 ans d'emprisonnement et ne peut être ordonnée que si le contrôle judiciaire est insuffisant, comme alternative à la détention provisoire.",
   },
   {
     id: 'f12-q-055',
@@ -527,6 +562,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "La détention provisoire est ordonnée par le juge des libertés et de la détention, saisi par le juge d'instruction ou sur réquisitions du procureur, après un débat contradictoire (art. 145 C.P.P.).",
   },
   {
     id: 'f12-q-056',
@@ -541,20 +577,22 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "La détention provisoire exige un crime ou un délit puni d'au moins 3 ans d'emprisonnement (art. 143-1 C.P.P.) et doit être l'unique moyen de parvenir à l'une des finalités de l'art. 144, comme empêcher la disparition des preuves ou la réitération.",
   },
   {
     id: 'f12-q-057',
     question:
-      'À quoi sert l’ordonnance de règlement en fin d’information lorsqu’elle statue sur des griefs de nullité ?',
+      'Que se passe-t-il pour les nullités à l’approche de la clôture de l’information ?',
     options: [
       'À classer le dossier sans jamais informer les parties',
-      'À trancher les nullités soulevées (ou les constater prescrites) avant la clôture, dans un cadre contradictoire encadré',
+      'L’avis de fin d’information ouvre un délai pour les soulever devant la chambre de l’instruction ; passé ce délai, elles sont purgées',
       'À transférer le dossier au tribunal administratif',
       'À annuler toute peine prononcée',
     ],
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Art. 175 C.P.P. : l'avis de fin d'information ouvre le délai pour soulever les nullités devant la chambre de l'instruction ; ensuite, elles sont purgées.",
   },
   {
     id: 'f12-q-058',
@@ -569,20 +607,22 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Depuis la création du juge des libertés et de la détention, le juge d'instruction ne peut plus placer seul en détention provisoire : il saisit le juge des libertés, qui statue après débat contradictoire (art. 145 C.P.P.).",
   },
   {
     id: 'f12-q-059',
     question:
-      'Quel est le destinateur logique de la demande de mise en examen formulée par le ministère public après une enquête de police ?',
+      'Après une enquête de police, à qui le ministère public adresse-t-il son réquisitoire pour ouvrir une information ?',
     options: [
       'Le maire',
-      'Le juge d’instruction, sauf compétence directe du tribunal pour certains faits',
+      'Au juge d’instruction, par réquisitoire introductif ; c’est lui qui décide ensuite d’une éventuelle mise en examen',
       'Le défenseur des droits seul',
       'La cour d’appel en premier ressort',
     ],
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Art. 80 C.P.P. : le procureur requiert l'ouverture d'une information par réquisitoire introductif adressé au juge d'instruction, qui décide seul de la mise en examen.",
   },
 
   // ─── F13 Juridictions & exécution ───
@@ -599,6 +639,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "La Cour de cassation est juge du droit : elle contrôle la légalité de la décision et la motivation, mais ne réexamine pas les faits, souverainement appréciés par les juges du fond.",
   },
   {
     id: 'f13-q-071',
@@ -628,6 +669,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "L'exécution des peines privatives de liberté relève du juge de l'application des peines (art. 712-1 C.P.P.), qui décide notamment des aménagements, avec les services pénitentiaires d'insertion et de probation.",
   },
   {
     id: 'f13-q-073',
@@ -642,6 +684,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "La cour d'assises est en principe compétente pour juger les crimes (art. 231 C.P.P.), la cour criminelle départementale connaissant certains crimes punis de 15 ou 20 ans de réclusion commis par des majeurs.",
   },
   {
     id: 'f13-q-074',
@@ -656,6 +699,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "L'autorité de la chose jugée au pénal interdit de poursuivre à nouveau la même personne pour les mêmes faits, même sous une qualification différente (art. 368 C.P.P. pour l'acquittement) : c'est le principe non bis in idem.",
   },
 
   // ─── F14 Action publique / PJ / contrôle ───
@@ -672,6 +716,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "L'action publique, exercée au nom de la société pour la répression (art. 1er C.P.P.), se distingue de l'action civile, qui vise la réparation du dommage subi par la victime (art. 2) et peut être portée devant la juridiction répressive.",
   },
   {
     id: 'f14-q-081',
@@ -686,6 +731,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Le procureur de la République apprécie l'opportunité des poursuites (art. 40-1 C.P.P.) : poursuivre, mettre en œuvre une alternative aux poursuites ou classer sans suite, sous le contrôle hiérarchique du procureur général.",
   },
   {
     id: 'f14-q-082',
@@ -700,6 +746,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "L'art. 14 C.P.P. charge la police judiciaire de constater les infractions, d'en rassembler les preuves et d'en rechercher les auteurs, tant qu'une information n'est pas ouverte, puis d'exécuter les délégations du juge d'instruction.",
   },
   {
     id: 'f14-q-083',
@@ -714,6 +761,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Le procureur général surveille l'activité des officiers et agents de police judiciaire dans le ressort de la cour d'appel (art. 13 C.P.P.), la chambre de l'instruction exerçant en outre un contrôle disciplinaire (art. 224 et suivants).",
   },
   {
     id: 'f14-q-084',
@@ -721,13 +769,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Pourquoi l’officier de police judiciaire doit-il justifier d’une habilitation pour accomplir certains actes coercitifs ?',
     options: [
       'Pour des raisons purement esthétiques',
-      'Parce que la loi distingue officiers, agents et assistants ; sans habilitation valable, l’acte est exposé à sanction civile ou nullité',
+      'Parce que l’habilitation du procureur général conditionne l’exercice des attributions d’OPJ ; sans elle, les actes sont exposés à la nullité',
       'Parce que l’habilitation remplace le code pénal',
       'Parce que seuls les étrangers sont concernés',
     ],
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Art. 16-1 C.P.P. : l'OPJ ne peut exercer ses attributions que s'il est habilité par le procureur général ; à défaut, ses actes sont exposés à la nullité.",
   },
   {
     id: 'f14-q-085',
@@ -742,6 +791,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "La victime se constitue partie civile devant la juridiction répressive (art. 85 C.P.P. devant le juge d'instruction, art. 418 devant le tribunal) pour demander réparation de son préjudice dans le procès pénal.",
   },
   {
     id: 'f14-q-086',
@@ -756,6 +806,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Médiation et composition pénales sont des alternatives aux poursuites strictement encadrées par les art. 41-1 et 41-2 C.P.P., la composition devant en outre être validée par un juge.",
   },
   {
     id: 'f14-q-087',
@@ -770,6 +821,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Dès la transmission du procès-verbal, c'est le ministère public qui décide de la suite : l'action publique, exercée au nom de la société (art. 1er C.P.P.), est mise en mouvement ou écartée par le procureur selon l'opportunité des poursuites.",
   },
 
   // ─── Variété d’indices corrects + renfort volume (toujours questions complètes) ───
@@ -786,6 +838,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Le maire exerce un pouvoir de police administrative pour l'ordre public local (art. L2212-1 du code général des collectivités territoriales) ; même s'il a la qualité d'officier de police judiciaire (art. 16 C.P.P.), il ne juge pas, le jugement relevant des juridictions répressives.",
   },
   {
     id: 'f09-q-091',
@@ -795,6 +848,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "La complicité est définie à l'art. 121-7 C.P. : aide ou assistance, provocation ou instructions données pour commettre l'infraction, en connaissance de cause.",
   },
   {
     id: 'f09-q-092',
@@ -809,6 +863,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'art. 121-2 al. 3 C.P. précise que la responsabilité pénale des personnes morales n'exclut pas celle des personnes physiques auteurs ou complices des mêmes faits : les deux condamnations peuvent se cumuler.",
   },
   {
     id: 'f09-q-093',
@@ -823,6 +878,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "Seule la loi (ou le règlement pour les contraventions) crée l'incrimination, en vertu du principe de légalité (art. 111-2 et 111-3 C.P.) ; une circulaire ministérielle ne fait qu'interpréter le texte et n'a pas de valeur normative pénale.",
   },
   {
     id: 'f10-q-094',
@@ -837,6 +893,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "L'irresponsabilité (art. 122-1 C.P.) exclut l'imputabilité et donc la peine, tandis que les circonstances favorables au prévenu relèvent aujourd'hui de la personnalisation de la peine (art. 132-1 C.P.) et ne font que l'atténuer.",
   },
   {
     id: 'f11-q-095',
@@ -851,6 +908,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "À l'expiration du délai de flagrance (8 jours, prolongeable de 8 jours sous conditions, art. 53 C.P.P.), l'enquête se poursuit en principe sous le régime préliminaire (art. 75), sauf ouverture d'une information ou poursuites par le parquet.",
   },
   {
     id: 'f11-q-096',
@@ -865,6 +923,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Le contrôle de la régularité du séjour repose sur le code de l'entrée et du séjour des étrangers, avec ses propres conditions et garanties, alors que le contrôle judiciaire d'identité relève de l'art. 78-2 C.P.P. : cadre, motifs et suites diffèrent.",
   },
   {
     id: 'f11-q-097',
@@ -879,6 +938,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La saisie ne peut porter que sur les objets utiles à la manifestation de la vérité et en lien avec les faits visés (art. 56 C.P.P.) ; chaque objet est inventorié et placé sous scellé, ce qui exclut toute « pêche au large ».",
   },
   {
     id: 'f12-q-098',
@@ -903,6 +963,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Le mandat d'arrêt (art. 122 al. 6 C.P.P.), décerné par le juge d'instruction, vise la personne en fuite ou résidant à l'étranger, pour un fait puni d'un emprisonnement correctionnel ou d'une peine plus grave, afin de la conduire en maison d'arrêt.",
   },
   {
     id: 'f12-q-100',
@@ -910,13 +971,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Une fois la personne trouvée sur le fondement d’un mandat de recherche délivré par le procureur, que prescrit en substance le C.P.P. pour la suite immédiate ?',
     options: [
       'La libérer sans formalité',
-      'La présenter sans délai au procureur de la République et, sauf motivations contraires, la placer en garde à vue (art. 122 al. 2 C.P.P.)',
+      'La placer en garde à vue, le procureur de la République étant avisé dès le début de la mesure',
       'La renvoyer devant le tribunal administratif',
       'Attendre six mois avant toute mesure',
     ],
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Art. 70 C.P.P. : la personne découverte sur mandat de recherche du procureur est placée en garde à vue, le procureur étant avisé dès le début de la mesure.",
   },
   {
     id: 'f13-q-101',
@@ -931,6 +993,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "L'ordonnance pénale permet au juge, pour les contraventions (art. 524 C.P.P.) et certains délits limitativement énumérés (art. 495-1), de prononcer une peine sans audience préalable, le prévenu pouvant former opposition et obtenir un débat contradictoire.",
   },
   {
     id: 'f13-q-102',
@@ -945,6 +1008,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "La juridiction de jugement peut ordonner un supplément d'information (art. 463 C.P.P. pour le tribunal correctionnel), confié à l'un de ses membres ou à un juge d'instruction, sans rouvrir une instruction préparatoire complète.",
   },
   {
     id: 'f14-q-103',
@@ -959,6 +1023,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "La plainte avec constitution de partie civile met en mouvement l'action publique (art. 1er al. 2 et 85 C.P.P.) si elle est recevable, notamment après plainte préalable au procureur restée sans suite ou délai de 3 mois écoulé, et consignation éventuelle.",
   },
   {
     id: 'f14-q-104',
@@ -973,6 +1038,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "L'officier transmet la procédure au procureur de la République (art. 19 C.P.P.), qui décide seul des suites : poursuites, alternative ou classement sans suite (art. 40-1).",
   },
   {
     id: 'f11-q-105',
@@ -982,6 +1048,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La garde à vue de droit commun d'un majeur dure 24 heures maximum (art. 63 C.P.P.), prolongeable de 24 heures par le procureur si l'infraction est punie d'au moins 1 an d'emprisonnement et que la prolongation est nécessaire aux investigations.",
   },
   {
     id: 'f08-q-106',
@@ -996,6 +1063,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "L'interdiction de la torture et des traitements inhumains ou dégradants (art. 3 de la Convention européenne) est absolue : l'art. 15 § 2 n'autorise aucune dérogation, même en cas de guerre ou de danger public.",
   },
   {
     id: 'f09-q-107',
@@ -1005,6 +1073,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "Commencement d'exécution interrompu par des circonstances indépendantes de la volonté de l'auteur : c'est la tentative punissable de l'art. 121-5 C.P., punissable toujours pour les crimes et pour les délits lorsque le texte le prévoit.",
   },
   {
     id: 'f10-q-108',
@@ -1019,6 +1088,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "En concours réel, les peines de même nature ne se cumulent pas au-delà du maximum légal le plus élevé (art. 132-3 C.P.) ; seules les peines de nature différente peuvent se cumuler dans les limites légales.",
   },
   {
     id: 'f12-q-109',
@@ -1033,6 +1103,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Pendant l'enquête, le juge des libertés et de la détention autorise notamment les perquisitions sans assentiment en préliminaire (art. 76 C.P.P.), les prolongations dérogatoires de garde à vue et certaines mesures de géolocalisation.",
   },
   {
     id: 'f14-q-110',
@@ -1047,6 +1118,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "L'officier de police judiciaire informe sans délai le procureur de la République des infractions dont il a connaissance (art. 19 C.P.P.) et lui transmet la procédure ; la décision de poursuivre ou de classer appartient au parquet.",
   },
   {
     id: 'f09-q-111',
@@ -1056,6 +1128,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "La légitime défense des personnes et des biens est prévue à l'art. 122-5 C.P. : riposte concomitante, nécessaire et proportionnée à une atteinte injustifiée.",
   },
   {
     id: 'f09-q-112',
@@ -1065,6 +1138,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 2,
     fascicule: 9,
     domaine: 'DPG',
+    explication: "L'état de nécessité est prévu à l'art. 122-7 C.P. : l'acte nécessaire à la sauvegarde d'une personne ou d'un bien face à un danger actuel ou imminent n'engage pas la responsabilité si les moyens sont proportionnés à la gravité de la menace.",
   },
   {
     id: 'f11-q-113',
@@ -1079,6 +1153,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "La durée de la garde à vue se décompte à partir de l'heure d'appréhension ou d'immobilisation de la personne, et les temps de rétention antérieurs, comme une vérification d'identité, s'imputent sur cette durée.",
   },
   {
     id: 'f12-q-114',
@@ -1093,6 +1168,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "Le mandat de comparution (art. 122 al. 4 C.P.P.) met en demeure la personne de se présenter devant le juge d'instruction à la date et à l'heure fixées, sans contrainte physique immédiate.",
   },
   {
     id: 'f13-q-115',
@@ -1107,6 +1183,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 13,
     domaine: 'Procédure pénale',
+    explication: "Le ministère public devant le tribunal correctionnel est exercé par le procureur de la République ou ses substituts, qui requièrent l'application de la loi au nom de la société.",
   },
   {
     id: 'f08-q-116',
@@ -1114,13 +1191,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Pourquoi l’État peut-il être condamné civilement après une arrestation ou une garde à vue irrégulière ?',
     options: [
       'Parce que le juge pénal refuse toujours de se saisir',
-      'Parce qu’une faute engageant la responsabilité de l’État peut être démontrée sur le fondement de la faute de service',
+      'Parce que la responsabilité de l’État du fait du service de la justice peut être engagée, en principe pour faute lourde, et sans faute pour une détention provisoire injustifiée',
       'Parce que tout prévenu obtient automatiquement des dommages-intérêts',
       'Parce que le Code pénal l’interdit',
     ],
     correctIndex: 1,
     fascicule: 8,
     domaine: 'DPS',
+    explication: "Responsabilité de l'État du fait du service de la justice : faute lourde en principe (art. L141-1 du code de l'organisation judiciaire), indemnisation sans faute après détention provisoire injustifiée (art. 149 C.P.P.).",
   },
   {
     id: 'f10-q-117',
@@ -1135,6 +1213,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 10,
     domaine: 'DPG',
+    explication: "La mesure de sûreté vise à prévenir la récidive en neutralisant, surveillant ou traitant une personne dangereuse, sans être une peine rétributive : suivi socio-judiciaire (art. 131-36-1 C.P.) ou, dans les cas les plus graves, rétention de sûreté (art. 706-53-13 C.P.P.).",
   },
   {
     id: 'f14-q-118',
@@ -1149,6 +1228,7 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 14,
     domaine: 'Procédure pénale',
+    explication: "Les agents de police judiciaire adjoints (art. 21 C.P.P.) secondent les officiers et agents de police judiciaire dans leurs missions ; ils ne peuvent ni placer en garde à vue ni accomplir seuls les actes réservés aux officiers.",
   },
   {
     id: 'f11-q-119',
@@ -1156,13 +1236,14 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Dans le thème des réquisitions bancaires simplifié pour l’oral, qui est titulaire du pouvoir de réquisition en flagrance selon le tableau général du support officiel ?',
     options: [
       'Uniquement le maire',
-      'L’OPJ agissant dans le cadre légal sans ordre préalable du PR pour les réquisitions de l’article 60 C.P.P., avec information du parquet',
+      'L’OPJ, par réquisition de l’article 60-1 C.P.P. adressée notamment aux établissements bancaires, sans autorisation préalable du procureur',
       'Le juge des enfants',
       'Aucun acteur ne peut réquisitionner',
     ],
     correctIndex: 1,
     fascicule: 11,
     domaine: 'Procédure pénale',
+    explication: "Art. 60-1 C.P.P. : en flagrance, l'OPJ peut requérir la remise d'informations, notamment auprès des établissements bancaires, sans autorisation préalable du procureur.",
   },
   {
     id: 'f12-q-120',
@@ -1177,5 +1258,6 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     correctIndex: 1,
     fascicule: 12,
     domaine: 'Procédure pénale',
+    explication: "En fin d'information, le juge d'instruction rend une ordonnance de règlement : renvoi devant le tribunal correctionnel ou de police (art. 179 C.P.P.), mise en accusation devant la cour d'assises (art. 181) ou non-lieu.",
   },
 ];

@@ -6,6 +6,7 @@ import { flashcardsF04 } from '@/data/flashcards-f04';
 import { flashcardsF05 } from '@/data/flashcards-f05';
 import { flashcardsF06 } from '@/data/flashcards-f06';
 import { flashcardsF07 } from '@/data/flashcards-f07';
+import { flashcardsProcedure } from '@/data/flashcards-procedure';
 import type { Flashcard } from '@/data/flashcards-types';
 
 export type { Flashcard } from '@/data/flashcards-types';
@@ -80,6 +81,7 @@ Il ne peut pas y avoir vol à s'approprier :
   ...flashcardsF05,
   ...flashcardsF06,
   ...flashcardsF07,
+  ...flashcardsProcedure,
   {
     id: 'fc-f09-01',
     fascicule: 9,
