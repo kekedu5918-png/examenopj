@@ -12,7 +12,7 @@ export const ME2_ENTETE_GAUCHE: string[] = SDCP_ENTETE_GAUCHE_PLAINTE;
 export const ME2_ENTETE_DROIT: string[] = SDCP_ENTETE_DROIT_PLAINTE;
 
 export function me2Source(numeroInventaire: number, page: number): string {
-  return `ME2 — La garde à vue et l'audition libre (version au 01/12/2025), modèle n° ${numeroInventaire}, p. ${page}`;
+  return `Support officiel — La garde à vue et l'audition libre (version au 01/12/2025), modèle n° ${numeroInventaire}, p. ${page}`;
 }
 
 /** Marge gauche type ME2 : affaire, objet, régime. */

@@ -34,35 +34,40 @@ const RAW: { id: string; num: number; title: string; subtitle: string; domain: D
     id: 'f01',
     num: 1,
     title: 'Les crimes et délits contre les personnes',
-    subtitle: 'Synthèse : atteintes à la vie, à l’intégrité, agressions sexuelles, mise en danger et infractions voisines — à consolider avec le Code pénal et votre formation.',
+    subtitle:
+      'Synthèse : atteintes à la vie, à l’intégrité, agressions sexuelles, mise en danger et infractions voisines — à consolider avec le Code pénal et votre formation.',
     domain: 'DPS',
   },
   {
     id: 'f02',
     num: 2,
     title: 'Les crimes et délits contre les biens',
-    subtitle: 'Synthèse : vol, escroquerie, abus de confiance, recel, destructions et infractions numériques — articulation des éléments constitutifs.',
+    subtitle:
+      'Synthèse : vol, escroquerie, abus de confiance, recel, destructions et infractions numériques — articulation des éléments constitutifs.',
     domain: 'DPS',
   },
   {
     id: 'f03',
     num: 3,
     title: 'Les infractions à la circulation routière',
-    subtitle: 'Synthèse : homicides et blessures involontaires, délit de fuite, conduite sous influence, rodéo — repères pénales et procédure.',
+    subtitle:
+      'Synthèse : homicides et blessures involontaires, délit de fuite, conduite sous influence, rodéo — repères pénales et procédure.',
     domain: 'DPS',
   },
   {
     id: 'f04',
     num: 4,
     title: "Les crimes et délits contre la nation, l'État et la paix publique",
-    subtitle: 'Synthèse : atteintes aux institutions, fonctionnaires, administration de la justice, faux et associations de malfaiteurs.',
+    subtitle:
+      'Synthèse : atteintes aux institutions, fonctionnaires, administration de la justice, faux et associations de malfaiteurs.',
     domain: 'DPS',
   },
   {
     id: 'f05',
     num: 5,
     title: "L'usage et le trafic de stupéfiants",
-    subtitle: 'Synthèse : usages illicites, provocation, figures de trafic et blanchiment — qualification et cadres d’enquête.',
+    subtitle:
+      'Synthèse : usages illicites, provocation, figures de trafic et blanchiment — qualification et cadres d’enquête.',
     domain: 'DPS',
   },
   {
@@ -90,7 +95,8 @@ const RAW: { id: string; num: number; title: string; subtitle: string; domain: D
     id: 'f09',
     num: 9,
     title: 'De la loi pénale, de la responsabilité pénale',
-    subtitle: 'Synthèse : classification des infractions, éléments constitutifs, complicité, causes d’irresponsabilité.',
+    subtitle:
+      'Synthèse : classification des infractions, éléments constitutifs, complicité, causes d’irresponsabilité.',
     domain: 'DPG',
   },
   {
@@ -152,6 +158,29 @@ export const fasciculesList: FasciculeMetadata[] = RAW.map((f) => ({
 }));
 
 export const COURSE_MODULE_IDS = RAW.map((r) => r.id);
+
+/** Libellés courts candidat par thème — aucun code interne à l'écran. */
+export const THEME_SHORT_LABELS: Record<number, string> = {
+  1: 'Personnes',
+  2: 'Biens',
+  3: 'Circulation routière',
+  4: 'Nation, État, paix publique',
+  5: 'Stupéfiants',
+  6: 'Mineurs et famille',
+  7: 'Armes et munitions',
+  8: 'Libertés publiques',
+  9: 'Loi pénale et responsabilité',
+  10: 'Sanction',
+  11: 'Police judiciaire',
+  12: 'Instruction et mandats',
+  13: 'Juridictions de jugement',
+  14: 'Action publique et civile',
+  15: 'Nullités',
+};
+
+export function themeShortLabel(numero: number): string {
+  return THEME_SHORT_LABELS[numero] ?? fasciculesList.find((f) => f.numero === numero)?.titre ?? 'Thème du programme';
+}
 
 export function getCourseModuleById(id: string): FasciculeMetadata | undefined {
   return fasciculesList.find((m) => m.id === id);

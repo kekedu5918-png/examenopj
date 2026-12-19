@@ -42,18 +42,18 @@ export function PVCoursPhaseAExercises() {
       <div className='space-y-16 border-t border-ij-border px-5 pb-12 pt-8'>
         <div>
           <h2 className='font-display text-xl font-bold text-ij-text md:text-2xl'>
-            Exercices à trous — ME1 (épreuve 2)
+            Exercices à trous — procès-verbaux (épreuve 2)
           </h2>
           <p className='mt-3 max-w-3xl text-sm text-ij-text-muted'>
             Complétez les champs : les segments non renseignés apparaissent comme <strong className='text-ij-text'>xxx</strong>{' '}
-            dans l’aperçu. Recoupez systématiquement avec votre support ME1 (session juin 2026) et Légifrance.
+            dans l’aperçu. Recoupez systématiquement avec votre support officiel de procédure pénale policière (session juin 2026) et Légifrance.
           </p>
         </div>
 
         <div className='space-y-3'>
           <h3 className='text-xs font-bold uppercase tracking-wider text-ij-accent/90'>Bloc 1 — Garde à vue</h3>
           <p className='max-w-3xl text-xs text-ij-text-muted'>
-            Notification et fin de mesure : socle pour l’épreuve 2 (rédaction ME1).
+            Notification et fin de mesure : socle pour l’épreuve 2 (rédaction de procès-verbaux).
           </p>
         </div>
         {PV_ME1_PHASE_A_EXERCISES.map(renderExerciseSection)}

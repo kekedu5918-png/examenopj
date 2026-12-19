@@ -7,7 +7,7 @@ export const CONTENT_REVIEW = {
   lastReviewDate: '2026-04-05',
   /** Résumé de la portée de la dernière passe (une ligne lisible candidat). */
   scopeShort:
-    'PV ME1 (gabarit + exercices), référentiel infractions (bulle), compléments quiz procédure / DPS.',
+    'Procès-verbaux (gabarit + exercices), référentiel infractions (bulle), compléments quiz procédure / DPS.',
 } as const;
 
 export const LEGIFRANCE_HOME = 'https://www.legifrance.gouv.fr';

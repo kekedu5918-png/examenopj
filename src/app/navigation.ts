@@ -77,7 +77,7 @@ export const NAV_ENTRAINEMENT_CHILDREN: readonly NavMegaChild[] = [
   {
     name: 'Rédaction PV',
     href: '/entrainement/redaction-pv',
-    description: 'Atelier ME1 et correction IA',
+    description: 'Atelier procès-verbaux et correction IA',
   },
   {
     name: 'Rapport de synthèse',

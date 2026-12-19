@@ -57,11 +57,11 @@ function stripMarkdown(md: string): string {
 
 const STATIC_FICHES: Array<{ title: string; excerpt: string; href: string; tag: string; haystack: string }> = [
   {
-    title: 'Garde à vue et audition libre — synthèse ME2',
+    title: 'Garde à vue et audition libre — synthèse',
     excerpt:
       'Placement, durées par régime, droits avec délais et autorités, mineurs, audition libre et auto-test pour l’oral.',
     href: '/fondamentaux/garde-a-vue-audition-libre',
-    tag: 'ME2',
+    tag: 'Garde à vue',
     haystack:
       'garde a vue audition libre me2 placement prolongation avocat mineur retenue droits delais oral 62-2 63-1 61-1',
   },

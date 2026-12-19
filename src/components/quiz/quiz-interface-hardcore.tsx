@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Keyboard, X } from 'lucide-react';
 
 import { GlassCard } from '@/components/ui/GlassCard';
+import { themeShortLabel } from '@/data/fascicules-list';
 import { type QuizQuestion } from '@/data/types';
 import { cn } from '@/utils/cn';
 
@@ -138,7 +139,7 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                 domainBadge[q.domaine]
               )}
             >
-              F{String(q.fascicule).padStart(2, '0')}
+              {themeShortLabel(q.fascicule)}
             </span>
             <h2 className='mt-4 text-xl font-semibold leading-relaxed text-ij-text'>{q.question}</h2>
 

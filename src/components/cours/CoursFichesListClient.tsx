@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 
+import { themeShortLabel } from '@/data/fascicules-list';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import type { CourseSummary } from '@/lib/content/courses';
@@ -183,9 +184,9 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux' }: Pro
                     {it.fasciculeTag ? (
                       <span
                         className='rounded-md border border-ij-border/70 bg-ij-surface-2/60 px-2 py-0.5 font-ij-sans text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted'
-                        title='Référence fascicule SDCP'
+                        title='Thème du programme'
                       >
-                        {it.fasciculeTag}
+                        {themeShortLabel(Number(it.fasciculeTag.slice(1)))}
                       </span>
                     ) : null}
                   </div>

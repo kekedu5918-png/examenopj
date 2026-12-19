@@ -67,7 +67,7 @@ export default async function FondamentauxFichePage({ params }: { params: { slug
                 ? [
                     {
                       href: '/fondamentaux/garde-a-vue-audition-libre',
-                      label: 'Synthèse ME2 garde à vue / audition libre',
+                      label: 'Synthèse garde à vue / audition libre',
                     },
                     {
                       href: '/entrainement/redaction-pv?sujet=pv-gav-placement',

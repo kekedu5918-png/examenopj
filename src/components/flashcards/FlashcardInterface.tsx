@@ -118,7 +118,7 @@ export function FlashcardInterface({
   total,
   direction,
   fasciculeLabel,
-  fasciculeNum,
+  fasciculeNum: _fasciculeNum,
   counts,
   onAnswer,
   onPrevious,
@@ -146,7 +146,6 @@ export function FlashcardInterface({
     return () => window.removeEventListener('keydown', handler);
   }, [toggleFlip, onAnswer, onPrevious, onNext, flipped]);
 
-  const badge = `F${String(fasciculeNum).padStart(2, '0')}`;
   const b = facetBadge[facet];
   const progressPct = total > 0 ? ((counts.know + counts.review + counts.dontKnow) / total) * 100 : 0;
 
@@ -178,8 +177,7 @@ export function FlashcardInterface({
         {/* Compteurs */}
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-2'>
-            <span className='rounded-full bg-ij-surface px-2.5 py-1 text-xs text-ij-text-muted'>{badge}</span>
-            <span className='hidden text-xs text-ij-text-muted sm:inline'>{fasciculeLabel}</span>
+            <span className='rounded-full bg-ij-surface px-2.5 py-1 text-xs text-ij-text-muted'>{fasciculeLabel}</span>
           </div>
           <div className='flex gap-2 text-xs font-semibold'>
             <span className='flex items-center gap-1 rounded-full border border-ij-success/20 bg-ij-success/[0.07] px-2.5 py-1 text-ij-success'>
@@ -224,7 +222,7 @@ export function FlashcardInterface({
 
             <div className='relative z-10 flex h-full flex-col p-6'>
               <div className='flex items-start justify-between gap-2'>
-                <span className='rounded-full bg-ij-surface px-2.5 py-0.5 text-xs font-semibold text-ij-text'>{badge}</span>
+                <span className='rounded-full bg-ij-surface px-2.5 py-0.5 text-xs font-semibold text-ij-text'>{fasciculeLabel}</span>
                 <span className={cn('rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wider', b.className)}>
                   {b.text}
                 </span>

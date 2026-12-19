@@ -18,9 +18,9 @@ export const COURS_REVISION_FIL: CoursRevisionEtape[] = [
     id: 'proc',
     ordre: 1,
     titre: 'Comprendre le procès pénal et votre rôle',
-    accroche: 'Avant les infractions : phases, OPJ / APJ, parquet et juridictions — c’est le socle de toute copie et de tout ME1.',
+    accroche: 'Avant les infractions : phases, OPJ / APJ, parquet et juridictions — c’est le socle de toute copie et de toute rédaction de procès-verbal.',
     dureeIndicative: '½ à 1 journée',
-    objectifs: ['Lecture active des fiches « Fondamentaux » procédure', 'À relier à votre support procédure (ME2 / formation)'],
+    objectifs: ['Lecture active des fiches « Fondamentaux » procédure', 'À relier à votre support procédure (garde à vue / formation)'],
     liens: [
       { href: '/fondamentaux', label: 'Fondamentaux procédure' },
       { href: '/fondamentaux', label: 'Vue d’ensemble du programme' },
@@ -90,12 +90,12 @@ export const COURS_REVISION_FIL: CoursRevisionEtape[] = [
   {
     id: 'epr2',
     ordre: 7,
-    titre: 'Épreuve 2 : ME1, enquêtes, articulation',
-    accroche: 'Une leçon = une séance de mise en forme : PV comme sur le support officiel ME1, puis sujets complets et oral structuré.',
+    titre: 'Épreuve 2 : procès-verbaux, enquêtes, articulation',
+    accroche: 'Une leçon = une séance de mise en forme : PV comme sur le support officiel de procédure pénale policière, puis sujets complets et oral structuré.',
     dureeIndicative: 'En continu jusqu’à l’examen OPJ',
     objectifs: ['Deux colonnes, huis clos, chronologie', 'Enchaînement minute par minute sur des sujets types'],
     liens: [
-      { href: '/entrainement/redaction-pv', label: 'Procès-verbaux ME1' },
+      { href: '/entrainement/redaction-pv', label: 'Procès-verbaux' },
       { href: '/enquetes', label: 'Enquêtes type examen OPJ' },
       { href: '/entrainement/articulation', label: 'Articulation' },
     ],

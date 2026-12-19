@@ -77,7 +77,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
   const counters = [
     { value: formatCount(catalogTotal), label: 'infractions au référentiel' },
     { value: formatCount(quizTotal), label: 'questions de quiz corrigées' },
-    { value: '15', label: 'fascicules officiels SDCP' },
+    { value: '15', label: 'thèmes du programme officiel' },
     { value: '3', label: 'épreuves détaillées' },
   ];
 
@@ -233,7 +233,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
         <div className='flex flex-wrap items-center gap-2'>
           <span className='stat-badge bg-ij-accent-soft text-ij-accent'>Session 2027</span>
           <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Examens 8 janvier et juin 2027</span>
-          <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Programme SDCP</span>
+          <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Programme</span>
         </div>
 
         <div className='mt-6 grid gap-6 lg:grid-cols-12'>
@@ -245,7 +245,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
               Préparer l’examen OPJ, <span className='text-ij-accent'>dans l’ordre.</span>
             </h1>
             <p className='mt-4 max-w-xl leading-relaxed text-ij-text-muted sm:text-lg'>
-              Une méthode structurée, alignée sur le programme officiel SDCP, pour les candidats de la session 2027 :
+              Une méthode structurée, alignée sur le programme officiel, pour les candidats de la session 2027 :
               savoir quoi réviser, dans quel ordre, et comment le rendre le jour J — infractions, procédure, PV, oral.
             </p>
             <form action='/infractions' method='get' role='search' className='mt-6'>

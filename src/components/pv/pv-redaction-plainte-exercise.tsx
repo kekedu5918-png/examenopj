@@ -188,7 +188,7 @@ export function PVRedactionPlainteExercise() {
     } catch {
       /* ignore */
     }
-    toast({ title: 'Réinitialisé', description: 'Colonnes remises au modèle vierge ME1.' });
+    toast({ title: 'Réinitialisé', description: 'Colonnes remises au modèle vierge officiel.' });
   }, [variant, applyVariantDefaults, toast]);
 
   const copyFull = useCallback(() => {
@@ -267,7 +267,7 @@ export function PVRedactionPlainteExercise() {
           <ul className='list-inside list-disc space-y-1'>
             <li>
               Remplacez chaque indication <strong className='text-ij-text'>entre parenthèses</strong> sur le document, comme sur une
-              copie papier ME1.
+              copie papier du modèle officiel.
             </li>
             <li>
               Colonne gauche = marge (République, adresse, code INSEE, n° PV). Colonne droite = procès-verbal et corps avec lignes{' '}
@@ -275,7 +275,7 @@ export function PVRedactionPlainteExercise() {
             </li>
             <li>
               <strong className='text-ij-text'>Ex. 5</strong> : vérifier les trois lignes <strong className='font-mono text-ij-text'>---</strong> sous
-              l’OBJET avant le corps, comme sur le modèle ME1.
+              l’OBJET avant le corps, comme sur le modèle officiel.
             </li>
           </ul>
           <p className='mt-4 text-xs font-bold uppercase tracking-wide text-ij-warning/90'>Rappel des zones typiques</p>
@@ -294,10 +294,10 @@ export function PVRedactionPlainteExercise() {
 
       <div>
         <h3 className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-success/90'>
-          Feuille de procès-verbal — gabarit deux colonnes (PDF ME1)
+          Feuille de procès-verbal — gabarit deux colonnes (modèle officiel)
         </h3>
         <p className='mb-3 text-[11px] text-ij-text-muted'>
-          Marge étroite à gauche, corps du PV à droite, filet de séparation — comme l’imposé du support ME1.
+          Marge étroite à gauche, corps du PV à droite, filet de séparation — comme l’imposé du support officiel de procédure pénale policière.
         </p>
         <div className='max-h-[min(78vh,940px)] overflow-auto print:max-h-none'>
           <PVMe1DocumentShell

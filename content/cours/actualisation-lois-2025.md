@@ -54,7 +54,7 @@ blocs:
   definition: >-
     Les nouveautés législatives 2025 constituent des évolutions majeures du droit pénal et de la
     procédure pénale, toutes susceptibles d'être testées à l'examen OPJ de juin 2026, intégrées dans
-    les fascicules officiels SDCP/DOCPRO mis à jour au 1er décembre 2025.
+    les supports officiels/DOCPRO mis à jour au 1er décembre 2025.
   piege: >-
     Fiche suspendue : la "contrainte exercée sur une personne en vue de lui faire subir une atteinte
     sexuelle de la part d'un tiers" est en attente de précisions législatives ou réglementaires — ne
@@ -92,7 +92,7 @@ plan:
 
 # Actualisation législative 2025
 
-> ATTENTION Ce chapitre récapitule les évolutions législatives majeures de 2025, TOUTES susceptibles d'être testées à l'examen OPJ de juin 2026. Le cahier de mise à jour officiel SDCP/DOCPRO (juillet-décembre 2025) a été intégré dans l'ensemble de cette synthèse.
+> ATTENTION Ce chapitre récapitule les évolutions législatives majeures de 2025, TOUTES susceptibles d'être testées à l'examen OPJ de juin 2026. Le cahier de mise à jour officiel/DOCPRO (juillet-décembre 2025) a été intégré dans l'ensemble de cette synthèse.
 
 ## 44.1 Loi n° 2025-622 du 09/07/2025 — Sécurité routière
 

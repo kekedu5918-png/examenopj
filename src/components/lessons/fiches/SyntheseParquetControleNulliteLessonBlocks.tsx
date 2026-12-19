@@ -38,7 +38,7 @@ export function SyntheseParquetControleNulliteLessonBlocks() {
           Synthèse
         </span>
         <span className='rounded-md border border-ij-border bg-ij-surface px-2 py-0.5 text-[10px] text-ij-text-muted'>
-          F14–F15
+          Action publique et nullités
         </span>
       </div>
 
@@ -46,7 +46,7 @@ export function SyntheseParquetControleNulliteLessonBlocks() {
         icon={Scale}
         title='Mission — responsabilité — sanction procédurale'
         description='Triptyque à maîtriser pour l’épreuve : qui oriente, qui contrôle, quand l’acte tombe.'
-        article='F14, F15'
+        article='Action publique, nullités'
         color='blue'
       />
 

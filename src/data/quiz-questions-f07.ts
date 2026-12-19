@@ -85,13 +85,13 @@ export const quizQuestionsF07: QuizQuestion[] = [
   {
     id: 'f07-q10',
     question:
-      'Selon le fascicule F07 SDCP (juin 2026), le port ou le transport sans motif légitime d’armes de catégories C ou D (listées) est principalement posé à l’élément légal suivant :',
+      'Selon le cours armes et munitions (juin 2026), le port ou le transport sans motif légitime d’armes de catégories C ou D (listées) est principalement posé à l’élément légal suivant :',
     options: ['Art. L. 317-8 C.S.I.', 'Art. 222-51 C.P.', 'Art. 311-1 C.P.', 'Art. 434-10 C.P.'],
     correctIndex: 0,
     fascicule: 7,
     domaine: 'DPS',
     explication:
-      'Le fascicule F07 traite ce délit sous *L. 317-8 C.S.I.* (à l’exception des matériels de faible dangerosité listés). *222-51 C.P.* relève d’un autre socle (hors périmètre détaillé de ce fascicule).',
+      'Le cours armes et munitions traite ce délit sous *L. 317-8 C.S.I.* (à l’exception des matériels de faible dangerosité listés). *222-51 C.P.* relève d’un autre socle (hors périmètre détaillé de ce support officiel).',
   },
   {
     id: 'f07-q11',

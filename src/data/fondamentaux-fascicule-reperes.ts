@@ -113,7 +113,7 @@ export const FASCICULE_REPERES_SOMMAIRE: Record<string, FasciculeReperesSommaire
   },
   f11: {
     intro:
-      'Cadres d’enquête et actes opérationnels : du déclenchement des enquêtes aux actes coercitifs (sommaire type fascicule n°11).',
+      'Cadres d’enquête et actes opérationnels : du déclenchement des enquêtes aux actes coercitifs (sommaire du thème cadres et actes de police judiciaire).',
     parties: [
       'Enquête préliminaire, flagrance, enquête de flagrance délictuelle, commission rogatoire (grandes lignes)',
       'Auditions, confrontations, expertises et scellés',
@@ -126,7 +126,7 @@ export const FASCICULE_REPERES_SOMMAIRE: Record<string, FasciculeReperesSommaire
   },
   f12: {
     intro:
-      'Table des matières type fascicule n°12 (SDCP / IREP, session juin 2026) : instruction préparatoire, mandats, contrôle judiciaire, ARSE, détention provisoire, mineurs.',
+      'Table des matières du thème instruction préparatoire et mandats (SDCP / IREP, session juin 2026) : instruction préparatoire, mandats, contrôle judiciaire, ARSE, détention provisoire, mineurs.',
     parties: [
       'Instruction préparatoire — caractères (écrit, secret, non-contradictoire) ; ouverture d’une information ; pouvoirs du juge d’instruction (constatations, expertise, auditions témoins / assistés / PME / PC) ; clôture (renvoi, mise en accusation art. 181 CPP, non-lieu art. 177 CPP)',
       'Chambre de l’instruction (art. 191 à 221-3 CPP) : composition, révision, évocation, infirmation / annulation, audience de contrôle',
@@ -140,7 +140,7 @@ export const FASCICULE_REPERES_SOMMAIRE: Record<string, FasciculeReperesSommaire
   },
   f13: {
     intro:
-      'Table des matières type fascicule n°13 (SDCP / IREP) : principes généraux, juridictions de jugement, recours, exécution des décisions.',
+      'Table des matières du thème juridictions de jugement (SDCP / IREP) : principes généraux, juridictions de jugement, recours, exécution des décisions.',
     parties: [
       'Principes généraux (art. préliminaire CPP : procès équitable, présomption d’innocence, secret défense, traduction, délai raisonnable, possibilité d’appel, etc.)',
       'Juridictions de droit commun : tribunal de police (art. 521–549 CPP) ; tribunal correctionnel (art. 381–495-25) ; cour d’assises (art. 231–380-15) ; cour criminelle départementale (art. 380-16–380-22)',

@@ -8,6 +8,7 @@ import { RecapBulletCell } from '@/components/recapitulatif/RecapBulletCell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
+import { themeShortLabel } from '@/data/fascicules-list';
 import {
   filterRecapRowsByPriorite,
   filterRecapSections,
@@ -21,7 +22,7 @@ import { cn } from '@/utils/cn';
 
 function themeBadgeFromFascicule(fasc: string): string {
   const m = fasc.match(/^F(\d{1,2})$/);
-  if (m) return `Thème ${m[1]!.padStart(2, '0')}`;
+  if (m) return themeShortLabel(Number(m[1]));
   return fasc;
 }
 
@@ -171,14 +172,14 @@ export function RecapitulatifPageClient({
           {(
             [
               ['all', 'Tous'],
-              ['f01p1', 'Thème 01 — P1'],
-              ['f01p2', 'Thème 01 — P2'],
-              ['f02', 'Thème 02'],
-              ['f03', 'Thème 03'],
-              ['f04', 'Thème 04'],
-              ['f05', 'Thème 05'],
-              ['f06', 'Thème 06'],
-              ['f07', 'Thème 07'],
+              ['f01p1', 'Personnes — partie 1'],
+              ['f01p2', 'Personnes — partie 2'],
+              ['f02', 'Biens'],
+              ['f03', 'Circulation routière'],
+              ['f04', 'Nation, État, paix publique'],
+              ['f05', 'Stupéfiants'],
+              ['f06', 'Mineurs et famille'],
+              ['f07', 'Armes et munitions'],
             ] as const
           ).map(([v, label]) => (
             <button

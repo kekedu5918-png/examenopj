@@ -72,7 +72,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     return fasciculeNums
       .map((n) => {
         const meta = fasciculesList.find((f) => f.numero === n);
-        return { numero: n, titre: meta?.titre ?? `Thème F${String(n).padStart(2, '0')}` };
+        return { numero: n, titre: meta?.titre ?? 'Thème du programme' };
       })
       .filter(Boolean);
   }, [fasciculeNums]);

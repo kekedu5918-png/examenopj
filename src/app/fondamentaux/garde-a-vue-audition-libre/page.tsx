@@ -27,9 +27,9 @@ import {
 } from '@/data/me2-garde-a-vue-audition-libre';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const TITLE = 'Garde à vue et audition libre — synthèse ME2';
+const TITLE = 'Garde à vue et audition libre — synthèse';
 const DESCRIPTION =
-  'Synthèse ME2 : placement, durées par régime, droits avec délais et autorités, mineurs, audition libre et auto-test pour l’oral OPJ.';
+  'Synthèse : placement, durées par régime, droits avec délais et autorités, mineurs, audition libre et auto-test pour l’oral OPJ.';
 
 export const metadata: Metadata = {
   title: `${TITLE} | Fondamentaux | Examen OPJ`,
@@ -120,13 +120,13 @@ export default function Me2SynthesePage() {
         <span className='mx-2' aria-hidden>
           /
         </span>
-        <span>Synthèse ME2</span>
+        <span>Synthèse</span>
       </nav>
 
       <SectionTitle
-        badge='ME2 · Oral et procédure'
+        badge='Oral et procédure'
         title='Garde à vue et audition libre'
-        subtitle='L’essentiel du fascicule ME2 en modules courts : délais, autorités et pièges d’abord, détail repliable ensuite.'
+        subtitle='L’essentiel en modules courts : délais, autorités et pièges d’abord, détail repliable ensuite.'
         titleAs='h1'
       />
       <p className='mt-3 text-xs text-ij-text-subtle'>Source : {ME2_SOURCE}.</p>
@@ -140,7 +140,7 @@ export default function Me2SynthesePage() {
         ))}
       </div>
 
-      <nav aria-label='Sommaire ME2' className='mt-6 flex flex-wrap gap-2'>
+      <nav aria-label='Sommaire de la synthèse' className='mt-6 flex flex-wrap gap-2'>
         {[
           ['#placement', 'Placement'],
           ['#durees', 'Durées'],
@@ -307,7 +307,7 @@ export default function Me2SynthesePage() {
           </div>
           <details className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
             <summary className='min-h-[44px] cursor-pointer text-sm font-semibold text-ij-text-muted'>
-              Ce que le fascicule ME2 ne couvre pas
+              Ce que cette synthèse ne couvre pas
             </summary>
             <ul className='mt-2 list-disc space-y-1 pl-5 text-sm text-ij-text-muted'>
               {ME2_LIMITES_FASCICULE.map((l) => (

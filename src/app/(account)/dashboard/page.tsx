@@ -7,7 +7,7 @@ import { LoginResumeCard } from '@/components/onboarding/LoginResumeCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { fasciculesList } from '@/data/fascicules-list';
+import { fasciculesList, themeShortLabel } from '@/data/fascicules-list';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getModules, getRecentQuizAttempts, getRevisionStats } from '@/features/examenopj/controllers/get-dashboard-data';
 import { getGamificationData } from '@/features/gamification/controllers/get-gamification-data';
@@ -21,7 +21,7 @@ import { DashboardStatsGauges } from './dashboard-stats-gauges';
 
 function formatQuizMode(row: { mode: string; fascicule_num: number | null; domain_key: string | null }): string {
   if ((row.mode === 'fascicule' || row.mode === 'module') && row.fascicule_num != null) {
-    return `Thème ${String(row.fascicule_num).padStart(2, '0')}`;
+    return themeShortLabel(row.fascicule_num);
   }
   if (row.mode === 'domain' && row.domain_key) return row.domain_key;
   if (row.mode === 'global') return 'Global';
@@ -300,7 +300,7 @@ export default async function DashboardPage() {
             <CardHeader>
               <div className='flex items-center justify-between gap-2'>
                 <Badge variant='outline' className='text-[10px] uppercase tracking-wider'>
-                  Thème {String(module.numero).padStart(2, '0')}
+                  {themeShortLabel(module.numero)}
                 </Badge>
                 <span className='text-[10px] font-semibold uppercase tracking-wider text-ds-text-muted'>
                   {module.domaineLabel}

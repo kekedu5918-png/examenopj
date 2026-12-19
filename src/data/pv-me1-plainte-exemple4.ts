@@ -1,5 +1,5 @@
 /**
- * Extrait du support ME1 « La procédure pénale policière » (session type juin 2026, SDCP).
+ * Extrait du support ME1 « La procédure pénale policière » (session type juin 2026,).
  * Modèle : Exemple 4 — plainte avec interprète (pages plainte / exemples).
  * À consolider avec votre support officiel ; ne se substitue pas au PDF diffuseur.
  */
@@ -178,7 +178,7 @@ export const ME1_PARTIES_PROC_VERBAL = [
 ] as const;
 
 export const ME1_SOURCE_LABEL =
-  'Support ME1 — La procédure pénale policière (SDCP / examen type juin 2026). Texte d’appui pédagogique.';
+  'Procédure pénale policière — La procédure pénale policière (SDCP / examen type juin 2026). Texte d’appui pédagogique.';
 
 /** Clé localStorage pour le brouillon d’exercice PV ME1. */
 export const PV_ME1_EXERCISE_STORAGE_KEY = 'examenopj-pv-me1-exercise-v1';

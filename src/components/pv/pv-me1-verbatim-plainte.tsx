@@ -37,7 +37,7 @@ function printTwoColumns(
     toast({ title: 'Impression', description: 'Autorisez les pop-ups ou utilisez l’impression du navigateur (Ctrl+P).', variant: 'destructive' });
     return;
   }
-  w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><title>PV ME1</title><style>
+  w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><title>Procès-verbal</title><style>
     body{margin:0;padding:14px;font:11px ui-monospace,Courier,monospace;background:#fff;color:#000}
     table{border-collapse:collapse;width:100%;table-layout:fixed}
     td{vertical-align:top;border:1px solid #000;padding:12px;box-sizing:border-box}
@@ -87,7 +87,7 @@ export function PVMe1VerbatimPlainte() {
       <p className='text-xs leading-relaxed text-ij-text-muted'>{ME1_SOURCE_LABEL}</p>
 
       <div className='rounded-xl border border-ij-border bg-ij-surface p-4'>
-        <h3 className='text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Structure du PV (rappel ME1)</h3>
+        <h3 className='text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Structure du PV (rappel)</h3>
         <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text'>
           {ME1_PARTIES_PROC_VERBAL.map((p) => (
             <li key={p.titre}>

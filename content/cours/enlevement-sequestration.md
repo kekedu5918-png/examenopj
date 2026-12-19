@@ -103,7 +103,7 @@ Les actes **ordonnés par la loi** ou l’**autorité légitime** ne constituent
 | **224-5** | Victime **mineure de 15 ans**. |
 | **224-5-2** | **Bande organisée** ; second degré si aggravations 224-2 à 224-5 commises en BO. |
 
-**Peine de base (forme simple)** : **20 ans de réclusion** (224-1 al. 1) — tableau SDCP F01.
+**Peine de base (forme simple)** : **20 ans de réclusion** (224-1 al. 1) — tableau officiel des atteintes aux personnes.
 
 ## 29.4 Méthode oral
 

@@ -5,6 +5,7 @@ import { BadgesPanel } from '@/components/gamification/BadgesPanel';
 import { CategoryProgress } from '@/components/gamification/CategoryProgress';
 import { StreakCard } from '@/components/gamification/StreakCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { themeShortLabel } from '@/data/fascicules-list';
 import { getSession } from '@/features/account/controllers/get-session';
 import {
   getFlashcardReviewSummary,
@@ -15,7 +16,7 @@ import { getGamificationData } from '@/features/gamification/controllers/get-gam
 
 function formatQuizMode(row: { mode: string; fascicule_num: number | null; domain_key: string | null }): string {
   if ((row.mode === 'fascicule' || row.mode === 'module') && row.fascicule_num != null) {
-    return `Thème ${String(row.fascicule_num).padStart(2, '0')}`;
+    return themeShortLabel(row.fascicule_num);
   }
   if (row.mode === 'domain' && row.domain_key) {
     return `Domaine : ${row.domain_key}`;

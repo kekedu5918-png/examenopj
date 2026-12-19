@@ -49,8 +49,8 @@ export function Epreuve2Methodology() {
           <GlassCard padding='p-6'>
             <h3 className='text-sm font-bold uppercase tracking-wide text-ij-text-muted'>Les cartouches obligatoires</h3>
             <p className='mt-2 text-sm leading-relaxed text-ij-text'>
-              {/* TODO: liste exhaustive alignée support ME1 — saisines, GAV, interpellations, auditions, etc. */}
-              Liste complète à recaler sur votre support « procès-verbaux » (ME1) : une cartouche par type d’acte, mentions
+              {/* TODO: liste exhaustive alignée support officiel de procédure pénale policière — saisines, GAV, interpellations, auditions, etc. */}
+              Liste complète à recaler sur votre support « procès-verbaux » : une cartouche par type d’acte, mentions
               d’identité OPJ/APJ, références d’articles, chronologie et renvois aux pièces jointes.
             </p>
           </GlassCard>

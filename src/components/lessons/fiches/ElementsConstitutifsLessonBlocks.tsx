@@ -54,7 +54,7 @@ export function ElementsConstitutifsLessonBlocks() {
           icon={Puzzle}
           title='PRQC (méthode épreuve)'
           description='Faits prévus par l’article X et réprimés par Y → qualification = classification à démontrer.'
-          article='Méthode fascicules / épreuve 1'
+          article='Méthode de qualification / épreuve 1'
           color='green'
         />
       </div>

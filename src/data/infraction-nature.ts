@@ -1,6 +1,6 @@
 /**
  * Nature (crime / délit / contravention) par article, extraite des tableaux
- * « QUALIFICATION / CLASSIFICATION » des fascicules SDCP du repo
+ * « QUALIFICATION / CLASSIFICATION » des fascicules du repo
  * (reference/audit/fascicules/F01.txt à F07.txt, ligne SIMPLE de chaque fiche).
  * Aucune nature devinée : un article absent de cette carte et des overrides
  * ci-dessous reste « à vérifier » dans l'interface.
@@ -164,7 +164,7 @@ export const NATURE_BY_ID: Record<string, InfractionNatureValue> = {
   'f01-p2-d-r4': 'delit', // 226-4-1 : 1 an
   'f02-stad-r4': 'delit', // 323-4 : peines des infractions STAD, emprisonnement
   'f02-contrefacon-r0': 'delit', // L.163-3 C.M.F. : 5 ans
-  'f03-circulation-r6': 'delit', // refus de vérifications : « c'est le délit de refus… » (F03)
+  'f03-circulation-r6': 'delit', // refus de vérifications : « c'est le délit de refus… » (infractions à la circulation routière)
   'f04-etat-r7': 'delit', // 432-12 : 5 ans (synthèse du repo)
   'f04-etat-r8': 'delit', // 432-15 : 10 ans (synthèse du repo)
   'f04-etat-r14': 'delit', // 433-17 : 1 an (synthèse du repo)

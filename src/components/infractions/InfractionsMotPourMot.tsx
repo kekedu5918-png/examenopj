@@ -20,7 +20,7 @@ type Props = {
 
 function familyLabel(item: InfractionCatalogItem): string {
   const family = fasciculeToFamily(item.fascicule);
-  return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === family)?.label ?? item.fascicule;
+  return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === family)?.label ?? 'Thème du programme';
 }
 
 function Segments({ title, segments, hidden }: { title: string; segments: string[]; hidden: boolean }) {
