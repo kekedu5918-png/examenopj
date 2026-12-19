@@ -1,3 +1,4 @@
+import { SYNTHESES_THEMES } from '@/data/syntheses-registry';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
 /**
@@ -41,6 +42,12 @@ export const RECHERCHE_SYNTHESES: readonly RechercheFondamental[] = [
       'Placement, durées par régime, droits avec délais et autorités, mineurs, audition libre et auto-test pour l’oral OPJ.',
     tags: ['garde à vue', 'audition libre', 'synthèse'],
   },
+  ...SYNTHESES_THEMES.map((t) => ({
+    slug: t.slug,
+    title: `${t.titre} — synthèse`,
+    description: t.description,
+    tags: ['synthèse', ...t.sections.map((section) => section.titre)],
+  })),
 ];
 
 function cleanLabel(label: string): string {
@@ -72,7 +79,7 @@ export function searchPublicContent(
   query: string,
   infractions: readonly RechercheInfraction[],
   fondamentaux: readonly RechercheFondamental[],
-  limitPerKind = 12,
+  limitPerKind = 12
 ): { fondamentaux: RechercheResultat[]; infractions: RechercheResultat[]; total: number } {
   const q = query.trim();
   if (!q) return { fondamentaux: [], infractions: [], total: 0 };
@@ -90,9 +97,7 @@ export function searchPublicContent(
     .slice(0, limitPerKind);
 
   const infr: RechercheResultat[] = infractions
-    .filter((i) =>
-      matchesRecherche(`${i.infraction} ${i.legal} ${i.groupTitle} ${i.materiel} ${i.moral}`, q),
-    )
+    .filter((i) => matchesRecherche(`${i.infraction} ${i.legal} ${i.groupTitle} ${i.materiel} ${i.moral}`, q))
     .map((i) => ({
       kind: 'infractions' as const,
       title: cleanLabel(i.infraction),

@@ -14,7 +14,6 @@ const ORPHAN_SLUGS = new Set([
   'crimes-personnes',
   'fouille-vehicule',
   'instruction-mandats',
-  'libertes-publiques',
   'loi-penale-responsabilite',
   'saisies-scelles',
 ]);

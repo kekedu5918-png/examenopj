@@ -9,6 +9,7 @@
  */
 import { ENQUETES } from '@/data/enquetes-data';
 import { quizQuestions } from '@/data/quiz-questions';
+import { SYNTHESES_THEMES } from '@/data/syntheses-registry';
 import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
@@ -63,14 +64,29 @@ const STATIC_FICHES: Array<{ title: string; excerpt: string; href: string; tag: 
     href: '/fondamentaux/garde-a-vue-audition-libre',
     tag: 'Garde à vue',
     haystack:
-      'garde a vue audition libre me2 placement prolongation avocat mineur retenue droits delais oral 62-2 63-1 61-1',
+      'garde a vue audition libre placement prolongation avocat mineur retenue droits delais oral 62-2 63-1 61-1',
   },
+  ...SYNTHESES_THEMES.map((t) => ({
+    title: `${t.titre} — synthèse`,
+    excerpt: t.description,
+    href: `/fondamentaux/${t.slug}`,
+    tag: 'Synthèse',
+    haystack: [
+      t.titre,
+      t.description,
+      ...t.sections.flatMap((section) => [section.titre, section.essentiel, ...section.points]),
+    ].join(' '),
+  })),
 ];
 
 function searchStaticFiches(qNorm: string): LocalSearchHit[] {
-  return STATIC_FICHES.filter((f) => normalize(`${f.title} ${f.haystack}`).includes(qNorm)).map(
-    (f) => ({ type: 'fiche' as const, title: f.title, excerpt: f.excerpt, href: f.href, tag: f.tag }),
-  );
+  return STATIC_FICHES.filter((f) => normalize(`${f.title} ${f.haystack}`).includes(qNorm)).map((f) => ({
+    type: 'fiche' as const,
+    title: f.title,
+    excerpt: f.excerpt,
+    href: f.href,
+    tag: f.tag,
+  }));
 }
 
 async function searchMarkdownFiches(qNorm: string): Promise<LocalSearchHit[]> {
@@ -155,7 +171,7 @@ export async function searchLocalContent(query: string): Promise<LocalSearchResu
     Promise.resolve(searchEnquetes(qNorm)),
   ]);
 
-  const truncate = <T,>(arr: T[]) => arr.slice(0, 20);
+  const truncate = <T>(arr: T[]) => arr.slice(0, 20);
   const out = {
     fiches: truncate([...searchStaticFiches(qNorm), ...fiches]),
     quizzes: truncate(quizzes),

@@ -25,6 +25,7 @@ import {
   modeleMe2GavMineur16a18,
   modeleMe2RetenueMineur10a13,
 } from '@/data/modeles-pv/me2-gav-mineurs';
+import { MODELES_ME2_SUITE } from '@/data/modeles-pv/me2-suite-index';
 import { modelePerquisitionFlagrance } from '@/data/modeles-pv/perquisition-flagrance';
 import { modelePlainteContreX } from '@/data/modeles-pv/plainte-contre-x';
 import { modelePlainteHorsLocaux } from '@/data/modeles-pv/plainte-hors-locaux';
@@ -59,6 +60,8 @@ export const MODELES_PV: ModelePV[] = [
   modeleMe2NotifDroitsAuditionLibreMajeur,
   modeleMe2AuditionLibre,
   modeleMe2NotifDroitsFaitsDistincts,
+  // Suite aide procédurale : 15 modèles paramétrés couvrant les 30 situations restantes (48/48).
+  ...MODELES_ME2_SUITE,
   modelePerquisitionFlagrance,
   modeleRapportSynthese,
 ];
