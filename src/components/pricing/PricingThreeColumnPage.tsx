@@ -72,8 +72,8 @@ export function PricingThreeColumnPage({
   const [billing, setBilling] = useState<'monthly' | 'session'>('session');
   const groupId = useId();
 
-  const monthlyLabel = formatEurFromUnitAmount(monthlyPrice?.unit_amount) ?? '9,90 €';
-  const examLabel = formatEurFromUnitAmount(examPrice?.unit_amount) ?? '49 €';
+  const monthlyLabel = formatEurFromUnitAmount(monthlyPrice?.unit_amount) ?? '4,99 €';
+  const examLabel = formatEurFromUnitAmount(examPrice?.unit_amount) ?? '30 €';
 
   async function checkout(price: Price | null) {
     setError(null);
@@ -163,7 +163,7 @@ export function PricingThreeColumnPage({
               : 'text-ij-text-muted hover:text-ij-text',
           )}
         >
-          Pass annuel · 49 €, 12 mois d’accès
+          Pass annuel · 30 €, 12 mois d’accès
         </button>
       </div>
 
@@ -268,7 +268,7 @@ export function PricingThreeColumnPage({
 const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: "Quelle est la différence entre l'abonnement mensuel et le pass annuel ?",
-    a: "Le mensuel à 9,90 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass annuel à 49 € est un paiement unique qui débloque tout le contenu pendant 12 mois à partir de l'achat, ce qui couvre les examens du 8 janvier et de juin 2027. Si vous prévoyez de réviser plus de 5 mois, le pass est plus économique.",
+    a: "Le mensuel à 4,99 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass annuel à 30 € est un paiement unique qui débloque tout le contenu pendant 12 mois à partir de l'achat, ce qui couvre les examens du 8 janvier et de juin 2027. Si vous prévoyez de réviser plus de 6 mois, le pass est plus économique.",
   },
   {
     q: 'Le contenu est-il à jour des dernières lois ?',
