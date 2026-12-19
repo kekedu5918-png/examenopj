@@ -4,17 +4,17 @@ import { BRAVO_RAPPORT_SECTIONS } from '@/data/enquetes/bravo-rapport-transcript
 import { BRAVO_SUJET_PARAGRAPHES } from '@/data/enquetes/bravo-sujet-transcription';
 import type { EnqueteDocRender } from '@/data/enquetes-types';
 
-const R = '/enquetes/raster';
+const R = '/api/premium/docs/enquetes/raster';
 
 export const BRAVO_DOC: Record<string, EnqueteDocRender> = {
   'bravo-sujet': {
-    pdfUrl: '/enquetes/bravo-sujet.pdf',
+    pdfUrl: '/api/premium/docs/enquetes/bravo-sujet.pdf',
     pageUrls: [`${R}/bravo-sujet-p1.png`, `${R}/bravo-sujet-p2.png`, `${R}/bravo-sujet-p3.png`],
     hideFacSimile: true,
     sujetParagraphes: BRAVO_SUJET_PARAGRAPHES,
   },
   'bravo-articulation': {
-    pdfUrl: '/enquetes/bravo-articulation.pdf',
+    pdfUrl: '/api/premium/docs/enquetes/bravo-articulation.pdf',
     pageUrls: [
       `${R}/bravo-articulation-p1.png`,
       `${R}/bravo-articulation-p2.png`,
@@ -28,13 +28,13 @@ export const BRAVO_DOC: Record<string, EnqueteDocRender> = {
     cartouches: BRAVO_ARTICULATION_CARTOUCHES,
   },
   'bravo-articulation-suite': {
-    pdfUrl: '/enquetes/bravo-articulation-suite.pdf',
+    pdfUrl: '/api/premium/docs/enquetes/bravo-articulation-suite.pdf',
     pageUrls: [`${R}/bravo-articulation-suite-p1.png`, `${R}/bravo-articulation-suite-p2.png`],
     hideFacSimile: true,
     cartouches: BRAVO_ARTICULATION_SUITE_CARTOUCHES,
   },
   'bravo-rapport': {
-    pdfUrl: '/enquetes/bravo-rapport.pdf',
+    pdfUrl: '/api/premium/docs/enquetes/bravo-rapport.pdf',
     pageUrls: [
       `${R}/bravo-rapport-p1.png`,
       `${R}/bravo-rapport-p2.png`,

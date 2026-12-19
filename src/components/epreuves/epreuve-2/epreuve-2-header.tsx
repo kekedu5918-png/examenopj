@@ -1,9 +1,7 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ClipboardList, FileStack, FileText, Timer } from 'lucide-react';
 
+import { MotionDiv, MotionH1, MotionHeader, MotionNav, MotionP, MotionSpan } from '@/components/epreuves/epreuve-interactive';
 import { EpreuveTabs } from '@/components/epreuves/EpreuveTabs';
 import { LANDING_EASE } from '@/components/home/motion';
 
@@ -24,13 +22,13 @@ const item = {
 
 export function Epreuve2Header() {
   return (
-    <motion.header
+    <MotionHeader
       className='mx-auto max-w-5xl px-6 py-16'
       variants={container}
       initial='hidden'
       animate='visible'
     >
-      <motion.nav variants={item} className='mb-8 text-sm text-ij-text-muted' aria-label="Fil d'Ariane">
+      <MotionNav variants={item} className='mb-8 text-sm text-ij-text-muted' aria-label="Fil d'Ariane">
         <Link href='/' className='transition-colors hover:text-ij-text'>
           Accueil
         </Link>
@@ -46,28 +44,28 @@ export function Epreuve2Header() {
         <span className='text-ij-text-muted' aria-current='page'>
           Épreuve 2
         </span>
-      </motion.nav>
+      </MotionNav>
 
-      <motion.span
+      <MotionSpan
         variants={item}
         className='mb-4 inline-block rounded-full border border-ij-warning/30 bg-ij-warning/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-ij-warning'
       >
         La plus technique · La plus décisive
-      </motion.span>
+      </MotionSpan>
 
-      <motion.h1 variants={item} className='font-display text-4xl font-bold text-ij-text md:text-5xl'>
+      <MotionH1 variants={item} className='font-display text-4xl font-bold text-ij-text md:text-5xl'>
         Épreuve 2 — Procédure pénale (4 heures)
-      </motion.h1>
+      </MotionH1>
 
-      <motion.p variants={item} className='mt-3 text-xl text-ij-text-muted'>
+      <MotionP variants={item} className='mt-3 text-xl text-ij-text-muted'>
         Rédaction de PV · Articulation de procédure · Rapport de synthèse
-      </motion.p>
+      </MotionP>
 
-      <motion.div variants={item} className='mt-8'>
+      <MotionDiv variants={item} className='mt-8'>
         <EpreuveTabs active='2' />
-      </motion.div>
+      </MotionDiv>
 
-      <motion.div variants={item} className='mt-6 flex flex-wrap gap-3'>
+      <MotionDiv variants={item} className='mt-6 flex flex-wrap gap-3'>
         <Link
           href='/enquetes'
           className='inline-flex items-center gap-2 rounded-xl border border-ij-accent/35 bg-ij-accent/10 px-4 py-2.5 text-sm font-semibold text-ij-accent transition hover:border-ij-accent/50 hover:bg-ij-accent/15'
@@ -80,9 +78,9 @@ export function Epreuve2Header() {
         >
           Modèles de PV complets →
         </Link>
-      </motion.div>
+      </MotionDiv>
 
-      <motion.div variants={item} className='mt-8 flex flex-wrap gap-3'>
+      <MotionDiv variants={item} className='mt-8 flex flex-wrap gap-3'>
         <span className='inline-flex items-center gap-2 rounded-lg border border-ij-accent/30 bg-ij-accent-soft px-3 py-2 text-sm font-medium text-ij-accent'>
           <Timer className='h-4 w-4 shrink-0 text-ij-accent/80' strokeWidth={1.75} aria-hidden />
           4 heures
@@ -99,7 +97,7 @@ export function Epreuve2Header() {
           <FileStack className='h-4 w-4 shrink-0 text-ij-text-muted' strokeWidth={1.75} aria-hidden />
           Rapport de synthèse
         </span>
-      </motion.div>
-    </motion.header>
+      </MotionDiv>
+    </MotionHeader>
   );
 }

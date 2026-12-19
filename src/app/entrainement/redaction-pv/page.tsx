@@ -7,7 +7,6 @@ import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { RedactionPVAtelierClient } from '@/components/redaction-pv/RedactionPVAtelierClient';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { SUJETS_REDACTION_PV } from '@/data/sujets-redaction-pv';
 import { hasPremiumAccess } from '@/features/account/controllers/has-premium-access';
 import { cn } from '@/utils/cn';
 
@@ -23,14 +22,10 @@ type Props = { searchParams: { sujet?: string; modele?: string } };
 export default async function RedactionPVPage({ searchParams }: Props) {
   const ok = await hasPremiumAccess();
 
-  const fromQuery = searchParams.sujet?.trim() ?? '';
-  const modeleSlug = searchParams.modele?.trim() ?? '';
-  const bySujet = SUJETS_REDACTION_PV.some((s) => s.id === fromQuery) ? fromQuery : undefined;
-  const byModele =
-    !bySujet && modeleSlug
-      ? SUJETS_REDACTION_PV.find((s) => s.modeleReference === modeleSlug)?.id
-      : undefined;
-  const initialSujetId = bySujet ?? byModele;
+  // Aucune donnée Premium dans le rendu serveur : les paramètres bruts sont
+  // résolus côté client après le fetch protégé de l'atelier.
+  const initialSujetId = searchParams.sujet?.trim() || undefined;
+  const initialModeleSlug = searchParams.modele?.trim() || undefined;
 
   return (
     <InteriorPageShell maxWidth='7xl' glow={SHELL_GLOW.redactionPv} pad='default'>
@@ -63,7 +58,11 @@ export default async function RedactionPVPage({ searchParams }: Props) {
         <Suspense
           fallback={<div className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface' />}
         >
-          <RedactionPVAtelierClient key={initialSujetId ?? 'default'} initialSujetId={initialSujetId} />
+          <RedactionPVAtelierClient
+            key={`${initialSujetId ?? ''}:${initialModeleSlug ?? ''}`}
+            initialSujetId={initialSujetId}
+            initialModeleSlug={initialModeleSlug}
+          />
         </Suspense>
       )}
     </InteriorPageShell>

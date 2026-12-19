@@ -1,9 +1,15 @@
+// Composant serveur uniquement : il importe `@/data/modeles-pv` (contenu
+// Premium). `server-only` fait échouer le build s'il est un jour importé
+// depuis un composant client, ce qui embarquerait les modèles dans le
+// bundle public. Seuls les titres sont rendus ici.
 import Link from 'next/link';
 import { Lock } from 'lucide-react';
 
 import { getModelesByFasciculeCode } from '@/data/modeles-pv';
 import { PV_CATEGORIE_META } from '@/lib/pv-categories';
 import { cn } from '@/utils/cn';
+
+import 'server-only';
 
 type Props = {
   fasciculeNumero: number;

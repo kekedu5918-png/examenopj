@@ -18,7 +18,7 @@ const withPWA = require('next-pwa')({
       },
     },
     {
-      urlPattern: /^https?:\/\/[^/]+\/api\/(?!correction-pv|correction-rapport).*$/,
+      urlPattern: /^https?:\/\/[^/]+\/api\/(?!correction-pv|correction-rapport|premium).*$/,
       handler: 'NetworkFirst',
       options: {
         cacheName: 'api-cache',
@@ -41,6 +41,11 @@ const nextConfig = {
   },
   experimental: {
     esmExternals: 'loose',
+    // Documents Premium servis par /api/premium/docs après vérification du droit :
+    // les embarquer dans la fonction, jamais dans public/.
+    outputFileTracingIncludes: {
+      '/api/premium/docs/[...path]': ['./private-docs/**/*'],
+    },
   },
   async headers() {
     const cspReportOnly = [

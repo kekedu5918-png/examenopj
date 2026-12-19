@@ -1,11 +1,9 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 
 import { ArticulationTableExample } from '@/components/epreuves/epreuve-2/articulation-table-example';
 import { PVCartouchesSection, type PVTabValue } from '@/components/epreuves/epreuve-2/pv-cartouches-section';
 import { RapportSyntheseSchema } from '@/components/epreuves/epreuve-2/rapport-synthese-blocks';
+import { MotionSection } from '@/components/epreuves/epreuve-interactive';
 import { LANDING_EASE } from '@/components/home/motion';
 import { GlassCard } from '@/components/ui/GlassCard';
 import type { SectionAccordionItem } from '@/components/ui/section-accordion';
@@ -242,7 +240,7 @@ export function Epreuve2Sections() {
 
       <SectionAccordion allowMultiple items={items} />
 
-      <motion.section id='navigation' className='scroll-mt-28 space-y-6' {...sectionMotion}>
+      <MotionSection id='navigation' className='scroll-mt-28 space-y-6' {...sectionMotion}>
         <div>
           <p className='text-xs font-semibold uppercase tracking-wide text-ij-accent'>Suite</p>
           <h2 className='font-sans text-2xl font-bold text-ij-text'>Continuer la préparation</h2>
@@ -268,7 +266,7 @@ export function Epreuve2Sections() {
             <p className='mt-2 text-sm text-ij-text-muted group-hover:text-ij-text-muted'>Compte rendu téléphonique</p>
           </Link>
         </div>
-      </motion.section>
+      </MotionSection>
     </div>
   );
 }

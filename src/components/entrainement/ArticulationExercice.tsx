@@ -7,6 +7,7 @@ import type { CartoucheData } from '@/components/entrainement/articulation-types
 import { ArticulationRecap } from '@/components/entrainement/ArticulationRecap';
 import { CartoucheEditable } from '@/components/entrainement/CartoucheEditable';
 import { CartoucheValidee } from '@/components/entrainement/CartoucheValidee';
+import type { ArticulationReferenceModel } from '@/data/articulation-reference-models';
 
 const STORAGE_KEY = 'examenopj:articulation-brouillon';
 
@@ -54,9 +55,10 @@ export type ArticulationExerciceProps = {
   referenceEnqueteId?: string;
   /** Prérempli quand on arrive depuis une fiche enquête (?ref=). */
   suggestedTitre?: string;
+  referenceModel?: ArticulationReferenceModel | null;
 };
 
-export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: ArticulationExerciceProps) {
+export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, referenceModel }: ArticulationExerciceProps) {
   const [cartouches, setCartouches] = useState<CartoucheData[]>(initialCartouches);
   const [numeroProcedure, setNumeroProcedure] = useState('');
   const [titreArticulation, setTitreArticulation] = useState('');
@@ -220,6 +222,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre }: Art
           cartouches={cartouches}
           onRecommencer={handleRecommencer}
           referenceEnqueteId={referenceEnqueteId}
+          referenceModel={referenceModel}
         />
       </div>
     );

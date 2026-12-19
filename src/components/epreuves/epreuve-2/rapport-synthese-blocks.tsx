@@ -1,5 +1,3 @@
-'use client';
-
 function Block({
   borderClass,
   title,
