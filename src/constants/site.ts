@@ -43,6 +43,19 @@ export const EXAM_YEAR = 2027;
 export const EXAM_LABEL = 'Session 2027';
 export const EXAM_DATE_NOTICE = 'Examen 2027 — date officielle à paraître';
 export const EXAM_OFFICIAL_DATE: Date | null = null;
+
+/**
+ * Échéance du Pass session tant que la date officielle n'est pas publiée :
+ * fin de l'année de session, pour ne jamais couper un acheteur avant l'examen.
+ * Quand `EXAM_OFFICIAL_DATE` sera renseignée, l'accès ira jusqu'à 30 jours
+ * après l'examen (oraux et résultats compris), sans autre changement de code.
+ */
+export const PREMIUM_PASS_FALLBACK_ACCESS_UNTIL = new Date('2027-12-31T23:59:59+01:00');
+
+export function getPremiumPassAccessUntil(): Date {
+  if (!EXAM_OFFICIAL_DATE) return PREMIUM_PASS_FALLBACK_ACCESS_UNTIL;
+  return new Date(EXAM_OFFICIAL_DATE.getTime() + 30 * 24 * 60 * 60 * 1000);
+}
 /** Alias historique : null tant que la date officielle 2027 n'est pas publiée. */
 export const WRITTEN_EXAM_DATE: Date | null = EXAM_OFFICIAL_DATE;
 export const ORAL_FIRST_SLOT_DATE: Date | null = null;

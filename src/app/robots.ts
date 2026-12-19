@@ -16,6 +16,8 @@ export default function robots(): MetadataRoute.Robots {
           '/manage-subscription',
           '/login',
           '/inscription',
+          '/mot-de-passe-oublie',
+          '/reinitialiser-mot-de-passe',
           '/auth/callback',
           '/callback',
         ],

@@ -68,7 +68,12 @@ export function LoginForm({ nextPath }: LoginFormProps) {
         autoComplete='current-password'
         disabled={pending}
       />
-      <Button type='submit' className='w-full bg-ij-accent hover:bg-ij-accent' disabled={pending}>
+      <p className='text-right text-sm'>
+        <Link href='/mot-de-passe-oublie' className='text-ij-warning underline underline-offset-2'>
+          Mot de passe oublié ?
+        </Link>
+      </p>
+      <Button type='submit' className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent' disabled={pending}>
         {pending ? 'Connexion…' : 'Se connecter'}
       </Button>
     </form>

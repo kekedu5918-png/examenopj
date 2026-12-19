@@ -4,6 +4,7 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
 import { isUserInSignupTrialPeriod } from '@/features/access/trial-window';
+import { getPremiumPassForUser } from '@/features/account/controllers/get-premium-pass';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { Database } from '@/libs/supabase/types';
 import { safeInternalPath } from '@/utils/safe-internal-path';
@@ -42,8 +43,10 @@ export async function GET(request: NextRequest) {
     .eq('user_id', user.id)
     .maybeSingle();
 
+  const premiumPass = await getPremiumPassForUser(user.id);
   const inSignupTrial = isUserInSignupTrialPeriod(user.created_at);
-  if (!userSubscription && !inSignupTrial) {
+  const isPasswordRecovery = nextPath === '/reinitialiser-mot-de-passe';
+  if (!isPasswordRecovery && !userSubscription && !premiumPass && !inSignupTrial) {
     return NextResponse.redirect(new URL('/pricing', siteUrl));
   }
 
@@ -64,7 +67,7 @@ export async function GET(request: NextRequest) {
   const isNewUser = !onboarding;
   const onboardingPending = isNewUser || onboarding?.completed === false;
 
-  if (onboardingPending && nextPath === '/account') {
+  if (!isPasswordRecovery && onboardingPending && nextPath === '/account') {
     return NextResponse.redirect(new URL('/onboarding', siteUrl));
   }
 
