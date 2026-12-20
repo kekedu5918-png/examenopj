@@ -3,7 +3,7 @@
  * sans imposer les codes internes en premier.
  */
 
-import type { InfractionCatalogItem, RecapFasciculeId } from '@/data/recapitulatif-data';
+import type { InfractionFamilyId, PublicInfractionItem } from '@/data/infractions-public';
 
 export type InfractionFamily =
   | 'all'
@@ -26,22 +26,12 @@ export const INFRACTION_FAMILY_OPTIONS: { id: InfractionFamily; label: string; h
   { id: 'armes', label: 'Armes & munitions', hint: 'Détention, port, infractions associées' },
 ];
 
-const FASC_TO_FAMILY: Record<RecapFasciculeId, Exclude<InfractionFamily, 'all'>> = {
-  F01: 'personnes',
-  F02: 'biens',
-  F03: 'circulation',
-  F04: 'ordre-public',
-  F05: 'stupefiants',
-  F06: 'mineurs-famille',
-  F07: 'armes',
-};
 
-export function fasciculeToFamily(fasc: RecapFasciculeId): Exclude<InfractionFamily, 'all'> {
-  return FASC_TO_FAMILY[fasc];
-}
-
-export function matchesInfractionFamily(item: InfractionCatalogItem, family: InfractionFamily): boolean {
+export function matchesInfractionFamily(
+  item: Pick<PublicInfractionItem, 'family' | 'alsoFamilies'>,
+  family: InfractionFamily,
+): boolean {
   if (family === 'all') return true;
-  if (fasciculeToFamily(item.fascicule) === family) return true;
-  return (item.alsoInFascicules ?? []).some((f) => fasciculeToFamily(f) === family);
+  if (item.family === family) return true;
+  return (item.alsoFamilies ?? []).some((f: InfractionFamilyId) => f === family);
 }

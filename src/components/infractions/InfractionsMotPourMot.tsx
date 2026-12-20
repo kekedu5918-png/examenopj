@@ -4,22 +4,23 @@ import { useMemo, useState } from 'react';
 import { Check, ChevronRight, Eye, EyeOff, List, RotateCcw } from 'lucide-react';
 
 import { PriorityDots } from '@/components/infractions/InfractionsTable';
-import { fasciculeToFamily, INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
-import { getInfractionsCatalog, type InfractionCatalogItem } from '@/data/recapitulatif-data';
+import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
+import type { PublicInfractionItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 import { stripMdBold } from '@/utils/infraction-display-derive';
 import { shortLegalRef } from '@/utils/infractions-table';
 import { getMotPourMot, motPourMotCoverage } from '@/utils/mot-pour-mot';
 
 type Props = {
-  rows: InfractionCatalogItem[];
+  rows: PublicInfractionItem[];
+  coverageRows: PublicInfractionItem[];
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
   toggleMaitrise: (id: string) => void;
 };
 
-function familyLabel(item: InfractionCatalogItem): string {
-  const family = fasciculeToFamily(item.fascicule);
+function familyLabel(item: PublicInfractionItem): string {
+  const family = item.family;
   return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === family)?.label ?? 'Thème du programme';
 }
 
@@ -55,7 +56,7 @@ function Segments({ title, segments, hidden }: { title: string; segments: string
  * Téléphone d'abord : cartes pleine largeur, aucun défilement horizontal,
  * masquer/révéler au pouce pour s'auto-tester.
  */
-export function InfractionsMotPourMot({ rows, maitriseReady, hasMaitrise, toggleMaitrise }: Props) {
+export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMaitrise, toggleMaitrise }: Props) {
   const PACK = 10;
   const [hideAll, setHideAll] = useState(true);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
@@ -64,10 +65,8 @@ export function InfractionsMotPourMot({ rows, maitriseReady, hasMaitrise, toggle
   const [fullList, setFullList] = useState(false);
   const visibleRows = fullList ? rows : rows.slice(0, packCount * PACK);
 
-  // Source mot pour mot : les tableaux de synthèse bruts (format des PDF),
-  // plus riches que les éléments enrichis par l'audit fascicule.
-  const rawById = useMemo(() => new Map(getInfractionsCatalog().map((i) => [i.id, i])), []);
-  const coverage = useMemo(() => motPourMotCoverage([...rawById.values()]), [rawById]);
+  // Segments mot pour mot extraits côté serveur des tableaux de synthèse.
+  const coverage = useMemo(() => motPourMotCoverage(coverageRows), [coverageRows]);
   const masteredHere = rows.filter((r) => hasMaitrise(r.id)).length;
 
   const toggleReveal = (id: string) => {
@@ -121,8 +120,7 @@ export function InfractionsMotPourMot({ rows, maitriseReady, hasMaitrise, toggle
 
       <div className='space-y-3'>
         {visibleRows.map((item) => {
-          const raw = rawById.get(item.id) ?? item;
-          const m = getMotPourMot(raw);
+          const m = getMotPourMot(item);
           const mastered = hasMaitrise(item.id);
           const hidden = hideAll && !revealed.has(item.id);
           return (

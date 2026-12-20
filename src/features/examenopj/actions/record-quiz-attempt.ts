@@ -13,8 +13,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 type QuizAttemptInsert = Database['public']['Tables']['quiz_attempts']['Insert'];
 
 export type RecordQuizAttemptInput = {
-  mode: 'global' | 'fascicule' | 'module' | 'domain';
-  fasciculeNum?: number | null;
+  mode: 'global' | 'module' | 'domain';
+  themeNum?: number | null;
   domainKey?: string | null;
   score: number;
   total: number;
@@ -37,7 +37,7 @@ export async function recordQuizAttempt(input: RecordQuizAttemptInput): Promise<
   const row: QuizAttemptInsert = {
     user_id: user.id,
     mode: dbMode,
-    fascicule_num: input.fasciculeNum ?? null,
+    fascicule_num: input.themeNum ?? null,
     domain_key: input.domainKey ?? null,
     score: input.score,
     total: input.total,

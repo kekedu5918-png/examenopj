@@ -3,11 +3,11 @@
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { InfractionDetailContent } from '@/components/infractions/InfractionDetailContent';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { type InfractionCatalogItem } from '@/data/recapitulatif-data';
+import type { PublicInfractionItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 
 type Props = {
-  item: InfractionCatalogItem | null;
+  item: PublicInfractionItem | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };

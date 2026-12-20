@@ -7,8 +7,8 @@ import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { useToast } from '@/components/ui/use-toast';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { fasciculesList } from '@/data/fascicules-list';
 import { quizQuestions } from '@/data/quiz-questions';
+import { publicThemes } from '@/data/themes-public';
 import { type QuizQuestion } from '@/data/types';
 import { addDailyQuizQuestionCount, getDailyQuizQuestionCount } from '@/features/access/daily-quota-client';
 import type { ContentAccessSnapshot } from '@/features/access/get-content-access';
@@ -51,7 +51,7 @@ function writeMistakeQueue(ids: string[]) {
 
 type LaunchConfig = {
   mode: QuizMode;
-  fascicule?: number;
+  theme?: number;
   domain?: QuizQuestion['domaine'];
   limit: 10 | 20 | 30 | 'all';
   answerMode: QuizAnswerMode;
@@ -72,23 +72,23 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     maxFlashcardsPerDay: null,
   };
 
-  const fasciculeNums = useMemo(
-    () => [...new Set(quizQuestions.map((q) => q.fascicule))].sort((a, b) => a - b),
+  const themeNums = useMemo(
+    () => [...new Set(quizQuestions.map((q) => q.theme))].sort((a, b) => a - b),
     []
   );
 
-  const fasciculeOptions = useMemo(() => {
-    return fasciculeNums
+  const themeOptions = useMemo(() => {
+    return themeNums
       .map((n) => {
-        const meta = fasciculesList.find((f) => f.numero === n);
+        const meta = publicThemes.find((f) => f.numero === n);
         return { numero: n, titre: meta?.titre ?? 'Thème du programme' };
       })
       .filter(Boolean);
-  }, [fasciculeNums]);
+  }, [themeNums]);
 
   const [phase, setPhase] = useState<Phase>('setup');
   const [mode, setMode] = useState<QuizMode>('global');
-  const [fascicule, setFascicule] = useState<number>(fasciculeNums[0] ?? 3);
+  const [theme, setTheme] = useState<number>(themeNums[0] ?? 3);
   const [domain, setDomain] = useState<QuizQuestion['domaine']>('DPS');
   const [limit, setLimit] = useState<10 | 20 | 30 | 'all'>(10);
   const [answerMode, setAnswerMode] = useState<QuizAnswerMode>('mcq');
@@ -127,11 +127,11 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     () =>
       getQuizStorageKey(
         mode,
-        isThemeQuizMode(mode) ? fascicule : undefined,
+        isThemeQuizMode(mode) ? theme : undefined,
         mode === 'domain' ? domain : undefined,
         answerMode
       ),
-    [mode, fascicule, domain, answerMode]
+    [mode, theme, domain, answerMode]
   );
 
   const [localBest, setLocalBest] = useState<number | null>(null);
@@ -148,7 +148,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     }
   }, []);
 
-  /** Liens profonds : `/quiz?f=f03`, `/quiz?mode=module&f=3` (ou `mode=fascicule`), domain, global… */
+  /** Liens profonds : `/quiz?f=f03`, `/quiz?mode=module&f=3` (ou `mode=theme`), domain, global… */
   useEffect(() => {
     const modeParam = searchParams.get('mode');
     const domainParam = searchParams.get('domain');
@@ -157,9 +157,9 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     const resolveThemeNum = (raw: string | null): number | null => {
       if (!raw) return null;
       const n = Number.parseInt(raw, 10);
-      if (!Number.isNaN(n) && fasciculeNums.includes(n)) return n;
-      const meta = fasciculesList.find((f) => f.id === raw);
-      if (meta && fasciculeNums.includes(meta.numero)) return meta.numero;
+      if (!Number.isNaN(n) && themeNums.includes(n)) return n;
+      const legacy = raw.match(/^f(\d{1,2})$/i); const meta = legacy ? publicThemes.find((f) => f.numero === Number(legacy[1])) : undefined;
+      if (meta && themeNums.includes(meta.numero)) return meta.numero;
       return null;
     };
 
@@ -170,15 +170,15 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
 
     const resolvedF = resolveThemeNum(fParam);
 
-    if ((modeParam === 'fascicule' || modeParam === 'module') && resolvedF != null) {
+    if ((modeParam === 'theme' || modeParam === 'module') && resolvedF != null) {
       setMode('module');
-      setFascicule(resolvedF);
+      setTheme(resolvedF);
       return;
     }
 
     if (!modeParam && resolvedF != null) {
       setMode('module');
-      setFascicule(resolvedF);
+      setTheme(resolvedF);
       return;
     }
 
@@ -195,13 +195,13 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
         setDomain(d);
       }
     }
-  }, [searchParams, fasciculeNums]);
+  }, [searchParams, themeNums]);
 
   function buildPool(cfg: LaunchConfig, dailyCap?: number | null): QuizQuestion[] {
     let pool = filterQuestions(
       quizQuestions,
       cfg.mode,
-      isThemeQuizMode(cfg.mode) ? cfg.fascicule : undefined,
+      isThemeQuizMode(cfg.mode) ? cfg.theme : undefined,
       cfg.mode === 'domain' ? cfg.domain : undefined
     );
     pool = fisherYates(pool).map(shuffleQuizQuestionOptions);
@@ -218,19 +218,19 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
         mode,
         limit,
         answerMode,
-        ...(isThemeQuizMode(mode) ? { fascicule } : {}),
+        ...(isThemeQuizMode(mode) ? { theme } : {}),
         ...(mode === 'domain' ? { domain } : {}),
       },
       quizRemainingToday
     );
-  }, [mode, fascicule, domain, limit, answerMode, quizRemainingToday]);
+  }, [mode, theme, domain, limit, answerMode, quizRemainingToday]);
 
   function handleLaunch() {
     const cfg: LaunchConfig = {
       mode,
       limit,
       answerMode,
-      ...(isThemeQuizMode(mode) ? { fascicule } : {}),
+      ...(isThemeQuizMode(mode) ? { theme } : {}),
       ...(mode === 'domain' ? { domain } : {}),
     };
     const cap =
@@ -250,7 +250,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     const key = launchConfig
       ? getQuizStorageKey(
           launchConfig.mode,
-          isThemeQuizMode(launchConfig.mode) ? launchConfig.fascicule : undefined,
+          isThemeQuizMode(launchConfig.mode) ? launchConfig.theme : undefined,
           launchConfig.mode === 'domain' ? launchConfig.domain : undefined,
           launchConfig.answerMode
         )
@@ -278,9 +278,9 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     setSessionResult(result);
     setPhase('result');
 
-    if (launchConfig && isThemeQuizMode(launchConfig.mode) && launchConfig.fascicule != null) {
-      const meta = fasciculesList.find((f) => f.numero === launchConfig.fascicule);
-      if (meta) recordModuleQuizBestPercent(meta.id, pct);
+    if (launchConfig && isThemeQuizMode(launchConfig.mode) && launchConfig.theme != null) {
+      const meta = publicThemes.find((f) => f.numero === launchConfig.theme);
+      if (meta) recordModuleQuizBestPercent(`f${String(meta.numero).padStart(2, '0')}`, pct);
     }
 
     if (access.maxQuizQuestionsPerDay != null) {
@@ -290,7 +290,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     if (launchConfig) {
       void recordQuizAttempt({
         mode: launchConfig.mode,
-        fasciculeNum: isThemeQuizMode(launchConfig.mode) ? (launchConfig.fascicule ?? null) : null,
+        themeNum: isThemeQuizMode(launchConfig.mode) ? (launchConfig.theme ?? null) : null,
         domainKey: launchConfig.mode === 'domain' ? (launchConfig.domain ?? null) : null,
         score: correct,
         total,
@@ -306,9 +306,9 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       pct === 100 &&
       launchConfig &&
       isThemeQuizMode(launchConfig.mode) &&
-      launchConfig.fascicule != null
+      launchConfig.theme != null
     ) {
-      const themeBadgeIsNew = recordThemePerfectScore(launchConfig.fascicule);
+      const themeBadgeIsNew = recordThemePerfectScore(launchConfig.theme);
       if (themeBadgeIsNew && !earnedNow.includes('theme-100')) earnedNow.push('theme-100');
     }
 
@@ -437,11 +437,11 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
         localBest={localBest}
         mode={mode}
         setMode={setMode}
-        fascicule={fascicule}
-        setFascicule={setFascicule}
+        theme={theme}
+        setTheme={setTheme}
         domain={domain}
         setDomain={setDomain}
-        fasciculeOptions={fasciculeOptions}
+        themeOptions={themeOptions}
         limit={limit}
         setLimit={setLimit}
         answerMode={answerMode}

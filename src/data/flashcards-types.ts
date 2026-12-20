@@ -1,6 +1,6 @@
 export type Flashcard = {
   id: string;
-  fascicule: number;
+  theme: number;
   domaine: 'DPS' | 'DPG' | 'Procédure pénale';
   nom: string;
   materiel: string[];

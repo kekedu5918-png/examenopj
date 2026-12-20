@@ -7,14 +7,8 @@ import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { InfractionAudioCoach } from '@/components/infractions/InfractionAudioCoach';
 import { RecapBulletCell } from '@/components/recapitulatif/RecapBulletCell';
 import { Button } from '@/components/ui/button';
-import { fasciculeToFamily, INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
-import {
-  type InfractionCatalogItem,
-  infractionToRecapFilter,
-  PRIORITE_EXAMEN_BADGE,
-  recapFilterUrlParam,
-  type RecapPriorite,
-} from '@/data/recapitulatif-data';
+import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
+import { PRIORITE_EXAMEN_BADGE, type PublicInfractionItem, type RecapPriorite } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 import { derivePeineFromLegal, peineTierTextClass } from '@/utils/infraction-display-derive';
 
@@ -27,10 +21,10 @@ function legifranceSearchUrl(legalLine: string): string {
   return `https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query=${encodeURIComponent(q)}`;
 }
 
-type Props = { item: InfractionCatalogItem; className?: string };
+type Props = { item: PublicInfractionItem; className?: string };
 
-function familleBadgeLabel(item: InfractionCatalogItem): string {
-  const fam = fasciculeToFamily(item.fascicule);
+function familleBadgeLabel(item: PublicInfractionItem): string {
+  const fam = item.family;
   return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === fam)?.label ?? item.groupTitle;
 }
 
@@ -106,7 +100,7 @@ export function InfractionDetailContent({ item, className }: Props) {
           </span>
           <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.05] px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-[#6b6b70]'>
             {familleBadgeLabel(item)}
-            {item.fasciculePart ? ` · ${item.fasciculePart}` : ''}
+            {item.partLabel ? ` · ${item.partLabel}` : ''}
           </span>
         </div>
 
@@ -150,7 +144,7 @@ export function InfractionDetailContent({ item, className }: Props) {
         </div>
       )}
 
-      {item.elementsSource === 'fascicule_audit' ? (
+      {item.elementsValides ? (
         <details className='group rounded-xl border border-[#1b4d3e]/20 bg-[#e8efe9]'>
           <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-[#1b4d3e]/90 [&::-webkit-details-marker]:hidden'>
             <span className='inline-flex items-center gap-2'>
@@ -279,7 +273,7 @@ export function InfractionDetailContent({ item, className }: Props) {
           variant='outline'
           className='h-11 rounded-xl border-[#1a7f4b]/40 bg-white text-[#1a7f4b] hover:bg-white'
         >
-          <Link href={`/entrainement/recapitulatif?f=${recapFilterUrlParam(infractionToRecapFilter(item))}`}>Tableau récapitulatif</Link>
+          <Link href={`/entrainement/recapitulatif?f=${item.recapParam}`}>Tableau récapitulatif</Link>
         </Button>
       </div>
     </div>

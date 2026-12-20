@@ -9,28 +9,35 @@ import { RecapBulletCell } from '@/components/recapitulatif/RecapBulletCell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { themeShortLabel } from '@/data/fascicules-list';
-import {
-  filterRecapRowsByPriorite,
-  filterRecapSections,
-  filterRecapSectionsPrioritaires,
-  parseRecapFilterUrlParam,
-  PRIORITE_EXAMEN_BADGE,
-  type RecapFasciculeFilter,
-  type RecapPriorite,
-  type RecapSection,
-} from '@/data/recapitulatif-data';
+import { PRIORITE_EXAMEN_BADGE, PRIORITE_ORDER, type PublicRecapSection, type RecapPriorite } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 
-function themeBadgeFromFascicule(fasc: string): string {
-  const m = fasc.match(/^F(\d{1,2})$/);
-  if (m) return themeShortLabel(Number(m[1]));
-  // Jamais le code interne brut à l'écran, même si la donnée dérive.
-  return 'Thème du programme';
-}
+const FILTER_OPTIONS = [
+  ['all', 'Tous'],
+  ['personnes-partie-1', 'Personnes — partie 1'],
+  ['personnes-partie-2', 'Personnes — partie 2'],
+  ['biens', 'Biens'],
+  ['circulation-routiere', 'Circulation routière'],
+  ['nation-etat-paix-publique', 'Nation, État, paix publique'],
+  ['stupefiants', 'Stupéfiants'],
+  ['mineurs-et-famille', 'Mineurs et famille'],
+  ['armes-et-munitions', 'Armes et munitions'],
+] as const;
 
-function parseRecapQuery(f?: string): RecapFasciculeFilter {
-  return parseRecapFilterUrlParam(f);
+type RecapFilter = (typeof FILTER_OPTIONS)[number][0];
+
+/** Anciennes valeurs codées acceptées en lecture, jamais réémises. */
+const LEGACY_FILTER: Record<string, RecapFilter> = {
+  f01: 'personnes-partie-1', f01p1: 'personnes-partie-1', f01p2: 'personnes-partie-2',
+  f02: 'biens', f03: 'circulation-routiere', f04: 'nation-etat-paix-publique',
+  f05: 'stupefiants', f06: 'mineurs-et-famille', f07: 'armes-et-munitions',
+};
+
+function parseRecapQuery(f?: string): RecapFilter {
+  if (!f) return 'all';
+  const v = f.toLowerCase();
+  if (FILTER_OPTIONS.some(([value]) => value === v)) return v as RecapFilter;
+  return LEGACY_FILTER[v] ?? 'all';
 }
 
 function CellPlain({ text, compact }: { text: string; compact?: boolean }) {
@@ -103,9 +110,11 @@ function RecapRowMobileCard({
 }
 
 export function RecapitulatifPageClient({
+  sections: allSections,
   initialFasc,
   initialPrioriteVue,
 }: {
+  sections: PublicRecapSection[];
   initialFasc?: string;
   /** Ouvre directement la vue « Priorité examen OPJ » (ex. lien parcours candidat). */
   initialPrioriteVue?: boolean;
@@ -113,7 +122,7 @@ export function RecapitulatifPageClient({
   const searchParams = useSearchParams();
   const urlFasc = initialFasc ?? searchParams.get('f') ?? undefined;
   const urlPriorite = initialPrioriteVue ?? (searchParams.get('priorite') === '1' || searchParams.get('priorite') === 'true');
-  const [filter, setFilter] = useState<RecapFasciculeFilter>(() => parseRecapQuery(urlFasc));
+  const [filter, setFilter] = useState<RecapFilter>(() => parseRecapQuery(urlFasc));
   const [vueConcours, setVueConcours] = useState(() => Boolean(urlPriorite));
   const [prioriteTier, setPrioriteTier] = useState<RecapPriorite | 'all'>('all');
 
@@ -128,9 +137,21 @@ export function RecapitulatifPageClient({
   }, [urlPriorite]);
 
   const sections = useMemo(() => {
-    const base = vueConcours ? filterRecapSectionsPrioritaires(filter) : filterRecapSections(filter);
-    return filterRecapRowsByPriorite(base, prioriteTier);
-  }, [filter, vueConcours, prioriteTier]);
+    const base = allSections
+      .filter((section) => filter === 'all' || section.filterParam === filter)
+      .map((section) => ({
+        ...section,
+        rows: vueConcours
+          ? [...section.rows]
+              .map((r) => ({ ...r, priorite: r.priorite ?? ('secours' as RecapPriorite) }))
+              .sort((a, b) => PRIORITE_ORDER[a.priorite!] - PRIORITE_ORDER[b.priorite!])
+          : section.rows,
+      }));
+    if (prioriteTier === 'all') return base;
+    return base
+      .map((section) => ({ ...section, rows: section.rows.filter((r) => (r.priorite ?? 'secours') === prioriteTier) }))
+      .filter((section) => section.rows.length > 0);
+  }, [allSections, filter, vueConcours, prioriteTier]);
 
   const compact = vueConcours;
 
@@ -163,19 +184,7 @@ export function RecapitulatifPageClient({
           ce qu’il faut maîtriser absolument, puis le très probable, enfin le « à sécuriser » (grille pédagogique, pas statistique d’annales).
         </p>
         <div className='flex flex-wrap gap-2'>
-          {(
-            [
-              ['all', 'Tous'],
-              ['f01p1', 'Personnes — partie 1'],
-              ['f01p2', 'Personnes — partie 2'],
-              ['f02', 'Biens'],
-              ['f03', 'Circulation routière'],
-              ['f04', 'Nation, État, paix publique'],
-              ['f05', 'Stupéfiants'],
-              ['f06', 'Mineurs et famille'],
-              ['f07', 'Armes et munitions'],
-            ] as const
-          ).map(([v, label]) => (
+          {FILTER_OPTIONS.map(([v, label]) => (
             <button
               key={v}
               type='button'
@@ -249,7 +258,7 @@ export function RecapitulatifPageClient({
 
       <div className='mb-4 hidden print:block'>
         <p className='text-xs text-[#5f5f64]'>
-          Examen OPJ — récapitulatif {filter === 'all' ? 'complet' : String(filter).toUpperCase()}
+          Examen OPJ — récapitulatif {filter === 'all' ? 'complet' : FILTER_OPTIONS.find(([v]) => v === filter)?.[1] ?? ''}
           {vueConcours ? ' — tri priorité examen' : ''}
           {prioriteTier !== 'all' ? ` — ${PRIORITE_EXAMEN_BADGE[prioriteTier].label}` : ''}
         </p>
@@ -264,8 +273,8 @@ export function RecapitulatifPageClient({
                 section.headerClass,
               )}
             >
-              {themeBadgeFromFascicule(section.fascicule)}
-              {section.fasciculePart ? ` — ${section.fasciculePart}` : ''} — {section.groupTitle}
+              {section.themeLabel}
+              {section.partLabel ? ` — ${section.partLabel}` : ''} — {section.groupTitle}
             </div>
             <div className='space-y-3'>
               {section.rows.map((row, ri) => (
@@ -290,12 +299,12 @@ export function RecapitulatifPageClient({
             </tr>
           </thead>
           <tbody>
-            {sections.map((section: RecapSection) => (
+            {sections.map((section: PublicRecapSection) => (
               <Fragment key={section.id}>
                 <tr className={cn(section.headerClass, 'print:!bg-[#f1f1ee] print:!text-[#111113]')}>
                   <td colSpan={5} className='px-3 py-2 text-sm font-semibold print:text-[#111113]'>
-                    {themeBadgeFromFascicule(section.fascicule)}
-                    {section.fasciculePart ? ` — ${section.fasciculePart}` : ''} — {section.groupTitle}
+                    {section.themeLabel}
+                    {section.partLabel ? ` — ${section.partLabel}` : ''} — {section.groupTitle}
                   </td>
                 </tr>
                 {section.rows.map((row, ri) => {

@@ -26,7 +26,7 @@ import {
  */
 function proc(
   id: string,
-  fascicule: number,
+  theme: number,
   nom: string,
   legal: string,
   reponse: string[],
@@ -34,7 +34,7 @@ function proc(
 ): Flashcard {
   return {
     id,
-    fascicule,
+    theme,
     domaine: 'Procédure pénale',
     categorie: groupe,
     categorieSlug: 'procedure-penale',

@@ -53,8 +53,8 @@ type FlashcardInterfaceProps = {
   index: number;
   total: number;
   direction: number;
-  fasciculeLabel: string;
-  fasciculeNum: number;
+  themeLabel: string;
+  themeNum: number;
   counts: { know: number; review: number; dontKnow: number };
   onAnswer: (kind: 'know' | 'review' | 'dontKnow') => void;
   onPrevious: () => void;
@@ -114,8 +114,8 @@ export function FlashcardInterface({
   index,
   total,
   direction,
-  fasciculeLabel,
-  fasciculeNum: _fasciculeNum,
+  themeLabel,
+  themeNum: _themeNum,
   counts,
   onAnswer,
   onPrevious,
@@ -177,7 +177,7 @@ export function FlashcardInterface({
         {/* Compteurs */}
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-2'>
-            <span className='rounded-full bg-[#ffffff] px-2.5 py-1 text-xs text-[#5f5f64]'>{fasciculeLabel}</span>
+            <span className='rounded-full bg-[#ffffff] px-2.5 py-1 text-xs text-[#5f5f64]'>{themeLabel}</span>
             {prepared.due ? (
               <span className='rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2.5 py-1 text-xs font-bold text-[#1b4d3e]'>
                 À revoir aujourd’hui
@@ -227,7 +227,7 @@ export function FlashcardInterface({
 
             <div className='relative z-10 flex h-full flex-col p-6'>
               <div className='flex items-start justify-between gap-2'>
-                <span className='rounded-full bg-[#ffffff] px-2.5 py-0.5 text-xs font-semibold text-[#111113]'>{fasciculeLabel}</span>
+                <span className='rounded-full bg-[#ffffff] px-2.5 py-0.5 text-xs font-semibold text-[#111113]'>{themeLabel}</span>
                 <span className={cn('rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wider', b.className)}>
                   {b.text}
                 </span>

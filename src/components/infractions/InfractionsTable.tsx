@@ -6,11 +6,8 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Check, ChevronRight, Download, X } fro
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { InfractionDetailContent } from '@/components/infractions/InfractionDetailContent';
-import { fasciculeToFamily,INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
-import {
-  type InfractionCatalogItem,
-  PRIORITE_EXAMEN_BADGE,
-} from '@/data/recapitulatif-data';
+import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
+import { PRIORITE_EXAMEN_BADGE, type PublicInfractionItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 import { condenseMaterielKeys, derivePeineFromLegal, stripMdBold } from '@/utils/infraction-display-derive';
 import {
@@ -33,19 +30,19 @@ const SORT_OPTIONS: { key: InfractionSortKey; label: string; hint: string }[] = 
 ];
 
 type Props = {
-  rows: InfractionCatalogItem[];
+  rows: PublicInfractionItem[];
   onOpenInListe: (id: string) => void;
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
   toggleMaitrise: (id: string) => void;
 };
 
-function familyLabel(item: InfractionCatalogItem): string {
-  const family = fasciculeToFamily(item.fascicule);
+function familyLabel(item: PublicInfractionItem): string {
+  const family = item.family;
   return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === family)?.label ?? 'Thème du programme';
 }
 
-export function PriorityDots({ item, className }: { item: InfractionCatalogItem; className?: string }) {
+export function PriorityDots({ item, className }: { item: PublicInfractionItem; className?: string }) {
   const meta = PRIORITE_META[getPriorite(item)];
   return (
     <span className={cn('inline-flex items-center gap-1', className)} role='img' aria-label={`Priorité : ${meta.label}`}>
@@ -69,7 +66,7 @@ export function PriorityDots({ item, className }: { item: InfractionCatalogItem;
   );
 }
 
-export function PriorityBadge({ item, compact = false }: { item: InfractionCatalogItem; compact?: boolean }) {
+export function PriorityBadge({ item, compact = false }: { item: PublicInfractionItem; compact?: boolean }) {
   const tier = getPriorite(item);
   const badge = PRIORITE_EXAMEN_BADGE[tier];
   return (
@@ -94,7 +91,7 @@ export function PriorityBadge({ item, compact = false }: { item: InfractionCatal
 export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitrise, toggleMaitrise }: Props) {
   const [sortKey, setSortKey] = useState<InfractionSortKey>('priorite');
   const [sortDir, setSortDir] = useState<SortDirection>('asc');
-  const [drawerItem, setDrawerItem] = useState<InfractionCatalogItem | null>(null);
+  const [drawerItem, setDrawerItem] = useState<PublicInfractionItem | null>(null);
   const reduceMotion = useReducedMotion();
 
   const toggleSort = (key: InfractionSortKey) => {

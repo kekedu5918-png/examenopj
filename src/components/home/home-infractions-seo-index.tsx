@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { InfractionCatalogItem } from '@/data/recapitulatif-data';
+import type { PublicInfractionItem } from '@/data/infractions-public';
 import { buildInfractionSlugMap } from '@/utils/infraction-slug';
 import { getSiteUrl } from '@/utils/site-url';
 
@@ -9,7 +9,7 @@ function stripInfractionTitle(raw: string): string {
 }
 
 type Props = {
-  catalog: InfractionCatalogItem[];
+  catalog: PublicInfractionItem[];
 };
 
 /** Liste compacte indexable (titres seuls) — complète le bloc accordéon interactif plus haut. */

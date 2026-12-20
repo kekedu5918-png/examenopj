@@ -12,8 +12,8 @@ import {
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { fasciculesList, themeShortLabel } from '@/data/fascicules-list';
 import { type Flashcard, flashcardsData } from '@/data/flashcards-data';
+import { publicThemes, themeShortLabel } from '@/data/themes-public';
 import {
   addDailyFlashcardReviewCount,
   getDailyFlashcardReviewCount,
@@ -93,22 +93,22 @@ function prepareDeck(
   return ordered.map((card) => ({ card, facet: pickFacet(card, mode), due: dueIds.has(card.id) }));
 }
 
-function fasciculeMeta(num: number) {
-  return fasciculesList.find((f) => f.numero === num);
+function themeMeta(num: number) {
+  return publicThemes.find((f) => f.numero === num);
 }
 
 type CategoryFilter = 'all' | 'atteintes-aux-biens' | 'atteintes-aux-personnes' | 'procedure-penale';
 
-function progressScopeFromUI(category: CategoryFilter, fascicule: number | 'all'): string {
+function progressScopeFromUI(category: CategoryFilter, theme: number | 'all'): string {
   if (category !== 'all') return `c:${category}`;
-  if (fascicule === 'all') return 'all';
-  return String(fascicule);
+  if (theme === 'all') return 'all';
+  return String(theme);
 }
 
 function cardMatchesProgressScope(card: Flashcard, scope: string): boolean {
   if (scope === 'all') return true;
   if (scope.startsWith('c:')) return card.categorieSlug === scope.slice(2);
-  if (/^\d+$/.test(scope)) return card.fascicule === Number(scope);
+  if (/^\d+$/.test(scope)) return card.theme === Number(scope);
   return true;
 }
 
@@ -135,7 +135,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   const [phase, setPhase] = useState<'select' | 'play' | 'result'>('select');
   const [customOpen, setCustomOpen] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
-  const [fascicule, setFascicule] = useState<number | 'all'>('all');
+  const [theme, setTheme] = useState<number | 'all'>('all');
   const [contentMode, setContentMode] = useState<ContentStudyMode>('mixed');
   const [deck, setDeck] = useState<PreparedFlashcard[]>([]);
   const deckRef = useRef(deck);
@@ -186,13 +186,13 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     if (!fid) return;
     const n = Number.parseInt(fid, 10);
     if (!Number.isNaN(n)) {
-      setFascicule(n);
+      setTheme(n);
       setCategoryFilter('all');
       return;
     }
-    const meta = fasciculesList.find((f) => f.id === fid);
+    const legacy = fid.match(/^f(\d{1,2})$/i); const meta = legacy ? publicThemes.find((f) => f.numero === Number(legacy[1])) : undefined;
     if (meta) {
-      setFascicule(meta.numero);
+      setTheme(meta.numero);
       setCategoryFilter('all');
     }
   }, [searchParams]);
@@ -216,17 +216,17 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     phase === 'select' && maxFlashcardsPerDay != null && flashUsedToday >= maxFlashcardsPerDay;
 
   const progressScope = useMemo(
-    () => progressScopeFromUI(categoryFilter, fascicule),
-    [categoryFilter, fascicule]
+    () => progressScopeFromUI(categoryFilter, theme),
+    [categoryFilter, theme]
   );
 
   const filteredSource = useMemo(() => {
     if (categoryFilter !== 'all') {
       return flashcardsData.filter((c) => c.categorieSlug === categoryFilter);
     }
-    if (fascicule === 'all') return flashcardsData;
-    return flashcardsData.filter((c) => c.fascicule === fascicule);
-  }, [categoryFilter, fascicule]);
+    if (theme === 'all') return flashcardsData;
+    return flashcardsData.filter((c) => c.theme === theme);
+  }, [categoryFilter, theme]);
 
   const playableForMode = useMemo(
     () => filterCardsByMode(filteredSource, contentMode),
@@ -351,7 +351,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     startSession(filterCardsByMode(cards, mode), mode, scope);
   };
 
-  const handleChangeFascicule = () => {
+  const handleChangeTheme = () => {
     setPhase('select');
     setDeck([]);
     setIndex(0);
@@ -373,7 +373,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   const dueSessionSize = Math.min(20, dueCounts.due, sessionCap);
 
   const prepared = index < deck.length ? deck[index] : null;
-  const fascMeta = prepared ? fasciculeMeta(prepared.card.fascicule) : null;
+  const fascMeta = prepared ? themeMeta(prepared.card.theme) : null;
 
   return (
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.flashcards} pad='tight'>
@@ -438,7 +438,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                     <button
                       key={cat.value}
                       type='button'
-                      onClick={() => { setCategoryFilter(cat.value); if (cat.value !== 'all') setFascicule('all'); }}
+                      onClick={() => { setCategoryFilter(cat.value); if (cat.value !== 'all') setTheme('all'); }}
                       className={cn(
                         'inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-150',
                         categoryFilter === cat.value
@@ -459,25 +459,25 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                   <div className='flex flex-wrap gap-1.5'>
                     <button
                       type='button'
-                      onClick={() => setFascicule('all')}
+                      onClick={() => setTheme('all')}
                       className={cn(
                         'inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 text-xs font-bold transition-all duration-150',
-                        fascicule === 'all'
+                        theme === 'all'
                           ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#1b4d3e]'
                           : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2] hover:text-[#111113]',
                       )}
                     >
                       Tous
                     </button>
-                    {fasciculesList.map((f) => (
+                    {publicThemes.map((f) => (
                       <button
                         key={f.numero}
                         type='button'
-                        onClick={() => setFascicule(f.numero)}
+                        onClick={() => setTheme(f.numero)}
                         title={f.titre}
                         className={cn(
                           'inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 text-xs font-bold transition-all duration-150',
-                          fascicule === f.numero
+                          theme === f.numero
                             ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#1b4d3e]'
                             : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2] hover:text-[#111113]',
                         )}
@@ -591,7 +591,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       {phase === 'play' && (
         <div className='mx-auto max-w-lg'>
           <SessionFocus />
-          <button type='button' onClick={handleChangeFascicule} className='mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-[#1b4d3e]'>← Quitter la session</button>
+          <button type='button' onClick={handleChangeTheme} className='mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-[#1b4d3e]'>← Quitter la session</button>
           <AnimatePresence mode='wait' custom={direction} onExitComplete={handleExitComplete}>
             {prepared && fascMeta ? (
               <FlashcardInterface
@@ -600,8 +600,8 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                 index={index}
                 total={deck.length}
                 direction={direction}
-                fasciculeLabel={fascMeta.titre}
-                fasciculeNum={prepared.card.fascicule}
+                themeLabel={fascMeta.titre}
+                themeNum={prepared.card.theme}
                 counts={{ know, review, dontKnow }}
                 onAnswer={handleAnswer}
                 onPrevious={handlePrevious}
@@ -626,7 +626,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
           quotaPerDay={maxFlashcardsPerDay}
           onReviewWeak={handleReviewWeak}
           onRestartAll={handleRestartAll}
-          onChangeFascicule={handleChangeFascicule}
+          onChangeTheme={handleChangeTheme}
         />
       </>)}
     </InteriorPageShell>

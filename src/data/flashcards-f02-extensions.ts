@@ -7,7 +7,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   // ── Groupe 2 : Infractions voisines du vol ──
   {
     id: 'fc-f02-extorsion-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -22,7 +22,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-extorsion-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -58,7 +58,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-chantage-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -73,7 +73,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-chantage-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -109,7 +109,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-demande-fonds-contrainte-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -124,7 +124,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-demande-fonds-contrainte-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -153,7 +153,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-escroquerie-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -168,7 +168,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-escroquerie-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -206,7 +206,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-filouteries-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -224,7 +224,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-filouteries-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -262,7 +262,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-abus-confiance-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -277,7 +277,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-abus-confiance-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -318,7 +318,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   // ── Groupe 3 : Recel et non-justification de ressources ──
   {
     id: 'fc-f02-recel-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -333,7 +333,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-recel-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -362,7 +362,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-non-justif-ressources-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -377,7 +377,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-non-justif-ressources-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -408,7 +408,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   // ── Groupe 4 : Destructions, dégradations et détériorations ──
   {
     id: 'fc-f02-destruc-dom-important-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -425,7 +425,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-destruc-dom-important-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -458,7 +458,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-destruc-dom-leger-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -475,7 +475,7 @@ export const flashcardsF02Extensions: Flashcard[] = [
   },
   {
     id: 'fc-f02-destruc-dom-leger-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -506,7 +506,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-tags-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -521,7 +521,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-tags-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -555,7 +555,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-biens-culturels-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -575,7 +575,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-biens-culturels-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -609,7 +609,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-destruc-dang-intent-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -626,7 +626,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-destruc-dang-intent-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -661,7 +661,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-destruc-dang-non-intent-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -678,7 +678,7 @@ Par dérogation à la règle applicable aux contraventions punissables, dès lor
   },
   {
     id: 'fc-f02-destruc-dang-non-intent-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -722,7 +722,7 @@ Pour *l'article 322-5 al. 2 du C.P.* :
   },
   {
     id: 'fc-f02-diffusion-procedes-engins-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -739,7 +739,7 @@ Pour *l'article 322-5 al. 2 du C.P.* :
   },
   {
     id: 'fc-f02-diffusion-procedes-engins-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -768,7 +768,7 @@ Pour *l'article 322-5 al. 2 du C.P.* :
   },
   {
     id: 'fc-f02-detention-explosifs-prep-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -783,7 +783,7 @@ Pour *l'article 322-5 al. 2 du C.P.* :
   },
   {
     id: 'fc-f02-detention-explosifs-prep-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -813,7 +813,7 @@ Pour *l'article 322-5 al. 2 du C.P.* :
   },
   {
     id: 'fc-f02-detention-explosifs-sans-motif-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -831,7 +831,7 @@ Pour *l'article 322-5 al. 2 du C.P.* :
   },
   {
     id: 'fc-f02-detention-explosifs-sans-motif-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -869,7 +869,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-menaces-biens-sans-condition-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -884,7 +884,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-menaces-biens-sans-condition-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -908,7 +908,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-menaces-biens-avec-condition-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -923,7 +923,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-menaces-biens-avec-condition-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -949,7 +949,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-fausses-alertes-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -964,7 +964,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-fausses-alertes-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -993,7 +993,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   // ── Groupe 5 : Atteintes aux STAD ──
   {
     id: 'fc-f02-stad-acces-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1010,7 +1010,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-stad-acces-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1039,7 +1039,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-stad-entrave-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1056,7 +1056,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-stad-entrave-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1081,7 +1081,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-stad-donnees-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1098,7 +1098,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-stad-donnees-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1128,7 +1128,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-stad-moyens-adaptes-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1145,7 +1145,7 @@ Pour *l'article 322-11-1, 2° du C.P.* :
   },
   {
     id: 'fc-f02-stad-moyens-adaptes-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1180,7 +1180,7 @@ Le mobile importe peu, l'auteur pouvant agir par jeu ou pour intérêt technique
   },
   {
     id: 'fc-f02-stad-association-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1195,7 +1195,7 @@ Le mobile importe peu, l'auteur pouvant agir par jeu ou pour intérêt technique
   },
   {
     id: 'fc-f02-stad-association-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1225,7 +1225,7 @@ Les infractions visées par *l'article 323-4 du C.P.* sont :
   // ── Groupe 6 : Contrefaçons et falsifications ──
   {
     id: 'fc-f02-contrefacon-paiement-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',
@@ -1244,7 +1244,7 @@ Les infractions visées par *l'article 323-4 du C.P.* sont :
   },
   {
     id: 'fc-f02-contrefacon-paiement-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: C,
     categorieSlug: 'atteintes-aux-biens',

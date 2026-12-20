@@ -4,6 +4,9 @@ import {
 } from '@/lib/content/course-plan-meta';
 import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
 
+/** Forme publique envoyée au navigateur : aucun code interne de support. */
+export type PublicCourseSummary = Omit<CourseSummary, 'fasciculeTag'> & { themeLabel?: string };
+
 export type CourseSummary = {
   slug: string;
   title: string;

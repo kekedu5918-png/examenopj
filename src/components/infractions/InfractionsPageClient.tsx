@@ -24,14 +24,7 @@ import {
   type InfractionFamily,
   matchesInfractionFamily,
 } from '@/data/infractions-family-filter';
-import { peinesSearchText } from '@/data/infractions-peines';
-import {
-  type InfractionCatalogItem,
-  infractionToRecapFilter,
-  PRIORITE_ORDER,
-  recapFilterUrlParam,
-  type RecapPriorite,
-} from '@/data/recapitulatif-data';
+import { peinesSearchText, PRIORITE_ORDER, type PublicInfractionItem, type RecapPriorite } from '@/data/infractions-public';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
@@ -54,16 +47,16 @@ function stripForSearch(s: string): string {
 /** Séparateur de clé groupe (peu probable dans les titres catalogue). */
 const LIST_GROUP_SEP = '\u{001e}';
 
-function listGroupValue(item: InfractionCatalogItem): string {
-  return [item.fascicule, item.fasciculePart ?? '', item.groupTitle].join(LIST_GROUP_SEP);
+function listGroupValue(item: PublicInfractionItem): string {
+  return [item.family, item.partLabel ?? '', item.groupTitle].join(LIST_GROUP_SEP);
 }
 
 /** Regroupe par thème et trie comme le référentiel officiel, pas par priorité examen. */
 function groupFilteredForListAccordion(
-  items: InfractionCatalogItem[],
+  items: PublicInfractionItem[],
   catalogOrder: Map<string, number>,
 ) {
-  const map = new Map<string, InfractionCatalogItem[]>();
+  const map = new Map<string, PublicInfractionItem[]>();
   for (const item of items) {
     const v = listGroupValue(item);
     const arr = map.get(v) ?? [];
@@ -91,7 +84,7 @@ function groupFilteredForListAccordion(
 type InfractionsPageClientProps = {
   initialQuery?: string;
   /** Catalogue enrichi (SSR) pour HTML initial indexable et éviter divergence client/serveur. */
-  catalog: InfractionCatalogItem[];
+  catalog: PublicInfractionItem[];
 };
 
 export function InfractionsPageClient({ initialQuery = '', catalog }: InfractionsPageClientProps) {
@@ -112,7 +105,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     const v = searchParams.get('nature');
     return v === 'crime' || v === 'delit' || v === 'contravention' || v === 'a-verifier' ? v : 'all';
   });
-  const [selected, setSelected] = useState<InfractionCatalogItem | null>(null);
+  const [selected, setSelected] = useState<PublicInfractionItem | null>(null);
   /** Filtres chances/nature repliés sur mobile pour montrer le contenu dès l'arrivée. */
   const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
   const [deepLinkReady, setDeepLinkReady] = useState(false);
@@ -196,7 +189,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       const hay = `${stripForSearch(item.infraction)} ${stripForSearch(item.legal)} ${stripForSearch(item.groupTitle)} ${stripForSearch(item.materiel)} ${stripForSearch(item.moral)} ${stripForSearch(peinesSearchText(item.peines))}`;
       return hay.includes(q);
     });
-    const byCatalogOrder = (a: InfractionCatalogItem, b: InfractionCatalogItem) =>
+    const byCatalogOrder = (a: PublicInfractionItem, b: PublicInfractionItem) =>
       (catalogIndex.get(a.id) ?? 0) - (catalogIndex.get(b.id) ?? 0);
     if (prioriteTier === 'all') {
       return list.sort(byCatalogOrder);
@@ -460,6 +453,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       <InfractionsViewBody
         vue={vue}
         filtered={filtered}
+        catalog={catalog}
         catalogIndex={catalogIndex}
         focusId={focusId}
         listRef={listRef}
@@ -497,12 +491,12 @@ function InfractionsListView({
   hasMaitrise,
   toggleMaitrise,
 }: {
-  filtered: InfractionCatalogItem[];
+  filtered: PublicInfractionItem[];
   catalogIndex: Map<string, number>;
   focusId: string | null;
   listRef: RefObject<HTMLDivElement>;
-  selected: InfractionCatalogItem | null;
-  setSelected: (v: InfractionCatalogItem | null) => void;
+  selected: PublicInfractionItem | null;
+  setSelected: (v: PublicInfractionItem | null) => void;
   shouldReduceMotion: boolean;
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
@@ -661,7 +655,7 @@ function InfractionsListView({
                                   Je maîtrise
                                 </button>
                                 <Link
-                                  href={`/entrainement/recapitulatif?f=${recapFilterUrlParam(infractionToRecapFilter(item))}`}
+                                  href={`/entrainement/recapitulatif?f=${item.recapParam}`}
                                   onClick={(e) => e.stopPropagation()}
                                   className='inline-flex items-center justify-center gap-2 rounded-xl border border-[#1a7f4b]/30 bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#1a7f4b] transition hover:bg-white'
                                 >
@@ -689,6 +683,7 @@ function InfractionsListView({
 function InfractionsViewBody({
   vue,
   filtered,
+  catalog,
   catalogIndex,
   focusId,
   listRef,
@@ -701,13 +696,14 @@ function InfractionsViewBody({
   toggleMaitrise,
 }: {
   vue: InfractionsViewMode;
-  filtered: InfractionCatalogItem[];
+  filtered: PublicInfractionItem[];
+  catalog: PublicInfractionItem[];
   catalogIndex: Map<string, number>;
   focusId: string | null;
   listRef: RefObject<HTMLDivElement>;
   openInListe: (id: string) => void;
-  selected: InfractionCatalogItem | null;
-  setSelected: (v: InfractionCatalogItem | null) => void;
+  selected: PublicInfractionItem | null;
+  setSelected: (v: PublicInfractionItem | null) => void;
   shouldReduceMotion: boolean;
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
@@ -718,7 +714,7 @@ function InfractionsViewBody({
       {vue === 'tableau' ? <InfractionsTable rows={filtered} onOpenInListe={openInListe} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} /> : null}
 
       {vue === 'mot-pour-mot' ? (
-        <InfractionsMotPourMot rows={filtered} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} />
+        <InfractionsMotPourMot rows={filtered} coverageRows={catalog} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} />
       ) : null}
 
       {vue === 'liste' ? (
