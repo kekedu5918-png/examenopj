@@ -7,9 +7,6 @@ description: >-
   preuves numériques pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -74,16 +71,16 @@ blocs:
 plan:
   - num: '1'
     titre: Atteintes à l'intimité (art. 226-1 et 226-2 CP)
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: Images sexuelles et correspondances
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Données personnelles et RGPD
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Secret professionnel
-    duree: 14 min
+    duree: 1 min
 ---
 
 # Infractions numériques, cyberdélinquance

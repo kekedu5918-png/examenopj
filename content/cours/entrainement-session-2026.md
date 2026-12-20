@@ -7,11 +7,7 @@ description: >-
   verrouiller pour les épreuves de 2027.
 tags:
   - fondamentaux
-  - Partie VI
-  - synthèse-46
-  - 2F.1.b
   - transversal
-  - OPJ 2026
 loi2025: true
 derniereMiseAJour: '2025-12-01'
 articlesCles:
@@ -83,7 +79,7 @@ blocs:
 plan:
   - num: '1'
     titre: Vue densemble
-    duree: 12 min
+    duree: 9 min
 ---
 
 ![p. 70](/fondamentaux/entrainement-session-2026-tableau-p70.jpg)

@@ -176,9 +176,9 @@ export const flashcardsF03: Flashcard[] = [
     'fc-f03-vitesse',
     'Vitesse',
     'Grand excès de vitesse',
-    '**Dépassement d’au moins 50 km/h de la vitesse autorisée (qualification délictuelle notamment par réitération de contravention).**',
+    '**Dépassement d’au moins 50 km/h de la vitesse autorisée : délit dès la première fois depuis le 29/12/2025 (loi n° 2025-622 du 9 juillet 2025, décret n° 2025-1269 du 22 décembre 2025).**',
     '*Art. L.413-1 du Code de la route*.',
-    `**ÉLÉMENT MATÉRIEL :** conducteur ; dépassement ≥ 50 km/h ; éventuelle voie contraventionnelle en récidive légale.
+    `**ÉLÉMENT MATÉRIEL :** conducteur ; dépassement ≥ 50 km/h ; délit dès la première infraction depuis le 29/12/2025 (avant cette date : contravention de 5e classe, délit seulement en récidive).
 
 **ÉLÉMENT MORAL :** volonté de dépasser la limitation.`,
     'NON',

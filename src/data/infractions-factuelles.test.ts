@@ -101,10 +101,14 @@ describe('Peines — tableaux annexes et flashcards', () => {
     expect(texte).toContain('222-38 al. 1 CP 10 ans + 750 000 €');
     expect(texte).toContain('222-39 al. 2 CP 10 ans + 75 000 €');
     expect(texte).not.toContain('222-38 CP 10 ans + 7,5 M €');
-    for (const slug of ['stupefiants-trafic', 'stupefiants-usage']) {
-      expect(cours(slug)).toContain('Peine: 10 ans + 75 000 €');
-      expect(cours(slug)).not.toContain('Peine: 10 ans + 100 000 €');
-    }
+    expect(cours('stupefiants-trafic')).toContain('Peine: 10 ans + 75 000 €');
+    expect(cours('stupefiants-trafic')).not.toContain('Peine: 10 ans + 100 000 €');
+    // Chapitre 35 = usage seul, distinct du trafic (chapitre 36) : pas de tableau trafic.
+    const usage = cours('stupefiants-usage');
+    expect(usage).toContain('L. 3421-1');
+    expect(usage).toContain('injonction thérapeutique');
+    expect(usage).not.toContain('Direction/organisation réseau');
+    expect(usage).not.toContain('passeur in corpore');
     const fc = flashcardsF05.map((c) => c.legal).join('\n');
     expect(fc).toContain('750 000 €');
     expect(fc).toContain('10 ans / 75 000 €');

@@ -7,9 +7,6 @@ description: >-
   et contrôle pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie IV
-  - synthèse-46
-  - 2F.1.b
   - droit pénal général
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -80,13 +77,13 @@ blocs:
 plan:
   - num: '1'
     titre: Les 3 conditions cumulatives (art. L. 435-1 CSI)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Les 5 situations autorisées
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Régime hors service
-    duree: 10 min
+    duree: 1 min 30
 ---
 
 ![p. 42](/fondamentaux/usage-armes-forces-ordre-tableau-p42.jpg)

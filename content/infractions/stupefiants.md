@@ -1,6 +1,6 @@
 ---
 title: "Infractions à la législation sur les stupéfiants"
-tags: ["stupéfiants", "222", "F07"]
+tags: ["stupéfiants", "222"]
 ---
 
 # Infractions à la législation sur les stupéfiants (art. 222-34 et s. C. pén.)

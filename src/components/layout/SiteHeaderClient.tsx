@@ -25,7 +25,6 @@ import { SITE_HEADER_ENTRAINER_LINKS, SITE_HEADER_EPREUVES_LINKS } from '@/app/n
 import { AccountMenu } from '@/components/account-menu';
 import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { TrialReminderBanner } from '@/components/layout/TrialReminderBanner';
-import { getQuizStreak, isStreakAtRisk } from '@/lib/quiz-gamification';
 import { ActionResponse } from '@/types/action-response';
 import { cn } from '@/utils/cn';
 
@@ -37,7 +36,7 @@ type SiteHeaderClientProps = {
   isPremium: boolean;
   signOut: () => Promise<ActionResponse>;
   trialReminder: TrialReminder | null;
-  /** Série réelle (serveur) ; le client peut la relever après une session locale. */
+  /** Série réelle (serveur, journal d'activité — source unique). */
   initialStreak?: number;
   /** XP réel du compte ; null = lecture impossible, pilule masquée (aucun chiffre inventé). */
   initialXp?: number | null;
@@ -101,29 +100,12 @@ export function SiteHeaderClient({
   const pathname = usePathname();
   const reduceMotion = useReducedMotion() === true;
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [quizStreak, setQuizStreak] = useState(initialStreak);
-  const [streakAtRisk, setStreakAtRisk] = useState(false);
+  const quizStreak = initialStreak;
   const mobileMenuId = useId();
 
   useEffect(() => {
-    const syncStreak = () => {
-      setQuizStreak(Math.max(initialStreak, getQuizStreak()));
-      setStreakAtRisk(isStreakAtRisk());
-    };
-    syncStreak();
-    window.addEventListener('examenopj:quiz-gamification', syncStreak);
-    window.addEventListener('storage', syncStreak);
-    return () => {
-      window.removeEventListener('examenopj:quiz-gamification', syncStreak);
-      window.removeEventListener('storage', syncStreak);
-    };
-  }, [initialStreak]);
-
-  useEffect(() => {
-    setQuizStreak(Math.max(initialStreak, getQuizStreak()));
-    setStreakAtRisk(isStreakAtRisk());
     setMobileOpen(false);
-  }, [pathname, initialStreak]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -146,16 +128,11 @@ export function SiteHeaderClient({
             'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft transition-colors hover:border-ij-border-strong',
             focusRing,
           )}
-          aria-label={
-            streakAtRisk && quizStreak > 0
-              ? `Série de ${quizStreak} jour${quizStreak > 1 ? 's' : ''} en danger — un quiz aujourd'hui pour la conserver`
-              : `Série : ${quizStreak} jour${quizStreak > 1 ? 's' : ''}`
-          }
+          aria-label={`Série : ${quizStreak} jour${quizStreak > 1 ? 's' : ''} — un jour de repos ne la casse pas`}
         >
-          <Flame className={cn('size-4', streakAtRisk && quizStreak > 0 ? 'text-ij-danger' : 'text-ij-warning')} aria-hidden />
+          <Flame className='size-4 text-ij-accent' aria-hidden />
           <strong className='font-bold tabular-nums text-ij-text'>{quizStreak}</strong>
           <span className='text-ij-text-muted'>jour{quizStreak > 1 ? 's' : ''} de série</span>
-          {streakAtRisk && quizStreak > 0 ? <span className='font-semibold text-ij-danger'>à sauver</span> : null}
         </Link>
       ) : null}
       {isLoggedIn && initialXp !== null ? (
@@ -177,13 +154,42 @@ export function SiteHeaderClient({
   );
 
   const mobileBarItems = [
-    { href: homeHref, label: 'Accueil', icon: <Home aria-hidden />, active: pathname === '/' || pathname === '/account' },
-    { href: '/fondamentaux', label: 'Fondamentaux', icon: <BookOpen aria-hidden />, active: isActivePath(pathname, '/fondamentaux') },
-    { href: '/entrainement/quiz', label: 'Quiz', icon: <Target aria-hidden />, active: isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz') },
+    {
+      href: homeHref,
+      label: 'Accueil',
+      icon: <Home aria-hidden />,
+      active: pathname === '/' || pathname === homeHref,
+    },
+    {
+      href: '/fondamentaux',
+      label: 'Fondamentaux',
+      icon: <BookOpen aria-hidden />,
+      active: isActivePath(pathname, '/fondamentaux'),
+    },
+    {
+      href: '/entrainement/quiz',
+      label: 'Quiz',
+      icon: <Target aria-hidden />,
+      active: isActivePath(pathname, '/entrainement/quiz') || isActivePath(pathname, '/quiz'),
+    },
     isLoggedIn
-      ? { href: '/dashboard', label: 'Bilan', icon: <CheckCircle2 aria-hidden />, active: isActivePath(pathname, '/dashboard') }
-      : { href: '/pricing', label: 'Tarifs', icon: <Scale aria-hidden />, active: isActivePath(pathname, '/pricing') },
+      ? {
+          href: '/dashboard',
+          label: 'Bilan',
+          icon: <CheckCircle2 aria-hidden />,
+          active: isActivePath(pathname, '/dashboard'),
+        }
+      : {
+          href: '/pricing',
+          label: 'Tarifs',
+          icon: <Scale aria-hidden />,
+          active: isActivePath(pathname, '/pricing'),
+        },
   ];
+  // Page hors barre basse (infractions, enquêtes, épreuves, entraînement
+  // hors quiz, tarifs connecté…) : c'est « Menu » qui porte l'état actif,
+  // jamais un onglet voisin au hasard.
+  const mobileMenuActive = !mobileBarItems.some((item) => item.active);
 
   // contents : le wrapper ne doit pas borner la barre mobile sticky
   return (
@@ -359,7 +365,14 @@ export function SiteHeaderClient({
             onClick={() => setMobileOpen(true)}
             aria-expanded={mobileOpen}
             aria-controls={mobileMenuId}
-            className={cn('flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-[10px] font-medium tracking-tight text-ij-text-muted transition-colors hover:text-ij-text [&>svg]:size-5', focusRing)}
+            aria-label={mobileMenuActive ? 'Menu (page actuelle dans le menu)' : 'Menu'}
+            className={cn(
+              'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-[10px] font-medium tracking-tight transition-colors [&>svg]:size-5',
+              mobileMenuActive
+                ? 'bg-ij-accent-soft font-semibold text-ij-accent'
+                : 'text-ij-text-muted hover:text-ij-text',
+              focusRing,
+            )}
           >
             <Menu aria-hidden />
             Menu

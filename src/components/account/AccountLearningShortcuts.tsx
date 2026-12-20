@@ -7,7 +7,7 @@ const items = [
   {
     href: '/dashboard',
     label: 'Tableau de bord',
-    hint: 'Vue d’ensemble, prochaine action, streak',
+    hint: 'Vue d’ensemble, prochaine action, série',
     Icon: LayoutDashboard,
   },
   {

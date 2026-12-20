@@ -28,7 +28,7 @@ describe('offre affichée = accès réel', () => {
   it('le gratuit annonce fondamentaux, infractions et Par cœur en accès libre', () => {
     const gratuit = OFFRE_GRATUIT_FEATURES.join(' ');
     expect(gratuit).toContain('46 fiches fondamentaux en accès libre');
-    expect(gratuit).toContain('165 infractions');
+    expect(gratuit).toContain('164 infractions');
     expect(gratuit).toContain('Par cœur');
   });
 
@@ -36,14 +36,14 @@ describe('offre affichée = accès réel', () => {
     const premium = OFFRE_PREMIUM_FEATURES.join(' ').toLowerCase();
     expect(premium).not.toContain('par cœur');
     expect(premium).not.toContain('fondamentaux');
-    expect(premium).not.toContain('165 infractions');
+    expect(premium).not.toContain('164 infractions');
   });
 
   it('le Premium vend ce que les gardes verrouillent réellement', () => {
     const premium = OFFRE_PREMIUM_FEATURES.join(' ');
     expect(premium).toContain('rédaction de PV');
     expect(premium).toContain('Rapport de synthèse');
-    expect(premium).toContain('enquêtes complètes');
+    expect(premium).toContain('enquêtes Premium d’entraînement');
     expect(premium).toContain('illimités');
   });
 

@@ -7,9 +7,6 @@ description: >-
   seuils pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie IV
-  - synthèse-46
-  - 2F.1.b
   - droit pénal général
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -68,25 +65,25 @@ blocs:
 plan:
   - num: '1'
     titre: Personnes morales concernées
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: Les 2 conditions cumulatives
-    duree: 12 min
+    duree: 30 s
   - num: '3'
     titre: Cumul avec les personnes physiques
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Peines applicables aux PM
-    duree: 14 min
+    duree: 1 min
   - num: '5'
     titre: Infractions sexuelles contre mineurs
-    duree: 10 min
+    duree: 1 min
   - num: '6'
     titre: Infractions de soustraction et abandon
-    duree: 12 min
+    duree: 1 min
   - num: '7'
     titre: Infractions de provocation et privation
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 43](/fondamentaux/complicite-concours-tableau-p43.jpg)

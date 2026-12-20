@@ -40,9 +40,9 @@ describe('couverture mot pour mot du catalogue', () => {
   it('couvre la quasi-totalité des fiches avec matériel et moral', () => {
     const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
     const coverage = motPourMotCoverage(catalog);
-    // Chiffres vérifiés le 2026-12-19 sur les 165 fiches.
-    expect(coverage.total).toBe(165);
-    expect(coverage.complete).toBe(163);
+    // Chiffres vérifiés le 2026-12-20 sur les 164 fiches (homicide routier fusionné).
+    expect(coverage.total).toBe(164);
+    expect(coverage.complete).toBe(162);
     expect(coverage.partial).toBe(2);
     expect(coverage.missing).toBe(0);
   });

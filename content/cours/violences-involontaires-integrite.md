@@ -7,9 +7,6 @@ description: >-
   l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -62,16 +59,16 @@ blocs:
 plan:
   - num: '1'
     titre: L'homicide involontaire (art. 221-6 CP)
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: 'NOUVEAU : Homicide et blessures routiers (loi 2025-622)'
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Conduite sous alcool (L. 234-1 CR)
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Conduite sous stupéfiants (L. 235-1 CR)
-    duree: 14 min
+    duree: 1 min
 timeline:
   - temps: Étape 1
     event: 0 ──────── 0,25 mg/l ──────── 0,40 mg/l ───…

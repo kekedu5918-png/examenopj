@@ -7,9 +7,6 @@ description: >-
   l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie IV
-  - synthèse-46
-  - 2F.1.b
   - droit pénal général
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -67,13 +64,13 @@ blocs:
 plan:
   - num: '1'
     titre: Peines criminelles (art. 131-1 et 131-2 CP)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Peines correctionnelles (art. 131-3 à 131-9 CP)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Peines contraventionnelles (art. 131-12 à 131-18)
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 45](/fondamentaux/peines-modes-individuation-tableau-p45.jpg)

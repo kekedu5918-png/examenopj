@@ -43,7 +43,7 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
           arrêté — en accès libre, sans compte.
         </p>
         <p className='mt-2 text-sm text-ij-text-muted'>
-          Premium ajoute les ateliers PV et rapport, les enquêtes complètes et le quiz illimité.
+          Premium ajoute les ateliers PV et rapport, les enquêtes d’entraînement et le quiz illimité.
         </p>
       </header>
 
@@ -65,7 +65,7 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
         </div>
         <div className='h-card px-4 py-3'>
           <p className='font-ij-serif text-2xl font-bold tabular-nums text-ij-text'>{countAvecDuree}</p>
-          <p className='font-ij-sans text-xs text-ij-text-muted'>Avec repère durée (plan)</p>
+          <p className='font-ij-sans text-xs text-ij-text-muted'>Avec repère de lecture</p>
         </div>
         <div className='h-card px-4 py-3'>
           <p className='font-ij-serif text-2xl font-bold tabular-nums text-ij-accent'>{countLoi2025}</p>

@@ -164,7 +164,7 @@ export function PricingThreeColumnPage({
       ) : null}
 
       <div
-        className='mx-auto mb-10 flex flex-wrap items-center justify-center gap-1 rounded-full border border-ij-border bg-ij-surface p-1.5 shadow-ij-soft sm:inline-flex'
+        className='mx-auto mb-10 grid w-full max-w-xl grid-cols-2 items-stretch gap-1 rounded-3xl border border-ij-border bg-ij-surface p-1.5 shadow-ij-soft sm:rounded-full'
         role='group'
         aria-labelledby={`${groupId}-label`}
       >
@@ -173,9 +173,10 @@ export function PricingThreeColumnPage({
         </span>
         <button
           type='button'
+          aria-pressed={billing === 'monthly'}
           onClick={() => setBilling('monthly')}
           className={cn(
-            'min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
+            'min-h-11 rounded-full px-3 py-2.5 text-center text-[13px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:px-5 sm:text-sm',
             billing === 'monthly'
               ? 'bg-ij-accent text-white'
               : 'text-ij-text-muted hover:text-ij-text',
@@ -185,15 +186,16 @@ export function PricingThreeColumnPage({
         </button>
         <button
           type='button'
+          aria-pressed={billing === 'session'}
           onClick={() => setBilling('session')}
           className={cn(
-            'min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
+            'min-h-11 rounded-full px-3 py-2.5 text-center text-[13px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:px-5 sm:text-sm',
             billing === 'session'
               ? 'bg-ij-accent text-white'
               : 'text-ij-text-muted hover:text-ij-text',
           )}
         >
-          Pass annuel · 30 €, 12 mois d’accès
+          Pass annuel · 30 €
         </button>
       </div>
 
@@ -206,12 +208,12 @@ export function PricingThreeColumnPage({
           <p className='mt-1 text-sm text-ij-text-muted'>Pour découvrir</p>
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>46 fiches fondamentaux en accès libre</RowOk>
-            <RowOk>165 infractions, mode Par cœur mot pour mot inclus</RowOk>
+            <RowOk>164 infractions, mode Par cœur mot pour mot inclus</RowOk>
             <RowOk>Enquête Alpha en exemple gratuit</RowOk>
             <RowOk>5 questions de quiz et 5 flashcards par jour</RowOk>
             <RowOk>Parcours cadres d’enquête en 7 leçons (compte gratuit)</RowOk>
             <RowOk>Articulation : exercice libre, corrigé Alpha inclus</RowOk>
-            <RowNo>9 enquêtes complètes Premium</RowNo>
+            <RowNo>9 enquêtes Premium d’entraînement (Bravo corrigée + 8 scénarios guidés)</RowNo>
             <RowNo>Ateliers PV et rapport de synthèse, avec correction</RowNo>
             <RowNo>Quiz et flashcards illimités</RowNo>
             <RowNo>Méthodologies détaillées des épreuves 1, 2 et 3</RowNo>
@@ -254,7 +256,7 @@ export function PricingThreeColumnPage({
           )}
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>TOUT le contenu gratuit</RowOk>
-            <RowOk>9 enquêtes Premium complètes + examen blanc chronométré</RowOk>
+            <RowOk>9 enquêtes Premium d’entraînement : Bravo avec documents corrigés, 8 scénarios guidés acte par acte (PV attendus, pièges, corrigé) + examen blanc chronométré</RowOk>
             <RowOk>Quiz illimité + stats de progression</RowOk>
             <RowOk>Flashcards illimitées avec répétition espacée</RowOk>
             <RowOk>Méthodologies détaillées des épreuves 1, 2 et 3</RowOk>
@@ -344,7 +346,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Puis-je tester avant de payer ?',
-    a: "Oui. La création d'un compte donne accès à 7 jours d'essai complet, puis bascule en plan gratuit : 46 fiches fondamentaux, 165 infractions avec le mode Par cœur, enquête Alpha, exercice d'articulation avec corrigé Alpha, parcours en 7 leçons, et 5 questions de quiz comme 5 flashcards par jour. Aucune carte bancaire n'est demandée à l'inscription.",
+    a: "Oui. La création d'un compte donne accès à 7 jours d'essai complet, puis bascule en plan gratuit : 46 fiches fondamentaux, 164 infractions avec le mode Par cœur, enquête Alpha, exercice d'articulation avec corrigé Alpha, parcours en 7 leçons, et 5 questions de quiz comme 5 flashcards par jour. Aucune carte bancaire n'est demandée à l'inscription.",
   },
   {
     q: 'Comment fonctionne la garantie satisfait ou remboursé ?',

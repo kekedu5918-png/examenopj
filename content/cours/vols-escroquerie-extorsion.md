@@ -7,9 +7,6 @@ description: >-
   pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -99,28 +96,28 @@ blocs:
 plan:
   - num: '1'
     titre: Éléments constitutifs
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: Principales circonstances aggravantes (art. 311-4 CP)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Vol avec arme et bande organisée
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Immunité familiale et tentative
-    duree: 14 min
+    duree: 1 min
   - num: '5'
     titre: L'extorsion (art. 312-1 à 312-9 CP)
-    duree: 10 min
+    duree: 30 s
   - num: '6'
     titre: Le chantage (art. 312-10 CP)
-    duree: 12 min
+    duree: 1 min
   - num: '7'
     titre: L'escroquerie (art. 313-1 et 313-2 CP)
-    duree: 10 min
+    duree: 30 s
   - num: '8'
     titre: L'abus de confiance (art. 314-1 à 314-3 CP)
-    duree: 14 min
+    duree: 1 min
 ---
 
 ![p. 56](/fondamentaux/vols-escroquerie-extorsion-schema-p56.jpg)

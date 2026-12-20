@@ -33,6 +33,8 @@ const entDescription =
 export const metadata: Metadata = {
   title: entTitle,
   description: entDescription,
+  // Atterrissage indexable malgré le layout noindex des outils d'entraînement.
+  robots: { index: true, follow: true },
   alternates: { canonical: '/entrainement' },
   ...openGraphForPage('/entrainement', entTitle, entDescription),
 };
@@ -80,7 +82,7 @@ const cardsE1: HubCard[] = [
     Icon: Layers2,
     title: 'Flashcards',
     desc: 'Éléments constitutifs et titres du programme : mémorisation active pour l’écrit.',
-    badge: '165 infractions',
+    badge: '164 infractions',
     badgeClass: 'bg-white text-[#c0392b]',
     exam: 1,
   },

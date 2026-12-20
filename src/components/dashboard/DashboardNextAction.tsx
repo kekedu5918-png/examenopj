@@ -55,11 +55,11 @@ export function DashboardNextAction({
     actionHref = parcours.href;
     actionLabel = 'Reprendre →';
   } else if (todayReviews > 0) {
-    actionLine = `🔄 ${todayReviews} révision${todayReviews > 1 ? 's' : ''} espacée${todayReviews > 1 ? 's' : ''} à faire`;
+    actionLine = `${todayReviews} révision${todayReviews > 1 ? 's' : ''} espacée${todayReviews > 1 ? 's' : ''} à faire aujourd’hui`;
     actionHref = '/entrainement';
     actionLabel = 'Réviser →';
   } else {
-    actionLine = '✅ Tout est à jour ! Explorez les épreuves →';
+    actionLine = 'Tout est à jour. Explorez les épreuves.';
     actionHref = '/epreuves';
     actionLabel = 'Voir les épreuves →';
   }
@@ -73,19 +73,18 @@ export function DashboardNextAction({
     >
       <div
         className={cn(
-          'relative z-[1] overflow-hidden rounded-2xl border p-6 shadow-lg',
-          'border-ij-accent/30 bg-gradient-to-br from-ij-accent-soft via-background to-ij-accent-soft',
+          'h-card relative z-[1] overflow-hidden p-5 sm:p-6',
           '   ',
         )}
       >
         <div className='relative z-[1] space-y-4'>
           <header>
-            <h2 className='text-xl font-semibold tracking-tight text-foreground'>
-              {userName ? `Bonjour ${userName} 👋` : 'Bonjour 👋'}
+            <h2 className='font-ij-serif text-xl font-bold tracking-tight text-ij-text'>
+              {userName ? `Bonjour ${userName}` : 'Bonjour'}
             </h2>
             {streak > 0 ? (
               <p className='mt-1 text-sm font-medium text-ij-warning '>
-                🔥 {streak} jour{streak > 1 ? 's' : ''} de série
+                Série de {streak} jour{streak > 1 ? 's' : ''} — un jour de repos ne la casse pas
               </p>
             ) : null}
           </header>

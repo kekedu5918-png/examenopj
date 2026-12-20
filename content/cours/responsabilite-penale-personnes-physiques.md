@@ -7,9 +7,6 @@ description: >-
   pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie IV
-  - synthèse-46
-  - 2F.1.b
   - droit pénal général
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -71,16 +68,16 @@ blocs:
 plan:
   - num: '1'
     titre: Principes fondateurs
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: La faute intentionnelle (le dol)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: La faute non intentionnelle
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Lien de causalité
-    duree: 14 min
+    duree: 1 min
 ---
 
 ![p. 39](/fondamentaux/responsabilite-penale-personnes-physiques-tableau-p39.jpg)

@@ -8,19 +8,19 @@ import { normalizeForSearch } from '@/utils/search-normalize';
  * F01 à F07 (version 01/12/2025), sections IV et V de chaque chapitre.
  * Référence consultable, pas à apprendre par cœur.
  */
-describe('peines et circonstances aggravantes des 165 fiches', () => {
+describe('peines et circonstances aggravantes des 164 fiches', () => {
   const catalog = getInfractionsCatalog();
   const byFam = (f: string) => catalog.filter((i) => i.fascicule === f);
 
   it('chaque fiche a une entrée peines', () => {
-    expect(catalog).toHaveLength(165);
-    expect(catalog.filter((i) => i.peines)).toHaveLength(165);
+    expect(catalog).toHaveLength(164);
+    expect(catalog.filter((i) => i.peines)).toHaveLength(164);
   });
 
   it.each([
     ['F01', 69, 69, 53],
     ['F02', 27, 27, 21],
-    ['F03', 13, 12, 4],
+    ['F03', 12, 12, 4],
     ['F04', 24, 20, 11],
     ['F05', 9, 9, 8],
     ['F06', 20, 20, 12],
@@ -32,9 +32,9 @@ describe('peines et circonstances aggravantes des 165 fiches', () => {
     expect(rows.filter((i) => (i.peines?.aggravantes.length ?? 0) > 0)).toHaveLength(agg);
   });
 
-  it('les 5 fiches sans peine simple le disent en libellé candidat', () => {
+  it('les 4 fiches sans peine simple le disent en libellé candidat', () => {
     const sans = catalog.filter((i) => !i.peines?.peineSimple);
-    expect(sans).toHaveLength(5);
+    expect(sans).toHaveLength(4);
     for (const item of sans) {
       expect(normalizeForSearch(item.peines?.source ?? '')).toContain(
         'peine simple non renseignee dans le programme officiel',

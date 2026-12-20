@@ -7,9 +7,6 @@ description: >-
   pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie I
-  - synthèse-46
-  - 2F.1.b
   - procédure
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -66,28 +63,28 @@ blocs:
 plan:
   - num: '1'
     titre: Le Procureur de la République
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: 'L''OPJ : qualité et habilitation'
-    duree: 12 min
+    duree: 2 min
   - num: '3'
     titre: 'L''APJ : collaborateur de l''OPJ'
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: APJA et AE
-    duree: 14 min
+    duree: 1 min 30
   - num: '5'
     titre: Tableau des compétences en flagrance
-    duree: 10 min
+    duree: 1 min
   - num: '6'
     titre: Principe de compétence ordinaire
-    duree: 10 min
+    duree: 1 min
   - num: '7'
     titre: Cas particulier IDF
-    duree: 12 min
+    duree: 1 min 30
   - num: '8'
     titre: Extensions de compétence
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 14](/fondamentaux/information-judiciaire-schema-p14.jpg)

@@ -7,9 +7,6 @@ description: >-
   complète pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie II
-  - synthèse-46
-  - 2F.1.b
   - mesures enquête
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -68,19 +65,19 @@ blocs:
 plan:
   - num: '1'
     titre: Conditions cumulatives de placement
-    duree: 10 min
+    duree: 2 min
   - num: '2'
     titre: Durées selon le régime
-    duree: 12 min
+    duree: 2 min
   - num: '3'
     titre: Les 12 droits du gardé à vue
-    duree: 10 min
+    duree: 2 min
   - num: '4'
     titre: L'avocat en GAV
-    duree: 14 min
+    duree: 2 min
   - num: '5'
     titre: Obligations procédurales OPJ
-    duree: 10 min
+    duree: 2 min
 timeline:
   - temps: Étape 1
     event: 0h ──── 24h ──── 48h ──── 72h ──── 96h ────…

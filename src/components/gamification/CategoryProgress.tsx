@@ -9,25 +9,25 @@ const URGENCY_STYLES = {
   critical: {
     bar: 'bg-ij-danger',
     badge: 'bg-ij-danger/10 text-ij-danger',
-    label: '🔴 Urgent — À revoir',
+    label: 'Prioritaire — à revoir',
     border: 'border-ij-danger/30',
   },
   high: {
     bar: 'bg-ij-warning',
     badge: 'bg-ij-warning/10 text-ij-warning',
-    label: '⚠️ À prioritiser',
+    label: 'À prioritiser',
     border: 'border-ij-warning/20',
   },
   medium: {
     bar: 'bg-ij-warning',
     badge: 'bg-ij-warning/30 text-ij-warning',
-    label: '📈 À consolider',
+    label: 'À consolider',
     border: 'border-ij-warning/20',
   },
   low: {
     bar: 'bg-ij-success',
     badge: 'bg-ij-success/30 text-ij-success',
-    label: '✅ En bonne voie',
+    label: 'En bonne voie',
     border: 'border-ij-success/20',
   },
 };
@@ -76,7 +76,7 @@ export function CategoryProgress({
     return (
       <Card className='border border-ij-accent/20 bg-ij-surface'>
         <CardHeader>
-          <CardTitle className='text-ij-text'>📊 Maîtrise par thème</CardTitle>
+          <CardTitle className='text-ij-text'>Maîtrise par thème</CardTitle>
         </CardHeader>
         <CardContent>
           <p className='text-sm text-ij-text-muted'>
@@ -98,7 +98,7 @@ export function CategoryProgress({
     <Card className='border border-ij-accent/20 bg-ij-surface'>
       <CardHeader className='pb-2'>
         <CardTitle className='text-ij-text'>
-          📊 Maîtrise par thème
+          Maîtrise par thème
           <span className='ml-2 text-sm font-normal text-ij-text-muted'>({categories.length} thème{categories.length > 1 ? 's' : ''} pratiqués)</span>
         </CardTitle>
       </CardHeader>

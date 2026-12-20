@@ -291,7 +291,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                 </div>
                 {it.dureeLectureMinutes != null ? (
                   <p className='mt-1 font-ij-sans text-xs text-ij-text-subtle'>
-                    ~{it.dureeLectureMinutes} min de lecture (plan détaillé)
+                    ~{it.dureeLectureMinutes} min de lecture
                   </p>
                 ) : null}
                 {it.description ? (

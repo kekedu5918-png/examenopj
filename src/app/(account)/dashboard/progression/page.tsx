@@ -46,7 +46,7 @@ export default async function ProgressionPage() {
   return (
     <AccountDashboardSection>
       <h1 className='text-2xl font-bold text-ds-text-primary '>Statistiques et progression</h1>
-      <p className='text-ds-text-muted '>Suivi global de ton avancement, streaks, badges et révisions prioritaires.</p>
+      <p className='text-ds-text-muted '>Suivi global de votre avancement, série, badges et révisions prioritaires.</p>
 
       {/* Gamification */}
       <div className='grid gap-4 md:grid-cols-2'>

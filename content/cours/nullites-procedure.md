@@ -7,9 +7,6 @@ description: >-
   actes pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie III
-  - synthèse-46
-  - 2F.1.b
   - phase juridictionnelle
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -61,16 +58,16 @@ blocs:
 plan:
   - num: '1'
     titre: Nullités textuelles (liste principale)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Nullités substantielles (exemples)
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Effets de la nullité (art. 174 CPP)
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Règle du dernier mémoire (30/09/2025)
-    duree: 14 min
+    duree: 1 min 30
 ---
 
 ![p. 34](/fondamentaux/nullites-procedure-tableau-p34.jpg)

@@ -7,9 +7,6 @@ description: >-
   blanchiment pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -79,13 +76,13 @@ blocs:
 plan:
   - num: '1'
     titre: Régime dérogatoire CO du trafic (art. 706-73 3° CPP) — usage hors CO
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Tableau des infractions (de la plus grave à la moins grave)
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Usage illicite et passeur in corpore
-    duree: 10 min
+    duree: 1 min 30
 ---
 
 ![p. 61](/fondamentaux/atteintes-autorite-corruption-tableau-p61.jpg)

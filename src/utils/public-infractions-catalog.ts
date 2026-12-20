@@ -96,8 +96,18 @@ export function toPublicRecapSections(): PublicRecapSection[] {
               s.fascicule as 'F02' | 'F03' | 'F04' | 'F05' | 'F06' | 'F07'
             ],
           ),
-    rows: s.rows
-      .filter((r) => !r.infraction.includes('À compléter'))
+    // Double classement sans doublon au catalogue : les fiches rattachées à
+    // une autre famille (ex. homicide et blessures routiers, aussi en
+    // circulation) sont réinjectées dans la première section de cette famille.
+    rows: [
+      ...s.rows,
+      ...(recapSections.find((x) => x.fascicule === s.fascicule) === s
+        ? recapSections
+            .filter((x) => x.fascicule !== s.fascicule)
+            .flatMap((x) => x.rows.filter((r) => r.alsoInFascicules?.includes(s.fascicule)))
+        : []),
+    ]
+      .filter((r) => !r.infraction.includes('À compléter') && !r.fusionnee)
       .map((r) => ({
         infraction: r.infraction,
         legal: r.legal,

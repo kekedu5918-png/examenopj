@@ -7,9 +7,6 @@ description: >-
   connaître pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -84,13 +81,13 @@ blocs:
 plan:
   - num: '1'
     titre: Le recel (art. 321-1 et 321-2 CP)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Le blanchiment (art. 324-1 et 324-2 CP)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Destructions et dégradations (art. 322-1 et suiv.)
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 58](/fondamentaux/stupefiants-trafic-tableau-p58.jpg)

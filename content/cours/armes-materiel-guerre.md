@@ -7,9 +7,6 @@ description: >-
   infractions associées pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -68,13 +65,13 @@ blocs:
 plan:
   - num: '1'
     titre: Classification légale (art. R. 311-2 CSI)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Principales infractions
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Infractions graves en matière d'armes
-    duree: 10 min
+    duree: 1 min 30
 ---
 
 ![p. 62](/fondamentaux/atteintes-nation-terrorisme-tableau-p62.jpg)

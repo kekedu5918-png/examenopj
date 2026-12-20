@@ -7,9 +7,6 @@ description: >-
   pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie I
-  - synthèse-46
-  - 2F.1.b
   - procédure
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -66,19 +63,19 @@ blocs:
 plan:
   - num: '1'
     titre: Caractère et ouverture
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Pouvoirs du juge d'instruction
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Les 4 statuts sous instruction
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: La commission rogatoire
-    duree: 14 min
+    duree: 1 min
   - num: '5'
     titre: Clôture (art. 175 et suiv.)
-    duree: 10 min
+    duree: 1 min
 timeline:
   - temps: Étape 1
     event: Avis de fin d'instruction (art

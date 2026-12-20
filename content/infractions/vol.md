@@ -1,6 +1,6 @@
 ---
 title: "Vol"
-tags: ["biens", "311", "F02"]
+tags: ["biens", "311"]
 description: "Vol (art. 311-1 C.P.) — soustraction frauduleuse de la chose d'autrui. Peines, aggravations et pièges examen."
 ---
 

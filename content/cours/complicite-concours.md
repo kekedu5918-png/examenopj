@@ -7,9 +7,6 @@ description: >-
   criminalité et cumul de peines pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie IV
-  - synthèse-46
-  - 2F.1.b
   - droit pénal général
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -68,13 +65,13 @@ blocs:
 plan:
   - num: '1'
     titre: La coaction
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Les 3 conditions de la complicité
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Régime et effets
-    duree: 10 min
+    duree: 1 min
 ---
 
 # Complicité, coaction, concours d'infractions

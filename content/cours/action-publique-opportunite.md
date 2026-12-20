@@ -7,9 +7,6 @@ description: >-
   classement sans suite pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie III
-  - synthèse-46
-  - 2F.1.b
   - phase juridictionnelle
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -69,16 +66,16 @@ blocs:
 plan:
   - num: '1'
     titre: 'L''action publique : définition et titulaires'
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: 'L''action civile : exercice et choix de juridiction'
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Extinction de l'action publique
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Interaction entre les deux actions
-    duree: 14 min
+    duree: 1 min
 ---
 
 # Action publique, opportunité, politique pénale

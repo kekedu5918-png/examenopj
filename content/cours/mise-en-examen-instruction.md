@@ -7,9 +7,6 @@ description: >-
   et droits pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie III
-  - synthèse-46
-  - 2F.1.b
   - phase juridictionnelle
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -62,16 +59,16 @@ blocs:
 plan:
   - num: '1'
     titre: Le contrôle judiciaire (CJ, art. 138 CPP)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: L'ARSE (art. 142-5 à 142-13 CPP)
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: La détention provisoire (art. 143-1 à 148 CPP)
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Durées de la DP
-    duree: 14 min
+    duree: 1 min 30
 ---
 
 ![p. 29](/fondamentaux/mise-en-examen-instruction-tableau-p29.jpg)

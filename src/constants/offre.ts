@@ -5,7 +5,7 @@ import { TRIAL_DAYS } from '@/features/access/trial-window';
  * écrans freemium. Alignés sur les gardes d'accès réelles du code :
  *
  * - Gratuit (sans compte ou compte freemium) : les 46 fiches fondamentaux
- *   (`/fondamentaux`, aucune garde), le référentiel des 165 infractions et
+ *   (`/fondamentaux`, aucune garde), le référentiel des 164 infractions et
  *   son mode Par cœur mot pour mot (`/infractions`, aucune garde),
  *   l'enquête Alpha (`premium: false`), quiz et flashcards plafonnés
  *   (voir `FREEMIUM_*_PER_DAY` dans `features/access/get-content-access`),
@@ -33,7 +33,7 @@ export const OFFRE_ESSAI_LABEL = `Essai ${OFFRE_ESSAI_JOURS} jours d’accès co
 
 export const OFFRE_GRATUIT_FEATURES: readonly string[] = [
   '46 fiches fondamentaux en accès libre',
-  '165 infractions, mode Par cœur mot pour mot inclus',
+  '164 infractions, mode Par cœur mot pour mot inclus',
   '5 questions de quiz et 5 flashcards par jour',
   'Enquête Alpha en exemple gratuit',
   'Articulation : exercice libre, corrigé Alpha inclus',
@@ -43,7 +43,7 @@ export const OFFRE_GRATUIT_FEATURES: readonly string[] = [
 export const OFFRE_PREMIUM_FEATURES: readonly string[] = [
   'Atelier rédaction de PV, modèles et correction',
   'Rapport de synthèse avec correction',
-  '9 enquêtes complètes Premium, corrigées, Alpha gratuite',
+  '9 enquêtes Premium d’entraînement : Bravo corrigée, 8 scénarios guidés acte par acte',
   'Examen blanc chronométré, 3 épreuves corrigées',
   'Méthodologies détaillées des épreuves 1, 2 et 3',
   'Articulation : modèles corrigés Bravo et enquête incidente',
@@ -59,6 +59,6 @@ export const OFFRE_PASS_FEATURES: readonly string[] = [
 
 /** Réponse FAQ « gratuit vs Premium » — même vérité que les listes ci-dessus. */
 export const OFFRE_FAQ_DIFFERENCE =
-  `L’accès gratuit donne déjà les 46 fiches fondamentaux, les 165 infractions avec le mode Par cœur mot pour mot, l’enquête Alpha en exemple, l’exercice d’articulation avec son corrigé Alpha, ainsi que 5 questions de quiz et 5 flashcards par jour. ` +
+  `L’accès gratuit donne déjà les 46 fiches fondamentaux, les 164 infractions avec le mode Par cœur mot pour mot, l’enquête Alpha en exemple, l’exercice d’articulation avec son corrigé Alpha, ainsi que 5 questions de quiz et 5 flashcards par jour. ` +
   `À l’inscription, ${OFFRE_ESSAI_JOURS} jours d’accès complet sont offerts, sans carte bancaire. ` +
-  `Premium (4,99 €/mois ou Pass annuel 30 €) débloque ensuite l’atelier rédaction de PV et sa correction, le rapport de synthèse, les 9 enquêtes complètes Premium, corrigées, l’examen blanc chronométré des 3 épreuves, les méthodologies détaillées des épreuves 1, 2 et 3, les modèles d’articulation corrigés Bravo et enquête incidente, et le quiz comme les flashcards en illimité.`;
+  `Premium (4,99 €/mois ou Pass annuel 30 €) débloque ensuite l’atelier rédaction de PV et sa correction, le rapport de synthèse, les 9 enquêtes Premium d’entraînement (Bravo avec documents corrigés, 8 scénarios guidés acte par acte), l’examen blanc chronométré des 3 épreuves, les méthodologies détaillées des épreuves 1, 2 et 3, les modèles d’articulation corrigés Bravo et enquête incidente, et le quiz comme les flashcards en illimité.`;

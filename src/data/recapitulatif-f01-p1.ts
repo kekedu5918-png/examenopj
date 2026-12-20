@@ -267,6 +267,7 @@ export const recapSectionF01P1 = {
         '**CONDUCTEUR DE VTM** / **FAUTE + AU MOINS UN COMPORTEMENT DANGEREUX PRÉVU PAR LA LOI (éthanol, stupéfiants, excès vitesse ≥30 km/h, défaut de permis, fuite, téléphone tenu, refus d\'obtempérer, écran, etc.)** / **MORT** / **CAUSALITÉ** / **PAS D\'INTENTION DE DONNER LA MORT**',
       moral: '**ABSENCE D\'INTENTION HOMICIDE** / **COMMISSION D\'UNE FAUTE QUALIFIÉE AVEC COMPORTEMENT DANGEREUX**',
       priorite: 'core',
+      alsoInFascicules: ['F03'],
     },
     {
       infraction: '**Les blessures routières — ITT > 3 mois**',
