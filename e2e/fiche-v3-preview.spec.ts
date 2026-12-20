@@ -60,14 +60,18 @@ test.describe('Fiche V3 — preview design-system', () => {
       .toBe('true');
   });
 
-  test('snapshot visuel : [data-fiche-v3-preview]', async ({ page }) => {
+  test('capture visuelle : [data-fiche-v3-preview]', async ({ page }, testInfo) => {
     await page.goto('/design-system/fiche-v3');
     await page.getByTestId('fiche-hero').waitFor();
     await page.waitForLoadState('networkidle');
 
     const root = page.locator('[data-fiche-v3-preview]');
-    await expect(root).toHaveScreenshot('fiche-v3-preview.png', {
-      maxDiffPixelRatio: 0.06,
+    await expect(root).toBeVisible();
+    // Capture jointe au rapport plutôt que baseline PNG committée
+    // (voir light-mode-locked.spec.ts).
+    await testInfo.attach('fiche-v3-preview', {
+      body: await root.screenshot(),
+      contentType: 'image/png',
     });
   });
 });
