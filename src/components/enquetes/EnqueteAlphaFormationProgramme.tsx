@@ -5,7 +5,6 @@ import { BookOpen, ClipboardList, GraduationCap } from 'lucide-react';
 import { AlphaCadresFlagranceFiche } from '@/components/cours/formation/AlphaCadresFlagranceFiche';
 import { AlphaPvFormalismFiche } from '@/components/cours/formation/AlphaPvFormalismFiche';
 import {
-  ALPHA_FORMATION_PLACEHOLDER,
   ALPHA_FORMATION_SCENARIO,
   ALPHA_FORMATION_SECTIONS,
   ALPHA_FORMATION_TITRE,
@@ -13,8 +12,8 @@ import {
 import { cn } from '@/utils/cn';
 
 /**
- * Programme de formation (document centre) pour l’enquête Alpha.
- * Les onglets Sujet / Articulation / PV / Rapport restent inchangés en dessous.
+ * Programme de formation pour l’enquête Alpha : synthèse candidat de chaque
+ * thème, fiches riches pour les deux thèmes procédure déjà détaillés.
  */
 export function EnqueteAlphaFormationProgramme() {
   return (
@@ -45,7 +44,7 @@ export function EnqueteAlphaFormationProgramme() {
             </span>
           </div>
           <p className='mt-3 text-xs leading-relaxed text-[#5f5f64]'>
-            Fiches enrichissables — bascule vers l’onglet <strong className='text-[#5f5f64]'>Planches PDF</strong> pour le
+            Synthèse de chaque thème du programme — bascule vers l’onglet <strong className='text-[#5f5f64]'>Planches PDF</strong> pour le
             sujet et les corrigés.
           </p>
         </div>
@@ -69,11 +68,7 @@ export function EnqueteAlphaFormationProgramme() {
                     <div className='rounded-xl border border-[#e6e6e1] bg-[#111113]/25 p-4'>
                       <p className='text-sm font-semibold leading-snug text-[#111113]'>{item.titre}</p>
                       <div className='mt-3 border-l-2 border-[#1b4d3e]/40 pl-3 text-sm leading-relaxed text-[#5f5f64]'>
-                        {item.corps === ALPHA_FORMATION_PLACEHOLDER ? (
-                          <span className='font-mono text-[#9a6b12]'>{ALPHA_FORMATION_PLACEHOLDER}</span>
-                        ) : (
-                          item.corps
-                        )}
+                        {item.corps}
                       </div>
                     </div>
                   </li>
@@ -90,10 +85,6 @@ export function EnqueteAlphaFormationProgramme() {
                           <AlphaCadresFlagranceFiche />
                         ) : item.richModuleId === 'pv-formalisme-probant' ? (
                           <AlphaPvFormalismFiche />
-                        ) : item.corps === ALPHA_FORMATION_PLACEHOLDER ? (
-                          <div className='border-l-2 border-[#1b4d3e]/40 pl-3'>
-                            <span className='font-mono text-[#9a6b12]'>{ALPHA_FORMATION_PLACEHOLDER}</span>
-                          </div>
                         ) : (
                           <div className='border-l-2 border-[#1b4d3e]/40 pl-3'>{item.corps}</div>
                         )}

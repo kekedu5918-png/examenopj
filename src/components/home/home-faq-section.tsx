@@ -6,7 +6,8 @@ import { HOME_PAGE_FAQ_ITEMS } from '@/data/home-faq';
 export function HomeFaqSection() {
   return (
     <section
-      className='border-t border-ij-border bg-ij-bg px-4 py-14 md:py-20'
+      id='faq'
+      className='scroll-mt-24 border-t border-ij-border bg-ij-bg px-4 py-14 md:py-20'
       aria-labelledby='home-faq-heading'
     >
       <div className='mx-auto max-w-3xl'>

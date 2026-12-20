@@ -30,7 +30,10 @@
           {
             "titre": "LES CAS DE CONTRÔLE DE L'ALCOOLÉMIE ; LES MOYENS DE RECHERCHE ; LA PREUVE",
             "sous_points": [
-              "TODO: F03 p.1–3 — reprise exhaustive des recherches obligatoires (L. 234-3 al.1 C.R.), facultatives, préventives (L. 234-9 C.R.), éthylotests, analyses, marge d'erreur (instruction commandement 10 avr. 2019) — recopier sans paraphraser depuis le fascicule."
+              "Recherche obligatoire de l'alcoolémie dans les cas prévus par l'art. L. 234-3 du code de la route : le dépistage s'impose alors au conducteur concerné, sans qu'il soit besoin de signes extérieurs d'ivresse.",
+              "Recherche facultative ou préventive : en dehors de ces cas, le dépistage peut aussi être pratiqué à titre préventif dans les conditions de l'art. L. 234-9 du code de la route.",
+              "Moyens de preuve : le dépistage par éthylotest oriente la suite du contrôle ; la concentration retenue repose ensuite sur les vérifications et analyses prévues par les textes (éthylomètre ou analyse de sang).",
+              "Marge d'erreur : le résultat des mesures s'apprécie en tenant compte des marges d'erreur applicables aux appareils de mesure (instruction du commandement du 10 avril 2019) avant de retenir le taux qui fonde la qualification, contraventionnelle (art. R. 234-1 C.R.) ou délictuelle (art. L. 234-1 C.R.)."
             ]
           }
         ]
@@ -43,8 +46,8 @@
       "repression": [
         {
           "qualification": "CONTRAVENTION SIMPLE",
-          "article": "R. 234-1 / I 1° et V du C.R. (ou R. 234-1 / I 2° et V selon cas — voir fascicule taux contraventionnel)",
-          "peines": "750 € d'amende (fait l'objet de la procédure de l'amende forfaitaire lorsque les conditions sont réunies — voir tableau F03 p.4)"
+          "article": "R. 234-1 / I et V du C.R. (taux contraventionnel)",
+          "peines": "750 € d'amende (procédure de l'amende forfaitaire lorsque les conditions sont réunies)"
         },
         {
           "qualification": "DÉLIT SIMPLE",

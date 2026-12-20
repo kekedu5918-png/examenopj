@@ -4,7 +4,7 @@ import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { getSiteLastUpdatedLabel } from '@/constants/site';
 
 const colLink =
-  'text-sm text-ij-text-muted transition-colors duration-150 hover:text-ij-text hover:translate-x-0.5 inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+  'inline-flex min-h-10 items-center text-sm text-ij-text-muted transition-colors duration-150 hover:text-ij-text hover:translate-x-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
 
 export function Footer() {
   return (
@@ -30,7 +30,7 @@ export function Footer() {
         <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-4'>
           <div>
             <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Apprendre</p>
-            <ul className='space-y-2.5'>
+            <ul className='space-y-0.5'>
               {[
                 { href: '/fondamentaux', label: 'Fondamentaux' },
                 { href: '/infractions', label: 'Infractions' },
@@ -49,7 +49,7 @@ export function Footer() {
             <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>
               S&apos;entraîner
             </p>
-            <ul className='space-y-2.5'>
+            <ul className='space-y-0.5'>
               {[
                 { href: '/entrainement/quiz', label: 'Quiz' },
                 { href: '/entrainement/flashcards', label: 'Flashcards' },
@@ -67,7 +67,7 @@ export function Footer() {
           </div>
           <div>
             <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Premium</p>
-            <ul className='space-y-2.5'>
+            <ul className='space-y-0.5'>
               {[
                 { href: '/pricing', label: 'Tarifs & abonnements' },
                 { href: '/inscription', label: "Créer un compte" },
@@ -83,7 +83,7 @@ export function Footer() {
           </div>
           <div>
             <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Informations</p>
-            <ul className='space-y-2.5'>
+            <ul className='space-y-0.5'>
               {[
                 { href: '/a-propos', label: 'À propos' },
                 { href: '/contact', label: 'Contact' },

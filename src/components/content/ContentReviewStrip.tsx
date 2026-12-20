@@ -15,11 +15,9 @@ type Props = {
  * Rappel : relecture pédagogique datée + obligation de contrôle Légifrance / fascicule officiel.
  */
 export function ContentReviewStrip({ className, compact }: Props) {
-  const formatted = new Date(CONTENT_REVIEW.lastReviewDate).toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  // Pas de date affichée : la dernière passe datée connue (2026-04-05) ne
+  // reflète plus le contenu en ligne. Réafficher une date seulement après
+  // une passe éditoriale réelle, en mettant à jour CONTENT_REVIEW.
 
   if (compact) {
     return (
@@ -31,7 +29,7 @@ export function ContentReviewStrip({ className, compact }: Props) {
       >
         <ShieldCheck className='h-3.5 w-3.5 shrink-0 text-ij-accent/80' aria-hidden />
         <span>
-          Relecture pédagogique : <time dateTime={CONTENT_REVIEW.lastReviewDate}>{formatted}</time> —{' '}
+          Relecture pédagogique —{' '}
           {CONTENT_REVIEW.scopeShort}{' '}
           <Link href={LEGIFRANCE_HOME} className='text-ij-accent hover:underline' target='_blank' rel='noopener noreferrer'>
             Légifrance
@@ -53,8 +51,7 @@ export function ContentReviewStrip({ className, compact }: Props) {
         <div className='min-w-0 flex-1 space-y-1'>
           <p className='font-semibold text-ij-accent'>Contrôle des contenus</p>
           <p className='text-xs leading-relaxed text-ij-text-muted'>
-            Dernière passe éditoriale : <time dateTime={CONTENT_REVIEW.lastReviewDate}>{formatted}</time>
-            <span className='text-ij-text-muted'> · </span>
+            Passe éditoriale —{' '}
             {CONTENT_REVIEW.scopeShort} La référence reste votre <strong className='text-ij-text'>support institutionnel</strong> et les{' '}
             <Link href={LEGIFRANCE_HOME} className='font-medium text-ij-accent hover:underline' target='_blank' rel='noopener noreferrer'>
               textes en vigueur sur Légifrance

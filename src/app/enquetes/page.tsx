@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 export default function EnquetesHubPage() {
   return (
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.coursHub} pad='default'>
-      <nav className='mb-6 text-sm text-[#111113]'>
-        <Link href='/entrainement' className='text-[#111113] hover:opacity-90'>
+      <nav className='mb-4 flex items-center text-sm text-[#111113] sm:mb-6' aria-label='Fil d’Ariane'>
+        <Link href='/entrainement' className='inline-flex min-h-10 items-center px-1 text-[#111113] hover:opacity-90'>
           Entraînement
         </Link>
         <span className='mx-2'>/</span>
@@ -49,11 +49,11 @@ export default function EnquetesHubPage() {
           <strong className='text-[#111113]'>rédaction</strong> sous contrainte — le même geste que le jour J.
         </p>
         <div className='flex flex-wrap gap-3 pt-1 text-sm'>
-          <Link href='/epreuves' className='text-[#111113] underline-offset-4 hover:underline'>
+          <Link href='/epreuves' className='inline-flex min-h-10 items-center px-1 text-[#111113] underline-offset-4 hover:underline'>
             Détail des 3 épreuves
           </Link>
           <span className='text-[#5f5f64]'>·</span>
-          <Link href='/entrainement/articulation' className='text-[#111113] underline-offset-4 hover:underline'>
+          <Link href='/entrainement/articulation' className='inline-flex min-h-10 items-center px-1 text-[#111113] underline-offset-4 hover:underline'>
             Articulation interactive
           </Link>
         </div>

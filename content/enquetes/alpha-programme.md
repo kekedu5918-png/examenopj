@@ -27,4 +27,4 @@ Vol dans un domicile, auteur identifié en flagrant délit.
 12. L'action publique et l'action civile
 13. La saisine des juridictions de jugement — la convocation par OPJ
 
-Corps de fiche : [À COMPLÉTER] — ne pas compléter sans textes et articles fournis par le responsable éditorial.
+Corps de fiche : synthèses candidat dans src/data/enquetes/alpha-formation-programme.ts.

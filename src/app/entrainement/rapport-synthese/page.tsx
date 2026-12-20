@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Atelier rapport de synthèse OPJ — dossiers complets, correction IA. Préparez l'épreuve 2 avec des cas réalistes.",
   robots: { index: true, follow: true },
+  alternates: { canonical: '/entrainement/rapport-synthese' },
 };
 
 export default async function RapportSynthesePage() {

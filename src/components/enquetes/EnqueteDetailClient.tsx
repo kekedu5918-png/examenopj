@@ -237,7 +237,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
                 className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-[#c0392b] data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
               >
                 <GraduationCap className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
-                Programme formation (document centre)
+                Programme de formation
               </TabsTrigger>
               <TabsTrigger
                 value='planches'

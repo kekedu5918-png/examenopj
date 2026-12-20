@@ -73,7 +73,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Le vol », IV-V"
+    "source": "Programme officiel — biens, chapitre « Le vol », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -117,7 +117,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « L'extorsion », IV-V"
+    "source": "Programme officiel — biens, chapitre « L'extorsion », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -137,7 +137,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Le chantage », IV-V"
+    "source": "Programme officiel — biens, chapitre « Le chantage », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -148,7 +148,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « La demande de fonds sous contrainte », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — biens, chapitre « La demande de fonds sous contrainte », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F02",
@@ -168,7 +168,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « L'escroquerie », IV-V"
+    "source": "Programme officiel — biens, chapitre « L'escroquerie », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -179,7 +179,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Les filouteries », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — biens, chapitre « Les filouteries », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F02",
@@ -203,7 +203,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « L'abus de confiance », IV-V"
+    "source": "Programme officiel — biens, chapitre « L'abus de confiance », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -223,7 +223,7 @@
     "tentative": null,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Le recel », IV-V — tentative : oui pour le recel aggravé crime uniquement, non pour le recel simple (V) ; champ tentative laissé à null faute de réponse unique"
+    "source": "Programme officiel — biens, chapitre « Le recel », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — tentative : oui pour le recel aggravé crime uniquement, non pour le recel simple (V) ; tentative non tranchée faute de réponse unique"
   },
   {
     "fascicule": "F02",
@@ -247,7 +247,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « La non-justification de ressources », IV-V"
+    "source": "Programme officiel — biens, chapitre « La non-justification de ressources », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -271,7 +271,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destruction, dégradation et détérioration ne présentant pas un danger pour les personnes et entraînant un dommage important », IV-V"
+    "source": "Programme officiel — biens, chapitre « Destruction, dégradation et détérioration ne présentant pas un danger pour les personnes et entraînant un dommage important », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -282,7 +282,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations ne présentant pas un danger pour les personnes et entraînant un dommage léger », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — biens, chapitre « Destructions, dégradations et détériorations ne présentant pas un danger pour les personnes et entraînant un dommage léger », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F02",
@@ -302,7 +302,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations par inscriptions, signes et dessins communément appelés « tags » », IV-V"
+    "source": "Programme officiel — biens, chapitre « Destructions, dégradations et détériorations par inscriptions, signes et dessins communément appelés « tags » », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -318,7 +318,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations portant sur des biens culturels publics ou classés », IV-V"
+    "source": "Programme officiel — biens, chapitre « Destructions, dégradations et détériorations portant sur des biens culturels publics ou classés », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -362,7 +362,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations dangereuses pour les personnes (infraction intentionnelle) », IV-V"
+    "source": "Programme officiel — biens, chapitre « Destructions, dégradations et détériorations dangereuses pour les personnes (infraction intentionnelle) », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -391,11 +391,11 @@
         "peine": "5 ans d'emprisonnement et 100 000 € d'amende"
       },
       {
-        "circonstance": "Art. 322-5 al. 5 C.P. — incendie ayant provoqué pour autrui une ITT pendant au moins huit jours (texte du fascicule), appliqué à l'al. 1",
+        "circonstance": "Art. 322-5 al. 5 C.P. — incendie ayant provoqué pour autrui une ITT pendant au moins huit jours (texte du programme officiel), appliqué à l'al. 1",
         "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
       },
       {
-        "circonstance": "Art. 322-5 al. 5 C.P. — incendie ayant provoqué pour autrui une ITT pendant au moins huit jours (texte du fascicule), appliqué à l'al. 2",
+        "circonstance": "Art. 322-5 al. 5 C.P. — incendie ayant provoqué pour autrui une ITT pendant au moins huit jours (texte du programme officiel), appliqué à l'al. 2",
         "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
       },
       {
@@ -410,7 +410,7 @@
     "tentative": false,
     "complicite": false,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Destructions, dégradations et détériorations dangereuses pour les personnes (infraction non intentionnelle) », IV-V"
+    "source": "Programme officiel — biens, chapitre « Destructions, dégradations et détériorations dangereuses pour les personnes (infraction non intentionnelle) », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -426,7 +426,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Diffusion de procédés permettant la fabrication d'engins de destruction », IV-V"
+    "source": "Programme officiel — biens, chapitre « Diffusion de procédés permettant la fabrication d'engins de destruction », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -442,7 +442,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Détention ou transport de substances ou produits incendiaires ou explosifs en vue de la préparation de destruction, dégradation ou détérioration dangereuses ou d'une atteinte aux personnes », IV-V"
+    "source": "Programme officiel — biens, chapitre « Détention ou transport de substances ou produits incendiaires ou explosifs en vue de la préparation de destruction, dégradation ou détérioration dangereuses ou d'une atteinte aux personnes », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -453,7 +453,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Détention ou transport de substances ou produits incendiaires ou explosifs sans motif légitime permettant de commettre des destructions, dégradations ou détériorations dangereuses », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — biens, chapitre « Détention ou transport de substances ou produits incendiaires ou explosifs sans motif légitime permettant de commettre des destructions, dégradations ou détériorations dangereuses », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F02",
@@ -464,7 +464,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Menaces de destruction, de dégradation ou de détérioration sans condition », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — biens, chapitre « Menaces de destruction, de dégradation ou de détérioration sans condition », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F02",
@@ -480,7 +480,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Menaces de destruction, de dégradation ou de détérioration avec condition », IV-V"
+    "source": "Programme officiel — biens, chapitre « Menaces de destruction, de dégradation ou de détérioration avec condition », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -491,7 +491,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Fausses alertes », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — biens, chapitre « Fausses alertes », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F02",
@@ -519,7 +519,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Accès ou maintien frauduleux dans un système de traitement automatisé de données », IV-V"
+    "source": "Programme officiel — biens, chapitre « Accès ou maintien frauduleux dans un système de traitement automatisé de données », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -543,7 +543,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Entrave au fonctionnement d'un système de traitement automatisé de données », IV-V"
+    "source": "Programme officiel — biens, chapitre « Entrave au fonctionnement d'un système de traitement automatisé de données », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -567,7 +567,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Introduction, suppression ou modification frauduleuse de données », IV-V"
+    "source": "Programme officiel — biens, chapitre « Introduction, suppression ou modification frauduleuse de données », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -603,7 +603,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Importation, détention, offre, cession, mise à disposition de toutes données adaptées pour commettre les infractions d'atteintes aux systèmes de traitement automatisé de données », IV-V"
+    "source": "Programme officiel — biens, chapitre « Importation, détention, offre, cession, mise à disposition de toutes données adaptées pour commettre les infractions d'atteintes aux systèmes de traitement automatisé de données », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -631,7 +631,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Association de malfaiteurs en informatique », IV-V"
+    "source": "Programme officiel — biens, chapitre « Association de malfaiteurs en informatique », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F02",
@@ -647,7 +647,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F02 SDCP, version au 01/12/2025, chapitre « Contrefaçons et falsifications de chèques ou autre instrument de paiement », IV-V — tentative : oui (V), la tentative des délits du 3° de l'art. L. 163-3 n'étant pas expressément prévue"
+    "source": "Programme officiel — biens, chapitre « Contrefaçons et falsifications de chèques ou autre instrument de paiement », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — tentative : oui (V), la tentative des délits du 3° de l'art. L. 163-3 n'étant pas expressément prévue"
   },
   {
     "fascicule": "F03",
@@ -658,7 +658,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « La conduite sous l'empire d'un état alcoolique », IV-V — IV : aucune circonstance aggravante ; peineSimple = valeur du tableau V du fascicule F03 (3 ans), écart 3/4 ans non tranché"
+    "source": "Programme officiel — circulation routière, chapitre « La conduite sous l'empire d'un état alcoolique », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; peine simple retenue : 3 ans (écart 3/4 ans non tranché)"
   },
   {
     "fascicule": "F03",
@@ -669,7 +669,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « La conduite en état d'ivresse », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — circulation routière, chapitre « La conduite en état d'ivresse », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F03",
@@ -685,7 +685,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « La conduite après usage de substances ou plantes classées comme stupéfiants », IV-V"
+    "source": "Programme officiel — circulation routière, chapitre « La conduite après usage de substances ou plantes classées comme stupéfiants », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F03",
@@ -696,7 +696,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le délit de fuite », IV-V — IV : aucune circonstance aggravante ; le IV rappelle le doublement des peines des art. 221-6 et 222-19 C.P. prévu par l'art. 434-10 al. 2 (véhicule ou engin terrestre sans moteur, fluvial ou maritime)"
+    "source": "Programme officiel — circulation routière, chapitre « Le délit de fuite », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; la section IV rappelle le doublement des peines des art. 221-6 et 222-19 C.P. prévu par l'art. 434-10 al. 2 (véhicule ou engin terrestre sans moteur, fluvial ou maritime)"
   },
   {
     "fascicule": "F03",
@@ -707,7 +707,7 @@
     "tentative": null,
     "complicite": null,
     "immunite": null,
-    "source": "hors fascicule"
+    "source": "Peine simple non renseignée dans le programme officiel"
   },
   {
     "fascicule": "F03",
@@ -727,7 +727,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le refus d'obtempérer », IV-V"
+    "source": "Programme officiel — circulation routière, chapitre « Le refus d'obtempérer », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F03",
@@ -738,7 +738,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le refus de se soumettre aux vérifications », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — circulation routière, chapitre « Le refus de se soumettre aux vérifications », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F03",
@@ -754,7 +754,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le défaut de permis de conduire », IV-V"
+    "source": "Programme officiel — circulation routière, chapitre « Le défaut de permis de conduire », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F03",
@@ -765,7 +765,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le défaut d'assurance », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — circulation routière, chapitre « Le défaut d'assurance », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F03",
@@ -776,7 +776,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Les délits relatifs aux plaques et inscriptions apposées sur les véhicules », IV-V — IV : aucune circonstance aggravante ; les deux peines du tableau V relèvent de la qualification simple"
+    "source": "Programme officiel — circulation routière, chapitre « Les délits relatifs aux plaques et inscriptions apposées sur les véhicules », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; les deux peines du tableau de répression relèvent de la qualification simple"
   },
   {
     "fascicule": "F03",
@@ -787,7 +787,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le délit de grand excès de vitesse », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — circulation routière, chapitre « Le délit de grand excès de vitesse », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F03",
@@ -811,7 +811,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « Le rodéo motorisé », IV-V"
+    "source": "Programme officiel — circulation routière, chapitre « Le rodéo motorisé », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F03",
@@ -822,7 +822,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F03 SDCP, version au 01/12/2025, chapitre « L'incitation, l'organisation et la promotion des rodéos motorisés », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — circulation routière, chapitre « L'incitation, l'organisation et la promotion des rodéos motorisés », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -833,7 +833,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les discriminations », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Les discriminations », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -844,7 +844,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les atteintes à l'inviolabilité du domicile », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Les atteintes à l'inviolabilité du domicile », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -855,7 +855,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les atteintes au secret des correspondances », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Les atteintes au secret des correspondances », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -866,7 +866,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La concussion », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « La concussion », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -882,7 +882,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La corruption », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « La corruption », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -898,7 +898,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le trafic d'influence », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Le trafic d'influence », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -909,7 +909,7 @@
     "tentative": null,
     "complicite": null,
     "immunite": null,
-    "source": "hors fascicule"
+    "source": "Peine simple non renseignée dans le programme officiel"
   },
   {
     "fascicule": "F04",
@@ -920,7 +920,7 @@
     "tentative": null,
     "complicite": null,
     "immunite": null,
-    "source": "hors fascicule"
+    "source": "Peine simple non renseignée dans le programme officiel"
   },
   {
     "fascicule": "F04",
@@ -931,7 +931,7 @@
     "tentative": null,
     "complicite": null,
     "immunite": null,
-    "source": "hors fascicule"
+    "source": "Peine simple non renseignée dans le programme officiel"
   },
   {
     "fascicule": "F04",
@@ -951,7 +951,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Menaces de crime ou délit envers une personne dépositaire de l'autorité publique, chargée d'une mission de service public, ou assimilée », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Menaces de crime ou délit envers une personne dépositaire de l'autorité publique, chargée d'une mission de service public, ou assimilée », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -962,7 +962,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Menaces, violences, ou actes d'intimidation aux fins d'obtention d'une dérogation aux règles de fonctionnement d'un service public », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Menaces, violences, ou actes d'intimidation aux fins d'obtention d'une dérogation aux règles de fonctionnement d'un service public », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -986,7 +986,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « L'outrage », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « L'outrage », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -1014,7 +1014,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La rébellion », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « La rébellion », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -1025,7 +1025,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La provocation directe à la rébellion », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « La provocation directe à la rébellion », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -1036,7 +1036,7 @@
     "tentative": null,
     "complicite": null,
     "immunite": null,
-    "source": "hors fascicule"
+    "source": "Peine simple non renseignée dans le programme officiel"
   },
   {
     "fascicule": "F04",
@@ -1052,7 +1052,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": true,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La non-dénonciation de crime », IV-V — immunité familiale : oui, sauf pour les crimes commis sur mineurs (V)"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « La non-dénonciation de crime », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — immunité familiale : oui, sauf pour les crimes commis sur mineurs (V)"
   },
   {
     "fascicule": "F04",
@@ -1072,7 +1072,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le témoignage mensonger », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Le témoignage mensonger », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -1083,7 +1083,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le faux et l'usage de faux », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Le faux et l'usage de faux », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -1107,7 +1107,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le faux commis dans un document administratif », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Le faux commis dans un document administratif », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -1123,7 +1123,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Le faux commis dans une écriture publique ou authentique », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Le faux commis dans une écriture publique ou authentique », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -1147,7 +1147,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La délivrance indue de document administratif », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « La délivrance indue de document administratif », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -1158,7 +1158,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « L'obtention indue de document administratif », IV-V — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « L'obtention indue de document administratif », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
   },
   {
     "fascicule": "F04",
@@ -1174,7 +1174,7 @@
     "tentative": true,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « Les faux certificats ou attestations », IV-V"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « Les faux certificats ou attestations », sections IV-V (circonstances aggravantes et répression), version 01/12/2025"
   },
   {
     "fascicule": "F04",
@@ -1185,6 +1185,6 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Fascicule F04 SDCP, version au 01/12/2025, chapitre « La participation à une association de malfaiteurs », IV-V — IV : aucune circonstance aggravante ; les trois peines du tableau V relèvent de la qualification simple"
+    "source": "Programme officiel — nation, état, paix publique, chapitre « La participation à une association de malfaiteurs », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; les trois peines du tableau de répression relèvent de la qualification simple"
   }
 ]

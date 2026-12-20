@@ -21,12 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-type Props = {
-  searchParams: { q?: string };
-};
-
-export default function InfractionsPage({ searchParams }: Props) {
-  const initialQuery = typeof searchParams.q === 'string' ? searchParams.q : '';
+// Page statique (cache CDN) : la recherche initiale ?q= est lue côté client.
+export default function InfractionsPage() {
   const catalog = enrichInfractionCatalog(getInfractionsCatalog());
 
   return (
@@ -44,7 +40,7 @@ export default function InfractionsPage({ searchParams }: Props) {
         </InteriorPageShell>
       }
     >
-      <InfractionsPageClient catalog={catalog} initialQuery={initialQuery} />
+      <InfractionsPageClient catalog={catalog} />
     </Suspense>
   );
 }

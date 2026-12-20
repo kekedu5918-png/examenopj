@@ -10,12 +10,16 @@ import type { CourseSummary } from '@/lib/content/courses';
 import { cn } from '@/utils/cn';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
+export type SyntheseSummary = { slug: string; titre: string; description: string };
+
 type Props = {
   items: CourseSummary[];
   /** Base URL des fiches (ex. `/fondamentaux`) */
   basePath?: string;
   /** Recherche initiale (ex. arrivée depuis /recherche ou un lien partagé). */
   initialQuery?: string;
+  /** Synthèses par thème : filtrées par la même recherche que les fiches. */
+  syntheses?: SyntheseSummary[];
 };
 
 const PARTIE_OPTIONS: { value: string; label: string }[] = [
@@ -28,7 +32,7 @@ const PARTIE_OPTIONS: { value: string; label: string }[] = [
   { value: '6', label: 'Partie VI' },
 ];
 
-export function CoursFichesListClient({ items, basePath = '/fondamentaux', initialQuery = '' }: Props) {
+export function CoursFichesListClient({ items, basePath = '/fondamentaux', initialQuery = '', syntheses = [] }: Props) {
   const [q, setQ] = useState(initialQuery);
   const [partieFilter, setPartieFilter] = useState('');
   const listRef = useRef<HTMLUListElement>(null);
@@ -69,6 +73,15 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
     }
     return list;
   }, [items, debouncedQ, partieFilter]);
+
+  /** Même recherche texte que les fiches (le filtre Partie ne concerne que les fiches). */
+  const filteredSyntheses = useMemo(() => {
+    const s = normalizeForSearch(debouncedQ);
+    if (!s) return syntheses;
+    return syntheses.filter((t) =>
+      normalizeForSearch(`${t.titre} ${t.description}`).includes(s),
+    );
+  }, [syntheses, debouncedQ]);
 
   useEffect(() => {
     if (shouldReduceMotion) {
@@ -127,7 +140,8 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
               type='search'
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder='Rechercher une fiche, un article, un délai…'
+              placeholder='Rechercher une fiche…'
+              aria-label='Rechercher une fiche, un article, un délai'
               className='min-h-12 w-full rounded-xl border border-ij-border bg-ij-bg px-4 py-3 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
             />
           </div>
@@ -160,6 +174,15 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                 <span className='text-ij-text-subtle'> / </span>
                 <span className='tabular-nums text-ij-text'>{items.length}</span> fiche
                 {filtered.length > 1 ? 's' : ''}
+                {syntheses.length > 0 ? (
+                  <>
+                    <span className='text-ij-text-subtle'> · </span>
+                    <span className='font-semibold tabular-nums text-ij-text'>{filteredSyntheses.length}</span>
+                    <span className='text-ij-text-subtle'> / </span>
+                    <span className='tabular-nums text-ij-text'>{syntheses.length}</span> synthèse
+                    {filteredSyntheses.length > 1 ? 's' : ''}
+                  </>
+                ) : null}
                 {q.trim() ? <span> pour « {q.trim()} »</span> : null}
               </p>
               {hasActiveFilters ? (
@@ -193,6 +216,29 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
           ))}
         </div>
       </div>
+
+      {filteredSyntheses.length > 0 ? (
+        <section aria-label='Fiches synthèse' data-testid='fondamentaux-syntheses'>
+          <h2 className='text-2xl font-bold tracking-tight text-ij-text'>Synthèses par thème</h2>
+          <p className='mt-1 text-sm text-ij-text-muted'>
+            L’essentiel en modules courts, tableaux et auto-test : garde à vue, libertés publiques, juridictions,
+            circonstances aggravantes, police judiciaire, classifications.
+          </p>
+          <div className='mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+            {filteredSyntheses.map((t) => (
+              <Link
+                key={t.slug}
+                href={`${basePath}/${t.slug}`}
+                className='h-card flex min-h-[44px] flex-col justify-center px-5 py-4 transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              >
+                <span className='h-eyebrow'>Synthèse</span>
+                <span className='mt-1.5 font-ij-serif text-lg font-bold leading-snug text-ij-text'>{t.titre}</span>
+                <span className='mt-1 line-clamp-2 text-xs leading-snug text-ij-text-muted'>{t.description}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <ul
         ref={listRef}
@@ -304,10 +350,18 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
         })}
       </ul>
 
-      {filtered.length === 0 ? (
-        <div className='rounded-2xl border border-dashed border-ij-border bg-ij-surface px-6 py-10 text-center'>
+      {filtered.length === 0 && filteredSyntheses.length > 0 ? (
+        <p className='rounded-2xl border border-dashed border-ij-border bg-ij-surface px-6 py-6 text-center font-ij-sans text-sm text-ij-text-muted' role='status'>
+          Aucune fiche ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'} — les synthèses ci-dessus, si.
+        </p>
+      ) : null}
+      {filtered.length === 0 && filteredSyntheses.length === 0 ? (
+        <div className='rounded-2xl border border-dashed border-ij-border bg-ij-surface px-6 py-10 text-center' role='status'>
           <p className='font-ij-sans font-bold text-ij-text'>
-            Aucune fiche ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'}
+            Aucune fiche ni synthèse ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'}
+          </p>
+          <p className='mt-1 font-ij-sans text-sm text-ij-text-muted'>
+            Essayez un mot plus court, sans accent, ou réaffichez tout le programme.
           </p>
           <button
             type='button'

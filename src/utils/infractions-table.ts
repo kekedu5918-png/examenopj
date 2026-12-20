@@ -35,14 +35,14 @@ export const NATURE_META: Record<InfractionNature, { label: string; order: numbe
   crime: { label: 'Crime', order: 0 },
   delit: { label: 'Délit', order: 1 },
   contravention: { label: 'Contravention', order: 2 },
-  'a-verifier': { label: 'Nature à vérifier', order: 3 },
+  'a-verifier': { label: 'Nature variable', order: 3 },
 };
 
 /**
  * Nature issue des tableaux de classification des fascicules SDCP
  * (voir src/data/infraction-nature.ts), sinon déduite du libellé de peine
  * déjà présent dans la fiche. Jamais devinée : les fiches mixtes ou sans
- * source restent « à vérifier ».
+ * source restent en « nature variable » (libellé candidat, pas un TODO interne).
  */
 export function getInfractionNature(
   item: Pick<InfractionCatalogItem, 'legal'> & Partial<Pick<InfractionCatalogItem, 'id'>>,

@@ -299,7 +299,7 @@ export function RevisionThemesJourney() {
             p.panelBorder,
           )}
         >
-          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-[#5f5f64]'>Séquence formation (document centre)</p>
+          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-[#5f5f64]'>Séquence du parcours de formation</p>
           <p className='mt-1 text-xs text-[#5f5f64]'>
             Ordre à respecter : Alpha, puis Bravo, puis Charlie — avant d’explorer les autres fiches du site.
           </p>

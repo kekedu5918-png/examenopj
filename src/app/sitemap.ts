@@ -37,17 +37,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const epreuvesPages = ['/epreuves', '/epreuves/epreuve-1', '/epreuves/epreuve-2', '/epreuves/epreuve-3'];
 
-  const entrainementPages = [
-    '/entrainement',
-    '/entrainement/parcours/cadres-enquetes',
-    '/entrainement/quiz',
-    '/entrainement/flashcards',
-    '/entrainement/recapitulatif',
-    '/entrainement/articulation',
-    '/entrainement/redaction-pv',
-    '/entrainement/rapport-synthese',
-    '/entrainement/examen-blanc',
-  ];
+  /**
+   * `src/app/entrainement/layout.tsx` pose `robots: { index: false, follow: false }`
+   * hérité par toutes les pages d'entraînement (hub, parcours — en plus derrière
+   * connexion —, quiz, flashcards, récapitulatif, articulation, examen blanc) :
+   * elles sont donc exclues du sitemap. Seuls les deux ateliers surchargent
+   * `robots: { index: true, follow: true }` dans leurs métadonnées.
+   */
+  const entrainementPages = ['/entrainement/redaction-pv', '/entrainement/rapport-synthese'];
 
   const infractionsPages = ['/infractions'];
 

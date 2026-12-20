@@ -560,7 +560,7 @@ export const recapSectionsF03F07 = [
           '**Le port ou le transport sans motif légitime d’armes, munitions ou éléments des catégories C ou D (hors faible dangerosité non visée)**',
         legal: 'Art. L. 317-8 C.S.I. (prévoit et réprime)',
         materiel:
-          '**HORS DOMICILE** / **PORT OU TRANSPORT** d’**ARMES C** ou d’**ARMES D FIGURANT SUR LISTE** (et munitions ou éléments) / **SANS MOTIF LÉGITIME** / **HORS** dérogations résultant notamment des **L. 315-1 et L. 315-2 C.S.I.** et textes d’application (*R. 315-1*, *R. 315-2*, etc.) — NOTA fascicule : **exception** des matériels de **faible dangerosité** figurant sur liste dédiée',
+          '**HORS DOMICILE** / **PORT OU TRANSPORT** d’**ARMES C** ou d’**ARMES D FIGURANT SUR LISTE** (et munitions ou éléments) / **SANS MOTIF LÉGITIME** / **HORS** dérogations résultant notamment des **L. 315-1 et L. 315-2 C.S.I.** et textes d’application (*R. 315-1*, *R. 315-2*, etc.) — **exception** : les matériels de **faible dangerosité** figurant sur la liste dédiée sont exclus du champ visé',
         moral: '**VOLONTÉ DE PORTER OU TRANSPORTER** / **CONSCIENCE DE L’ABSENCE DE MOTIF LÉGITIME**',
         priorite: 'freq' as const,
         noteExamen:

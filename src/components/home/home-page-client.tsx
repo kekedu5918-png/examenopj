@@ -220,27 +220,49 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
   return (
     <div className='bg-ij-bg font-ij-sans text-ij-text'>
       {/* ——— Hero ——— */}
-      <section aria-labelledby='home-hero-title' className='mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 md:pb-12 md:pt-10'>
-        <div className='flex flex-wrap items-center gap-2'>
-          <span className='stat-badge bg-ij-accent-soft text-ij-accent'>Session 2027</span>
+      <section aria-labelledby='home-hero-title' className='mx-auto max-w-6xl px-4 pb-10 pt-4 sm:px-6 sm:pt-6 md:pb-12 md:pt-10'>
+        <div className='flex flex-nowrap items-center gap-2 overflow-hidden sm:flex-wrap'>
+          <span className='stat-badge hidden bg-ij-accent-soft text-ij-accent sm:inline-flex'>Session 2027</span>
           <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Examens 8 janvier et juin 2027</span>
-          <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>Programme</span>
+          <span className='stat-badge hidden border border-ij-border bg-ij-surface text-ij-text-muted sm:inline-flex'>Programme</span>
         </div>
 
-        <div className='mt-6 grid gap-6 lg:grid-cols-12'>
+        <div className='mt-4 grid gap-6 sm:mt-6 lg:grid-cols-12'>
           <div className='lg:col-span-7'>
             <h1
               id='home-hero-title'
-              className='text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]'
+              className='text-[1.85rem] font-bold leading-[1.05] tracking-tight sm:text-5xl sm:leading-[1.08] lg:text-[3.4rem]'
             >
               Préparer l’examen OPJ, dans l’ordre.
-              <span className='mt-2 block'>Douze minutes suffisent, entre deux vacations.</span>
+              <span className='mt-1 block sm:mt-2'>Douze minutes suffisent, entre deux vacations.</span>
             </h1>
-            <p className='mt-4 max-w-xl leading-relaxed text-ij-text-muted sm:text-lg'>
+            <p className='mt-3 max-w-xl text-sm leading-[1.45] text-ij-text-muted sm:mt-4 sm:text-lg sm:leading-relaxed'>
               Une méthode structurée, alignée sur le programme officiel, pour les candidats de la session 2027 :
               savoir quoi réviser, dans quel ordre, et comment le rendre le jour J — infractions, procédure, PV, oral.
             </p>
-            <form action='/recherche' method='get' role='search' className='mt-6'>
+            {/* CTA avant la recherche (ordre DOM = ordre visuel) : en première
+                visite mobile, « Commencer gratuitement » doit rester visible
+                au-dessus de la bannière cookies + barre flottante. */}
+            <div className='mt-3.5 flex items-stretch gap-2 sm:mt-5 sm:items-center sm:gap-4'>
+              <Link
+                href='/inscription'
+                className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-ij-primary px-4 py-3 text-base sm:flex-none sm:px-7 font-semibold text-white motion-safe:transition-opacity hover:opacity-90 sm:w-auto ${focusRing}`}
+              >
+                Commencer gratuitement
+                <ArrowRight className='size-4' aria-hidden />
+              </Link>
+              <Link
+                href='/pricing'
+                className={`inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl border border-ij-border bg-ij-surface px-4 py-3 sm:px-5 font-semibold text-ij-text motion-safe:transition-colors hover:border-ij-border-strong ${focusRing}`}
+              >
+                Voir les tarifs
+                <ArrowRight className='size-3.5' aria-hidden />
+              </Link>
+            </div>
+            <p className='mt-2.5 text-sm text-ij-text-muted sm:mt-3'>
+              {OFFRE_ESSAI_LABEL} · puis gratuit, ou Premium à 4,99 €/mois
+            </p>
+            <form action='/recherche' method='get' role='search' className='mt-5 sm:mt-6'>
               <label htmlFor='home-search' className='sr-only'>
                 Rechercher une infraction ou une fiche fondamentaux
               </label>
@@ -262,45 +284,26 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
               </div>
               <p className='mt-2 text-xs text-ij-text-subtle'>
                 Ex. :{' '}
-                <Link href='/recherche?q=escroquerie' className='underline underline-offset-2 hover:text-ij-text'>
+                <Link href='/recherche?q=escroquerie' className='inline-block px-0.5 py-1.5 underline underline-offset-2 hover:text-ij-text'>
                   escroquerie
                 </Link>
                 ,{' '}
                 <Link
                   href='/recherche?q=garde%20%C3%A0%20vue'
-                  className='underline underline-offset-2 hover:text-ij-text'
+                  className='inline-block px-0.5 py-1.5 underline underline-offset-2 hover:text-ij-text'
                 >
                   garde à vue
                 </Link>
                 ,{' '}
                 <Link
                   href='/recherche?q=vol%20avec%20violence'
-                  className='underline underline-offset-2 hover:text-ij-text'
+                  className='inline-block px-0.5 py-1.5 underline underline-offset-2 hover:text-ij-text'
                 >
                   vol avec violence
                 </Link>
                 …
               </p>
             </form>
-            <div className='mt-5 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4'>
-              <Link
-                href='/inscription'
-                className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-primary px-7 py-3 text-base font-semibold text-white motion-safe:transition-opacity hover:opacity-90 sm:w-auto ${focusRing}`}
-              >
-                Commencer gratuitement
-                <ArrowRight className='size-4' aria-hidden />
-              </Link>
-              <Link
-                href='/pricing'
-                className={`inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-ij-border bg-ij-surface px-5 py-3 font-semibold text-ij-text motion-safe:transition-colors hover:border-ij-border-strong ${focusRing}`}
-              >
-                Voir les tarifs
-                <ArrowRight className='size-3.5' aria-hidden />
-              </Link>
-            </div>
-            <p className='mt-3 text-sm text-ij-text-muted'>
-              {OFFRE_ESSAI_LABEL} · puis gratuit, ou Premium à 4,99 €/mois
-            </p>
           </div>
 
           <div className='lg:col-span-5'>
