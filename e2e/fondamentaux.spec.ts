@@ -15,7 +15,7 @@ async function expectNoSeriousA11yViolations(page: import('@playwright/test').Pa
 async function gotoFondamentauxHub(page: import('@playwright/test').Page) {
   await page.goto('/fondamentaux', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'Fondamentaux', level: 1 })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('searchbox', { name: /Filtrer les fiches/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('searchbox', { name: /Rechercher une fiche/i })).toBeVisible({ timeout: 30_000 });
 }
 
 test.describe('/fondamentaux — Phase 2D (hub)', () => {
@@ -35,7 +35,7 @@ test.describe('/fondamentaux — Phase 2D (hub)', () => {
 
   test('clavier : champ filtre focusable', async ({ page }) => {
     await gotoFondamentauxHub(page);
-    const input = page.getByRole('searchbox', { name: /Filtrer les fiches/i });
+    const input = page.getByRole('searchbox', { name: /Rechercher une fiche/i });
     await input.focus();
     await expect(input).toBeFocused();
   });
