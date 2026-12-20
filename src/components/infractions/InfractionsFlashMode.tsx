@@ -8,7 +8,7 @@ import { BookMarked, Check, ChevronLeft, ChevronRight, Filter, Gavel, Layers, Li
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { MOTION_INITIAL_FOR_SEO } from '@/components/home/motion';
 import { RecapBulletCell } from '@/components/recapitulatif/RecapBulletCell';
-import type { InfractionCatalogItem } from '@/data/recapitulatif-data';
+import type { PublicInfractionItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 import {
   buildFlashDeck,
@@ -18,10 +18,10 @@ import {
 } from '@/utils/flash-infractions-storage';
 import { condenseMaterielKeys, derivePeineFromLegal, peineTierTextClass, stripMdBold } from '@/utils/infraction-display-derive';
 
-type FascOpt = 'all' | 'F01' | 'F02';
+type FascOpt = 'all' | 'personnes' | 'biens';
 
 type Props = {
-  filtered: InfractionCatalogItem[];
+  filtered: PublicInfractionItem[];
 };
 
 export function InfractionsFlashMode({ filtered }: Props) {
@@ -29,7 +29,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
   const [onlyArevoir, setOnlyArevoir] = useState(false);
   const [shuffle, setShuffle] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [deck, setDeck] = useState<InfractionCatalogItem[]>([]);
+  const [deck, setDeck] = useState<PublicInfractionItem[]>([]);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [phase, setPhase] = useState<'play' | 'summary'>('play');
@@ -215,16 +215,16 @@ export function InfractionsFlashMode({ filtered }: Props) {
         <p className='font-ij-sans text-xs font-bold uppercase tracking-wider text-[#6b6b70]'>Filtres</p>
         <div className='space-y-2'>
           <p className='font-ij-sans text-xs text-[#6b6b70]'>Thème</p>
-          {(['all', 'F01', 'F02'] as const).map((f) => (
+          {(['all', 'personnes', 'biens'] as const).map((f) => (
             <label key={f} className='flex cursor-pointer items-center gap-2 font-ij-sans text-sm text-[#111113]'>
               <input
                 type='radio'
-                name='flash-fasc'
+                name='flash-famille'
                 checked={fasc === f}
                 onChange={() => setFasc(f)}
                 className='rounded border-[#e6e6e1] bg-[#111113]/10 text-[#1b4d3e]'
               />
-              {f === 'all' ? 'Tous' : f === 'F01' ? 'Personnes' : 'Biens'}
+              {f === 'all' ? 'Tous' : f === 'personnes' ? 'Personnes' : 'Biens'}
             </label>
           ))}
         </div>
@@ -269,15 +269,15 @@ export function InfractionsFlashMode({ filtered }: Props) {
               </button>
             </div>
             <div className='space-y-4'>
-              {(['all', 'F01', 'F02'] as const).map((f) => (
+              {(['all', 'personnes', 'biens'] as const).map((f) => (
                 <label key={f} className='flex items-center gap-2 font-ij-sans text-[#111113]'>
                   <input
                     type='radio'
-                    name='flash-fasc-m'
+                    name='flash-famille-m'
                     checked={fasc === f}
                     onChange={() => setFasc(f)}
                   />
-                  {f === 'all' ? 'Tous' : f === 'F01' ? 'Personnes' : 'Biens'}
+                  {f === 'all' ? 'Tous' : f === 'personnes' ? 'Personnes' : 'Biens'}
                 </label>
               ))}
               <label className='flex items-center gap-2 font-ij-sans text-[#111113]'>
@@ -339,7 +339,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
                   <div>
                     <div className='flex flex-wrap gap-2'>
                       <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.06] px-2 py-0.5 font-ij-sans text-[10px] font-bold uppercase tracking-wide text-[#6b6b70]'>
-                        {current.fascicule === 'F01' ? 'Personnes' : 'Biens'}
+                        {current.family === 'personnes' ? 'Personnes' : 'Biens'}
                       </span>
                       <span className='rounded-lg border border-[#1b4d3e]/35 bg-[#e8efe9] px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-[#1b4d3e]'>
                         {current.groupTitle}

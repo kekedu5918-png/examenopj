@@ -12,7 +12,7 @@ type FlashcardResultProps = {
   quotaPerDay?: number | null;
   onReviewWeak: () => void;
   onRestartAll: () => void;
-  onChangeFascicule: () => void;
+  onChangeTheme: () => void;
 };
 
 function StatCircle({
@@ -68,7 +68,7 @@ export function FlashcardResult({
   quotaPerDay = null,
   onReviewWeak,
   onRestartAll,
-  onChangeFascicule,
+  onChangeTheme,
 }: FlashcardResultProps) {
   const total = know + review + dontKnow;
   const reduceMotion = useReducedMotion();
@@ -147,7 +147,7 @@ export function FlashcardResult({
         ) : null}
         <button
           type='button'
-          onClick={onChangeFascicule}
+          onClick={onChangeTheme}
           className='min-h-[52px] rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-6 py-4 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
         >
           Continuer

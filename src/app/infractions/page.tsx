@@ -7,6 +7,7 @@ import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
+import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Page statique (cache CDN) : la recherche initiale ?q= est lue côté client.
 export default function InfractionsPage() {
-  const catalog = enrichInfractionCatalog(getInfractionsCatalog());
+  const raw = getInfractionsCatalog();
+  const catalog = toPublicInfractionsCatalog(enrichInfractionCatalog(raw), raw);
 
   return (
     <Suspense

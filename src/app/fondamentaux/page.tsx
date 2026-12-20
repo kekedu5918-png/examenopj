@@ -4,8 +4,9 @@ import { CoursFichesListClient } from '@/components/cours/CoursFichesListClient'
 import { ResumeReadingCard } from '@/components/fondamentaux/ReadingProgress';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
+import { themeShortLabel } from '@/data/fascicules-list';
 import { SYNTHESES_THEMES } from '@/data/syntheses-registry';
-import { getCourseSummaries } from '@/lib/content/courses';
+import { getCourseSummaries, type PublicCourseSummary } from '@/lib/content/courses';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 /** Titre absolu — évite d’hériter du template du layout ou d’un titre de fiche en snippet SEO. */
@@ -22,7 +23,12 @@ export const metadata: Metadata = {
 
 export default async function FondamentauxPage({ searchParams }: { searchParams: { q?: string } }) {
   const initialQuery = typeof searchParams.q === 'string' ? searchParams.q : '';
-  const items = await getCourseSummaries();
+  const summaries = await getCourseSummaries();
+  const items: PublicCourseSummary[] = summaries.map(({ fasciculeTag, tags, ...rest }) => ({
+    ...rest,
+    tags: tags.filter((t) => !/^F\d{2}$/.test(t)),
+    themeLabel: fasciculeTag ? themeShortLabel(Number(fasciculeTag.slice(1))) : undefined,
+  }));
   const countLoi2025 = items.filter((i) => i.loi2025).length;
   const countAvecDuree = items.filter((i) => i.dureeLectureMinutes != null).length;
   const partiesCouvertes = new Set(items.map((i) => i.partieIndex).filter((n): n is number => n != null)).size;

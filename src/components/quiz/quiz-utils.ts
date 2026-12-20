@@ -1,6 +1,6 @@
 import { type QuizQuestion } from '@/data/types';
 
-export type QuizMode = 'global' | 'fascicule' | 'module' | 'domain';
+export type QuizMode = 'global' | 'module' | 'domain';
 
 /** Exclut les entrées corrompues ou incomplètes (évite un QCM « vide » à l’écran). */
 export function isValidQuizQuestion(q: QuizQuestion): boolean {
@@ -19,7 +19,7 @@ export function isValidQuizQuestion(q: QuizQuestion): boolean {
 }
 
 export function isThemeQuizMode(mode: QuizMode): boolean {
-  return mode === 'fascicule' || mode === 'module';
+  return mode === 'module';
 }
 
 export function fisherYates<T>(array: T[]): T[] {
@@ -45,12 +45,12 @@ export function shuffleQuizQuestionOptions(q: QuizQuestion): QuizQuestion {
 export function filterQuestions(
   all: QuizQuestion[],
   mode: QuizMode,
-  fascicule?: number,
+  theme?: number,
   domain?: QuizQuestion['domaine']
 ): QuizQuestion[] {
   let pool: QuizQuestion[];
   if (mode === 'global') pool = [...all];
-  else if (isThemeQuizMode(mode) && fascicule != null) pool = all.filter((q) => q.fascicule === fascicule);
+  else if (isThemeQuizMode(mode) && theme != null) pool = all.filter((q) => q.theme === theme);
   else if (mode === 'domain' && domain) pool = all.filter((q) => q.domaine === domain);
   else pool = [...all];
   return pool.filter(isValidQuizQuestion);
@@ -68,12 +68,12 @@ export type QuizAnswerMode = 'mcq' | 'hardcore';
 
 export function getQuizStorageKey(
   mode: QuizMode,
-  fascicule?: number,
+  theme?: number,
   domain?: QuizQuestion['domaine'],
   answerMode: QuizAnswerMode = 'mcq'
 ): string {
   const suffix = answerMode === 'hardcore' ? ':hardcore' : '';
-  if (isThemeQuizMode(mode) && fascicule != null) return `quiz-best-fascicule-${fascicule}${suffix}`;
+  if (isThemeQuizMode(mode) && theme != null) return `quiz-best-theme-${theme}${suffix}`;
   if (mode === 'domain' && domain) return `quiz-best-domain-${domain}${suffix}`;
   return `quiz-best-global${suffix}`;
 }

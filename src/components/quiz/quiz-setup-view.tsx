@@ -23,11 +23,11 @@ export type QuizSetupViewProps = {
   localBest: number | null;
   mode: QuizMode;
   setMode: (m: QuizMode) => void;
-  fascicule: number;
-  setFascicule: (n: number) => void;
+  theme: number;
+  setTheme: (n: number) => void;
   domain: QuizQuestion['domaine'];
   setDomain: (d: QuizQuestion['domaine']) => void;
-  fasciculeOptions: { numero: number; titre: string }[];
+  themeOptions: { numero: number; titre: string }[];
   limit: 10 | 20 | 30 | 'all';
   setLimit: (l: 10 | 20 | 30 | 'all') => void;
   answerMode: QuizAnswerMode;
@@ -50,7 +50,7 @@ const chip = (active: boolean) =>
 export function QuizSetupView(props: QuizSetupViewProps) {
   const {
     maxDailyQuiz, quizUsedToday, quizRemainingToday, streakDays, localBest,
-    mode, setMode, fascicule, setFascicule, domain, setDomain, fasciculeOptions,
+    mode, setMode, theme, setTheme, domain, setDomain, themeOptions,
     limit, setLimit, answerMode, setAnswerMode, poolPreviewLength, onLaunch,
     quotaBlocked, mistakeQueueCount = 0, onReviewQueue,
   } = props;
@@ -59,7 +59,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
   const themeLabel =
     mode === 'global' ? 'Tout mélangé'
     : mode === 'domain' ? domain
-    : (fasciculeOptions.find((f) => f.numero === fascicule)?.titre ?? 'Thème du programme');
+    : (themeOptions.find((f) => f.numero === theme)?.titre ?? 'Thème du programme');
   const summary = `${themeLabel} · ${answerMode === 'hardcore' ? 'Réponse libre' : 'QCM'} · ${poolPreviewLength} question${poolPreviewLength > 1 ? 's' : ''} · ~${minutes} min`;
 
   return (
@@ -135,8 +135,8 @@ export function QuizSetupView(props: QuizSetupViewProps) {
                 {mode === 'module' ? (
                   <label className='mt-3 block'>
                     <span className='sr-only'>Thème du programme</span>
-                    <select value={fascicule} onChange={(e) => setFascicule(Number(e.target.value))} className='min-h-11 w-full rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2.5 text-sm text-[#111113]'>
-                      {fasciculeOptions.map((f) => (<option key={f.numero} value={f.numero}>{f.titre}</option>))}
+                    <select value={theme} onChange={(e) => setTheme(Number(e.target.value))} className='min-h-11 w-full rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2.5 text-sm text-[#111113]'>
+                      {themeOptions.map((f) => (<option key={f.numero} value={f.numero}>{f.titre}</option>))}
                     </select>
                   </label>
                 ) : null}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { matchesInfractionFamily } from '@/data/infractions-family-filter';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
+import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
 describe('catalogue des infractions', () => {
@@ -23,7 +24,7 @@ describe('catalogue des infractions', () => {
   );
 
   it('rend les blessures routières visibles en Circulation sans doublon', () => {
-    const blessures = catalog.filter((i) =>
+    const blessures = toPublicInfractionsCatalog(catalog).filter((i) =>
       normalizeForSearch(i.infraction).includes('blessures routieres'),
     );
     expect(blessures).toHaveLength(2);

@@ -17,7 +17,7 @@ function pair(
   return [
     {
       id: `${baseId}-legal`,
-      fascicule: 1,
+      theme: 1,
       domaine: 'DPS',
       categorie: P,
       categorieSlug: S,
@@ -33,7 +33,7 @@ function pair(
     },
     {
       id: `${baseId}-mm`,
-      fascicule: 1,
+      theme: 1,
       domaine: 'DPS',
       categorie: P,
       categorieSlug: S,

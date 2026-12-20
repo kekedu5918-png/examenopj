@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { getInfractionsCatalog, type InfractionCatalogItem } from '@/data/recapitulatif-data';
+import type { PublicInfractionItem } from '@/data/infractions-public';
+import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import {
   countByNature,
   countByPriorite,
@@ -9,15 +10,19 @@ import {
   shortLegalRef,
   sortInfractions,
 } from '@/utils/infractions-table';
+import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 
-const base: Omit<InfractionCatalogItem, 'id' | 'infraction' | 'legal' | 'fascicule' | 'groupTitle' | 'priorite'> = {
+const base: Omit<PublicInfractionItem, 'id' | 'infraction' | 'legal' | 'family' | 'themeOrder' | 'recapParam' | 'motPourMot' | 'groupTitle' | 'priorite'> = {
   materiel: 'Matériel',
   moral: 'Moral',
 };
 
-function item(partial: Partial<InfractionCatalogItem> & Pick<InfractionCatalogItem, 'id' | 'infraction'>): InfractionCatalogItem {
+function item(partial: Partial<PublicInfractionItem> & Pick<PublicInfractionItem, 'id' | 'infraction'>): PublicInfractionItem {
   return {
-    fascicule: 'F02',
+    family: 'biens',
+    themeOrder: 2,
+    recapParam: 'biens',
+    motPourMot: { materiel: [], moral: [] },
     groupTitle: 'Biens',
     legal: 'Art. 311-1 C.P. — 3 ans / 45000 €',
     priorite: 'secours',
@@ -31,7 +36,7 @@ describe('tableau des infractions', () => {
     const rows = [
       item({ id: 'a', infraction: 'À connaître', priorite: 'secours' }),
       item({ id: 'b', infraction: 'Forte chance', priorite: 'freq' }),
-      item({ id: 'c', infraction: 'Incontournable', priorite: 'core', fascicule: 'F01' }),
+      item({ id: 'c', infraction: 'Incontournable', priorite: 'core', family: 'personnes', themeOrder: 1 }),
     ];
     expect(sortInfractions(rows, 'priorite').map((r) => r.id)).toEqual(['c', 'b', 'a']);
     expect(sortInfractions(rows, 'priorite', 'desc').map((r) => r.id)).toEqual(['a', 'b', 'c']);
@@ -39,9 +44,9 @@ describe('tableau des infractions', () => {
 
   it('trie par classification, nom, article et nature', () => {
     const rows = [
-      item({ id: 'biens', infraction: 'Vol', fascicule: 'F02', groupTitle: 'Vol', legal: 'Art. 311-1 C.P. — 3 ans' }),
-      item({ id: 'personnes', infraction: 'Meurtre', fascicule: 'F01', groupTitle: 'Vie', legal: 'Art. 221-1 C.P. — réclusion criminelle' }),
-      item({ id: 'contra', infraction: 'Tapage', fascicule: 'F04', groupTitle: 'Paix', legal: 'Art. R.623-2 C.P. — contravention de 3e classe' }),
+      item({ id: 'biens', infraction: 'Vol', family: 'biens', themeOrder: 2, groupTitle: 'Vol', legal: 'Art. 311-1 C.P. — 3 ans' }),
+      item({ id: 'personnes', infraction: 'Meurtre', family: 'personnes', themeOrder: 1, groupTitle: 'Vie', legal: 'Art. 221-1 C.P. — réclusion criminelle' }),
+      item({ id: 'contra', infraction: 'Tapage', family: 'ordre-public', themeOrder: 4, groupTitle: 'Paix', legal: 'Art. R.623-2 C.P. — contravention de 3e classe' }),
     ];
     expect(sortInfractions(rows, 'classification').map((r) => r.id)).toEqual(['personnes', 'biens', 'contra']);
     expect(sortInfractions(rows, 'nom').map((r) => r.id)).toEqual(['personnes', 'contra', 'biens']);
@@ -62,7 +67,7 @@ describe('tableau des infractions', () => {
   });
 
   it('compte les priorités et natures du catalogue complet', () => {
-    const catalog = getInfractionsCatalog();
+    const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
     const priorites = countByPriorite(catalog);
     const natures = countByNature(catalog);
     expect(priorites.core + priorites.freq + priorites.secours).toBe(165);

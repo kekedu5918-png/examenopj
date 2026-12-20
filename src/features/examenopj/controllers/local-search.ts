@@ -133,7 +133,7 @@ function searchQuizzes(qNorm: string): LocalSearchHit[] {
       type: 'quiz',
       title: q.question,
       excerpt: q.explication ? buildExcerpt(q.explication, qNorm) : `Réponse : ${q.options[q.correctIndex] ?? '?'}`,
-      href: `/entrainement/quiz?fascicule=${q.fascicule}`,
+      href: `/entrainement/quiz?fascicule=${q.theme}`,
       tag: q.article ?? q.domaine,
     });
     if (hits.length >= 30) break;

@@ -3,17 +3,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 
-import { themeShortLabel } from '@/data/fascicules-list';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
-import type { CourseSummary } from '@/lib/content/courses';
+import type { PublicCourseSummary } from '@/lib/content/courses';
 import { cn } from '@/utils/cn';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
 export type SyntheseSummary = { slug: string; titre: string; description: string };
 
 type Props = {
-  items: CourseSummary[];
+  items: PublicCourseSummary[];
   /** Base URL des fiches (ex. `/fondamentaux`) */
   basePath?: string;
   /** Recherche initiale (ex. arrivée depuis /recherche ou un lien partagé). */
@@ -280,12 +279,12 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                         Ch. {it.chapitre}
                       </span>
                     ) : null}
-                    {it.fasciculeTag ? (
+                    {it.themeLabel ? (
                       <span
                         className='rounded-md border border-ij-border/70 bg-ij-surface-2/60 px-2 py-0.5 font-ij-sans text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted'
                         title='Thème du programme'
                       >
-                        {themeShortLabel(Number(it.fasciculeTag.slice(1)))}
+                        {it.themeLabel}
                       </span>
                     ) : null}
                   </div>
@@ -330,7 +329,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                           t !== 'fondamentaux' &&
                           t !== 'synthèse-46' &&
                           t !== '2F.1.b' &&
-                          t !== it.fasciculeTag &&
+                          !/^F\d{2}$/.test(t) &&
                           !/^Partie [IVX]+$/i.test(t),
                       )
                       .slice(0, 5)

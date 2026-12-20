@@ -1,6 +1,6 @@
 /** Persistance résultats mode flash révision infractions. */
 
-import type { InfractionCatalogItem } from '@/data/recapitulatif-data';
+import type { PublicInfractionItem } from '@/data/infractions-public';
 
 export type FlashMark = 'su' | 'arevoir';
 
@@ -52,16 +52,16 @@ function shuffleInPlace<T>(arr: T[]): T[] {
 }
 
 export function buildFlashDeck(
-  base: InfractionCatalogItem[],
+  base: PublicInfractionItem[],
   opts: {
-    fasc: 'all' | 'F01' | 'F02';
+    fasc: 'all' | 'personnes' | 'biens';
     onlyArevoir: boolean;
     shuffle: boolean;
   },
-): InfractionCatalogItem[] {
+): PublicInfractionItem[] {
   let list = [...base];
-  if (opts.fasc === 'F01') list = list.filter((i) => i.fascicule === 'F01');
-  if (opts.fasc === 'F02') list = list.filter((i) => i.fascicule === 'F02');
+  if (opts.fasc === 'personnes') list = list.filter((i) => i.family === 'personnes');
+  if (opts.fasc === 'biens') list = list.filter((i) => i.family === 'biens');
   const results = loadFlashResults();
   const arevoir = list.filter((i) => results[i.id]?.status === 'arevoir');
   const rest = list.filter((i) => results[i.id]?.status !== 'arevoir');
@@ -75,7 +75,7 @@ export function buildFlashDeck(
   return deck;
 }
 
-export function flashSessionSummary(deck: InfractionCatalogItem[]): { su: number; arevoir: number } {
+export function flashSessionSummary(deck: PublicInfractionItem[]): { su: number; arevoir: number } {
   const r = loadFlashResults();
   let su = 0;
   let ar = 0;

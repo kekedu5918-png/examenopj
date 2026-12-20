@@ -17,7 +17,7 @@ export const flashcardsData: Flashcard[] = [
   // ═══ F02 — Crimes et délits contre les biens (Partie 1 — Groupe 1 : Le vol) ═══
   {
     id: 'fc-f02-vol-legal',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: 'Atteintes aux biens',
     categorieSlug: 'atteintes-aux-biens',
@@ -31,7 +31,7 @@ export const flashcardsData: Flashcard[] = [
   },
   {
     id: 'fc-f02-vol-mm',
-    fascicule: 2,
+    theme: 2,
     domaine: 'DPS',
     categorie: 'Atteintes aux biens',
     categorieSlug: 'atteintes-aux-biens',
@@ -84,7 +84,7 @@ Il ne peut pas y avoir vol à s'approprier :
   ...flashcardsProcedure,
   {
     id: 'fc-f09-01',
-    fascicule: 9,
+    theme: 9,
     domaine: 'DPG',
     nom: 'La tentative',
     materiel: [
@@ -96,7 +96,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f09-02',
-    fascicule: 9,
+    theme: 9,
     domaine: 'DPG',
     nom: 'La complicité',
     materiel: [
@@ -108,7 +108,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f09-03',
-    fascicule: 9,
+    theme: 9,
     domaine: 'DPG',
     nom: 'La légitime défense',
     materiel: [
@@ -120,7 +120,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f10-01',
-    fascicule: 10,
+    theme: 10,
     domaine: 'DPG',
     nom: 'Bande organisée (CA)',
     materiel: [
@@ -132,7 +132,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f10-02',
-    fascicule: 10,
+    theme: 10,
     domaine: 'DPG',
     nom: 'Guet-apens (CA)',
     materiel: [
@@ -144,7 +144,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f12-01',
-    fascicule: 12,
+    theme: 12,
     domaine: 'Procédure pénale',
     nom: 'Garde à vue du majeur (durée initiale)',
     materiel: [
@@ -156,7 +156,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f12-02',
-    fascicule: 12,
+    theme: 12,
     domaine: 'Procédure pénale',
     nom: 'Caractères de l’instruction préparatoire',
     materiel: [
@@ -169,7 +169,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f14-01',
-    fascicule: 14,
+    theme: 14,
     domaine: 'Procédure pénale',
     nom: 'Mission de police judiciaire (art. 14 CPP)',
     materiel: [
@@ -182,7 +182,7 @@ Il ne peut pas y avoir vol à s'approprier :
   },
   {
     id: 'fc-f15-01',
-    fascicule: 15,
+    theme: 15,
     domaine: 'Procédure pénale',
     nom: 'Nullité substantielle (fondement)',
     materiel: [

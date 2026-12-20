@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CalendarClock, CheckCircle2, ChevronRight, Flame, Layers, RotateCcw, Target } from 'lucide-react';
 
-import { fasciculesList } from '@/data/fascicules-list';
+import { publicThemes } from '@/data/themes-public';
 import { cn } from '@/utils/cn';
 
 type Task = { href: string; label: string; detail: string; minutes: number; Icon: typeof Layers };
@@ -40,8 +40,8 @@ export function PlanDuJour({ totalInfractions }: { totalInfractions: number }) {
 
       // Thème le plus faible parmi ceux déjà travaillés (record réel par thème).
       let weak: { numero: number; titre: string; percent: number } | null = null;
-      for (const f of fasciculesList) {
-        const raw = localStorage.getItem(`progress_${f.id}`);
+      for (const f of publicThemes) {
+        const raw = localStorage.getItem(`progress_f${String(f.numero).padStart(2, '0')}`);
         if (!raw) continue;
         const percent = (JSON.parse(raw) as { percent?: number }).percent;
         if (typeof percent === 'number' && (!weak || percent < weak.percent)) {

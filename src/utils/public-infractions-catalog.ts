@@ -1,0 +1,110 @@
+import type { InfractionFamilyId, PublicInfractionItem } from '@/data/infractions-public';
+import {
+  type InfractionCatalogItem,
+  infractionToRecapFilter,
+  type RecapFasciculeId,
+  recapFilterUrlParam,
+} from '@/data/recapitulatif-data';
+import { extractMotPourMotSegments } from '@/utils/mot-pour-mot';
+
+const FAMILY_BY_THEME: Record<RecapFasciculeId, InfractionFamilyId> = {
+  F01: 'personnes',
+  F02: 'biens',
+  F03: 'circulation',
+  F04: 'ordre-public',
+  F05: 'stupefiants',
+  F06: 'mineurs-famille',
+  F07: 'armes',
+};
+
+const ORDER_BY_THEME: Record<RecapFasciculeId, number> = {
+  F01: 1,
+  F02: 2,
+  F03: 3,
+  F04: 4,
+  F05: 5,
+  F06: 6,
+  F07: 7,
+};
+
+/**
+ * Convertit le catalogue interne en forme publique avant envoi au client :
+ * codes de support, champs de source et notes éditoriales internes retirés.
+ */
+export function toPublicInfractionItem(item: InfractionCatalogItem, raw?: InfractionCatalogItem): PublicInfractionItem {
+  return {
+    id: item.id,
+    family: FAMILY_BY_THEME[item.fascicule],
+    themeOrder: ORDER_BY_THEME[item.fascicule],
+    partLabel: item.fasciculePart,
+    groupTitle: item.groupTitle,
+    infraction: item.infraction,
+    legal: item.legal,
+    materiel: item.materiel,
+    moral: item.moral,
+    priorite: item.priorite,
+    alsoFamilies: item.alsoInFascicules?.map((f) => FAMILY_BY_THEME[f]),
+    noteExamen: item.noteExamen,
+    flashcardsCat: item.flashcardsCat,
+    tentative: item.tentative,
+    complicite: item.complicite,
+    elementsValides: item.elementsSource === 'fascicule_audit' ? true : undefined,
+    recapParam: recapFilterUrlParam(infractionToRecapFilter(item)),
+    motPourMot: {
+      materiel: extractMotPourMotSegments(raw?.materiel ?? item.materiel),
+      moral: extractMotPourMotSegments(raw?.moral ?? item.moral),
+    },
+    peines: item.peines
+      ? {
+          peineSimple: item.peines.peineSimple,
+          aggravantes: item.peines.aggravantes,
+          tentative: item.peines.tentative,
+          complicite: item.peines.complicite,
+          immunite: item.peines.immunite,
+        }
+      : undefined,
+  };
+}
+
+export function toPublicInfractionsCatalog(
+  items: InfractionCatalogItem[],
+  rawItems?: InfractionCatalogItem[],
+): PublicInfractionItem[] {
+  const rawById = new Map((rawItems ?? []).map((i) => [i.id, i]));
+  return items.map((item) => toPublicInfractionItem(item, rawById.get(item.id)));
+}
+
+import { themeShortLabel } from '@/data/fascicules-list';
+import type { PublicRecapSection } from '@/data/infractions-public';
+import { recapSections } from '@/data/recapitulatif-data';
+
+/** Sections récapitulatif publiques : aucun code interne, lignes nettoyées. */
+export function toPublicRecapSections(): PublicRecapSection[] {
+  return recapSections.map((s) => ({
+    id: s.id,
+    themeLabel: themeShortLabel(Number(s.fascicule.slice(1))),
+    partLabel: s.fasciculePart,
+    groupTitle: s.groupTitle,
+    headerClass: s.headerClass,
+    filterParam:
+      s.fascicule === 'F01'
+        ? s.fasciculePart === 'Partie 1'
+          ? 'personnes-partie-1'
+          : 'personnes-partie-2'
+        : recapFilterUrlParam(
+            ({ F02: 'f02', F03: 'f03', F04: 'f04', F05: 'f05', F06: 'f06', F07: 'f07' } as const)[
+              s.fascicule as 'F02' | 'F03' | 'F04' | 'F05' | 'F06' | 'F07'
+            ],
+          ),
+    rows: s.rows
+      .filter((r) => !r.infraction.includes('À compléter'))
+      .map((r) => ({
+        infraction: r.infraction,
+        legal: r.legal,
+        materiel: r.materiel,
+        moral: r.moral,
+        priorite: r.priorite,
+        noteExamen: r.noteExamen,
+      })),
+  }));
+}

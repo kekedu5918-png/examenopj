@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 
 import { RecapitulatifPageClient } from '@/components/recapitulatif/RecapitulatifPageClient';
+import { toPublicRecapSections } from '@/utils/public-infractions-catalog';
 
 export const metadata: Metadata = {
   title: 'Récapitulatif — Examen OPJ',
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function EntrainementRecapitulatifPage() {
   return (
     <Suspense fallback={null}>
-      <RecapitulatifPageClient />
+      <RecapitulatifPageClient sections={toPublicRecapSections()} />
     </Suspense>
   );
 }

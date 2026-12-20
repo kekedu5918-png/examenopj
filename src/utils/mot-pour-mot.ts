@@ -1,4 +1,4 @@
-import type { InfractionCatalogItem } from '@/data/recapitulatif-data';
+import type { PublicInfractionItem } from '@/data/infractions-public';
 
 /**
  * Extraction « mot pour mot » : dans les tableaux de synthèse DPG/DPS
@@ -64,9 +64,9 @@ export type MotPourMot = {
   hasData: boolean;
 };
 
-export function getMotPourMot(item: Pick<InfractionCatalogItem, 'materiel' | 'moral'>): MotPourMot {
-  const materiel = extractMotPourMotSegments(item.materiel);
-  const moral = extractMotPourMotSegments(item.moral);
+export function getMotPourMot(item: Pick<PublicInfractionItem, 'motPourMot'>): MotPourMot {
+  const materiel = item.motPourMot.materiel;
+  const moral = item.motPourMot.moral;
   return {
     materiel,
     moral,
@@ -75,7 +75,7 @@ export function getMotPourMot(item: Pick<InfractionCatalogItem, 'materiel' | 'mo
   };
 }
 
-export function motPourMotCoverage(items: InfractionCatalogItem[]): {
+export function motPourMotCoverage(items: PublicInfractionItem[]): {
   total: number;
   complete: number;
   partial: number;

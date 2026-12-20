@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { extractMotPourMotSegments, getMotPourMot, motPourMotCoverage } from '@/utils/mot-pour-mot';
+import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 
 describe('extractMotPourMotSegments', () => {
   it('garde les segments en gras et écarte le détail en minuscules', () => {
@@ -37,7 +38,7 @@ describe('extractMotPourMotSegments', () => {
 
 describe('couverture mot pour mot du catalogue', () => {
   it('couvre la quasi-totalité des fiches avec matériel et moral', () => {
-    const catalog = getInfractionsCatalog();
+    const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
     const coverage = motPourMotCoverage(catalog);
     // Chiffres vérifiés le 2026-12-19 sur les 165 fiches.
     expect(coverage.total).toBe(165);
@@ -47,7 +48,7 @@ describe('couverture mot pour mot du catalogue', () => {
   });
 
   it('le vol donne ses formulations exactes des tableaux', () => {
-    const catalog = getInfractionsCatalog();
+    const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
     const vol = catalog.find((i) => i.infraction.includes('Le vol'));
     expect(vol).toBeDefined();
     const m = getMotPourMot(vol!);

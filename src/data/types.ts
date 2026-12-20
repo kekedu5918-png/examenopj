@@ -10,7 +10,7 @@ export type ElementConstitutif = {
 export type Infraction = {
   id: string;
   nom: string;
-  fascicule: number;
+  theme: number;
   legal: {
     article: string;
     description: string;
@@ -66,7 +66,7 @@ export type QuizQuestion = {
   question: string;
   options: string[];
   correctIndex: number;
-  fascicule: number;
+  theme: number;
   domaine: 'DPS' | 'DPG' | 'Procédure pénale';
   explication?: string;
   /**
