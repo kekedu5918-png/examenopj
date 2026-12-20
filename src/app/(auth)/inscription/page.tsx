@@ -34,12 +34,12 @@ export default async function InscriptionPage({
 
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.auth} pad='compact' innerClassName='flex min-h-[70vh] items-center justify-center'>
-    <main className='w-full max-w-md'>
-      <div className='w-full space-y-4 rounded-xl border border-ij-border bg-ij-surface p-6 shadow-ij-card'>
-        <h1 className='text-2xl font-bold text-ds-text-primary'>
+    <div className='w-full max-w-md'>
+      <div className='w-full space-y-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
+        <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>
           {alreadyConnectedNoPremium ? 'Votre compte' : 'Créer un compte'}
         </h1>
-        <p className='text-sm text-ij-text-muted'>
+        <p className='text-sm text-[#5f5f64]'>
           {alreadyConnectedNoPremium
             ? 'Poursuivez avec le contenu gratuit ou passez au Premium.'
             : offer
@@ -57,26 +57,26 @@ export default async function InscriptionPage({
         )}
 
         {!alreadyConnectedNoPremium ? (
-          <p className='text-center text-sm text-ij-text'>
+          <p className='text-center text-sm text-[#111113]'>
             Déjà inscrit ?{' '}
-            <Link href={loginPathForOffer(offer)} className='text-ij-accent underline underline-offset-2'>
+            <Link href={loginPathForOffer(offer)} className='text-[#1b4d3e] underline underline-offset-2'>
               Se connecter
             </Link>
           </p>
         ) : null}
-        <p className='text-center text-xs text-ij-text-muted'>
+        <p className='text-center text-xs text-[#5f5f64]'>
           En vous inscrivant, vous acceptez nos{' '}
-          <Link href='/cgv' className='text-ij-accent underline underline-offset-2'>
+          <Link href='/cgv' className='text-[#1b4d3e] underline underline-offset-2'>
             CGV
           </Link>{' '}
           et nos{' '}
-          <Link href='/mentions-legales' className='text-ij-accent underline underline-offset-2'>
+          <Link href='/mentions-legales' className='text-[#1b4d3e] underline underline-offset-2'>
             mentions légales
           </Link>
           .
         </p>
       </div>
-    </main>
+    </div>
     </InteriorPageShell>
   );
 }

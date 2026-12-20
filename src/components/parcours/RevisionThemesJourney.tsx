@@ -62,136 +62,136 @@ const PALETTES: Record<
   }
 > = {
   violet: {
-    blobA: 'bg-ij-accent-soft',
-    blobB: 'bg-ij-accent-soft',
-    blobC: 'bg-ij-accent-soft',
-    titleFrom: 'from-ij-text',
-    titleVia: 'via-ij-text',
-    titleTo: 'to-ij-accent',
-    badge: 'border-ij-accent/40 bg-ij-accent-soft text-ij-accent shadow-[0_0_24px_-4px_rgba(18,26,43,0.10)]',
-    tabActive: 'border-ij-accent/50 shadow-[0_0_32px_-6px_rgba(18,26,43,0.10)]',
-    tabGlow: 'from-ij-accent-soft via-ij-accent-soft to-ij-accent-soft',
-    panelFrom: 'from-ij-accent-soft',
-    panelVia: 'via-ij-accent-soft',
-    panelTo: 'to-ij-surface-2/80',
-    panelBorder: 'border-ij-accent/25',
-    tagRing: 'ring-ij-accent/25 hover:ring-ij-accent/45',
-    tagBg: 'bg-gradient-to-br from-ij-accent-soft to-ij-accent-soft',
-    stepIcon: 'from-ij-accent via-ij-accent to-ij-accent',
-    stepIconGlow: 'shadow-[0_0_20px_-4px_rgba(18,26,43,0.10)]',
-    linkIdle: 'border-ij-accent/20 bg-ij-accent-soft text-ij-accent',
-    linkHover: 'hover:border-ij-accent/50 hover:bg-ij-accent-soft hover:shadow-[0_0_20px_-6px_rgba(18,26,43,0.10)]',
-    connector: 'from-ij-accent-soft via-ij-accent-soft to-transparent',
+    blobA: 'bg-[#e8efe9]',
+    blobB: 'bg-[#e8efe9]',
+    blobC: 'bg-[#e8efe9]',
+    titleFrom: '',
+    titleVia: '',
+    titleTo: '',
+    badge: 'border-[#1b4d3e]/40 bg-[#e8efe9] text-[#1b4d3e] shadow-ij-card',
+    tabActive: 'border-[#1b4d3e]/50 shadow-ij-card',
+    tabGlow: 'bg-[#f7f7f5]',
+    panelFrom: 'bg-white',
+    panelVia: '',
+    panelTo: '',
+    panelBorder: 'border-[#1b4d3e]/25',
+    tagRing: 'ring-[#1b4d3e]/25 hover:ring-[#1b4d3e]/45',
+    tagBg: 'bg-[#e8efe9]',
+    stepIcon: 'bg-[#1b4d3e] text-white',
+    stepIconGlow: 'shadow-ij-card',
+    linkIdle: 'border-[#1b4d3e]/20 bg-[#e8efe9] text-[#1b4d3e]',
+    linkHover: 'hover:border-[#1b4d3e]/50 hover:bg-[#e8efe9] hover:shadow-ij-card',
+    connector: 'bg-[#e6e6e1]',
   },
   rose: {
-    blobA: 'bg-ij-danger/35',
-    blobB: 'bg-ij-accent-soft',
-    blobC: 'bg-ij-warning/15',
-    titleFrom: 'from-ij-text',
-    titleVia: 'via-ij-text',
-    titleTo: 'to-ij-accent',
-    badge: 'border-ij-danger/40 bg-ij-danger/15 text-ij-danger shadow-[0_0_24px_-4px_rgba(18,26,43,0.10)]',
-    tabActive: 'border-ij-danger/50 shadow-[0_0_32px_-6px_rgba(18,26,43,0.10)]',
-    tabGlow: 'from-ij-danger/50 via-ij-accent-soft to-ij-warning/30',
-    panelFrom: 'from-ij-danger/[0.12]',
-    panelVia: 'via-ij-accent-soft',
-    panelTo: 'to-ij-surface-2/80',
-    panelBorder: 'border-ij-danger/25',
-    tagRing: 'ring-ij-danger/25 hover:ring-ij-danger/45',
-    tagBg: 'bg-gradient-to-br from-ij-danger/10 to-ij-accent-soft',
-    stepIcon: 'from-ij-danger via-ij-accent to-ij-warning',
-    stepIconGlow: 'shadow-[0_0_20px_-4px_rgba(18,26,43,0.10)]',
-    linkIdle: 'border-ij-danger/20 bg-ij-danger/[0.07] text-ij-danger',
-    linkHover: 'hover:border-ij-danger/50 hover:bg-ij-danger/20 hover:shadow-[0_0_20px_-6px_rgba(18,26,43,0.10)]',
-    connector: 'from-ij-danger/50 via-ij-accent-soft to-transparent',
+    blobA: 'bg-white',
+    blobB: 'bg-[#e8efe9]',
+    blobC: 'bg-white',
+    titleFrom: '',
+    titleVia: '',
+    titleTo: '',
+    badge: 'border-[#c0392b]/40 bg-white text-[#c0392b] shadow-ij-card',
+    tabActive: 'border-[#c0392b]/50 shadow-ij-card',
+    tabGlow: 'bg-[#f7f7f5]',
+    panelFrom: 'bg-white',
+    panelVia: '',
+    panelTo: '',
+    panelBorder: 'border-[#c0392b]/25',
+    tagRing: 'ring-[#c0392b]/25 hover:ring-[#c0392b]/45',
+    tagBg: 'bg-[#e8efe9]',
+    stepIcon: 'bg-[#1b4d3e] text-white',
+    stepIconGlow: 'shadow-ij-card',
+    linkIdle: 'border-[#c0392b]/20 bg-white text-[#c0392b]',
+    linkHover: 'hover:border-[#c0392b]/50 hover:bg-white hover:shadow-ij-card',
+    connector: 'bg-[#e6e6e1]',
   },
   amber: {
-    blobA: 'bg-ij-warning/35',
-    blobB: 'bg-ij-warning/20',
-    blobC: 'bg-ij-warning/20',
-    titleFrom: 'from-ij-text',
-    titleVia: 'via-ij-text',
-    titleTo: 'to-ij-accent',
-    badge: 'border-ij-warning/40 bg-ij-warning/15 text-ij-warning shadow-[0_0_24px_-4px_rgba(18,26,43,0.10)]',
-    tabActive: 'border-ij-warning/50 shadow-[0_0_32px_-6px_rgba(18,26,43,0.10)]',
-    tabGlow: 'from-ij-warning/50 via-ij-warning/35 to-ij-warning/35',
-    panelFrom: 'from-ij-warning/[0.12]',
-    panelVia: 'via-ij-warning/[0.06]',
-    panelTo: 'to-ij-surface-2/80',
-    panelBorder: 'border-ij-warning/25',
-    tagRing: 'ring-ij-warning/25 hover:ring-ij-warning/45',
-    tagBg: 'bg-gradient-to-br from-ij-warning/10 to-ij-warning/5',
-    stepIcon: 'from-ij-warning via-ij-warning to-ij-warning',
-    stepIconGlow: 'shadow-[0_0_20px_-4px_rgba(18,26,43,0.10)]',
-    linkIdle: 'border-ij-warning/20 bg-ij-warning/[0.08] text-ij-warning',
-    linkHover: 'hover:border-ij-warning/50 hover:bg-ij-warning/20 hover:shadow-[0_0_20px_-6px_rgba(18,26,43,0.10)]',
-    connector: 'from-ij-warning/50 via-ij-warning/30 to-transparent',
+    blobA: 'bg-white',
+    blobB: 'bg-white',
+    blobC: 'bg-white',
+    titleFrom: '',
+    titleVia: '',
+    titleTo: '',
+    badge: 'border-[#9a6b12]/40 bg-white text-[#9a6b12] shadow-ij-card',
+    tabActive: 'border-[#9a6b12]/50 shadow-ij-card',
+    tabGlow: 'bg-[#f7f7f5]',
+    panelFrom: 'bg-white',
+    panelVia: '',
+    panelTo: '',
+    panelBorder: 'border-[#9a6b12]/25',
+    tagRing: 'ring-[#9a6b12]/25 hover:ring-[#9a6b12]/45',
+    tagBg: 'bg-[#111113]',
+    stepIcon: 'bg-[#1b4d3e] text-white',
+    stepIconGlow: 'shadow-ij-card',
+    linkIdle: 'border-[#9a6b12]/20 bg-white text-[#9a6b12]',
+    linkHover: 'hover:border-[#9a6b12]/50 hover:bg-white hover:shadow-ij-card',
+    connector: 'bg-[#e6e6e1]',
   },
   cyan: {
-    blobA: 'bg-ij-accent-soft',
-    blobB: 'bg-ij-accent-soft',
-    blobC: 'bg-ij-accent-soft',
-    titleFrom: 'from-ij-text',
-    titleVia: 'via-ij-text',
-    titleTo: 'to-ij-accent',
-    badge: 'border-ij-accent/40 bg-ij-accent-soft text-ij-accent shadow-[0_0_24px_-4px_rgba(18,26,43,0.10)]',
-    tabActive: 'border-ij-accent/50 shadow-[0_0_32px_-6px_rgba(18,26,43,0.10)]',
-    tabGlow: 'from-ij-accent-soft via-ij-accent-soft to-ij-accent-soft',
-    panelFrom: 'from-ij-accent-soft',
-    panelVia: 'via-ij-accent-soft',
-    panelTo: 'to-ij-surface-2/80',
-    panelBorder: 'border-ij-accent/25',
-    tagRing: 'ring-ij-accent/25 hover:ring-ij-accent/45',
-    tagBg: 'bg-gradient-to-br from-ij-accent-soft to-ij-accent-soft',
-    stepIcon: 'from-ij-accent via-ij-accent to-ij-accent',
-    stepIconGlow: 'shadow-[0_0_20px_-4px_rgba(18,26,43,0.10)]',
-    linkIdle: 'border-ij-accent/20 bg-ij-accent-soft text-ij-accent',
-    linkHover: 'hover:border-ij-accent/50 hover:bg-ij-accent-soft hover:shadow-[0_0_20px_-6px_rgba(18,26,43,0.10)]',
-    connector: 'from-ij-accent-soft via-ij-accent-soft to-transparent',
+    blobA: 'bg-[#e8efe9]',
+    blobB: 'bg-[#e8efe9]',
+    blobC: 'bg-[#e8efe9]',
+    titleFrom: '',
+    titleVia: '',
+    titleTo: '',
+    badge: 'border-[#1b4d3e]/40 bg-[#e8efe9] text-[#1b4d3e] shadow-ij-card',
+    tabActive: 'border-[#1b4d3e]/50 shadow-ij-card',
+    tabGlow: 'bg-[#f7f7f5]',
+    panelFrom: 'bg-white',
+    panelVia: '',
+    panelTo: '',
+    panelBorder: 'border-[#1b4d3e]/25',
+    tagRing: 'ring-[#1b4d3e]/25 hover:ring-[#1b4d3e]/45',
+    tagBg: 'bg-[#e8efe9]',
+    stepIcon: 'bg-[#1b4d3e] text-white',
+    stepIconGlow: 'shadow-ij-card',
+    linkIdle: 'border-[#1b4d3e]/20 bg-[#e8efe9] text-[#1b4d3e]',
+    linkHover: 'hover:border-[#1b4d3e]/50 hover:bg-[#e8efe9] hover:shadow-ij-card',
+    connector: 'bg-[#e6e6e1]',
   },
   emerald: {
-    blobA: 'bg-ij-success/35',
-    blobB: 'bg-ij-success/25',
-    blobC: 'bg-ij-success/15',
-    titleFrom: 'from-ij-text',
-    titleVia: 'via-ij-text',
-    titleTo: 'to-ij-accent',
-    badge: 'border-ij-success/40 bg-ij-success/15 text-ij-success shadow-[0_0_24px_-4px_rgba(18,26,43,0.10)]',
-    tabActive: 'border-ij-success/50 shadow-[0_0_32px_-6px_rgba(18,26,43,0.10)]',
-    tabGlow: 'from-ij-success/50 via-ij-success/35 to-ij-success/25',
-    panelFrom: 'from-ij-success/[0.12]',
-    panelVia: 'via-ij-success/[0.07]',
-    panelTo: 'to-ij-surface-2/80',
-    panelBorder: 'border-ij-success/25',
-    tagRing: 'ring-ij-success/25 hover:ring-ij-success/45',
-    tagBg: 'bg-gradient-to-br from-ij-success/10 to-ij-success/5',
-    stepIcon: 'from-ij-success via-ij-success to-ij-success',
-    stepIconGlow: 'shadow-[0_0_20px_-4px_rgba(18,26,43,0.10)]',
-    linkIdle: 'border-ij-success/20 bg-ij-success/[0.07] text-ij-success',
-    linkHover: 'hover:border-ij-success/50 hover:bg-ij-success/20 hover:shadow-[0_0_20px_-6px_rgba(18,26,43,0.10)]',
-    connector: 'from-ij-success/50 via-ij-success/30 to-transparent',
+    blobA: 'bg-white',
+    blobB: 'bg-white',
+    blobC: 'bg-white',
+    titleFrom: '',
+    titleVia: '',
+    titleTo: '',
+    badge: 'border-[#1a7f4b]/40 bg-white text-[#1a7f4b] shadow-ij-card',
+    tabActive: 'border-[#1a7f4b]/50 shadow-ij-card',
+    tabGlow: 'bg-[#f7f7f5]',
+    panelFrom: 'bg-white',
+    panelVia: '',
+    panelTo: '',
+    panelBorder: 'border-[#1a7f4b]/25',
+    tagRing: 'ring-[#1a7f4b]/25 hover:ring-[#1a7f4b]/45',
+    tagBg: 'bg-[#1a7f4b]',
+    stepIcon: 'bg-[#1b4d3e] text-white',
+    stepIconGlow: 'shadow-ij-card',
+    linkIdle: 'border-[#1a7f4b]/20 bg-white text-[#1a7f4b]',
+    linkHover: 'hover:border-[#1a7f4b]/50 hover:bg-white hover:shadow-ij-card',
+    connector: 'bg-[#e6e6e1]',
   },
   sky: {
-    blobA: 'bg-ij-accent-soft',
-    blobB: 'bg-ij-accent-soft',
-    blobC: 'bg-ij-accent-soft',
-    titleFrom: 'from-ij-text',
-    titleVia: 'via-ij-text',
-    titleTo: 'to-ij-accent',
-    badge: 'border-ij-accent/40 bg-ij-accent-soft text-ij-accent shadow-[0_0_24px_-4px_rgba(18,26,43,0.10)]',
-    tabActive: 'border-ij-accent/50 shadow-[0_0_32px_-6px_rgba(18,26,43,0.10)]',
-    tabGlow: 'from-ij-accent-soft via-ij-accent-soft to-ij-accent-soft',
-    panelFrom: 'from-ij-accent-soft',
-    panelVia: 'via-ij-accent-soft',
-    panelTo: 'to-ij-surface-2/80',
-    panelBorder: 'border-ij-accent/25',
-    tagRing: 'ring-ij-accent/25 hover:ring-ij-accent/45',
-    tagBg: 'bg-gradient-to-br from-ij-accent-soft to-ij-accent-soft',
-    stepIcon: 'from-ij-accent via-ij-accent to-ij-accent',
-    stepIconGlow: 'shadow-[0_0_20px_-4px_rgba(18,26,43,0.10)]',
-    linkIdle: 'border-ij-accent/20 bg-ij-accent-soft text-ij-accent',
-    linkHover: 'hover:border-ij-accent/50 hover:bg-ij-accent-soft hover:shadow-[0_0_20px_-6px_rgba(18,26,43,0.10)]',
-    connector: 'from-ij-accent-soft via-ij-accent-soft to-transparent',
+    blobA: 'bg-[#e8efe9]',
+    blobB: 'bg-[#e8efe9]',
+    blobC: 'bg-[#e8efe9]',
+    titleFrom: '',
+    titleVia: '',
+    titleTo: '',
+    badge: 'border-[#1b4d3e]/40 bg-[#e8efe9] text-[#1b4d3e] shadow-ij-card',
+    tabActive: 'border-[#1b4d3e]/50 shadow-ij-card',
+    tabGlow: 'bg-[#f7f7f5]',
+    panelFrom: 'bg-white',
+    panelVia: '',
+    panelTo: '',
+    panelBorder: 'border-[#1b4d3e]/25',
+    tagRing: 'ring-[#1b4d3e]/25 hover:ring-[#1b4d3e]/45',
+    tagBg: 'bg-[#e8efe9]',
+    stepIcon: 'bg-[#1b4d3e] text-white',
+    stepIconGlow: 'shadow-ij-card',
+    linkIdle: 'border-[#1b4d3e]/20 bg-[#e8efe9] text-[#1b4d3e]',
+    linkHover: 'hover:border-[#1b4d3e]/50 hover:bg-[#e8efe9] hover:shadow-ij-card',
+    connector: 'bg-[#e6e6e1]',
   },
 };
 
@@ -213,11 +213,11 @@ export function RevisionThemesJourney() {
 
   return (
     <section
-      className='relative mb-16 overflow-hidden rounded-[2rem] border border-ij-border shadow-[0_0_0_1px_rgba(253,252,249,0.6),0_25px_80px_-20px_rgba(18,26,43,0.10)] ring-1 ring-inset ring-ij-border'
+      className='relative mb-16 overflow-hidden rounded-[2rem] border border-[#e6e6e1] shadow-ij-card ring-1 ring-inset ring-[#e6e6e1]'
       aria-labelledby='revision-par-theme-title'
     >
       {/* Fond : grille + blobs animés */}
-      <div className='pointer-events-none absolute inset-0 bg-ij-accent-soft/30' />
+      <div className='pointer-events-none absolute inset-0 bg-[#e8efe9]/30' />
       <div
         className='pointer-events-none absolute inset-0 opacity-[0.35]'
         style={{
@@ -265,7 +265,7 @@ export function RevisionThemesJourney() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05, ease }}
               className={cn(
-                'mt-3 bg-gradient-to-r bg-clip-text font-ij-display text-3xl font-semibold tracking-tight text-transparent md:text-4xl',
+                'mt-3 font-ij-display text-3xl font-semibold tracking-tight text-[#111113] md:text-4xl',
                 p.titleFrom,
                 p.titleVia,
                 p.titleTo,
@@ -273,12 +273,12 @@ export function RevisionThemesJourney() {
             >
               Un thème = tout le fil
             </motion.h2>
-            <p className='mt-3 text-sm leading-relaxed text-ij-text-muted md:text-base'>
+            <p className='mt-3 text-sm leading-relaxed text-[#5f5f64] md:text-base'>
               Comme en formation :{' '}
-              <span className='font-semibold text-ij-text'>conditions → cours → rubriques → exercices</span>, puis{' '}
+              <span className='font-semibold text-[#111113]'>conditions → cours → rubriques → exercices</span>, puis{' '}
               <span
                 className={cn(
-                  'bg-gradient-to-r bg-clip-text font-bold text-transparent',
+                  ' font-bold text-[#111113]',
                   p.titleFrom,
                   p.titleVia,
                   p.titleTo,
@@ -295,12 +295,12 @@ export function RevisionThemesJourney() {
         {/* Séquence officielle présentiel — ne pas mélanger avec les planches complémentaires du hub */}
         <div
           className={cn(
-            'mb-8 rounded-2xl border border-ij-border bg-ij-surface-2/70 p-4 shadow-inner shadow-ij-text/10 md:p-5',
+            'mb-8 rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee]/70 p-4 shadow-inner shadow-[#111113]/10 md:p-5',
             p.panelBorder,
           )}
         >
-          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-ij-text-muted'>Séquence formation (document centre)</p>
-          <p className='mt-1 text-xs text-ij-text-muted'>
+          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-[#5f5f64]'>Séquence formation (document centre)</p>
+          <p className='mt-1 text-xs text-[#5f5f64]'>
             Ordre à respecter : Alpha, puis Bravo, puis Charlie — avant d’explorer les autres fiches du site.
           </p>
           <div className='mt-4 flex flex-wrap gap-2'>
@@ -342,15 +342,15 @@ export function RevisionThemesJourney() {
                 className={cn(
                   'relative flex min-w-[10.5rem] shrink-0 items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors',
                   selected
-                    ? cn('text-ij-text', tp.tabActive)
-                    : 'border-ij-border bg-ij-text/20 text-ij-text-muted hover:border-ij-border-strong hover:bg-ij-surface-2 hover:text-ij-text',
+                    ? cn('text-[#111113]', tp.tabActive)
+                    : 'border-[#e6e6e1] bg-[#111113]/20 text-[#5f5f64] hover:border-[#c9c9c2] hover:bg-[#f1f1ee] hover:text-[#111113]',
                 )}
               >
                 {selected && (
                   <motion.span
                     layoutId='revision-theme-tab-glow'
                     className={cn(
-                      'absolute inset-0 -z-10 rounded-2xl bg-gradient-to-br opacity-90',
+                      'absolute inset-0 -z-10 rounded-2xl opacity-90',
                       tp.tabGlow,
                     )}
                     transition={springTab}
@@ -366,7 +366,7 @@ export function RevisionThemesJourney() {
                 </motion.span>
                 <span className='min-w-0'>
                   <span className='block text-sm font-bold leading-tight'>{t.titre}</span>
-                  <span className='mt-0.5 block truncate text-[11px] font-medium text-ij-text-muted' title={t.sousTitre}>
+                  <span className='mt-0.5 block truncate text-[11px] font-medium text-[#5f5f64]' title={t.sousTitre}>
                     {t.sousTitre}
                   </span>
                 </span>
@@ -383,7 +383,7 @@ export function RevisionThemesJourney() {
             exit={reduceMotion ? undefined : { opacity: 0, y: -12, scale: 0.99 }}
             transition={{ duration: 0.4, ease }}
             className={cn(
-              'relative overflow-hidden rounded-[1.35rem] border bg-gradient-to-br p-5 shadow-2xl md:p-7',
+              'relative overflow-hidden rounded-[1.35rem] border p-5 shadow-ij-card md:p-7',
               p.panelFrom,
               p.panelVia,
               p.panelTo,
@@ -393,15 +393,15 @@ export function RevisionThemesJourney() {
             {/* Ligne brillante haut de carte */}
             <div
               className={cn(
-                'pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r opacity-80',
+                'pointer-events-none absolute inset-x-0 top-0 h-px opacity-80',
                 p.connector,
               )}
             />
 
             {/* Rubriques */}
             <div className='mb-8'>
-              <p className='mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-ij-text-muted'>
-                <BookOpen className='h-4 w-4 text-ij-text-muted' aria-hidden />
+              <p className='mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#5f5f64]'>
+                <BookOpen className='h-4 w-4 text-[#5f5f64]' aria-hidden />
                 Rubriques essentielles
               </p>
               <ul className='flex flex-wrap gap-2.5'>
@@ -414,7 +414,7 @@ export function RevisionThemesJourney() {
                   >
                     <span
                       className={cn(
-                        'inline-block rounded-2xl border border-ij-border px-3.5 py-2 text-xs font-medium leading-snug text-ij-text ring-1 ring-inset transition hover:-translate-y-0.5',
+                        'inline-block rounded-2xl border border-[#e6e6e1] px-3.5 py-2 text-xs font-medium leading-snug text-[#111113] ring-1 ring-inset transition hover:-translate-y-0.5',
                         p.tagRing,
                         p.tagBg,
                       )}
@@ -426,9 +426,9 @@ export function RevisionThemesJourney() {
               </ul>
             </div>
 
-            <p className='mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-ij-text-muted'>
+            <p className='mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#5f5f64]'>
               <span
-                className={cn('h-2 w-2 animate-pulse rounded-full bg-gradient-to-br shadow-lg', p.stepIcon)}
+                className={cn('h-2 w-2 rounded-full shadow-lg', p.stepIcon)}
                 style={{ boxShadow: '0 0 12px currentColor' }}
               />
               Parcours en 7 étapes
@@ -446,8 +446,8 @@ export function RevisionThemesJourney() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * stagger, duration: 0.4, ease }}
                       className={cn(
-                        'relative flex min-w-[11.5rem] snap-center flex-col rounded-2xl border border-ij-border bg-ij-text/25 p-3 shadow-lg backdrop-blur-sm md:min-w-0 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-0',
-                        'md:items-center md:border-l md:border-ij-border md:px-1.5',
+                        'relative flex min-w-[11.5rem] snap-center flex-col rounded-2xl border border-[#e6e6e1] bg-[#111113]/25 p-3 shadow-lg backdrop-blur-sm md:min-w-0 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-0',
+                        'md:items-center md:border-l md:border-[#e6e6e1] md:px-1.5',
                         i === 0 && 'md:border-l-0 md:pl-0',
                       )}
                     >
@@ -455,18 +455,18 @@ export function RevisionThemesJourney() {
                         <motion.div
                           whileHover={reduceMotion ? undefined : { scale: 1.06 }}
                           className={cn(
-                            'relative flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg ring-2 ring-ij-border',
+                            'relative flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-2xl shadow-lg ring-2 ring-[#e6e6e1]',
                             p.stepIcon,
                             p.stepIconGlow,
                           )}
                         >
-                          <Icon className='relative z-[1] h-6 w-6 text-ij-text drop-shadow-md' strokeWidth={1.75} aria-hidden />
+                          <Icon className='relative z-[1] h-6 w-6 text-[#111113] drop-shadow-md' strokeWidth={1.75} aria-hidden />
                         </motion.div>
                       </div>
-                      <p className='mt-2.5 text-center text-[10px] font-extrabold uppercase leading-tight tracking-wide text-ij-text md:text-[11px]'>
+                      <p className='mt-2.5 text-center text-[10px] font-extrabold uppercase leading-tight tracking-wide text-[#111113] md:text-[11px]'>
                         {etape.titre}
                       </p>
-                      <p className='mt-1 text-center text-[10px] leading-snug text-ij-text-muted md:min-h-[2.75rem]'>
+                      <p className='mt-1 text-center text-[10px] leading-snug text-[#5f5f64] md:min-h-[2.75rem]'>
                         {etape.hint}
                       </p>
                       <div className='mt-2.5 flex w-full flex-col gap-1.5 md:items-stretch'>

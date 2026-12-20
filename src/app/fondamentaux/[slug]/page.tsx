@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { MarkdownArticle } from '@/components/content/MarkdownArticle';
 import { FichePremium } from '@/components/fondamentaux/fiche/FichePremium';
+import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { FondamentauxFicheJsonLd } from '@/components/seo/fondamentaux-fiche-json-ld';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
@@ -57,6 +58,7 @@ export default async function FondamentauxFichePage({ params }: { params: { slug
       <>
         <FondamentauxFicheJsonLd description={description} slug={params.slug} title={title} />
         <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.coursHub} pad='default'>
+          <ReadingProgressTracker slug={params.slug} title={title} kind='Fiche' />
           <FichePremium
             data={ficheV3.data}
             slug={slug}
@@ -102,6 +104,7 @@ export default async function FondamentauxFichePage({ params }: { params: { slug
     <>
       <FondamentauxFicheJsonLd description={legacyDescription} slug={params.slug} title={legacyTitle} />
       <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.coursHub} pad='default'>
+        <ReadingProgressTracker slug={params.slug} title={legacyTitle} kind='Fiche' />
         <nav className='mb-8 font-ij-sans text-sm text-ij-text-muted'>
           <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent/80'>
             Fondamentaux

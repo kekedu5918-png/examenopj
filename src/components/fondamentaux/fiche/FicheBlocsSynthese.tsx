@@ -44,7 +44,7 @@ export function FicheBlocsSynthese({ blocs }: FicheBlocsSyntheseProps) {
           data-reduced-motion={reduced ? 'true' : 'false'}
         >
           <h3 className='text-sm font-semibold uppercase tracking-wide text-ij-text'>{item.title}</h3>
-          <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{item.body}</p>
+          <p className='mt-2 text-sm leading-relaxed text-ij-text'>{item.body}</p>
         </motion.article>
       ))}
     </section>

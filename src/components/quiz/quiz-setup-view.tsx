@@ -1,32 +1,19 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { BookOpen, Flame, Keyboard, Layers, ListOrdered, Shuffle } from 'lucide-react';
+import { ChevronDown, Flame, Keyboard, ListOrdered, Play, RotateCcw, Settings2 } from 'lucide-react';
 
 import {
   FreemiumDailyQuotaProgress,
   FreemiumQuizDailyLimitWall,
 } from '@/components/access/freemium-daily-quota';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { type QuizQuestion } from '@/data/types';
 import { cn } from '@/utils/cn';
 
 import { type QuizAnswerMode, type QuizMode } from './quiz-utils';
-
-const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
-
-const headerContainer = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.04 } },
-};
-const headerItem = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
-};
 
 export type QuizSetupViewProps = {
   maxDailyQuiz: number | null;
@@ -47,319 +34,158 @@ export type QuizSetupViewProps = {
   setAnswerMode: (a: QuizAnswerMode) => void;
   poolPreviewLength: number;
   onLaunch: () => void;
-  /** Mur quota atteint : affiche uniquement le bandeau freemium. */
   quotaBlocked: boolean;
+  mistakeQueueCount?: number;
+  onReviewQueue?: () => void;
 };
 
-export function QuizSetupView({
-  maxDailyQuiz,
-  quizUsedToday,
-  quizRemainingToday,
-  streakDays,
-  localBest,
-  mode,
-  setMode,
-  fascicule,
-  setFascicule,
-  domain,
-  setDomain,
-  fasciculeOptions,
-  limit,
-  setLimit,
-  answerMode,
-  setAnswerMode,
-  poolPreviewLength,
-  onLaunch,
-  quotaBlocked,
-}: QuizSetupViewProps) {
-  if (quotaBlocked) {
-    return (
-      <InteriorPageShell fullBleed maxWidth='5xl' glow={SHELL_GLOW.quiz} pad='default'>
-        <motion.header variants={headerContainer} initial='hidden' animate='visible' className='mb-10'>
-          <motion.div variants={headerItem}>
-            <SectionTitle
-              badge='ENTRAÎNEMENT'
-              badgeClassName='text-ij-accent'
-              title='Quiz OPJ'
-              titleGradient
-              size='display'
-              subtitle='QCM ou mode hardcore : réponses libres, comme à l’oral ou au papier'
-            />
-          </motion.div>
-        </motion.header>
-        <FreemiumQuizDailyLimitWall />
-      </InteriorPageShell>
-    );
-  }
+const chip = (active: boolean) =>
+  cn(
+    'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition',
+    active
+      ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white'
+      : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-[#1b4d3e]/50',
+  );
+
+export function QuizSetupView(props: QuizSetupViewProps) {
+  const {
+    maxDailyQuiz, quizUsedToday, quizRemainingToday, streakDays, localBest,
+    mode, setMode, fascicule, setFascicule, domain, setDomain, fasciculeOptions,
+    limit, setLimit, answerMode, setAnswerMode, poolPreviewLength, onLaunch,
+    quotaBlocked, mistakeQueueCount = 0, onReviewQueue,
+  } = props;
+  const [customOpen, setCustomOpen] = useState(false);
+  const minutes = Math.max(1, Math.round(poolPreviewLength * (answerMode === 'hardcore' ? 1 : 0.5)));
+  const themeLabel =
+    mode === 'global' ? 'Tout mélangé'
+    : mode === 'domain' ? domain
+    : (fasciculeOptions.find((f) => f.numero === fascicule)?.titre ?? 'Thème du programme');
+  const summary = `${themeLabel} · ${answerMode === 'hardcore' ? 'Réponse libre' : 'QCM'} · ${poolPreviewLength} question${poolPreviewLength > 1 ? 's' : ''} · ~${minutes} min`;
 
   return (
-    <InteriorPageShell fullBleed maxWidth='5xl' glow={SHELL_GLOW.quiz} pad='default'>
-      <motion.header variants={headerContainer} initial='hidden' animate='visible' className='mb-12'>
-        <motion.div variants={headerItem}>
-          <SectionTitle
-            badge='ENTRAÎNEMENT'
-            badgeClassName='text-ij-accent'
-            title='Quiz OPJ'
-            titleGradient
-            size='display'
-            subtitle='QCM ou mode hardcore : réponses libres, comme à l’oral ou au papier'
-          />
-        </motion.div>
-      </motion.header>
-
-      <div className='mb-8 flex flex-col items-center gap-2 text-center text-sm text-ij-text-muted'>
+    <InteriorPageShell fullBleed bleedBgClassName='bg-[#f7f7f5]' maxWidth='4xl' glow={SHELL_GLOW.quiz} pad='tight'>
+      <h1 className='[font-family:Georgia,serif] text-2xl font-black tracking-tight text-[#111113] sm:text-3xl'>Quiz OPJ</h1>
+      <p className='mt-1 text-sm text-[#5f5f64]'>
+        Correction immédiate après chaque réponse.
         {streakDays > 0 ? (
-          <p
-            className='inline-flex items-center gap-2 rounded-full border border-ij-warning/25 bg-ij-warning/10 px-4 py-1.5 text-ij-warning'
-            aria-live='polite'
-          >
-            <Flame className='h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
-            <span>
-              Série : <strong className='font-semibold text-ij-text'>{streakDays}</strong> jour
-              {streakDays > 1 ? 's' : ''} consécutif{streakDays > 1 ? 's' : ''} avec au moins un quiz
-            </span>
-          </p>
+          <span className='ml-2 inline-flex items-center gap-1 font-semibold text-[#1b4d3e]'>
+            <Flame className='h-4 w-4' aria-hidden /> Série : {streakDays} jour{streakDays > 1 ? 's' : ''}
+          </span>
         ) : null}
-        <p>
-          {localBest != null ? (
-            <>
-              Record sur ce mode : <span className='font-semibold text-ij-accent'>{localBest}%</span>
-            </>
-          ) : (
-            'Choisissez un mode et lancez une série.'
-          )}
-        </p>
-      </div>
+        {localBest != null ? <span className='ml-2'>Record sur ce mode : <strong className='text-[#1b4d3e]'>{localBest}%</strong></span> : null}
+      </p>
 
-      {maxDailyQuiz != null && quizUsedToday < maxDailyQuiz ? (
-        <FreemiumDailyQuotaProgress used={quizUsedToday} max={maxDailyQuiz} unit='quiz' />
-      ) : null}
+      {quotaBlocked ? (
+        <div className='mt-5'><FreemiumQuizDailyLimitWall /></div>
+      ) : (
+        <>
+          {maxDailyQuiz != null && quizUsedToday < maxDailyQuiz ? (
+            <div className='mt-4'><FreemiumDailyQuotaProgress used={quizUsedToday} max={maxDailyQuiz} unit='quiz' /></div>
+          ) : null}
 
-      <div className='mx-auto mb-10 max-w-3xl rounded-2xl border border-ij-accent/20 bg-ij-accent-soft px-5 py-4 text-center text-sm text-ij-accent'>
-        <p className='font-semibold text-ij-accent'>Parcours conseillé</p>
-        <p className='mt-2 text-ij-accent/95'>
-          <strong>L’examen n’est pas en QCM.</strong> Le QCM sert à accélérer la reconnaissance des points ; le mode{' '}
-          <strong>hardcore</strong> (saisie libre) rapproche l’entraînement de l’écrit et de l’oral à l’examen OPJ. Enchaînez :
-          quelques séries QCM pour la couverture, puis les mêmes thèmes en hardcore.
-        </p>
-      </div>
-
-      <div className='mx-auto max-w-3xl'>
-        <p className='mb-3 text-center text-sm font-medium text-ij-text'>Portée du quiz</p>
-        <div
-          role='tablist'
-          aria-label='Choisir la portée du quiz'
-          className='flex flex-col gap-2 rounded-2xl border border-ds-border bg-ds-bg-secondary/95 p-1.5   sm:flex-row sm:items-stretch'
-        >
-          {(
-            [
-              { id: 'module' as const, label: 'Module thématique', hint: 'Un thème du programme (01–18)', Icon: BookOpen },
-              { id: 'domain' as const, label: 'Par domaine', hint: 'DPS · DPG · Procédure', Icon: Layers },
-              { id: 'global' as const, label: 'Quiz global', hint: 'Tout mélangé', Icon: Shuffle },
-            ] as const
-          ).map(({ id, label, hint, Icon }) => {
-            const active = mode === id;
-            return (
+          <section aria-label='Lancer une session' className='mt-5 rounded-3xl border border-[#1b4d3e]/30 bg-[#ffffff] p-5 shadow-ij-card'>
+            <p className='text-sm font-semibold text-[#111113]'>Prêt quand vous l’êtes</p>
+            <p className='mt-1 text-sm text-[#5f5f64]'>{summary}</p>
+            <button
+              type='button'
+              onClick={onLaunch}
+              disabled={poolPreviewLength === 0}
+              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
+            >
+              <Play className='h-5 w-5' aria-hidden /> Lancer · ~{minutes} min
+            </button>
+            {mistakeQueueCount > 0 && onReviewQueue ? (
               <button
-                key={id}
                 type='button'
-                role='tab'
-                aria-selected={active}
-                onClick={() => setMode(id)}
-                className={cn(
-                  'flex flex-1 items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors sm:min-h-[4.25rem]',
-                  active
-                    ? 'bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent/40'
-                    : 'text-ij-text hover:bg-ij-surface-2 hover:text-ij-text',
-                )}
+                onClick={onReviewQueue}
+                className='mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#c0392b]/40 bg-white px-6 py-2.5 text-sm font-bold text-[#c0392b]'
               >
-                <span
-                  className={cn(
-                    'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
-                    active ? 'border-ij-accent/35 bg-ij-accent-soft text-ij-accent' : 'border-ij-border bg-ij-surface',
-                  )}
-                >
-                  <Icon className='h-5 w-5' strokeWidth={1.5} aria-hidden />
-                </span>
-                <span className='min-w-0'>
-                  <span className='block text-sm font-semibold leading-tight'>{label}</span>
-                  <span className='mt-0.5 block text-xs text-ij-text-muted'>{hint}</span>
-                </span>
+                <RotateCcw className='h-4 w-4' aria-hidden />
+                Revoir mes erreurs · {mistakeQueueCount} question{mistakeQueueCount > 1 ? 's' : ''} en file
               </button>
-            );
-          })}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease }}
-          className='mt-6'
-        >
-          <GlassCard hover={false} padding='p-6' className='border border-ij-border'>
-            {mode === 'module' ? (
-              <div>
-                <h3 className='text-sm font-semibold text-ij-text'>Thème du programme</h3>
-                <p className='mt-1 text-sm text-ij-text-muted'>
-                  Sélectionnez le thème (les questions sont filtrées sur ce bloc pédagogique).
-                </p>
-                <label className='mt-4 block'>
-                  <span className='sr-only'>Thème du programme</span>
-                  <select
-                    value={fascicule}
-                    onChange={(e) => setFascicule(Number(e.target.value))}
-                    className='mt-2 w-full rounded-xl border border-ds-border bg-ds-bg-primary px-3 py-3 text-sm text-ds-text-primary focus:border-ij-accent/50 focus:outline-none focus:ring-2 focus:ring-ij-accent/30'
-                  >
-                    {fasciculeOptions.map((f) => (
-                      <option
-                        key={f.numero}
-                        value={f.numero}
-                        className='bg-ds-bg-primary text-ds-text-primary '
-                      >
-                        {f.titre}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
             ) : null}
+            {poolPreviewLength === 0 ? (
+              <p className='mt-3 text-sm text-[#c0392b]'>Aucune question pour cette sélection : personnalisez ci-dessous ou choisissez « Tout mélangé ».</p>
+            ) : null}
+          </section>
 
-            {mode === 'domain' ? (
+          <button
+            type='button'
+            aria-expanded={customOpen}
+            onClick={() => setCustomOpen((v) => !v)}
+            className='mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-[#111113]'
+          >
+            <span className='inline-flex items-center gap-2'><Settings2 className='h-4 w-4 text-[#1b4d3e]' aria-hidden /> Personnaliser</span>
+            <ChevronDown className={cn('h-4 w-4 transition', customOpen && 'rotate-180')} aria-hidden />
+          </button>
+
+          {customOpen ? (
+            <div className='mt-3 space-y-5 rounded-3xl border border-[#e6e6e1] bg-[#ffffff] p-5'>
               <div>
-                <h3 className='text-sm font-semibold text-ij-text'>Domaine</h3>
-                <p className='mt-1 text-sm text-ij-text-muted'>Regroupe les questions par grande famille (étiquettes du jeu de données).</p>
-                <fieldset className='mt-4 space-y-2'>
-                  <legend className='sr-only'>Domaine</legend>
-                  {(
-                    [
-                      { v: 'DPS' as const, label: 'DPS', cls: 'border-ij-danger/30 text-ij-danger' },
-                      { v: 'DPG' as const, label: 'DPG', cls: 'border-ij-accent/30 text-ij-accent' },
-                      {
-                        v: 'Procédure pénale' as const,
-                        label: 'Procédure pénale',
-                        cls: 'border-ij-accent/30 text-ij-accent',
-                      },
-                    ] as const
-                  ).map(({ v, label, cls }) => (
-                    <label
-                      key={v}
-                      className={cn(
-                        'flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-sm transition-colors',
-                        domain === v ? cls + ' bg-ij-surface' : 'border-ij-border text-ij-text hover:border-ij-border-strong',
-                      )}
-                    >
-                      <input
-                        type='radio'
-                        name='quiz-domain'
-                        checked={domain === v}
-                        onChange={() => setDomain(v)}
-                        className='accent-ij-accent'
-                      />
-                      {label}
-                    </label>
+                <p className='mb-2 text-xs font-black uppercase tracking-wider text-[#5f5f64]'>Portée</p>
+                <div className='flex flex-wrap gap-2' role='tablist' aria-label='Choisir la portée du quiz'>
+                  {([
+                    { id: 'global' as const, label: 'Tout mélangé' },
+                    { id: 'module' as const, label: 'Par thème' },
+                    { id: 'domain' as const, label: 'Par domaine' },
+                  ]).map((o) => (
+                    <button key={o.id} type='button' role='tab' aria-selected={mode === o.id} onClick={() => setMode(o.id)} className={chip(mode === o.id)}>{o.label}</button>
                   ))}
-                </fieldset>
-              </div>
-            ) : null}
-
-            {mode === 'global' ? (
-              <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-                <div>
-                  <h3 className='text-sm font-semibold text-ij-text'>Mélange complet</h3>
-                  <p className='mt-1 max-w-xl text-sm text-ij-text-muted'>
-                    Toutes les questions disponibles sont mélangées (hors filtres exclus par le jeu de données).
-                  </p>
                 </div>
-                <Shuffle className='h-12 w-12 shrink-0 text-ij-accent/40' strokeWidth={1} aria-hidden />
+                {mode === 'module' ? (
+                  <label className='mt-3 block'>
+                    <span className='sr-only'>Thème du programme</span>
+                    <select value={fascicule} onChange={(e) => setFascicule(Number(e.target.value))} className='min-h-11 w-full rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2.5 text-sm text-[#111113]'>
+                      {fasciculeOptions.map((f) => (<option key={f.numero} value={f.numero}>{f.titre}</option>))}
+                    </select>
+                  </label>
+                ) : null}
+                {mode === 'domain' ? (
+                  <div className='mt-3 flex flex-wrap gap-2'>
+                    {(['DPS', 'DPG', 'Procédure pénale'] as const).map((d) => (
+                      <button key={d} type='button' aria-pressed={domain === d} onClick={() => setDomain(d)} className={chip(domain === d)}>{d}</button>
+                    ))}
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-          </GlassCard>
-        </motion.div>
-      </div>
 
-      <div className='mx-auto mt-10 max-w-xl'>
-        <p className='mb-3 text-center text-sm font-medium text-ij-text'>Format des réponses</p>
-        <div className='mb-8 flex flex-wrap justify-center gap-2'>
-          <button
-            type='button'
-            onClick={() => setAnswerMode('mcq')}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
-              answerMode === 'mcq'
-                ? 'bg-ij-accent-soft text-ij-accent ring-1 ring-ij-accent/45'
-                : 'bg-ij-surface text-ij-text hover:bg-ij-surface-2',
-            )}
-          >
-            <ListOrdered className='h-4 w-4 opacity-80' aria-hidden />
-            QCM (4 choix)
-          </button>
-          <button
-            type='button'
-            onClick={() => setAnswerMode('hardcore')}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
-              answerMode === 'hardcore'
-                ? 'bg-ij-warning/20 text-ij-warning ring-1 ring-ij-warning/45'
-                : 'bg-ij-surface text-ij-text hover:bg-ij-surface-2',
-            )}
-          >
-            <Keyboard className='h-4 w-4 opacity-80' aria-hidden />
-            Hardcore (saisie libre)
-          </button>
-        </div>
-        <p className='mb-3 text-center text-sm font-medium text-ij-text'>Nombre de questions</p>
-        <div className='flex flex-wrap justify-center gap-2'>
-          {([10, 20, 30, 'all'] as const).map((n) => {
-            const want = n === 'all' ? 999 : n;
-            const disabledFreemium =
-              quizRemainingToday != null && (want > quizRemainingToday || quizRemainingToday === 0);
-            return (
-              <button
-                key={String(n)}
-                type='button'
-                disabled={disabledFreemium}
-                onClick={() => setLimit(n)}
-                className={cn(
-                  'rounded-xl px-5 py-2.5 text-sm font-medium transition-colors',
-                  limit === n
-                    ? 'bg-ij-accent-soft text-ij-accent ring-1 ring-ij-accent/40'
-                    : 'bg-ij-surface text-ij-text hover:bg-ij-surface-2',
-                  disabledFreemium && 'cursor-not-allowed opacity-35',
-                )}
-              >
-                {n === 'all' ? 'Toutes' : n}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+              <div>
+                <p className='mb-2 text-xs font-black uppercase tracking-wider text-[#5f5f64]'>Format</p>
+                <div className='flex flex-wrap gap-2'>
+                  <button type='button' aria-pressed={answerMode === 'mcq'} onClick={() => setAnswerMode('mcq')} className={chip(answerMode === 'mcq')}>
+                    <ListOrdered className='h-4 w-4' aria-hidden /> QCM (4 choix)
+                  </button>
+                  <button type='button' aria-pressed={answerMode === 'hardcore'} onClick={() => setAnswerMode('hardcore')} className={chip(answerMode === 'hardcore')}>
+                    <Keyboard className='h-4 w-4' aria-hidden /> Réponse libre
+                  </button>
+                </div>
+                <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
+                  L’examen n’est pas en QCM : la réponse libre rapproche l’entraînement de l’écrit et de l’oral. Enchaînez quelques séries QCM pour la couverture, puis les mêmes thèmes en réponse libre.
+                </p>
+              </div>
 
-      <div className='mt-12 flex flex-col items-center gap-6'>
-        {poolPreviewLength === 0 ? (
-          <p className='max-w-lg text-center text-sm leading-relaxed text-ij-danger/95'>
-            Aucune question valide pour cette sélection (entrées filtrées : énoncé trop court, options manquantes ou
-            correction hors plage). Choisissez un autre module, le quiz global ou le domaine « Procédure » — les jeux
-            mélangés contiennent en général plus de volume.
+              <div>
+                <p className='mb-2 text-xs font-black uppercase tracking-wider text-[#5f5f64]'>Nombre de questions</p>
+                <div className='flex flex-wrap gap-2'>
+                  {([10, 20, 30, 'all'] as const).map((n) => {
+                    const want = n === 'all' ? 999 : n;
+                    const disabled = quizRemainingToday != null && (want > quizRemainingToday || quizRemainingToday === 0);
+                    return (
+                      <button key={String(n)} type='button' disabled={disabled} aria-pressed={limit === n} onClick={() => setLimit(n)} className={cn(chip(limit === n), disabled && 'cursor-not-allowed opacity-35')}>
+                        {n === 'all' ? 'Toutes' : n}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          <p className='mt-5 text-center text-sm'>
+            <Link href='/entrainement' className='inline-flex min-h-11 items-center text-[#5f5f64] hover:text-[#111113]'>← Retour à l’entraînement</Link>
           </p>
-        ) : (
-          <p className='text-center text-sm text-ij-text'>
-            <span className='font-semibold tabular-nums text-ij-accent/90'>{poolPreviewLength}</span> question
-            {poolPreviewLength > 1 ? 's' : ''} prête{poolPreviewLength > 1 ? 's' : ''} pour une série avec les réglages
-            actuels (après mélange et plafond éventuel).
-          </p>
-        )}
-        <button
-          type='button'
-          onClick={onLaunch}
-          disabled={poolPreviewLength === 0}
-          className='rounded-xl bg-gradient-to-r from-ij-accent to-ij-accent px-8 py-4 text-base font-semibold text-ij-bg shadow-lg shadow-ij-text/20 transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
-        >
-          Lancer le quiz →
-        </button>
-        <Link href='/' className='text-sm text-ij-text-muted hover:text-ij-text'>
-          ← Retour à l&apos;accueil
-        </Link>
-      </div>
+        </>
+      )}
     </InteriorPageShell>
   );
 }

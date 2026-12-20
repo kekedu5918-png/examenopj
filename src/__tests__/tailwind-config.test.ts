@@ -68,8 +68,8 @@ describe('tailwind.config.ts — exposition tokens Institut Judiciaire', () => {
       expect(fonts[key].length).toBeGreaterThan(0);
     });
 
-    it('fontFamily.ij-display référence Inter Tight (DA v2 produit, sans serif)', () => {
-      expect(fonts['ij-display'].join(' ')).toMatch(/--font-inter-tight/);
+    it('fontFamily.ij-display référence la serif éditoriale (DA H)', () => {
+      expect(fonts['ij-display'].join(' ')).toMatch(/Georgia/);
     });
 
     it('fontFamily.ij-sans référence Inter Tight', () => {

@@ -49,16 +49,16 @@ function SectionShell({
 }) {
   const border =
     accent === 'emerald'
-      ? 'border-ij-success/35 bg-gradient-to-br from-ij-success/50 to-ij-success/20'
+      ? 'border-[#1a7f4b]/35 bg-[#1a7f4b]'
       : accent === 'sky'
-        ? 'border-ij-accent/35 bg-gradient-to-br from-ij-accent-soft to-ij-accent-soft'
-        : 'border-ij-border bg-ij-text/[0.03]';
+        ? 'border-[#1b4d3e]/35 bg-[#e8efe9]'
+        : 'border-[#e6e6e1] bg-[#111113]/[0.03]';
   const iconBg =
     accent === 'emerald'
-      ? 'bg-ij-success/15 text-ij-success'
+      ? 'bg-white text-[#1a7f4b]'
       : accent === 'sky'
-        ? 'bg-ij-accent-soft text-ij-accent'
-        : 'bg-ij-text/10 text-ij-text';
+        ? 'bg-[#e8efe9] text-[#1b4d3e]'
+        : 'bg-[#111113]/10 text-[#111113]';
 
   return (
     <div className={cn('rounded-2xl border p-4 sm:p-5', border)}>
@@ -67,8 +67,8 @@ function SectionShell({
           <Icon className='h-5 w-5' />
         </span>
         <div className='min-w-0'>
-          <h3 className='font-ij-sans text-xs font-bold uppercase tracking-[0.14em] text-ij-text-muted'>{title}</h3>
-          {subtitle ? <p className='mt-1 text-[11px] leading-snug text-ij-text-subtle'>{subtitle}</p> : null}
+          <h3 className='font-ij-sans text-xs font-bold uppercase tracking-[0.14em] text-[#5f5f64]'>{title}</h3>
+          {subtitle ? <p className='mt-1 text-[11px] leading-snug text-[#6b6b70]'>{subtitle}</p> : null}
         </div>
       </div>
       <div className='pl-0 sm:pl-[52px]'>{children}</div>
@@ -86,13 +86,13 @@ export function InfractionDetailContent({ item, className }: Props) {
 
   return (
     <div className={cn('space-y-5', className)}>
-      <div className='relative overflow-hidden rounded-2xl border border-ij-border bg-gradient-to-br from-ij-surface via-ij-surface-2 to-ij-bg p-5 shadow-ij-inset sm:p-6'>
+      <div className='relative overflow-hidden rounded-2xl border border-[#e6e6e1] bg-white p-5 shadow-ij-inset sm:p-6'>
         <div
-          className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-ij-warning/10 blur-3xl'
+          className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white blur-3xl'
           aria-hidden
         />
         <div className='relative flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1.5 rounded-full border border-ij-warning/25 bg-ij-warning/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+          <span className='inline-flex items-center gap-1.5 rounded-full border border-[#9a6b12]/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Fiche express
           </span>
@@ -104,27 +104,27 @@ export function InfractionDetailContent({ item, className }: Props) {
           >
             {badge.label}
           </span>
-          <span className='rounded-lg border border-ij-border bg-ij-text/[0.05] px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-ij-text-subtle'>
+          <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.05] px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-[#6b6b70]'>
             {familleBadgeLabel(item)}
             {item.fasciculePart ? ` · ${item.fasciculePart}` : ''}
           </span>
         </div>
 
-        <h2 className='font-ij-display mt-4 text-xl font-bold leading-snug text-ij-text sm:text-2xl'>
+        <h2 className='[font-family:Georgia,serif] mt-4 text-xl font-bold leading-snug text-[#111113] sm:text-2xl'>
           <FlashcardRichText text={item.infraction} inline />
         </h2>
 
-        <p className='mt-2 font-ij-sans text-xs font-medium text-ij-text-subtle'>{item.groupTitle}</p>
+        <p className='mt-2 font-ij-sans text-xs font-medium text-[#6b6b70]'>{item.groupTitle}</p>
 
         <div className='mt-4 flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-2 rounded-xl border border-ij-accent/25 bg-ij-accent-soft px-3 py-2 font-ij-mono text-xs text-ij-accent'>
-            <Scale className='h-3.5 w-3.5 shrink-0 text-ij-accent/80' aria-hidden />
+          <span className='inline-flex items-center gap-2 rounded-xl border border-[#1b4d3e]/25 bg-[#e8efe9] px-3 py-2 font-ij-mono text-xs text-[#1b4d3e]'>
+            <Scale className='h-3.5 w-3.5 shrink-0 text-[#1b4d3e]/80' aria-hidden />
             {item.legal}
           </span>
           {peine.label !== '—' ? (
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-text/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
+                'inline-flex items-center gap-1.5 rounded-xl border border-[#e6e6e1] bg-[#111113]/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
                 peineTierTextClass(peine.tier),
               )}
             >
@@ -138,12 +138,12 @@ export function InfractionDetailContent({ item, className }: Props) {
       {(item.tentative || item.complicite) && (
         <div className='flex flex-wrap gap-2'>
           {item.tentative ? (
-            <span className='rounded-xl border border-ij-accent/35 bg-ij-accent-soft px-3 py-1.5 text-xs font-semibold text-ij-accent'>
+            <span className='rounded-xl border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-[#1b4d3e]'>
               Tentative : {item.tentative}
             </span>
           ) : null}
           {item.complicite ? (
-            <span className='rounded-xl border border-ij-accent/35 bg-ij-accent-soft px-3 py-1.5 text-xs font-semibold text-ij-accent'>
+            <span className='rounded-xl border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-[#1b4d3e]'>
               Complicité : {item.complicite}
             </span>
           ) : null}
@@ -151,14 +151,14 @@ export function InfractionDetailContent({ item, className }: Props) {
       )}
 
       {item.elementsSource === 'fascicule_audit' ? (
-        <details className='group rounded-xl border border-ij-accent/20 bg-ij-accent-soft'>
-          <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-ij-accent/90 [&::-webkit-details-marker]:hidden'>
+        <details className='group rounded-xl border border-[#1b4d3e]/20 bg-[#e8efe9]'>
+          <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-[#1b4d3e]/90 [&::-webkit-details-marker]:hidden'>
             <span className='inline-flex items-center gap-2'>
               Source
-              <span className='text-ij-accent/70 transition group-open:rotate-180'>▼</span>
+              <span className='text-[#1b4d3e]/70 transition group-open:rotate-180'>▼</span>
             </span>
           </summary>
-          <p className='border-t border-ij-accent/15 px-3 py-2 text-[11px] leading-relaxed text-ij-accent/85'>
+          <p className='border-t border-[#1b4d3e]/15 px-3 py-2 text-[11px] leading-relaxed text-[#1b4d3e]/85'>
             Éléments matériel et moral résumés depuis le programme officiel. En cas d’écart, les textes en vigueur font foi.
           </p>
         </details>
@@ -185,23 +185,23 @@ export function InfractionDetailContent({ item, className }: Props) {
       </div>
 
       {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
-        <details className='group rounded-2xl border border-ij-border bg-ij-text/[0.02]'>
+        <details className='group rounded-2xl border border-[#e6e6e1] bg-[#111113]/[0.02]'>
           <summary className='flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden'>
-            <span className='flex min-w-0 items-center gap-2 text-sm font-semibold text-ij-text-muted'>
+            <span className='flex min-w-0 items-center gap-2 text-sm font-semibold text-[#5f5f64]'>
               <Gavel className='h-4 w-4 shrink-0' aria-hidden />
               Peines et circonstances aggravantes
-              <span className='hidden text-xs font-normal text-ij-text-subtle sm:inline'>référence, pas par cœur</span>
+              <span className='hidden text-xs font-normal text-[#6b6b70] sm:inline'>référence, pas par cœur</span>
             </span>
             <span className='flex shrink-0 items-center gap-2'>
               {item.peines.peineSimple ? (
-                <span className='font-ij-mono text-xs font-semibold text-ij-text-muted'>{item.peines.peineSimple}</span>
+                <span className='font-ij-mono text-xs font-semibold text-[#5f5f64]'>{item.peines.peineSimple}</span>
               ) : null}
-              <span className='text-ij-text-subtle transition group-open:rotate-180' aria-hidden>▼</span>
+              <span className='text-[#6b6b70] transition group-open:rotate-180' aria-hidden>▼</span>
             </span>
           </summary>
-          <div className='space-y-3 border-t border-ij-border px-4 py-3 text-sm'>
+          <div className='space-y-3 border-t border-[#e6e6e1] px-4 py-3 text-sm'>
             {item.peines.peineSimple ? (
-              <p className='text-ij-text'>
+              <p className='text-[#111113]'>
                 <span className='font-semibold'>Peine simple : </span>
                 {item.peines.peineSimple}
               </p>
@@ -210,25 +210,25 @@ export function InfractionDetailContent({ item, className }: Props) {
               <ul className='space-y-1.5'>
                 {item.peines.aggravantes.map((a, i) => (
                   <li key={i} className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
-                    <span className='min-w-0 text-ij-text-muted'>{a.circonstance}</span>
-                    <span className='shrink-0 font-ij-mono text-xs font-semibold text-ij-text'>{a.peine}</span>
+                    <span className='min-w-0 text-[#5f5f64]'>{a.circonstance}</span>
+                    <span className='shrink-0 font-ij-mono text-xs font-semibold text-[#111113]'>{a.peine}</span>
                   </li>
                 ))}
               </ul>
             ) : null}
             <div className='flex flex-wrap gap-2 pt-1'>
               {item.peines.tentative !== null ? (
-                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-muted'>
+                <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.04] px-2 py-1 text-xs text-[#5f5f64]'>
                   Tentative {item.peines.tentative ? 'punissable' : 'non punissable'}
                 </span>
               ) : null}
               {item.peines.complicite ? (
-                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-muted'>
+                <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.04] px-2 py-1 text-xs text-[#5f5f64]'>
                   Complicité : {item.peines.complicite}
                 </span>
               ) : null}
               {item.peines.immunite ? (
-                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-muted'>
+                <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.04] px-2 py-1 text-xs text-[#5f5f64]'>
                   Immunité : {item.peines.immunite}
                 </span>
               ) : null}
@@ -237,28 +237,28 @@ export function InfractionDetailContent({ item, className }: Props) {
         </details>
       ) : null}
 
-      <div className='overflow-hidden rounded-2xl border border-ij-border/70 bg-gradient-to-r from-ij-surface/40 to-ij-bg/40 p-4'>
+      <div className='overflow-hidden rounded-2xl border border-[#e6e6e1]/70 bg-white p-4'>
         <InfractionAudioCoach legal={item.legal} materiel={item.materiel} moral={item.moral} />
       </div>
 
       {item.noteExamen ? (
-        <div className='rounded-xl border border-ij-warning/30 bg-gradient-to-br from-ij-warning/40 to-ij-warning/10 px-4 py-3'>
-          <p className='text-[11px] font-semibold uppercase tracking-wide text-ij-warning/90'>Repère examen</p>
-          <p className='mt-1.5 text-sm leading-relaxed text-ij-warning/95'>{item.noteExamen}</p>
+        <div className='rounded-xl border border-[#9a6b12]/30 bg-[#111113] px-4 py-3'>
+          <p className='text-[11px] font-semibold uppercase tracking-wide text-[#9a6b12]'>Repère examen</p>
+          <p className='mt-1.5 text-sm leading-relaxed text-[#9a6b12]'>{item.noteExamen}</p>
         </div>
       ) : null}
 
-      <div className='rounded-xl border border-ij-border bg-ij-text/[0.02] px-4 py-3 font-ij-sans text-xs leading-relaxed text-ij-text-subtle'>
-        <p className='font-semibold text-ij-text-muted'>Contrôle qualité</p>
+      <div className='rounded-xl border border-[#e6e6e1] bg-[#111113]/[0.02] px-4 py-3 font-ij-sans text-xs leading-relaxed text-[#6b6b70]'>
+        <p className='font-semibold text-[#5f5f64]'>Contrôle qualité</p>
         <p className='mt-1.5'>
-          Valider avec votre <strong className='text-ij-text'>support officiel de formation</strong> et{' '}
-          <strong className='text-ij-text'>Légifrance</strong> (textes en vigueur).
+          Valider avec votre <strong className='text-[#111113]'>support officiel de formation</strong> et{' '}
+          <strong className='text-[#111113]'>Légifrance</strong> (textes en vigueur).
         </p>
         <a
           href={legifranceSearchUrl(item.legal)}
           target='_blank'
           rel='noopener noreferrer'
-          className='mt-2 inline-flex items-center gap-2 font-medium text-ij-accent hover:text-ij-accent'
+          className='mt-2 inline-flex items-center gap-2 font-medium text-[#1b4d3e] hover:text-[#1b4d3e]'
         >
           Recherche Légifrance
           <ExternalLink className='h-3.5 w-3.5' aria-hidden />
@@ -269,7 +269,7 @@ export function InfractionDetailContent({ item, className }: Props) {
         {item.flashcardsCat ? (
           <Button
             asChild
-            className='h-11 rounded-xl bg-ij-accent font-ij-sans font-semibold text-ij-bg shadow-lg shadow-ij-accent/20 hover:opacity-95'
+            className='h-11 rounded-xl bg-[#1b4d3e] font-ij-sans font-semibold text-[#f7f7f5] shadow-lg shadow-[#1b4d3e]/20 hover:opacity-95'
           >
             <Link href={`/flashcards?cat=${item.flashcardsCat}`}>Réviser en flashcards</Link>
           </Button>
@@ -277,7 +277,7 @@ export function InfractionDetailContent({ item, className }: Props) {
         <Button
           asChild
           variant='outline'
-          className='h-11 rounded-xl border-ij-success/40 bg-ij-success/10 text-ij-success hover:bg-ij-success/20'
+          className='h-11 rounded-xl border-[#1a7f4b]/40 bg-white text-[#1a7f4b] hover:bg-white'
         >
           <Link href={`/entrainement/recapitulatif?f=${recapFilterUrlParam(infractionToRecapFilter(item))}`}>Tableau récapitulatif</Link>
         </Button>

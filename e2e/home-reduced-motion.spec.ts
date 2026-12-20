@@ -1,67 +1,44 @@
 import { expect, test } from './fixtures';
 
 /**
- * Reduced motion.
- * 2B.2.1 : compteurs « Chiffres clés » → valeurs finales immédiates.
- * 2B.2.2 : cartes diagnostic + sections sous le hero → pas d’état masqué (opacity 0) au repos.
- * 2B.2.3 : hero ATF — data-reduced-motion pastille / flèche ; quiz cliquable.
+ * Accueil DA H — prefers-reduced-motion : aucun contenu ne doit rester
+ * masqué (opacity 0) ni dépendre d'une animation pour être lu ou cliqué.
+ * Hero, mission du jour et sections sous le hero sont visibles d'emblée.
  */
-test.describe('Accueil — prefers-reduced-motion (2B.2.1 / 2B.2.2)', () => {
-  test('section stats : valeurs finales visibles sans interpolation', async ({ page }) => {
+test.describe('Accueil DA H — prefers-reduced-motion', () => {
+  test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-
-    const section = page.locator('section[aria-labelledby="home-stats-title"]');
-    await section.scrollIntoViewIfNeeded();
-
-    const figures = section.locator('strong');
-    await expect(figures).toHaveCount(4);
-    await expect(figures.nth(0)).toHaveText('15');
-    await expect(figures.nth(1)).toHaveText('160');
-    await expect(figures.nth(2)).toHaveText('3');
-    await expect(figures.nth(3)).toHaveText('230+');
   });
 
-  test('StartHere : les 3 titres de cartes sont visibles (pas masqués)', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    const startHere = page.locator('section[aria-labelledby="start-here-title"]');
-    await startHere.scrollIntoViewIfNeeded();
-    await expect(startHere.getByRole('heading', { name: 'Je découvre' })).toBeVisible();
-    await expect(startHere.getByRole('heading', { name: 'Je révise le fond' })).toBeVisible();
-    await expect(startHere.getByRole('heading', { name: "Je m'entraîne" })).toBeVisible();
+  test('hero : H1 et CTA visibles sans animation', async ({ page }) => {
+    await expect(
+      page.getByRole('heading', { level: 1, name: /Préparer l’examen OPJ, dans l’ordre/ }),
+    ).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Commencer gratuitement' }).first()).toBeVisible();
+    await expect(page.getByRole('searchbox', { name: /Rechercher une infraction/ })).toBeVisible();
   });
 
-  test('section sous le hero (strip parcours) visible en reduced-motion', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    const journey = page.locator('section[aria-labelledby="journey-strip-title"]');
-    await journey.scrollIntoViewIfNeeded();
-    await expect(journey.getByText('Parcours type référence')).toBeVisible();
-  });
-});
-
-test.describe('Accueil — prefers-reduced-motion (2B.2.3 hero ATF)', () => {
-  test('pastille + flèche CTA : data-reduced-motion', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    await expect(page.locator('[data-testid="hero-pastille"]')).toHaveAttribute('data-reduced-motion', 'true', {
-      timeout: 15_000,
-    });
-    await expect(page.locator('[data-testid="hero-cta-arrow"]')).toHaveAttribute('data-reduced-motion', 'true', {
-      timeout: 15_000,
-    });
+  test('mission du jour : les 3 gestes sont visibles et cliquables', async ({ page }) => {
+    const mission = page.locator('section[aria-labelledby="home-mission-title"]');
+    await mission.scrollIntoViewIfNeeded();
+    await expect(mission.getByRole('heading', { name: 'Trois gestes, puis c’est terminé' })).toBeVisible();
+    await expect(mission.getByRole('link', { name: /Quiz du thème/ })).toBeVisible();
+    await expect(mission.getByRole('link', { name: /Cartes à échéance/ })).toBeVisible();
+    await expect(mission.getByRole('link', { name: /Par cœur : une définition/ })).toBeVisible();
   });
 
-  test('quiz : première option (A) visible et cliquable', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    const list = page.locator('ul[aria-label="Propositions de réponse"]');
-    await list.scrollIntoViewIfNeeded();
-    const firstOption = list.locator('li').first();
-    await expect(firstOption).toBeVisible();
-    await expect(firstOption.locator('span.font-mono').filter({ hasText: 'A' })).toBeVisible();
-    await firstOption.click();
-    await expect(page.locator('[role="status"]').first()).toBeVisible({ timeout: 10_000 });
+  test('sections sous le hero visibles (indice, révisions, chemin)', async ({ page }) => {
+    for (const [id, heading] of [
+      ['home-indice-title', 'Où vous en êtes, sans flou'],
+      ['home-revisions-title', 'Ce qui arrive à échéance, chaque jour'],
+      ['home-chemin-title', 'Quatre étapes, une ligne claire'],
+    ] as const) {
+      const section = page.locator(`section[aria-labelledby="${id}"]`);
+      await section.scrollIntoViewIfNeeded();
+      await expect(section.getByRole('heading', { name: heading })).toBeVisible();
+      const opacity = await section.evaluate((el) => getComputedStyle(el).opacity);
+      expect(opacity, `${id} ne doit pas rester masquée en reduced-motion`).toBe('1');
+    }
   });
 });

@@ -96,8 +96,6 @@ export default async function DashboardPage() {
 
   return (
     <AccountDashboardSection spacing='relaxed'>
-      {session && dashboardStats ? <DashboardStatsGauges stats={dashboardStats} /> : null}
-
       {session ? (
         <DashboardNextAction
           loginResume={loginResume}
@@ -108,9 +106,71 @@ export default async function DashboardPage() {
         />
       ) : null}
 
+      {session && dashboardStats ? <DashboardStatsGauges stats={dashboardStats} /> : null}
+
+      {session ? (
+        <section className='h-card p-5 sm:p-6' aria-labelledby='dashboard-chemin-title'>
+          <p className='h-eyebrow'>Parcours guidé</p>
+          <h2 id='dashboard-chemin-title' className='mt-1.5 text-xl font-bold tracking-tight text-ij-text'>
+            Votre chemin, étape par étape
+          </h2>
+          <ol className='mt-4 divide-y divide-ij-border'>
+            <li className='flex min-h-11 flex-wrap items-center gap-3 py-3'>
+              <span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent-soft font-ij-serif text-sm font-bold text-ij-accent' aria-hidden>1</span>
+              <span className='min-w-0 flex-1'>
+                <span className='block font-semibold text-ij-text'>Fondamentaux</span>
+                <span className='block text-sm text-ij-text-muted'>46 fiches et synthèses, en accès libre.</span>
+              </span>
+              <Link href='/fondamentaux' className='text-sm font-semibold text-ij-accent hover:underline hover:underline-offset-4'>Ouvrir</Link>
+            </li>
+            <li className='flex min-h-11 flex-wrap items-center gap-3 py-3'>
+              <span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent-soft font-ij-serif text-sm font-bold text-ij-accent' aria-hidden>2</span>
+              <span className='min-w-0 flex-1'>
+                <span className='block font-semibold text-ij-text'>
+                  {nextLesson ? nextLesson.title : 'Parcours OPJ'}
+                </span>
+                <span className='block text-sm text-ij-text-muted'>
+                  {nextLesson
+                    ? nextLesson.kind === 'needs_review'
+                      ? 'Étape à réviser dans votre parcours.'
+                      : 'Prochaine étape de votre parcours.'
+                    : 'Leçons guidées, dans l’ordre du programme.'}
+                </span>
+              </span>
+              <Link href={nextLesson?.href ?? '/dashboard/parcours'} className='text-sm font-semibold text-ij-accent hover:underline hover:underline-offset-4'>
+                {nextLesson ? 'Continuer' : 'Ouvrir'}
+              </Link>
+            </li>
+            <li className='flex min-h-11 flex-wrap items-center gap-3 py-3'>
+              <span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent-soft font-ij-serif text-sm font-bold text-ij-accent' aria-hidden>3</span>
+              <span className='min-w-0 flex-1'>
+                <span className='block font-semibold text-ij-text'>Révisions dues</span>
+                <span className='block text-sm text-ij-text-muted'>
+                  {todayReviewCount > 0
+                    ? `${todayReviewCount} révision${todayReviewCount > 1 ? 's' : ''} à faire aujourd’hui.`
+                    : 'Aucune révision due aujourd’hui.'}
+                  {revisionStats ? ` ${revisionStats.mastered} élément${revisionStats.mastered > 1 ? 's' : ''} maîtrisé${revisionStats.mastered > 1 ? 's' : ''}.` : ''}
+                </span>
+              </span>
+              <Link href='/entrainement/flashcards' className='text-sm font-semibold text-ij-accent hover:underline hover:underline-offset-4'>Réviser</Link>
+            </li>
+            <li className='flex min-h-11 flex-wrap items-center gap-3 py-3'>
+              <span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent-soft font-ij-serif text-sm font-bold text-ij-accent' aria-hidden>4</span>
+              <span className='min-w-0 flex-1'>
+                <span className='block font-semibold text-ij-text'>Enquêtes, PV et examen blanc</span>
+                <span className='block text-sm text-ij-text-muted'>
+                  Enquête Alpha en exemple gratuit ; les ateliers complets sont Premium, sans verrouiller le reste de votre parcours.
+                </span>
+              </span>
+              <Link href='/enquetes' className='text-sm font-semibold text-ij-accent hover:underline hover:underline-offset-4'>Voir</Link>
+            </li>
+          </ol>
+        </section>
+      ) : null}
+
       <header>
         <div className='flex flex-wrap items-center gap-2'>
-          <h1 className='text-2xl font-extrabold tracking-tight text-ds-text-primary sm:text-3xl'>Bienvenue sur ExamenOPJ</h1>
+          <h1 className='text-2xl font-bold tracking-tight text-ds-text-primary sm:text-3xl'>Bienvenue sur ExamenOPJ</h1>
           <Badge variant='examen' className='text-xs'>
             {fasciculesList.length} thèmes au programme
           </Badge>
@@ -170,7 +230,7 @@ export default async function DashboardPage() {
 
       {/* Session classique si pas de resume actif */}
       {loginResume && !loginResume.showResume && (
-        <Card className='border border-ij-accent/30 bg-ds-bg-elevated '>
+        <Card className='h-card shadow-none'>
           <CardHeader>
             <CardTitle className='text-ds-text-primary '>Reprendre la session</CardTitle>
             <CardDescription className='text-ds-text-muted '>
@@ -226,7 +286,7 @@ export default async function DashboardPage() {
 
       {/* Plan personnalisé (si onboarding complété) OU plan statique */}
       {onboardingPlan ? (
-        <Card className='border border-ij-accent/30 bg-ds-bg-elevated '>
+        <Card className='h-card shadow-none'>
           <CardHeader>
             <CardTitle className='text-ds-text-primary '>Votre plan personnalisé</CardTitle>
             <CardDescription className='text-ds-text-muted '>
@@ -265,7 +325,7 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       ) : (
-        <Card className='border border-ij-accent/30 bg-ds-bg-elevated '>
+        <Card className='h-card shadow-none'>
           <CardHeader>
             <CardTitle className='text-ds-text-primary '>Plan de départ recommandé</CardTitle>
             <CardDescription className='text-ds-text-muted '>
@@ -295,7 +355,7 @@ export default async function DashboardPage() {
         {featuredModules.map((module) => (
           <Card
             key={module.numero}
-            className='flex flex-col border-l-4 border-ij-accent bg-ds-bg-elevated shadow-md hover:shadow-xl '
+            className='h-card flex flex-col shadow-none transition-transform duration-200 motion-safe:hover:-translate-y-0.5'
           >
             <CardHeader>
               <div className='flex items-center justify-between gap-2'>

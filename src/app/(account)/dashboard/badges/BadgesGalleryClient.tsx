@@ -97,7 +97,7 @@ function BadgeCard({ id, earned }: { id: BadgeId; earned: boolean }) {
       className={cn(
         'relative overflow-hidden rounded-2xl border p-5 transition-all',
         earned
-          ? 'border-ij-warning/40 bg-gradient-to-br from-ij-warning/15 via-ij-surface to-transparent shadow-lg shadow-ij-text/10'
+          ? 'border-ij-accent/50 bg-ij-accent-soft shadow-ij-soft'
           : 'border-ij-border bg-ij-surface opacity-60 grayscale',
       )}
     >

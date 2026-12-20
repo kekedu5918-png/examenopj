@@ -100,36 +100,36 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav className='mb-6 font-ij-sans text-sm text-ij-text-muted'>
-        <Link href='/infractions' className='text-ij-accent hover:underline'>
+      <nav className='mb-6 font-ij-sans text-sm text-[#5f5f64]'>
+        <Link href='/infractions' className='text-[#1b4d3e] hover:underline'>
           Infractions
         </Link>
         <span aria-hidden className='mx-2'>
           /
         </span>
-        <span className='text-ij-text'>{plainTitle}</span>
+        <span className='text-[#111113]'>{plainTitle}</span>
       </nav>
 
       <SectionTitle
         badge='ÉPREUVE 1'
-        badgeClassName='text-ij-danger'
+        badgeClassName='text-[#c0392b]'
         title={plainTitle}
         titleAs='h1'
         subtitle={`${item.groupTitle} — élément légal, matériel et moral de l'infraction.`}
         className='mb-8'
       />
 
-      <GlassCard padding='p-6' className='space-y-6 text-sm text-ij-text-muted'>
+      <GlassCard padding='p-6' className='space-y-6 text-sm text-[#5f5f64]'>
         <section>
-          <h2 className='font-mono-label text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
+          <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément légal
           </h2>
-          <div className='mt-2 text-base text-ij-text'>
+          <div className='mt-2 text-base text-[#111113]'>
             <FlashcardRichText text={item.legal} inline />
           </div>
         </section>
         <section>
-          <h2 className='font-mono-label text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
+          <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément matériel
           </h2>
           <div className='mt-2'>
@@ -137,7 +137,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           </div>
         </section>
         <section>
-          <h2 className='font-mono-label text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
+          <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément moral
           </h2>
           <div className='mt-2'>
@@ -146,11 +146,11 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         </section>
         {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
           <section>
-            <h2 className='font-mono-label text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
+            <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
               Peines et circonstances aggravantes
             </h2>
             {item.peines.peineSimple ? (
-              <p className='mt-2 text-ij-text'>
+              <p className='mt-2 text-[#111113]'>
                 <span className='font-semibold'>Peine simple : </span>
                 {item.peines.peineSimple}
               </p>
@@ -160,7 +160,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
                 {item.peines.aggravantes.map((a, i) => (
                   <li key={i} className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
                     <span className='min-w-0'>{a.circonstance}</span>
-                    <span className='shrink-0 font-ij-mono text-xs font-semibold text-ij-text'>{a.peine}</span>
+                    <span className='shrink-0 font-ij-mono text-xs font-semibold text-[#111113]'>{a.peine}</span>
                   </li>
                 ))}
               </ul>
@@ -172,7 +172,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       <p className='mt-8'>
         <Link
           href={`/infractions?inf=${encodeURIComponent(slug)}`}
-          className='inline-flex items-center gap-2 rounded-xl bg-ij-accent/15 px-5 py-3 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/40 transition hover:bg-ij-accent/25'
+          className='inline-flex items-center gap-2 rounded-xl bg-[#e8efe9] px-5 py-3 text-sm font-semibold text-[#1b4d3e] ring-1 ring-[#1b4d3e]/40 transition hover:bg-[#e8efe9]'
         >
           Ouvrir dans le référentiel interactif
         </Link>

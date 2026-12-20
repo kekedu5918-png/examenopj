@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 async function gotoFondamentauxHub(page: import('@playwright/test').Page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/fondamentaux', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: /Les bases pour réussir/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Fondamentaux', level: 1 })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('fondamentaux-grid')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('fondamentaux-filter-partie').locator('option')).toHaveCount(7, { timeout: 20_000 });
 }

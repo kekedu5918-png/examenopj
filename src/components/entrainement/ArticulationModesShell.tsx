@@ -31,7 +31,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre, ref
   return (
     <div className='space-y-8'>
       <nav
-        className='flex flex-wrap gap-2 border-b border-ij-border pb-4'
+        className='flex flex-wrap gap-2 border-b border-[#e6e6e1] pb-4'
         data-print-hide
         aria-label='Modes d’articulation'
       >
@@ -43,8 +43,8 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre, ref
             className={cn(
               'rounded-lg border px-4 py-2 text-left text-sm transition',
               tab === t.id
-                ? 'border-ij-accent bg-ij-accent/15 text-ij-text'
-                : 'border-transparent text-ij-text-muted hover:bg-ij-surface-2 hover:text-ij-text',
+                ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#111113]'
+                : 'border-transparent text-[#5f5f64] hover:bg-[#f1f1ee] hover:text-[#111113]',
             )}
           >
             <span className='block font-semibold'>{t.label}</span>
@@ -66,14 +66,14 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre, ref
 
 function PremiumTeaser({ label }: { label: string }) {
   return (
-    <div className='rounded-2xl border border-ij-warning/35 bg-ij-surface p-8 text-center'>
-      <p className='text-xs font-semibold uppercase tracking-widest text-ij-warning/90'>Premium</p>
-      <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>
+    <div className='rounded-2xl border border-[#9a6b12]/35 bg-[#ffffff] p-8 text-center'>
+      <p className='text-xs font-semibold uppercase tracking-widest text-[#9a6b12]'>Premium</p>
+      <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
         {label} est réservé à l’offre Premium. L’exercice d’articulation reste en accès libre.
       </p>
       <Link
         href='/pricing'
-        className='mt-6 inline-flex items-center justify-center rounded-xl bg-ij-warning px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95'
+        className='mt-6 inline-flex items-center justify-center rounded-xl min-h-11 bg-[#111113] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95'
       >
         Voir les offres et l’essai gratuit
       </Link>

@@ -26,7 +26,7 @@ export function AccountBottomNav() {
 
   return (
     <nav
-      className='fixed inset-x-0 bottom-0 z-40 border-t border-ds-border bg-ds-bg-primary/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden'
+      className='fixed inset-x-0 bottom-0 z-40 border-t border-[#e6e6e1] bg-[#f7f7f5]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden'
       aria-label='Navigation rapide compte'
     >
       <ul className='mx-auto flex max-w-lg items-stretch justify-around gap-1 px-2 py-2'>
@@ -38,7 +38,7 @@ export function AccountBottomNav() {
                 href={href}
                 className={cn(
                   'flex w-full flex-col items-center gap-0.5 rounded-lg px-2 py-1.5 text-[11px] font-medium transition-colors',
-                  active ? 'text-ij-accent ' : 'text-ds-text-muted hover:text-ds-text-primary',
+                  active ? 'text-[#1b4d3e] ' : 'text-[#5f5f64] hover:text-[#111113]',
                 )}
               >
                 <Icon className='h-5 w-5 shrink-0' aria-hidden />

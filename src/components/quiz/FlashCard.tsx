@@ -46,11 +46,11 @@ export function FlashCard({
   }
 
   const cardSurface =
-    'flex min-h-[280px] w-full cursor-pointer flex-col rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 shadow-sm ';
+    'flex min-h-[280px] w-full cursor-pointer flex-col rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee] p-6 shadow-sm ';
 
   return (
     <div className="flex w-full max-w-lg flex-col gap-6">
-      <p className="text-center text-xs font-medium text-[var(--ds-text-muted)]">
+      <p className="text-center text-xs font-medium text-[#5f5f64]">
         <span className="tabular-nums">
           {cardNumber}/{totalCards}
         </span>{' '}
@@ -73,13 +73,13 @@ export function FlashCard({
               >
                 <div className="flex w-full flex-col items-center gap-4">
                   {category ? (
-                    <span className="rounded-full border border-[color-mix(in_srgb,var(--ds-accent)_35%,transparent)] bg-[color-mix(in_srgb,var(--ds-accent)_12%,transparent)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--ds-accent)]">
+                    <span className="rounded-full border border-[color-mix(in_srgb,#1b4d3e_35%,transparent)] bg-[color-mix(in_srgb,#1b4d3e_12%,transparent)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#1b4d3e]">
                       {category}
                     </span>
                   ) : null}
-                  <p className="text-2xl font-bold leading-tight text-[var(--ds-text-primary)]">{term}</p>
+                  <p className="text-2xl font-bold leading-tight text-[#111113]">{term}</p>
                 </div>
-                <p className="text-xs text-[var(--ds-text-muted)] opacity-50">Appuyer pour révéler</p>
+                <p className="text-xs text-[#5f5f64] opacity-50">Appuyer pour révéler</p>
               </motion.button>
             ) : (
               <motion.div
@@ -91,12 +91,12 @@ export function FlashCard({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <p className="text-base leading-relaxed text-[var(--ds-text-primary)]">{definition}</p>
+                <p className="text-base leading-relaxed text-[#111113]">{definition}</p>
                 {example ? (
-                  <p className="text-sm italic leading-relaxed text-[var(--ds-text-primary)] opacity-80">{example}</p>
+                  <p className="text-sm italic leading-relaxed text-[#111113] opacity-80">{example}</p>
                 ) : null}
                 {article ? (
-                  <span className="inline-flex w-fit rounded-md border border-[var(--ds-border)] bg-[var(--ds-bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--ds-text-muted)]">
+                  <span className="inline-flex w-fit rounded-md border border-[#e6e6e1] bg-[#f7f7f5] px-2.5 py-1 text-xs font-medium text-[#5f5f64]">
                     {article}
                   </span>
                 ) : null}
@@ -114,7 +114,7 @@ export function FlashCard({
           >
             <button
               type="button"
-              className="absolute inset-0 flex h-full w-full flex-col items-center justify-between rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 text-center shadow-sm [backface-visibility:hidden] "
+              className="absolute inset-0 flex h-full w-full flex-col items-center justify-between rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee] p-6 text-center shadow-sm [backface-visibility:hidden] "
               style={{ transform: 'rotateY(0deg)', WebkitBackfaceVisibility: 'hidden', backfaceVisibility: 'hidden' }}
               onClick={() => setIsFlipped(true)}
               disabled={isFlipped}
@@ -122,29 +122,29 @@ export function FlashCard({
             >
               <div className="flex w-full flex-col items-center gap-4">
                 {category ? (
-                  <span className="rounded-full border border-[color-mix(in_srgb,var(--ds-accent)_35%,transparent)] bg-[color-mix(in_srgb,var(--ds-accent)_12%,transparent)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--ds-accent)]">
+                  <span className="rounded-full border border-[color-mix(in_srgb,#1b4d3e_35%,transparent)] bg-[color-mix(in_srgb,#1b4d3e_12%,transparent)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#1b4d3e]">
                     {category}
                   </span>
                 ) : null}
-                <p className="text-2xl font-bold leading-tight text-[var(--ds-text-primary)]">{term}</p>
+                <p className="text-2xl font-bold leading-tight text-[#111113]">{term}</p>
               </div>
-              <p className="text-xs text-[var(--ds-text-muted)] opacity-50">Appuyer pour révéler</p>
+              <p className="text-xs text-[#5f5f64] opacity-50">Appuyer pour révéler</p>
             </button>
 
             <div
-              className="absolute inset-0 flex h-full w-full cursor-default flex-col gap-4 overflow-y-auto rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-bg-elevated)] p-6 shadow-sm [backface-visibility:hidden] "
+              className="absolute inset-0 flex h-full w-full cursor-default flex-col gap-4 overflow-y-auto rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee] p-6 shadow-sm [backface-visibility:hidden] "
               style={{
                 transform: 'rotateY(180deg)',
                 WebkitBackfaceVisibility: 'hidden',
                 backfaceVisibility: 'hidden',
               }}
             >
-              <p className="text-base leading-relaxed text-[var(--ds-text-primary)]">{definition}</p>
+              <p className="text-base leading-relaxed text-[#111113]">{definition}</p>
               {example ? (
-                <p className="text-sm italic leading-relaxed text-[var(--ds-text-primary)] opacity-80">{example}</p>
+                <p className="text-sm italic leading-relaxed text-[#111113] opacity-80">{example}</p>
               ) : null}
               {article ? (
-                <span className="inline-flex w-fit rounded-md border border-[var(--ds-border)] bg-[var(--ds-bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--ds-text-muted)]">
+                <span className="inline-flex w-fit rounded-md border border-[#e6e6e1] bg-[#f7f7f5] px-2.5 py-1 text-xs font-medium text-[#5f5f64]">
                   {article}
                 </span>
               ) : null}
@@ -167,14 +167,14 @@ export function FlashCard({
           >
             <button
               type="button"
-              className="flex-1 rounded-xl border border-ij-success/40 bg-ij-success/10 py-3 text-sm font-semibold text-ij-success transition hover:bg-ij-success/15 "
+              className="flex-1 rounded-xl border border-[#1a7f4b]/40 bg-white py-3 text-sm font-semibold text-[#1a7f4b] transition hover:bg-white "
               onClick={handleKnew}
             >
               ✓ Je savais
             </button>
             <button
               type="button"
-              className="flex-1 rounded-xl border border-ij-danger/40 bg-ij-danger/10 py-3 text-sm font-semibold text-ij-danger transition hover:bg-ij-danger/15 "
+              className="flex-1 rounded-xl border border-[#c0392b]/40 bg-white py-3 text-sm font-semibold text-[#c0392b] transition hover:bg-white "
               onClick={handleDidntKnow}
             >
               ✗ À revoir

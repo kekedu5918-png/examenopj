@@ -1,5 +1,6 @@
 'use server';
 
+import { recordFlashcardHabit } from '@/features/habit/record-habit';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { Database } from '@/libs/supabase/types';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -102,6 +103,8 @@ export async function recordFlashcardReview(input: RecordFlashcardReviewInput): 
     console.error('[recordFlashcardReview]', error);
     return { ok: false };
   }
+
+  await recordFlashcardHabit({ userId: user.id, cardId: input.cardId });
 
   return { ok: true };
 }

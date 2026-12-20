@@ -1,22 +1,30 @@
 'use client';
 
-import { type ReactNode, useEffect, useId, useLayoutEffect, useState } from 'react';
+import { type ReactNode, useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, Flame, Menu, Search, X } from 'lucide-react';
+import {
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  Flame,
+  Home,
+  Layers,
+  Menu,
+  Scale,
+  Search,
+  Target,
+  Trophy,
+  User,
+  X,
+  Zap,
+} from 'lucide-react';
 
 import { SITE_HEADER_ENTRAINER_LINKS, SITE_HEADER_EPREUVES_LINKS } from '@/app/navigation';
 import { AccountMenu } from '@/components/account-menu';
 import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { TrialReminderBanner } from '@/components/layout/TrialReminderBanner';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { getQuizStreak, isStreakAtRisk } from '@/lib/quiz-gamification';
 import { ActionResponse } from '@/types/action-response';
 import { cn } from '@/utils/cn';
@@ -24,14 +32,17 @@ import { cn } from '@/utils/cn';
 type TrialReminder = { daysLeft: number; endsAtIso: string };
 
 type SiteHeaderClientProps = {
-  /** Accueil marketing (/) ou espace connecté (/account) */
   homeHref: string;
   isLoggedIn: boolean;
   isPremium: boolean;
   signOut: () => Promise<ActionResponse>;
   trialReminder: TrialReminder | null;
-  /** Streak chargé côté serveur (table `user_streaks`). Le client peut le surcharger après une session locale. */
+  /** Série réelle (serveur) ; le client peut la relever après une session locale. */
   initialStreak?: number;
+  /** XP réel du compte ; null = lecture impossible, pilule masquée (aucun chiffre inventé). */
+  initialXp?: number | null;
+  /** Jours avant l'examen du 8 janvier 2027, calculés côté serveur. */
+  daysUntilExam?: number | null;
 };
 
 function isActivePath(pathname: string, href: string): boolean {
@@ -39,39 +50,44 @@ function isActivePath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function isActiveGroup(pathname: string, prefixes: string[]): boolean {
-  return prefixes.some((p) => isActivePath(pathname, p));
-}
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
 
-const NAV_UNDERLINE_LAYOUT_ID = 'site-header-nav-underline';
+const sideLink =
+  'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium transition-colors motion-safe:duration-200';
+const sideActive = 'bg-ij-accent-soft font-semibold text-ij-accent';
+const sideInactive = 'text-ij-text-muted hover:bg-ij-surface-2 hover:text-ij-text';
 
-const navBtn =
-  'relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg xl:px-3';
-const navInactive = 'text-ij-text-muted hover:text-ij-text';
-const navActive = 'bg-ij-accent-soft font-semibold text-ij-accent';
-const dropSurface =
-  'min-w-[220px] rounded-xl border-ij-border bg-ij-surface text-ij-text shadow-ij-card';
-const dropItemFocus = 'focus:bg-ij-surface-2';
-const dropTriggerClass = cn(navBtn, 'border-0 bg-transparent');
-
-function NavUnderline({ reduceMotion }: { reduceMotion: boolean }) {
+function SideNavLink({
+  href,
+  label,
+  icon,
+  active,
+}: {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  active: boolean;
+}) {
   return (
-    <motion.span
-      layoutId={NAV_UNDERLINE_LAYOUT_ID}
-      className='absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-ij-accent'
-      transition={
-        reduceMotion
-          ? { duration: 0 }
-          : {
-              type: 'spring',
-              stiffness: 420,
-              damping: 32,
-            }
-      }
-    />
+    <Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      className={cn(sideLink, active ? sideActive : sideInactive, focusRing)}
+    >
+      <span className='shrink-0 [&>svg]:size-[18px]' aria-hidden>
+        {icon}
+      </span>
+      {label}
+    </Link>
   );
 }
 
+/**
+ * Chrome H : sidebar fixe desktop, en-tête série/XP/J- examen, barre
+ * flottante mobile. L'espace est réservé par globals.css (padding du corps) ;
+ * les sessions focalisées masquent tout via [data-site-header].
+ */
 export function SiteHeaderClient({
   homeHref,
   isLoggedIn,
@@ -79,18 +95,13 @@ export function SiteHeaderClient({
   signOut,
   trialReminder,
   initialStreak = 0,
+  initialXp = null,
+  daysUntilExam = null,
 }: SiteHeaderClientProps) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion() === true;
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  /**
-   * Streak affiché : on prend la valeur la plus haute entre serveur (initialStreak)
-   * et localStorage (utile après une session quiz qui n'a pas encore été synchronisée).
-   * Évite l'affichage de deux séries différentes selon l'écran.
-   */
   const [quizStreak, setQuizStreak] = useState(initialStreak);
-  /** `true` si la série existe mais qu'aucun quiz n'a été fait aujourd'hui — déclenche le badge « en danger ». */
   const [streakAtRisk, setStreakAtRisk] = useState(false);
   const mobileMenuId = useId();
 
@@ -111,22 +122,8 @@ export function SiteHeaderClient({
   useEffect(() => {
     setQuizStreak(Math.max(initialStreak, getQuizStreak()));
     setStreakAtRisk(isStreakAtRisk());
+    setMobileOpen(false);
   }, [pathname, initialStreak]);
-
-  useLayoutEffect(() => {
-    const SCROLL_ENTER = 50;
-    const SCROLL_EXIT = 40;
-    const scrolledForY = (y: number, wasScrolled: boolean) =>
-      wasScrolled ? y > SCROLL_EXIT : y > SCROLL_ENTER;
-
-    const onScroll = () => {
-      setScrolled((prev) => scrolledForY(window.scrollY, prev));
-    };
-
-    setScrolled(scrolledForY(window.scrollY, false));
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -137,213 +134,240 @@ export function SiteHeaderClient({
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  const examLabel =
+    daysUntilExam === null ? null : daysUntilExam <= 0 ? 'Jour J' : `J-${daysUntilExam}`;
 
-  const fondamentauxActive = isActivePath(pathname, '/fondamentaux');
-  const infractionsActive = isActivePath(pathname, '/infractions');
-  const enquetesActive = isActivePath(pathname, '/enquetes');
-  const epreuvesActive = isActiveGroup(pathname, ['/epreuves']);
-  const entrainerActive = isActiveGroup(pathname, ['/entrainement', '/quiz', '/flashcards']);
+  const pills = (
+    <>
+      {isLoggedIn ? (
+        <Link
+          href='/dashboard/badges'
+          className={cn(
+            'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft transition-colors hover:border-ij-border-strong',
+            focusRing,
+          )}
+          aria-label={
+            streakAtRisk && quizStreak > 0
+              ? `Série de ${quizStreak} jour${quizStreak > 1 ? 's' : ''} en danger — un quiz aujourd'hui pour la conserver`
+              : `Série : ${quizStreak} jour${quizStreak > 1 ? 's' : ''}`
+          }
+        >
+          <Flame className={cn('size-4', streakAtRisk && quizStreak > 0 ? 'text-ij-danger' : 'text-ij-warning')} aria-hidden />
+          <strong className='font-bold tabular-nums text-ij-text'>{quizStreak}</strong>
+          <span className='text-ij-text-muted'>jour{quizStreak > 1 ? 's' : ''} de série</span>
+          {streakAtRisk && quizStreak > 0 ? <span className='font-semibold text-ij-danger'>à sauver</span> : null}
+        </Link>
+      ) : null}
+      {isLoggedIn && initialXp !== null ? (
+        <span
+          className='inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'
+          aria-label={`${initialXp.toLocaleString('fr-FR')} points d'expérience`}
+        >
+          <strong className='font-bold tabular-nums text-ij-text'>{initialXp.toLocaleString('fr-FR')}</strong>
+          <span className='text-ij-text-muted'>XP</span>
+        </span>
+      ) : null}
+      {examLabel ? (
+        <span className='inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'>
+          <strong className='font-bold tabular-nums text-ij-text'>{examLabel}</strong>
+          <span className='text-ij-text-muted'>8 janvier 2027</span>
+        </span>
+      ) : null}
+    </>
+  );
 
-  const ctaPrimaryClass =
-    'rounded-md bg-ij-accent px-4 py-2 text-sm font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
-  const ctaPrimaryCompactClass =
-    'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md bg-ij-accent px-3 py-1.5 text-xs font-semibold text-white no-underline shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+  const mobileBarItems = [
+    { href: homeHref, label: 'Accueil', icon: <Home aria-hidden />, active: pathname === '/' || pathname === '/account' },
+    { href: '/fondamentaux', label: 'Fondamentaux', icon: <BookOpen aria-hidden />, active: isActivePath(pathname, '/fondamentaux') },
+    { href: '/entrainement/quiz', label: 'Quiz', icon: <Target aria-hidden />, active: isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz') },
+    isLoggedIn
+      ? { href: '/dashboard', label: 'Bilan', icon: <CheckCircle2 aria-hidden />, active: isActivePath(pathname, '/dashboard') }
+      : { href: '/pricing', label: 'Tarifs', icon: <Scale aria-hidden />, active: isActivePath(pathname, '/pricing') },
+  ];
 
+  // contents : le wrapper ne doit pas borner la barre mobile sticky
   return (
-    <div className='sticky top-0 z-[1000]'>
+    <div data-site-header className='contents'>
       {trialReminder ? (
         <TrialReminderBanner daysLeft={trialReminder.daysLeft} endsAtIso={trialReminder.endsAtIso} />
       ) : null}
-      <motion.header
-        data-site-header
-        data-scrolled={scrolled ? 'true' : 'false'}
-        className={cn(
-          'relative border-b transition-[background,box-shadow,border-color] duration-300',
-          scrolled
-            ? 'border-ij-border bg-ij-surface/95 shadow-ij-soft backdrop-blur'
-            : 'border-ij-border bg-ij-surface',
-        )}
+
+      {/* ——— Sidebar desktop ——— */}
+      <aside
+        className='fixed inset-y-0 left-0 z-[60] hidden w-60 flex-col border-r border-ij-border bg-ij-surface lg:flex'
         aria-label='Navigation principale'
       >
-        <div className='mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-3 px-4 md:px-8'>
-          <BrandWordmark href={homeHref} className='min-w-0 shrink' />
-
-          <nav className='hidden flex-1 items-center justify-center gap-0.5 xl:gap-1 lg:flex' aria-label='Menu'>
-            <Link
-              href='/fondamentaux'
-              className={cn(navBtn, fondamentauxActive ? navActive : navInactive)}
-              aria-current={fondamentauxActive ? 'page' : undefined}
-            >
-              Fondamentaux
-              {fondamentauxActive ? <NavUnderline reduceMotion={reduceMotion} /> : null}
-            </Link>
-
-            <Link
-              href='/infractions'
-              className={cn(navBtn, infractionsActive ? navActive : navInactive)}
-              aria-current={infractionsActive ? 'page' : undefined}
-            >
-              Infractions
-              {infractionsActive ? <NavUnderline reduceMotion={reduceMotion} /> : null}
-            </Link>
-
-            <Link
-              href='/enquetes'
-              className={cn(navBtn, enquetesActive ? navActive : navInactive)}
-              aria-current={enquetesActive ? 'page' : undefined}
-            >
-              Enquêtes
-              {enquetesActive ? <NavUnderline reduceMotion={reduceMotion} /> : null}
-            </Link>
-
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className={cn(navBtn, dropTriggerClass, epreuvesActive ? navActive : navInactive)}
-                aria-current={epreuvesActive ? 'page' : undefined}
-              >
-                <span className='inline-flex items-center gap-1'>
-                  Épreuves
-                  <ChevronDown className='h-4 w-4 opacity-70' aria-hidden />
-                </span>
-                {epreuvesActive ? <NavUnderline reduceMotion={reduceMotion} /> : null}
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align='start' className={dropSurface}>
-                {SITE_HEADER_EPREUVES_LINKS.map((item) => (
-                  <DropdownMenuItem key={item.href} asChild className={dropItemFocus}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className={cn(navBtn, dropTriggerClass, entrainerActive ? navActive : navInactive)}
-                aria-current={entrainerActive ? 'page' : undefined}
-              >
-                <span className='inline-flex items-center gap-1'>
-                  S&apos;entraîner
-                  <ChevronDown className='h-4 w-4 opacity-70' aria-hidden />
-                </span>
-                {entrainerActive ? <NavUnderline reduceMotion={reduceMotion} /> : null}
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align='start' className={dropSurface}>
-                {SITE_HEADER_ENTRAINER_LINKS.map((item) => (
-                  <DropdownMenuItem key={item.href} asChild className={dropItemFocus}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </nav>
-
-          <div className='hidden shrink-0 items-center gap-3 lg:flex'>
-            <ThemeToggle />
-            {quizStreak > 0 ? (
-              <Link
-                href='/dashboard/badges'
-                className={cn(
-                  'inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg',
-                  streakAtRisk
-                    ? 'border-ij-danger/40 bg-ij-danger/10 text-ij-danger hover:bg-ij-danger/15 animate-pulse'
-                    : 'border-ij-warning/35 bg-ij-warning/10 text-ij-warning hover:bg-ij-warning/15',
-                )}
-                title={
-                  streakAtRisk
-                    ? `Série de ${quizStreak} jour${quizStreak > 1 ? 's' : ''} en danger — faites au moins 1 quiz aujourd'hui pour la conserver !`
-                    : `Série de ${quizStreak} jour${quizStreak > 1 ? 's' : ''} avec au moins un quiz complété`
-                }
-                aria-label={
-                  streakAtRisk
-                    ? `Série de quiz en danger : ${quizStreak} jour${quizStreak > 1 ? 's' : ''} — faites un quiz aujourd'hui`
-                    : `Série de quiz : ${quizStreak} jour${quizStreak > 1 ? 's' : ''} consécutifs`
-                }
-              >
-                <Flame
-                  className={cn('h-3.5 w-3.5', streakAtRisk ? 'text-ij-danger' : 'text-ij-warning')}
-                  aria-hidden
-                />
-                {quizStreak}j{streakAtRisk ? ' ⚠' : ''}
-              </Link>
-            ) : null}
-            {!isPremium ? (
-              <Link
-                href='/pricing'
-                className='inline-flex items-center gap-1 rounded-md bg-ij-accent px-3 py-1 text-[11px] font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
-              >
-                Premium
-              </Link>
-            ) : null}
-            {isLoggedIn ? (
-              <>
-                <Link
-                  href='/account'
-                  className={cn(
-                    navBtn,
-                    isActivePath(pathname, '/account') ? navActive : navInactive,
-                    'px-2',
-                  )}
-                  aria-current={isActivePath(pathname, '/account') ? 'page' : undefined}
-                >
-                  Compte
-                  {isActivePath(pathname, '/account') ? <NavUnderline reduceMotion={reduceMotion} /> : null}
-                </Link>
-                <AccountMenu signOut={signOut} />
-              </>
-            ) : (
-              <>
-                <Link
-                  href='/login'
-                  className='text-sm font-medium text-ij-text-muted no-underline transition-colors hover:text-ij-text focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
-                >
-                  Connexion
-                </Link>
-                <Link href='/inscription' className={ctaPrimaryClass}>
-                  Commencer gratuitement →
-                </Link>
-              </>
-            )}
+        <div className='px-6 pb-2 pt-7'>
+          <BrandWordmark href={homeHref} />
+        </div>
+        <nav className='flex-1 overflow-y-auto px-4 py-5' aria-label='Menu'>
+          <div className='space-y-1'>
+            <SideNavLink href={homeHref} label='Accueil' icon={<Home />} active={pathname === '/' || pathname === '/account'} />
+            <SideNavLink href='/fondamentaux' label='Fondamentaux' icon={<BookOpen />} active={isActivePath(pathname, '/fondamentaux')} />
+            <SideNavLink href='/infractions' label='Infractions' icon={<Layers />} active={isActivePath(pathname, '/infractions')} />
+            <SideNavLink href='/enquetes' label='Enquêtes' icon={<Search />} active={isActivePath(pathname, '/enquetes')} />
           </div>
 
-          <div className='flex items-center gap-1 lg:hidden'>
-            <span className='hidden min-[430px]:block'><ThemeToggle /></span>
-            {quizStreak > 0 ? (
-              <span
-                className='inline-flex items-center gap-0.5 rounded-md border border-ij-warning/35 bg-ij-warning/10 px-1.5 py-0.5 text-[10px] font-semibold text-ij-warning'
-                aria-label={`Série de quiz : ${quizStreak} jour${quizStreak > 1 ? 's' : ''} consécutifs`}
-              >
-                <Flame className='h-3 w-3 text-ij-warning' aria-hidden />
-                {quizStreak}j
-              </span>
-            ) : null}
+          <details className='group mt-2' open={isActivePath(pathname, '/epreuves')}>
+            <summary className={cn(sideLink, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', isActivePath(pathname, '/epreuves') ? sideActive : sideInactive, focusRing)}>
+              <Scale className='size-[18px] shrink-0' aria-hidden />
+              Épreuves
+              <ChevronDown className='ml-auto size-4 transition-transform group-open:rotate-180' aria-hidden />
+            </summary>
+            <div className='ml-9 space-y-0.5 py-1'>
+              {SITE_HEADER_EPREUVES_LINKS.map((item) => (
+                <Link key={item.href} href={item.href} className={cn('block rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </details>
+
+          <details className='group' open={isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz')}>
+            <summary className={cn(sideLink, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz') ? sideActive : sideInactive, focusRing)}>
+              <Target className='size-[18px] shrink-0' aria-hidden />
+              S&apos;entraîner
+              <ChevronDown className='ml-auto size-4 transition-transform group-open:rotate-180' aria-hidden />
+            </summary>
+            <div className='ml-9 space-y-0.5 py-1'>
+              {SITE_HEADER_ENTRAINER_LINKS.map((item) => (
+                <Link key={item.href} href={item.href} className={cn('block rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </details>
+
+          {isLoggedIn ? (
+            <div className='mt-5 space-y-1 border-t border-ij-border pt-5'>
+              <SideNavLink href='/dashboard' label='Bilan' icon={<CheckCircle2 />} active={pathname === '/dashboard'} />
+              <SideNavLink href='/dashboard/parcours' label='Mon parcours' icon={<Zap />} active={isActivePath(pathname, '/dashboard/parcours')} />
+              <SideNavLink href='/dashboard/progression' label='Progression' icon={<Trophy />} active={isActivePath(pathname, '/dashboard/progression')} />
+              <SideNavLink href='/account' label='Compte' icon={<User />} active={isActivePath(pathname, '/account')} />
+            </div>
+          ) : null}
+          <div className='mt-5 space-y-1 border-t border-ij-border pt-5'>
+            <SideNavLink href='/pricing' label='Tarifs' icon={<Scale />} active={isActivePath(pathname, '/pricing')} />
+          </div>
+        </nav>
+
+        <div className='space-y-3 px-4 pb-6'>
+          {examLabel ? (
+            <div className='rounded-2xl border border-ij-accent/25 bg-ij-accent-soft px-4 py-3.5'>
+              <p className='font-ij-serif text-2xl font-bold leading-none text-ij-accent'>{examLabel}</p>
+              <p className='mt-1.5 text-[13px] leading-snug text-ij-text-muted'>
+                Écrits du 8 janvier 2027. Douze minutes par jour suffisent à avancer.
+              </p>
+            </div>
+          ) : null}
+          {!isPremium ? (
+            <Link
+              href='/pricing'
+              className={cn('flex min-h-11 items-center justify-center rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}
+            >
+              Premium · 4,99 €/mois
+            </Link>
+          ) : null}
+          {isLoggedIn ? (
+            <div className='flex items-center justify-between px-1'>
+              <span className='text-sm font-medium text-ij-text-muted'>{isPremium ? 'Premium actif' : 'Compte gratuit'}</span>
+              <AccountMenu signOut={signOut} />
+            </div>
+          ) : (
+            <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-sm'>
+              <Link href='/login' className={cn('rounded-md font-medium text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}>
+                Connexion
+              </Link>
+              <Link href='/inscription' className={cn('rounded-md font-semibold text-ij-accent hover:underline hover:underline-offset-4', focusRing)}>
+                Commencer gratuitement
+              </Link>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      {/* ——— En-tête état desktop (série / XP / J-) ——— */}
+      <div className='fixed left-60 right-0 top-0 z-40 hidden h-14 items-center gap-2.5 bg-ij-bg/90 px-8 backdrop-blur lg:flex' role='group' aria-label='Votre état de préparation'>
+        {pills}
+        <div className='ml-auto'>
+          {isLoggedIn ? (
+            <AccountMenu signOut={signOut} />
+          ) : (
+            <Link href='/inscription' className={cn('inline-flex min-h-10 items-center rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}>
+              Commencer gratuitement
+            </Link>
+          )}
+        </div>
+      </div>
+
+      {/* ——— Barre supérieure mobile ——— */}
+      <header className='sticky top-0 z-[60] border-b border-ij-border bg-ij-surface/95 backdrop-blur lg:hidden' aria-label='Navigation principale'>
+        <div className='flex items-center justify-between gap-3 px-4 pb-2 pt-3'>
+          <BrandWordmark href={homeHref} />
+          <div className='flex shrink-0 items-center gap-2'>
             {!isPremium ? (
-              <Link
-                href='/pricing'
-                className='hidden shrink-0 items-center gap-1 rounded-md bg-ij-accent px-2 py-1 text-[10px] min-[430px]:inline-flex font-semibold text-white shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
-              >
+              <Link href='/pricing' className={cn('inline-flex min-h-10 items-center rounded-full bg-ij-accent px-3.5 py-2 text-xs font-semibold text-white', focusRing)}>
                 Premium
               </Link>
             ) : null}
-            <Link href='/inscription' className={ctaPrimaryCompactClass}>
-              Commencer →
-            </Link>
             <button
               type='button'
-              className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ij-text-muted transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+              className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}
               aria-expanded={mobileOpen}
               aria-controls={mobileMenuId}
               onClick={() => setMobileOpen(true)}
               aria-label='Ouvrir le menu'
             >
-              <Menu className='h-6 w-6' />
+              <Menu className='h-6 w-6' aria-hidden />
             </button>
           </div>
         </div>
-      </motion.header>
+        <div className='flex gap-2 overflow-x-auto px-4 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' role='group' aria-label='Votre état de préparation'>
+          {pills}
+          {!isLoggedIn ? (
+            <Link href='/inscription' className={cn('inline-flex min-h-9 shrink-0 items-center rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm font-semibold text-ij-accent shadow-ij-soft', focusRing)}>
+              Essai 7 jours, sans carte
+            </Link>
+          ) : null}
+        </div>
+      </header>
 
+      {/* ——— Barre flottante mobile ——— */}
+      <nav
+        className='fixed inset-x-3 z-[60] rounded-[1.4rem] border border-ij-border bg-ij-surface/95 p-1.5 shadow-ij-elevated backdrop-blur lg:hidden'
+        style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+        aria-label='Navigation rapide'
+      >
+        <div className='grid grid-cols-5'>
+          {mobileBarItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              aria-current={item.active ? 'page' : undefined}
+              className={cn(
+                'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-[10px] font-medium tracking-tight transition-colors [&>svg]:size-5',
+                item.active ? 'bg-ij-accent-soft font-semibold text-ij-accent' : 'text-ij-text-muted hover:text-ij-text',
+                focusRing,
+              )}
+            >
+              {item.icon}
+              <span className='max-w-full truncate'>{item.label}</span>
+            </Link>
+          ))}
+          <button
+            type='button'
+            onClick={() => setMobileOpen(true)}
+            aria-expanded={mobileOpen}
+            aria-controls={mobileMenuId}
+            className={cn('flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-[10px] font-medium tracking-tight text-ij-text-muted transition-colors hover:text-ij-text [&>svg]:size-5', focusRing)}
+          >
+            <Menu aria-hidden />
+            Menu
+          </button>
+        </div>
+      </nav>
+
+      {/* ——— Tiroir mobile ——— */}
       <AnimatePresence>
         {mobileOpen ? (
           <>
@@ -352,6 +376,7 @@ export function SiteHeaderClient({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={reduceMotion ? { duration: 0 } : undefined}
               className='fixed inset-0 z-[1001] bg-ij-text/40 lg:hidden'
               aria-label='Fermer le menu'
               onClick={() => setMobileOpen(false)}
@@ -361,21 +386,21 @@ export function SiteHeaderClient({
               role='dialog'
               aria-modal='true'
               aria-label='Menu de navigation'
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.28 }}
+              initial={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+              animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+              transition={{ type: 'tween', duration: reduceMotion ? 0 : 0.28 }}
               className='fixed right-0 top-0 z-[1002] flex h-full w-[min(88vw,320px)] flex-col border-l border-ij-border bg-ij-surface shadow-ij-elevated lg:hidden'
             >
               <div className='flex items-center justify-between border-b border-ij-border px-4 py-3'>
-                <span className='text-sm font-bold text-ij-text'>Menu</span>
+                <span className='font-ij-serif text-lg font-bold text-ij-text'>Menu</span>
                 <button
                   type='button'
                   onClick={() => setMobileOpen(false)}
-                  className='rounded-lg p-2 text-ij-text-muted transition-colors hover:bg-ij-surface hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
+                  className={cn('rounded-lg p-2 text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}
                   aria-label='Fermer'
                 >
-                  <X className='h-5 w-5' />
+                  <X className='h-5 w-5' aria-hidden />
                 </button>
               </div>
               <nav className='flex-1 overflow-y-auto px-3 py-4' aria-label='Navigation mobile'>
@@ -394,95 +419,71 @@ export function SiteHeaderClient({
                     />
                     <button
                       type='submit'
-                      className='inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+                      className={cn('inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}
                     >
                       OK
                     </button>
                   </div>
                 </form>
-                <Link
-                  href='/fondamentaux'
-                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Fondamentaux
-                </Link>
-                <Link
-                  href='/infractions'
-                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Infractions
-                </Link>
-                <Link
-                  href='/enquetes'
-                  className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Enquêtes
-                </Link>
+                {[
+                  { href: '/fondamentaux', label: 'Fondamentaux' },
+                  { href: '/infractions', label: 'Infractions' },
+                  { href: '/enquetes', label: 'Enquêtes' },
+                  ...(isLoggedIn
+                    ? [
+                        { href: '/dashboard', label: 'Bilan' },
+                        { href: '/dashboard/parcours', label: 'Mon parcours' },
+                        { href: '/dashboard/progression', label: 'Progression' },
+                      ]
+                    : []),
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className='block border-b border-ij-border py-3 text-sm font-medium text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
                 <MobileAccordion title='Épreuves'>
                   {SITE_HEADER_EPREUVES_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
-                      onClick={() => setMobileOpen(false)}
-                    >
+                    <Link key={item.href} href={item.href} className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
                       {item.label}
                     </Link>
                   ))}
                 </MobileAccordion>
                 <MobileAccordion title="S'entraîner">
                   {SITE_HEADER_ENTRAINER_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
-                      onClick={() => setMobileOpen(false)}
-                    >
+                    <Link key={item.href} href={item.href} className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
                       {item.label}
                     </Link>
                   ))}
                 </MobileAccordion>
                 <Link
                   href='/pricing'
-                  className='flex min-h-11 items-center justify-between border-b border-ij-border py-3 text-sm font-semibold text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+                  className='flex min-h-11 items-center justify-between border-b border-ij-border py-3 text-sm font-semibold text-ij-text transition-colors hover:bg-ij-surface-2'
                   onClick={() => setMobileOpen(false)}
                 >
                   Tarifs
-                  <span className='text-xs font-medium text-ij-text-muted'>
-                    Essai 7 jours · 4,99 €/mois
-                  </span>
+                  <span className='text-xs font-medium text-ij-text-muted'>Essai 7 jours · 4,99 €/mois</span>
                 </Link>
               </nav>
               <div className='border-t border-ij-border p-4'>
                 {isLoggedIn ? (
                   <div className='flex flex-col gap-2'>
-                    <Link
-                      href='/account'
-                      className='rounded-md border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
-                      onClick={() => setMobileOpen(false)}
-                    >
+                    <Link href='/account' className={cn('rounded-xl border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2', focusRing)} onClick={() => setMobileOpen(false)}>
                       Compte
                     </Link>
                     <AccountMenu signOut={signOut} />
                   </div>
                 ) : (
                   <div className='flex flex-col gap-2'>
-                    <Link
-                      href='/login'
-                      className='rounded-md border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
-                      onClick={() => setMobileOpen(false)}
-                    >
+                    <Link href='/login' className={cn('rounded-xl border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2', focusRing)} onClick={() => setMobileOpen(false)}>
                       Connexion
                     </Link>
-                    <Link
-                      href='/inscription'
-                      className='rounded-md bg-ij-accent py-2.5 text-center text-sm font-semibold text-ij-bg shadow-ij-soft transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface'
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      Commencer gratuitement →
+                    <Link href='/inscription' className={cn('rounded-xl bg-ij-accent py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)} onClick={() => setMobileOpen(false)}>
+                      Commencer gratuitement
                     </Link>
                   </div>
                 )}
@@ -497,14 +498,12 @@ export function SiteHeaderClient({
 
 function MobileAccordion({
   title,
-  defaultOpen,
   children,
 }: {
   title: string;
-  defaultOpen?: boolean;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(!!defaultOpen);
+  const [open, setOpen] = useState(false);
   return (
     <div className='border-b border-ij-border'>
       <button
@@ -514,7 +513,7 @@ function MobileAccordion({
         aria-expanded={open}
       >
         {title}
-        <ChevronDown className={cn('h-4 w-4 transition', open && 'rotate-180')} aria-hidden />
+        <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
       {open ? <div className='pb-2'>{children}</div> : null}
     </div>

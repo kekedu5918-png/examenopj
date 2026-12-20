@@ -2,12 +2,9 @@ import { PropsWithChildren } from 'react';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import { AccountBottomNav } from '@/components/account/AccountBottomNav';
-import { DashboardSidebar } from '@/components/account/DashboardSidebar';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { getSession } from '@/features/account/controllers/get-session';
-import { cn } from '@/utils/cn';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -25,20 +22,11 @@ export default async function DashboardLayout({ children }: PropsWithChildren) {
     redirect('/login');
   }
 
-  const bottomNav = process.env.NEXT_PUBLIC_ACCOUNT_BOTTOM_NAV === '1';
-
+  // Chrome H global (sidebar desktop + barre flottante mobile) : pas de
+  // seconde sidebar ni de bottom-nav propre au dashboard.
   return (
-    <InteriorPageShell
-      maxWidth='7xl'
-      glow={SHELL_GLOW.dashboard}
-      pad='default'
-      className={cn('min-h-[60vh]', bottomNav && 'pb-20 md:pb-0')}
-    >
-      <div className='flex flex-col gap-8 lg:flex-row lg:items-start'>
-        <DashboardSidebar />
-        <div className='min-w-0 flex-1'>{children}</div>
-      </div>
-      <AccountBottomNav />
+    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.dashboard} pad='compact' className='min-h-[60vh]'>
+      {children}
     </InteriorPageShell>
   );
 }

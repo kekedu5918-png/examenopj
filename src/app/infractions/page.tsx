@@ -36,7 +36,7 @@ export default function InfractionsPage({ searchParams }: Props) {
           maxWidth='6xl'
           glow={SHELL_GLOW.infractions}
           pad='default'
-          innerClassName='flex min-h-[50vh] items-center justify-center text-ij-text-subtle'
+          innerClassName='flex min-h-[50vh] items-center justify-center text-[#6b6b70]'
         >
           <p role='status' aria-busy='true' aria-label='Chargement du référentiel infractions'>
             Chargement…

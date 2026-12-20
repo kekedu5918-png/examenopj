@@ -12,9 +12,9 @@ import { cn } from '@/utils/cn';
 import { isHardcoreAnswerCorrect } from './quiz-hardcore-match';
 
 const domainBadge: Record<QuizQuestion['domaine'], string> = {
-  DPS: 'bg-ij-danger/20 text-ij-danger border-ij-danger/30',
-  DPG: 'bg-ij-accent-soft text-ij-accent border-ij-accent/30',
-  'Procédure pénale': 'bg-ij-accent-soft text-ij-accent border-ij-accent/30',
+  DPS: 'bg-white text-[#c0392b] border-[#c0392b]/30',
+  DPG: 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/30',
+  'Procédure pénale': 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/30',
 };
 
 type Props = {
@@ -87,7 +87,7 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
 
   if (!q || total === 0) {
     return (
-      <GlassCard padding='p-8' className='mx-auto max-w-2xl text-center text-ij-text-muted'>
+      <GlassCard padding='p-8' className='mx-auto max-w-2xl text-center text-[#5f5f64]'>
         Aucune question pour cette sélection.
       </GlassCard>
     );
@@ -97,16 +97,16 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
 
   return (
     <div className='mx-auto w-full max-w-2xl px-4 pb-16 pt-4'>
-      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-ij-warning/25 bg-ij-warning/20 px-3 py-2 text-center text-xs text-ij-warning/85 sm:text-sm'>
-        <Keyboard className='h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
+      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#9a6b12]/25 bg-white px-3 py-2 text-center text-xs text-[#9a6b12] sm:text-sm'>
+        <Keyboard className='h-4 w-4 shrink-0 text-[#9a6b12]' aria-hidden />
         <span>
-          <strong className='text-ij-warning'>Mode hardcore</strong> — pas de QCM : saisissez la réponse puis validez (Ctrl+Entrée ou bouton).
+          <strong className='text-[#9a6b12]'>Mode hardcore</strong> — pas de QCM : saisissez la réponse puis validez (Ctrl+Entrée ou bouton).
         </span>
       </div>
 
-      <div className='mb-6 h-1 w-full overflow-hidden rounded-full bg-ij-surface'>
+      <div className='mb-6 h-1 w-full overflow-hidden rounded-full bg-[#ffffff]'>
         <motion.div
-          className='h-full rounded-full bg-ij-warning'
+          className='h-full rounded-full bg-[#1b4d3e]'
           initial={false}
           animate={{ width: `${progressPct}%` }}
           transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -114,10 +114,10 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
       </div>
 
       <div className='mb-6 flex items-center justify-between text-sm'>
-        <span className='text-ij-text-muted'>
-          Question <span className='font-semibold text-ij-text'>{index + 1}</span> / {total}
+        <span className='text-[#5f5f64]'>
+          Question <span className='font-semibold text-[#111113]'>{index + 1}</span> / {total}
         </span>
-        <span className='inline-flex items-center gap-1.5 text-ij-success'>
+        <span className='inline-flex items-center gap-1.5 text-[#1a7f4b]'>
           Score :
           <Check className='size-4' strokeWidth={2.5} aria-hidden />
           <span className='font-bold'>{score}</span>
@@ -141,7 +141,7 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
             >
               {themeShortLabel(q.fascicule)}
             </span>
-            <h2 className='mt-4 text-xl font-semibold leading-relaxed text-ij-text'>{q.question}</h2>
+            <h2 className='[font-family:Georgia,serif] mt-4 text-xl font-semibold leading-relaxed text-[#111113]'>{q.question}</h2>
 
             <div className='mt-6'>
               <label htmlFor={`hardcore-input-${q.id}`} className='sr-only'>
@@ -162,8 +162,8 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                 }}
                 placeholder='Votre réponse…'
                 className={cn(
-                  'w-full resize-y rounded-xl border bg-ij-text/30 px-4 py-3 text-base text-ij-text placeholder:text-ij-text-subtle',
-                  'border-ij-border focus:border-ij-warning/40 focus:outline-none focus:ring-2 focus:ring-ij-warning/25',
+                  'w-full resize-y rounded-xl border bg-[#111113]/30 px-4 py-3 text-base text-[#111113] placeholder:text-[#6b6b70]',
+                  'border-[#e6e6e1] focus:border-[#9a6b12]/40 focus:outline-none focus:ring-2 focus:ring-[#9a6b12]/25',
                   locked && 'cursor-not-allowed opacity-70'
                 )}
                 autoComplete='off'
@@ -179,12 +179,12 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                   className={cn(
                     'rounded-xl px-5 py-2.5 text-sm font-semibold transition-opacity',
-                    'bg-ij-warning text-ij-bg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35'
+                    'bg-[#1b4d3e] text-white hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-35'
                   )}
                 >
                   Valider
                 </motion.button>
-                <span className='text-xs text-ij-text-muted'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
+                <span className='text-xs text-[#5f5f64]'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
               </div>
             </div>
 
@@ -195,31 +195,31 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                 className={cn(
                   'mt-6 rounded-xl border p-4',
                   lastCorrect
-                    ? 'border-ij-success/35 bg-ij-success/10'
-                    : 'border-ij-danger/35 bg-ij-danger/10'
+                    ? 'border-[#1a7f4b]/35 bg-white'
+                    : 'border-[#c0392b]/35 bg-white'
                 )}
                 role='status'
                 aria-live='polite'
               >
                 <div className='flex items-start gap-2'>
                   {lastCorrect ? (
-                    <Check className='mt-0.5 h-5 w-5 shrink-0 text-ij-success' strokeWidth={2.5} />
+                    <Check className='mt-0.5 h-5 w-5 shrink-0 text-[#1a7f4b]' strokeWidth={2.5} />
                   ) : (
-                    <X className='mt-0.5 h-5 w-5 shrink-0 text-ij-danger' strokeWidth={2.5} />
+                    <X className='mt-0.5 h-5 w-5 shrink-0 text-[#c0392b]' strokeWidth={2.5} />
                   )}
                   <div className='min-w-0'>
-                    <p className={cn('font-semibold', lastCorrect ? 'text-ij-success' : 'text-ij-danger')}>
+                    <p className={cn('font-semibold', lastCorrect ? 'text-[#1a7f4b]' : 'text-[#c0392b]')}>
                       {lastCorrect ? 'Bonne réponse' : 'Réponse incorrecte'}
                     </p>
                     {!lastCorrect ? (
-                      <p className='mt-2 text-sm leading-relaxed text-ij-text'>
-                        Réponse attendue : <span className='font-medium text-ij-text'>{expected}</span>
+                      <p className='mt-2 text-sm leading-relaxed text-[#111113]'>
+                        Réponse attendue : <span className='font-medium text-[#111113]'>{expected}</span>
                       </p>
                     ) : null}
                   </div>
                 </div>
                 {q.explication ? (
-                  <p className='mt-4 border-t border-ij-border pt-4 text-sm leading-relaxed text-ij-text-muted'>
+                  <p className='mt-4 border-t border-[#e6e6e1] pt-4 text-sm leading-relaxed text-[#5f5f64]'>
                     {q.explication}
                   </p>
                 ) : null}

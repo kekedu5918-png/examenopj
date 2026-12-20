@@ -1,29 +1,33 @@
 import AxeBuilder from '@axe-core/playwright';
 
-import { expect, test } from './fixtures';
+import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 /**
- * A11y — parcours représentatifs (sans auth) avec `localStorage.theme = 'light'`.
- * Tant que le mode clair est verrouillé (Phase 1bis), le rendu reste en dark :
- * on vérifie surtout qu’axe ne remonte pas de régressions sur ces URLs.
+ * A11y — parcours représentatifs (sans auth) avec un ancien
+ * `localStorage.theme = 'dark'` : la DA H est claire verrouillée
+ * (light-only), axe juge donc le rendu clair réel de ces URLs.
  */
 async function expectNoSeriousA11yViolations(page: import('@playwright/test').Page, path: string) {
+  await waitForAnimationsSettled(page);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-  expect(serious, `a11y ${path}: ${serious.map((v) => v.id).join(', ')}`).toEqual([]);
+  expect(
+    serious,
+    `a11y ${path}: ${serious.map((v) => `${v.id} (${v.nodes.length} nodes, ex. ${v.nodes[0]?.target.join(' ')})`).join(', ')}`,
+  ).toEqual([]);
 }
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     try {
-      localStorage.setItem('theme', 'light');
+      localStorage.setItem('theme', 'dark');
     } catch {
       /* ignore */
     }
   });
 });
 
-test.describe('A11y — pages clés (préférence light persistée, rendu dark verrouillé)', () => {
+test.describe('A11y — pages clés (préférence dark héritée, rendu clair DA H verrouillé)', () => {
   test('connexion', async ({ page }) => {
     await page.goto('/login');
     await expect(page.locator('body')).toBeVisible();

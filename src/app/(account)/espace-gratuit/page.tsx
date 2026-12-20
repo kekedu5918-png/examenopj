@@ -49,14 +49,14 @@ export default async function FreemiumDashboardPage() {
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.dashboard ?? 'blue'} pad='default'>
       <AccountDashboardSection spacing='relaxed'>
         <header className='space-y-2'>
-          <div className='inline-flex items-center gap-2 rounded-full border border-ij-accent/40 bg-ij-accent-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ij-accent'>
+          <div className='inline-flex items-center gap-2 rounded-full border border-[#1b4d3e]/40 bg-[#e8efe9] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1b4d3e]'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Espace gratuit
           </div>
-          <h1 className='text-3xl font-bold text-ds-text-primary '>
+          <h1 className='[font-family:Georgia,serif] text-3xl font-bold text-[#111113] '>
             {userName ? `Bonjour ${userName},` : 'Bonjour,'} continuons votre préparation
           </h1>
-          <p className='max-w-3xl text-ds-text-muted '>
+          <p className='max-w-3xl text-[#5f5f64] '>
             Vous avez accès gratuitement aux 46 fondamentaux, aux 165 infractions et au mode Par
             cœur, à un quiz quotidien et aux flashcards. Passez Premium pour débloquer l&apos;atelier
             rédaction de PV, le rapport de synthèse, les enquêtes complètes et l&apos;illimité.
@@ -82,7 +82,7 @@ export default async function FreemiumDashboardPage() {
         </div>
 
         <div className='space-y-3'>
-          <h2 className='text-lg font-semibold text-ds-text-primary '>
+          <h2 className='[font-family:Georgia,serif] text-lg font-semibold text-[#111113] '>
             Accès libre — démarrez tout de suite
           </h2>
           <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
@@ -93,7 +93,7 @@ export default async function FreemiumDashboardPage() {
         </div>
 
         <div className='space-y-3'>
-          <h2 className='text-lg font-semibold text-ds-text-primary '>
+          <h2 className='[font-family:Georgia,serif] text-lg font-semibold text-[#111113] '>
             Premium — pour aller au bout de la préparation
           </h2>
           <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
@@ -103,7 +103,7 @@ export default async function FreemiumDashboardPage() {
           </div>
           <Button
             asChild
-            className='bg-gradient-to-r from-ij-accent to-ij-accent font-semibold text-ij-bg hover:opacity-90'
+            className='bg-[#1b4d3e] font-semibold text-[#f7f7f5] hover:opacity-90'
           >
             <Link href='/pricing' className='inline-flex items-center gap-2'>
               <Trophy className='h-4 w-4' aria-hidden />
@@ -119,13 +119,13 @@ export default async function FreemiumDashboardPage() {
 
 function FreemiumStat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className='flex items-center gap-3 rounded-lg border border-ds-border bg-ds-bg-elevated p-3'>
-      <div className='flex h-9 w-9 items-center justify-center rounded-md bg-ij-accent-soft text-ij-accent'>
+    <div className='flex items-center gap-3 rounded-lg border border-[#e6e6e1] bg-[#f1f1ee] p-3'>
+      <div className='flex h-9 w-9 items-center justify-center rounded-md bg-[#e8efe9] text-[#1b4d3e]'>
         {icon}
       </div>
       <div className='min-w-0 flex-1'>
-        <p className='text-xs font-medium uppercase tracking-wider text-ds-text-muted'>{label}</p>
-        <p className='text-base font-bold text-ds-text-primary '>{value}</p>
+        <p className='text-xs font-medium uppercase tracking-wider text-[#5f5f64]'>{label}</p>
+        <p className='text-base font-bold text-[#111113] '>{value}</p>
       </div>
     </div>
   );
@@ -190,17 +190,17 @@ function FreemiumCard({
   return (
     <Link
       href={href}
-      className='group relative flex h-full flex-col gap-2 rounded-lg border border-ds-border bg-ds-bg-elevated p-4 transition-colors hover:border-ij-accent/60 hover:bg-ij-accent-soft'
+      className='group relative flex h-full flex-col gap-2 rounded-lg border border-[#e6e6e1] bg-[#f1f1ee] p-4 transition-colors hover:border-[#1b4d3e]/60 hover:bg-[#e8efe9]'
     >
-      <div className='flex items-center gap-2 text-ij-accent '>
+      <div className='flex items-center gap-2 text-[#1b4d3e] '>
         <Icon className='h-4 w-4' />
-        <p className='text-sm font-semibold text-ds-text-primary group-hover:text-ij-accent'>
+        <p className='text-sm font-semibold text-[#111113] group-hover:text-[#1b4d3e]'>
           {title}
         </p>
       </div>
-      <p className='text-xs leading-relaxed text-ds-text-muted '>{description}</p>
+      <p className='text-xs leading-relaxed text-[#5f5f64] '>{description}</p>
       <ArrowRight
-        className='absolute right-3 top-3 h-4 w-4 text-ds-text-muted opacity-0 transition-opacity group-hover:opacity-100'
+        className='absolute right-3 top-3 h-4 w-4 text-[#5f5f64] opacity-0 transition-opacity group-hover:opacity-100'
         aria-hidden
       />
     </Link>
@@ -236,12 +236,12 @@ const PREMIUM_LINKS = [
 
 function PremiumTeaser({ label, description }: { label: string; description: string }) {
   return (
-    <div className='flex h-full flex-col gap-2 rounded-lg border border-ij-warning/50 bg-ij-warning/10 p-4'>
-      <div className='flex items-center gap-2 text-ij-warning '>
+    <div className='flex h-full flex-col gap-2 rounded-lg border border-[#9a6b12]/50 bg-white p-4'>
+      <div className='flex items-center gap-2 text-[#9a6b12] '>
         <Lock className='h-4 w-4' />
         <p className='text-sm font-semibold'>{label}</p>
       </div>
-      <p className='text-xs leading-relaxed text-ds-text-muted '>{description}</p>
+      <p className='text-xs leading-relaxed text-[#5f5f64] '>{description}</p>
     </div>
   );
 }

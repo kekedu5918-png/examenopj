@@ -94,7 +94,7 @@ export function FichePremium({
 
   return (
     <MotionConfig reducedMotion='user'>
-      <main
+      <article
         aria-labelledby={FICHE_HERO_TITLE_ID}
         className='mx-auto max-w-4xl px-4 py-8'
         data-testid='fiche-premium'
@@ -163,7 +163,7 @@ export function FichePremium({
             </motion.div>
           ) : null}
         </motion.div>
-      </main>
+      </article>
     </MotionConfig>
   );
 }

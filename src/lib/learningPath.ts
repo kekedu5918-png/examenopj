@@ -1,3 +1,4 @@
+import { recordLessonHabit } from '@/features/habit/record-habit';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -483,22 +484,26 @@ function computeNeedsReviewAt(score: number, from: Date): Date {
   return addDays(1);
 }
 
-type XpBand = { amount: 20; reason: 'perfect_score' } | { amount: 10; reason: 'lesson_complete' } | { amount: 5; reason: 'lesson_attempt' };
-
-function xpForScore(score: number): XpBand {
-  if (score >= 90) return { amount: 20, reason: 'perfect_score' };
-  if (score >= 70) return { amount: 10, reason: 'lesson_complete' };
-  return { amount: 5, reason: 'lesson_attempt' };
-}
-
 /**
  * Enregistre une tentative de leçon : progression, XP, streak (ordre A → B → C).
  * Aucune exception : erreurs → `{ success: false }`.
+ *
+ * XP et journal d'activité passent par le serveur admin (`recordLessonHabit` →
+ * `habit-server`/`xpForLesson`, idempotent une fois par leçon et par jour
+ * Paris) : le client utilisateur n'écrit plus dans `learning_path.xp_events`,
+ * en écriture service-role uniquement depuis la migration 20261219220000.
+ * Avant application de cette migration, l'étape B est tolérante : la leçon
+ * réussit avec `xpGained: 0` plutôt que d'échouer.
+ *
+ * `options.recordHabit: false` : ni journal ni XP leçon — réservé au pont
+ * quiz (`record-quiz-attempt`), où la même action est déjà journalisée et
+ * créditée en `quiz_session` par `recordQuizHabit` (pas de double crédit).
  */
 export async function completeLesson(
   userId: string,
   lessonId: string,
   score: number,
+  options?: { recordHabit?: boolean },
 ): Promise<CompleteLessonResult> {
   if (!isValidUuid(userId) || !isValidUuid(lessonId)) {
     return { success: false };
@@ -567,22 +572,21 @@ export async function completeLesson(
   }
 
   // ---------------------------------------------------------------------------
-  // ÉTAPE B — xp_events (pas d’XP si 2e+ tentative et régression de score)
+  // ÉTAPE B — journal `lesson_completed` + XP serveur idempotent
+  // (pas d’XP si 2e+ tentative et régression de score ; l’activité reste
+  // journalisée pour la série). Tolérant avant migration : xpGained = 0.
   // ---------------------------------------------------------------------------
   const regression = newAttempts > 1 && previousScore !== undefined && score < previousScore;
   let xpGained = 0;
 
-  if (!regression) {
-    const { amount, reason } = xpForScore(score);
-    xpGained = amount;
-    const { error: errXp } = await db.from('xp_events').insert({
-      user_id: userId,
-      amount,
-      reason,
+  if (options?.recordHabit !== false) {
+    const habit = await recordLessonHabit({
+      userId,
+      lessonId,
+      scorePercent: score,
+      awardXp: !regression,
     });
-    if (errXp) {
-      return { success: false };
-    }
+    xpGained = habit.xpGained;
   }
 
   // ---------------------------------------------------------------------------

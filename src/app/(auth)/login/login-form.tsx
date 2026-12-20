@@ -55,7 +55,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
       {errorText ? (
         <div
           role='alert'
-          className='space-y-2 rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'
+          className='space-y-2 rounded-md border border-[#c0392b]/40 bg-white px-3 py-2 text-sm text-[#c0392b]'
         >
           <p>
             {errorText}{' '}
@@ -71,11 +71,11 @@ export function LoginForm({ nextPath }: LoginFormProps) {
       <EmailField disabled={pending} autoFocus />
       <PasswordField disabled={pending} />
       <p className='text-right text-sm'>
-        <Link href='/mot-de-passe-oublie' className='text-ij-warning underline underline-offset-2'>
+        <Link href='/mot-de-passe-oublie' className='text-[#1b4d3e] font-semibold underline underline-offset-2'>
           Mot de passe oublié ?
         </Link>
       </p>
-      <Button type='submit' className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent' disabled={pending}>
+      <Button type='submit' className='min-h-11 w-full bg-[#1b4d3e] hover:bg-[#1b4d3e]' disabled={pending}>
         {pending ? 'Connexion…' : 'Se connecter'}
       </Button>
     </form>

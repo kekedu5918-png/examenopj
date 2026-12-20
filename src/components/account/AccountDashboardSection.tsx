@@ -10,14 +10,14 @@ type Props = PropsWithChildren<{
 
 /**
  * Shell visuel unifié pour l’espace compte / dashboard : tokens `--ds-*` + variantes dark
- * pour cohérence clair / sombre (évite `bg-ij-surface` figé).
+ * pour cohérence clair / sombre (évite `bg-[#ffffff]` figé).
  */
 export function AccountDashboardSection({ children, className, spacing = 'normal' }: Props) {
   return (
     <section
       className={cn(
         spacing === 'relaxed' ? 'space-y-6' : 'space-y-4',
-        'rounded-xl border border-ds-border bg-ds-bg-secondary p-6 text-ds-text-primary shadow-sm',
+        'rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 text-[#111113] shadow-sm',
         '  ',
         className,
       )}

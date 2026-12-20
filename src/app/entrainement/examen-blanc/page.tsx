@@ -28,16 +28,16 @@ export const dynamic = 'force-dynamic';
 function ExamenBlancHeader() {
   return (
     <>
-      <nav className='mb-6 text-sm text-ij-text-muted'>
-        <Link href='/entrainement' className='text-ij-accent hover:opacity-90'>
+      <nav className='mb-6 text-sm text-[#5f5f64]'>
+        <Link href='/entrainement' className='text-[#1b4d3e] hover:opacity-90'>
           Entraînement
         </Link>
         <span className='mx-2'>/</span>
-        <span className='text-ij-text'>Examen blanc</span>
+        <span className='text-[#111113]'>Examen blanc</span>
       </nav>
       <SectionTitle
         badge='PREMIUM'
-        badgeClassName='bg-ij-warning/15 text-ij-warning'
+        badgeClassName='bg-[#e8efe9] text-[#1b4d3e]'
         title='Examen blanc chronométré'
         subtitle='Sujets fictifs d’entraînement, au format des trois épreuves : minuteur, grille de correction sur 20, corrigé type et auto-évaluation. Ce ne sont ni des sujets officiels ni des annales.'
         size='display'
@@ -56,30 +56,30 @@ function ExamenBlancHeader() {
  */
 function ExamenBlancPremiumTeaser() {
   return (
-    <GlassCard padding='p-6' className='border-ij-warning/35'>
-      <p className='text-xs font-semibold uppercase tracking-widest text-ij-warning/90'>Premium</p>
-      <h2 className='mt-2 font-display text-xl font-bold text-ij-text'>Examen blanc — réservé au Premium</h2>
-      <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>
+    <GlassCard padding='p-6' className='border-[#e6e6e1]'>
+      <p className='text-xs font-semibold uppercase tracking-widest text-[#1b4d3e]'>Premium</p>
+      <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>Examen blanc — réservé au Premium</h2>
+      <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
         Les trois sujets chronométrés, leurs grilles et corrigés types sont débloqués avec l’offre Premium (abonnement
         ou Pass annuel). Les fondamentaux, les infractions et le mode Par cœur restent en accès libre.
       </p>
-      <ul className='mt-4 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-ij-text'>
+      <ul className='mt-4 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
         <li>Écrit droit pénal, 3 h, coefficient 2 : sujet fictif, minuteur, grille sur 20, corrigé type</li>
         <li>Écrit procédure, 4 h, coefficient 3 : sujet fictif, minuteur, grille sur 20, corrigé type</li>
         <li>Oral compte rendu au magistrat : préparation chronométrée, grille et corrigé type</li>
         <li>Auto-évaluation guidée après chaque épreuve</li>
       </ul>
-      <p className='mt-4 text-sm text-ij-text-muted'>{OFFRE_ESSAI_LABEL}.</p>
+      <p className='mt-4 text-sm text-[#5f5f64]'>{OFFRE_ESSAI_LABEL}.</p>
       <div className='mt-6 flex flex-wrap gap-3'>
         <Link
           href='/pricing'
-          className='inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-ij-warning to-ij-warning px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95'
+          className='inline-flex items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95'
         >
           Voir les offres et l&apos;essai gratuit
         </Link>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex items-center justify-center rounded-xl border border-ij-border px-5 py-3 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-2'
+          className='inline-flex items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
         >
           Ouvrir l’enquête Alpha gratuite
         </Link>

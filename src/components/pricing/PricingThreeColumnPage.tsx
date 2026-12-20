@@ -2,10 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight, Check, Lock, RotateCcw, ShieldCheck, X } from 'lucide-react';
 
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
-import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { formatFrDate } from '@/features/account/account-plan-status';
 import type { CreateCheckoutResult } from '@/features/pricing/actions/create-checkout-action';
@@ -31,7 +30,7 @@ export type PricingThreeColumnPageProps = {
 function RowOk({ children }: { children: React.ReactNode }) {
   return (
     <li className='flex gap-2 text-sm text-ij-text'>
-      <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-success' aria-hidden />
+      <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
       <span>{children}</span>
     </li>
   );
@@ -133,43 +132,39 @@ export function PricingThreeColumnPage({
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.pricing} pad='default' innerClassName='py-14 md:py-20'>
       <header className='relative mb-12 text-center'>
-        <SectionTitle
-          badge='TARIFS'
-          badgeClassName='text-ij-accent'
-          title='Choisissez votre accès'
-          titleAs='h1'
-          titleGradient
-          size='display'
-          subtitle='Gratuit pour démarrer. Premium pour tout débloquer jusqu&apos;au jour J.'
-          className='mx-auto max-w-2xl items-center text-center'
-        />
+        <p className='h-eyebrow'>Tarifs</p>
+        <h1 className='mt-2 text-4xl font-bold tracking-tight text-ij-text sm:text-5xl'>Choisissez votre accès</h1>
+        <p className='mx-auto mt-3 max-w-xl leading-relaxed text-ij-text-muted'>
+          Gratuit pour démarrer, sans carte bancaire. Premium pour tout débloquer jusqu’au jour J —
+          4,99 €/mois sans engagement, ou 30 € le pass annuel.
+        </p>
         <div className='mx-auto mt-8 max-w-xl'>
           <ExamSessionNotice />
         </div>
       </header>
 
       {error ? (
-        <p className='mb-8 rounded-lg border border-ij-danger/40 bg-ij-danger/10 px-4 py-3 text-sm text-ij-danger' role='alert'>
+        <p className='mb-8 rounded-xl border border-ij-danger/40 bg-ij-surface px-4 py-3 text-sm text-ij-danger' role='alert'>
           {error}
         </p>
       ) : null}
 
       {checkoutCancelled && !error ? (
-        <p className='mb-8 rounded-lg border border-ij-warning/40 bg-ij-warning/10 px-4 py-3 text-sm text-ij-warning' role='status'>
+        <p className='mb-8 rounded-xl border border-ij-warning/50 bg-ij-surface px-4 py-3 text-sm text-ij-warning' role='status'>
           Paiement annulé : aucun montant n’a été débité. Votre offre reste sélectionnée ci-dessous si vous
           souhaitez réessayer.
         </p>
       ) : null}
 
       {passActiveUntil ? (
-        <p className='mb-8 rounded-lg border border-ij-success/40 bg-ij-success/10 px-4 py-3 text-sm text-ij-success' role='status'>
+        <p className='mb-8 rounded-xl border border-ij-accent/40 bg-ij-accent-soft px-4 py-3 text-sm text-ij-success' role='status'>
           Votre Pass annuel est actif jusqu’au {formatFrDate(passActiveUntil)} : tout le contenu Premium est
           débloqué, aucun nouvel achat de Pass n’est nécessaire.
         </p>
       ) : null}
 
       <div
-        className='mx-auto mb-10 flex flex-wrap items-center justify-center gap-1 rounded-xl border border-ij-border bg-ij-surface p-1.5 shadow-inner shadow-ij-text/20 sm:inline-flex'
+        className='mx-auto mb-10 flex flex-wrap items-center justify-center gap-1 rounded-full border border-ij-border bg-ij-surface p-1.5 shadow-ij-soft sm:inline-flex'
         role='group'
         aria-labelledby={`${groupId}-label`}
       >
@@ -180,9 +175,9 @@ export function PricingThreeColumnPage({
           type='button'
           onClick={() => setBilling('monthly')}
           className={cn(
-            'rounded-2xl px-5 py-2.5 text-sm font-semibold transition',
+            'min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
             billing === 'monthly'
-              ? 'bg-ij-accent text-ij-bg shadow-lg shadow-ij-accent/30'
+              ? 'bg-ij-accent text-white'
               : 'text-ij-text-muted hover:text-ij-text',
           )}
         >
@@ -192,9 +187,9 @@ export function PricingThreeColumnPage({
           type='button'
           onClick={() => setBilling('session')}
           className={cn(
-            'rounded-2xl px-5 py-2.5 text-sm font-semibold transition',
+            'min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
             billing === 'session'
-              ? 'bg-gradient-to-r from-ij-warning to-ij-warning text-ij-bg shadow-ij-soft'
+              ? 'bg-ij-accent text-white'
               : 'text-ij-text-muted hover:text-ij-text',
           )}
         >
@@ -203,9 +198,9 @@ export function PricingThreeColumnPage({
       </div>
 
       <div className='relative grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-10'>
-        <section className='flex flex-col rounded-xl border border-ij-border bg-gradient-to-b from-ij-surface to-ij-surface p-6 shadow-ij-card ring-1 ring-ij-border md:p-8'>
+        <section className='h-card flex flex-col p-6 md:p-8'>
           <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Plan gratuit</p>
-          <p className='mt-2 font-display text-3xl font-bold text-ij-text'>
+          <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text'>
             GRATUIT · <span className='text-ij-text'>0 €</span>
           </p>
           <p className='mt-1 text-sm text-ij-text-muted'>Pour découvrir</p>
@@ -223,7 +218,7 @@ export function PricingThreeColumnPage({
           </ul>
           <Link
             href='/inscription'
-            className='mt-8 flex w-full items-center justify-center rounded-2xl border border-ij-border bg-ij-surface py-3.5 text-sm font-semibold text-ij-text transition hover:border-ij-border-strong hover:bg-ij-surface-2'
+            className='mt-8 flex min-h-12 w-full items-center justify-center rounded-xl border border-ij-border bg-ij-surface py-3.5 text-sm font-semibold text-ij-text transition-colors hover:border-ij-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Créer mon compte gratuit
           </Link>
@@ -231,27 +226,25 @@ export function PricingThreeColumnPage({
 
         <section
           className={cn(
-            'relative flex flex-col overflow-hidden rounded-xl border-2 border-ij-accent/55 bg-gradient-to-b from-ij-accent-soft via-ij-surface to-transparent p-6 shadow-ij-card ring-1 ring-ij-accent/25 md:p-8',
-            'lg:scale-[1.02] lg:z-10',
+'relative flex flex-col rounded-2xl border-2 border-ij-accent bg-ij-surface p-6 shadow-ij-card md:p-8',
           )}
         >
-          <div className='pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ij-surface to-transparent' aria-hidden />
           <div className='mb-3 flex flex-wrap gap-2'>
-            <span className='rounded-full bg-ij-accent/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-text'>
+            <span className='rounded-full bg-ij-accent px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white'>
               Recommandé
             </span>
-            <span className='rounded-full bg-ij-warning/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+            <span className='rounded-full bg-ij-accent-soft px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
               Paiement unique, sans renouvellement
             </span>
           </div>
           <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Plan Premium</p>
           {billing === 'monthly' ? (
-            <p className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>
+            <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text md:text-4xl'>
               PREMIUM · {monthlyLabel}
               <span className='text-lg font-medium text-ij-text-muted'> / mois</span>
             </p>
           ) : (
-            <p className='mt-2 font-display text-3xl font-bold text-ij-text md:text-4xl'>
+            <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text md:text-4xl'>
               PREMIUM · {examLabel}{' '}
               <span className='text-base font-normal text-ij-text-muted'>pass annuel, 12 mois d’accès</span>
             </p>
@@ -271,7 +264,7 @@ export function PricingThreeColumnPage({
           {!purchaseVerdict.allowed ? (
             <Link
               href='/account'
-              className='mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-ij-success/50 bg-ij-success/10 py-3.5 text-sm font-bold text-ij-success transition hover:bg-ij-success/15'
+              className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-ij-accent/50 bg-ij-accent-soft py-3.5 text-sm font-bold text-ij-accent transition-colors hover:border-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               {purchaseVerdict.reason === 'pass_actif' && passActiveUntil
                 ? `Pass annuel actif jusqu’au ${formatFrDate(passActiveUntil)}`
@@ -283,8 +276,7 @@ export function PricingThreeColumnPage({
               disabled={pending}
               onClick={() => checkout(selectedOffer)}
               className={cn(
-                'mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-ij-text shadow-lg shadow-ij-accent/35 transition',
-                'bg-gradient-to-r from-ij-accent to-ij-accent hover:from-ij-accent hover:to-ij-accent disabled:cursor-not-allowed disabled:opacity-60',
+'mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 disabled:cursor-not-allowed disabled:opacity-60',
               )}
             >
               {pending
@@ -305,12 +297,31 @@ export function PricingThreeColumnPage({
         </section>
       </div>
 
-      <div className='relative mx-auto mt-14 max-w-3xl rounded-xl border border-ij-border bg-gradient-to-b from-ij-surface to-transparent px-6 py-6 text-center text-sm text-ij-text-muted shadow-ij-soft ring-1 ring-ij-border'>
-        <p className='font-medium text-ij-text'>Satisfait ou remboursé 14 jours · Sans engagement sur le mensuel</p>
-        <p className='mt-2 text-xs'>
-          Site indépendant · Non affilié à l’administration
+      <section className='h-card mx-auto mt-10 max-w-3xl px-6 py-6' aria-label='Confiance et paiement'>
+        <ul className='grid gap-4 text-sm leading-relaxed text-ij-text-muted sm:grid-cols-3'>
+          <li className='flex gap-2.5'>
+            <Lock className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
+            <span><strong className='text-ij-text'>Paiement par carte via Stripe</strong> (PCI DSS). Aucune coordonnée bancaire ne transite par ce site.</span>
+          </li>
+          <li className='flex gap-2.5'>
+            <ShieldCheck className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
+            <span><strong className='text-ij-text'>Essai 7 jours sans carte</strong>, puis gratuit. Mensuel sans engagement, résiliable à tout moment.</span>
+          </li>
+          <li className='flex gap-2.5'>
+            <RotateCcw className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
+            <span><strong className='text-ij-text'>Satisfait ou remboursé 14 jours</strong>, sans justification, sur le mensuel comme sur le pass.</span>
+          </li>
+        </ul>
+        <p className='mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ij-border pt-4 text-[13px] text-ij-text-muted'>
+          <span>Site indépendant, non affilié à l’administration.</span>
+          <Link href='/cgv' className='inline-flex min-h-11 items-center font-medium text-ij-accent underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
+            Conditions générales de vente
+          </Link>
+          <Link href='/mentions-legales' className='inline-flex min-h-11 items-center font-medium text-ij-accent underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
+            Mentions légales
+          </Link>
         </p>
-      </div>
+      </section>
 
       <PricingFaq />
     </InteriorPageShell>
@@ -353,7 +364,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
 function PricingFaq() {
   return (
     <section className='mx-auto mt-16 max-w-3xl' aria-labelledby='pricing-faq-title'>
-      <h2 id='pricing-faq-title' className='text-center font-display text-2xl font-bold text-ij-text md:text-3xl'>
+      <h2 id='pricing-faq-title' className='text-center text-2xl font-bold text-ij-text md:text-3xl'>
         Questions fréquentes
       </h2>
       <p className='mt-2 text-center text-sm text-ij-text-muted'>
@@ -363,7 +374,7 @@ function PricingFaq() {
         {FAQ_ITEMS.map((item, idx) => (
           <details
             key={idx}
-            className='group rounded-2xl border border-ij-border bg-ij-surface p-5 shadow-sm shadow-ij-text/20 transition open:border-ij-accent/40 open:bg-ij-surface'
+            className='h-card group p-5 transition-colors open:border-ij-accent/50'
           >
             <summary className='flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-ij-text outline-none transition-colors hover:text-ij-accent focus-visible:text-ij-accent'>
               <span>{item.q}</span>

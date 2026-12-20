@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
+import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { useToast } from '@/components/ui/use-toast';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { fasciculesList } from '@/data/fascicules-list';
@@ -39,6 +40,14 @@ import {
 import { SessionComplete } from './SessionComplete';
 
 type Phase = 'setup' | 'quiz' | 'result';
+
+const MISTAKE_QUEUE_KEY = 'examenopj:quiz-mistake-queue';
+function readMistakeQueue(): string[] {
+  try { const v = JSON.parse(localStorage.getItem(MISTAKE_QUEUE_KEY) ?? '[]'); return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []; } catch { return []; }
+}
+function writeMistakeQueue(ids: string[]) {
+  try { localStorage.setItem(MISTAKE_QUEUE_KEY, JSON.stringify([...new Set(ids)].slice(0, 60))); } catch { /* ignore */ }
+}
 
 type LaunchConfig = {
   mode: QuizMode;
@@ -89,6 +98,10 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
   const [lastQuizPersonalBest, setLastQuizPersonalBest] = useState(false);
   const [quotaTick, setQuotaTick] = useState(0);
   const [streakDays, setStreakDays] = useState(0);
+  const [mistakeQueueCount, setMistakeQueueCount] = useState(0);
+  const [deltaVsPrevious, setDeltaVsPrevious] = useState<number | null>(null);
+  const [mistakesQueued, setMistakesQueued] = useState(0);
+  useEffect(() => { if (phase === 'setup') setMistakeQueueCount(readMistakeQueue().length); }, [phase]);
 
   useEffect(() => {
     if (phase === 'setup') setQuotaTick((t) => t + 1);
@@ -226,6 +239,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     if (pool.length === 0) return;
     setLaunchConfig(cfg);
     setSessionQuestions(pool);
+    scrollTopInstant();
     setPhase('quiz');
   }
 
@@ -243,7 +257,22 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       : storageKey;
     const prevBest = readBestQuizPercent(key);
     const roundedPct = Math.round(pct * 10) / 10;
-    const isPB = prevBest == null || roundedPct > prevBest;
+    // Pas de « record » à 20 % : record seulement si score solide et précédent battu.
+    const isPB = prevBest != null && roundedPct > prevBest && roundedPct >= 50;
+    try {
+      const lastKey = `examenopj:quiz-last-percent:${key}`;
+      const prevLastRaw = localStorage.getItem(lastKey);
+      const prevLast = prevLastRaw == null ? null : Number(prevLastRaw);
+      setDeltaVsPrevious(prevLast != null && Number.isFinite(prevLast) ? Math.round(roundedPct - prevLast) : null);
+      localStorage.setItem(lastKey, String(roundedPct));
+    } catch { setDeltaVsPrevious(null); }
+    const wrongIds = result.mistakeIds ?? [];
+    const rightIds = sessionQuestions.filter((q) => !wrongIds.includes(q.id)).map((q) => q.id);
+    const queue = readMistakeQueue().filter((id) => !rightIds.includes(id));
+    const added = wrongIds.filter((id) => !queue.includes(id));
+    writeMistakeQueue([...queue, ...wrongIds]);
+    setMistakesQueued(added.length);
+    setMistakeQueueCount(readMistakeQueue().length);
     recordQuizBestPercent(key, pct);
     setLastQuizPersonalBest(isPB);
     setSessionResult(result);
@@ -291,7 +320,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       const def = getBadgeDefinition(badgeId);
       if (!def) return;
       toast({
-        title: `${def.icon} Nouveau badge : ${def.label}`,
+        title: `Nouveau badge : ${def.label}`,
         description: def.description,
       });
     });
@@ -300,7 +329,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       const streakMilestone = [3, 7, 14, 30, 60, 100].includes(gamification.streak);
       if (streakMilestone) {
         toast({
-          title: `🔥 Série de ${gamification.streak} jours`,
+          title: `Série de ${gamification.streak} jours`,
           description: 'Continuez sur cette lancée — la régularité est votre meilleure alliée.',
         });
       }
@@ -308,7 +337,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
 
     if (isPB && prevBest != null && earnedNow.length === 0) {
       toast({
-        title: '✨ Nouveau record personnel',
+        title: 'Nouveau record personnel',
         description: `${roundedPct} % sur cette session — votre meilleur score sur ce mode.`,
       });
     }
@@ -330,6 +359,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
   }
 
   function handleChangerMode() {
+    scrollTopInstant();
     setPhase('setup');
     setSessionQuestions([]);
     setLaunchConfig(null);
@@ -339,16 +369,15 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
 
   if (phase === 'quiz') {
     return (
-      <InteriorPageShell fullBleed maxWidth='full' glow={SHELL_GLOW.quiz} pad='none' innerClassName='pt-8'>
-        <div className='mx-auto mb-4 max-w-2xl px-4 text-center'>
-          <button
-            type='button'
-            onClick={handleChangerMode}
-            className='text-sm text-ij-accent/80 underline-offset-2 hover:text-ij-accent hover:underline'
-          >
-            ← Quitter le quiz
-          </button>
-        </div>
+      <InteriorPageShell fullBleed bleedBgClassName='bg-[#f7f7f5]' maxWidth='full' glow={SHELL_GLOW.quiz} pad='none' innerClassName='pt-0'>
+        <SessionFocus />
+        {(launchConfig?.answerMode ?? answerMode) === 'hardcore' ? (
+          <div className='mx-auto max-w-2xl px-4 pt-4'>
+            <button type='button' onClick={handleChangerMode} className='inline-flex min-h-11 items-center text-sm font-semibold text-[#1b4d3e]'>
+              ← Quitter la session
+            </button>
+          </div>
+        ) : null}
         {(launchConfig?.answerMode ?? answerMode) === 'hardcore' ? (
           <QuizInterfaceHardcore questions={sessionQuestions} onComplete={handleHardcoreComplete} />
         ) : (
@@ -368,7 +397,8 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       return null;
     }
     return (
-      <InteriorPageShell fullBleed maxWidth='6xl' glow={SHELL_GLOW.quiz} pad='default'>
+      <InteriorPageShell fullBleed bleedBgClassName='bg-[#f7f7f5]' maxWidth='6xl' glow={SHELL_GLOW.quiz} pad='tight'>
+        <SessionFocus />
         <SessionComplete
           score={sessionResult.score}
           totalQuestions={sessionResult.totalQuestions}
@@ -377,10 +407,15 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
           streakAfter={streakDays}
           isPersonalBest={lastQuizPersonalBest}
           mistakeTopics={sessionResult.mistakeTopics}
+          deltaVsPrevious={deltaVsPrevious}
+          mistakesQueued={mistakesQueued}
           onContinue={handleChangerMode}
           onReviewMistakes={() => {
-            const topics = sessionResult.mistakeTopics;
-            const reviewQuestions = sessionQuestions.filter((q) => topics.includes(q.domaine));
+            const ids = sessionResult.mistakeIds ?? [];
+            const reviewQuestions = ids.length > 0
+              ? sessionQuestions.filter((q) => ids.includes(q.id))
+              : sessionQuestions.filter((q) => sessionResult.mistakeTopics.includes(q.domaine));
+            scrollTopInstant();
             if (reviewQuestions.length === 0) return;
             setSessionQuestions(reviewQuestions);
             setSessionResult(null);
@@ -414,6 +449,16 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
         poolPreviewLength={poolPreview.length}
         onLaunch={handleLaunch}
         quotaBlocked={maxDailyQuiz != null && quizUsedToday >= maxDailyQuiz}
+        mistakeQueueCount={mistakeQueueCount}
+        onReviewQueue={() => {
+          const ids = new Set(readMistakeQueue());
+          const pool = fisherYates(quizQuestions.filter((q) => ids.has(q.id))).slice(0, 20).map(shuffleQuizQuestionOptions);
+          if (pool.length === 0) return;
+          setLaunchConfig({ mode: 'global', limit: 20, answerMode: 'mcq' });
+          setSessionQuestions(pool);
+          scrollTopInstant();
+          setPhase('quiz');
+        }}
       />
     );
   }

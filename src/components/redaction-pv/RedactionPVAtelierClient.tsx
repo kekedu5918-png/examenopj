@@ -39,9 +39,9 @@ const DIFF_LABEL: Record<SujetRedactionPV['difficulte'], string> = {
 };
 
 const DIFF_BADGE: Record<SujetRedactionPV['difficulte'], string> = {
-  debutant: 'border-ij-success/40 bg-ij-success/15 text-ij-success',
-  intermediaire: 'border-ij-warning/40 bg-ij-warning/15 text-ij-warning',
-  avance: 'border-ij-danger/40 bg-ij-danger/15 text-ij-danger',
+  debutant: 'border-[#1a7f4b]/40 bg-white text-[#1a7f4b]',
+  intermediaire: 'border-[#9a6b12]/40 bg-white text-[#9a6b12]',
+  avance: 'border-[#c0392b]/40 bg-white text-[#c0392b]',
 };
 
 function formatElapsed(totalSec: number): string {
@@ -93,7 +93,7 @@ function NoteCircle({ note }: { note: number }) {
   const c = 2 * Math.PI * r;
   const pct = Math.min(20, Math.max(0, note)) / 20;
   const dash = c * pct;
-  const color = note >= 15 ? '#15803D' : note >= 10 ? '#B45309' : '#991B1B';
+  const color = note >= 15 ? '#1a7f4b' : note >= 10 ? '#9a6b12' : '#c0392b';
   return (
     <div className='relative mx-auto h-36 w-36'>
       <svg className='-rotate-90 transform' viewBox='0 0 120 120' aria-hidden>
@@ -111,8 +111,8 @@ function NoteCircle({ note }: { note: number }) {
         />
       </svg>
       <div className='absolute inset-0 flex flex-col items-center justify-center'>
-        <span className='font-display text-4xl font-bold tabular-nums text-ij-text'>{note}</span>
-        <span className='text-xs text-ij-text-muted'>/ 20</span>
+        <span className='font-display text-4xl font-bold tabular-nums text-[#111113]'>{note}</span>
+        <span className='text-xs text-[#5f5f64]'>/ 20</span>
       </div>
     </div>
   );
@@ -165,11 +165,11 @@ export function RedactionPVAtelierClient({ initialSujetId, initialModeleSlug }: 
 
   if (loadError) {
     return (
-      <div className='rounded-2xl border border-ij-border bg-ij-surface p-8 text-center'>
-        <p className='text-sm font-medium text-ij-text'>{loadError}</p>
+      <div className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-8 text-center'>
+        <p className='text-sm font-medium text-[#111113]'>{loadError}</p>
         <Link
           href='/pricing'
-          className='mt-6 inline-flex rounded-lg bg-gradient-to-r from-ij-accent to-ij-primary px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
+          className='mt-6 inline-flex rounded-lg bg-[#1b4d3e] px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
         >
           Passer Premium
         </Link>
@@ -180,7 +180,7 @@ export function RedactionPVAtelierClient({ initialSujetId, initialModeleSlug }: 
   if (!data || data.sujets.length === 0) {
     return (
       <div
-        className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface'
+        className='min-h-[60vh] animate-pulse rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee]'
         aria-label='Chargement de l’atelier rédaction PV'
       />
     );
@@ -421,13 +421,13 @@ function RedactionPVAtelierInner({
 
   const renderSidebarBody = () => (
     <>
-      <div className='flex gap-1 rounded-lg bg-ij-surface p-1'>
+      <div className='flex gap-1 rounded-lg bg-[#ffffff] p-1'>
           <button
             type='button'
             onClick={() => setSidebarTab('sujets')}
             className={cn(
               'flex-1 rounded-md px-2 py-1.5 text-xs font-semibold',
-              sidebarTab === 'sujets' ? 'bg-ij-accent/25 text-ij-text' : 'text-ij-text-muted hover:text-ij-text',
+              sidebarTab === 'sujets' ? 'bg-[#e8efe9] text-[#111113]' : 'text-[#5f5f64] hover:text-[#111113]',
             )}
           >
             Sujets
@@ -438,8 +438,8 @@ function RedactionPVAtelierInner({
             className={cn(
               'flex-1 rounded-md px-2 py-1.5 text-xs font-semibold',
               sidebarTab === 'historique'
-                ? 'bg-ij-accent/25 text-ij-text'
-                : 'text-ij-text-muted hover:text-ij-text',
+                ? 'bg-[#e8efe9] text-[#111113]'
+                : 'text-[#5f5f64] hover:text-[#111113]',
             )}
           >
             Mes corrections
@@ -449,13 +449,13 @@ function RedactionPVAtelierInner({
         {sidebarTab === 'sujets' ? (
           <>
             <div className='grid gap-2'>
-              <label className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>
+              <label className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>
                 Difficulté
               </label>
               <select
                 value={filterDiff}
                 onChange={(e) => setFilterDiff(e.target.value as typeof filterDiff)}
-                className='rounded-lg border border-ij-border bg-ij-surface px-2 py-1.5 text-xs text-ij-text'
+                className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-2 py-1.5 text-xs text-[#111113]'
               >
                 <option value='all'>Toutes</option>
                 <option value='debutant'>{DIFF_LABEL.debutant}</option>
@@ -464,13 +464,13 @@ function RedactionPVAtelierInner({
               </select>
             </div>
             <div className='grid gap-2'>
-              <label className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>
+              <label className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>
                 Type de PV
               </label>
               <select
                 value={filterCat}
                 onChange={(e) => setFilterCat(e.target.value as PVCategorie | 'all')}
-                className='rounded-lg border border-ij-border bg-ij-surface px-2 py-1.5 text-xs text-ij-text'
+                className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-2 py-1.5 text-xs text-[#111113]'
               >
                 <option value='all'>Tous</option>
                 {categories.map((c) => (
@@ -492,26 +492,26 @@ function RedactionPVAtelierInner({
                   className={cn(
                     'w-full rounded-xl border p-3 text-left transition-colors',
                     s.id === sujet.id
-                      ? 'border-ij-accent bg-ij-accent/10 ring-1 ring-ij-accent/25'
-                      : 'border-ij-border bg-ij-surface hover:border-ij-border-strong',
+                      ? 'border-[#1b4d3e] bg-[#e8efe9] ring-1 ring-[#1b4d3e]/25'
+                      : 'border-[#e6e6e1] bg-[#ffffff] hover:border-[#c9c9c2]',
                   )}
                 >
-                  <p className='text-[11px] font-semibold leading-snug text-ij-text'>{s.titre}</p>
-                  <p className='mt-1 text-[10px] text-ij-text-muted'>
+                  <p className='text-[11px] font-semibold leading-snug text-[#111113]'>{s.titre}</p>
+                  <p className='mt-1 text-[10px] text-[#5f5f64]'>
                     {PV_CATEGORIE_META[s.categorie].shortLabel} · {DIFF_LABEL[s.difficulte]} · {s.dureeConseillee}{' '}
                     min
                   </p>
                 </button>
               ))}
               {filteredSujets.length === 0 ? (
-                <p className='text-xs text-ij-text-muted'>Aucun sujet pour ces filtres.</p>
+                <p className='text-xs text-[#5f5f64]'>Aucun sujet pour ces filtres.</p>
               ) : null}
             </div>
           </>
         ) : (
           <div className='max-h-[min(60vh,600px)] space-y-2 overflow-y-auto pr-1'>
             {history.length === 0 ? (
-              <p className='text-xs text-ij-text-muted'>Aucune correction enregistrée pour l’instant.</p>
+              <p className='text-xs text-[#5f5f64]'>Aucune correction enregistrée pour l’instant.</p>
             ) : (
               [...history].reverse().map((h, i) => {
                 const titre = sujets.find((s) => s.id === h.sujetId)?.titre ?? h.sujetId;
@@ -521,10 +521,10 @@ function RedactionPVAtelierInner({
                     key={`${h.date}-${i}`}
                     type='button'
                     onClick={() => restoreFromHistory(h)}
-                    className='w-full rounded-xl border border-ij-border bg-ij-surface p-3 text-left hover:border-ij-border-strong'
+                    className='w-full rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-3 text-left hover:border-[#c9c9c2]'
                   >
-                    <p className='text-xs font-medium text-ij-text'>{titre}</p>
-                    <p className='mt-1 text-[10px] text-ij-text-muted'>
+                    <p className='text-xs font-medium text-[#111113]'>{titre}</p>
+                    <p className='mt-1 text-[10px] text-[#5f5f64]'>
                       {d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} — {h.note}/20
                     </p>
                   </button>
@@ -542,17 +542,17 @@ function RedactionPVAtelierInner({
         className={cn(
           'grid gap-6',
           espaceEtendu
-            ? 'fixed inset-0 z-[220] grid max-h-[100dvh] grid-rows-[auto_minmax(0,1fr)] bg-ij-surface'
+            ? 'fixed inset-0 z-[220] grid max-h-[100dvh] grid-rows-[auto_minmax(0,1fr)] bg-[#ffffff]'
             : 'lg:grid-cols-[minmax(0,280px)_1fr] xl:grid-cols-[minmax(0,300px)_minmax(0,1fr)]',
         )}
       >
         {espaceEtendu ? (
-          <div className='flex h-12 shrink-0 items-center gap-2 border-b border-ij-border bg-ij-surface px-3 md:h-14 md:px-4'>
+          <div className='flex h-12 shrink-0 items-center gap-2 border-b border-[#e6e6e1] bg-[#ffffff] px-3 md:h-14 md:px-4'>
             <Button
               type='button'
               variant='outline'
               size='sm'
-              className='shrink-0 gap-1.5 border-ij-border'
+              className='shrink-0 gap-1.5 border-[#e6e6e1]'
               onClick={() => setEspaceEtendu(false)}
             >
               <Minimize2 className='h-3.5 w-3.5' aria-hidden />
@@ -582,13 +582,13 @@ function RedactionPVAtelierInner({
               Aide
             </Button>
             <span
-              className='min-w-0 flex-1 truncate font-display text-xs font-semibold text-ij-text sm:text-sm'
+              className='min-w-0 flex-1 truncate font-display text-xs font-semibold text-[#111113] sm:text-sm'
               title={sujet.titre}
             >
               {sujet.titre}
             </span>
             {chronoOn ? (
-              <span className='shrink-0 font-mono-label text-xs tabular-nums text-ij-accent'>
+              <span className='shrink-0 font-mono-label text-xs tabular-nums text-[#1b4d3e]'>
                 {formatElapsed(chronoSec)}
               </span>
             ) : null}
@@ -596,7 +596,7 @@ function RedactionPVAtelierInner({
         ) : null}
         <aside
           className={cn(
-            'space-y-4 rounded-2xl border border-ij-border bg-ij-surface p-4 lg:sticky lg:top-24 lg:self-start',
+            'space-y-4 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-4 lg:sticky lg:top-24 lg:self-start',
             espaceEtendu && 'hidden',
           )}
         >
@@ -609,9 +609,9 @@ function RedactionPVAtelierInner({
             espaceEtendu && 'min-h-0 overflow-y-auto px-3 py-4 md:px-5',
           )}
         >
-        <header className='flex flex-col gap-3 border-b border-ij-border pb-4 sm:flex-row sm:items-center sm:justify-between'>
+        <header className='flex flex-col gap-3 border-b border-[#e6e6e1] pb-4 sm:flex-row sm:items-center sm:justify-between'>
           <div>
-            <h2 className='font-display text-lg font-bold text-ij-text md:text-xl'>{sujet.titre}</h2>
+            <h2 className='[font-family:Georgia,serif] text-lg font-bold text-[#111113] md:text-xl'>{sujet.titre}</h2>
             <div className='mt-2 flex flex-wrap items-center gap-2'>
               <span
                 className={cn(
@@ -621,7 +621,7 @@ function RedactionPVAtelierInner({
               >
                 {DIFF_LABEL[sujet.difficulte]}
               </span>
-              <span className='text-xs text-ij-text-muted'>
+              <span className='text-xs text-[#5f5f64]'>
                 {PV_CATEGORIE_META[sujet.categorie].label} · {sujet.dureeConseillee} min conseillées
               </span>
             </div>
@@ -632,7 +632,7 @@ function RedactionPVAtelierInner({
                 Commencer
               </Button>
             ) : (
-              <div className='rounded-lg border border-ij-border bg-ij-surface px-3 py-1.5 font-mono-label text-sm tabular-nums text-ij-accent'>
+              <div className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 font-mono-label text-sm tabular-nums text-[#1b4d3e]'>
                 {formatElapsed(chronoSec)}
               </div>
             )}
@@ -642,7 +642,7 @@ function RedactionPVAtelierInner({
                   type='button'
                   variant='outline'
                   size='sm'
-                  className='gap-1.5 border-ij-border lg:hidden'
+                  className='gap-1.5 border-[#e6e6e1] lg:hidden'
                   onClick={() => setSujetsSheetOpen(true)}
                 >
                   <ListOrdered className='h-3.5 w-3.5' aria-hidden />
@@ -652,7 +652,7 @@ function RedactionPVAtelierInner({
                   type='button'
                   variant='outline'
                   size='sm'
-                  className='gap-1.5 border-ij-border'
+                  className='gap-1.5 border-[#e6e6e1]'
                   onClick={() => setEspaceEtendu(true)}
                 >
                   <Maximize2 className='h-3.5 w-3.5' aria-hidden />
@@ -674,13 +674,13 @@ function RedactionPVAtelierInner({
               </>
             ) : null}
             {result ? (
-              <div className='flex rounded-lg border border-ij-border p-0.5'>
+              <div className='flex rounded-lg border border-[#e6e6e1] p-0.5'>
                 <button
                   type='button'
                   onClick={() => setViewMode('edit')}
                   className={cn(
                     'rounded-md px-3 py-1 text-xs font-semibold',
-                    viewMode === 'edit' ? 'bg-ij-accent/30 text-ij-text' : 'text-ij-text-muted',
+                    viewMode === 'edit' ? 'bg-[#e8efe9] text-[#111113]' : 'text-[#5f5f64]',
                   )}
                 >
                   Ma rédaction
@@ -690,7 +690,7 @@ function RedactionPVAtelierInner({
                   onClick={() => setViewMode('result')}
                   className={cn(
                     'rounded-md px-3 py-1 text-xs font-semibold',
-                    viewMode === 'result' ? 'bg-ij-accent/30 text-ij-text' : 'text-ij-text-muted',
+                    viewMode === 'result' ? 'bg-[#e8efe9] text-[#111113]' : 'text-[#5f5f64]',
                   )}
                 >
                   Correction
@@ -702,14 +702,14 @@ function RedactionPVAtelierInner({
 
         <div
           className={cn(
-            'rounded-xl border border-ij-border bg-ij-surface p-4',
+            'rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4',
             viewMode === 'result' && result && !loading ? 'hidden' : '',
           )}
         >
-          <p className='flex items-center gap-2 text-sm font-semibold text-ij-text'>
-            <span aria-hidden>📋</span> Mise en situation
+          <p className='flex items-center gap-2 text-sm font-semibold text-[#111113]'>
+            Mise en situation
           </p>
-          <p className='mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ij-text'>{sujet.miseEnSituation}</p>
+          <p className='mt-3 whitespace-pre-wrap text-sm leading-relaxed text-[#111113]'>{sujet.miseEnSituation}</p>
           {modeleRef ? (
             <Button type='button' variant='outline' size='sm' className='mt-4' onClick={() => setSheetOpen(true)}>
               Voir le modèle de référence
@@ -733,24 +733,24 @@ function RedactionPVAtelierInner({
                 placeholder={
                   'Rédigez votre procès-verbal ici...\nCommencez par la formule d\'ouverture officielle.'
                 }
-                className='box-border min-h-[600px] w-full resize-y rounded-xl border border-ij-border bg-ij-surface p-4 pb-10 text-sm leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-ij-accent/50 focus:outline-none focus:ring-1 focus:ring-ij-accent/30'
+                className='box-border min-h-[600px] w-full resize-y rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 pb-10 text-sm leading-relaxed text-[#111113] placeholder:text-[#6b6b70] focus:border-[#1b4d3e]/50 focus:outline-none focus:ring-1 focus:ring-[#1b4d3e]/30'
                 style={{
                   fontFamily: 'var(--font-jetbrains-mono), ui-monospace, monospace',
                 }}
               />
-              <span className='pointer-events-none absolute bottom-3 right-4 text-[11px] text-ij-text/45'>
+              <span className='pointer-events-none absolute bottom-3 right-4 text-[11px] text-[#111113]/45'>
                 {mots} {mots <= 1 ? 'mot' : 'mots'}
               </span>
             </div>
 
             {modeleRef ? (
               <aside className='flex min-w-0 flex-col gap-3 lg:sticky lg:top-24 lg:self-start'>
-                <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ij-border bg-ij-surface/80 px-3 py-2'>
+                <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e6e6e1] bg-[#ffffff]/80 px-3 py-2'>
                   <div>
-                    <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-muted'>
+                    <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>
                       Aide-mémoire (masquée)
                     </p>
-                    <p className='text-xs text-ij-text-muted'>
+                    <p className='text-xs text-[#5f5f64]'>
                       Démasquez seulement si besoin, puis masquez pour reprendre la rédaction.
                     </p>
                   </div>
@@ -758,7 +758,7 @@ function RedactionPVAtelierInner({
                     type='button'
                     variant='secondary'
                     size='sm'
-                    className='shrink-0 gap-1.5 border-ij-border'
+                    className='shrink-0 gap-1.5 border-[#e6e6e1]'
                     onClick={() => setModeleDemasque((v) => !v)}
                   >
                     {modeleDemasque ? (
@@ -775,7 +775,7 @@ function RedactionPVAtelierInner({
                   </Button>
                 </div>
 
-                <div className='relative overflow-hidden rounded-xl border border-ij-border bg-ij-surface shadow-lg'>
+                <div className='relative overflow-hidden rounded-xl border border-[#e6e6e1] bg-[#ffffff] shadow-lg'>
                   <div
                     className={cn(
                       'max-h-[min(70vh,640px)] overflow-y-auto overscroll-contain px-2 py-3 sm:px-3',
@@ -794,12 +794,12 @@ function RedactionPVAtelierInner({
 
                   {!modeleDemasque ? (
                     <div
-                      className='absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ij-bg/80 px-4 backdrop-blur-[6px]'
+                      className='absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#f7f7f5]/80 px-4 backdrop-blur-[6px]'
                       aria-hidden={false}
                     >
-                      <p className='max-w-[240px] text-center text-xs leading-relaxed text-ij-text'>
+                      <p className='max-w-[240px] text-center text-xs leading-relaxed text-[#111113]'>
                         Modèle masqué — en cas de trou de mémoire, appuyez sur{' '}
-                        <span className='font-semibold text-ij-accent'>Démasquer</span>.
+                        <span className='font-semibold text-[#1b4d3e]'>Démasquer</span>.
                       </p>
                       <Button type='button' size='sm' onClick={() => setModeleDemasque(true)} className='gap-1.5'>
                         <Eye className='h-3.5 w-3.5' aria-hidden />
@@ -815,7 +815,7 @@ function RedactionPVAtelierInner({
                   </Button>
                   <Link
                     href={`/entrainement/redaction-pv?modele=${encodeURIComponent(modeleRef.id)}`}
-                    className='inline-flex items-center rounded-md border border-ij-border px-3 py-1.5 text-xs font-medium text-ij-accent hover:bg-ij-surface-2'
+                    className='inline-flex items-center rounded-md border border-[#e6e6e1] px-3 py-1.5 text-xs font-medium text-[#1b4d3e] hover:bg-[#f1f1ee]'
                   >
                     Fiche modèle →
                   </Link>
@@ -826,11 +826,11 @@ function RedactionPVAtelierInner({
         ) : null}
 
         {loading ? (
-          <div className='space-y-4 rounded-xl border border-ij-border bg-ij-surface p-8'>
+          <div className='space-y-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-8'>
             <div className='flex flex-col items-center gap-4'>
-              <div className='h-24 w-full max-w-md animate-pulse rounded-lg bg-ij-surface' />
-              <div className='h-4 w-48 animate-pulse rounded bg-ij-surface' />
-              <p className='text-sm text-ij-text-muted'>
+              <div className='h-24 w-full max-w-md animate-pulse rounded-lg bg-[#f1f1ee]' />
+              <div className='h-4 w-48 animate-pulse rounded bg-[#f1f1ee]' />
+              <p className='text-sm text-[#5f5f64]'>
                 Analyse en cours par l’IA
                 <span className='inline-flex gap-0.5'>
                   <span className='animate-pulse'>.</span>
@@ -843,28 +843,28 @@ function RedactionPVAtelierInner({
         ) : null}
 
         {viewMode === 'result' && result && !loading ? (
-          <div className='space-y-6 rounded-xl border border-ij-border bg-ij-surface p-6'>
+          <div className='space-y-6 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6'>
             <div className='text-center'>
-              <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Note globale</p>
+              <p className='text-xs font-bold uppercase tracking-widest text-[#5f5f64]'>Note globale</p>
               <div className='mt-4'>
                 <NoteCircle note={result.note} />
               </div>
             </div>
 
             <div>
-              <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Éléments vérifiés</p>
+              <p className='text-xs font-bold uppercase tracking-widest text-[#5f5f64]'>Éléments vérifiés</p>
               <ul className='mt-3 space-y-3'>
                 {result.elements.map((el, i) => (
                   <li
                     key={`${el.intitule}-${i}`}
-                    className='flex gap-2 rounded-lg border border-ij-border bg-ij-surface p-3 text-sm'
+                    className='flex gap-2 rounded-lg border border-[#e6e6e1] bg-[#ffffff] p-3 text-sm'
                   >
                     <span className='shrink-0 pt-0.5'>
                       <StatutIcon statut={el.statut} />
                     </span>
                     <div>
-                      <p className='font-medium text-ij-text'>{el.intitule}</p>
-                      <p className='mt-1 text-xs text-ij-text-muted'>{el.commentaire}</p>
+                      <p className='font-medium text-[#111113]'>{el.intitule}</p>
+                      <p className='mt-1 text-xs text-[#5f5f64]'>{el.commentaire}</p>
                     </div>
                   </li>
                 ))}
@@ -872,17 +872,17 @@ function RedactionPVAtelierInner({
             </div>
 
             <div className='grid gap-4 md:grid-cols-2'>
-              <div className='rounded-lg bg-ij-success/10 p-4'>
-                <p className='text-xs font-bold uppercase tracking-wide text-ij-success/90'>Points forts</p>
-                <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-ij-text'>
+              <div className='rounded-lg bg-white p-4'>
+                <p className='text-xs font-bold uppercase tracking-wide text-[#1a7f4b]'>Points forts</p>
+                <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-[#111113]'>
                   {result.pointsForts.map((p, i) => (
                     <li key={i}>{p}</li>
                   ))}
                 </ul>
               </div>
-              <div className='rounded-lg bg-ij-warning/10 p-4'>
-                <p className='text-xs font-bold uppercase tracking-wide text-ij-warning/90'>Points à améliorer</p>
-                <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-ij-text'>
+              <div className='rounded-lg bg-white p-4'>
+                <p className='text-xs font-bold uppercase tracking-wide text-[#9a6b12]'>Points à améliorer</p>
+                <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-[#111113]'>
                   {result.pointsAmeliorer.map((p, i) => (
                     <li key={i}>{p}</li>
                   ))}
@@ -890,9 +890,9 @@ function RedactionPVAtelierInner({
               </div>
             </div>
 
-            <div className='rounded-lg border border-ij-border bg-ij-surface p-4'>
-              <p className='text-xs font-bold uppercase tracking-wide text-ij-text-muted'>Commentaire général</p>
-              <p className='mt-2 text-sm leading-relaxed text-ij-text'>{result.commentaireGeneral}</p>
+            <div className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] p-4'>
+              <p className='text-xs font-bold uppercase tracking-wide text-[#5f5f64]'>Commentaire général</p>
+              <p className='mt-2 text-sm leading-relaxed text-[#111113]'>{result.commentaireGeneral}</p>
             </div>
 
             <div className='flex flex-wrap gap-2'>
@@ -929,7 +929,7 @@ function RedactionPVAtelierInner({
             <Button type='button' disabled={mots < 50 || loading} onClick={() => void submitCorrection()}>
               Soumettre pour correction
             </Button>
-            <p className='text-xs text-ij-text-muted'>
+            <p className='text-xs text-[#5f5f64]'>
               Raccourcis : Ctrl+S enregistre le brouillon · Ctrl+Entrée envoie (≥ 50 mots)
             </p>
           </div>
@@ -938,16 +938,16 @@ function RedactionPVAtelierInner({
       </div>
 
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-        <SheetContent side='right' className='w-full overflow-y-auto border-ij-border bg-ij-surface sm:max-w-xl md:max-w-2xl'>
+        <SheetContent side='right' className='w-full overflow-y-auto border-[#e6e6e1] bg-[#ffffff] sm:max-w-xl md:max-w-2xl'>
           <SheetHeader>
-            <SheetTitle className='text-ij-text'>{modeleRef?.titre ?? 'Modèle de référence'}</SheetTitle>
+            <SheetTitle className='text-[#111113]'>{modeleRef?.titre ?? 'Modèle de référence'}</SheetTitle>
           </SheetHeader>
           {modeleRef ? (
             <div className='mt-6 pb-8'>
               <ModelePVOfficielLayout modele={modeleRef} />
               <Link
                 href={`/entrainement/redaction-pv?modele=${encodeURIComponent(modeleRef.id)}`}
-                className='mt-6 inline-flex text-sm font-semibold text-ij-accent hover:underline'
+                className='mt-6 inline-flex text-sm font-semibold text-[#1b4d3e] hover:underline'
               >
                 Fiche modèle complète →
               </Link>
@@ -959,10 +959,10 @@ function RedactionPVAtelierInner({
       <Sheet open={sujetsSheetOpen} onOpenChange={setSujetsSheetOpen}>
         <SheetContent
           side='left'
-          className='w-full overflow-y-auto border-ij-border bg-ij-surface sm:max-w-md'
+          className='w-full overflow-y-auto border-[#e6e6e1] bg-[#ffffff] sm:max-w-md'
         >
           <SheetHeader>
-            <SheetTitle className='text-ij-text'>Sujets et corrections</SheetTitle>
+            <SheetTitle className='text-[#111113]'>Sujets et corrections</SheetTitle>
           </SheetHeader>
           <div className='mt-6 space-y-4'>{renderSidebarBody()}</div>
         </SheetContent>
@@ -977,10 +977,10 @@ function RedactionPVAtelierInner({
       >
         <SheetContent
           side='right'
-          className='w-full overflow-y-auto border-ij-border bg-ij-surface sm:max-w-xl md:max-w-2xl'
+          className='w-full overflow-y-auto border-[#e6e6e1] bg-[#ffffff] sm:max-w-xl md:max-w-2xl'
         >
           <SheetHeader>
-            <SheetTitle className='text-ij-text'>Exemples de PV</SheetTitle>
+            <SheetTitle className='text-[#111113]'>Exemples de PV</SheetTitle>
           </SheetHeader>
           {!aidePvSlug ? (
             <ul className='mt-6 space-y-2 pb-6'>
@@ -989,10 +989,10 @@ function RedactionPVAtelierInner({
                   <button
                     type='button'
                     onClick={() => setAidePvSlug(m.id)}
-                    className='w-full rounded-xl border border-ij-border bg-ij-surface p-3 text-left transition-colors hover:border-ij-border-strong'
+                    className='w-full rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-3 text-left transition-colors hover:border-[#c9c9c2]'
                   >
-                    <p className='text-sm font-semibold text-ij-text'>{m.titre}</p>
-                    <p className='mt-1 text-[11px] text-ij-text-muted'>
+                    <p className='text-sm font-semibold text-[#111113]'>{m.titre}</p>
+                    <p className='mt-1 text-[11px] text-[#5f5f64]'>
                       {PV_CATEGORIE_META[m.categorie].shortLabel}
                     </p>
                   </button>
@@ -1011,13 +1011,13 @@ function RedactionPVAtelierInner({
                       <ModelePVOfficielLayout modele={m} />
                       <Link
                         href={`/entrainement/redaction-pv?modele=${encodeURIComponent(m.id)}`}
-                        className='mt-6 inline-flex text-sm font-semibold text-ij-accent hover:underline'
+                        className='mt-6 inline-flex text-sm font-semibold text-[#1b4d3e] hover:underline'
                       >
                         Fiche modèle complète →
                       </Link>
                     </div>
                   ) : (
-                    <p className='mt-4 text-sm text-ij-text-muted'>Modèle introuvable.</p>
+                    <p className='mt-4 text-sm text-[#5f5f64]'>Modèle introuvable.</p>
                   );
                 })()}
               </div>

@@ -13,8 +13,8 @@ test.describe('Impression /entrainement/articulation', () => {
   test('le chrome du site disparaît en mode print', async ({ page }) => {
     await page.goto('/entrainement/articulation');
 
-    /** Le header est rendu en SSR — vérifier d'abord qu'il porte bien le marqueur. */
-    const header = page.locator('header[data-site-header]');
+    /** Le chrome DA H (sidebar/barre) est rendu en SSR — vérifier d'abord qu'il porte bien le marqueur. */
+    const header = page.locator('[data-site-header]');
     const footer = page.locator('footer[data-site-footer]');
     await expect(header).toBeAttached({ timeout: 15_000 });
     await expect(footer).toBeAttached();
@@ -41,7 +41,7 @@ test.describe('Impression /entrainement/articulation', () => {
 
     await expect.poll(async () => {
       return page.evaluate(() => {
-        const h = document.querySelector('header[data-site-header]') as HTMLElement | null;
+        const h = document.querySelector('[data-site-header]') as HTMLElement | null;
         return h ? getComputedStyle(h).display : 'absent';
       });
     }).toBe('none');

@@ -23,16 +23,16 @@ export const metadata: Metadata = {
 export default function EnquetesHubPage() {
   return (
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.coursHub} pad='default'>
-      <nav className='mb-6 text-sm text-ij-text'>
-        <Link href='/entrainement' className='text-ij-text hover:opacity-90'>
+      <nav className='mb-6 text-sm text-[#111113]'>
+        <Link href='/entrainement' className='text-[#111113] hover:opacity-90'>
           Entraînement
         </Link>
         <span className='mx-2'>/</span>
-        <span className='text-ij-text'>Enquêtes</span>
+        <span className='text-[#111113]'>Enquêtes</span>
       </nav>
       <SectionTitle
         badge='FORMATION'
-        badgeClassName='bg-ij-accent-soft text-ij-accent'
+        badgeClassName='bg-[#e8efe9] text-[#1b4d3e]'
         title='Les enquêtes'
         subtitle='Mises en situation alignées sur l’examen : sujet, enchaînement procédural, restitution écrite. Filtrez le catalogue et ouvrez chaque dossier.'
         size='display'
@@ -42,18 +42,18 @@ export default function EnquetesHubPage() {
       />
 
       <GlassCard className='mb-10 space-y-3 p-6' padding=''>
-        <p className='font-sans text-sm font-bold text-ij-text'>Pourquoi cette rubrique</p>
-        <p className='text-sm leading-relaxed text-ij-text'>
-          Les enquêtes fictives condensent le présentiel : <strong className='text-ij-text'>sujet</strong>,{' '}
-          <strong className='text-ij-text'>procédure</strong> et{' '}
-          <strong className='text-ij-text'>rédaction</strong> sous contrainte — le même geste que le jour J.
+        <p className='font-sans text-sm font-bold text-[#111113]'>Pourquoi cette rubrique</p>
+        <p className='text-sm leading-relaxed text-[#111113]'>
+          Les enquêtes fictives condensent le présentiel : <strong className='text-[#111113]'>sujet</strong>,{' '}
+          <strong className='text-[#111113]'>procédure</strong> et{' '}
+          <strong className='text-[#111113]'>rédaction</strong> sous contrainte — le même geste que le jour J.
         </p>
         <div className='flex flex-wrap gap-3 pt-1 text-sm'>
-          <Link href='/epreuves' className='text-ij-text underline-offset-4 hover:underline'>
+          <Link href='/epreuves' className='text-[#111113] underline-offset-4 hover:underline'>
             Détail des 3 épreuves
           </Link>
-          <span className='text-ij-text-muted'>·</span>
-          <Link href='/entrainement/articulation' className='text-ij-text underline-offset-4 hover:underline'>
+          <span className='text-[#5f5f64]'>·</span>
+          <Link href='/entrainement/articulation' className='text-[#111113] underline-offset-4 hover:underline'>
             Articulation interactive
           </Link>
         </div>

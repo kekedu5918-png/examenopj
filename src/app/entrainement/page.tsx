@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ...openGraphForPage('/entrainement', entTitle, entDescription),
 };
 
-const iconClass = 'size-8 shrink-0 text-ij-accent';
+const iconClass = 'size-8 shrink-0 text-[#1b4d3e]';
 const stroke = 1.75;
 
 type HubCard = {
@@ -53,13 +53,13 @@ type HubCard = {
 function ExamTag({ n }: { n: CardExamFocus }) {
   if (n === 'transversal') {
     return (
-      <span className='rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+      <span className='rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
         E1–E3
       </span>
     );
   }
   const cls =
-    n === 1 ? 'border-ij-danger/35 bg-ij-danger/12 text-ij-danger' : n === 2 ? 'border-ij-warning/35 bg-ij-warning/12 text-ij-warning' : 'border-ij-accent/35 bg-ij-accent-soft text-ij-accent';
+    n === 1 ? 'border-[#c0392b]/35 bg-white text-[#c0392b]' : n === 2 ? 'border-[#9a6b12]/35 bg-white text-[#9a6b12]' : 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]';
   return (
     <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', cls)}>E{n}</span>
   );
@@ -72,7 +72,7 @@ const cardsE1: HubCard[] = [
     title: 'Quiz',
     desc: 'QCM par thème du programme, domaine DPS/DPG/procédure ou mode global — socle Épreuve 1.',
     badge: 'Banque de questions',
-    badgeClass: 'bg-ij-danger/15 text-ij-danger',
+    badgeClass: 'bg-white text-[#c0392b]',
     exam: 1,
   },
   {
@@ -81,7 +81,7 @@ const cardsE1: HubCard[] = [
     title: 'Flashcards',
     desc: 'Éléments constitutifs et titres du programme : mémorisation active pour l’écrit.',
     badge: '165 infractions',
-    badgeClass: 'bg-ij-danger/15 text-ij-danger',
+    badgeClass: 'bg-white text-[#c0392b]',
     exam: 1,
   },
   {
@@ -101,7 +101,7 @@ const cardsE2: HubCard[] = [
     title: 'Articulation de procédure',
     desc: 'Cartouches qualification / actes — cœur de l’épreuve dossier.',
     badge: 'Cartouches',
-    badgeClass: 'bg-ij-warning/15 text-ij-warning',
+    badgeClass: 'bg-white text-[#9a6b12]',
     exam: 2,
   },
   {
@@ -110,7 +110,7 @@ const cardsE2: HubCard[] = [
     title: 'Atelier rédaction PV',
     desc: 'Gabarit officiel, mentions légales et correction IA (Premium).',
     badge: 'IA',
-    badgeClass: 'bg-ij-accent-soft text-ij-accent',
+    badgeClass: 'bg-[#e8efe9] text-[#1b4d3e]',
     exam: 2,
   },
   {
@@ -127,7 +127,7 @@ const cardsE2: HubCard[] = [
     title: 'Rapport de synthèse',
     desc: 'Dossiers type parquet, onglets et chronologie pour la rédaction sous contrainte.',
     badge: 'IA',
-    badgeClass: 'bg-ij-accent-soft text-ij-accent',
+    badgeClass: 'bg-[#e8efe9] text-[#1b4d3e]',
     exam: 2,
   },
 ];
@@ -158,7 +158,7 @@ const cardsTransversal: HubCard[] = [
     title: 'Examen blanc chronométré',
     desc: 'Trois sujets fictifs au format des épreuves, minuteur, grille sur 20 et corrigé type (Premium).',
     badge: 'Premium',
-    badgeClass: 'bg-ij-warning/20 text-ij-warning',
+    badgeClass: 'bg-white text-[#9a6b12]',
     exam: 'transversal',
   },
   {
@@ -167,7 +167,7 @@ const cardsTransversal: HubCard[] = [
     title: 'Parcours cadres d’enquête',
     desc: 'Flagrance, GAV, enquête préliminaire — leçons courtes, QCM et synthèse débloquée (compte).',
     badge: 'Parcours',
-    badgeClass: 'bg-ij-warning/20 text-ij-warning',
+    badgeClass: 'bg-white text-[#9a6b12]',
     exam: 'transversal',
   },
   {
@@ -197,9 +197,9 @@ function CardGrid({ items }: { items: HubCard[] }) {
           <Link
             key={c.href}
             href={c.href}
-            className='group block focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+            className='group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/50'
           >
-            <GlassCard padding='p-6' radius='3xl' topGlow className='h-full transition hover:border-ij-accent/25'>
+            <GlassCard padding='p-6' radius='3xl' topGlow className='h-full transition hover:border-[#1b4d3e]/25'>
               <div className='flex items-start justify-between gap-3'>
                 <Icon className={iconClass} strokeWidth={stroke} aria-hidden />
                 <div className='flex shrink-0 flex-wrap items-center justify-end gap-1'>
@@ -209,9 +209,9 @@ function CardGrid({ items }: { items: HubCard[] }) {
                   ) : null}
                 </div>
               </div>
-              <h3 className='mt-4 font-sans text-xl font-extrabold tracking-tight text-ij-text'>{c.title}</h3>
-              <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{c.desc}</p>
-              <p className='mt-4 text-sm font-semibold text-ij-accent'>Ouvrir →</p>
+              <h3 className='mt-4 font-sans text-xl font-extrabold tracking-tight text-[#111113]'>{c.title}</h3>
+              <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>{c.desc}</p>
+              <p className='mt-4 text-sm font-semibold text-[#1b4d3e]'>Ouvrir →</p>
             </GlassCard>
           </Link>
         );
@@ -235,11 +235,11 @@ function SectionBlock({
     <section className='scroll-mt-24' aria-labelledby={`ent-${examNum}`}>
       <div className='mb-6 flex flex-wrap items-baseline gap-3'>
         <ExamTag n={examNum} />
-        <h2 id={`ent-${examNum}`} className='font-sans text-xl font-extrabold tracking-tight text-ij-text md:text-2xl'>
+        <h2 id={`ent-${examNum}`} className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-[#111113] md:text-2xl'>
           {title}
         </h2>
       </div>
-      <p className='mb-6 max-w-3xl text-sm text-ij-text-muted'>{subtitle}</p>
+      <p className='mb-6 max-w-3xl text-sm text-[#5f5f64]'>{subtitle}</p>
       {children}
     </section>
   );
@@ -250,7 +250,7 @@ export default function EntrainementHubPage() {
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.entrainement} pad='default'>
       <SectionTitle
         badge='RÉVISION'
-        badgeClassName='text-ij-accent'
+        badgeClassName='text-[#1b4d3e]'
         title='Entraînement'
         titleGradient
         size='display'
@@ -283,22 +283,22 @@ export default function EntrainementHubPage() {
           <CardGrid items={cardsE3} />
         </SectionBlock>
 
-        <section className='border-t border-ij-border pt-12' aria-labelledby='ent-transversal'>
-          <h2 id='ent-transversal' className='font-sans text-xl font-extrabold tracking-tight text-ij-text md:text-2xl'>
+        <section className='border-t border-[#e6e6e1] pt-12' aria-labelledby='ent-transversal'>
+          <h2 id='ent-transversal' className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-[#111113] md:text-2xl'>
             Transversal
           </h2>
-          <p className='mt-2 mb-6 max-w-3xl text-sm text-ij-text-muted'>
+          <p className='mt-2 mb-6 max-w-3xl text-sm text-[#5f5f64]'>
             Parcours complet, simulations trois épreuves et guide : à combiner avec les sections ci-dessus.
           </p>
           <CardGrid items={cardsTransversal} />
         </section>
 
-        <p className='text-center text-sm text-ij-text-muted'>
-          <Link href='/fondamentaux' className='font-medium text-ij-accent/90 underline-offset-2 hover:text-ij-accent hover:underline'>
+        <p className='text-center text-sm text-[#5f5f64]'>
+          <Link href='/fondamentaux' className='font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
             Fiches fondamentaux
           </Link>
           {' · '}
-          <Link href='/epreuves' className='font-medium text-ij-accent/90 underline-offset-2 hover:text-ij-accent hover:underline'>
+          <Link href='/epreuves' className='font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
             Détail des trois épreuves
           </Link>
         </p>

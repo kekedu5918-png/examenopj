@@ -29,36 +29,11 @@ export function FicheHero({
   return (
     <header
       className={cn(
-        'relative overflow-hidden rounded-2xl border border-ij-glass-border/15',
-        'bg-ij-glass-bg/5 px-6 py-10 backdrop-blur-md sm:px-10',
+        'h-card relative overflow-hidden px-6 py-10 sm:px-10',
       )}
       data-testid='fiche-hero'
     >
-      <div className='pointer-events-none absolute inset-0 overflow-hidden rounded-2xl' aria-hidden>
-        <div
-          className={cn(
-            'absolute -left-1/4 -top-1/2 h-[120%] w-[70%] rounded-full blur-3xl',
-            'bg-gradient-to-br from-ij-glow-accent/25 via-aurora-1/35 to-ij-glow-cyan/20',
-            'motion-safe:animate-aurora-shift motion-reduce:animate-none',
-          )}
-        />
-        <div
-          className={cn(
-            'absolute -right-1/4 top-0 h-[90%] w-[60%] rounded-full blur-3xl',
-            'bg-gradient-to-tl from-aurora-2/45 via-ij-glow-cyan/18 to-transparent',
-            'motion-safe:animate-aurora-shift motion-reduce:animate-none [animation-delay:-6s]',
-          )}
-        />
-        <div
-          className={cn(
-            'absolute inset-0 opacity-[0.06]',
-            'bg-[linear-gradient(rgb(var(--ij-glass-border)/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--ij-glass-border)/0.06)_1px,transparent_1px)]',
-            '[background-size:24px_24px]',
-          )}
-        />
-      </div>
-
-      <div className='relative z-[1]'>
+      <div className='relative'>
       <nav aria-label='Fil d’Ariane' className='mb-6 text-sm text-ij-text-muted'>
         <ol className='flex flex-wrap items-center gap-2'>
           {breadcrumbItems.map((item, i) => (
@@ -83,7 +58,7 @@ export function FicheHero({
           Partie {partie}
         </span>
         {loi2025 ? (
-          <span className='rounded-full border border-ij-info/40 bg-ij-info/15 px-3 py-1 text-xs font-medium text-ij-info'>
+          <span className='rounded-full border border-ij-accent/40 bg-ij-accent-soft px-3 py-1 text-xs font-medium text-ij-accent'>
             2025
           </span>
         ) : null}
@@ -92,8 +67,7 @@ export function FicheHero({
       <h1
         id={titleId}
         className={cn(
-          'font-ij-display text-3xl font-semibold tracking-tight sm:text-4xl',
-          'bg-gradient-to-r from-ij-accent via-ij-accent to-ij-text bg-clip-text text-transparent',
+'font-ij-serif text-3xl font-bold tracking-tight text-ij-text sm:text-4xl',
         )}
       >
         {title}

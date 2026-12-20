@@ -48,32 +48,32 @@ export default async function AccountPage({
       <Suspense fallback={null}>
         <AccountCheckoutSuccessAnalytics />
       </Suspense>
-      <section className='rounded-2xl border border-ds-border bg-ds-bg-secondary/90 px-4 py-10 ring-1 ring-ds-border/80   sm:px-6 sm:py-12'>
-        <h1 className='text-center font-sans text-2xl font-bold tracking-tight text-ds-text-primary sm:text-3xl'>
+      <section className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff]/90 px-4 py-10 ring-1 ring-[#e6e6e1]/80   sm:px-6 sm:py-12'>
+        <h1 className='[font-family:Georgia,serif] text-center text-2xl font-bold tracking-tight text-[#111113] sm:text-3xl'>
           Mon compte
         </h1>
-        <p className='mx-auto mb-10 max-w-lg text-center text-sm leading-relaxed text-ds-text-muted'>
+        <p className='mx-auto mb-10 max-w-lg text-center text-sm leading-relaxed text-[#5f5f64]'>
           Pilotage de votre préparation : accès pédagogique, communications et facturation — tout au même endroit.
         </p>
 
         {checkoutSuccess ? (
           <div
-            className='mb-6 rounded-2xl border border-ij-success/40 bg-ij-success/10 px-5 py-5'
+            className='mb-6 rounded-2xl border border-[#1a7f4b]/40 bg-white px-5 py-5'
             role='status'
           >
-            <h2 className='text-base font-bold text-ij-success'>
+            <h2 className='[font-family:Georgia,serif] text-base font-bold text-[#1a7f4b]'>
               Paiement confirmé — bienvenue en Premium
               {purchasedOffer ? ` (${OFFERS[purchasedOffer].name}, ${OFFERS[purchasedOffer].priceLabel})` : ''}
             </h2>
-            <p className='mt-1 text-sm text-ds-text-muted'>
+            <p className='mt-1 text-sm text-[#5f5f64]'>
               {plan.hasPaidAccess
                 ? 'Votre accès Premium est actif. Voici ce qui est débloqué :'
                 : 'Votre paiement Stripe est bien reçu. L’activation peut prendre quelques secondes le temps de la confirmation Stripe : rechargez cette page si votre formule ci-dessous n’est pas encore à jour. Voici ce qui sera débloqué :'}
             </p>
             <ul className='mt-3 space-y-1.5'>
               {PREMIUM_UNLOCKED_ITEMS.map((item) => (
-                <li key={item} className='flex gap-2 text-sm text-ds-text-primary'>
-                  <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-success' aria-hidden />
+                <li key={item} className='flex gap-2 text-sm text-[#111113]'>
+                  <Check className='mt-0.5 h-4 w-4 shrink-0 text-[#1a7f4b]' aria-hidden />
                   <span>{item}</span>
                 </li>
               ))}
@@ -126,31 +126,31 @@ export default async function AccountPage({
                 {plan.lines.map((line) => (
                   <div
                     key={line.kind}
-                    className='rounded-xl border border-ij-success/30 bg-ij-success/5 px-4 py-3'
+                    className='rounded-xl border border-[#1a7f4b]/30 bg-white px-4 py-3'
                   >
-                    <p className='flex items-center gap-2 text-sm font-bold text-ds-text-primary'>
-                      <Check className='h-4 w-4 shrink-0 text-ij-success' aria-hidden />
+                    <p className='flex items-center gap-2 text-sm font-bold text-[#111113]'>
+                      <Check className='h-4 w-4 shrink-0 text-[#1a7f4b]' aria-hidden />
                       {line.title}
                     </p>
-                    <p className='mt-1 text-sm text-ds-text-muted'>{line.detail}</p>
+                    <p className='mt-1 text-sm text-[#5f5f64]'>{line.detail}</p>
                   </div>
                 ))}
                 {plan.passActive && plan.subscriptionActive ? (
-                  <p className='text-sm text-ds-text-muted'>
+                  <p className='text-sm text-[#5f5f64]'>
                     Vous cumulez un Pass annuel et un abonnement mensuel : l’abonnement fait doublon, vous
                     pouvez le résilier sans perdre l’accès couvert par le Pass.
                   </p>
                 ) : null}
               </div>
             ) : (
-              <div className='space-y-3 text-sm text-ds-text-muted '>
+              <div className='space-y-3 text-sm text-[#5f5f64] '>
                 <p>
                   Vous êtes sur le plan gratuit : ni Pass annuel, ni abonnement mensuel, ni essai en cours.
                 </p>
-                <p className='text-ds-text-muted/90 '>
+                <p className='text-[#5f5f64]/90 '>
                   Premium : 4,99&nbsp;€/mois sans engagement, ou Pass annuel 30&nbsp;€ en paiement unique pour
                   12 mois d’accès. Détail sur la page{' '}
-                  <Link className='font-medium text-ij-accent underline underline-offset-2 hover:text-ij-accent ' href='/pricing'>
+                  <Link className='font-medium text-[#1b4d3e] underline underline-offset-2 hover:text-[#1b4d3e] ' href='/pricing'>
                     Tarifs
                   </Link>
                   .

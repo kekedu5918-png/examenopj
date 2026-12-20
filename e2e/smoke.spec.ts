@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 
-import { expect, test } from './fixtures';
+import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 /**
  * Smoke E2E — pages publiques sans auth.
@@ -8,9 +8,13 @@ import { expect, test } from './fixtures';
  * A11y : 0 violation `serious`+ sur les URLs clés (axe-core).
  */
 async function expectNoSeriousA11yViolations(page: import('@playwright/test').Page, path: string) {
+  await waitForAnimationsSettled(page);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-  expect(serious, `a11y ${path}: ${serious.map((v) => v.id).join(', ')}`).toEqual([]);
+  expect(
+    serious,
+    `a11y ${path}: ${serious.map((v) => `${v.id} (${v.nodes.length} nodes, ex. ${v.nodes[0]?.target.join(' ')})`).join(', ')}`,
+  ).toEqual([]);
 }
 
 test.describe('Pages publiques', () => {

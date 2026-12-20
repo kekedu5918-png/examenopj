@@ -1,9 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 
-import { expect, test } from './fixtures';
+import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 /**
- * Phase 1 — DS Institut Judiciaire.
+ * DS « Papier & encre » (DA H, light-only).
  *
  * La page interne `/design-system` est rendue uniquement quand
  * `ENABLE_DESIGN_SYSTEM=true` (passé au webServer dans `playwright.config.ts`).
@@ -19,15 +19,15 @@ import { expect, test } from './fixtures';
  *      sera créée au premier run). Tolérance pixel raisonnable car les fontes
  *      Google peuvent varier d'un run à l'autre.
  */
-test.describe('Design system Institut Judiciaire — page /design-system', () => {
+test.describe('Design system Papier & encre — page /design-system', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       try {
-        localStorage.setItem('theme', 'light');
+        localStorage.setItem('theme', 'dark');
       } catch {
         /* ignore */
       }
-      // Verrou Phase 1 : le layout force `.dark` même si `theme=light`.
+      // DA H light-only : aucun `.dark`, même si `theme=dark` est hérité.
     });
   });
 
@@ -37,10 +37,10 @@ test.describe('Design system Institut Judiciaire — page /design-system', () =>
       200,
     );
 
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Institut Judiciaire');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Papier & encre');
 
     await expect(page.getByRole('heading', { name: /Palette principale — clair/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Palette principale — sombre/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Palette principale — scope \.dark/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Typographie/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Ombres douces/i })).toBeVisible();
 
@@ -52,8 +52,9 @@ test.describe('Design system Institut Judiciaire — page /design-system', () =>
     await page.goto('/design-system');
     await page.getByRole('heading', { level: 1 }).waitFor();
     // On scope axe-core uniquement à `[data-design-system-root]` pour ne tester
-    // que la nouvelle page DS Phase 1, pas le chrome global (Header / Footer)
-    // qui sera refondu en Phase 1bis et a ses propres dettes a11y connues.
+    // que la page DS elle-même, pas le chrome global (Header / Footer),
+    // couvert par les specs smoke / a11y.
+    await waitForAnimationsSettled(page);
     const results = await new AxeBuilder({ page })
       .include('[data-design-system-root]')
       .withTags(['wcag2a', 'wcag2aa'])

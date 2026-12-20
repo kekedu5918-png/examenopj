@@ -35,6 +35,22 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
   const shouldReduceMotion = usePrefersReducedMotion();
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const debouncedQ = useDebouncedValue(q, 150);
+  /** Avancement de lecture local (localStorage, voir ReadingProgress) par slug. */
+  const [readingPct, setReadingPct] = useState<Record<string, number>>({});
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('opj-lecture-fondamentaux-v1');
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Record<string, { pct?: number }>;
+      const next: Record<string, number> = {};
+      for (const [slug, entry] of Object.entries(parsed)) {
+        if (typeof entry?.pct === 'number' && entry.pct > 0) next[slug] = entry.pct;
+      }
+      setReadingPct(next);
+    } catch {
+      /* lecture locale indisponible */
+    }
+  }, []);
 
   const filtered = useMemo(() => {
     let list = items;
@@ -99,7 +115,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
         <span className='font-medium text-ij-text'>{items.length} fiches en accès libre</span> — ordre
         officiel du programme OPJ
       </p>
-      <div className='rounded-2xl border border-ij-border bg-ij-surface p-3 sm:p-5'>
+      <div className='h-card p-3 sm:p-5'>
         <div className='flex flex-col gap-3 sm:mb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4'>
           <div className='min-w-0 flex-1'>
             <label htmlFor='fondamentaux-filter' className='mb-2 block font-ij-sans text-sm font-medium text-ij-text'>
@@ -111,8 +127,8 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
               type='search'
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder='Titre, thème, tag…'
-              className='w-full rounded-xl border border-ij-border bg-ij-surface-2/80 px-4 py-3 font-ij-sans text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent/40 focus:ring-2 focus:ring-ij-accent/20'
+              placeholder='Rechercher une fiche, un article, un délai…'
+              className='min-h-12 w-full rounded-xl border border-ij-border bg-ij-bg px-4 py-3 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
             />
           </div>
           <div className='flex w-full items-end gap-2 sm:w-auto sm:gap-4'>
@@ -125,7 +141,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                 data-testid='fondamentaux-filter-partie'
                 value={partieFilter}
                 onChange={(e) => setPartieFilter(e.target.value)}
-                className='w-full rounded-xl border border-ij-border bg-ij-surface-2/80 px-3 py-3 font-ij-sans text-ij-text outline-none focus:border-ij-accent/40 focus:ring-2 focus:ring-ij-accent/20'
+                className='min-h-12 w-full rounded-xl border border-ij-border bg-ij-bg px-3 py-3 text-ij-text outline-none focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
               >
                 {PARTIE_OPTIONS.map((o) => (
                   <option key={o.value || 'all'} value={o.value}>
@@ -158,6 +174,24 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
             </div>
           </div>
         </div>
+        <div className='mt-3 flex flex-wrap gap-2' role='group' aria-label='Filtrer par partie du programme'>
+          {PARTIE_OPTIONS.map((o) => (
+            <button
+              key={o.value || 'all'}
+              type='button'
+              aria-pressed={partieFilter === o.value}
+              onClick={() => setPartieFilter(o.value)}
+              className={cn(
+                'inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
+                partieFilter === o.value
+                  ? 'border-ij-accent bg-ij-accent font-semibold text-white'
+                  : 'border-ij-border bg-ij-surface text-ij-text-muted hover:border-ij-border-strong hover:text-ij-text',
+              )}
+            >
+              {o.value === '' ? 'Tout' : o.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <ul
@@ -185,12 +219,12 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
               <Link
                 href={`${basePath}/${it.slug}`}
                 className={cn(
-                  'block rounded-2xl border border-ij-border bg-ij-text/[0.03] p-4 transition',
-                  'hover:border-ij-accent/35 hover:bg-ij-text/[0.06]',
+                  'h-card block p-5 transition-transform duration-200 motion-safe:hover:-translate-y-0.5',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                 )}
               >
                 <div className='flex items-start justify-between gap-2'>
-                  <span className='min-w-0 font-ij-sans font-semibold text-ij-text'>{it.title}</span>
+                  <span className='min-w-0 font-ij-serif text-lg font-bold leading-snug text-ij-text'>{it.title}</span>
                   <div className='flex shrink-0 flex-col items-end gap-1'>
                     {it.chapitre != null ? (
                       <span
@@ -226,6 +260,20 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                     data-testid='fondamentaux-badge-2025'
                   >
                     Mise à jour 2025
+                  </span>
+                ) : null}
+                {readingPct[it.slug] ? (
+                  <span className='mt-3 block'>
+                    <span className='flex items-center justify-between text-xs text-ij-text-muted'>
+                      <span>{readingPct[it.slug] >= 100 ? 'Lecture terminée' : 'Lecture en cours'}</span>
+                      <span className='font-semibold tabular-nums text-ij-text'>{readingPct[it.slug]} %</span>
+                    </span>
+                    <span className='mt-1 block h-1.5 overflow-hidden rounded-full bg-ij-accent-soft' aria-hidden>
+                      <span
+                        className='block h-full origin-left rounded-full bg-ij-accent'
+                        style={{ transform: `scaleX(${Math.min(100, readingPct[it.slug]) / 100})` }}
+                      />
+                    </span>
                   </span>
                 ) : null}
                 {it.tags.length > 0 ? (

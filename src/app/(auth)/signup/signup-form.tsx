@@ -59,7 +59,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
     return (
       <div
         role='status'
-        className='space-y-3 rounded-md border border-ij-success/40 bg-ij-success/10 px-3 py-3 text-sm text-ij-success'
+        className='space-y-3 rounded-md border border-[#1a7f4b]/40 bg-white px-3 py-3 text-sm text-[#1a7f4b]'
       >
         <p className='font-medium'>Compte créé ! Plus qu’une étape.</p>
         <p>
@@ -83,7 +83,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
       {errorText ? (
         <p
           role='alert'
-          className='rounded-md border border-ij-danger/40 bg-ij-danger/10 px-3 py-2 text-sm text-ij-danger'
+          className='rounded-md border border-[#c0392b]/40 bg-white px-3 py-2 text-sm text-[#c0392b]'
         >
           {errorText}
         </p>
@@ -97,7 +97,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
       />
       <Button
         type='submit'
-        className='min-h-11 w-full bg-ij-accent font-semibold text-ij-bg hover:bg-ij-accent-soft hover:text-ij-text'
+        className='min-h-11 w-full bg-[#1b4d3e] font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
         disabled={pending}
       >
         {pending

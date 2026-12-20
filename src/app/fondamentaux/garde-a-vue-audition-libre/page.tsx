@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { Me2AutoTest } from '@/components/fondamentaux/me2/Me2AutoTest';
+import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
@@ -113,6 +114,7 @@ function Badge({ children }: { children: React.ReactNode }) {
 export default function Me2SynthesePage() {
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.fondamentaux} pad='default'>
+      <ReadingProgressTracker slug='garde-a-vue-audition-libre' title='Garde à vue et audition libre' kind='Synthèse' />
       <nav className='mb-6 text-sm text-ij-text-muted'>
         <Link href='/fondamentaux' className='text-ij-accent'>
           Fondamentaux
