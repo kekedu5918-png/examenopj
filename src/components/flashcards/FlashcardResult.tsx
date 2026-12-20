@@ -1,11 +1,15 @@
 'use client';
 
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 
 type FlashcardResultProps = {
   know: number;
   review: number;
   dontKnow: number;
+  /** Quota gratuit du jour atteint : relancer ne servirait aucune carte. */
+  quotaExhausted?: boolean;
+  quotaPerDay?: number | null;
   onReviewWeak: () => void;
   onRestartAll: () => void;
   onChangeFascicule: () => void;
@@ -60,6 +64,8 @@ export function FlashcardResult({
   know,
   review,
   dontKnow,
+  quotaExhausted = false,
+  quotaPerDay = null,
   onReviewWeak,
   onRestartAll,
   onChangeFascicule,
@@ -106,21 +112,39 @@ export function FlashcardResult({
             : 'Aucune carte « je ne sais pas » : rien ne revient demain pour cette session. Les cartes revues sont reprogrammées selon leur intervalle de répétition espacée.'}
         </p>
       </section>
+      {quotaExhausted ? (
+        <section aria-label='Quota du jour atteint' className='mx-auto max-w-lg rounded-2xl border border-[#9a6b12]/30 bg-white px-5 py-4 text-center shadow-ij-card'>
+          <p className='text-sm leading-relaxed text-[#5f5f64]'>
+            Quota gratuit du jour atteint{quotaPerDay != null ? ` (${quotaPerDay} cartes)` : ''} : les
+            prochaines cartes reviennent demain. Premium débloque les flashcards en illimité.
+          </p>
+          <Link
+            href='/pricing'
+            className='mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#1b4d3e] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-95'
+          >
+            Voir Premium
+          </Link>
+        </section>
+      ) : null}
       <div className='flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center'>
-        <button
-          type='button'
-          onClick={onReviewWeak}
-          className='min-h-[52px] rounded-xl bg-[#1b4d3e] px-6 py-4 font-bold text-white text-sm transition hover:opacity-95'
-        >
-          Revoir les non maîtrisées maintenant
-        </button>
-        <button
-          type='button'
-          onClick={onRestartAll}
-          className='min-h-[52px] rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-6 py-4 text-sm font-medium text-[#111113] transition hover:bg-[#f1f1ee]'
-        >
-          Recommencer tout
-        </button>
+        {!quotaExhausted && review + dontKnow > 0 ? (
+          <button
+            type='button'
+            onClick={onReviewWeak}
+            className='min-h-[52px] rounded-xl bg-[#1b4d3e] px-6 py-4 font-bold text-white text-sm transition hover:opacity-95'
+          >
+            Revoir les non maîtrisées maintenant
+          </button>
+        ) : null}
+        {!quotaExhausted ? (
+          <button
+            type='button'
+            onClick={onRestartAll}
+            className='min-h-[52px] rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-6 py-4 text-sm font-medium text-[#111113] transition hover:bg-[#f1f1ee]'
+          >
+            Recommencer tout
+          </button>
+        ) : null}
         <button
           type='button'
           onClick={onChangeFascicule}

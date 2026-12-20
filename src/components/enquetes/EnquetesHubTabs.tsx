@@ -60,7 +60,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
     <div className='space-y-10'>
       {/* Bulles fil conducteur */}
       <div className='rounded-3xl border border-[#e6e6e1] bg-white p-6 md:p-8'>
-        <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-[#1b4d3e]/90'>Ordre document centre</p>
+        <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-[#1b4d3e]/90'>Ordre du parcours de formation</p>
         <p className='mx-auto mt-2 max-w-xl text-center text-sm text-[#111113]'>
           En présentiel comme ici : enchaîner <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
           <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charlie</strong> avant
@@ -81,19 +81,20 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                 <div className='flex w-full max-w-[240px] flex-col items-center'>
                   <div
                     className={cn(
-                      'flex h-24 w-24 flex-col items-center justify-center rounded-2xl border-2 shadow-ij-card ring-2 md:h-28 md:w-28',
+                      // Largeur fluide : « CHARLIE » (7 lettres) débordait du cadre fixe de 7rem en desktop.
+                      'flex h-24 w-full max-w-[11rem] flex-col items-center justify-center rounded-2xl border-2 px-3 shadow-ij-card ring-2 md:h-28',
                       st.bubble,
                       st.ring,
                     )}
                   >
-                    <span className={cn('text-2xl font-black tracking-tight md:text-3xl', st.step)}>{e.code}</span>
+                    <span className={cn('max-w-full whitespace-nowrap text-2xl font-black tracking-tight md:text-[1.65rem]', st.step)}>{e.code}</span>
                     <span className='mt-1 text-[10px] font-semibold uppercase tracking-wider'>
                       {i + 1} / 3
                     </span>
                   </div>
                   <Link
                     href={`/enquetes/${e.id}`}
-                    className='mt-3 text-center text-sm font-bold text-[#111113] underline-offset-4 transition hover:text-[#1b4d3e] hover:underline'
+                    className='mt-2 inline-flex min-h-11 items-center text-center text-sm font-bold text-[#111113] underline-offset-4 transition hover:text-[#1b4d3e] hover:underline'
                   >
                     {e.titre.replace(/^Enquête \w+ — /, '')}
                   </Link>
@@ -159,7 +160,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <td className='px-4 py-3'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='font-semibold text-[#1b4d3e] underline-offset-2 hover:text-[#1b4d3e] hover:underline'
+                      className='inline-flex min-h-10 items-center px-1 font-semibold text-[#1b4d3e] underline-offset-2 hover:text-[#1b4d3e] hover:underline'
                     >
                       Ouvrir
                     </Link>
@@ -174,14 +175,14 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
       <div className='flex flex-wrap justify-center gap-3 text-sm'>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex items-center gap-2 rounded-xl border border-[#c0392b]/35 bg-white px-4 py-2.5 font-semibold text-[#c0392b] transition hover:bg-white'
+          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c0392b]/35 bg-white px-4 py-2.5 font-semibold text-[#c0392b] transition hover:bg-white'
         >
           <BookOpen className='h-4 w-4' aria-hidden />
           Commencer par Alpha
         </Link>
         <Link
           href='/epreuves/epreuve-2'
-          className='inline-flex items-center gap-2 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
+          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
         >
           <ClipboardCheck className='h-4 w-4' aria-hidden />
           Fiche Épreuve 2
@@ -249,7 +250,7 @@ function MemosPanel() {
                 <p className='mt-2 text-sm leading-relaxed text-[#111113]'>{m.body}</p>
                 <Link
                   href={m.href}
-                  className='mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#111113] underline-offset-2 hover:underline'
+                  className='mt-3 inline-flex min-h-11 items-center gap-1 px-1 text-sm font-semibold text-[#111113] underline-offset-2 hover:underline'
                 >
                   {m.cta}
                   <ArrowRight className='h-4 w-4' aria-hidden />
@@ -268,7 +269,7 @@ function MemosPanel() {
           </p>
           <p>
             Méthode détaillée :{' '}
-            <Link href='/epreuves/epreuve-2' className='font-semibold text-[#1a7f4b] underline'>
+            <Link href='/epreuves/epreuve-2' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#1a7f4b] underline'>
               page épreuve 2
             </Link>
             .
@@ -280,7 +281,7 @@ function MemosPanel() {
             depuis votre cahier de brouillon.
           </p>
           <p>
-            <Link href='/entrainement/recapitulatif' className='font-semibold text-[#111113] underline'>
+            <Link href='/entrainement/recapitulatif' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#111113] underline'>
               Tableau récap
             </Link>{' '}
             pour l’entraînement flash.
@@ -290,7 +291,7 @@ function MemosPanel() {
 
       <p className='text-center text-xs text-[#5f5f64]'>
         Rappels de méthode :{' '}
-        <Link href='/entrainement' className='text-[#1b4d3e] underline-offset-2 hover:underline'>
+        <Link href='/entrainement' className='inline-flex min-h-10 items-center px-1 text-[#1b4d3e] underline-offset-2 hover:underline'>
           hub Entraînement
         </Link>
         .

@@ -252,6 +252,7 @@ export default function EntrainementHubPage() {
         badge='RÉVISION'
         badgeClassName='text-[#1b4d3e]'
         title='Entraînement'
+        titleAs='h1'
         titleGradient
         size='display'
         subtitle='Chaque outil est étiqueté E1 / E2 / E3 selon l’épreuve qu’il sert le plus. Enchaînez d’abord les fondamentaux, puis le mode d’entraînement correspondant.'
@@ -294,11 +295,11 @@ export default function EntrainementHubPage() {
         </section>
 
         <p className='text-center text-sm text-[#5f5f64]'>
-          <Link href='/fondamentaux' className='font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
+          <Link href='/fondamentaux' className='inline-flex min-h-10 items-center px-1 font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
             Fiches fondamentaux
           </Link>
           {' · '}
-          <Link href='/epreuves' className='font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
+          <Link href='/epreuves' className='inline-flex min-h-10 items-center px-1 font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
             Détail des trois épreuves
           </Link>
         </p>

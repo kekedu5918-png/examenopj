@@ -143,7 +143,7 @@ export function SiteHeaderClient({
         <Link
           href='/dashboard/badges'
           className={cn(
-            'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft transition-colors hover:border-ij-border-strong',
+            'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft transition-colors hover:border-ij-border-strong',
             focusRing,
           )}
           aria-label={
@@ -160,7 +160,7 @@ export function SiteHeaderClient({
       ) : null}
       {isLoggedIn && initialXp !== null ? (
         <span
-          className='inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'
+          className='inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'
           aria-label={`${initialXp.toLocaleString('fr-FR')} points d'expérience`}
         >
           <strong className='font-bold tabular-nums text-ij-text'>{initialXp.toLocaleString('fr-FR')}</strong>
@@ -168,7 +168,7 @@ export function SiteHeaderClient({
         </span>
       ) : null}
       {examLabel ? (
-        <span className='inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'>
+        <span className='inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'>
           <strong className='font-bold tabular-nums text-ij-text'>{examLabel}</strong>
           <span className='text-ij-text-muted'>8 janvier 2027</span>
         </span>
@@ -200,7 +200,7 @@ export function SiteHeaderClient({
         <div className='px-6 pb-2 pt-7'>
           <BrandWordmark href={homeHref} />
         </div>
-        <nav className='flex-1 overflow-y-auto px-4 py-5' aria-label='Menu'>
+        <nav className='min-h-0 flex-1 overflow-y-auto px-4 py-5' aria-label='Menu'>
           <div className='space-y-1'>
             <SideNavLink href={homeHref} label='Accueil' icon={<Home />} active={pathname === '/' || pathname === '/account'} />
             <SideNavLink href='/fondamentaux' label='Fondamentaux' icon={<BookOpen />} active={isActivePath(pathname, '/fondamentaux')} />
@@ -216,7 +216,7 @@ export function SiteHeaderClient({
             </summary>
             <div className='ml-9 space-y-0.5 py-1'>
               {SITE_HEADER_EPREUVES_LINKS.map((item) => (
-                <Link key={item.href} href={item.href} className={cn('block rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
+                <Link key={item.href} href={item.href} className={cn('flex min-h-10 items-center rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
                   {item.label}
                 </Link>
               ))}
@@ -231,7 +231,7 @@ export function SiteHeaderClient({
             </summary>
             <div className='ml-9 space-y-0.5 py-1'>
               {SITE_HEADER_ENTRAINER_LINKS.map((item) => (
-                <Link key={item.href} href={item.href} className={cn('block rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
+                <Link key={item.href} href={item.href} className={cn('flex min-h-10 items-center rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
                   {item.label}
                 </Link>
               ))}
@@ -251,7 +251,7 @@ export function SiteHeaderClient({
           </div>
         </nav>
 
-        <div className='space-y-3 px-4 pb-6'>
+        <div className='shrink-0 space-y-3 bg-ij-surface px-4 pb-6 pt-2'>
           {examLabel ? (
             <div className='rounded-2xl border border-ij-accent/25 bg-ij-accent-soft px-4 py-3.5'>
               <p className='font-ij-serif text-2xl font-bold leading-none text-ij-accent'>{examLabel}</p>
@@ -275,10 +275,10 @@ export function SiteHeaderClient({
             </div>
           ) : (
             <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-sm'>
-              <Link href='/login' className={cn('rounded-md font-medium text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}>
+              <Link href='/login' className={cn('inline-flex min-h-10 items-center rounded-md px-1 font-medium text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}>
                 Connexion
               </Link>
-              <Link href='/inscription' className={cn('rounded-md font-semibold text-ij-accent hover:underline hover:underline-offset-4', focusRing)}>
+              <Link href='/inscription' className={cn('inline-flex min-h-10 items-center rounded-md px-1 font-semibold text-ij-accent hover:underline hover:underline-offset-4', focusRing)}>
                 Commencer gratuitement
               </Link>
             </div>
@@ -293,7 +293,7 @@ export function SiteHeaderClient({
           {isLoggedIn ? (
             <AccountMenu signOut={signOut} />
           ) : (
-            <Link href='/inscription' className={cn('inline-flex min-h-10 items-center rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}>
+            <Link href='/inscription' className={cn('inline-flex min-h-11 items-center rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}>
               Commencer gratuitement
             </Link>
           )}
@@ -306,7 +306,7 @@ export function SiteHeaderClient({
           <BrandWordmark href={homeHref} />
           <div className='flex shrink-0 items-center gap-2'>
             {!isPremium ? (
-              <Link href='/pricing' className={cn('inline-flex min-h-10 items-center rounded-full bg-ij-accent px-3.5 py-2 text-xs font-semibold text-white', focusRing)}>
+              <Link href='/pricing' className={cn('inline-flex min-h-11 items-center rounded-full bg-ij-accent px-3.5 py-2 text-xs font-semibold text-white', focusRing)}>
                 Premium
               </Link>
             ) : null}
@@ -325,7 +325,7 @@ export function SiteHeaderClient({
         <div className='flex gap-2 overflow-x-auto px-4 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' role='group' aria-label='Votre état de préparation'>
           {pills}
           {!isLoggedIn ? (
-            <Link href='/inscription' className={cn('inline-flex min-h-9 shrink-0 items-center rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm font-semibold text-ij-accent shadow-ij-soft', focusRing)}>
+            <Link href='/inscription' className={cn('inline-flex min-h-11 shrink-0 items-center rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm font-semibold text-ij-accent shadow-ij-soft', focusRing)}>
               Essai 7 jours, sans carte
             </Link>
           ) : null}
@@ -397,7 +397,7 @@ export function SiteHeaderClient({
                 <button
                   type='button'
                   onClick={() => setMobileOpen(false)}
-                  className={cn('rounded-lg p-2 text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}
+                  className={cn('flex h-11 w-11 items-center justify-center rounded-lg text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}
                   aria-label='Fermer'
                 >
                   <X className='h-5 w-5' aria-hidden />
@@ -448,14 +448,14 @@ export function SiteHeaderClient({
                 ))}
                 <MobileAccordion title='Épreuves'>
                   {SITE_HEADER_EPREUVES_LINKS.map((item) => (
-                    <Link key={item.href} href={item.href} className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
+                    <Link key={item.href} href={item.href} className='flex min-h-11 items-center border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
                       {item.label}
                     </Link>
                   ))}
                 </MobileAccordion>
                 <MobileAccordion title="S'entraîner">
                   {SITE_HEADER_ENTRAINER_LINKS.map((item) => (
-                    <Link key={item.href} href={item.href} className='block border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
+                    <Link key={item.href} href={item.href} className='flex min-h-11 items-center border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
                       {item.label}
                     </Link>
                   ))}
@@ -472,17 +472,17 @@ export function SiteHeaderClient({
               <div className='border-t border-ij-border p-4'>
                 {isLoggedIn ? (
                   <div className='flex flex-col gap-2'>
-                    <Link href='/account' className={cn('rounded-xl border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2', focusRing)} onClick={() => setMobileOpen(false)}>
+                    <Link href='/account' className={cn('flex min-h-11 items-center justify-center rounded-xl border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2', focusRing)} onClick={() => setMobileOpen(false)}>
                       Compte
                     </Link>
                     <AccountMenu signOut={signOut} />
                   </div>
                 ) : (
                   <div className='flex flex-col gap-2'>
-                    <Link href='/login' className={cn('rounded-xl border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2', focusRing)} onClick={() => setMobileOpen(false)}>
+                    <Link href='/login' className={cn('flex min-h-11 items-center justify-center rounded-xl border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2', focusRing)} onClick={() => setMobileOpen(false)}>
                       Connexion
                     </Link>
-                    <Link href='/inscription' className={cn('rounded-xl bg-ij-accent py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)} onClick={() => setMobileOpen(false)}>
+                    <Link href='/inscription' className={cn('flex min-h-11 items-center justify-center rounded-xl bg-ij-accent py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)} onClick={() => setMobileOpen(false)}>
                       Commencer gratuitement
                     </Link>
                   </div>

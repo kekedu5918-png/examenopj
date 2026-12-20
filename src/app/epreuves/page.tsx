@@ -96,7 +96,7 @@ export default function EpreuvesHubPage() {
               <strong>propre à l’épreuve 2</strong> pour la partie procédurale.
             </p>
             <p>
-              La <strong>qualification</strong> doit reprendre les éléments matériel et moral <strong>tels que dans le programme</strong>
+              La <strong>qualification</strong> doit reprendre les éléments matériel et moral <strong>tels que dans le programme</strong>{' '}
               (titres EXACTS), pas une paraphrase approximative.
             </p>
           </MethodoRappel>

@@ -24,8 +24,24 @@ export function ThemeHintSync() {
         return;
       }
 
-      const res = await fetch('/api/user-preferences', { credentials: 'include' });
-      if (!res.ok || cancelled) return;
+      // Visiteur non connecté : ne pas appeler l'API (401 en console).
+      // Le cookie de session Supabase SSR s'appelle sb-<ref>-auth-token
+      // (éventuellement découpé en .0/.1). Sans lui, thème clair par défaut.
+      const hasSessionCookie = document.cookie
+        .split(';')
+        .some((c) => c.trim().includes('-auth-token'));
+      if (!hasSessionCookie) {
+        setTheme('light');
+        return;
+      }
+
+      let res: Response;
+      try {
+        res = await fetch('/api/user-preferences', { credentials: 'include' });
+      } catch {
+        return; // réseau indisponible : thème local conservé, sans bruit
+      }
+      if (!res.ok || cancelled) return; // 401 session expirée : silencieux
 
       const data = (await res.json()) as { themeHint?: string | null };
       const hint = data.themeHint ?? null;

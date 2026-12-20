@@ -206,15 +206,16 @@ export function PricingThreeColumnPage({
           <p className='mt-1 text-sm text-ij-text-muted'>Pour découvrir</p>
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>46 fiches fondamentaux en accès libre</RowOk>
-            <RowOk>5 quiz par jour</RowOk>
-            <RowOk>Référentiel infractions (consultation)</RowOk>
-            <RowOk>Parcours en 7 leçons</RowOk>
-            <RowNo>Enquêtes complètes</RowNo>
-            <RowNo>Ateliers PV et rapport de synthèse</RowNo>
-            <RowNo>Quiz illimité</RowNo>
-            <RowNo>Flashcards filtrées</RowNo>
-            <RowNo>Modèles de PV</RowNo>
-            <RowNo>Articulation interactive</RowNo>
+            <RowOk>165 infractions, mode Par cœur mot pour mot inclus</RowOk>
+            <RowOk>Enquête Alpha en exemple gratuit</RowOk>
+            <RowOk>5 questions de quiz et 5 flashcards par jour</RowOk>
+            <RowOk>Parcours cadres d’enquête en 7 leçons (compte gratuit)</RowOk>
+            <RowOk>Articulation : exercice libre, corrigé Alpha inclus</RowOk>
+            <RowNo>9 enquêtes complètes Premium</RowNo>
+            <RowNo>Ateliers PV et rapport de synthèse, avec correction</RowNo>
+            <RowNo>Quiz et flashcards illimités</RowNo>
+            <RowNo>Méthodologies détaillées des épreuves 1, 2 et 3</RowNo>
+            <RowNo>Modèles de PV et modèles d’articulation Bravo / enquête incidente</RowNo>
           </ul>
           <Link
             href='/inscription'
@@ -234,7 +235,9 @@ export function PricingThreeColumnPage({
               Recommandé
             </span>
             <span className='rounded-full bg-ij-accent-soft px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
-              Paiement unique, sans renouvellement
+              {billing === 'monthly'
+                ? 'Sans engagement, résiliable à tout moment'
+                : 'Paiement unique, sans renouvellement'}
             </span>
           </div>
           <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Plan Premium</p>
@@ -251,12 +254,12 @@ export function PricingThreeColumnPage({
           )}
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>TOUT le contenu gratuit</RowOk>
-            <RowOk>46 fiches fondamentaux + référentiel infractions</RowOk>
             <RowOk>9 enquêtes Premium complètes + examen blanc chronométré</RowOk>
             <RowOk>Quiz illimité + stats de progression</RowOk>
-            <RowOk>Flashcards avec répétition espacée</RowOk>
+            <RowOk>Flashcards illimitées avec répétition espacée</RowOk>
+            <RowOk>Méthodologies détaillées des épreuves 1, 2 et 3</RowOk>
             <RowOk>Modèles de PV alignés sur le programme officiel</RowOk>
-            <RowOk>Articulation interactive</RowOk>
+            <RowOk>Articulation : modèles corrigés Bravo et enquête incidente</RowOk>
             <RowOk>Sujets d’entraînement PV et rapport avec correction</RowOk>
             <RowOk>Rapport de synthèse type examen</RowOk>
             <RowOk>Mises à jour au fil de la formation</RowOk>
@@ -341,7 +344,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Puis-je tester avant de payer ?',
-    a: "Oui. La création d'un compte donne accès à 7 jours d'essai complet, puis bascule en plan gratuit (5 quiz/jour, fiches fondamentaux en accès libre, parcours en 7 leçons). Aucune carte bancaire n'est demandée à l'inscription.",
+    a: "Oui. La création d'un compte donne accès à 7 jours d'essai complet, puis bascule en plan gratuit : 46 fiches fondamentaux, 165 infractions avec le mode Par cœur, enquête Alpha, exercice d'articulation avec corrigé Alpha, parcours en 7 leçons, et 5 questions de quiz comme 5 flashcards par jour. Aucune carte bancaire n'est demandée à l'inscription.",
   },
   {
     q: 'Comment fonctionne la garantie satisfait ou remboursé ?',
@@ -353,7 +356,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Y a-t-il des supports pour l'épreuve d'oral ?",
-    a: "Oui. Le contenu Premium couvre l'épreuve écrite (rédaction d'un PV ou d'un rapport de synthèse à partir d'une enquête) et fournit les fondamentaux de procédure pénale, articulation et juridictions de jugement nécessaires aux oraux d'admission.",
+    a: "Oui. La présentation de l'épreuve 3 est en accès libre, et sa méthodologie détaillée (préparation à l'oral, compte rendu au magistrat, structure et exemples) est incluse dans le Premium, comme les méthodologies détaillées des épreuves 1 et 2. Le Premium couvre aussi l'écrit : rédaction d'un PV ou d'un rapport de synthèse à partir d'une enquête, avec correction.",
   },
   {
     q: "Que se passe-t-il après l'examen ?",

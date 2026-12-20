@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import { CoursFichesListClient } from '@/components/cours/CoursFichesListClient';
 import { ResumeReadingCard } from '@/components/fondamentaux/ReadingProgress';
@@ -68,36 +67,20 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
         </div>
       </div>
 
-      <section aria-label='Fiches synthèse' className='mb-10'>
-        <h2 className='text-2xl font-bold tracking-tight text-ij-text'>Synthèses par thème</h2>
-        <p className='mt-1 text-sm text-ij-text-muted'>
-          L’essentiel en modules courts, tableaux et auto-test : garde à vue, libertés publiques, juridictions,
-          circonstances aggravantes, police judiciaire, classifications.
-        </p>
-        <div className='mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
-          <Link
-            href='/fondamentaux/garde-a-vue-audition-libre'
-            className='h-card flex min-h-[44px] flex-col justify-center px-5 py-4 transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
-          >
-            <span className='h-eyebrow'>Synthèse</span><span className='mt-1.5 font-ij-serif text-lg font-bold leading-snug text-ij-text'>Garde à vue et audition libre</span>
-            <span className='mt-1 text-xs leading-snug text-ij-text-muted'>
-              Placement, durées, droits, mineurs et auto-test pour l’oral.
-            </span>
-          </Link>
-          {SYNTHESES_THEMES.map((t) => (
-            <Link
-              key={t.slug}
-              href={`/fondamentaux/${t.slug}`}
-              className='h-card flex min-h-[44px] flex-col justify-center px-5 py-4 transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
-            >
-              <span className='h-eyebrow'>Synthèse</span><span className='mt-1.5 font-ij-serif text-lg font-bold leading-snug text-ij-text'>{t.titre}</span>
-              <span className='mt-1 line-clamp-2 text-xs leading-snug text-ij-text-muted'>{t.description}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <CoursFichesListClient items={items} basePath='/fondamentaux' initialQuery={initialQuery} />
+      {/* Synthèses rendues par le client pour suivre la même recherche que les fiches. */}
+      <CoursFichesListClient
+        items={items}
+        basePath='/fondamentaux'
+        initialQuery={initialQuery}
+        syntheses={[
+          {
+            slug: 'garde-a-vue-audition-libre',
+            titre: 'Garde à vue et audition libre',
+            description: 'Placement, durées, droits, mineurs et auto-test pour l’oral.',
+          },
+          ...SYNTHESES_THEMES.map((t) => ({ slug: t.slug, titre: t.titre, description: t.description })),
+        ]}
+      />
     </InteriorPageShell>
   );
 }

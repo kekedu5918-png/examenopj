@@ -719,8 +719,8 @@ export function AlphaPvFormalismFiche() {
           </FormationTip>
         </div>
         <p className='mt-4 text-center text-[11px] leading-relaxed text-ij-text-muted'>
-          Référence de travail : articles CPP cités d&apos;après le document centre (version indiquée par votre
-          formation — à croiser avec le texte en vigueur au jour de l&apos;examen).
+          Référence de travail : articles du code de procédure pénale cités d&apos;après le programme officiel de formation
+          (à croiser avec le texte en vigueur au jour de l&apos;examen).
         </p>
       </div>
     </div>

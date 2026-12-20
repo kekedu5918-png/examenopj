@@ -99,7 +99,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [query, setQuery] = useState(initialQuery);
+  const [query, setQuery] = useState(() => initialQuery || searchParams.get('q') || '');
   const [familyFilter, setFamilyFilter] = useState<InfractionFamily>(() => {
     const f = searchParams.get('famille');
     return INFRACTION_FAMILY_OPTIONS.some((o) => o.id === f) ? (f as InfractionFamily) : 'all';
@@ -130,9 +130,6 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     [catalog, focusParam],
   );
 
-  useEffect(() => {
-    setQuery(initialQuery);
-  }, [initialQuery]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -255,15 +252,15 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         titleGradient
         size='default'
         subtitle={`${catalog.length} infractions : cherchez sans accents, repérez les incontournables, cochez ce que vous maîtrisez.`}
-        className='mb-3'
+        className='mb-2 [&>p]:hidden sm:mb-3 sm:[&>p]:block'
       />
-      <div className='mb-4 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 sm:hidden'>
-        <div className='flex items-center justify-between text-sm'>
-          <span className='font-bold text-[#111113]'>Maîtrisées</span>
-          <span className='font-black tabular-nums text-[#111113]'>{masteredCount}<span className='text-[#5f5f64]'>/{catalog.length}</span> · {masteredPct}%</span>
-        </div>
-        <div className='mt-2 h-2 overflow-hidden rounded-full bg-[#f7f7f5]' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
-          <div className='h-full rounded-full bg-[#1a7f4b]' style={{ width: `${masteredPct}%` }} />
+      <div className='mb-3 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-3.5 py-2.5 sm:hidden'>
+        <div className='flex items-center gap-3 text-sm'>
+          <span className='shrink-0 font-bold text-[#111113]'>Maîtrisées</span>
+          <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f7f7f5]' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
+            <div className='h-full rounded-full bg-[#1a7f4b]' style={{ width: `${masteredPct}%` }} />
+          </div>
+          <span className='shrink-0 font-black tabular-nums text-[#111113]'>{masteredCount}<span className='text-[#5f5f64]'>/{catalog.length}</span> · {masteredPct}%</span>
         </div>
       </div>
 
@@ -298,7 +295,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         </div>
       </div>
 
-      <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+      <div className='mb-3 flex flex-wrap items-center justify-between gap-3 sm:mb-4'>
         <ViewToggle />
         <details className='group hidden max-w-xl text-sm text-[#5f5f64] sm:block'>
           <summary className='inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 font-semibold text-[#111113] transition hover:border-[#1b4d3e]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 [&::-webkit-details-marker]:hidden'>
@@ -317,7 +314,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       <ContentReviewStrip className='mb-5 hidden md:block' />
 
       <div id='infractions-filtres' className='scroll-mt-[68px]' />
-      <GlassCard radius='3xl' className='sticky top-[60px] z-30 mb-3 scroll-mt-[68px] space-y-3 border-[#e6e6e1] bg-[#ffffff]/95 p-3 shadow-ij-card backdrop-blur sm:p-4' padding=''>
+      <GlassCard radius='3xl' className='sticky top-[60px] z-30 mb-2.5 scroll-mt-[68px] space-y-2 border-[#e6e6e1] bg-[#ffffff]/95 p-2.5 shadow-ij-card backdrop-blur sm:mb-3 sm:space-y-3 sm:p-4' padding=''>
         <div className='relative'>
           <label htmlFor='inf-search' className='sr-only'>Rechercher une infraction, un article ou un thème</label>
           <Search className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6b6b70]' aria-hidden />
@@ -343,7 +340,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         </div>
 
         <div>
-          <p className='mb-1.5 text-[11px] font-bold uppercase tracking-wide text-[#6b6b70]'>Classification</p>
+          <p className='mb-1.5 hidden text-[11px] font-bold uppercase tracking-wide text-[#6b6b70] sm:block'>Classification</p>
           <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' role='group' aria-label='Filtrer par classification'>
             {INFRACTION_FAMILY_OPTIONS.map((opt) => (
               <button
@@ -353,7 +350,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
                 aria-pressed={familyFilter === opt.id}
                 onClick={() => setFamilyFilter(opt.id)}
                 className={cn(
-                  'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
+                  'inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold transition sm:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
                   familyFilter === opt.id
                     ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white'
                     : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64] hover:border-[#1b4d3e]/40 hover:text-[#111113]',
@@ -370,7 +367,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
 
       </GlassCard>
 
-      <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
+      <div className='mb-2 flex flex-wrap items-center justify-between gap-2 sm:mb-3'>
         <p className='flex items-center gap-2 text-sm font-semibold text-[#111113]' aria-live='polite'>
           <BookOpen className='h-4 w-4 shrink-0 text-[#1b4d3e]' aria-hidden />
           {filtered.length} infraction{filtered.length > 1 ? 's' : ''} affichée

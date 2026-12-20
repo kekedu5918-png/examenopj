@@ -32,11 +32,13 @@ describe('peines et circonstances aggravantes des 165 fiches', () => {
     expect(rows.filter((i) => (i.peines?.aggravantes.length ?? 0) > 0)).toHaveLength(agg);
   });
 
-  it('les 5 fiches sans peine simple sont les fiches hors fascicule', () => {
+  it('les 5 fiches sans peine simple le disent en libellé candidat', () => {
     const sans = catalog.filter((i) => !i.peines?.peineSimple);
     expect(sans).toHaveLength(5);
     for (const item of sans) {
-      expect(normalizeForSearch(item.peines?.source ?? '')).toContain('hors fascicule');
+      expect(normalizeForSearch(item.peines?.source ?? '')).toContain(
+        'peine simple non renseignee dans le programme officiel',
+      );
     }
   });
 

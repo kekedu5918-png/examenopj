@@ -15,10 +15,17 @@ type Props = {
 };
 
 function formatPedagogicalSource(raw: string | null): string {
-  if (!raw) return 'N/A';
-  const m = raw.trim().match(/^F(\d{1,2})$/i);
+  if (!raw?.trim()) return 'Thème du programme';
+  // La base peut contenir un code interne seul (« F03 ») ou noyé dans un
+  // libellé (« Fascicule F03 … ») : on n'affiche que le thème candidat.
+  const m = raw.match(/\bF(\d{1,2})\b/i);
   if (m) return themeShortLabel(Number(m[1]));
-  return raw;
+  const cleaned = raw
+    .replace(/\bfascicules?\b/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s—–-]+|[\s—–-]+$/g, '')
+    .trim();
+  return cleaned || 'Thème du programme';
 }
 
 export default async function InfractionsPage({ searchParams }: Props) {

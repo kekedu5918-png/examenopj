@@ -357,10 +357,20 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     setIndex(0);
   };
 
+  /**
+   * Taille réelle de la prochaine session : jamais plus que le plafond de
+   * session (20) ni, en gratuit, que le quota restant du jour. C'est elle
+   * qu'on annonce — pas la taille de la sélection filtrée.
+   */
+  const sessionCap = flashRemainingToday ?? 20;
+  const sessionSize = Math.min(20, playableForMode.length, sessionCap);
+
   const dueCounts = useMemo(() => {
     const { due, fresh } = orderByDue(playableForMode, schedule);
     return { due: due.length, fresh: fresh.length };
   }, [playableForMode, schedule]);
+
+  const dueSessionSize = Math.min(20, dueCounts.due, sessionCap);
 
   const prepared = index < deck.length ? deck[index] : null;
   const fascMeta = prepared ? fasciculeMeta(prepared.card.fascicule) : null;
@@ -370,7 +380,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       {phase === 'select' ? (
         <>
           <h1 className='[font-family:Georgia,serif] text-2xl font-black tracking-tight text-[#111113] sm:text-3xl'>Flashcards</h1>
-          <p className='mt-1 text-sm text-[#5f5f64]'>Rappel actif : récitez de tête, retournez, auto-évaluez-vous. Sessions plafonnées à 20 cartes.</p>
+          <p className='mt-1 text-sm text-[#5f5f64]'>Rappel actif : récitez de tête, retournez, auto-évaluez-vous. {maxFlashcardsPerDay != null ? `En gratuit : ${maxFlashcardsPerDay} cartes par jour.` : 'Sessions plafonnées à 20 cartes.'}</p>
         </>
       ) : null}
 
@@ -387,18 +397,19 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
               {dueCounts.due > 0 ? `${dueCounts.due} carte${dueCounts.due > 1 ? 's' : ''} due${dueCounts.due > 1 ? 's' : ''} aujourd’hui` : 'Aucune carte due — place aux nouvelles'}
             </p>
             <p className='mt-1 text-sm text-[#5f5f64]'>
-              {Math.min(20, playableForMode.length)} cartes max · ~{Math.max(1, Math.ceil(Math.min(20, playableForMode.length) * 0.4))} min · {dueCounts.fresh} nouvelles disponibles
+              {sessionSize} carte{sessionSize > 1 ? 's' : ''} dans cette session · ~{Math.max(1, Math.ceil(sessionSize * 0.4))} min · {dueCounts.fresh} nouvelles disponibles
+              {maxFlashcardsPerDay != null ? ` · quota gratuit : ${flashRemainingToday} restante${(flashRemainingToday ?? 0) > 1 ? 's' : ''} aujourd’hui sur ${maxFlashcardsPerDay}/jour` : null}
             </p>
             {dueCounts.due > 0 ? (
               <button type='button' onClick={handleStartDue} className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95'>
-                <RotateCcw className='h-5 w-5' aria-hidden /> Réviser ce qui est dû · {Math.min(20, dueCounts.due)} cartes
+                <RotateCcw className='h-5 w-5' aria-hidden /> Réviser ce qui est dû · {dueSessionSize} carte{dueSessionSize > 1 ? 's' : ''}
               </button>
             ) : null}
             <button type='button' disabled={playableForMode.length === 0 || flashRemainingToday === 0} onClick={handleStart}
               className={dueCounts.due > 0
                 ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 px-6 py-2.5 text-sm font-bold text-[#1b4d3e] disabled:opacity-40'
                 : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95 disabled:opacity-40'}>
-              <Play className='h-5 w-5' aria-hidden /> Lancer · ~{Math.max(1, Math.ceil(Math.min(20, playableForMode.length) * 0.4))} min
+              <Play className='h-5 w-5' aria-hidden /> Lancer · {sessionSize} carte{sessionSize > 1 ? 's' : ''} · ~{Math.max(1, Math.ceil(sessionSize * 0.4))} min
             </button>
           </section>
           <button type='button' aria-expanded={customOpen} onClick={() => setCustomOpen((v) => !v)}
@@ -548,11 +559,18 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                       )}
                     </span>
                     <div className='flex items-center gap-2'>
-                      <span className='font-bold tabular-nums text-[#9a6b12]'>{playableForMode.length}</span>
+                      <span className='font-bold tabular-nums text-[#9a6b12]'>{sessionSize} carte{sessionSize > 1 ? 's' : ''}</span>
                       <span className='text-[#5f5f64]'>·</span>
-                      <span className='text-[#5f5f64]'>~{Math.max(1, Math.ceil(playableForMode.length * 0.25))} min</span>
+                      <span className='text-[#5f5f64]'>~{Math.max(1, Math.ceil(sessionSize * 0.25))} min</span>
                     </div>
                   </div>
+                  {maxFlashcardsPerDay != null ? (
+                    <p className='text-sm text-[#5f5f64]'>
+                      Gratuit : {flashRemainingToday} carte{(flashRemainingToday ?? 0) > 1 ? 's' : ''} restante{(flashRemainingToday ?? 0) > 1 ? 's' : ''} aujourd’hui (quota {maxFlashcardsPerDay}/jour), illimité en Premium.
+                    </p>
+                  ) : (
+                    <p className='text-sm text-[#5f5f64]'>Sessions plafonnées à 20 cartes : relancez pour continuer la sélection.</p>
+                  )}
                   <button
                     type='button'
                     disabled={flashRemainingToday === 0}
@@ -601,6 +619,11 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
           know={know}
           review={review}
           dontKnow={dontKnow}
+          quotaExhausted={
+            maxFlashcardsPerDay != null &&
+            getDailyFlashcardReviewCount() >= maxFlashcardsPerDay
+          }
+          quotaPerDay={maxFlashcardsPerDay}
           onReviewWeak={handleReviewWeak}
           onRestartAll={handleRestartAll}
           onChangeFascicule={handleChangeFascicule}

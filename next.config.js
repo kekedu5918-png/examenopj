@@ -108,6 +108,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/signup', destination: '/inscription', permanent: true },
+      { source: '/tarifs', destination: '/pricing', permanent: true },
+      // FAQ réelle : section « Questions fréquentes » de l'accueil (id='faq').
+      { source: '/faq', destination: '/#faq', permanent: true },
       { source: '/accueil', destination: '/account', permanent: true },
       { source: '/bienvenue', destination: '/account', permanent: true },
       { source: '/guide-revision-opj', destination: '/entrainement', permanent: true },
@@ -162,8 +165,17 @@ const nextConfig = {
       { source: '/about-us', destination: '/a-propos', permanent: true },
       { source: '/guide', destination: '/entrainement', permanent: true },
       { source: '/methode', destination: '/entrainement', permanent: true },
-      // Domaine canonique : www.examenopj.fr (Vercel redirige l'apex vers www ;
-      // ne pas rediriger www vers l'apex ici, cela cree une boucle de redirection).
+      // Domaine canonique : www.examenopj.fr (ne pas rediriger www vers
+      // l'apex ici, cela cree une boucle de redirection).
+      // `permanent: true` = 308. Si Vercel intercepte l'apex au niveau
+      // domaine avant Next, c'est le reglage Domains de Vercel qui fixe le
+      // code renvoye : a verifier la-bas si l'apex ne renvoie pas 308.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'examenopj.fr' }],
+        destination: 'https://www.examenopj.fr/:path*',
+        permanent: true,
+      },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'examenopj.vercel.app' }],

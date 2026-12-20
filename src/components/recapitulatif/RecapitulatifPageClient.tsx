@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
@@ -24,7 +25,8 @@ import { cn } from '@/utils/cn';
 function themeBadgeFromFascicule(fasc: string): string {
   const m = fasc.match(/^F(\d{1,2})$/);
   if (m) return themeShortLabel(Number(m[1]));
-  return fasc;
+  // Jamais le code interne brut à l'écran, même si la donnée dérive.
+  return 'Thème du programme';
 }
 
 function parseRecapQuery(f?: string): RecapFasciculeFilter {
@@ -108,17 +110,22 @@ export function RecapitulatifPageClient({
   /** Ouvre directement la vue « Priorité examen OPJ » (ex. lien parcours candidat). */
   initialPrioriteVue?: boolean;
 }) {
-  const [filter, setFilter] = useState<RecapFasciculeFilter>(() => parseRecapQuery(initialFasc));
-  const [vueConcours, setVueConcours] = useState(() => Boolean(initialPrioriteVue));
+  const searchParams = useSearchParams();
+  const urlFasc = initialFasc ?? searchParams.get('f') ?? undefined;
+  const urlPriorite = initialPrioriteVue ?? (searchParams.get('priorite') === '1' || searchParams.get('priorite') === 'true');
+  const [filter, setFilter] = useState<RecapFasciculeFilter>(() => parseRecapQuery(urlFasc));
+  const [vueConcours, setVueConcours] = useState(() => Boolean(urlPriorite));
   const [prioriteTier, setPrioriteTier] = useState<RecapPriorite | 'all'>('all');
 
   useEffect(() => {
-    setFilter(parseRecapQuery(initialFasc));
-  }, [initialFasc]);
+    setFilter(parseRecapQuery(urlFasc));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlFasc]);
 
   useEffect(() => {
-    setVueConcours(Boolean(initialPrioriteVue));
-  }, [initialPrioriteVue]);
+    setVueConcours(Boolean(urlPriorite));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlPriorite]);
 
   const sections = useMemo(() => {
     const base = vueConcours ? filterRecapSectionsPrioritaires(filter) : filterRecapSections(filter);

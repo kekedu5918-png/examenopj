@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description:
     'Entraînement rédaction PV OPJ — mise en situation, chronomètre, correction automatique par IA (note /20 et commentaires structurés).',
   robots: { index: true, follow: true },
+  alternates: { canonical: '/entrainement/redaction-pv' },
 };
 
 type Props = { searchParams: { sujet?: string; modele?: string } };
