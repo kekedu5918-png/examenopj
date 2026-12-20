@@ -90,7 +90,7 @@ const nextConfig = {
       // Ne pas indexer les déploiements *.vercel.app et autres hôtes non canoniques
       {
         source: '/:path*',
-        has: [{ type: 'host', value: '(?!examenopj\\.fr).*' }],
+        has: [{ type: 'host', value: '(?!(www\\.)?examenopj\\.fr$).*' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
     ];
