@@ -123,4 +123,42 @@ describe('assembleDailyHabit — mission, indice, série réels', () => {
     expect(habit.readiness.index).toBeGreaterThan(0);
     expect(habit.readiness.index).toBeLessThanOrEqual(100);
   });
+
+  it('lignes Par cœur exclues des cartes dues, ancrées et du quota flashcards', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        flashcardReviews: [
+          // 10 fiches Par cœur dues et « ancrées », révisées aujourd'hui.
+          ...Array.from({ length: 10 }, (_, i) => ({
+            card_id: `par-coeur:def-${i}`,
+            interval_days: 30,
+            next_review_at: '2026-12-19T08:00:00Z',
+            scope: 'par-coeur',
+            updated_at: '2026-12-20T09:00:00Z',
+          })),
+          // 1 vraie flashcard due.
+          {
+            card_id: 'fc-1',
+            interval_days: 6,
+            next_review_at: '2026-12-19T08:00:00Z',
+            scope: 'all',
+            updated_at: '2026-12-18T09:00:00Z',
+          },
+        ],
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    const due = habit.mission.quests.find((q) => q.kind === 'due_cards');
+    expect(due?.target).toBe(1);
+    expect(due?.detail).toContain('1 carte due');
+    const anchored = habit.readiness.components.find((c) => c.key === 'anchoredCards');
+    expect(anchored?.numerator).toBe(1);
+    expect(anchored?.denominator).toBe(418);
+    const definitions = habit.readiness.components.find((c) => c.key === 'definitions');
+    expect(definitions?.denominator).toBe(164);
+  });
 });

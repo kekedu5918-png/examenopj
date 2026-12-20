@@ -26,7 +26,7 @@ export async function getFlashcardReviewSummary(userId: string): Promise<Flashca
   const supabase = await createSupabaseServerClient();
   const { data, error } = await (supabase as unknown as SupabaseClient<any>)
     .from('flashcard_reviews')
-    .select('bucket, updated_at')
+    .select('bucket, scope, updated_at')
     .eq('user_id', userId);
 
   if (error) {
@@ -34,7 +34,10 @@ export async function getFlashcardReviewSummary(userId: string): Promise<Flashca
     return { totalCards: 0, know: 0, review: 0, dontKnow: 0, lastUpdated: null };
   }
 
-  const rows = (data ?? []) as Pick<FlashcardReviewRow, 'bucket' | 'updated_at'>[];
+  // Exclure les lignes « Par cœur » : ce résumé ne compte que les flashcards.
+  const rows = ((data ?? []) as Array<
+    Pick<FlashcardReviewRow, 'bucket' | 'updated_at'> & { scope: string | null }
+  >).filter((r) => r.scope !== 'par-coeur');
   let last: string | null = null;
   for (const r of rows) {
     if (r.updated_at && (!last || r.updated_at > last)) last = r.updated_at;

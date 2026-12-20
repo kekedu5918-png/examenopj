@@ -127,14 +127,16 @@ async function searchMarkdownFiches(qNorm: string): Promise<LocalSearchHit[]> {
 function searchQuizzes(qNorm: string): LocalSearchHit[] {
   const hits: LocalSearchHit[] = [];
   for (const q of quizQuestions) {
-    const haystack = normalize(`${q.question} ${q.options.join(' ')} ${q.explication ?? ''} ${q.article ?? ''}`);
-    if (!haystack.includes(qNorm)) continue;
+    // Recherche sur la question seule : ni les propositions, ni
+    // l'explication, ni la réponse ne doivent fuiter dans les résultats
+    // (la correction n'est livrée qu'après réponse, côté serveur).
+    if (!normalize(q.question).includes(qNorm)) continue;
     hits.push({
       type: 'quiz',
       title: q.question,
-      excerpt: q.explication ? buildExcerpt(q.explication, qNorm) : `Réponse : ${q.options[q.correctIndex] ?? '?'}`,
-      href: `/entrainement/quiz?fascicule=${q.theme}`,
-      tag: q.article ?? q.domaine,
+      excerpt: 'Question de quiz — correction après réponse.',
+      href: `/entrainement/quiz?mode=module&f=${q.theme}`,
+      tag: q.domaine,
     });
     if (hits.length >= 30) break;
   }

@@ -9,14 +9,19 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import {
+  fetchDiagnosticQuestions,
+  submitDiagnosticAnswer,
+} from '@/features/entrainement/client';
+import {
   completeDiagnostic,
   saveOnboardingStage,
   skipOnboarding,
 } from '@/features/onboarding/actions/onboarding-actions';
 import {
-  DIAGNOSTIC_QUESTIONS,
   DIAGNOSTIC_SESSION_STORAGE_KEY,
   type DiagnosticAnswer,
+  type DiagnosticAnswerFeedback,
+  type DiagnosticQuestionDTO,
   type DiagnosticResult,
   type FormationPhase,
 } from '@/features/onboarding/types';
@@ -287,31 +292,48 @@ function Stage3Diagnostic({
   submitError: string | null;
 }) {
   const [hydrated, setHydrated] = useState(false);
+  const [questions, setQuestions] = useState<DiagnosticQuestionDTO[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>([]);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const [showFeedback, setShowFeedback] = useState(false);
+  const [feedback, setFeedback] = useState<DiagnosticAnswerFeedback | null>(null);
+  const showFeedback = feedback !== null;
 
+  // Questions distribuées par le serveur, sans réponse ni explication.
   useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem(DIAGNOSTIC_SESSION_STORAGE_KEY);
-      if (!raw) {
-        setHydrated(true);
-        return;
-      }
-      const parsed = JSON.parse(raw) as { currentQ?: number; answers?: DiagnosticAnswer[] };
-      if (parsed && typeof parsed.currentQ === 'number' && Array.isArray(parsed.answers)) {
-        const q = parsed.currentQ;
-        const ans = parsed.answers;
-        if (q >= 0 && q < DIAGNOSTIC_QUESTIONS.length && ans.length === q) {
-          setCurrentQ(q);
-          setAnswers(ans);
+    let cancelled = false;
+    void fetchDiagnosticQuestions()
+      .then((loaded) => {
+        if (cancelled) return;
+        setQuestions(loaded);
+        try {
+          const raw = sessionStorage.getItem(DIAGNOSTIC_SESSION_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw) as { currentQ?: number; answers?: DiagnosticAnswer[] };
+            if (parsed && typeof parsed.currentQ === 'number' && Array.isArray(parsed.answers)) {
+              const q = parsed.currentQ;
+              const ans = parsed.answers;
+              if (q >= 0 && q < loaded.length && ans.length === q) {
+                setCurrentQ(q);
+                setAnswers(ans);
+              }
+            }
+          }
+        } catch {
+          /* ignore */
         }
-      }
-    } catch {
-      /* ignore */
-    }
-    setHydrated(true);
+        setHydrated(true);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadError('Diagnostic indisponible pour le moment — réessayez.');
+          setHydrated(true);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const persistProgress = (q: number, nextAnswers: DiagnosticAnswer[]) => {
@@ -325,23 +347,31 @@ function Stage3Diagnostic({
     }
   };
 
-  const question = DIAGNOSTIC_QUESTIONS[currentQ];
-  const isCorrect = selectedAnswer === question.correct;
-  const isLast = currentQ === DIAGNOSTIC_QUESTIONS.length - 1;
+  const question = questions[currentQ];
+  const isCorrect = feedback?.isCorrect ?? false;
+  const isLast = currentQ === questions.length - 1;
 
-  const handleSelect = (optionId: string) => {
-    if (showFeedback) return;
+  const handleSelect = async (optionId: string) => {
+    if (showFeedback || !question) return;
     setSelectedAnswer(optionId);
-    setShowFeedback(true);
+    try {
+      setFeedback(
+        await submitDiagnosticAnswer({ questionId: question.id, answerId: optionId }),
+      );
+    } catch {
+      setSelectedAnswer(null);
+      setLoadError('Correction impossible pour le moment — réessayez votre choix.');
+    }
   };
 
   const handleNext = () => {
+    if (!question) return;
     const newAnswers = [
       ...answers,
       {
         question_id: question.id,
         answer: selectedAnswer ?? 'd',
-        correct: selectedAnswer === question.correct,
+        correct: feedback?.isCorrect ?? false,
       },
     ];
     setAnswers(newAnswers);
@@ -352,18 +382,18 @@ function Stage3Diagnostic({
       const nextQ = currentQ + 1;
       setCurrentQ(nextQ);
       setSelectedAnswer(null);
-      setShowFeedback(false);
+      setFeedback(null);
       persistProgress(nextQ, newAnswers);
     }
   };
 
-  if (!hydrated) {
+  if (!hydrated || !question) {
     return (
       <OnboardingStage
         step={3}
         total={4}
         title='⚡ Diagnostic éclair'
-        subtitle='Chargement…'
+        subtitle={loadError ?? 'Chargement…'}
       >
         <div className='h-32 animate-pulse rounded-xl bg-[#f1f1ee]' />
       </OnboardingStage>
@@ -391,6 +421,12 @@ function Stage3Diagnostic({
           </div>
         ) : null}
 
+        {loadError ? (
+          <div className='mb-4 rounded-lg border border-[#c0392b]/40 bg-white px-3 py-2 text-sm text-[#c0392b]'>
+            {loadError}
+          </div>
+        ) : null}
+
         {submitError ? (
           <div className='mb-4 rounded-lg border border-[#c0392b]/40 bg-white px-3 py-2 text-sm text-[#c0392b]'>
             {submitError}
@@ -399,7 +435,7 @@ function Stage3Diagnostic({
 
       <div className='mb-5'>
         <div className='mb-4 flex gap-1'>
-          {DIAGNOSTIC_QUESTIONS.map((_, i) => (
+          {questions.map((_, i) => (
             <div
               key={i}
               className={cn(
@@ -416,7 +452,7 @@ function Stage3Diagnostic({
       <div className='space-y-2'>
         {question.options.map((opt) => {
           const isSelected = selectedAnswer === opt.id;
-          const isRight = showFeedback && opt.id === question.correct;
+          const isRight = showFeedback && opt.id === feedback?.correctId;
           const isWrong = showFeedback && isSelected && !isCorrect;
 
           return (
@@ -445,7 +481,7 @@ function Stage3Diagnostic({
           )}
         >
           {isCorrect ? '✅ Bonne réponse ! ' : '❌ Pas tout à fait. '}
-          <span className='text-[#111113]'>{question.explanation}</span>
+          <span className='text-[#111113]'>{feedback?.explanation}</span>
         </div>
       )}
 

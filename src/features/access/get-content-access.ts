@@ -1,3 +1,7 @@
+import {
+  FREEMIUM_FLASHCARDS_PER_DAY,
+  FREEMIUM_QUIZ_QUESTIONS_PER_DAY,
+} from '@/features/access/quota-limits';
 import { isUserInSignupTrialPeriod } from '@/features/access/trial-window';
 import { getPremiumPass } from '@/features/account/controllers/get-premium-pass';
 import { getSession } from '@/features/account/controllers/get-session';
@@ -5,11 +9,8 @@ import { getSubscription } from '@/features/account/controllers/get-subscription
 
 export { TRIAL_DAYS } from '@/features/access/trial-window';
 
-/** Questions comptées par session de quiz (réponses soumises). */
-export const FREEMIUM_QUIZ_QUESTIONS_PER_DAY = 5;
-
-/** Flashcards : une “prise en compte” = réponse (Je sais / À revoir / Je ne sais pas). */
-export const FREEMIUM_FLASHCARDS_PER_DAY = 5;
+/** Plafonds gratuits du jour (Europe/Paris), réservés à l'émission serveur. */
+export { FREEMIUM_FLASHCARDS_PER_DAY, FREEMIUM_QUIZ_QUESTIONS_PER_DAY };
 
 export type ContentAccessSnapshot = {
   tier: 'full' | 'freemium';

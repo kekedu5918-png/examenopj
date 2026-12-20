@@ -4,7 +4,7 @@ import { quizQuestions } from '@/data/quiz-questions';
 
 describe('explications du quiz', () => {
   it('chaque question servie a une explication non vide', () => {
-    expect(quizQuestions.length).toBe(232);
+    expect(quizQuestions.length).toBe(253);
     const sans = quizQuestions.filter((q) => !q.explication?.trim());
     expect(sans.map((q) => q.id)).toEqual([]);
   });

@@ -10,7 +10,7 @@ import {
 } from '@/components/access/freemium-daily-quota';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { type QuizQuestion } from '@/data/types';
+import type { QuizDomaine } from '@/features/entrainement/types';
 import { cn } from '@/utils/cn';
 
 import { type QuizAnswerMode, type QuizMode } from './quiz-utils';
@@ -25,8 +25,8 @@ export type QuizSetupViewProps = {
   setMode: (m: QuizMode) => void;
   theme: number;
   setTheme: (n: number) => void;
-  domain: QuizQuestion['domaine'];
-  setDomain: (d: QuizQuestion['domaine']) => void;
+  domain: QuizDomaine;
+  setDomain: (d: QuizDomaine) => void;
   themeOptions: { numero: number; titre: string }[];
   limit: 10 | 20 | 30 | 'all';
   setLimit: (l: 10 | 20 | 30 | 'all') => void;
@@ -34,6 +34,8 @@ export type QuizSetupViewProps = {
   setAnswerMode: (a: QuizAnswerMode) => void;
   poolPreviewLength: number;
   onLaunch: () => void;
+  launching?: boolean;
+  launchError?: string | null;
   quotaBlocked: boolean;
   mistakeQueueCount?: number;
   onReviewQueue?: () => void;
@@ -52,6 +54,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
     maxDailyQuiz, quizUsedToday, quizRemainingToday, streakDays, localBest,
     mode, setMode, theme, setTheme, domain, setDomain, themeOptions,
     limit, setLimit, answerMode, setAnswerMode, poolPreviewLength, onLaunch,
+    launching = false, launchError = null,
     quotaBlocked, mistakeQueueCount = 0, onReviewQueue,
   } = props;
   const [customOpen, setCustomOpen] = useState(false);

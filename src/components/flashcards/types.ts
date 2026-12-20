@@ -1,13 +1,17 @@
-import type { Flashcard } from '@/data/flashcards-data';
+import type {
+  ContentStudyMode,
+  FlashcardFacet,
+  FlashcardRectoDTO,
+} from '@/features/entrainement/types';
 
-export type FlashcardFacet = 'materiel' | 'moral' | 'materielMoral';
+export type { ContentStudyMode, FlashcardFacet };
 
-/** Modes proposés à l’écran ; le cadre légal est affiché sur le recto, pas interrogé au verso. */
-export type ContentStudyMode = 'materiel' | 'moral' | 'mixed';
-
+/**
+ * Carte distribuée par le serveur : recto seul. Le verso est livré par
+ * l'endpoint de révélation au retournement de la carte.
+ */
 export type PreparedFlashcard = {
-  card: Flashcard;
-  facet: FlashcardFacet;
+  card: FlashcardRectoDTO;
   /** Carte due aujourd'hui dans la file de répétition espacée. */
   due?: boolean;
 };

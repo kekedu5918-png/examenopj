@@ -3,6 +3,7 @@
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { Database } from '@/libs/supabase/types';
 
+import { isDiagnosticAnswerCorrect } from '../diagnostic-questions';
 import type { DiagnosticAnswer, DiagnosticLevel, DiagnosticResult, FormationPhase, PersonalizedPlan } from '../types';
 
 type OnboardingProgressInsert = Database['public']['Tables']['onboarding_progress']['Insert'];
@@ -234,8 +235,14 @@ export type CompleteDiagnosticResponse = {
 export async function completeDiagnostic(
   formationPhase: FormationPhase,
   weaknesses: string[],
-  answers: DiagnosticAnswer[],
+  rawAnswers: DiagnosticAnswer[],
 ): Promise<CompleteDiagnosticResponse> {
+  // Justesse recalculée côté serveur depuis la banque du diagnostic :
+  // le drapeau `correct` envoyé par le client n'est pas cru.
+  const answers = rawAnswers.map((a) => ({
+    ...a,
+    correct: isDiagnosticAnswerCorrect(a.question_id, a.answer),
+  }));
   const levelData = calculateDiagnosticLevel(answers);
   const plan = generatePlan(formationPhase, weaknesses, levelData.level);
   const feedback = buildStrengthsFeedback(answers);

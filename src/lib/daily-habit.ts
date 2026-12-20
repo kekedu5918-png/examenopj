@@ -72,6 +72,12 @@ export function assembleDailyHabit(input: {
   const distinctToday = (kind: string) =>
     new Set(journalToday.filter((r) => r.kind === kind).map((r) => r.source_ref)).size;
 
+  // Les lignes « Par cœur » (scope `par-coeur`, fiches infractions) vivent
+  // dans la même table que les flashcards : elles ne doivent ni gonfler
+  // les cartes dues/ancrées (dénominateur 418) ni consommer le quota
+  // flashcards. Les définitions ont leur propre composante (164).
+  const flashcardRows = rows.flashcardReviews.filter((c) => c.scope !== 'par-coeur');
+
   const quizToday = rows.quizAttempts.filter((a) => parisDayOf(a.created_at) === parisDay);
   const quizQuestionsToday = quizToday.reduce((sum, a) => sum + Math.max(0, a.total || 0), 0);
   // Flashcards du jour : journal d'abord ; à défaut (activité antérieure au
@@ -81,7 +87,7 @@ export function assembleDailyHabit(input: {
     flashcardsFromJournal > 0
       ? flashcardsFromJournal
       : new Set(
-          rows.flashcardReviews
+          flashcardRows
             .filter((c) => parisDayOf(c.updated_at) === parisDay)
             .map((c) => c.card_id),
         ).size;
@@ -110,7 +116,7 @@ export function assembleDailyHabit(input: {
   const mission = buildDailyMission({
     parisDay,
     hasFullAccess: input.hasFullAccess,
-    dueCards: rows.flashcardReviews.map((c) => ({
+    dueCards: flashcardRows.map((c) => ({
       cardId: c.card_id,
       nextReviewAt: c.next_review_at,
       intervalDays: c.interval_days ?? 0,
@@ -138,7 +144,7 @@ export function assembleDailyHabit(input: {
       fasciculeNum: a.fascicule_num,
       percent: a.percent,
     })),
-    flashcardReviews: rows.flashcardReviews.map((c) => ({
+    flashcardReviews: flashcardRows.map((c) => ({
       cardId: c.card_id,
       intervalDays: c.interval_days ?? 0,
     })),

@@ -5,45 +5,62 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CheckCircle, XCircle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import type { QuizAnswerResponse } from '@/features/entrainement/types';
 import { cn } from '@/utils/cn';
 
 export interface QuizCardProps {
   question: string;
   options: string[];
-  correctIndex: number;
-  explanation: string;
-  article?: string;
   questionNumber: number;
   totalQuestions: number;
+  /**
+   * Correction serveur : la bonne réponse et l'explication ne sont
+   * connues du client qu'après l'envoi du choix.
+   */
+  onSubmit: (selectedIndex: number) => Promise<QuizAnswerResponse>;
   onAnswer: (isCorrect: boolean, selectedIndex: number) => void;
 }
 
 export function QuizCard({
   question,
   options,
-  correctIndex,
-  explanation,
-  article,
   questionNumber,
   totalQuestions,
+  onSubmit,
   onAnswer,
 }: QuizCardProps) {
   const reduceMotion = useReducedMotion();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const answered = selectedIndex !== null;
+  const [feedback, setFeedback] = useState<QuizAnswerResponse | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const answered = feedback !== null;
+  const correctIndex = feedback?.correctIndex ?? -1;
+  const explanation = feedback?.explanation ?? '';
+  const article = feedback?.article ?? undefined;
 
-  const isCorrectChoice = answered && selectedIndex === correctIndex;
+  const isCorrectChoice = answered && feedback.isCorrect;
   const progressPct =
     totalQuestions > 0 ? Math.min(100, (questionNumber / totalQuestions) * 100) : 0;
 
-  function handleOptionClick(index: number) {
-    if (answered) return;
+  async function handleOptionClick(index: number) {
+    if (answered || submitting) return;
     setSelectedIndex(index);
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      setFeedback(await onSubmit(index));
+    } catch {
+      setSelectedIndex(null);
+      setSubmitError('Correction impossible pour le moment — réessayez votre choix.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function handleContinue() {
-    if (selectedIndex === null) return;
-    onAnswer(selectedIndex === correctIndex, selectedIndex);
+    if (selectedIndex === null || !feedback) return;
+    onAnswer(feedback.isCorrect, selectedIndex);
   }
 
   const springPop = reduceMotion ? { scale: 1 } : { scale: [1, 1.05, 1] };
@@ -100,7 +117,7 @@ export function QuizCard({
               key={index}
               type="button"
               onClick={() => handleOptionClick(index)}
-              disabled={answered}
+              disabled={answered || submitting}
               className={cn(
                 'relative flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-colors md:text-base',
                 'border-[#e6e6e1] bg-white text-[#111113] shadow-ij-card',
@@ -134,6 +151,13 @@ export function QuizCard({
           );
         })}
       </div>
+
+      {submitError ? (
+        <p role="alert" className="text-sm font-medium text-[#c0392b]">{submitError}</p>
+      ) : null}
+      {submitting ? (
+        <p role="status" className="text-sm text-[#5f5f64]">Correction en cours…</p>
+      ) : null}
 
       <AnimatePresence mode="wait">
         {answered && selectedIndex !== null ? (

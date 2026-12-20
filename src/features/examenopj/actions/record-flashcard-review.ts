@@ -1,5 +1,6 @@
 'use server';
 
+import { resolveFlashcardInternalId } from '@/features/entrainement/server';
 import { recordFlashcardHabit } from '@/features/habit/record-habit';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { Database } from '@/libs/supabase/types';
@@ -64,12 +65,23 @@ export async function recordFlashcardReview(input: RecordFlashcardReviewInput): 
     return { ok: true };
   }
 
+  // Le client ne connaît que l'identifiant public opaque ; la base
+  // conserve l'identifiant interne historique. Carte inconnue : no-op.
+  if (input.scope === 'par-coeur') {
+    // Portée réservée aux fiches infractions (actions dédiées).
+    return { ok: false };
+  }
+  const internalCardId = resolveFlashcardInternalId(input.cardId);
+  if (!internalCardId) {
+    return { ok: false };
+  }
+
   // Récupérer l'état SM-2 actuel de la carte
   const { data: existing } = await (supabase as unknown as SupabaseClient<any>)
     .from('flashcard_reviews')
     .select('ease_factor, interval_days')
     .eq('user_id', user.id)
-    .eq('card_id', input.cardId)
+    .eq('card_id', internalCardId)
     .eq('scope', input.scope)
     .maybeSingle();
 
@@ -86,7 +98,7 @@ export async function recordFlashcardReview(input: RecordFlashcardReviewInput): 
     next_review_at: string;
   } = {
     user_id: user.id,
-    card_id: input.cardId,
+    card_id: internalCardId,
     scope: input.scope,
     bucket: input.bucket,
     updated_at: new Date().toISOString(),
@@ -104,7 +116,7 @@ export async function recordFlashcardReview(input: RecordFlashcardReviewInput): 
     return { ok: false };
   }
 
-  await recordFlashcardHabit({ userId: user.id, cardId: input.cardId });
+  await recordFlashcardHabit({ userId: user.id, cardId: internalCardId });
 
   return { ok: true };
 }
