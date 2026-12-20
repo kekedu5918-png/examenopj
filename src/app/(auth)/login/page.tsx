@@ -57,7 +57,7 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
 
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.auth} pad='compact' innerClassName='flex min-h-[70vh] items-center justify-center'>
-    <main className='w-full max-w-md'>
+    <div className='w-full max-w-md'>
       <div className='w-full space-y-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
         <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>Connexion</h1>
         {offer ? (
@@ -88,7 +88,7 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
           </Link>
         </p>
       </div>
-    </main>
+    </div>
     </InteriorPageShell>
   );
 }

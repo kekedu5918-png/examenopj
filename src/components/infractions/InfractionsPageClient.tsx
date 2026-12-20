@@ -324,11 +324,11 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <input
             id='inf-search'
             data-testid='infractions-search'
-            type='text' inputMode='search' autoComplete='off'
+            type='search' inputMode='search' autoComplete='off'
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder='Rechercher : vol, 223-1…'
-            className='min-h-12 w-full rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] py-3 pl-12 pr-12 text-base text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#1b4d3e] focus:ring-2 focus:ring-[#1b4d3e]/25'
+            className='min-h-12 w-full rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] py-3 pl-12 pr-12 text-base text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#1b4d3e] focus:ring-2 focus:ring-[#1b4d3e]/25 [&::-webkit-search-cancel-button]:hidden'
           />
           {query ? (
             <button
@@ -344,7 +344,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
 
         <div>
           <p className='mb-1.5 text-[11px] font-bold uppercase tracking-wide text-[#6b6b70]'>Classification</p>
-          <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' aria-label='Filtrer par classification'>
+          <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' role='group' aria-label='Filtrer par classification'>
             {INFRACTION_FAMILY_OPTIONS.map((opt) => (
               <button
                 key={opt.id}
@@ -416,7 +416,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         <div className='grid gap-3 lg:grid-cols-2'>
           <div>
             <p className='mb-2 text-xs font-bold uppercase tracking-wide text-[#6b6b70]'>Chances à l’épreuve</p>
-            <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' aria-label='Filtrer par priorité de révision'>
+            <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' role='group' aria-label='Filtrer par priorité de révision'>
               <button type='button' aria-pressed={prioriteTier === 'all'} onClick={() => setPrioriteTier('all')} className={cn('min-h-11 shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60', prioriteTier === 'all' ? 'border-[#111113] bg-[#111113] text-[#f7f7f5]' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64] hover:text-[#111113]')}>
                 Toutes · {catalog.length}
               </button>
@@ -436,7 +436,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           {natureCounts['a-verifier'] < catalog.length / 2 ? (
           <div>
             <p className='mb-2 text-xs font-bold uppercase tracking-wide text-[#6b6b70]'>Nature</p>
-            <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' aria-label='Filtrer par nature'>
+            <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:flex-wrap lg:overflow-visible' role='group' aria-label='Filtrer par nature'>
               <button type='button' aria-pressed={natureFilter === 'all'} onClick={() => setNatureFilter('all')} className={cn('min-h-11 shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60', natureFilter === 'all' ? 'border-[#111113] bg-[#111113] text-[#f7f7f5]' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64] hover:text-[#111113]')}>
                 Toutes
               </button>

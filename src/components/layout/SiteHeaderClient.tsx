@@ -185,8 +185,9 @@ export function SiteHeaderClient({
       : { href: '/pricing', label: 'Tarifs', icon: <Scale aria-hidden />, active: isActivePath(pathname, '/pricing') },
   ];
 
+  // contents : le wrapper ne doit pas borner la barre mobile sticky
   return (
-    <div data-site-header>
+    <div data-site-header className='contents'>
       {trialReminder ? (
         <TrialReminderBanner daysLeft={trialReminder.daysLeft} endsAtIso={trialReminder.endsAtIso} />
       ) : null}
@@ -273,7 +274,7 @@ export function SiteHeaderClient({
               <AccountMenu signOut={signOut} />
             </div>
           ) : (
-            <div className='flex items-center justify-between px-1 text-sm'>
+            <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-sm'>
               <Link href='/login' className={cn('rounded-md font-medium text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}>
                 Connexion
               </Link>
@@ -286,7 +287,7 @@ export function SiteHeaderClient({
       </aside>
 
       {/* ——— En-tête état desktop (série / XP / J-) ——— */}
-      <div className='fixed left-60 right-0 top-0 z-40 hidden h-14 items-center gap-2.5 bg-ij-bg/90 px-8 backdrop-blur lg:flex' aria-label='Votre état de préparation'>
+      <div className='fixed left-60 right-0 top-0 z-40 hidden h-14 items-center gap-2.5 bg-ij-bg/90 px-8 backdrop-blur lg:flex' role='group' aria-label='Votre état de préparation'>
         {pills}
         <div className='ml-auto'>
           {isLoggedIn ? (
@@ -321,7 +322,7 @@ export function SiteHeaderClient({
             </button>
           </div>
         </div>
-        <div className='flex gap-2 overflow-x-auto px-4 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' aria-label='Votre état de préparation'>
+        <div className='flex gap-2 overflow-x-auto px-4 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' role='group' aria-label='Votre état de préparation'>
           {pills}
           {!isLoggedIn ? (
             <Link href='/inscription' className={cn('inline-flex min-h-9 shrink-0 items-center rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm font-semibold text-ij-accent shadow-ij-soft', focusRing)}>

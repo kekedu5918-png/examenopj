@@ -1,14 +1,15 @@
-import { expect, test } from './fixtures';
+import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 /**
- * Verrou du mode clair (Phase 1bis) : même avec `localStorage.theme = 'light'`,
- * `<html>` doit rester en `.dark` (script inline layout + ThemeProvider).
+ * DA H claire verrouillée (light-only) : même avec `localStorage.theme =
+ * 'dark'` hérité d'une ancienne visite, `<html>` ne doit pas porter `.dark`
+ * et le fond reste le blanc cassé DA H (ThemeProvider normalise en 'light').
  */
-test.describe('Mode light verrouillé', () => {
+test.describe('Mode clair DA H verrouillé', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       try {
-        localStorage.setItem('theme', 'light');
+        localStorage.setItem('theme', 'dark');
       } catch {
         /* ignore */
       }
@@ -23,13 +24,18 @@ test.describe('Mode light verrouillé', () => {
   ];
 
   for (const { name, path } of pages) {
-    test(`${path} — html.dark + capture`, async ({ page }) => {
+    test(`${path} — clair verrouillé + capture`, async ({ page }) => {
       const response = await page.goto(path);
       expect(response?.ok(), `${path} doit répondre OK`).toBeTruthy();
       expect(
         await page.evaluate(() => document.documentElement.classList.contains('dark')),
-        'document.documentElement doit garder la classe dark malgré localStorage.theme=light',
-      ).toBe(true);
+        'document.documentElement ne doit pas porter la classe dark malgré localStorage.theme=dark',
+      ).toBe(false);
+      expect(
+        await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+        'fond blanc cassé DA H',
+      ).toBe('rgb(247, 247, 245)');
+      await waitForAnimationsSettled(page);
       await expect(page).toHaveScreenshot(`light-locked-${name}.png`, {
         fullPage: true,
         maxDiffPixelRatio: 0.05,
@@ -40,7 +46,7 @@ test.describe('Mode light verrouillé', () => {
   test('/design-system reste lisible (isolation DS)', async ({ page }) => {
     const response = await page.goto('/design-system');
     expect(response?.status()).toBe(200);
-    await expect(page.locator('html')).toHaveClass(/dark/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Institut Judiciaire');
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Papier & encre');
   });
 });

@@ -34,7 +34,7 @@ export default async function InscriptionPage({
 
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.auth} pad='compact' innerClassName='flex min-h-[70vh] items-center justify-center'>
-    <main className='w-full max-w-md'>
+    <div className='w-full max-w-md'>
       <div className='w-full space-y-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
         <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>
           {alreadyConnectedNoPremium ? 'Votre compte' : 'Créer un compte'}
@@ -76,7 +76,7 @@ export default async function InscriptionPage({
           .
         </p>
       </div>
-    </main>
+    </div>
     </InteriorPageShell>
   );
 }

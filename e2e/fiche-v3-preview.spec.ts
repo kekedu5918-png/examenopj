@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 
-import { expect, test } from './fixtures';
+import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 /**
  * Preview fiche V3 — `/design-system/fiche-v3` (ENABLE_DESIGN_SYSTEM via webServer Playwright).
@@ -33,6 +33,7 @@ test.describe('Fiche V3 — preview design-system', () => {
     await page.goto('/design-system/fiche-v3');
     await page.getByTestId('fiche-hero').waitFor();
 
+    await waitForAnimationsSettled(page);
     const results = await new AxeBuilder({ page })
       .include('[data-fiche-v3-preview]')
       .withTags(['wcag2a', 'wcag2aa'])

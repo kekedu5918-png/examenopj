@@ -174,11 +174,11 @@ export function SessionProgress({
             })}
           </div>
 
-          <span className="inline-flex items-center gap-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs" aria-label={`${xpGained} points de session, non cumulés`}>
+          <span className="inline-flex items-center gap-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs" role="img" aria-label={`${xpGained} points de session, non cumulés`}>
             <Zap className="h-3.5 w-3.5" aria-hidden />{xpGained} pts
           </span>
           {answerStreak >= 5 ? (
-            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#1a7f4b] md:text-xs" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
+            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#1a7f4b] md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
               <Flame className="h-3.5 w-3.5" aria-hidden />{answerStreak} d’affilée
             </span>
           ) : null}
@@ -186,7 +186,7 @@ export function SessionProgress({
           {streak > 0 ? (
             <span
               className="text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs"
-              aria-label={`Série : ${streak}`}
+              role='img' aria-label={`Série : ${streak}`}
             >
               <Flame className="inline h-3.5 w-3.5" aria-hidden />{streak}
             </span>

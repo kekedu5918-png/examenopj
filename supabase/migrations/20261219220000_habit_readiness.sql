@@ -4,9 +4,16 @@
 --
 -- SÉQUENCEMENT PRODUCTION : le durcissement RLS de learning_path.xp_events
 -- (écriture service-role uniquement) suppose que les Server Actions écrivent
--- via le client admin (src/lib/habit-server.ts). Appliquer cette migration en
--- même temps que cette intégration, sinon learningPath.completeLesson
--- (client utilisateur) ne pourra plus insérer d'XP.
+-- via le client admin (src/lib/habit-server.ts). C'est le cas depuis le
+-- reroutage de learningPath.completeLesson vers recordLessonHabit
+-- (journal lesson_completed + xpForLesson idempotent, tolérant avant
+-- migration : la leçon réussit sans XP tant que cette migration n'est pas
+-- appliquée). Le pont quiz ne crédite qu'en quiz_session (pas de double
+-- crédit leçon + quiz).
+-- PRÉREQUIS API : le schéma learning_path doit figurer dans les schémas
+-- exposés PostgREST du projet (dashboard Supabase > API > Exposed schemas,
+-- et supabase/config.toml en local), sinon tous les appels .schema(
+-- 'learning_path') — lectures comprises — échouent, service-role inclus.
 
 -- ---------------------------------------------------------------------------
 -- 1. XP : idempotence + jour Paris + source, sur le registre existant

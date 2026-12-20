@@ -8,6 +8,7 @@ import {
   getXpDayContext,
   type HabitStore,
   recordActivity,
+  recordLessonCompletion,
   type XpEventRow,
 } from './habit-server';
 import type { DailyMission } from './mission';
@@ -105,6 +106,53 @@ describe('écriture serveur idempotente', () => {
     expect(ctx.earningQuizSessionsToday).toBe(1);
     expect(ctx.xpEarnedToday('flashcard_review')).toBe(1);
     expect(ctx.xpEarnedToday('definition_mastered')).toBe(0);
+  });
+
+  it('leçon : journal lesson_completed + XP idempotent une fois par jour', async () => {
+    const store = new FakeStore();
+    const now = new Date('2026-12-19T10:00:00Z');
+    const first = await recordLessonCompletion(store, {
+      userId: USER,
+      lessonId: 'lesson-1',
+      scorePercent: 95,
+      now,
+    });
+    expect(first).toMatchObject({ parisDay: '2026-12-19', xpGained: 20, duplicate: false });
+    expect([...store.activities.values()][0]).toMatchObject({
+      kind: 'lesson_completed',
+      sourceRef: 'lesson-1',
+    });
+    expect([...store.xpEvents.values()][0]).toMatchObject({
+      source: 'lesson_completed',
+      reason: 'perfect_score',
+      amount: 20,
+    });
+
+    // Rejeu le même jour (même leçon, autre score) : aucun double crédit.
+    const replay = await recordLessonCompletion(store, {
+      userId: USER,
+      lessonId: 'lesson-1',
+      scorePercent: 80,
+      now,
+    });
+    expect(replay).toMatchObject({ xpGained: 0, duplicate: true });
+    expect(store.xpEvents.size).toBe(1);
+    expect(store.activities.size).toBe(1);
+  });
+
+  it('leçon en régression : journalisée pour la série, sans XP', async () => {
+    const store = new FakeStore();
+    const result = await recordLessonCompletion(store, {
+      userId: USER,
+      lessonId: 'lesson-2',
+      scorePercent: 60,
+      awardXp: false,
+      now: new Date('2026-12-19T10:00:00Z'),
+    });
+    expect(result.xpGained).toBe(0);
+    expect(store.activities.size).toBe(1);
+    expect(store.xpEvents.size).toBe(0);
+    expect(store.streak?.currentStreak).toBe(1);
   });
 
   it('userId non-UUID rejeté (doit venir de la session serveur)', async () => {

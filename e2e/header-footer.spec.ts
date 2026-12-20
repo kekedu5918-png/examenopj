@@ -1,18 +1,24 @@
 import AxeBuilder from '@axe-core/playwright';
 
-import { expect, test } from './fixtures';
+import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 async function expectNoSeriousA11yViolations(page: import('@playwright/test').Page, path: string) {
+  await waitForAnimationsSettled(page);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(serious, `a11y ${path}: ${serious.map((v) => v.id).join(', ')}`).toEqual([]);
 }
 
 test.describe('Header et footer (landmarks, a11y, viewports)', () => {
-  test('accueil : data-site-header + data-site-footer visibles', async ({ page }) => {
+  test('accueil : navigation DA H + footer visibles', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('[data-site-header]')).toBeVisible();
-    await expect(page.locator('[data-site-footer]')).toBeVisible();
+    // DA H desktop : le chrome est une sidebar fixe (le wrapper
+    // [data-site-header] n'a pas de boîte propre, ses enfants sont fixes).
+    await expect(page.locator('[data-site-header]')).toBeAttached();
+    await expect(page.locator('aside[aria-label="Navigation principale"]')).toBeVisible();
+    const footer = page.locator('[data-site-footer]');
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer).toBeVisible();
   });
 
   test('accueil : aucune violation axe serious/critical (wcag2aa)', async ({ page }) => {

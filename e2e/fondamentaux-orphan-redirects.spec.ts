@@ -10,7 +10,6 @@ const TO_HUB: readonly string[] = [
   '/fondamentaux/crimes-personnes',
   '/fondamentaux/fouille-vehicule',
   '/fondamentaux/instruction-mandats',
-  '/fondamentaux/libertes-publiques',
   '/fondamentaux/saisies-scelles',
 ];
 
@@ -27,6 +26,13 @@ test.describe('2F.2 — 301 orphelins fondamentaux', () => {
       expect(url.pathname).toBe(TARGET_200);
     });
   }
+
+  // libertés publiques : synthèse réelle depuis le lot « contenu manquant »,
+  // l'ancien cas redirect vers le hub est retiré ; la page doit répondre 200.
+  test('/fondamentaux/libertes-publiques → page synthèse (200, pas de redirect)', async ({ request }) => {
+    const res = await request.get('/fondamentaux/libertes-publiques', { maxRedirects: 0 });
+    expect(res.status()).toBe(200);
+  });
 
   test('/fondamentaux/loi-penale-responsabilite → classification tripartite (ch. 17)', async ({ request }) => {
     const res = await request.get('/fondamentaux/loi-penale-responsabilite', { maxRedirects: 0 });

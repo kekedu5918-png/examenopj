@@ -69,7 +69,7 @@ export default function EpreuvesHubPage() {
   return (
     <InteriorPageShell maxWidth='7xl' glow={SHELL_GLOW.epreuvesHub} pad='default' innerClassName='md:pt-16'>
         <nav className='mb-8 text-sm text-ij-text-muted'>
-          <Link href='/' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
+          <Link href='/' className='font-medium text-ij-accent underline underline-offset-4 hover:text-ij-accent'>
             Accueil
           </Link>
           <span className='mx-2' aria-hidden>
@@ -157,19 +157,19 @@ export default function EpreuvesHubPage() {
         </ul>
 
         <div className='mt-12 flex flex-wrap gap-4 text-sm'>
-          <Link href='/entrainement' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
+          <Link href='/entrainement' className='font-medium text-ij-accent underline underline-offset-4 hover:text-ij-accent'>
             Guide de révision OPJ
           </Link>
           <span className='text-ij-text-muted'>·</span>
-          <Link href='/enquetes' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
+          <Link href='/enquetes' className='font-medium text-ij-accent underline underline-offset-4 hover:text-ij-accent'>
             Enquêtes planches
           </Link>
           <span className='text-ij-text-muted'>·</span>
-          <Link href='/entrainement/articulation' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
+          <Link href='/entrainement/articulation' className='font-medium text-ij-accent underline underline-offset-4 hover:text-ij-accent'>
             Articulation interactive
           </Link>
           <span className='text-ij-text-muted'>·</span>
-          <Link href='/entrainement/recapitulatif' className='text-ij-accent underline-offset-4 hover:text-ij-accent hover:underline'>
+          <Link href='/entrainement/recapitulatif' className='font-medium text-ij-accent underline underline-offset-4 hover:text-ij-accent'>
             Récap infractions
           </Link>
         </div>

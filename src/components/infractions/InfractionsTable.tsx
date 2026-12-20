@@ -48,7 +48,7 @@ function familyLabel(item: InfractionCatalogItem): string {
 export function PriorityDots({ item, className }: { item: InfractionCatalogItem; className?: string }) {
   const meta = PRIORITE_META[getPriorite(item)];
   return (
-    <span className={cn('inline-flex items-center gap-1', className)} aria-label={`Priorité : ${meta.label}`}>
+    <span className={cn('inline-flex items-center gap-1', className)} role='img' aria-label={`Priorité : ${meta.label}`}>
       {[1, 2, 3].map((n) => (
         <span
           key={n}

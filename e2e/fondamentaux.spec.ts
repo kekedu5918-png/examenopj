@@ -1,16 +1,20 @@
 import AxeBuilder from '@axe-core/playwright';
 
-import { expect, test } from './fixtures';
+import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 async function expectNoSeriousA11yViolations(page: import('@playwright/test').Page, path: string) {
+  await waitForAnimationsSettled(page);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-  expect(serious, `a11y ${path}: ${serious.map((v) => v.id).join(', ')}`).toEqual([]);
+  expect(
+    serious,
+    `a11y ${path}: ${serious.map((v) => `${v.id} (${v.nodes.length} nodes, ex. ${v.nodes[0]?.target.join(' ')})`).join(', ')}`,
+  ).toEqual([]);
 }
 
 async function gotoFondamentauxHub(page: import('@playwright/test').Page) {
   await page.goto('/fondamentaux', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: /Les bases pour réussir/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Fondamentaux', level: 1 })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('searchbox', { name: /Filtrer les fiches/i })).toBeVisible({ timeout: 30_000 });
 }
 

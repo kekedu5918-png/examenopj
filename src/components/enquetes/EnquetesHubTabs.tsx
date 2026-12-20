@@ -87,7 +87,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                     )}
                   >
                     <span className={cn('text-2xl font-black tracking-tight md:text-3xl', st.step)}>{e.code}</span>
-                    <span className='mt-1 text-[10px] font-semibold uppercase tracking-wider opacity-90'>
+                    <span className='mt-1 text-[10px] font-semibold uppercase tracking-wider'>
                       {i + 1} / 3
                     </span>
                   </div>

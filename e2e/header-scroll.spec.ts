@@ -1,48 +1,39 @@
 import { expect, test } from './fixtures';
 
-async function setDocumentScrollY(page: import('@playwright/test').Page, y: number) {
-  await page.evaluate((yy) => {
-    window.scrollTo(0, yy);
-  }, y);
-  await page.waitForTimeout(50);
-}
+/**
+ * DA H : plus d'en-tête qui se rétracte au scroll (ancien `data-scrolled`).
+ * La navigation reste accessible en permanence : sidebar fixe en desktop,
+ * barre supérieure sticky + navigation basse en mobile. On vérifie qu'après
+ * un scroll profond, la navigation principale est toujours visible et
+ * utilisable, dans les deux formats.
+ */
+test.describe('Header DA H — navigation toujours accessible au scroll', () => {
+  test('desktop : sidebar fixe visible après scroll', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
 
-async function expectScrolled(
-  page: import('@playwright/test').Page,
-  value: 'true' | 'false',
-) {
-  await expect.poll(async () =>
-    page.locator('[data-site-header]').getAttribute('data-scrolled'),
-  ).toBe(value);
-}
+    const sidebar = page.locator('aside[aria-label="Navigation principale"]');
+    await expect(sidebar).toBeVisible();
+    await expect(sidebar.getByRole('link', { name: 'Fondamentaux' })).toBeVisible();
 
-test.describe('Header scroll — data-scrolled (hystérésis 50 / 40)', () => {
-  for (const { name, width, height } of [
-    { name: 'desktop', width: 1280, height: 800 },
-    { name: 'mobile', width: 375, height: 667 },
-  ] as const) {
-    test(`${name} : scénario §3.7 (0 → 60 → 30 → 45 ×2)`, async ({ page }) => {
-      await page.setViewportSize({ width, height });
-      await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await expect(sidebar).toBeVisible();
+    const box = await sidebar.boundingBox();
+    expect(box?.y, 'sidebar fixe : haut toujours à 0 après scroll').toBe(0);
+    await expect(sidebar.getByRole('link', { name: 'Infractions' })).toBeVisible();
+  });
 
-      await setDocumentScrollY(page, 0);
-      await expectScrolled(page, 'false');
+  test('mobile : barre supérieure sticky visible après scroll', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
 
-      await setDocumentScrollY(page, 60);
-      await expectScrolled(page, 'true');
+    const header = page.locator('header[aria-label="Navigation principale"]');
+    await expect(header).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Ouvrir le menu' })).toBeVisible();
 
-      await setDocumentScrollY(page, 30);
-      await expectScrolled(page, 'false');
-
-      await setDocumentScrollY(page, 0);
-      await expectScrolled(page, 'false');
-      await setDocumentScrollY(page, 45);
-      await expectScrolled(page, 'false');
-
-      await setDocumentScrollY(page, 60);
-      await expectScrolled(page, 'true');
-      await setDocumentScrollY(page, 45);
-      await expectScrolled(page, 'true');
-    });
-  }
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await expect(header).toBeVisible();
+    const box = await header.boundingBox();
+    expect(box?.y, 'barre sticky : haut toujours à 0 après scroll').toBe(0);
+  });
 });

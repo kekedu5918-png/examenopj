@@ -55,13 +55,18 @@ export async function recordQuizAttempt(input: RecordQuizAttemptInput): Promise<
     return { ok: false };
   }
 
-  // Pont parcours OPJ : quiz thématique ≥ seuil → complète la leçon « QCM guidé » correspondante (idempotent côté XP si régression).
+  // Pont parcours OPJ : quiz thématique ≥ seuil → complète la leçon « QCM guidé »
+  // correspondante (progression uniquement). Journal et XP de cette action sont
+  // portés par `recordQuizHabit` ci-dessous en `quiz_session` : `recordHabit:
+  // false` évite le double crédit leçon + quiz pour une seule session.
   const clientKey = quizAttemptToLessonClientKey(input);
   if (clientKey && input.percent >= UNLOCK_MIN_SCORE_PCT) {
     const lessonId = await getLessonIdByClientKey(clientKey);
     if (lessonId) {
       const scoreRounded = Math.min(100, Math.max(0, Math.round(Number(input.percent))));
-      const pathResult = await completeLesson(user.id, lessonId, scoreRounded);
+      const pathResult = await completeLesson(user.id, lessonId, scoreRounded, {
+        recordHabit: false,
+      });
       if (pathResult.success) {
         revalidatePath('/dashboard');
         revalidatePath('/dashboard/parcours');

@@ -21,6 +21,7 @@ import {
   type StreakState,
   type XpAward,
   xpEarnedForSource,
+  xpForLesson,
   type XpSource,
 } from './habit';
 import type { DailyMission } from './mission';
@@ -132,6 +133,51 @@ export async function recordActivity(
   const streak = computeStreak(await store.listActivityDays(input.userId), parisDay);
   await store.upsertStreakProjection(input.userId, streak);
   return { parisDay, inserted, streak };
+}
+
+export type RecordLessonCompletionResult = {
+  parisDay: ParisDayId;
+  /** XP effectivement crédité (0 si doublon du jour, régression ou refus). */
+  xpGained: number;
+  duplicate: boolean;
+};
+
+/**
+ * Journalise une leçon du parcours (`lesson_completed`, une fois par leçon et
+ * par jour Paris) puis crédite l'XP leçon idempotent (`xpForLesson`, mêmes
+ * bandes 5/10/20 que l'historique `completeLesson`). `awardXp: false`
+ * journalise sans créditer (régression de score : l'activité compte pour la
+ * série, pas pour l'XP).
+ */
+export async function recordLessonCompletion(
+  store: HabitStore,
+  input: {
+    userId: string;
+    lessonId: string;
+    scorePercent: number;
+    awardXp?: boolean;
+    now?: Date;
+  },
+): Promise<RecordLessonCompletionResult> {
+  const activity = await recordActivity(store, {
+    userId: input.userId,
+    kind: 'lesson_completed',
+    sourceRef: input.lessonId,
+    now: input.now,
+  });
+  if (input.awardXp === false) {
+    return { parisDay: activity.parisDay, xpGained: 0, duplicate: false };
+  }
+  const award = await awardXpIdempotent(
+    store,
+    input.userId,
+    xpForLesson({
+      lessonId: input.lessonId,
+      scorePercent: input.scorePercent,
+      parisDay: activity.parisDay,
+    }),
+  );
+  return { parisDay: activity.parisDay, xpGained: award.awardedAmount, duplicate: award.duplicate };
 }
 
 export async function saveDailyMission(

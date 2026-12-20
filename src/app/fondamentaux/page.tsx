@@ -48,7 +48,7 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
       <div
         className='mb-8 hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4'
         data-testid='fondamentaux-kpi'
-        aria-label='Indicateurs du hub fondamentaux'
+        role='group' aria-label='Indicateurs du hub fondamentaux'
       >
         <div className='h-card px-4 py-3'>
           <p className='font-ij-serif text-2xl font-bold tabular-nums text-ij-text'>{items.length}</p>

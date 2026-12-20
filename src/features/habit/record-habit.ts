@@ -4,6 +4,7 @@ import {
   createSupabaseHabitStore,
   getXpDayContext,
   recordActivity,
+  recordLessonCompletion,
 } from '@/lib/habit-server';
 import { getSupabaseAdminClient, hasSupabaseAdminKey } from '@/libs/supabase/supabase-admin';
 
@@ -69,5 +70,28 @@ export async function recordFlashcardHabit(input: { userId: string; cardId: stri
     );
   } catch (e) {
     console.error('[recordFlashcardHabit] migration habit peut-être non appliquée', e);
+  }
+}
+
+/**
+ * Leçon du parcours : journal `lesson_completed` + XP idempotent serveur
+ * (remplace l'insertion `learning_path.xp_events` par le client utilisateur,
+ * bloquée par le durcissement RLS de la migration 20261219220000).
+ * Tolérant avant migration : renvoie 0 XP sans faire échouer la leçon.
+ */
+export async function recordLessonHabit(input: {
+  userId: string;
+  lessonId: string;
+  scorePercent: number;
+  awardXp?: boolean;
+}): Promise<{ xpGained: number }> {
+  const s = store();
+  if (!s) return { xpGained: 0 };
+  try {
+    const result = await recordLessonCompletion(s, input);
+    return { xpGained: result.xpGained };
+  } catch (e) {
+    console.error('[recordLessonHabit] migration habit peut-être non appliquée', e);
+    return { xpGained: 0 };
   }
 }

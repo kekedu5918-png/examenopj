@@ -202,7 +202,7 @@ export default function DesignSystemPage() {
   if (!enabled) notFound();
 
   return (
-    <main
+    <div
       style={{
         background: 'rgb(var(--ij-bg))',
         color: 'rgb(var(--ij-text))',
@@ -389,6 +389,6 @@ export default function DesignSystemPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
