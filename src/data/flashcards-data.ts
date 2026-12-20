@@ -1,3 +1,9 @@
+/**
+ * Deck flashcards complet. Serveur uniquement : les versos ne doivent
+ * jamais entrer dans un bundle client ; la distribution passe par
+ * `features/entrainement/server.ts` (recto seul, verso à la révélation).
+ * `server-only` fait échouer le build en cas d'import client.
+ */
 import { flashcardsF01P1 } from '@/data/flashcards-f01-p1';
 import { flashcardsF01Part2 } from '@/data/flashcards-f01-part2';
 import { flashcardsF02Extensions } from '@/data/flashcards-f02-extensions';
@@ -7,7 +13,10 @@ import { flashcardsF05 } from '@/data/flashcards-f05';
 import { flashcardsF06 } from '@/data/flashcards-f06';
 import { flashcardsF07 } from '@/data/flashcards-f07';
 import { flashcardsProcedure } from '@/data/flashcards-procedure';
+import { flashcardsRenfort } from '@/data/flashcards-renfort';
 import type { Flashcard } from '@/data/flashcards-types';
+
+import 'server-only';
 
 export type { Flashcard } from '@/data/flashcards-types';
 
@@ -192,4 +201,5 @@ Il ne peut pas y avoir vol à s'approprier :
     moral: 'N/A',
     legal: 'Fondement principal : article 171 du CPP — nullité d’office ou sur demande selon conditions',
   },
+  ...flashcardsRenfort,
 ];

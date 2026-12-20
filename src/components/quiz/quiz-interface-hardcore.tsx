@@ -6,29 +6,34 @@ import { Check, Keyboard, X } from 'lucide-react';
 
 import { GlassCard } from '@/components/ui/GlassCard';
 import { themeShortLabel } from '@/data/themes-public';
-import { type QuizQuestion } from '@/data/types';
+import { submitQuizAnswer } from '@/features/entrainement/client';
+import type { QuizAnswerResponse, QuizDomaine, QuizQuestionDTO } from '@/features/entrainement/types';
 import { cn } from '@/utils/cn';
 
-import { isHardcoreAnswerCorrect } from './quiz-hardcore-match';
 
-const domainBadge: Record<QuizQuestion['domaine'], string> = {
+const domainBadge: Record<QuizDomaine, string> = {
   DPS: 'bg-white text-[#c0392b] border-[#c0392b]/30',
   DPG: 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/30',
   'Procédure pénale': 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/30',
 };
 
 type Props = {
-  questions: QuizQuestion[];
-  onComplete: (correct: number, total: number) => void;
+  questions: QuizQuestionDTO[];
+  /** Jeton signé de la session distribuée par le serveur. */
+  sessionToken: string;
+  onComplete: (correct: number, total: number, mistakeIds: string[]) => void;
 };
 
-export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
+export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: Props) {
   const shouldReduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [input, setInput] = useState('');
   const [locked, setLocked] = useState(false);
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
+  const [feedback, setFeedback] = useState<QuizAnswerResponse | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [mistakeIds, setMistakeIds] = useState<string[]>([]);
   const advanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const answeringRef = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -54,7 +59,7 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
 
   const progressPct = total > 0 ? ((index + (locked ? 1 : 0)) / total) * 100 : 0;
 
-  function advance(ok: boolean) {
+  function advance(ok: boolean, nextMistakeIds: string[]) {
     setScore((prev) => {
       const newScore = prev + (ok ? 1 : 0);
       clearAdvance();
@@ -62,27 +67,42 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
         advanceRef.current = null;
         answeringRef.current = false;
         if (isLast) {
-          onComplete(newScore, total);
+          onComplete(newScore, total, nextMistakeIds);
         } else {
           setIndex((i) => i + 1);
           setInput('');
           setLocked(false);
           setLastCorrect(null);
+          setFeedback(null);
         }
       }, 2600);
       return newScore;
     });
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     if (locked || !q || answeringRef.current) return;
     const trimmed = input.trim();
     if (!trimmed) return;
     answeringRef.current = true;
     setLocked(true);
-    const ok = isHardcoreAnswerCorrect(trimmed, q);
-    setLastCorrect(ok);
-    advance(ok);
+    setSubmitError(null);
+    try {
+      const result = await submitQuizAnswer({
+        sessionToken,
+        questionId: q.id,
+        hardcoreText: trimmed,
+      });
+      setFeedback(result);
+      setLastCorrect(result.isCorrect);
+      const nextMistakeIds = result.isCorrect ? mistakeIds : [...mistakeIds, q.id];
+      if (!result.isCorrect) setMistakeIds(nextMistakeIds);
+      advance(result.isCorrect, nextMistakeIds);
+    } catch {
+      answeringRef.current = false;
+      setLocked(false);
+      setSubmitError('Correction impossible pour le moment — réessayez votre réponse.');
+    }
   }
 
   if (!q || total === 0) {
@@ -93,7 +113,7 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
     );
   }
 
-  const expected = q.options[q.correctIndex];
+  const expected = feedback?.expectedAnswer ?? '';
 
   return (
     <div className='mx-auto w-full max-w-2xl px-4 pb-16 pt-4'>
@@ -185,6 +205,9 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                   Valider
                 </motion.button>
                 <span className='text-xs text-[#5f5f64]'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
+                {submitError ? (
+                  <span role='alert' className='text-xs font-medium text-[#c0392b]'>{submitError}</span>
+                ) : null}
               </div>
             </div>
 
@@ -218,9 +241,9 @@ export function QuizInterfaceHardcore({ questions, onComplete }: Props) {
                     ) : null}
                   </div>
                 </div>
-                {q.explication ? (
+                {feedback?.explanation ? (
                   <p className='mt-4 border-t border-[#e6e6e1] pt-4 text-sm leading-relaxed text-[#5f5f64]'>
-                    {q.explication}
+                    {feedback.explanation}
                   </p>
                 ) : null}
               </motion.div>

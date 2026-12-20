@@ -1,6 +1,6 @@
 ---
 title: "Violences volontaires"
-tags: ["personnes", "222", "F03"]
+tags: ["personnes", "222"]
 ---
 
 # Violences volontaires (art. 222-7 et s. C. pén.)

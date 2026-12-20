@@ -106,7 +106,6 @@ export const INFRACTION_LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
   'f03-circulation-r1': 'conduite-en-etat-d-ivresse-manifeste',
   'f03-circulation-r2': 'conduite-apres-usage-de-stupefiants',
   'f03-circulation-r3': 'delit-de-fuite',
-  'f03-circulation-r4': 'homicide-routier-art-221-18',
   'f03-circulation-r5': 'refus-d-obtemperer',
   'f03-circulation-r6': 'refus-de-se-soumettre-aux-verifications',
   'f03-circulation-r7': 'defaut-de-permis-de-conduire',
@@ -171,4 +170,5 @@ export const INFRACTION_LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
   'f07-armes-r0': 'acquisition-la-detention-ou-la-cession-de-materiels-de-guerre-armes-elements-d-arme-ou-munitions-des-categories-a-ou-b-sans-autorisation',
   'f07-armes-r1': 'port-ou-le-transport-sans-autorisation-ou-sans-motif-legitime-categories-a-ou-b',
   'f07-armes-r2': 'port-ou-le-transport-sans-motif-legitime-d-armes-munitions-ou-elements-des-categories-c-ou-d-hors-faible-dangerosite-non-visee',
+  'f03-circulation-r4': 'homicide-routier',
 };

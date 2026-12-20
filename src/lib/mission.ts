@@ -154,12 +154,23 @@ function quest(
 export function buildDailyMission(input: DailyMissionInput): DailyMission {
   const { parisDay, hasFullAccess } = input;
   const due = dedupeDueCards(input.dueCards, input.now ?? new Date());
+  // Capacité du jour = quota restant + progression déjà réalisée : une
+  // quête terminée reste affichée « done » même quand le quota gratuit
+  // est épuisé, au lieu de disparaître de la mission.
   const quizRemaining = hasFullAccess
     ? MISSION_PREMIUM_CAPS.quizQuestions
-    : Math.max(0, FREE_QUIZ_QUESTIONS_PER_DAY - Math.max(0, input.usedToday.quizQuestions));
+    : Math.min(
+        FREE_QUIZ_QUESTIONS_PER_DAY,
+        Math.max(0, FREE_QUIZ_QUESTIONS_PER_DAY - Math.max(0, input.usedToday.quizQuestions)) +
+          Math.max(0, input.doneToday.quizQuestions),
+      );
   const flashRemaining = hasFullAccess
     ? MISSION_PREMIUM_CAPS.dueCards
-    : Math.max(0, FREE_FLASHCARDS_PER_DAY - Math.max(0, input.usedToday.flashcards));
+    : Math.min(
+        FREE_FLASHCARDS_PER_DAY,
+        Math.max(0, FREE_FLASHCARDS_PER_DAY - Math.max(0, input.usedToday.flashcards)) +
+          Math.max(0, input.doneToday.flashcardsReviewed),
+      );
   const definitionsLeft = Math.max(0, input.totalDefinitions - input.masteredDefinitions);
   const definitionsTarget = Math.min(
     definitionsLeft,

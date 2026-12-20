@@ -7,9 +7,6 @@ description: >-
   majorations de peines pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie IV
-  - synthèse-46
-  - 2F.1.b
   - droit pénal général
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -67,22 +64,22 @@ blocs:
 plan:
   - num: '1'
     titre: Les 2 conditions cumulatives
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Régime selon la catégorie d'infraction
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Le repentir actif
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Les 4 cas de récidive
-    duree: 10 min
+    duree: 1 min
   - num: '5'
     titre: Délits assimilés pour la récidive
-    duree: 12 min
+    duree: 1 min
   - num: '6'
     titre: Le concours d'infractions (art. 132-2 à 132-4)
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 44](/fondamentaux/personne-morale-mineurs-tableau-p44.jpg)

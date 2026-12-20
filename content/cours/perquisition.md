@@ -7,9 +7,6 @@ description: >-
   cadre d'enquête pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie II
-  - synthèse-46
-  - 2F.1.b
   - mesures enquête
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -69,16 +66,16 @@ blocs:
 plan:
   - num: '1'
     titre: Régime en flagrance (art. 56 CPP)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Régime en préliminaire (art. 76 CPP)
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Lieux protégés
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Les saisies et scellés
-    duree: 14 min
+    duree: 1 min 30
 ---
 
 ![p. 21](/fondamentaux/auditions-tableau-p21.jpg)

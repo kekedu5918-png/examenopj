@@ -46,6 +46,12 @@ export type RecapRow = {
   priorite?: RecapPriorite;
   /** Familles supplémentaires où la fiche doit aussi être visible (double classement, sans doublon). */
   alsoInFascicules?: RecapFasciculeId[];
+  /**
+   * Ligne fusionnée dans une autre fiche (doublon historique) : conservée dans
+   * les données pour ne pas décaler les ids positionnels des lignes suivantes
+   * (progression des comptes), mais exclue du catalogue et du récapitulatif.
+   */
+  fusionnee?: boolean;
   /** Ex. « Très souvent cité au programme » — mention éditoriale. */
   noteExamen?: string;
 };
@@ -669,7 +675,7 @@ export function getInfractionsCatalog(): InfractionCatalogItem[] {
   const out: InfractionCatalogItem[] = [];
   for (const s of recapSections) {
     s.rows.forEach((row, ri) => {
-      if (row.infraction.includes('À compléter')) return;
+      if (row.infraction.includes('À compléter') || row.fusionnee) return;
       out.push({
         id: `${s.id}-r${ri}`,
         fascicule: s.fascicule,

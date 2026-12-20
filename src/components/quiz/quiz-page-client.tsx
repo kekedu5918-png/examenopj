@@ -7,11 +7,19 @@ import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { useToast } from '@/components/ui/use-toast';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { quizQuestions } from '@/data/quiz-questions';
 import { publicThemes } from '@/data/themes-public';
-import { type QuizQuestion } from '@/data/types';
-import { addDailyQuizQuestionCount, getDailyQuizQuestionCount } from '@/features/access/daily-quota-client';
+import { mirrorServerQuota } from '@/features/access/daily-quota-client';
 import type { ContentAccessSnapshot } from '@/features/access/get-content-access';
+import {
+  EntrainementClientError,
+  fetchEntrainementQuota,
+  startQuizSession,
+} from '@/features/entrainement/client';
+import type {
+  EntrainementQuotaSnapshot,
+  QuizDomaine,
+  QuizQuestionDTO,
+} from '@/features/entrainement/types';
 import { recordQuizAttempt } from '@/features/examenopj/actions/record-quiz-attempt';
 import {
   type BadgeId,
@@ -25,9 +33,6 @@ import { QuizInterface, type QuizMcqSessionResult } from './quiz-interface';
 import { QuizInterfaceHardcore } from './quiz-interface-hardcore';
 import { QuizSetupView } from './quiz-setup-view';
 import {
-  applyQuestionLimit,
-  filterQuestions,
-  fisherYates,
   getQuizStorageKey,
   isThemeQuizMode,
   type QuizAnswerMode,
@@ -35,7 +40,6 @@ import {
   readBestQuizPercent,
   recordModuleQuizBestPercent,
   recordQuizBestPercent,
-  shuffleQuizQuestionOptions,
 } from './quiz-utils';
 import { SessionComplete } from './SessionComplete';
 
@@ -52,7 +56,7 @@ function writeMistakeQueue(ids: string[]) {
 type LaunchConfig = {
   mode: QuizMode;
   theme?: number;
-  domain?: QuizQuestion['domaine'];
+  domain?: QuizDomaine;
   limit: 10 | 20 | 30 | 'all';
   answerMode: QuizAnswerMode;
 };
@@ -72,9 +76,15 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     maxFlashcardsPerDay: null,
   };
 
+  // Quota et couverture de la banque : état serveur (compteurs seuls,
+  // la banque et ses réponses ne sont plus dans le bundle client).
+  const [quotaSnapshot, setQuotaSnapshot] = useState<EntrainementQuotaSnapshot | null>(null);
+  const [launching, setLaunching] = useState(false);
+  const [launchError, setLaunchError] = useState<string | null>(null);
+
   const themeNums = useMemo(
-    () => [...new Set(quizQuestions.map((q) => q.theme))].sort((a, b) => a - b),
-    []
+    () => (quotaSnapshot?.quizThemes ?? []).map((t) => t.numero),
+    [quotaSnapshot]
   );
 
   const themeOptions = useMemo(() => {
@@ -88,40 +98,48 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
 
   const [phase, setPhase] = useState<Phase>('setup');
   const [mode, setMode] = useState<QuizMode>('global');
-  const [theme, setTheme] = useState<number>(themeNums[0] ?? 3);
-  const [domain, setDomain] = useState<QuizQuestion['domaine']>('DPS');
+  const [theme, setTheme] = useState<number>(1);
+  const [domain, setDomain] = useState<QuizDomaine>('DPS');
   const [limit, setLimit] = useState<10 | 20 | 30 | 'all'>(10);
   const [answerMode, setAnswerMode] = useState<QuizAnswerMode>('mcq');
-  const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
+  const [sessionQuestions, setSessionQuestions] = useState<QuizQuestionDTO[]>([]);
+  const [sessionToken, setSessionToken] = useState<string>('');
   const [launchConfig, setLaunchConfig] = useState<LaunchConfig | null>(null);
   const [sessionResult, setSessionResult] = useState<QuizMcqSessionResult | null>(null);
   const [lastQuizPersonalBest, setLastQuizPersonalBest] = useState(false);
-  const [quotaTick, setQuotaTick] = useState(0);
   const [streakDays, setStreakDays] = useState(0);
   const [mistakeQueueCount, setMistakeQueueCount] = useState(0);
   const [deltaVsPrevious, setDeltaVsPrevious] = useState<number | null>(null);
   const [mistakesQueued, setMistakesQueued] = useState(0);
   useEffect(() => { if (phase === 'setup') setMistakeQueueCount(readMistakeQueue().length); }, [phase]);
 
+  // État serveur du quota, relu à chaque retour à l'écran de lancement.
   useEffect(() => {
-    if (phase === 'setup') setQuotaTick((t) => t + 1);
+    if (phase !== 'setup') return;
+    let cancelled = false;
+    void fetchEntrainementQuota()
+      .then((snapshot) => {
+        if (cancelled) return;
+        setQuotaSnapshot(snapshot);
+        mirrorServerQuota('quiz', snapshot.quiz.used, snapshot.parisDay);
+      })
+      .catch(() => {
+        if (!cancelled) setLaunchError('Quota indisponible pour le moment — réessayez.');
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [phase]);
 
   useEffect(() => {
     setStreakDays(getQuizStreak());
   }, [phase]);
 
-  const maxDailyQuiz = access.maxQuizQuestionsPerDay;
-  const quizUsedToday = useMemo(() => {
-    if (maxDailyQuiz == null) return 0;
-    void quotaTick;
-    return getDailyQuizQuestionCount();
-  }, [maxDailyQuiz, quotaTick]);
-
-  const quizRemainingToday = useMemo(() => {
-    if (maxDailyQuiz == null) return null;
-    return Math.max(0, maxDailyQuiz - quizUsedToday);
-  }, [maxDailyQuiz, quizUsedToday]);
+  const maxDailyQuiz = quotaSnapshot?.quiz.limit ?? access.maxQuizQuestionsPerDay;
+  const quizUsedToday = quotaSnapshot?.quiz.used ?? 0;
+  const quizRemainingToday = quotaSnapshot
+    ? quotaSnapshot.quiz.remaining
+    : access.maxQuizQuestionsPerDay;
 
   const storageKey = useMemo(
     () =>
@@ -183,7 +201,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     }
 
     if (modeParam === 'domain' && domainParam) {
-      const map: Record<string, QuizQuestion['domaine']> = {
+      const map: Record<string, QuizDomaine> = {
         DPS: 'DPS',
         DPG: 'DPG',
         procedure: 'Procédure pénale',
@@ -197,50 +215,72 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     }
   }, [searchParams, themeNums]);
 
-  function buildPool(cfg: LaunchConfig, dailyCap?: number | null): QuizQuestion[] {
-    let pool = filterQuestions(
-      quizQuestions,
-      cfg.mode,
-      isThemeQuizMode(cfg.mode) ? cfg.theme : undefined,
-      cfg.mode === 'domain' ? cfg.domain : undefined
-    );
-    pool = fisherYates(pool).map(shuffleQuizQuestionOptions);
-    pool = applyQuestionLimit(pool, cfg.limit);
-    if (dailyCap != null && Number.isFinite(dailyCap)) {
-      pool = pool.slice(0, Math.max(0, dailyCap));
+  const poolPreviewLength = useMemo(() => {
+    if (!quotaSnapshot) return 0;
+    const poolSize =
+      mode === 'module'
+        ? (quotaSnapshot.quizThemes.find((t) => t.numero === theme)?.count ?? 0)
+        : mode === 'domain'
+          ? (quotaSnapshot.quizDomains.find((d) => d.domaine === domain)?.count ?? 0)
+          : quotaSnapshot.quizTotal;
+    const wanted = limit === 'all' ? poolSize : Math.min(limit, poolSize);
+    return quizRemainingToday == null ? wanted : Math.min(wanted, quizRemainingToday);
+  }, [quotaSnapshot, mode, theme, domain, limit, quizRemainingToday]);
+
+  async function launchSession(cfg: LaunchConfig, mistakeIds?: string[]) {
+    if (launching) return;
+    setLaunching(true);
+    setLaunchError(null);
+    try {
+      const session = await startQuizSession({
+        mode: cfg.mode,
+        theme: isThemeQuizMode(cfg.mode) ? cfg.theme : undefined,
+        domain: cfg.mode === 'domain' ? cfg.domain : undefined,
+        limit: cfg.limit,
+        answerMode: cfg.answerMode,
+        mistakeIds,
+      });
+      if (session.questions.length === 0) {
+        setLaunchError('Aucune question pour cette sélection.');
+        return;
+      }
+      mirrorServerQuota('quiz', session.quota.used, session.parisDay);
+      setQuotaSnapshot((prev) =>
+        prev ? { ...prev, quiz: session.quota, parisDay: session.parisDay } : prev,
+      );
+      setLaunchConfig(cfg);
+      setSessionQuestions(session.questions);
+      setSessionToken(session.sessionToken);
+      setSessionResult(null);
+      scrollTopInstant();
+      setPhase('quiz');
+    } catch (error) {
+      if (error instanceof EntrainementClientError && error.code === 'quota_exhausted') {
+        if (error.quota) {
+          setQuotaSnapshot((prev) =>
+            prev ? { ...prev, quiz: error.quota!, parisDay: error.parisDay ?? prev.parisDay } : prev,
+          );
+          mirrorServerQuota('quiz', error.quota.used, error.parisDay ?? '');
+        }
+        setPhase('setup');
+      } else {
+        setLaunchError(
+          error instanceof Error ? error.message : 'Lancement impossible — réessayez.',
+        );
+      }
+    } finally {
+      setLaunching(false);
     }
-    return pool;
   }
 
-  const poolPreview = useMemo(() => {
-    return buildPool(
-      {
-        mode,
-        limit,
-        answerMode,
-        ...(isThemeQuizMode(mode) ? { theme } : {}),
-        ...(mode === 'domain' ? { domain } : {}),
-      },
-      quizRemainingToday
-    );
-  }, [mode, theme, domain, limit, answerMode, quizRemainingToday]);
-
   function handleLaunch() {
-    const cfg: LaunchConfig = {
+    void launchSession({
       mode,
       limit,
       answerMode,
       ...(isThemeQuizMode(mode) ? { theme } : {}),
       ...(mode === 'domain' ? { domain } : {}),
-    };
-    const cap =
-      access.maxQuizQuestionsPerDay == null ? null : Math.max(0, access.maxQuizQuestionsPerDay - getDailyQuizQuestionCount());
-    const pool = buildPool(cfg, cap);
-    if (pool.length === 0) return;
-    setLaunchConfig(cfg);
-    setSessionQuestions(pool);
-    scrollTopInstant();
-    setPhase('quiz');
+    });
   }
 
   function finalizeQuizSession(result: QuizMcqSessionResult) {
@@ -283,9 +323,6 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       if (meta) recordModuleQuizBestPercent(`f${String(meta.numero).padStart(2, '0')}`, pct);
     }
 
-    if (access.maxQuizQuestionsPerDay != null) {
-      addDailyQuizQuestionCount(total);
-    }
 
     if (launchConfig) {
       void recordQuizAttempt({
@@ -347,7 +384,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     finalizeQuizSession(result);
   }
 
-  function handleHardcoreComplete(correct: number, total: number) {
+  function handleHardcoreComplete(correct: number, total: number, mistakeIds: string[]) {
     const pct = total > 0 ? (correct / total) * 100 : 0;
     finalizeQuizSession({
       score: pct,
@@ -355,6 +392,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       totalQuestions: total,
       xpGained: correct * 10,
       mistakeTopics: [],
+      mistakeIds,
     });
   }
 
@@ -379,10 +417,15 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
           </div>
         ) : null}
         {(launchConfig?.answerMode ?? answerMode) === 'hardcore' ? (
-          <QuizInterfaceHardcore questions={sessionQuestions} onComplete={handleHardcoreComplete} />
+          <QuizInterfaceHardcore
+            questions={sessionQuestions}
+            sessionToken={sessionToken}
+            onComplete={handleHardcoreComplete}
+          />
         ) : (
           <QuizInterface
             questions={sessionQuestions}
+            sessionToken={sessionToken}
             onComplete={handleMcqComplete}
             onQuit={handleChangerMode}
             streak={streakDays}
@@ -412,15 +455,13 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
           onContinue={handleChangerMode}
           onReviewMistakes={() => {
             const ids = sessionResult.mistakeIds ?? [];
-            const reviewQuestions = ids.length > 0
-              ? sessionQuestions.filter((q) => ids.includes(q.id))
-              : sessionQuestions.filter((q) => sessionResult.mistakeTopics.includes(q.domaine));
-            scrollTopInstant();
-            if (reviewQuestions.length === 0) return;
-            setSessionQuestions(reviewQuestions);
-            setSessionResult(null);
-            setLastQuizPersonalBest(false);
-            setPhase('quiz');
+            if (ids.length === 0) return;
+            // Nouvelle distribution serveur : le quota du jour s'applique
+            // aussi à la révision des erreurs.
+            void launchSession(
+              { mode: 'global', limit: 'all', answerMode: launchConfig?.answerMode ?? 'mcq' },
+              ids,
+            );
           }}
         />
       </InteriorPageShell>
@@ -446,18 +487,16 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
         setLimit={setLimit}
         answerMode={answerMode}
         setAnswerMode={setAnswerMode}
-        poolPreviewLength={poolPreview.length}
+        poolPreviewLength={poolPreviewLength}
+        launching={launching || !quotaSnapshot}
+        launchError={launchError}
         onLaunch={handleLaunch}
         quotaBlocked={maxDailyQuiz != null && quizUsedToday >= maxDailyQuiz}
         mistakeQueueCount={mistakeQueueCount}
         onReviewQueue={() => {
-          const ids = new Set(readMistakeQueue());
-          const pool = fisherYates(quizQuestions.filter((q) => ids.has(q.id))).slice(0, 20).map(shuffleQuizQuestionOptions);
-          if (pool.length === 0) return;
-          setLaunchConfig({ mode: 'global', limit: 20, answerMode: 'mcq' });
-          setSessionQuestions(pool);
-          scrollTopInstant();
-          setPhase('quiz');
+          const ids = readMistakeQueue();
+          if (ids.length === 0) return;
+          void launchSession({ mode: 'global', limit: 20, answerMode: 'mcq' }, ids);
         }}
       />
     );

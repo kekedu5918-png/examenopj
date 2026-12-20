@@ -12,7 +12,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
     <Card className='border border-[#1b4d3e]/30 bg-white shadow-ij-card'>
       <CardHeader className='pb-3'>
         <CardTitle className='text-[#111113]'>
-          {resume.userName ? `👋 Bienvenue retour, ${resume.userName} !` : '👋 Bienvenue retour !'}
+          {resume.userName ? `Bon retour, ${resume.userName}` : 'Bon retour'}
         </CardTitle>
         {resume.progress.lastSession && resume.progress.lastSession.daysAgo > 0 && (
           <p className='text-sm text-[#5f5f64]'>
@@ -47,14 +47,14 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
           )}
         </div>
 
-        {/* Streak warning */}
+        {/* Série : repos protégé, sans culpabilisation */}
         {resume.streak.willBreak && resume.streak.current > 0 && (
           <div className='rounded-xl border border-[#9a6b12]/30 bg-white p-3'>
             <p className='text-sm font-semibold text-[#9a6b12]'>
-              Vous aviez {resume.streak.current} jour{resume.streak.current > 1 ? 's' : ''} de streak !
+              Série de {resume.streak.current} jour{resume.streak.current > 1 ? 's' : ''}, repos protégé.
             </p>
             <p className='mt-0.5 text-xs text-[#9a6b12]'>
-              Une session aujourd&apos;hui sauvegarde votre chaîne.
+              Une courte session aujourd’hui la prolonge ; sinon, elle repartira simplement à la prochaine.
             </p>
           </div>
         )}

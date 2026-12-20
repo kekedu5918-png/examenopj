@@ -1,8 +1,9 @@
 import Link from 'next/link';
 
 import { AccountDashboardSection } from '@/components/account/AccountDashboardSection';
+import { DailyMissionCard } from '@/components/dashboard/DailyMissionCard';
 import { DashboardNextAction } from '@/components/dashboard/DashboardNextAction';
-import { StreakCard } from '@/components/gamification/StreakCard';
+import { ReadinessCard } from '@/components/dashboard/ReadinessCard';
 import { LoginResumeCard } from '@/components/onboarding/LoginResumeCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -10,14 +11,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { fasciculesList, themeShortLabel } from '@/data/fascicules-list';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getModules, getRecentQuizAttempts, getRevisionStats } from '@/features/examenopj/controllers/get-dashboard-data';
-import { getGamificationData } from '@/features/gamification/controllers/get-gamification-data';
+import { getDailyHabit } from '@/features/habit/get-daily-habit';
 import { getOnboardingPlan } from '@/features/onboarding/actions/onboarding-actions';
 import { getLoginResumeData } from '@/features/onboarding/controllers/get-login-resume';
 import { getCoursPathForFascicule, getQuizPathForFascicule } from '@/lib/content/fascicule-cours-map';
 import { getTodayReviews, getUserFullProgress, pickNextLessonFromProgress } from '@/lib/learningPath';
-import { getDashboardStats } from '@/lib/supabase/dashboard-queries';
 
-import { DashboardStatsGauges } from './dashboard-stats-gauges';
 
 function formatQuizMode(row: { mode: string; fascicule_num: number | null; domain_key: string | null }): string {
   if ((row.mode === 'fascicule' || row.mode === 'module') && row.fascicule_num != null) {
@@ -35,18 +34,16 @@ function fasciculeModuleFromAttempt(row: { mode: string; fascicule_num: number |
 
 export default async function DashboardPage() {
   const session = await getSession();
-  const [modules, revisionStats, recentAttempts, gamification, loginResume, onboardingPlan, todayReviews, pathProgress, dashboardStats] =
+  const [modules, revisionStats, recentAttempts, loginResume, onboardingPlan, todayReviews, pathProgress] =
     session
       ? await Promise.all([
           getModules(),
           getRevisionStats(session.user.id),
           getRecentQuizAttempts(session.user.id, 1),
-          getGamificationData(session.user.id),
           getLoginResumeData(session.user.id),
           getOnboardingPlan(),
           getTodayReviews(session.user.id),
           getUserFullProgress(session.user.id).catch(() => [] as Awaited<ReturnType<typeof getUserFullProgress>>),
-          getDashboardStats(session.user.id),
         ])
       : await Promise.all([
           getModules(),
@@ -54,10 +51,8 @@ export default async function DashboardPage() {
           Promise.resolve([]),
           Promise.resolve(null),
           Promise.resolve(null),
-          Promise.resolve(null),
           Promise.resolve([]),
           Promise.resolve([]),
-          Promise.resolve(null),
         ]);
 
   const todayReviewCount = todayReviews.length;
@@ -66,7 +61,6 @@ export default async function DashboardPage() {
       session.user.email?.split('@')[0] ||
       null
     : null;
-  const streakDays = gamification?.streak?.currentStreak ?? 0;
 
   const lastAttempt = recentAttempts[0] ?? null;
   const lastModuleMeta = lastAttempt ? fasciculeModuleFromAttempt(lastAttempt) : null;
@@ -94,6 +88,16 @@ export default async function DashboardPage() {
     ? { title: `${pathPick.moduleTitle} — ${pathPick.lessonTitle}`, href: pathPick.href, kind: pathPick.kind }
     : null;
 
+  // Mission du jour, indice décomposé et série : données serveur réelles,
+  // série source unique = journal d'activité (repos protégé).
+  const habit = session
+    ? await getDailyHabit(
+        session.user.id,
+        nextLesson ? { title: nextLesson.title, href: nextLesson.href } : null,
+      ).catch(() => null)
+    : null;
+  const streakDays = habit?.streak.currentStreak ?? 0;
+
   return (
     <AccountDashboardSection spacing='relaxed'>
       {session ? (
@@ -106,7 +110,9 @@ export default async function DashboardPage() {
         />
       ) : null}
 
-      {session && dashboardStats ? <DashboardStatsGauges stats={dashboardStats} /> : null}
+      {habit ? <DailyMissionCard habit={habit} /> : null}
+
+      {habit ? <ReadinessCard readiness={habit.readiness} /> : null}
 
       {session ? (
         <section className='h-card p-5 sm:p-6' aria-labelledby='dashboard-chemin-title'>
@@ -200,13 +206,6 @@ export default async function DashboardPage() {
           </div>
         </form>
       </header>
-
-      {/* Streak widget */}
-      {gamification && gamification.streak.currentStreak > 0 && (
-        <div className='md:w-80'>
-          <StreakCard streak={gamification.streak} />
-        </div>
-      )}
 
       <div className='grid gap-3 sm:grid-cols-2 xl:grid-cols-4'>
         {[

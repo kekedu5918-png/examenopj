@@ -1,5 +1,13 @@
 import type { QuizQuestion } from '@/data/types';
 
+import 'server-only';
+
+/**
+ * Correction du mode réponse libre, côté serveur uniquement : la réponse
+ * attendue et ses alias ne quittent jamais le serveur avant la réponse
+ * du candidat.
+ */
+
 /** Ponctuation et guillemets fréquents — remplacés par des espaces pour la comparaison. */
 const PUNCT_RE = /[\u2018\u2019\u201c\u201d'".,;:!?()[\]{}«»]/g;
 

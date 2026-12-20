@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CalendarClock, CheckCircle2, ChevronRight, Flame, Layers, RotateCcw, Target } from 'lucide-react';
 
 import { publicThemes } from '@/data/themes-public';
+import { parisTodayKey } from '@/features/access/daily-quota-client';
 import { cn } from '@/utils/cn';
 
 type Task = { href: string; label: string; detail: string; minutes: number; Icon: typeof Layers };
@@ -34,8 +35,8 @@ export function PlanDuJour({ totalInfractions }: { totalInfractions: number }) {
       const mastered = Array.isArray(maitriseRaw.ids) ? maitriseRaw.ids.length : 0;
       const streak = Number.parseInt(localStorage.getItem('examenopj:quiz-streak-days') ?? '0', 10) || 0;
       const lastDay = localStorage.getItem('examenopj:quiz-last-activity-day');
-      const fcToday = Number.parseInt(localStorage.getItem(`examenopj-fc-reviews-${new Date().toISOString().slice(0,10)}`) ?? '0', 10) || 0;
-      const quizToday = Number.parseInt(localStorage.getItem(`examenopj-quiz-q-${new Date().toISOString().slice(0,10)}`) ?? '0', 10) || 0;
+      const fcToday = Number.parseInt(localStorage.getItem(`examenopj-fc-reviews-${parisTodayKey()}`) ?? '0', 10) || 0;
+      const quizToday = Number.parseInt(localStorage.getItem(`examenopj-quiz-q-${parisTodayKey()}`) ?? '0', 10) || 0;
       const goalDone = lastDay === todayId() || fcToday > 0 || quizToday > 0;
 
       // Thème le plus faible parmi ceux déjà travaillés (record réel par thème).

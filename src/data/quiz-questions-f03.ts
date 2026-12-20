@@ -101,7 +101,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 2,
     theme: 3,
     domaine: 'DPS',
-    explication: 'Art. L.413-1 C.R.',
+    explication: 'Art. L. 413-1 C.R. : depuis le 29/12/2025, le dépassement d’au moins 50 km/h est un délit dès la première fois (loi n° 2025-622 du 9 juillet 2025, décret n° 2025-1269 du 22 décembre 2025).',
   },
   {
     id: 'f03-q11',

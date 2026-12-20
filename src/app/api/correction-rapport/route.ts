@@ -24,10 +24,11 @@ Réponds en français avec une note sur 20 commentée brièvement, puis conseils
 }
 
 function fallbackCorrection(kind: 'rapport-synthese' | 'procedure-reponse'): string {
+  // Repli sans IA : aucune note inventée, seulement une grille d'auto-contrôle.
   const base =
     kind === 'rapport-synthese'
-      ? `**Note indicative : 10/20** (mode hors IA — configurez OPENAI_API_KEY pour une correction détaillée)\n\n`
-      : `**Note indicative : 10/20** (mode hors IA)\n\n`;
+      ? `**Correction automatique indisponible pour le moment** — pas de note attribuée. Grille d’auto-contrôle de votre rapport :\n\n`
+      : `**Correction automatique indisponible pour le moment** — pas de note attribuée. Grille d’auto-contrôle de votre copie :\n\n`;
   return (
     base +
     `- Vérifiez la **chronologie** des faits et les sources (pièces citées).\n` +

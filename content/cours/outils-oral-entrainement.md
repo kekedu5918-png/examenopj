@@ -7,11 +7,7 @@ description: >-
   s'entraîner efficacement.
 tags:
   - fondamentaux
-  - Partie VI
-  - synthèse-46
-  - 2F.1.b
   - transversal
-  - OPJ 2026
 loi2025: true
 derniereMiseAJour: '2025-12-01'
 articlesCles:
@@ -71,19 +67,19 @@ blocs:
 plan:
   - num: '1'
     titre: Le chapeau introductif (Temps 1)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Le déroulé circonstancié (Temps 2)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Les suites judiciaires (Temps 3)
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Les 10 réflexes à adopter
-    duree: 14 min
+    duree: 1 min
   - num: '5'
     titre: Ton et attitude devant le jury
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 69](/fondamentaux/outils-oral-entrainement-tableau-p69.jpg)

@@ -7,9 +7,6 @@ description: >-
   exécution pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie II
-  - synthèse-46
-  - 2F.1.b
   - mesures enquête
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -75,16 +72,16 @@ blocs:
 plan:
   - num: '1'
     titre: Formalisme de la réquisition
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: Réquisitions en flagrance (art. 60 à 60-3)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Réquisitions en préliminaire (art. 77-1 et suiv.)
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Intervention des AE
-    duree: 14 min
+    duree: 1 min
 ---
 
 ![p. 23](/fondamentaux/controle-identite-tableau-p23.jpg)

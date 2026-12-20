@@ -1,4 +1,10 @@
-/** Banque QCM des pages `/quiz` — fichiers TS versionnés (voir `docs/CONTENT_SOURCES.md`). */
+/**
+ * Banque QCM — fichiers TS versionnés (voir `docs/CONTENT_SOURCES.md`).
+ * Serveur uniquement : réponses et explications ne doivent jamais entrer
+ * dans un bundle client ; la distribution passe par
+ * `features/entrainement/server.ts` (DTO sans réponse, correction après
+ * réponse). `server-only` fait échouer le build en cas d'import client.
+ */
 import { excludeCadreLegalQuizQuestions } from '@/data/quiz-exclude-cadre-legal';
 import { quizQuestionsF01P1 } from '@/data/quiz-questions-f01-p1';
 import { quizQuestionsF03 } from '@/data/quiz-questions-f03';
@@ -8,7 +14,10 @@ import { quizQuestionsF06 } from '@/data/quiz-questions-f06';
 import { quizQuestionsF07 } from '@/data/quiz-questions-f07';
 import { quizQuestionsFasciculesTheorie } from '@/data/quiz-questions-fascicules-theorie';
 import { quizQuestionsOpjSupplement } from '@/data/quiz-questions-opj-supplement';
+import { quizQuestionsRenfort } from '@/data/quiz-questions-renfort';
 import { type QuizQuestion } from '@/data/types';
+
+import 'server-only';
 
 const quizQuestionsRaw: QuizQuestion[] = [
   ...quizQuestionsF01P1,
@@ -1015,4 +1024,5 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
 export const quizQuestions: QuizQuestion[] = [
   ...excludeCadreLegalQuizQuestions(quizQuestionsRaw),
   ...quizQuestionsCoursSynth,
+  ...quizQuestionsRenfort,
 ];

@@ -1,6 +1,6 @@
 ---
 title: "Escroquerie"
-tags: ["biens", "313", "F04"]
+tags: ["biens", "313"]
 ---
 
 # Escroquerie (art. 313-1 et s. C. pén.)

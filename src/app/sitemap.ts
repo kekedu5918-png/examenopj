@@ -2,13 +2,13 @@ import type { MetadataRoute } from 'next';
 
 import { ENQUETES } from '@/data/enquetes-data';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
-import { listMarkdownBasenames, slugFromBasename } from '@/lib/content/markdown';
+import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
 import { buildInfractionSlugMap } from '@/utils/infraction-slug';
 import { getSiteUrl } from '@/utils/site-url';
 
 function priorityForPath(path: string): number {
   if (path === '') return 1;
-  if (path === '/fondamentaux' || path === '/infractions' || path === '/enquetes') return 0.9;
+  if (path === '/fondamentaux' || path === '/infractions' || path === '/enquetes' || path === '/entrainement') return 0.9;
   if (path === '/pricing' || path.startsWith('/epreuves')) return 0.8;
   if (path.startsWith('/entrainement')) return 0.65;
   if (path.startsWith('/fondamentaux/')) return 0.75;
@@ -17,9 +17,19 @@ function priorityForPath(path: string): number {
   return 0.7;
 }
 
+/**
+ * Dates réelles de dernière modification du contenu infractions :
+ * programme officiel version 01/12/2025 ; fiches homicide routier (fusion du
+ * doublon) et grand excès de vitesse (délit dès la première fois depuis le
+ * 29/12/2025) mises à jour le 20/12/2026. Jamais la date du jour : un
+ * `lastModified` qui bouge à chaque crawl est ignoré par les moteurs.
+ */
+const INFRACTIONS_CONTENT_DATE = new Date('2025-12-01T00:00:00Z');
+const INFRACTIONS_UPDATED_2026_12_20 = new Set(['homicide-routier', 'grand-exces-de-vitesse']);
+const INFRACTIONS_UPDATED_DATE = new Date('2026-12-20T00:00:00Z');
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const now = new Date();
 
   /** `/premium` est volontairement omis (redirection 301 vers `/pricing`). */
   const mainPages = ['', '/pricing', '/a-propos', '/contact', '/cgv', '/mentions-legales'];
@@ -38,44 +48,53 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const epreuvesPages = ['/epreuves', '/epreuves/epreuve-1', '/epreuves/epreuve-2', '/epreuves/epreuve-3'];
 
   /**
-   * `src/app/entrainement/layout.tsx` pose `robots: { index: false, follow: false }`
-   * hérité par toutes les pages d'entraînement (hub, parcours — en plus derrière
-   * connexion —, quiz, flashcards, récapitulatif, articulation, examen blanc) :
-   * elles sont donc exclues du sitemap. Seuls les deux ateliers surchargent
-   * `robots: { index: true, follow: true }` dans leurs métadonnées.
+   * Atterrissage entraînement indexable : le hub `/entrainement` surcharge
+   * `robots: { index: true, follow: true }` malgré le layout noindex hérité
+   * par les outils (quiz, flashcards, parcours, examen blanc…), qui restent
+   * exclus du sitemap. Les deux ateliers surchargent aussi en indexable.
    */
-  const entrainementPages = ['/entrainement/redaction-pv', '/entrainement/rapport-synthese'];
+  const entrainementPages = ['/entrainement', '/entrainement/redaction-pv', '/entrainement/rapport-synthese'];
 
   const infractionsPages = ['/infractions'];
 
   const allStaticPaths = [...mainPages, ...pillarPages, ...epreuvesPages, ...entrainementPages, ...infractionsPages];
 
+  // Pas de date de modification fiable pour les pages statiques : on omet
+  // `lastModified` plutôt que d'annoncer la date du jour.
   const staticEntries: MetadataRoute.Sitemap = allStaticPaths.map((path) => ({
     url: `${base}${path}`,
-    lastModified: now,
     changeFrequency: path === '' ? 'weekly' : 'monthly',
     priority: priorityForPath(path),
   }));
 
   const coursBasenames = await listMarkdownBasenames('cours');
-  const fondamentauxFicheEntries: MetadataRoute.Sitemap = coursBasenames.map((b) => {
-    const slug = slugFromBasename(b);
-    const p = `/fondamentaux/${slug}`;
-    return {
-      url: `${base}${p}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: priorityForPath(p),
-    };
-  });
+  const fondamentauxFicheEntries: MetadataRoute.Sitemap = await Promise.all(
+    coursBasenames.map(async (b) => {
+      const slug = slugFromBasename(b);
+      const p = `/fondamentaux/${slug}`;
+      const { data } = await readMarkdownFile(`cours/${b}.md`);
+      const rawDate = data.derniereMiseAJour;
+      const lastModified =
+        typeof rawDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+          ? new Date(`${rawDate}T00:00:00Z`)
+          : undefined;
+      return {
+        url: `${base}${p}`,
+        ...(lastModified ? { lastModified } : {}),
+        changeFrequency: 'monthly' as const,
+        priority: priorityForPath(p),
+      };
+    }),
+  );
 
   const infractionsCatalog = getInfractionsCatalog();
   const infractionSlugMap = buildInfractionSlugMap(infractionsCatalog);
   const infractionSlugEntries: MetadataRoute.Sitemap = infractionsCatalog.map((row) => {
-    const p = `/infractions/${infractionSlugMap.get(row.id)}`;
+    const slug = infractionSlugMap.get(row.id);
+    const p = `/infractions/${slug}`;
     return {
       url: `${base}${p}`,
-      lastModified: now,
+      lastModified: slug && INFRACTIONS_UPDATED_2026_12_20.has(slug) ? INFRACTIONS_UPDATED_DATE : INFRACTIONS_CONTENT_DATE,
       changeFrequency: 'monthly' as const,
       priority: priorityForPath(p),
     };
@@ -86,7 +105,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const p = `/enquetes/${e.id}`;
     return {
       url: `${base}${p}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: priorityForPath(p),
     };

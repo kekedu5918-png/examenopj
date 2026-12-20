@@ -8,7 +8,8 @@ const withPWA = require('next-pwa')({
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
   // Documents Premium : jamais précachés, servis uniquement via /api/premium/docs.
-  publicExcludes: ['!enquetes/bravo-*.pdf', '!enquetes/raster/bravo-*.png', '!docs/rapport-synthese-officiel.pdf'],
+  // logo.png (7,4 Mo, inutilisé dans l'UI) : jamais précaché.
+  publicExcludes: ['!enquetes/bravo-*.pdf', '!enquetes/raster/bravo-*.png', '!docs/rapport-synthese-officiel.pdf', '!logo.png'],
   runtimeCaching: [
     {
       urlPattern:
@@ -107,6 +108,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Ancienne racine applicative /app → espace connecté actuel.
+      { source: '/app', destination: '/dashboard', permanent: true },
+      { source: '/app/:path*', destination: '/dashboard', permanent: true },
       { source: '/signup', destination: '/inscription', permanent: true },
       { source: '/tarifs', destination: '/pricing', permanent: true },
       // FAQ réelle : section « Questions fréquentes » de l'accueil (id='faq').
@@ -161,6 +165,8 @@ const nextConfig = {
         permanent: true,
       },
       { source: '/recapitulatif', destination: '/entrainement/recapitulatif', permanent: true },
+      // Doublon homicide routier fusionné : ancien slug -> fiche unique.
+      { source: '/infractions/homicide-routier-art-221-18', destination: '/infractions/homicide-routier', permanent: true },
       { source: '/about', destination: '/a-propos', permanent: true },
       { source: '/about-us', destination: '/a-propos', permanent: true },
       { source: '/guide', destination: '/entrainement', permanent: true },

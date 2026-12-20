@@ -18,7 +18,7 @@ const baseInput: DailyMissionInput = {
   mistakeCount: 0,
   weakestTheme: null,
   masteredDefinitions: 0,
-  totalDefinitions: 165,
+  totalDefinitions: 164,
   nextLesson: { title: 'Garde à vue — placement', href: '/dashboard/parcours' },
   usedToday: { quizQuestions: 0, flashcards: 0 },
   doneToday: { flashcardsReviewed: 0, quizQuestions: 0, definitionsMastered: 0, lessonsCompleted: 0 },
@@ -113,7 +113,7 @@ describe('mission du jour — quota gratuit 5 + 5', () => {
   });
 
   it('définitions toutes maîtrisées : pas de quête définitions', () => {
-    const mission = buildDailyMission({ ...baseInput, masteredDefinitions: 165 });
+    const mission = buildDailyMission({ ...baseInput, masteredDefinitions: 164 });
     expect(mission.quests.map((q) => q.kind)).not.toContain('definitions');
     expect(mission.quests).toHaveLength(3);
   });

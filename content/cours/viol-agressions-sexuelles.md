@@ -34,18 +34,18 @@ blocs:
   pointCle: "Les actes bucco-anaux sont inclus dans l'élément matériel du viol ; l'agression sexuelle « autre que viol » vise le reste (222-22)."
   memo: "Viol = pénétration OU bucco + absence de consentement · Majeur/mineur <15 ans (222-23-1) · 2025-623 : aggravantes pros de santé."
 plan:
-  - { num: "1", titre: "Viol simple (222-23)", duree: "12 min" }
-  - { num: "2", titre: "Viol aggravé (222-24 à 222-26)", duree: "10 min" }
-  - { num: "3", titre: "Régimes spéciaux (222-23-1–2)", duree: "10 min" }
-  - { num: "4", titre: "Agressions et infractions connexes", duree: "8 min" }
-  - { num: "5", titre: "Nouveautés 2025 à maîtriser", duree: "8 min" }
+  - { num: "1", titre: "Viol simple (222-23)", duree: "1 min" }
+  - { num: "2", titre: "Viol aggravé (222-24 à 222-26)", duree: "1 min" }
+  - { num: "3", titre: "Régimes spéciaux (222-23-1–2)", duree: "1 min" }
+  - { num: "4", titre: "Agressions et infractions connexes", duree: "1 min" }
+  - { num: "5", titre: "Nouveautés 2025 à maîtriser", duree: "1 min" }
 ---
 
 # Viol et agressions sexuelles
 
 *Réformes **2025** (consentement, actes bucco-anaux, **professionnels de santé** en circonstances aggravantes) — lire de concert les **textes** et **Commentaires législatifs** en vigueur sur la période d'examen.*
 
-> **Nouveautés 2025** (à consolider en 2F.1.c) : la **mise en forme** de la **loi n° 2025-1057** (06/11/2025) couvre l’**introduction explicite du consentement** et les actes **bucco-anaux** sur les art. 222-22, 222-23. — **Dette** : la synthèse source citait auparavant la **loi n° 2025-532** (13/06) en parallèle des infractions sexuelles ; ce texte ne les concerne **pas** (thématique **narcotrafic** / dispositif distinct) : **ne pas** s’en servir comme fondement pédagogique ici. — **loi 2025-623** (professionnels de santé, lieux d’exercice, circonstances aggravantes) : **contexte législatif** à reposer sur le **C. pén. consolidé** en 2F.1.c. Point en suspens sur certaines *contraintes* au profit d'un tiers.
+> **Nouveautés 2025** : la **loi n° 2025-1057** (06/11/2025) introduit explicitement le **consentement** et les actes **bucco-anaux** aux art. 222-22 et 222-23. La **loi 2025-623** concerne les professionnels de santé (lieux d'exercice, circonstances aggravantes). Attention à ne pas confondre avec la **loi n° 2025-532**, qui relève du narcotrafic et ne concerne pas les infractions sexuelles.
 
 ## 31.1 Le viol (art. 222-23 C. pén.)
 

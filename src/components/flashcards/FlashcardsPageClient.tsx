@@ -12,13 +12,19 @@ import {
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { type Flashcard, flashcardsData } from '@/data/flashcards-data';
 import { publicThemes, themeShortLabel } from '@/data/themes-public';
-import {
-  addDailyFlashcardReviewCount,
-  getDailyFlashcardReviewCount,
-} from '@/features/access/daily-quota-client';
+import { mirrorServerQuota } from '@/features/access/daily-quota-client';
 import type { ContentAccessSnapshot } from '@/features/access/get-content-access';
+import {
+  EntrainementClientError,
+  fetchEntrainementQuota,
+  previewFlashcardsSession,
+  startFlashcardsSession,
+} from '@/features/entrainement/client';
+import type {
+  EntrainementQuotaSnapshot,
+  FlashcardsPreviewResponse,
+} from '@/features/entrainement/types';
 import { getFlashcardSchedule } from '@/features/examenopj/actions/get-flashcard-schedule';
 import { recordFlashcardReview } from '@/features/examenopj/actions/record-flashcard-review';
 import { cn } from '@/utils/cn';
@@ -29,69 +35,10 @@ import {
   type FlashcardSchedule,
   loadFlashcardSchedule,
   mergeSchedules,
-  orderByDue,
   recordFlashcardAnswer,
   saveFlashcardSchedule,
 } from './flashcards-progress';
-import type { ContentStudyMode, FlashcardFacet, PreparedFlashcard } from './types';
-
-function shuffle<T>(items: T[]): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
-
-function cardHasPlayableFacet(c: Flashcard, mode: ContentStudyMode): boolean {
-  if (c.domaine === 'Procédure pénale') return (c.materiel?.length ?? 0) > 0;
-  const hasMM = !!c.materielMoralComplet?.trim();
-  const hasM = (c.materiel?.length ?? 0) > 0;
-  const hasMo = !!c.moral?.trim();
-  if (mode === 'materiel') return hasMM || hasM;
-  if (mode === 'moral') return hasMM || hasMo;
-  return hasMM || hasM || hasMo;
-}
-
-function filterCardsByMode(cards: Flashcard[], mode: ContentStudyMode): Flashcard[] {
-  return cards.filter((c) => cardHasPlayableFacet(c, mode));
-}
-
-function pickFacet(card: Flashcard, mode: ContentStudyMode): FlashcardFacet {
-  if (card.domaine === 'Procédure pénale') return 'materiel';
-  const hasMM = !!card.materielMoralComplet?.trim();
-  const hasM = (card.materiel?.length ?? 0) > 0;
-  const hasMo = !!card.moral?.trim();
-
-  if (mode === 'materiel') {
-    if (hasMM) return 'materielMoral';
-    return 'materiel';
-  }
-  if (mode === 'moral') {
-    if (hasMM) return 'materielMoral';
-    return 'moral';
-  }
-  const opts: FlashcardFacet[] = [];
-  if (hasMM) opts.push('materielMoral');
-  if (!hasMM) {
-    if (hasM) opts.push('materiel');
-    if (hasMo) opts.push('moral');
-  }
-  if (opts.length === 0) return 'materiel';
-  return opts[Math.floor(Math.random() * opts.length)]!;
-}
-
-function prepareDeck(
-  cards: Flashcard[],
-  mode: ContentStudyMode,
-  schedule: FlashcardSchedule,
-): PreparedFlashcard[] {
-  const { due, fresh, later } = orderByDue(cards, schedule);
-  const ordered = [...due, ...shuffle(fresh), ...later];
-  const dueIds = new Set(due.map((c) => c.id));
-  return ordered.map((card) => ({ card, facet: pickFacet(card, mode), due: dueIds.has(card.id) }));
-}
+import type { ContentStudyMode, PreparedFlashcard } from './types';
 
 function themeMeta(num: number) {
   return publicThemes.find((f) => f.numero === num);
@@ -103,13 +50,6 @@ function progressScopeFromUI(category: CategoryFilter, theme: number | 'all'): s
   if (category !== 'all') return `c:${category}`;
   if (theme === 'all') return 'all';
   return String(theme);
-}
-
-function cardMatchesProgressScope(card: Flashcard, scope: string): boolean {
-  if (scope === 'all') return true;
-  if (scope.startsWith('c:')) return card.categorieSlug === scope.slice(2);
-  if (/^\d+$/.test(scope)) return card.theme === Number(scope);
-  return true;
 }
 
 const CAT_QUERY: Record<string, CategoryFilter> = {
@@ -130,7 +70,13 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     maxQuizQuestionsPerDay: null,
     maxFlashcardsPerDay: null,
   };
-  const maxFlashcardsPerDay = access.maxFlashcardsPerDay;
+  // Quota et sélection : état serveur (compteurs et rectos distribués,
+  // le deck et ses versos ne sont plus dans le bundle client).
+  const [quotaSnapshot, setQuotaSnapshot] = useState<EntrainementQuotaSnapshot | null>(null);
+  const [preview, setPreview] = useState<FlashcardsPreviewResponse | null>(null);
+  const [launching, setLaunching] = useState(false);
+  const [launchError, setLaunchError] = useState<string | null>(null);
+  const [sessionToken, setSessionToken] = useState('');
 
   const [phase, setPhase] = useState<'select' | 'play' | 'result'>('select');
   const [customOpen, setCustomOpen] = useState(false);
@@ -150,7 +96,6 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   const [dontKnow, setDontKnow] = useState(0);
   const [sessionReviewIds, setSessionReviewIds] = useState<string[]>([]);
   const [sessionDontKnowIds, setSessionDontKnowIds] = useState<string[]>([]);
-  const [fcQuotaTick, setFcQuotaTick] = useState(0);
   const [schedule, setSchedule] = useState<FlashcardSchedule>({});
   const scheduleRef = useRef<FlashcardSchedule>({});
   scheduleRef.current = schedule;
@@ -175,6 +120,11 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   const exitToResultRef = useRef(false);
   const lastModeRef = useRef<ContentStudyMode>('mixed');
   const lastScopeRef = useRef<string>('all');
+  const lastLaunchRef = useRef<{
+    category: CategoryFilter;
+    theme: number | 'all';
+    contentMode: ContentStudyMode;
+  }>({ category: 'all', theme: 'all', contentMode: 'mixed' });
 
   useEffect(() => {
     const q = searchParams.get('cat');
@@ -197,20 +147,63 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     }
   }, [searchParams]);
 
+  // Quota serveur, relu à chaque retour à la sélection ou au résultat.
   useEffect(() => {
-    if (phase === 'select') setFcQuotaTick((t) => t + 1);
+    if (phase === 'play') return;
+    let cancelled = false;
+    void fetchEntrainementQuota()
+      .then((snapshot) => {
+        if (cancelled) return;
+        setQuotaSnapshot(snapshot);
+        mirrorServerQuota('flashcards', snapshot.flashcards.used, snapshot.parisDay);
+      })
+      .catch(() => {
+        if (!cancelled) setLaunchError('Quota indisponible pour le moment — réessayez.');
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [phase]);
 
-  const flashUsedToday = useMemo(() => {
-    if (maxFlashcardsPerDay == null) return 0;
-    void fcQuotaTick;
-    return getDailyFlashcardReviewCount();
-  }, [maxFlashcardsPerDay, fcQuotaTick]);
+  // Aperçu exact de la sélection (dues, nouvelles, jouables), sans
+  // émission de deck ni réservation de quota.
+  useEffect(() => {
+    if (phase !== 'select') return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      void previewFlashcardsSession({
+        category: categoryFilter,
+        theme,
+        contentMode,
+        schedule: Object.fromEntries(
+          Object.entries(scheduleRef.current).map(([id, entry]) => [
+            id,
+            { nextReviewAt: entry.nextReviewAt },
+          ]),
+        ),
+      })
+        .then((result) => {
+          if (cancelled) return;
+          setPreview(result);
+          setQuotaSnapshot((prev) =>
+            prev ? { ...prev, flashcards: result.quota, parisDay: result.parisDay } : prev,
+          );
+        })
+        .catch(() => {
+          if (!cancelled) setPreview(null);
+        });
+    }, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [phase, categoryFilter, theme, contentMode, schedule]);
 
-  const flashRemainingToday = useMemo(() => {
-    if (maxFlashcardsPerDay == null) return null;
-    return Math.max(0, maxFlashcardsPerDay - flashUsedToday);
-  }, [maxFlashcardsPerDay, flashUsedToday]);
+  const maxFlashcardsPerDay = quotaSnapshot?.flashcards.limit ?? access.maxFlashcardsPerDay;
+  const flashUsedToday = quotaSnapshot?.flashcards.used ?? 0;
+  const flashRemainingToday = quotaSnapshot
+    ? quotaSnapshot.flashcards.remaining
+    : access.maxFlashcardsPerDay;
 
   const flashSelectBlocked =
     phase === 'select' && maxFlashcardsPerDay != null && flashUsedToday >= maxFlashcardsPerDay;
@@ -220,52 +213,90 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
     [categoryFilter, theme]
   );
 
-  const filteredSource = useMemo(() => {
-    if (categoryFilter !== 'all') {
-      return flashcardsData.filter((c) => c.categorieSlug === categoryFilter);
-    }
-    if (theme === 'all') return flashcardsData;
-    return flashcardsData.filter((c) => c.theme === theme);
-  }, [categoryFilter, theme]);
-
-  const playableForMode = useMemo(
-    () => filterCardsByMode(filteredSource, contentMode),
-    [filteredSource, contentMode]
-  );
+  const playableCount = preview?.playableCount ?? 0;
+  const sourceCount = preview?.sourceCount ?? 0;
 
   const startSession = useCallback(
-    (cards: Flashcard[], mode: ContentStudyMode, scope: string) => {
-      if (cards.length === 0) return;
-      lastModeRef.current = mode;
-      lastScopeRef.current = scope;
-      let prepared = prepareDeck(cards, mode, scheduleRef.current).slice(0, 20);
-      if (maxFlashcardsPerDay != null) {
-        const rem = Math.max(0, maxFlashcardsPerDay - getDailyFlashcardReviewCount());
-        if (rem === 0) return;
-        prepared = prepared.slice(0, rem);
+    async (input: {
+      category: CategoryFilter;
+      theme: number | 'all';
+      contentMode: ContentStudyMode;
+      dueOnly?: boolean;
+      cardIds?: string[];
+    }) => {
+      if (launching) return;
+      setLaunching(true);
+      setLaunchError(null);
+      lastModeRef.current = input.contentMode;
+      lastScopeRef.current = progressScopeFromUI(input.category, input.theme);
+      lastLaunchRef.current = {
+        category: input.category,
+        theme: input.theme,
+        contentMode: input.contentMode,
+      };
+      try {
+        const session = await startFlashcardsSession({
+          category: input.category,
+          theme: input.theme,
+          contentMode: input.contentMode,
+          dueOnly: input.dueOnly,
+          cardIds: input.cardIds,
+          schedule: Object.fromEntries(
+            Object.entries(scheduleRef.current).map(([id, entry]) => [
+              id,
+              { nextReviewAt: entry.nextReviewAt },
+            ]),
+          ),
+        });
+        if (session.cards.length === 0) {
+          setLaunchError('Aucune carte pour cette sélection.');
+          return;
+        }
+        mirrorServerQuota('flashcards', session.quota.used, session.parisDay);
+        setQuotaSnapshot((prev) =>
+          prev ? { ...prev, flashcards: session.quota, parisDay: session.parisDay } : prev,
+        );
+        setSessionToken(session.sessionToken);
+        setDeck(session.cards.map((card) => ({ card, due: card.due })));
+        setIndex(0);
+        setDirection(1);
+        setKnow(0);
+        setReview(0);
+        setDontKnow(0);
+        setSessionReviewIds([]);
+        setSessionDontKnowIds([]);
+        exitToResultRef.current = false;
+        scrollTopInstant();
+        setPhase('play');
+      } catch (error) {
+        if (error instanceof EntrainementClientError && error.code === 'quota_exhausted') {
+          if (error.quota) {
+            setQuotaSnapshot((prev) =>
+              prev
+                ? { ...prev, flashcards: error.quota!, parisDay: error.parisDay ?? prev.parisDay }
+                : prev,
+            );
+            mirrorServerQuota('flashcards', error.quota.used, error.parisDay ?? '');
+          }
+          setPhase('select');
+        } else {
+          setLaunchError(
+            error instanceof Error ? error.message : 'Lancement impossible — réessayez.',
+          );
+        }
+      } finally {
+        setLaunching(false);
       }
-      setDeck(prepared);
-      setIndex(0);
-      setDirection(1);
-      setKnow(0);
-      setReview(0);
-      setDontKnow(0);
-      setSessionReviewIds([]);
-      setSessionDontKnowIds([]);
-      exitToResultRef.current = false;
-      scrollTopInstant();
-      setPhase('play');
     },
-    [maxFlashcardsPerDay]
+    [launching]
   );
 
   const handleStart = () => {
-    startSession(playableForMode, contentMode, progressScope);
+    void startSession({ category: categoryFilter, theme, contentMode });
   };
 
   const handleStartDue = () => {
-    const { due } = orderByDue(playableForMode, scheduleRef.current);
-    if (due.length > 0) startSession(due, contentMode, progressScope);
+    void startSession({ category: categoryFilter, theme, contentMode, dueOnly: true });
   };
 
   const handleExitComplete = useCallback(() => {
@@ -295,10 +326,6 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
         setSessionDontKnowIds((r) => [...r, id]);
       }
 
-      if (maxFlashcardsPerDay != null) {
-        addDailyFlashcardReviewCount(1);
-      }
-
       setDirection(1);
       setIndex((prev) => {
         const next = prev + 1;
@@ -306,7 +333,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
         return next;
       });
     },
-    [progressScope, maxFlashcardsPerDay]
+    [progressScope]
   );
 
   const handlePrevious = () => {
@@ -332,23 +359,18 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   };
 
   const handleReviewWeak = () => {
-    const weak = new Set([...sessionReviewIds, ...sessionDontKnowIds]);
-    const cards = flashcardsData.filter((c) => weak.has(c.id));
-    const scope = lastScopeRef.current;
-    const scoped = cards.filter((c) => cardMatchesProgressScope(c, scope));
-    if (scoped.length === 0) {
+    const weak = [...new Set([...sessionReviewIds, ...sessionDontKnowIds])];
+    if (weak.length === 0) {
       setPhase('select');
       return;
     }
-    const mode = lastModeRef.current;
-    startSession(filterCardsByMode(scoped, mode), mode, scope);
+    // Nouvelle distribution serveur : le quota du jour s'applique aussi
+    // à la révision des cartes non maîtrisées.
+    void startSession({ ...lastLaunchRef.current, cardIds: weak });
   };
 
   const handleRestartAll = () => {
-    const scope = lastScopeRef.current;
-    const mode = lastModeRef.current;
-    const cards = flashcardsData.filter((c) => cardMatchesProgressScope(c, scope));
-    startSession(filterCardsByMode(cards, mode), mode, scope);
+    void startSession({ ...lastLaunchRef.current });
   };
 
   const handleChangeTheme = () => {
@@ -363,12 +385,9 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
    * qu'on annonce — pas la taille de la sélection filtrée.
    */
   const sessionCap = flashRemainingToday ?? 20;
-  const sessionSize = Math.min(20, playableForMode.length, sessionCap);
+  const sessionSize = Math.min(20, playableCount, sessionCap);
 
-  const dueCounts = useMemo(() => {
-    const { due, fresh } = orderByDue(playableForMode, schedule);
-    return { due: due.length, fresh: fresh.length };
-  }, [playableForMode, schedule]);
+  const dueCounts = { due: preview?.dueCount ?? 0, fresh: preview?.freshCount ?? 0 };
 
   const dueSessionSize = Math.min(20, dueCounts.due, sessionCap);
 
@@ -405,12 +424,20 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                 <RotateCcw className='h-5 w-5' aria-hidden /> Réviser ce qui est dû · {dueSessionSize} carte{dueSessionSize > 1 ? 's' : ''}
               </button>
             ) : null}
-            <button type='button' disabled={playableForMode.length === 0 || flashRemainingToday === 0} onClick={handleStart}
+            <button type='button' disabled={playableCount === 0 || flashRemainingToday === 0 || launching || !preview} onClick={handleStart}
               className={dueCounts.due > 0
                 ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 px-6 py-2.5 text-sm font-bold text-[#1b4d3e] disabled:opacity-40'
                 : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95 disabled:opacity-40'}>
-              <Play className='h-5 w-5' aria-hidden /> Lancer · {sessionSize} carte{sessionSize > 1 ? 's' : ''} · ~{Math.max(1, Math.ceil(sessionSize * 0.4))} min
+              <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
             </button>
+            {launchError ? (
+              <p role='alert' className='mt-3 text-sm font-medium text-[#c0392b]'>{launchError}</p>
+            ) : null}
+            {maxFlashcardsPerDay != null ? (
+              <p className='mt-3 text-xs text-[#5f5f64]'>
+                Gratuit : chaque carte lancée compte dans le quota du jour ({maxFlashcardsPerDay}/jour, remise à zéro à minuit, heure de Paris).
+              </p>
+            ) : null}
           </section>
           <button type='button' aria-expanded={customOpen} onClick={() => setCustomOpen((v) => !v)}
             className='mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-[#111113]'>
@@ -532,19 +559,19 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
 
               )}
               {/* ── Messages d'état ── */}
-              {filteredSource.length === 0 ? (
+              {preview != null && sourceCount === 0 ? (
                 <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-[#9a6b12]'>
                   Aucune flashcard pour ce module pour le moment.
                 </p>
               ) : null}
-              {filteredSource.length > 0 && playableForMode.length === 0 ? (
+              {preview != null && sourceCount > 0 && playableCount === 0 ? (
                 <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-[#9a6b12]'>
                   Aucune carte pour ce mode — essayez &laquo;&nbsp;Tout mélangé&nbsp;&raquo;.
                 </p>
               ) : null}
 
               {/* ── Stats + CTA ── */}
-              {playableForMode.length > 0 ? (
+              {playableCount > 0 ? (
                 <div className='space-y-4'>
                   <div className='flex items-center justify-between rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-sm'>
                     <span className='text-[#5f5f64]'>
@@ -573,7 +600,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                   )}
                   <button
                     type='button'
-                    disabled={flashRemainingToday === 0}
+                    disabled={flashRemainingToday === 0 || launching}
                     onClick={handleStart}
                     className='w-full rounded-2xl bg-[#1b4d3e] px-8 py-4 text-center text-base font-bold text-[#f7f7f5] shadow-ij-card transition-all duration-200 hover:shadow-ij-card hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
                   >
@@ -595,7 +622,8 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
           <AnimatePresence mode='wait' custom={direction} onExitComplete={handleExitComplete}>
             {prepared && fascMeta ? (
               <FlashcardInterface
-                key={`${prepared.card.id}-${prepared.facet}-${index}`}
+                sessionToken={sessionToken}
+                key={`${prepared.card.id}-${prepared.card.facet}-${index}`}
                 prepared={prepared}
                 index={index}
                 total={deck.length}
@@ -620,8 +648,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
           review={review}
           dontKnow={dontKnow}
           quotaExhausted={
-            maxFlashcardsPerDay != null &&
-            getDailyFlashcardReviewCount() >= maxFlashcardsPerDay
+            maxFlashcardsPerDay != null && flashUsedToday >= maxFlashcardsPerDay
           }
           quotaPerDay={maxFlashcardsPerDay}
           onReviewWeak={handleReviewWeak}

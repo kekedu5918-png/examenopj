@@ -7,12 +7,9 @@ description: >-
   retraits de permis pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: true
-derniereMiseAJour: '2025-12-01'
+derniereMiseAJour: '2026-12-20'
 articlesCles:
   - Art. 221-18 CP — Homicide routier (loi 2025-622)
   - Art. L. 234-1 CR — Conduite sous alcool (seuils et peines réformées)
@@ -85,13 +82,13 @@ blocs:
 plan:
   - num: '1'
     titre: Réforme loi 2025-622 (bilan)
-    duree: 10 min
+    duree: 1 min 30
   - num: '2'
     titre: Alcool et stupéfiants
-    duree: 12 min
+    duree: 2 min
   - num: '3'
     titre: Autres infractions majeures
-    duree: 10 min
+    duree: 1 min 30
 timeline:
   - temps: Étape 1
     event: 0 ─────── 0,25 mg/l ─────── 0,40 mg/l ─────…
@@ -128,4 +125,7 @@ Type Condition Peine Simple Conduite après usage stup (analyse sanguine ou sali
 
 ## 37.3 Autres infractions routières majeures
 
-Infraction Article Peine Délit de fuite 434-10 CP + L. 231-1 CR 3 ans + 75 000 € Refus d'obtempérer simple L. 233-1 CR 2 ans + 15 000 € Refus d'obtempérer dangereux L. 233-1-1 CR 5 ans + 75 000 € Refus vérifications alcool L. 234-8 CR 4 ans + 9 000 € Refus vérifications stup. L. 235-3 CR 3 ans + 9 000 € Défaut permis de conduire L. 221-2 CR 1 an + 15 000 € Conduite malgré suspension/annulation L. 224-16 CR 2 ans + 4 500 € Défaut assurance L. 324-2 CR AF 500 € (ou 3 750 €) Plaques falsifiées L. 317-2, L. 317-3 CR 7 ans + 30 000 € Grand excès de vitesse (récidive) L. 413-1 CR 3 mois + 3 750 € Rodéo motorisé L. 236-1 CR 1 an + 15 000 € (aggravé 7 ans) Incitation/organisation rodéos L. 236-2 CR 2 ans + 30 000 € Conduite sans permis / sans assurance L. 221-2, L. 324-2 1 an / AF
+Infraction Article Peine Délit de fuite 434-10 CP + L. 231-1 CR 3 ans + 75 000 € Refus d'obtempérer simple L. 233-1 CR 2 ans + 15 000 € Refus d'obtempérer dangereux L. 233-1-1 CR 5 ans + 75 000 € Refus vérifications alcool L. 234-8 CR 4 ans + 9 000 € Refus vérifications stup. L. 235-3 CR 3 ans + 9 000 € Défaut permis de conduire L. 221-2 CR 1 an + 15 000 € Conduite malgré suspension/annulation L. 224-16 CR 2 ans + 4 500 € Défaut assurance L. 324-2 CR AF 500 € (ou 3 750 €) Plaques falsifiées L. 317-2, L. 317-3 CR 7 ans + 30 000 € Grand excès de vitesse ≥ 50 km/h (délit dès la première fois depuis le 29/12/2025) L. 413-1 CR 3 mois + 3 750 € Rodéo motorisé L. 236-1 CR 1 an + 15 000 € (aggravé 7 ans) Incitation/organisation rodéos L. 236-2 CR 2 ans + 30 000 € Conduite sans permis / sans assurance L. 221-2, L. 324-2 1 an / AF
+
+
+> GRAND EXCÈS DE VITESSE — Depuis le 29/12/2025, un dépassement d'au moins 50 km/h de la vitesse maximale autorisée est un délit dès la première fois (art. L. 413-1 CR : 3 mois d'emprisonnement et 3 750 € d'amende), et non plus une contravention de 5e classe qui ne devenait délictuelle qu'en récidive. Source : loi n° 2025-622 du 9 juillet 2025 et décret n° 2025-1269 du 22 décembre 2025 fixant l'entrée en vigueur au 29 décembre 2025 (service-public.gouv.fr, ministère de l'Intérieur, 24/12/2025).

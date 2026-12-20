@@ -40,7 +40,11 @@ describe('slugs publics des fiches infractions', () => {
   });
 
   it('table de redirections synchronisée avec le catalogue (301 des anciens slugs)', () => {
-    expect(INFRACTION_LEGACY_REDIRECTS).toEqual(Object.fromEntries(slugMap));
+    expect(INFRACTION_LEGACY_REDIRECTS).toEqual({
+      ...Object.fromEntries(slugMap),
+      // Ancien doublon homicide routier fusionné : redirection vers la fiche unique.
+      'f03-circulation-r4': 'homicide-routier',
+    });
     for (const [legacy, readable] of Object.entries(INFRACTION_LEGACY_REDIRECTS)) {
       expect(legacy).toMatch(LEGACY_INFRACTION_SLUG_PATTERN);
       expect(readable).not.toMatch(LEGACY_INFRACTION_SLUG_PATTERN);

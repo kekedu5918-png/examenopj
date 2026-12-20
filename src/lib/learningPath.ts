@@ -1,4 +1,5 @@
 import { recordLessonHabit } from '@/features/habit/record-habit';
+import { computeStreak, parisDayId } from '@/lib/habit';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -270,25 +271,21 @@ export async function getUserXpTotal(userId: string): Promise<number> {
   return sum;
 }
 
-/** Série courante (`learning_path.user_streaks`), ou 0 si aucune ligne. */
+/** Série courante, source unique : journal d'activité (jour Europe/Paris, repos protégé). */
 export async function getUserStreakCurrent(userId: string): Promise<number> {
-  if (!isValidUuid(userId)) {
-    return 0;
-  }
-
-  const supabase = await getLearningPathClient();
+  if (!isValidUuid(userId)) return 0;
+  const supabase = (await createSupabaseServerClient()) as unknown as SupabaseClient<any>;
   const { data, error } = await supabase
-    .schema('learning_path')
-    .from('user_streaks')
-    .select('current_streak')
+    .from('activity_journal')
+    .select('paris_day')
     .eq('user_id', userId)
-    .maybeSingle();
-
-  if (error) {
-    throw new Error(`learning_path.user_streaks: ${error.message}`);
-  }
-
-  return data?.current_streak ?? 0;
+    .order('paris_day', { ascending: false })
+    .limit(2000);
+  if (error) throw new Error(`activity_journal: ${error.message}`);
+  return computeStreak(
+    ((data ?? []) as Array<{ paris_day: string }>).map((r) => r.paris_day),
+    parisDayId(),
+  ).currentStreak;
 }
 
 export async function getUserFullProgress(userId: string): Promise<ModuleFullProgress[]> {
@@ -461,16 +458,6 @@ export type CompleteLessonFailure = { success: false };
 
 export type CompleteLessonResult = CompleteLessonSuccess | CompleteLessonFailure;
 
-function todayUtcDateString(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function yesterdayUtcDateString(): string {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() - 1);
-  return d.toISOString().slice(0, 10);
-}
-
 /** Règle produit : +1j / +3j / +7j selon le score (à partir de maintenant, UTC). */
 function computeNeedsReviewAt(score: number, from: Date): Date {
   const ms = from.getTime();
@@ -589,66 +576,9 @@ export async function completeLesson(
     xpGained = habit.xpGained;
   }
 
-  // ---------------------------------------------------------------------------
-  // ÉTAPE C — user_streaks
-  // ---------------------------------------------------------------------------
-  const todayStr = todayUtcDateString();
-  const yesterdayStr = yesterdayUtcDateString();
-
-  const { data: streakRow, error: errStreakRead } = await db
-    .from('user_streaks')
-    .select('current_streak, longest_streak, last_activity_date, streak_freeze_available')
-    .eq('user_id', userId)
-    .maybeSingle();
-
-  if (errStreakRead) {
-    return { success: false };
-  }
-
-  let newStreak: number;
-  const last = streakRow?.last_activity_date ?? null;
-
-  if (last === null) {
-    newStreak = 1;
-  } else if (last === todayStr) {
-    newStreak = streakRow?.current_streak ?? 1;
-  } else if (last === yesterdayStr) {
-    newStreak = (streakRow?.current_streak ?? 0) + 1;
-  } else {
-    newStreak = 1;
-  }
-
-  const prevLongest = streakRow?.longest_streak ?? 0;
-  const newLongest = Math.max(prevLongest, newStreak);
-
-  if (streakRow) {
-    const { error: errStreakUp } = await db
-      .from('user_streaks')
-      .update({
-        current_streak: newStreak,
-        longest_streak: newLongest,
-        last_activity_date: todayStr,
-        updated_at: nowIso,
-      })
-      .eq('user_id', userId);
-
-    if (errStreakUp) {
-      return { success: false };
-    }
-  } else {
-    const { error: errStreakIn } = await db.from('user_streaks').insert({
-      user_id: userId,
-      current_streak: newStreak,
-      longest_streak: newLongest,
-      last_activity_date: todayStr,
-      streak_freeze_available: 1,
-      updated_at: nowIso,
-    });
-
-    if (errStreakIn) {
-      return { success: false };
-    }
-  }
+  // ÉTAPE C — série source unique : journal d'activité (étape B).
+  // L'ancienne table user_streaks n'est ni lue ni écrite.
+  const newStreak = await getUserStreakCurrent(userId).catch(() => 0);
 
   return {
     success: true,

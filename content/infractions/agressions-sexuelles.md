@@ -1,6 +1,6 @@
 ---
 title: "Viol et agressions sexuelles"
-tags: ["personnes", "222", "F03", "prioritaire"]
+tags: ["personnes", "222", "prioritaire"]
 ---
 
 # Viol et agressions sexuelles (art. 222-22 et s. C. pén.)

@@ -5,7 +5,7 @@ partie: 1
 description: >-
   Enquête de flagrance : quatre hypothèses de l'article 53 du CPP, pouvoirs renforcés, durées et
   nullités pour l'examen OPJ.
-tags: ["procédure", "fondamentaux", "CPP", "F11", "enquete-flagrance"]
+tags: ["procédure", "fondamentaux", "CPP", "enquete-flagrance"]
 loi2025: false
 derniereMiseAJour: "2025-12-01"
 articlesCles:
@@ -38,11 +38,11 @@ timeline:
   - { temps: "J+8", event: "Fin durée initiale", detail: "Huit jours sans discontinuer (art. 53 al. 1)." }
   - { temps: "J+16", event: "Maximum absolu", detail: "Prolongations cumulées respectées ; au-delà : préliminaire obligatoire." }
 plan:
-  - { num: "1", titre: "Conditions de déclenchement", duree: "10 min" }
-  - { num: "2", titre: "Durées et prolongation", duree: "8 min" }
-  - { num: "3", titre: "Pouvoirs élargis", duree: "10 min" }
-  - { num: "4", titre: "Personnes protégées", duree: "8 min" }
-  - { num: "5", titre: "Sortie de flagrance", duree: "6 min" }
+  - { num: "1", titre: "Conditions de déclenchement", duree: "1 min 30" }
+  - { num: "2", titre: "Durées et prolongation", duree: "1 min 30" }
+  - { num: "3", titre: "Pouvoirs élargis", duree: "1 min 30" }
+  - { num: "4", titre: "Personnes protégées", duree: "1 min 30" }
+  - { num: "5", titre: "Sortie de flagrance", duree: "1 min" }
 ---
 
 # L'enquête de flagrance

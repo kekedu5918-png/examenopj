@@ -7,11 +7,7 @@ description: >-
   procédure à intégrer dans vos réponses.
 tags:
   - fondamentaux
-  - Partie VI
-  - synthèse-46
-  - 2F.1.b
   - transversal
-  - OPJ 2026
 loi2025: true
 derniereMiseAJour: '2025-12-01'
 articlesCles:
@@ -71,19 +67,19 @@ blocs:
 plan:
   - num: '1'
     titre: Loi 2025-532 du 13/06/2025 (Stupéfiants)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Loi 2025-622 du 09/07/2025 (Sécurité routière)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Loi 2025-623 du 09/07/2025 (Protection professions de santé)
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Loi 2025-1057 du 06/11/2025 (Violences sexuelles)
-    duree: 14 min
+    duree: 1 min
   - num: '5'
     titre: Autres évolutions procédurales 2025
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 67](/fondamentaux/actualisation-lois-2025-tableau-p67.jpg)

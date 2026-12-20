@@ -1,11 +1,28 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { Check, ChevronRight, Eye, EyeOff, List, RotateCcw } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Check, ChevronRight, Eye, EyeOff, List, RotateCcw, Shuffle } from 'lucide-react';
 
 import { PriorityDots } from '@/components/infractions/InfractionsTable';
+import {
+  buildParCoeurQueue,
+  canGradeParCoeur,
+  canToggleMastery,
+  dueLabel,
+  gradeParCoeur,
+  mergeParCoeurSchedules,
+  PAR_COEUR_STORAGE_KEY,
+  type ParCoeurGrade,
+  type ParCoeurSchedule,
+  parseParCoeurLocalPayload,
+  seededRandom,
+} from '@/components/infractions/par-coeur-queue';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import type { PublicInfractionItem } from '@/data/infractions-public';
+import {
+  recordParCoeurReviewAction,
+  syncParCoeurScheduleAction,
+} from '@/features/infractions/actions/par-coeur-schedule-actions';
 import { cn } from '@/utils/cn';
 import { stripMdBold } from '@/utils/infraction-display-derive';
 import { shortLegalRef } from '@/utils/infractions-table';
@@ -19,188 +36,507 @@ type Props = {
   toggleMaitrise: (id: string) => void;
 };
 
+type SyncMode = 'pending' | 'visitor' | 'account' | 'unavailable';
+
+const PACK = 10;
+
 function familyLabel(item: PublicInfractionItem): string {
   const family = item.family;
   return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === family)?.label ?? 'Thème du programme';
 }
 
-function Segments({ title, segments, hidden }: { title: string; segments: string[]; hidden: boolean }) {
+type FlatSegment = { section: 'Élément matériel' | 'Élément moral'; text: string };
+
+function flatSegments(item: PublicInfractionItem): FlatSegment[] {
+  const m = getMotPourMot(item);
+  return [
+    ...m.materiel.map((text) => ({ section: 'Élément matériel' as const, text })),
+    ...m.moral.map((text) => ({ section: 'Élément moral' as const, text })),
+  ];
+}
+
+function SegmentList({
+  segments,
+  revealedCount,
+  autoTest,
+}: {
+  segments: FlatSegment[];
+  revealedCount: number;
+  autoTest: boolean;
+}) {
+  if (segments.length === 0) {
+    return (
+      <p className='text-sm italic text-[#6b6b70]'>
+        Pas de formulation mot pour mot dans le tableau pour cette fiche : elle ne peut pas être
+        notée ici.
+      </p>
+    );
+  }
+  let lastSection: string | null = null;
   return (
     <div className='min-w-0'>
-      <p className='mb-1.5 text-[11px] font-black uppercase tracking-wider text-[#1b4d3e]'>{title}</p>
-      {segments.length === 0 ? (
-        <p className='text-sm italic text-[#6b6b70]'>Pas de formulation mot pour mot dans le tableau pour cet élément.</p>
-      ) : hidden ? (
-        <div aria-hidden className='space-y-2 py-1'>
-          {segments.map((s, i) => (
-            <div key={i} className='h-4 rounded bg-[#111113]/15' style={{ width: `${Math.min(92, 34 + s.length)}%` }} />
-          ))}
-        </div>
-      ) : (
-        <ul className='space-y-1.5'>
-          {segments.map((s, i) => (
-            <li key={i} className='flex gap-2 text-[15px] font-bold leading-snug text-[#111113]'>
-              <span aria-hidden className='mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1b4d3e]' />
-              <span className='min-w-0 break-words'>{s}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {segments.map((segment, i) => {
+        const heading = segment.section !== lastSection ? segment.section : null;
+        lastSection = segment.section;
+        const visible = !autoTest || i < revealedCount;
+        return (
+          <div key={i}>
+            {heading ? (
+              <p className='mb-1.5 mt-3 text-[11px] font-black uppercase tracking-wider text-[#1b4d3e] first:mt-0'>
+                {heading}
+              </p>
+            ) : null}
+            {visible ? (
+              <p className='flex gap-2 py-0.5 text-[15px] font-bold leading-snug text-[#111113]'>
+                <span aria-hidden className='mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1b4d3e]' />
+                <span className='min-w-0 break-words'>{segment.text}</span>
+              </p>
+            ) : (
+              <div className='py-1' aria-label={`Segment ${i + 1} sur ${segments.length} masqué`}>
+                <div
+                  aria-hidden
+                  className='h-4 rounded bg-[#111113]/15'
+                  style={{ width: `${Math.min(92, 34 + segment.text.length)}%` }}
+                />
+              </div>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 /**
- * Mode « Par cœur / mot pour mot » : le tableau de synthèse DPG/DPS,
- * uniquement les formulations en gras / capitales à réciter.
- * Téléphone d'abord : cartes pleine largeur, aucun défilement horizontal,
- * masquer/révéler au pouce pour s'auto-tester.
+ * Mode « Par cœur / mot pour mot » : formulations en gras des tableaux de
+ * synthèse, récitées segment par segment.
+ *
+ * File réelle de répétition espacée (SM-2 des flashcards) : fiches dues
+ * d'abord, puis nouvelles mélangées par priorité examen
+ * (incontournables, forte chance, à connaître), puis fiches programmées.
+ * Notation et maîtrise uniquement après révélation complète en auto-test.
+ * Planning synchronisé au compte si connecté, sinon gardé sur l'appareil
+ * et affiché comme tel. Téléphone d'abord, aucun défilement horizontal.
  */
 export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMaitrise, toggleMaitrise }: Props) {
-  const PACK = 10;
-  const [hideAll, setHideAll] = useState(true);
-  const [revealed, setRevealed] = useState<Set<string>>(new Set());
-  const [graded, setGraded] = useState<Map<string, 'know' | 'review'>>(new Map());
+  const [autoTest, setAutoTest] = useState(true);
+  const [revealedCounts, setRevealedCounts] = useState<Map<string, number>>(new Map());
+  const [graded, setGraded] = useState<Map<string, ParCoeurGrade>>(new Map());
   const [packCount, setPackCount] = useState(1);
   const [fullList, setFullList] = useState(false);
-  const visibleRows = fullList ? rows : rows.slice(0, packCount * PACK);
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
+  const [schedule, setSchedule] = useState<ParCoeurSchedule>({});
+  const [scheduleReady, setScheduleReady] = useState(false);
+  const [syncMode, setSyncMode] = useState<SyncMode>('pending');
+  const [orderedIds, setOrderedIds] = useState<string[]>([]);
+  const [syncTick, setSyncTick] = useState(0);
 
-  // Segments mot pour mot extraits côté serveur des tableaux de synthèse.
+  const scheduleRef = useRef<ParCoeurSchedule>({});
+  const ownerRef = useRef<string | null>(null);
+  const gradedRef = useRef(graded);
+  gradedRef.current = graded;
+  const rowsRef = useRef(rows);
+  rowsRef.current = rows;
+
+  const writeMirror = useCallback((next: ParCoeurSchedule) => {
+    try {
+      localStorage.setItem(
+        PAR_COEUR_STORAGE_KEY,
+        JSON.stringify({ v: 1, ownerId: ownerRef.current, schedule: next }),
+      );
+    } catch {
+      /* stockage plein ou bloqué : la session continue sans persistance locale */
+    }
+  }, []);
+
+  const applySchedule = useCallback(
+    (next: ParCoeurSchedule) => {
+      scheduleRef.current = next;
+      setSchedule(next);
+      writeMirror(next);
+    },
+    [writeMirror],
+  );
+
+  // Chargement : miroir local d'abord, puis fusion avec le compte.
+  useEffect(() => {
+    let cancelled = false;
+    const local = parseParCoeurLocalPayload(localStorage.getItem(PAR_COEUR_STORAGE_KEY));
+    ownerRef.current = local.ownerId;
+    scheduleRef.current = local.schedule;
+    setSchedule(local.schedule);
+    setScheduleReady(true);
+
+    syncParCoeurScheduleAction(local.schedule, local.ownerId)
+      .then((result) => {
+        if (cancelled) return;
+        if (result.mode === 'account') {
+          ownerRef.current = result.userId;
+          setSyncMode('account');
+          // Notation la plus récente gagnante, y compris pendant la synchro.
+          applySchedule(mergeParCoeurSchedules(result.schedule, scheduleRef.current));
+          // Les dues du compte doivent passer devant, sauf si la session a commencé.
+          if (gradedRef.current.size === 0) setSyncTick((n) => n + 1);
+        } else {
+          setSyncMode(result.mode);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSyncMode('unavailable');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [applySchedule]);
+
+  const rowsSignature = useMemo(() => rows.map((r) => r.id).join('|'), [rows]);
+
+  // Ordre de session figé : noter une fiche ne réordonne pas la file en cours.
+  // Recalculé quand les filtres changent, au mélange explicite, et une fois
+  // le planning chargé (les dues doivent passer devant).
+  useEffect(() => {
+    if (!scheduleReady) return;
+    const queue = buildParCoeurQueue(rowsRef.current, scheduleRef.current, {
+      random: seededRandom(seed),
+    });
+    setOrderedIds(queue.ordered.map((r) => r.id));
+    setPackCount(1);
+  }, [rowsSignature, seed, scheduleReady, syncTick]);
+
+  const orderedRows = useMemo(() => {
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const ordered = orderedIds
+      .map((id) => byId.get(id))
+      .filter((r): r is PublicInfractionItem => Boolean(r));
+    // Fiches apparues entre deux calculs (filtre) : à la fin, jamais perdues.
+    const seen = new Set(ordered.map((r) => r.id));
+    return [...ordered, ...rows.filter((r) => !seen.has(r.id))];
+  }, [rows, orderedIds]);
+
+  const visibleRows = fullList ? orderedRows : orderedRows.slice(0, packCount * PACK);
   const coverage = useMemo(() => motPourMotCoverage(coverageRows), [coverageRows]);
   const masteredHere = rows.filter((r) => hasMaitrise(r.id)).length;
 
-  const toggleReveal = (id: string) => {
-    setRevealed((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
+  const now = new Date();
+  const dueCount = rows.filter((r) => {
+    const entry = schedule[r.id];
+    return entry && new Date(entry.nextReviewAt).getTime() <= now.getTime();
+  }).length;
+  const freshCount = rows.filter((r) => !schedule[r.id]).length;
+
+  const grade = useCallback(
+    (item: PublicInfractionItem, value: ParCoeurGrade) => {
+      const total = flatSegments(item).length;
+      const revealed = revealedCounts.get(item.id) ?? 0;
+      if (!canGradeParCoeur({ totalSegments: total, revealedSegments: revealed, autoTest })) return;
+      if (graded.has(item.id)) return;
+
+      const entry = gradeParCoeur(value, scheduleRef.current[item.id]);
+      applySchedule({ ...scheduleRef.current, [item.id]: entry });
+      setGraded((prev) => new Map(prev).set(item.id, value));
+
+      const mastered = hasMaitrise(item.id);
+      if (maitriseReady && value === 'know' && !mastered) toggleMaitrise(item.id);
+      if (maitriseReady && value !== 'know' && mastered) toggleMaitrise(item.id);
+
+      void recordParCoeurReviewAction(item.id, value)
+        .then((result) => {
+          if (result.mode === 'account' && result.ok && result.entry) {
+            setSyncMode('account');
+            applySchedule({ ...scheduleRef.current, [item.id]: result.entry });
+          } else if (result.mode === 'visitor') {
+            setSyncMode((prev) => (prev === 'pending' ? 'visitor' : prev));
+          } else {
+            setSyncMode('unavailable');
+          }
+        })
+        .catch(() => setSyncMode('unavailable'));
+    },
+    [applySchedule, autoTest, graded, hasMaitrise, maitriseReady, revealedCounts, toggleMaitrise],
+  );
+
+  const syncLabel =
+    syncMode === 'account'
+      ? 'File synchronisée avec votre compte.'
+      : syncMode === 'unavailable'
+        ? 'Synchronisation compte impossible : file gardée sur cet appareil.'
+        : syncMode === 'visitor'
+          ? 'File gardée sur cet appareil ; connectez-vous pour la retrouver sur vos autres appareils.'
+          : 'Chargement de votre file…';
 
   return (
     <section aria-label='Révision mot pour mot' data-testid='infractions-mot-pour-mot'>
       <div className='mb-3 rounded-3xl border border-[#e6e6e1] bg-white p-4 shadow-ij-card'>
         <h2 className='[font-family:Georgia,serif] text-lg font-black text-[#111113]'>Par cœur, mot pour mot</h2>
         <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
-          Uniquement les formulations en gras des tableaux de synthèse : élément matériel et élément moral,
-          rien d’autre. {coverage.complete}/{coverage.total} fiches complètes
+          Uniquement les formulations en gras des tableaux de synthèse : élément matériel et élément
+          moral, rien d’autre. {coverage.complete}/{coverage.total} fiches complètes
           {coverage.partial > 0 ? `, ${coverage.partial} partielles signalées` : ''}.
         </p>
+        <p className='mt-2 text-sm font-semibold tabular-nums text-[#111113]' aria-live='polite'>
+          {dueCount > 0
+            ? `${dueCount} fiche${dueCount > 1 ? 's' : ''} à revoir maintenant`
+            : 'Aucune fiche due maintenant'}
+          {' · '}
+          {freshCount} nouvelle{freshCount > 1 ? 's' : ''}
+          {' · '}
+          {masteredHere}/{rows.length} maîtrisées ici
+        </p>
+        <p className='mt-1 text-sm text-[#5f5f64]'>{syncLabel}</p>
         <div className='mt-3 flex flex-wrap items-center gap-2'>
           <button
             type='button'
-            aria-pressed={hideAll}
-            onClick={() => { setHideAll((v) => !v); setRevealed(new Set()); }}
+            aria-pressed={!autoTest}
+            onClick={() => {
+              setAutoTest((v) => !v);
+              setRevealedCounts(new Map());
+            }}
             className={cn(
               'inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-              hideAll ? 'bg-[#1b4d3e] text-white' : 'border border-[#1b4d3e]/40 bg-[#ffffff] text-[#111113]',
+              !autoTest
+                ? 'bg-[#1b4d3e] text-white'
+                : 'border border-[#1b4d3e]/40 bg-[#ffffff] text-[#111113]',
             )}
           >
-            {hideAll ? <Eye className='h-4 w-4' aria-hidden /> : <EyeOff className='h-4 w-4' aria-hidden />}
-            {hideAll ? 'Tout révéler' : 'Masquer pour s’auto-tester'}
+            {autoTest ? <Eye className='h-4 w-4' aria-hidden /> : <EyeOff className='h-4 w-4' aria-hidden />}
+            {autoTest ? 'Mode lecture (tout visible)' : 'Revenir à l’auto-test'}
           </button>
-          <span className='text-sm font-semibold tabular-nums text-[#5f5f64]'>
-            {masteredHere}/{rows.length} maîtrisées ici
-          </span>
-        </div>
-        <div className='mt-3 flex flex-wrap items-center gap-2'>
-          <span className='text-sm font-semibold tabular-nums text-[#5f5f64]'>
-            {fullList ? `Liste complète · ${rows.length} fiches` : `Paquet ${Math.min(packCount, Math.max(1, Math.ceil(rows.length / PACK)))}/${Math.max(1, Math.ceil(rows.length / PACK))} · ${visibleRows.length}/${rows.length} fiches`}
-          </span>
-          <button type='button' aria-pressed={fullList} onClick={() => setFullList((v) => !v)}
-            className='inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113]'>
-            <List className='h-4 w-4' aria-hidden /> {fullList ? 'Revenir aux paquets' : 'Liste complète'}
+          <button
+            type='button'
+            onClick={() => setSeed(Math.floor(Math.random() * 2 ** 31))}
+            className='inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          >
+            <Shuffle className='h-4 w-4' aria-hidden /> Mélanger les nouvelles
+          </button>
+          <button
+            type='button'
+            aria-pressed={fullList}
+            onClick={() => setFullList((v) => !v)}
+            className='inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          >
+            <List className='h-4 w-4' aria-hidden /> {fullList ? 'Revenir aux paquets' : 'Tout afficher'}
           </button>
         </div>
-        {hideAll ? (
-          <p className='mt-2 text-sm text-[#5f5f64]'>Récitez de tête, touchez « Révéler », puis auto-évaluez-vous : « Je savais » marque la fiche maîtrisée, « À revoir » la garde en file.</p>
-        ) : null}
+        <p className='mt-2 text-sm text-[#5f5f64]'>
+          {autoTest
+            ? 'Récitez de tête, révélez segment par segment, puis notez-vous une fois tout révélé : la fiche revient à sa date de révision. Les dues passent d’abord, puis les nouvelles mélangées, incontournables et forte chance en premier.'
+            : 'Mode lecture : tout est visible, aucune notation ni maîtrise ne peut être validée ici. Revenez à l’auto-test pour vous noter.'}
+        </p>
+        <p className='mt-2 text-sm font-semibold tabular-nums text-[#5f5f64]'>
+          {fullList
+            ? `Toutes les fiches · ${orderedRows.length}`
+            : `Paquet ${Math.min(packCount, Math.max(1, Math.ceil(orderedRows.length / PACK)))}/${Math.max(1, Math.ceil(orderedRows.length / PACK))} · ${visibleRows.length}/${orderedRows.length} fiches`}
+        </p>
       </div>
 
-      <div className='space-y-3'>
-        {visibleRows.map((item) => {
-          const m = getMotPourMot(item);
-          const mastered = hasMaitrise(item.id);
-          const hidden = hideAll && !revealed.has(item.id);
-          return (
-            <article
-              key={item.id}
-              data-testid='mot-pour-mot-card'
-              className={cn(
-                'rounded-3xl border bg-[#ffffff] p-4 shadow-ij-card',
-                mastered ? 'border-[#1a7f4b]/45' : 'border-[#e6e6e1]',
-              )}
-            >
-              <div className='flex items-start gap-3'>
-                <div className='min-w-0 flex-1'>
-                  <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
-                    <PriorityDots item={item} />
-                    <span className='font-ij-mono text-xs font-bold text-[#1b4d3e]'>{shortLegalRef(item.legal)}</span>
-                    <span className='text-[11px] font-semibold uppercase tracking-wide text-[#6b6b70]'>{familyLabel(item)}</span>
+      {!scheduleReady ? (
+        <p className='rounded-3xl border border-[#e6e6e1] bg-white p-4 text-sm font-semibold text-[#5f5f64]'>
+          Chargement de votre file à revoir…
+        </p>
+      ) : rows.length === 0 ? (
+        <p className='rounded-3xl border border-[#e6e6e1] bg-white p-4 text-sm font-semibold text-[#5f5f64]'>
+          Aucune fiche ne correspond aux filtres actuels.
+        </p>
+      ) : (
+        <div className='space-y-3'>
+          {visibleRows.map((item) => {
+            const segments = flatSegments(item);
+            const total = segments.length;
+            const revealed = Math.min(revealedCounts.get(item.id) ?? 0, total);
+            const mastered = hasMaitrise(item.id);
+            const entry = schedule[item.id];
+            const gradeValue = graded.get(item.id);
+            const gradeable = canGradeParCoeur({
+              totalSegments: total,
+              revealedSegments: revealed,
+              autoTest,
+            });
+            const checkEnabled =
+              maitriseReady &&
+              canToggleMastery({
+                mastered,
+                totalSegments: total,
+                revealedSegments: revealed,
+                autoTest,
+              }) &&
+              (mastered || !gradeValue);
+            return (
+              <article
+                key={item.id}
+                data-testid='mot-pour-mot-card'
+                className={cn(
+                  'rounded-3xl border bg-[#ffffff] p-4 shadow-ij-card',
+                  mastered ? 'border-[#1a7f4b]/45' : 'border-[#e6e6e1]',
+                )}
+              >
+                <div className='flex items-start gap-3'>
+                  <div className='min-w-0 flex-1'>
+                    <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
+                      <PriorityDots item={item} />
+                      <span className='font-ij-mono text-xs font-bold text-[#1b4d3e]'>
+                        {shortLegalRef(item.legal)}
+                      </span>
+                      <span className='text-[11px] font-semibold uppercase tracking-wide text-[#6b6b70]'>
+                        {familyLabel(item)}
+                      </span>
+                      <span
+                        className={cn(
+                          'rounded-full px-2 py-0.5 text-[11px] font-bold',
+                          entry && new Date(entry.nextReviewAt).getTime() <= now.getTime()
+                            ? 'bg-[#c0392b]/10 text-[#c0392b]'
+                            : 'bg-[#f7f7f5] text-[#5f5f64]',
+                        )}
+                      >
+                        {dueLabel(entry, now)}
+                      </span>
+                    </div>
+                    <h3 className='[font-family:Georgia,serif] mt-1 text-[18px] font-bold leading-snug text-[#111113]'>
+                      {stripMdBold(item.infraction)}
+                    </h3>
                   </div>
-                  <h3 className='[font-family:Georgia,serif] mt-1 text-[18px] font-bold leading-snug text-[#111113]'>{stripMdBold(item.infraction)}</h3>
-                </div>
-                <button
-                  type='button'
-                  disabled={!maitriseReady}
-                  aria-pressed={mastered}
-                  aria-label={mastered ? `Retirer ${stripMdBold(item.infraction)} des maîtrisées` : `Marquer ${stripMdBold(item.infraction)} comme maîtrisée`}
-                  onClick={() => toggleMaitrise(item.id)}
-                  className={cn(
-                    'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-                    mastered
-                      ? 'border-[#1a7f4b] bg-[#1a7f4b] text-white'
-                      : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#1a7f4b]/50 hover:text-[#1a7f4b]',
-                    !maitriseReady && 'opacity-60',
-                  )}
-                >
-                  <Check className='h-5 w-5' aria-hidden />
-                </button>
-              </div>
-
-              <div className='mt-3 grid gap-4 border-t border-[#e6e6e1]/70 pt-3 md:grid-cols-2 md:gap-6'>
-                <Segments title='Élément matériel' segments={m.materiel} hidden={hidden} />
-                <Segments title='Élément moral' segments={m.moral} hidden={hidden} />
-              </div>
-
-              {hideAll && !hidden ? (
-                <div className='mt-3 flex flex-wrap gap-2' role='group' aria-label='Auto-évaluation'>
-                  <button type='button' aria-pressed={graded.get(item.id) === 'know'}
-                    onClick={() => { setGraded((g) => new Map(g).set(item.id, 'know')); if (!mastered && maitriseReady) toggleMaitrise(item.id); }}
-                    className={cn('inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-bold sm:flex-none', graded.get(item.id) === 'know' ? 'bg-[#1a7f4b] text-white' : 'border border-[#1a7f4b]/50 bg-white text-[#1a7f4b]')}>
-                    <Check className='h-4 w-4' aria-hidden /> Je savais
-                  </button>
-                  <button type='button' aria-pressed={graded.get(item.id) === 'review'}
-                    onClick={() => { setGraded((g) => new Map(g).set(item.id, 'review')); if (mastered && maitriseReady) toggleMaitrise(item.id); }}
-                    className={cn('inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-bold sm:flex-none', graded.get(item.id) === 'review' ? 'bg-[#c0392b] text-white' : 'border border-[#c0392b]/50 bg-white text-[#c0392b]')}>
-                    <RotateCcw className='h-4 w-4' aria-hidden /> À revoir
+                  <button
+                    type='button'
+                    disabled={!checkEnabled}
+                    aria-pressed={mastered}
+                    aria-label={
+                      mastered
+                        ? `Retirer ${stripMdBold(item.infraction)} des maîtrisées`
+                        : `Marquer ${stripMdBold(item.infraction)} comme maîtrisée`
+                    }
+                    title={
+                      mastered
+                        ? 'Retirer des maîtrisées'
+                        : checkEnabled
+                          ? 'Je savais : marquer maîtrisée et programmer la révision'
+                          : 'Révélez tous les segments en auto-test avant de valider la maîtrise'
+                    }
+                    onClick={() => {
+                      if (mastered) toggleMaitrise(item.id);
+                      else grade(item, 'know');
+                    }}
+                    className={cn(
+                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
+                      mastered
+                        ? 'border-[#1a7f4b] bg-[#1a7f4b] text-white'
+                        : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70]',
+                      checkEnabled && !mastered && 'hover:border-[#1a7f4b]/50 hover:text-[#1a7f4b]',
+                      !checkEnabled && 'cursor-not-allowed opacity-50',
+                    )}
+                  >
+                    <Check className='h-5 w-5' aria-hidden />
                   </button>
                 </div>
-              ) : null}
-              {hideAll ? (
-                <button
-                  type='button'
-                  aria-expanded={!hidden}
-                  onClick={() => toggleReveal(item.id)}
-                  className='mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 bg-[#f7f7f5] px-4 py-2 text-sm font-bold text-[#111113] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:w-auto'
-                >
-                  {hidden ? <Eye className='h-4 w-4' aria-hidden /> : <EyeOff className='h-4 w-4' aria-hidden />}
-                  {hidden ? 'Révéler' : 'Masquer'}
-                </button>
-              ) : null}
-            </article>
-          );
-        })}
-      </div>
-      {!fullList && visibleRows.length < rows.length ? (
-        <button type='button' onClick={() => setPackCount((n) => n + 1)}
-          className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95'>
-          Paquet suivant · {Math.min(PACK, rows.length - visibleRows.length)} fiches <ChevronRight className='h-5 w-5' aria-hidden />
+
+                <div className='mt-3 border-t border-[#e6e6e1]/70 pt-3'>
+                  <SegmentList segments={segments} revealedCount={revealed} autoTest={autoTest} />
+                </div>
+
+                {autoTest && total > 0 ? (
+                  <div className='mt-3 space-y-2'>
+                    <div
+                      className='h-1.5 overflow-hidden rounded-full bg-[#f7f7f5]'
+                      role='progressbar'
+                      aria-valuenow={revealed}
+                      aria-valuemin={0}
+                      aria-valuemax={total}
+                      aria-label={`Segments révélés pour ${stripMdBold(item.infraction)}`}
+                    >
+                      <div
+                        className='h-full rounded-full bg-[#1b4d3e] transition-[width] duration-300 motion-reduce:transition-none'
+                        style={{ width: `${total ? (revealed / total) * 100 : 0}%` }}
+                      />
+                    </div>
+                    {revealed < total ? (
+                      <div className='flex flex-wrap gap-2'>
+                        <button
+                          type='button'
+                          onClick={() =>
+                            setRevealedCounts((prev) =>
+                              new Map(prev).set(item.id, Math.min(total, revealed + 1)),
+                            )
+                          }
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 bg-[#f7f7f5] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:flex-none'
+                        >
+                          <Eye className='h-4 w-4' aria-hidden />
+                          Révéler le segment suivant ({revealed}/{total})
+                        </button>
+                        <button
+                          type='button'
+                          onClick={() =>
+                            setRevealedCounts((prev) => new Map(prev).set(item.id, total))
+                          }
+                          className='inline-flex min-h-11 items-center justify-center rounded-2xl px-3 py-2 text-sm font-bold text-[#5f5f64] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                        >
+                          Tout révéler
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type='button'
+                        onClick={() =>
+                          setRevealedCounts((prev) => new Map(prev).set(item.id, 0))
+                        }
+                        className='inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                      >
+                        <EyeOff className='h-4 w-4' aria-hidden /> Masquer à nouveau
+                      </button>
+                    )}
+
+                    {gradeable && !gradeValue ? (
+                      <div className='flex flex-wrap gap-2' role='group' aria-label='Auto-évaluation'>
+                        <button
+                          type='button'
+                          onClick={() => grade(item, 'know')}
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#1a7f4b]/50 bg-white px-4 py-2 text-sm font-bold text-[#1a7f4b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a7f4b]/60 sm:flex-none'
+                        >
+                          <Check className='h-4 w-4' aria-hidden /> Je savais
+                        </button>
+                        <button
+                          type='button'
+                          onClick={() => grade(item, 'review')}
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#9a6b12]/50 bg-white px-4 py-2 text-sm font-bold text-[#9a6b12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b12]/60 sm:flex-none'
+                        >
+                          <RotateCcw className='h-4 w-4' aria-hidden /> Hésitant
+                        </button>
+                        <button
+                          type='button'
+                          onClick={() => grade(item, 'dontKnow')}
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#c0392b]/50 bg-white px-4 py-2 text-sm font-bold text-[#c0392b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c0392b]/60 sm:flex-none'
+                        >
+                          <RotateCcw className='h-4 w-4' aria-hidden /> Je ne savais pas
+                        </button>
+                      </div>
+                    ) : null}
+                    {gradeValue && entry ? (
+                      <p className='text-sm font-semibold text-[#5f5f64]' aria-live='polite'>
+                        {gradeValue === 'know'
+                          ? 'Maîtrisée pour cette fois.'
+                          : gradeValue === 'review'
+                            ? 'Notée hésitante, elle reviendra plus tôt.'
+                            : 'À retravailler, elle revient vite.'}{' '}
+                        {dueLabel(entry, now)} (intervalle {entry.intervalDays} j).
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </article>
+            );
+          })}
+        </div>
+      )}
+      {scheduleReady && !fullList && visibleRows.length < orderedRows.length ? (
+        <button
+          type='button'
+          onClick={() => setPackCount((n) => n + 1)}
+          className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95'
+        >
+          Paquet suivant · {Math.min(PACK, orderedRows.length - visibleRows.length)} fiches{' '}
+          <ChevronRight className='h-5 w-5' aria-hidden />
         </button>
-      ) : !fullList && rows.length > PACK ? (
+      ) : scheduleReady && !fullList && orderedRows.length > PACK ? (
         <p className='mt-4 rounded-2xl border border-[#1a7f4b]/40 bg-white px-4 py-3 text-center text-sm font-semibold text-[#1a7f4b]'>
-          Paquet terminé : {rows.length}/{rows.length} fiches vues · {masteredHere} maîtrisées.
+          File terminée : {orderedRows.length}/{orderedRows.length} fiches vues · {masteredHere}{' '}
+          maîtrisées.
         </p>
       ) : null}
     </section>

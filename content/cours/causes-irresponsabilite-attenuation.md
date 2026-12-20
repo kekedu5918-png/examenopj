@@ -5,7 +5,7 @@ partie: 4
 description: >-
   Causes d'irresponsabilité et d'atténuation : trouble psychique, contrainte, erreur et faits
   justificatifs pour l'examen OPJ.
-tags: ["droit pénal général", "fondamentaux", "C. pén.", "irresponsabilité", "2F.1.a"]
+tags: ["droit pénal général", "fondamentaux", "C. pén.", "irresponsabilité"]
 loi2025: false
 derniereMiseAJour: "2025-12-01"
 articlesCles:
@@ -38,10 +38,10 @@ blocs:
   pointCle: "Légitime défense : riposte concomitante à l'attaque injuste ; postérieure = vengeance. Les présomptions 122-6 sont simples et réfutables."
   memo: "Abolition = irresponsabilité totale · Altération = peine divisée par 2/3 · LD = actuelle + injuste + proportionnée + concomitante · <13 ans = mesures éducatives."
 plan:
-  - { num: "1", titre: "Trouble psychique (122-1)", duree: "12 min" }
-  - { num: "2", titre: "Contrainte et erreur (122-2–3)", duree: "10 min" }
-  - { num: "3", titre: "Légitime défense (122-5–6)", duree: "12 min" }
-  - { num: "4", titre: "Ordre, nécessité, lanceur (122-4–7–9) ; minorité", duree: "12 min" }
+  - { num: "1", titre: "Trouble psychique (122-1)", duree: "1 min 30" }
+  - { num: "2", titre: "Contrainte et erreur (122-2–3)", duree: "1 min 30" }
+  - { num: "3", titre: "Légitime défense (122-5–6)", duree: "1 min 30" }
+  - { num: "4", titre: "Ordre, nécessité, lanceur (122-4–7–9) ; minorité", duree: "1 min 30" }
 ---
 
 # Les causes d'irresponsabilité et d'atténuation

@@ -121,7 +121,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
     },
     {
       name: 'Enquêtes & cas pratiques',
-      detail: '10 enquêtes complètes et corrigées, du scénario au rapport de synthèse. Enquête Alpha en exemple gratuit, 9 enquêtes Premium.',
+      detail: 'Alpha gratuite avec documents corrigés ; en Premium, Bravo corrigée et 8 scénarios d’entraînement guidés acte par acte (PV attendus, pièges, corrigé).',
       status: 'Alpha gratuit · Premium',
       href: '/enquetes',
     },
@@ -581,7 +581,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview }: H
           number='05'
           eyebrow='Tarifs'
           title='Commencer gratuitement, passer Premium quand c’est utile'
-          intro={`Fondamentaux, infractions et mode Par cœur sont en accès libre. ${OFFRE_ESSAI_LABEL}. Premium ajoute les ateliers PV et rapport, les enquêtes complètes et l’illimité.`}
+          intro={`Fondamentaux, infractions et mode Par cœur sont en accès libre. ${OFFRE_ESSAI_LABEL}. Premium ajoute les ateliers PV et rapport, les enquêtes d’entraînement et l’illimité.`}
           headingId='home-tarifs-title'
           href='/pricing'
           hrefLabel='Détail des tarifs'

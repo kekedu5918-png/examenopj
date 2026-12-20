@@ -7,8 +7,6 @@ description: >-
   la victime pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - 2F.1.b
   - droit pénal spécial
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -57,19 +55,19 @@ blocs:
 plan:
   - num: '1'
     titre: Élément matériel — les quatre modes
-    duree: 12 min
+    duree: 1 min
   - num: '2'
     titre: Absence d’ordre ou de titre légal
-    duree: 10 min
+    duree: 30 s
   - num: '3'
     titre: Élément moral et coaction
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Aggravations 224-2 à 224-5-2
-    duree: 14 min
+    duree: 1 min
   - num: '5'
     titre: Prise d’otage et rançon (224-4)
-    duree: 12 min
+    duree: 1 min
 ---
 
 # Enlèvement, séquestration

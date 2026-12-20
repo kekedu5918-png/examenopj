@@ -7,9 +7,6 @@ description: >-
   procédures spéciales pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie III
-  - synthèse-46
-  - 2F.1.b
   - phase juridictionnelle
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -61,13 +58,13 @@ blocs:
 plan:
   - num: '1'
     titre: Les juridictions du 1er degré
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Les juridictions de recours
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Juridictions spécialisées mineurs (CJPM)
-    duree: 10 min
+    duree: 1 min
 ---
 
 ![p. 32](/fondamentaux/assises-appel-schema-p32.jpg)

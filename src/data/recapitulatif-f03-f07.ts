@@ -48,6 +48,9 @@ export const recapSectionsF03F07 = [
           '**CONDUCTEUR DE VTM** / **CIRCONSTANCE DE « VIOLENCE ROUTIÈRE »** (alcool, stupéfiants, excès de vitesse ≥ 30 km/h, défaut de permis, fuite, téléphone au volant, refus d’obtempérer, écran, etc.) / **MORT SANS INTENTION DE LA DONNER** / **CAUSALITÉ**',
         moral: '**ABSENCE D’INTENTION HOMICIDE** / **FAUTE QUALIFIÉE ET COMPORTEMENT DANGEREUX**',
         priorite: 'core' as const,
+        // Doublon fusionné dans la fiche homicide routier (personnes) : visible
+        // aussi en circulation via alsoInFascicules, une seule fiche au catalogue.
+        fusionnee: true,
       },
       {
         infraction: '**Le refus d’obtempérer**',
@@ -90,9 +93,9 @@ export const recapSectionsF03F07 = [
       },
       {
         infraction: '**Le grand excès de vitesse**',
-        legal: 'Art. L. 413-1 / I C.R.',
+        legal: 'Art. L. 413-1 / I C.R. — délit dès la première fois depuis le 29/12/2025 (loi n° 2025-622 du 9 juillet 2025, décret n° 2025-1269 du 22 décembre 2025)',
         materiel:
-          '**CONDUCTEUR** / **DÉPASSEMENT ≥ 50 KM/H** par rapport à la vitesse maximale autorisée / **(CONTRAVENTION 5e CLASSE EN RÉCIDIVE → QUALIFICATION DÉLICTUELLE)**',
+          '**CONDUCTEUR** / **DÉPASSEMENT ≥ 50 KM/H** par rapport à la vitesse maximale autorisée / **DÉLIT DÈS LA PREMIÈRE FOIS DEPUIS LE 29/12/2025** (avant : contravention de 5e classe, délit seulement en récidive)',
         moral: '**VOLONTÉ DE DÉPASSER LA VITESSE AUTORISÉE**',
         priorite: 'freq' as const,
       },

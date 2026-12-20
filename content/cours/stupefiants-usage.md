@@ -7,103 +7,95 @@ description: >-
   distinctions avec le trafic pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
-loi2025: true
-derniereMiseAJour: '2025-12-01'
+loi2025: false
+derniereMiseAJour: '2026-12-20'
 articlesCles:
-  - Art. 222-34 CP — Direction/organisation réseau (perpétuité + 7,5 M€)
-  - Art. 222-37 CP — Transport/détention/offre/cession (10 ans + 7,5 M€)
-  - 'Art. 706-73 3° CPP — Trafic de stupéfiants (222-34 à 222-40 CP) : régime dérogatoire CO ; l''usage (L. 3421-1 CSP) n''en relève pas'
-  - Art. 706-88 CPP — GAV prolongée en CO (96h)
-  - Art. 706-88-2 CPP — Hyper-prolongation passeur in corpore (loi 2025-532)
+  - Art. L. 3421-1 al. 1 CSP — Usage illicite de stupéfiants (1 an + 3 750 €)
+  - Art. L. 3421-1 al. 2 CSP — Usage aggravé en fonction (5 ans + 75 000 €, pas d'amende forfaitaire)
+  - Art. L. 3423-1 CSP — Injonction thérapeutique du procureur (suspension des poursuites)
+  - Art. L. 3421-4 CSP — Provocation d'un majeur à l'usage ou au trafic (5 ans + 75 000 €)
+  - 'Art. 706-73 3° CPP — Le trafic (222-34 à 222-40 CP) relève de la criminalité organisée, pas l''usage simple'
 stats:
-  - num: '1'
-    label: Perpétuité + 7,5 M€ pour direction/organisation d'un rése…
-  - num: 96 h
-    label: 96 heures de GAV maximum pour le trafic (criminalité organisée, art. 706-73 3° / 706-88) — pas pour l'usage simple
-  - num: '3'
-    label: 'Loi 2025-532 : rétablissement de la hyper-prolongation pa…'
+  - num: 1 an
+    label: "1 an d'emprisonnement et 3 750 € d'amende pour l'usage illicite simple (L. 3421-1 al. 1 CSP)"
   - num: 200 €
-    label: '200 € : amende forfaitaire possible pour usage illicite s…'
+    label: '200 € : amende forfaitaire délictuelle possible pour l’usage simple (hors usage aggravé en fonction)'
+  - num: 5 ans
+    label: "5 ans et 75 000 € si l'usage est commis dans l'exercice de fonctions sensibles (L. 3421-1 al. 2 CSP)"
+  - num: '0'
+    label: 'Zéro régime de criminalité organisée pour l’usage simple : pas de GAV de 96 h (réservée au trafic, art. 706-73 3° CPP)'
 schemaMemo:
   type: tableau
-  titre: Tableau des infractions stup.
+  titre: Usage seul — qualifications et peines
   rows:
-    - Infraction: Direction/organisation réseau
-      Art.: 222-34 CP
-      Peine: Perpétuité + 7,5 M€
-    - Infraction: Production/fabrication
-      Art.: 222-35 CP
-      Peine: 20 ans + 7,5 M€ (30 si BO)
-    - Infraction: Importation/exportation
-      Art.: 222-36 CP
-      Peine: 10 ans + 7,5 M€ (30 si BO)
-    - Infraction: Transport/détention/offre/cession
-      Art.: 222-37 al.1 CP
-      Peine: 10 ans + 7,5 M€
-    - Infraction: Cession/offre à personne (conso perso)
-      Art.: 222-39 al.1 CP
-      Peine: 5 ans + 75 000 €
-    - Infraction: Cession à mineur ou établ. enseignt.
-      Art.: 222-39 al.2 CP
-      Peine: 10 ans + 75 000 €
     - Infraction: Usage illicite simple
-      Art.: L. 3421-1 CSP
-      Peine: 1 an + 3 750 € (AF 200 €)
-    - Infraction: Conduite sous stup.
+      Art.: L. 3421-1 al. 1 CSP
+      Peine: 1 an + 3 750 € (AFD 200 € possible)
+    - Infraction: Détention / acquisition / transport pour usage exclusif personnel
+      Art.: L. 3421-1 CSP (assimilés à l'usage)
+      Peine: Peines de l'usage simple
+    - Infraction: Usage en fonction (autorité publique, transport, sécurité)
+      Art.: L. 3421-1 al. 2 CSP
+      Peine: 5 ans + 75 000 € (pas d'AFD)
+    - Infraction: Provocation d'un majeur à l'usage ou au trafic
+      Art.: L. 3421-4 CSP
+      Peine: 5 ans + 75 000 €
+    - Infraction: Conduite après usage de stupéfiants (infraction distincte)
       Art.: L. 235-1 CR
       Peine: 3 ans + 9 000 €
 blocs:
   definition: >-
-    Seuls les crimes et délits de trafic de stupéfiants (art. 222-34 à 222-40 CP) relèvent de la
-    criminalité organisée (art. 706-73 3° CPP), ouvrant le régime procédural dérogatoire (GAV 96h,
-    perquisitions de nuit, infiltration, interceptions, gel de patrimoine). L'usage illicite simple
-    (L. 3421-1 CSP) n'en relève pas : punissable d'1 an d'emprisonnement, il peut faire l'objet
-    d'une amende forfaitaire de 200 €, sans GAV de 96h ni régime dérogatoire.
+    L'usage illicite de stupéfiants (art. L. 3421-1 al. 1 CSP) est la consommation ou l'absorption
+    d'une substance ou plante classée comme stupéfiant. L'acquisition, la détention ou le transport
+    sont assimilés à l'usage lorsqu'il est établi que les produits sont destinés à l'usage exclusif
+    de la personne concernée — appréciation au cas par cas selon la nature, la quantité et le degré
+    d'intoxication. C'est ce critère qui sépare l'usage (ce chapitre) du trafic (chapitre suivant).
   piege: >-
-    Le passeur in corpore (personne ayant dissimulé des stupéfiants dans son corps) bénéficie depuis
-    la loi 2025-532 d'un régime dérogatoire rétabli (art. 706-88-2 CPP) : hyper-prolongation de GAV,
-    examen médical d'office, modèles de PV spécifiques — ne pas appliquer le régime standard à ce
-    cas particulier.
+    Ne pas appliquer à l'usage simple le régime du trafic : l'usage ne relève pas de la criminalité
+    organisée (art. 706-73 3° CPP vise les art. 222-34 à 222-40 CP), donc ni GAV de 96 h, ni
+    perquisitions de nuit, ni report de l'avocat. Inversement, une détention qui n'est pas destinée
+    à l'usage exclusif personnel bascule vers le trafic (art. 222-37 CP, 10 ans + 7,5 M€).
   pointCle: >-
-    Pour le trafic de stupéfiants (art. 706-73 3° CPP), la présence de l'avocat en garde à vue peut
-    être reportée jusqu'à la 72e heure (art. 706-88 CPP) — l'avocat reste informé sans délai, c'est
-    sa présence aux auditions qui est différée. Ce report ne concerne pas l'usage simple.
+    La réponse à l'usage est aussi thérapeutique : l'injonction thérapeutique peut être ordonnée à
+    tous les stades — procureur (art. L. 3423-1 CSP, avec suspension des poursuites), juge
+    d'instruction ou JLD, juge des enfants pour un mineur (art. L. 3424-1 CSP), juridiction de
+    jugement (art. L. 3425-1 CSP). L'amende forfaitaire délictuelle de 200 € est possible pour
+    l'usage simple, mais exclue pour l'usage aggravé en fonction (al. 2).
   memo: >-
-    Trafic (222-34 à 222-40) = CO (706-73 3°) = GAV 96h · Usage (L. 3421-1 CSP) ≠ CO : 1 an ou AF
-    200 € · Direction réseau = perpétuité + 7,5 M€ · Passeur in corpore = hyper-prolongation (loi
-    2025-532).
+    Usage = L. 3421-1 CSP : 1 an + 3 750 € ou AFD 200 € · Détention pour soi = usage, détention
+    pour autrui = trafic (222-37) · Usage en fonction = 5 ans + 75 000 €, pas d'AFD · Injonction
+    thérapeutique possible à tous les stades · Usage ≠ criminalité organisée.
 plan:
   - num: '1'
-    titre: Régime dérogatoire CO du trafic (art. 706-73 3° CPP) — usage hors CO
-    duree: 10 min
+    titre: "L'usage illicite (L. 3421-1 CSP) : éléments constitutifs"
+    duree: 1 min 30
   - num: '2'
-    titre: Tableau des infractions (de la plus grave à la moins grave)
-    duree: 12 min
+    titre: 'Peines, amende forfaitaire et injonction thérapeutique'
+    duree: 2 min
   - num: '3'
-    titre: Usage illicite et passeur in corpore
-    duree: 10 min
+    titre: "Frontières : trafic, provocation, conduite après usage"
+    duree: 1 min 30
 ---
 
-![p. 61](/fondamentaux/atteintes-autorite-corruption-tableau-p61.jpg)
+![p. 57](/fondamentaux/stupefiants-usage-tableau-p57.jpg)
 
 # Stupéfiants : usage, détention, courses
 
-> Art. 222-34 à 222-43-1 CP | L. 3421-1 et suiv. Code santé publique
+> Art. L. 3421-1 et suiv. Code de la santé publique — ce chapitre ne traite que de l'usage ; le trafic fait l'objet du chapitre suivant.
 
-## 35.1 Le régime dérogatoire de la criminalité organisée
+## 35.1 L'usage illicite (art. L. 3421-1 CSP)
 
-Les crimes et délits de trafic de stupéfiants (art. 222-34 à 222-40 CP) relèvent de la criminalité organisée (art. 706-73 3° CPP) — l'usage simple (L. 3421-1 CSP) n'en relève pas, ce qui ouvre: • GAV 96 h (2 × 24 h) — art. 706-88 CPP • Hyper-prolongation pour passeur in corpore — art. 706-88-2 (rétabli loi 2025-532) • Perquisitions de nuit sur autorisation JLD — art. 706-89, 706-92 • Infiltration — art. 706-81 • Interceptions, sonorisation, captation de données informatiques — art. 706-95 • Gel de patrimoine — art. 706-148 • Report de la présence de l'avocat jusqu'à la 72e heure — art. 706-88 CPP (avis sans délai maintenu)
+L'usage s'entend au sens de consommation ou d'absorption, individuel ou collectif, occasionnel ou répété, public ou privé ; le mode d'administration importe peu. C'est la classification du produit comme stupéfiant (listes réglementaires, art. L. 5132-7 CSP) qui matérialise le caractère illicite : la substance doit être désignée avec suffisamment de précision. Élément moral : faire un usage intentionnel de produits stupéfiants — l'absorption à son insu ou dans le cadre d'un traitement médical n'est pas punissable.
 
-## 35.2 Tableau des infractions en stupéfiants
+Sont également considérés comme usage l'acquisition, la détention ou le transport de stupéfiants lorsqu'il est établi que les substances sont destinées à l'usage exclusif de la personne concernée. Cette qualification est privilégiée en fonction de la nature et de la quantité des produits ou du degré d'intoxication de l'usager, appréciés pour chaque cas d'espèce. C'est exactement la frontière avec le trafic : dès que la détention n'est plus pour soi, on bascule vers l'art. 222-37 CP.
 
-Infraction Article Peine Direction/organisation trafic 222-34 CP Perpétuité + 7,5 M € Production/fabrication 222-35 CP 20 ans + 7,5 M € (30 ans si BO) Importation/exportation 222-36 CP 10 ans + 7,5 M € (30 ans si BO) Transport, détention, offre, cession, acquisition, emploi 222-37 al. 1 CP 10 ans + 7,5 M € Facilitation à l'usage illicite 222-37 al. 2 CP 10 ans + 7,5 M €
+## 35.2 Peines, amende forfaitaire et injonction thérapeutique
 
-Infraction Article Peine Blanchiment produit trafic stup. 222-38 al. 1 CP 10 ans + 750 000 € (amende pouvant être élevée jusqu'à la totalité de la valeur des biens ou fonds) Cession/offre à personne (conso perso) 222-39 al. 1 CP 5 ans + 75 000 € Cession à mineur OU dans estab. enseign. 222-39 al. 2 CP 10 ans + 75 000 € Provocation mineur usage/trafic 227-18 CP 5 ans + 100 000 € Provocation majeur usage/trafic L. 3421-4 CSP 5 ans + 75 000 € USAGE ILLICITE (simple) L. 3421-1 CSP 1 an + 3 750 € (amende forfaitaire possible 200 €) Refus vérification usage conduite L. 235-3 CR 3 ans + 9 000 €
+Usage simple (al. 1) : délit puni d'1 an d'emprisonnement et de 3 750 € d'amende, avec possibilité d'amende forfaitaire délictuelle de 200 € (art. 495-17 à 495-25 CPP). Usage aggravé (al. 2) : commis dans l'exercice ou à l'occasion de l'exercice de ses fonctions par une personne dépositaire de l'autorité publique, chargée d'une mission de service public, ou par le personnel d'une entreprise de transport exerçant des fonctions mettant en cause la sécurité du transport — 5 ans d'emprisonnement et 75 000 € d'amende, et l'amende forfaitaire est alors exclue. Tentative : non punissable. Complicité : oui (art. 121-6 et 121-7 CP).
 
-## 35.3 Le cas du passeur 'in corpore' (art. 706-88-2 CPP)
+Un traitement médical peut être prescrit ou ordonné à tous les stades de la procédure : injonction thérapeutique du procureur de la République, qui suspend les poursuites (art. L. 3423-1 CSP) ; du juge d'instruction ou du juge des libertés et de la détention, ou du juge des enfants pour l'usager mineur (art. L. 3424-1 CSP) ; de la juridiction de jugement (art. L. 3425-1 CSP).
 
-> ATTENTION Le passeur in corpore est la personne soupçonnée d'avoir dissimulé des stupéfiants dans son corps. La loi n° 2025-532 du 13/06/2025 a RÉTABLI un régime dérogatoire: prolongation supplémentaire exceptionnelle de garde à vue (hyper-prolongation), examen médical d'office en vue de cette hyper-prolongation, modèles de PV spécifiques.
+## 35.3 Frontières à ne pas confondre
+
+L'usage simple n'en relève pas : la criminalité organisée (art. 706-73 3° CPP) ne vise que les crimes et délits de trafic (art. 222-34 à 222-40 CP). Pas de garde à vue de 96 h, pas de perquisitions de nuit, pas de report de la présence de l'avocat pour un simple usager — ces outils sont ceux du chapitre trafic. Deux infractions voisines restent distinctes de l'usage : la provocation d'un majeur à l'usage ou au trafic de stupéfiants (art. L. 3421-4 CSP, 5 ans + 75 000 €) et la conduite après usage de stupéfiants (art. L. 235-1 du code de la route, 3 ans + 9 000 €), qui suppose la conduite, pas seulement la consommation.

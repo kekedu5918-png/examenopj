@@ -1,6 +1,6 @@
 ---
 title: "Destructions, dégradations et détériorations"
-tags: ["biens", "322", "F04"]
+tags: ["biens", "322"]
 ---
 
 # Destructions, dégradations et détériorations (art. 322-1 et s. C. pén.)

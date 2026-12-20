@@ -16,6 +16,10 @@ const { buildInfractionSlugMap } = await jiti.import('../src/utils/infraction-sl
 const catalog = getInfractionsCatalog();
 const slugMap = buildInfractionSlugMap(catalog);
 const entries = catalog.map((item) => `  '${item.id}': '${slugMap.get(item.id)}',`);
+// Doublon homicide routier fusionné le 2026-12-20 : l'ancien identifiant de la
+// ligne circulation redirige vers la fiche unique, pour ne pas casser les
+// anciennes URL indexées/partagées.
+entries.push("  'f03-circulation-r4': 'homicide-routier',");
 
 const content = `/**
  * Anciens slugs codés des fiches infractions -> slug public lisible.

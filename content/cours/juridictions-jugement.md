@@ -7,9 +7,6 @@ description: >-
   déroulement pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie III
-  - synthèse-46
-  - 2F.1.b
   - phase juridictionnelle
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -60,13 +57,13 @@ blocs:
 plan:
   - num: '1'
     titre: Les alternatives aux poursuites (art. 41-1 CPP)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: La composition pénale (art. 41-2 CPP)
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Les 8 modes de saisine
-    duree: 10 min
+    duree: 1 min 30
 ---
 
 ![p. 31](/fondamentaux/juridictions-jugement-tableau-p31.jpg)

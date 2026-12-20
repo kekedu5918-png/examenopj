@@ -7,9 +7,6 @@ description: >-
   l'espace, socle du droit pénal pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie IV
-  - synthèse-46
-  - 2F.1.b
   - droit pénal général
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -81,16 +78,16 @@ blocs:
 plan:
   - num: '1'
     titre: La classification tripartite (art. 111-1 CP)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Prescriptions dérogatoires
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Application de la loi dans le temps
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Application de la loi dans l'espace (art. 113-2 à 113-12 CP)
-    duree: 14 min
+    duree: 1 min 30
 ---
 
 ![p. 37](/fondamentaux/classification-tripartite-application-loi-tableau-p37.jpg)

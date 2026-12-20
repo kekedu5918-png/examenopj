@@ -1,4 +1,4 @@
-import { getUserStreakCurrent } from '@/lib/learningPath';
+import { computeStreak, parisDayId } from '@/lib/habit';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -40,34 +40,36 @@ export type GamificationData = {
 };
 
 const STREAK_MILESTONES = [
-  { days: 7, badge: 'Perfect Week', icon: '⭐' },
-  { days: 14, badge: '2 Semaines', icon: '🔥' },
-  { days: 30, badge: 'Discipline', icon: '💪' },
-  { days: 60, badge: 'Inarrêtable', icon: '🏆' },
-  { days: 100, badge: 'Légendaire', icon: '👑' },
+  { days: 7, badge: 'Semaine complète', icon: '' },
+  { days: 14, badge: 'Deux semaines', icon: '' },
+  { days: 30, badge: 'Discipline', icon: '' },
+  { days: 60, badge: 'Inarrêtable', icon: '' },
+  { days: 100, badge: 'Légendaire', icon: '' },
 ];
 
 export async function getGamificationData(userId: string): Promise<GamificationData> {
   const supabase = await createSupabaseServerClient();
   const db = supabase as unknown as SupabaseClient<any>;
 
-  const [streakRes, badgesRes, attemptsRes, lpStreak] = await Promise.all([
-    db.from('user_streaks').select('*').eq('user_id', userId).maybeSingle(),
+  const [journalRes, badgesRes, attemptsRes] = await Promise.all([
+    db.from('activity_journal').select('paris_day').eq('user_id', userId).order('paris_day', { ascending: false }).limit(2000),
     db.from('user_badges').select('*').eq('user_id', userId),
     db.from('quiz_attempts').select('fascicule_num, percent, mode').eq('user_id', userId).order('created_at', { ascending: false }).limit(200),
-    getUserStreakCurrent(userId).catch(() => 0),
   ]);
 
-  // ── Streak (public.quiz + `learning_path` : affichage = max des deux sources) ──
-  const raw = streakRes.data;
-  const currentStreak = Math.max(raw?.current_streak ?? 0, lpStreak);
+  // ── Série : source unique, journal d'activité (repos protégé) ──
+  const streakState = computeStreak(
+    ((journalRes.data ?? []) as Array<{ paris_day: string }>).map((r) => r.paris_day),
+    parisDayId(),
+  );
+  const currentStreak = streakState.currentStreak;
 
   let nextMilestone: StreakData['nextMilestone'] = null;
   let currentMilestoneBadge: string | null = null;
 
   for (const m of STREAK_MILESTONES) {
     if (currentStreak >= m.days) {
-      currentMilestoneBadge = `${m.icon} ${m.badge}`;
+      currentMilestoneBadge = m.badge;
     } else if (!nextMilestone) {
       nextMilestone = { days: m.days, badge: m.badge, icon: m.icon, progress: currentStreak };
     }
@@ -75,8 +77,8 @@ export async function getGamificationData(userId: string): Promise<GamificationD
 
   const streak: StreakData = {
     currentStreak,
-    longestStreak: Math.max(raw?.longest_streak ?? 0, currentStreak),
-    lastSessionDate: raw?.last_session_date ?? null,
+    longestStreak: streakState.longestStreak,
+    lastSessionDate: streakState.lastActivityDay,
     nextMilestone,
     currentMilestoneBadge,
   };
@@ -145,7 +147,7 @@ export async function getGamificationData(userId: string): Promise<GamificationD
 
       return {
         fasciculeNum: Number(num),
-        name: FASCICULE_NAMES[Number(num)] ?? `Fascicule F${String(num).padStart(2, '0')}`,
+        name: FASCICULE_NAMES[Number(num)] ?? 'Thème du programme',
         averagePercent: Math.round(avg),
         totalAttempts: percents.length,
         urgency,

@@ -6,7 +6,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { LANDING_EASE } from '@/components/home/motion';
 import { QuizCard } from '@/components/quiz/QuizCard';
 import { SessionProgress } from '@/components/quiz/SessionProgress';
-import { type QuizQuestion } from '@/data/types';
+import { submitQuizAnswer } from '@/features/entrainement/client';
+import type { QuizQuestionDTO } from '@/features/entrainement/types';
 
 const ease = [...LANDING_EASE] as [number, number, number, number];
 
@@ -21,7 +22,9 @@ export type QuizMcqSessionResult = {
 };
 
 type QuizInterfaceProps = {
-  questions: QuizQuestion[];
+  questions: QuizQuestionDTO[];
+  /** Jeton signé de la session distribuée par le serveur. */
+  sessionToken: string;
   onComplete: (result: QuizMcqSessionResult) => void;
   /** Retour au hub / setup (barre SessionProgress). */
   onQuit: () => void;
@@ -29,7 +32,7 @@ type QuizInterfaceProps = {
   streak: number;
 };
 
-export function QuizInterface({ questions, onComplete, onQuit, streak }: QuizInterfaceProps) {
+export function QuizInterface({ questions, sessionToken, onComplete, onQuit, streak }: QuizInterfaceProps) {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
@@ -110,11 +113,11 @@ export function QuizInterface({ questions, onComplete, onQuit, streak }: QuizInt
           <QuizCard
             question={q.question}
             options={q.options}
-            correctIndex={q.correctIndex}
-            explanation={q.explication ?? ''}
-            article={q.article}
             questionNumber={index + 1}
             totalQuestions={total}
+            onSubmit={(selectedIndex) =>
+              submitQuizAnswer({ sessionToken, questionId: q.id, selectedIndex })
+            }
             onAnswer={handleCardAnswer}
           />
         </motion.div>

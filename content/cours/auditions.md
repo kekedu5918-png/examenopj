@@ -7,9 +7,6 @@ description: >-
   formalisme pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie II
-  - synthèse-46
-  - 2F.1.b
   - mesures enquête
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -74,16 +71,16 @@ blocs:
 plan:
   - num: '1'
     titre: Conditions de l'audition libre
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Les 6 statuts d'audition
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: La confrontation
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: La parade d'identification (art. 61-3 CPP)
-    duree: 14 min
+    duree: 1 min
 ---
 
 ![p. 20](/fondamentaux/perquisition-tableau-p20.jpg)

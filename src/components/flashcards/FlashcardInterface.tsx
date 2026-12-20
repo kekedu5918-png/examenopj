@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight, RotateCw, Shuffle, X } from 'lucide-react';
 
-import type { Flashcard } from '@/data/flashcards-data';
+import { revealFlashcardVerso } from '@/features/entrainement/client';
+import type { FlashcardVersoResponse } from '@/features/entrainement/types';
 import { cn } from '@/utils/cn';
 import { splitRecapElements } from '@/utils/recap-bullets';
 
@@ -50,6 +51,8 @@ const facetFrontChallenge: Record<FlashcardFacet, string> = {
 
 type FlashcardInterfaceProps = {
   prepared: PreparedFlashcard;
+  /** Jeton signé du deck distribué par le serveur. */
+  sessionToken: string;
   index: number;
   total: number;
   direction: number;
@@ -62,55 +65,41 @@ type FlashcardInterfaceProps = {
   onRandom: () => void;
 };
 
-function VersoContent({ card, facet }: { card: Flashcard; facet: FlashcardFacet }) {
-  if (facet === 'materielMoral' && card.materielMoralComplet?.trim()) {
+function VersoContent({ verso }: { verso: FlashcardVersoResponse | null }) {
+  if (!verso) return <p className={`${VERSO_TEXT} text-[#5f5f64]`}>—</p>;
+  if (verso.richText?.trim()) {
     return (
       <FlashcardRichText
-        text={card.materielMoralComplet}
+        text={verso.richText}
         className={`${VERSO_TEXT} [&_p]:mb-2 [&_p]:text-[#111113] [&_strong]:text-[#111113]`}
       />
     );
   }
-  if (facet === 'materiel') {
-    if (!card.materiel.length) return <p className={`${VERSO_TEXT} text-[#5f5f64]`}>—</p>;
-    return (
-      <ul className='list-none space-y-3'>
-        {card.materiel.map((line, i) => (
-          <li key={i} className='flex gap-3 border-b border-[#e6e6e1] pb-3 last:border-b-0 last:pb-0'>
-            <span className='mt-0.5 shrink-0 text-lg leading-none text-[#1b4d3e]' aria-hidden>•</span>
-            <div className={`min-w-0 flex-1 break-words ${VERSO_TEXT}`}>
-              <FlashcardRichText text={line} inline />
-            </div>
-          </li>
-        ))}
-      </ul>
-    );
+  const lines =
+    verso.facet === 'moral'
+      ? verso.lines.flatMap((line) => splitRecapElements(line.trim()))
+      : verso.lines;
+  if (lines.length === 0) return <p className={`${VERSO_TEXT} text-[#5f5f64]`}>—</p>;
+  if (verso.facet === 'moral' && lines.length <= 1) {
+    return <FlashcardRichText text={lines[0]!} className={`${VERSO_TEXT} [&_p]:text-[#111113]`} />;
   }
-  if (facet === 'moral') {
-    const m = card.moral?.trim() ?? '';
-    if (!m) return <p className={`${VERSO_TEXT} text-[#5f5f64]`}>—</p>;
-    const moralParts = splitRecapElements(m);
-    if (moralParts.length <= 1) {
-      return <FlashcardRichText text={m} className={`${VERSO_TEXT} [&_p]:text-[#111113]`} />;
-    }
-    return (
-      <ul className='list-none space-y-3'>
-        {moralParts.map((line, i) => (
-          <li key={i} className='flex gap-3 border-b border-[#e6e6e1] pb-3 last:border-b-0 last:pb-0'>
-            <span className='mt-0.5 shrink-0 text-lg leading-none text-[#1b4d3e]' aria-hidden>•</span>
-            <div className={`min-w-0 flex-1 break-words ${VERSO_TEXT}`}>
-              <FlashcardRichText text={line} inline />
-            </div>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  return <p className={`${VERSO_TEXT} text-[#5f5f64]`}>—</p>;
+  return (
+    <ul className='list-none space-y-3'>
+      {lines.map((line, i) => (
+        <li key={i} className='flex gap-3 border-b border-[#e6e6e1] pb-3 last:border-b-0 last:pb-0'>
+          <span className='mt-0.5 shrink-0 text-lg leading-none text-[#1b4d3e]' aria-hidden>•</span>
+          <div className={`min-w-0 flex-1 break-words ${VERSO_TEXT}`}>
+            <FlashcardRichText text={line} inline />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function FlashcardInterface({
   prepared,
+  sessionToken,
   index,
   total,
   direction,
@@ -123,9 +112,34 @@ export function FlashcardInterface({
   onRandom,
 }: FlashcardInterfaceProps) {
   const shouldReduce = useReducedMotion();
-  const { card, facet } = prepared;
+  const { card } = prepared;
+  const facet = card.facet;
   const [flipped, setFlipped] = useState(false);
-  const toggleFlip = useCallback(() => setFlipped((f) => !f), []);
+  const [verso, setVerso] = useState<FlashcardVersoResponse | null>(null);
+  const [revealing, setRevealing] = useState(false);
+  const [revealError, setRevealError] = useState<string | null>(null);
+  // Le verso n'est demandé au serveur qu'au retournement de la carte.
+  const toggleFlip = useCallback(async () => {
+    if (flipped) {
+      setFlipped(false);
+      return;
+    }
+    if (verso) {
+      setFlipped(true);
+      return;
+    }
+    if (revealing) return;
+    setRevealing(true);
+    setRevealError(null);
+    try {
+      setVerso(await revealFlashcardVerso({ sessionToken, cardId: card.id }));
+      setFlipped(true);
+    } catch {
+      setRevealError('Verso indisponible pour le moment — réessayez de retourner la carte.');
+    } finally {
+      setRevealing(false);
+    }
+  }, [flipped, verso, revealing, sessionToken, card.id]);
 
   /* Keyboard shortcuts */
   useEffect(() => {
@@ -257,7 +271,13 @@ export function FlashcardInterface({
                 >
                   <RotateCw className='h-3.5 w-3.5' aria-hidden />
                 </motion.span>
-                <span>Après avoir formulé : appuyer ou <kbd className='rounded border border-[#e6e6e1] bg-[#ffffff] px-1 font-mono text-[10px]'>Espace</kbd> pour retourner</span>
+                <span>
+                  {revealing
+                    ? 'Chargement du verso…'
+                    : revealError
+                      ? revealError
+                      : <>Après avoir formulé : appuyer ou <kbd className='rounded border border-[#e6e6e1] bg-[#ffffff] px-1 font-mono text-[10px]'>Espace</kbd> pour retourner</>}
+                </span>
               </div>
             </div>
           </div>
@@ -279,12 +299,12 @@ export function FlashcardInterface({
               </div>
 
               <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]'>
-                <VersoContent card={card} facet={facet} />
+                <VersoContent verso={verso} />
               </div>
 
-              {card.versoFooter?.trim() ? (
+              {verso?.versoFooter?.trim() ? (
                 <div className='mt-3 shrink-0 border-t border-[#e6e6e1] pt-3 text-center text-xs leading-snug text-[#5f5f64]'>
-                  <FlashcardRichText text={card.versoFooter.trim()} className='[&_p]:mb-1 [&_p]:last:mb-0' />
+                  <FlashcardRichText text={verso.versoFooter.trim()} className='[&_p]:mb-1 [&_p]:last:mb-0' />
                 </div>
               ) : null}
             </div>

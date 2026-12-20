@@ -7,9 +7,6 @@ description: >-
   pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: true
 derniereMiseAJour: '2025-12-01'
@@ -109,28 +106,28 @@ blocs:
 plan:
   - num: '1'
     titre: Tortures et actes de barbarie (art. 222-1 à 222-6 CP)
-    duree: 10 min
+    duree: 30 s
   - num: '2'
     titre: Les menaces (art. 222-17 à 222-18-1 CP)
-    duree: 12 min
+    duree: 30 s
   - num: '3'
     titre: Menaces envers agents publics/élus (art. 433-3 CP)
-    duree: 10 min
+    duree: 30 s
   - num: '4'
     titre: Appels téléphoniques et messages malveillants (art. 222-16 CP)
-    duree: 14 min
+    duree: 1 min
   - num: '5'
     titre: Harcèlement moral (art. 222-33-2 et suiv.)
-    duree: 10 min
+    duree: 30 s
   - num: '6'
     titre: Harcèlement sexuel (art. 222-33 CP)
-    duree: 12 min
+    duree: 30 s
   - num: '7'
     titre: Traite des êtres humains et proxénétisme
-    duree: 10 min
+    duree: 30 s
   - num: '8'
     titre: Dignité humaine et autres infractions
-    duree: 14 min
+    duree: 1 min
 ---
 
 ![p. 51](/fondamentaux/violences-menaces-harcelement-tableau-p51.jpg)

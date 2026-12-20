@@ -8,8 +8,8 @@ import { normalizeForSearch } from '@/utils/search-normalize';
 describe('catalogue des infractions', () => {
   const catalog = getInfractionsCatalog();
 
-  it('compte 165 fiches', () => {
-    expect(catalog).toHaveLength(165);
+  it('compte 164 fiches (homicide routier fusionné, sans doublon)', () => {
+    expect(catalog).toHaveLength(164);
   });
 
   it.each(['433-3', '433-3-1', '433-10', '441-5', '441-6'])(
@@ -22,6 +22,16 @@ describe('catalogue des infractions', () => {
       expect(item?.moral.length).toBeGreaterThan(0);
     },
   );
+
+  it('homicide routier fusionné : une seule fiche, visible personnes et circulation', () => {
+    const homicides = toPublicInfractionsCatalog(catalog).filter((i) =>
+      normalizeForSearch(i.infraction).includes('homicide routier'),
+    );
+    expect(homicides).toHaveLength(1);
+    expect(matchesInfractionFamily(homicides[0]!, 'personnes')).toBe(true);
+    expect(matchesInfractionFamily(homicides[0]!, 'circulation')).toBe(true);
+    expect(homicides[0]!.peines?.peineSimple).toContain('7 ans');
+  });
 
   it('rend les blessures routières visibles en Circulation sans doublon', () => {
     const blessures = toPublicInfractionsCatalog(catalog).filter((i) =>

@@ -1,0 +1,136 @@
+import { getContentAccess } from '@/features/access/get-content-access';
+import {
+  assembleDailyHabit,
+  type CardRow,
+  type DailyHabit,
+  type JournalRow,
+  type LessonRow,
+  type MasteryRow,
+  type QuizRow,
+} from '@/lib/daily-habit';
+import { parisDayId, xpForMissionComplete, xpForMissionQuest } from '@/lib/habit';
+import {
+  awardXpIdempotent,
+  createSupabaseHabitStore,
+  recordActivity,
+  saveDailyMission,
+  saveReadinessSnapshot,
+} from '@/lib/habit-server';
+import { getSupabaseAdminClient, hasSupabaseAdminKey } from '@/libs/supabase/supabase-admin';
+import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+import 'server-only';
+
+/**
+ * Mission du jour + indice de préparation + série, branchés sur les données
+ * réelles du compte (migration habit/readiness appliquée en production).
+ *
+ * Source unique de la série : `public.activity_journal` (jour Europe/Paris,
+ * repos protégé). Les anciennes sources (`user_streaks`, localStorage) ne
+ * sont plus lues pour l'affichage : un journal vide donne une série à 0,
+ * affichée comme un départ, jamais comme un chiffre hérité d'ailleurs.
+ *
+ * La mission et le snapshot d'indice sont persistés (service-role,
+ * idempotent) et l'XP des quêtes terminées est crédité une fois par quête
+ * et par jour. Tout échec d'écriture est journalisé sans bloquer la page :
+ * l'affichage reste calculé depuis les lectures réelles.
+ */
+
+async function persistDailyHabit(userId: string, habit: DailyHabit): Promise<void> {
+  if (!hasSupabaseAdminKey()) return;
+  const store = createSupabaseHabitStore(getSupabaseAdminClient() as never);
+  await saveDailyMission(store, userId, habit.mission);
+  await saveReadinessSnapshot(store, userId, {
+    parisDay: habit.parisDay,
+    index: habit.readiness.index,
+    isCalibrating: habit.readiness.calibration.isCalibrating,
+    quizSessions: habit.readiness.calibration.quizSessions,
+    cardsReviewed: habit.readiness.calibration.cardsReviewed,
+    components: habit.readiness.components,
+  });
+  for (const quest of habit.mission.quests) {
+    if (quest.status !== 'done') continue;
+    await recordActivity(store, {
+      userId,
+      kind: 'mission_quest_completed',
+      sourceRef: quest.id,
+    });
+    await awardXpIdempotent(
+      store,
+      userId,
+      xpForMissionQuest({ questId: quest.id, parisDay: habit.parisDay }),
+    );
+  }
+  if (habit.mission.isComplete) {
+    await awardXpIdempotent(store, userId, xpForMissionComplete({ parisDay: habit.parisDay }));
+  }
+}
+
+export async function getDailyHabit(
+  userId: string,
+  nextLesson: { title: string; href: string } | null,
+): Promise<DailyHabit> {
+  const supabase = (await createSupabaseServerClient()) as unknown as SupabaseClient<any>;
+  const parisDay = parisDayId();
+
+  const [journalRes, quizRes, cardsRes, masteryRes, lessonsRes, xpRes, access] =
+    await Promise.all([
+      supabase
+        .from('activity_journal')
+        .select('kind, paris_day, source_ref')
+        .eq('user_id', userId)
+        .order('paris_day', { ascending: false })
+        .limit(2000),
+      supabase
+        .from('quiz_attempts')
+        .select('fascicule_num, percent, total, created_at')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(1000),
+      supabase
+        .from('flashcard_reviews')
+        .select('card_id, interval_days, next_review_at, scope, updated_at')
+        .eq('user_id', userId)
+        .limit(2000),
+      supabase
+        .from('user_infraction_mastery')
+        .select('infraction_id, mastered, updated_at')
+        .eq('user_id', userId)
+        .limit(1000),
+      supabase
+        .schema('learning_path')
+        .from('user_progress')
+        .select('lesson_id, score, completed_at')
+        .eq('user_id', userId)
+        .limit(500),
+      supabase.schema('learning_path').from('xp_events').select('amount').eq('user_id', userId),
+      getContentAccess().catch(() => ({ tier: 'freemium' as const })),
+    ]);
+
+  const habit = assembleDailyHabit({
+    rows: {
+      journal: (journalRes.data ?? []) as JournalRow[],
+      quizAttempts: (quizRes.data ?? []) as QuizRow[],
+      flashcardReviews: (cardsRes.data ?? []) as CardRow[],
+      mastery: (masteryRes.data ?? []) as MasteryRow[],
+      lessonProgress: (lessonsRes.data ?? []) as LessonRow[],
+      xpTotal: xpRes.error
+        ? null
+        : ((xpRes.data ?? []) as Array<{ amount: number }>).reduce(
+            (sum, r) => sum + (r.amount ?? 0),
+            0,
+          ),
+    },
+    parisDay,
+    hasFullAccess: access.tier === 'full',
+    nextLesson,
+  });
+
+  try {
+    await persistDailyHabit(userId, habit);
+  } catch (e) {
+    console.error('[getDailyHabit] persistance mission/indice non bloquante', e);
+  }
+  return habit;
+}

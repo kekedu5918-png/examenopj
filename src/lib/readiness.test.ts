@@ -23,8 +23,8 @@ describe('indice de préparation décomposé', () => {
     // Moitié de chaque composante -> indice 50.
     const input: ReadinessInput = {
       quizAttempts: Array.from({ length: 15 }, (_, i) => ({ fasciculeNum: i + 1, percent: 50 })),
-      flashcardReviews: Array.from({ length: 203 }, (_, i) => ({ cardId: `fc-${i}`, intervalDays: 6 })),
-      masteredDefinitionIds: Array.from({ length: 82 }, (_, i) => `def-${i}`), // ~moitié de 165
+      flashcardReviews: Array.from({ length: 209 }, (_, i) => ({ cardId: `fc-${i}`, intervalDays: 6 })),
+      masteredDefinitionIds: Array.from({ length: 82 }, (_, i) => `def-${i}`), // moitié de 164
       lessonProgress: Array.from({ length: 17 }, (_, i) => ({ lessonId: `l-${i}`, score: 80 })),
     };
     const readiness = computeReadinessIndex(input);
@@ -43,8 +43,8 @@ describe('indice de préparation décomposé', () => {
   it('maximum = 100, vide = 0, jamais présenté comme probabilité', () => {
     const full: ReadinessInput = {
       quizAttempts: Array.from({ length: 15 }, (_, i) => ({ fasciculeNum: i + 1, percent: 100 })),
-      flashcardReviews: Array.from({ length: 406 }, (_, i) => ({ cardId: `fc-${i}`, intervalDays: 30 })),
-      masteredDefinitionIds: Array.from({ length: 165 }, (_, i) => `def-${i}`),
+      flashcardReviews: Array.from({ length: 418 }, (_, i) => ({ cardId: `fc-${i}`, intervalDays: 30 })),
+      masteredDefinitionIds: Array.from({ length: 164 }, (_, i) => `def-${i}`),
       lessonProgress: Array.from({ length: 35 }, (_, i) => ({ lessonId: `l-${i}`, score: 100 })),
     };
     expect(computeReadinessIndex(full).index).toBe(100);

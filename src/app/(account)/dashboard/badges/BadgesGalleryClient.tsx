@@ -7,7 +7,6 @@ import {
   BADGE_CATALOG,
   type BadgeId,
   getQuizBadges,
-  getQuizStreak,
   getTotalQuizzesCompleted,
 } from '@/lib/quiz-gamification';
 import { cn } from '@/utils/cn';
@@ -16,15 +15,13 @@ import { cn } from '@/utils/cn';
  * Galerie de badges côté client : lit l'état localStorage et reflète les progrès en temps réel
  * grâce aux events `examenopj:quiz-gamification` émis par la lib gamification.
  */
-export function BadgesGalleryClient() {
+export function BadgesGalleryClient({ streak }: { streak: number }) {
   const [earned, setEarned] = useState<Set<string>>(new Set());
-  const [streak, setStreak] = useState(0);
   const [total, setTotal] = useState(0);
 
   useEffect(() => {
     const sync = () => {
       setEarned(new Set(getQuizBadges()));
-      setStreak(getQuizStreak());
       setTotal(getTotalQuizzesCompleted());
     };
     sync();

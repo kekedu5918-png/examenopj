@@ -7,9 +7,6 @@ description: >-
   repères pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie V
-  - synthèse-46
-  - 2F.1.b
   - droit pénal spécial
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -63,13 +60,13 @@ blocs:
 plan:
   - num: '1'
     titre: Atteintes aux intérêts fondamentaux de la Nation
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Atteintes à l'administration publique par agents
-    duree: 12 min
+    duree: 1 min 30
   - num: '3'
     titre: Atteintes à l'action de la justice
-    duree: 10 min
+    duree: 1 min 30
 ---
 
 ![p. 64](/fondamentaux/infractions-numeriques-tableau-p64.jpg)

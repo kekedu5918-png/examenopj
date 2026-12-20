@@ -7,9 +7,6 @@ description: >-
   formalisme pour l'examen OPJ.
 tags:
   - fondamentaux
-  - Partie II
-  - synthèse-46
-  - 2F.1.b
   - mesures enquête
 loi2025: false
 derniereMiseAJour: '2025-12-01'
@@ -67,16 +64,16 @@ blocs:
 plan:
   - num: '1'
     titre: Contrôles de police judiciaire (art. 78-2 al. 2 à 6)
-    duree: 10 min
+    duree: 1 min
   - num: '2'
     titre: Contrôle sur réquisitions du PR (art. 78-2 al. 7)
-    duree: 12 min
+    duree: 1 min
   - num: '3'
     titre: Préventif (al. 8), administratif, zone frontière (al. 9 à 17)
-    duree: 10 min
+    duree: 1 min
   - num: '4'
     titre: Vérification d'identité (art. 78-3 CPP)
-    duree: 14 min
+    duree: 1 min
 timeline:
   - temps: Étape 1
     event: Info PR dès que possible

@@ -700,17 +700,6 @@
   },
   {
     "fascicule": "F03",
-    "infraction": "L’homicide routier",
-    "legal": "Art. 221-18 C.P. (loi n° 2025-622 du 09/07/2025)",
-    "peineSimple": null,
-    "aggravantes": [],
-    "tentative": null,
-    "complicite": null,
-    "immunite": null,
-    "source": "Peine simple non renseignée dans le programme officiel"
-  },
-  {
-    "fascicule": "F03",
     "infraction": "Le refus d’obtempérer",
     "legal": "Art. L. 233-1 / I C.R. (simple) / Art. L. 233-1-1 C.R. (mise en danger — aggravé)",
     "peineSimple": "2 ans d'emprisonnement et 15 000 € d'amende (art. L. 233-1/I C.R.)",
@@ -787,7 +776,7 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Programme officiel — circulation routière, chapitre « Le délit de grand excès de vitesse », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante"
+    "source": "Programme officiel — circulation routière, chapitre « Le délit de grand excès de vitesse », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; délit dès la première fois depuis le 29/12/2025 (loi n° 2025-622 du 9 juillet 2025, décret n° 2025-1269 du 22 décembre 2025 ; source officielle : service-public.gouv.fr / ministère de l’Intérieur, 24/12/2025)"
   },
   {
     "fascicule": "F03",

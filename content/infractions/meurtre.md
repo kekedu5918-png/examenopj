@@ -1,6 +1,6 @@
 ---
 title: "Meurtre / homicide"
-tags: ["personnes", "221", "F03"]
+tags: ["personnes", "221"]
 ---
 
 # Meurtre et infractions connexes (art. 221-1 et s. C. pén.)

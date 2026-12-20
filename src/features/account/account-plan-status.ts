@@ -99,8 +99,8 @@ export function buildAccountPlanStatus(input: AccountPlanInput): AccountPlanStat
 
 /** Contenu débloqué par le Premium, affiché dans la confirmation après checkout. */
 export const PREMIUM_UNLOCKED_ITEMS = [
-  'Référentiel complet des 165 infractions, mode Par cœur mot pour mot',
-  '9 enquêtes Premium complètes + examen blanc chronométré',
+  'Référentiel complet des 164 infractions, mode Par cœur mot pour mot',
+  '9 enquêtes Premium d’entraînement (Bravo corrigée, 8 scénarios guidés) + examen blanc chronométré',
   'Quiz illimité + statistiques de progression',
   'Flashcards avec répétition espacée',
   'Modèles de PV et sujets d’entraînement corrigés',

@@ -1,6 +1,7 @@
 import {
-  estimateReadingMinutesFromPlan,
+  estimateReadingMinutes,
   extractFasciculeTag,
+  isPublicTag,
 } from '@/lib/content/course-plan-meta';
 import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
 
@@ -12,7 +13,7 @@ export type CourseSummary = {
   title: string;
   /** Accroche SEO / carte hub (frontmatter V3) */
   description?: string;
-  /** Somme des durées du plan détaillé (minutes), pour repère « temps de lecture » */
+  /** Temps de lecture estimé sur le texte affiché (180 mots/min), en minutes */
   dureeLectureMinutes?: number;
   /** Tag fascicule SDCP type `F11` si présent */
   fasciculeTag?: string;
@@ -67,13 +68,13 @@ export async function getCourseSummaries(): Promise<CourseSummary[]> {
   const basenames = await listMarkdownBasenames('cours');
   const out: CourseSummary[] = [];
   for (const base of basenames) {
-    const { data: raw } = await readMarkdownFile(`cours/${base}.md`);
+    const { data: raw, content } = await readMarkdownFile(`cours/${base}.md`);
     const data = raw as Record<string, unknown>;
     const title = typeof data.title === 'string' ? data.title : base.replace(/-/g, ' ');
     const description =
       typeof data.description === 'string' && data.description.trim() ? data.description.trim() : undefined;
     const tags = Array.isArray(data.tags)
-      ? data.tags.filter((t): t is string => typeof t === 'string')
+      ? data.tags.filter((t): t is string => typeof t === 'string' && isPublicTag(t))
       : [];
     const chapitre = parseChapitre(data.chapitre);
     const partieIndex = parsePartieIndex(data);
@@ -85,7 +86,7 @@ export async function getCourseSummaries(): Promise<CourseSummary[]> {
           ? PARTIE_INDEX_TO_ROMAIN[pl - 1]
           : undefined;
     const loi2025 = parseLoi2025(data);
-    const dureeLectureMinutes = estimateReadingMinutesFromPlan(data);
+    const dureeLectureMinutes = estimateReadingMinutes(data, content);
     const fasciculeTag = extractFasciculeTag(tags);
 
     out.push({
