@@ -117,7 +117,7 @@ export const recapSectionsF03F07 = [
           '**VÉHICULE TERRESTRE À MOTEUR** / **CONDUITE RÉPÉTANT DE FAÇON INTENTIONNELLE DES MANŒUVRES** constituant des violations d’obligations particulières de sécurité ou de prudence du code de la route (depuis le 20 août 2026, sans condition de compromission de la sécurité des usagers ni de trouble à la tranquillité publique)',
         moral: '**VOLONTÉ D’ADOPTER UNE CONDUITE DANGEREUSE RÉPÉTÉE ET INTENTIONNELLE**',
         priorite: 'freq' as const,
-        noteExamen: 'Piège : manœuvres répétées intentionnellement, compromettant la sécurité des usagers ou troublant la tranquillité publique ; une seule manœuvre dangereuse ne suffit pas.',
+        noteExamen: 'Piège : manœuvres répétées intentionnellement, en violation d’obligations de sécurité ou de prudence — une seule manœuvre dangereuse ne suffit pas. Depuis le 20/08/2026 (loi n° 2026-798 du 18/08/2026), ne plus exiger la compromission de la sécurité des usagers ni le trouble à la tranquillité publique : éléments supprimés, les réclamer encore est le piège des anciens supports.',
       },
       {
         infraction: '**L’incitation, l’organisation et la promotion de rodéos motorisés**',

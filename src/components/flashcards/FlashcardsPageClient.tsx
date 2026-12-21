@@ -75,6 +75,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   // le deck et ses versos ne sont plus dans le bundle client).
   const [quotaSnapshot, setQuotaSnapshot] = useState<EntrainementQuotaSnapshot | null>(null);
   const [preview, setPreview] = useState<FlashcardsPreviewResponse | null>(null);
+  const [previewFailed, setPreviewFailed] = useState(false);
   const [launching, setLaunching] = useState(false);
   const [launchError, setLaunchError] = useState<string | null>(null);
   const [sessionToken, setSessionToken] = useState('');
@@ -186,13 +187,17 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       })
         .then((result) => {
           if (cancelled) return;
+          setPreviewFailed(false);
           setPreview(result);
           setQuotaSnapshot((prev) =>
             prev ? { ...prev, flashcards: result.quota, parisDay: result.parisDay } : prev,
           );
         })
         .catch(() => {
-          if (!cancelled) setPreview(null);
+          if (!cancelled) {
+            setPreview(null);
+            setPreviewFailed(true);
+          }
         });
     }, 150);
     return () => {
@@ -217,6 +222,9 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
 
   const playableCount = preview?.playableCount ?? 0;
   const sourceCount = preview?.sourceCount ?? 0;
+  // Tant que l'aperçu n'est pas arrivé, les compteurs vaudraient 0 :
+  // on affiche un état de chargement, jamais un faux « 0 carte ».
+  const previewLoading = preview === null && !previewFailed;
 
   const startSession = useCallback(
     async (input: {
@@ -441,13 +449,27 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       {phase === 'select' && !flashSelectBlocked ? (
         <div className='mx-auto mt-5 max-w-2xl'>
           <section aria-label='Lancer une session' className='rounded-3xl border border-[#1b4d3e]/30 bg-[#ffffff] p-5 shadow-ij-card'>
-            <p className='text-sm font-semibold text-[#111113]'>
-              {dueCounts.due > 0 ? `${dueCounts.due} carte${dueCounts.due > 1 ? 's' : ''} due${dueCounts.due > 1 ? 's' : ''} aujourd’hui` : 'Aucune carte due — place aux nouvelles'}
-            </p>
-            <p className='mt-1 text-sm text-[#5f5f64]'>
-              {sessionSize} carte{sessionSize > 1 ? 's' : ''} dans cette session · ~{Math.max(1, Math.ceil(sessionSize * 0.4))} min · {dueCounts.fresh} nouvelles disponibles
-              {maxFlashcardsPerDay != null ? ` · quota gratuit : ${flashRemainingToday} restante${(flashRemainingToday ?? 0) > 1 ? 's' : ''} aujourd’hui sur ${maxFlashcardsPerDay}/jour` : null}
-            </p>
+            {previewLoading ? (
+              <>
+                <p className='text-sm font-semibold text-[#111113]' aria-live='polite'>Préparation de ta session…</p>
+                <div aria-hidden='true' className='mt-2 space-y-2'>
+                  <div className='h-3 animate-pulse rounded bg-[#e6e6e1]' />
+                  <div className='h-3 w-2/3 animate-pulse rounded bg-[#e6e6e1]' />
+                </div>
+              </>
+            ) : previewFailed ? (
+              <p className='text-sm font-semibold text-[#111113]'>Aperçu indisponible pour le moment — réessaie dans un instant.</p>
+            ) : (
+              <>
+                <p className='text-sm font-semibold text-[#111113]'>
+                  {dueCounts.due > 0 ? `${dueCounts.due} carte${dueCounts.due > 1 ? 's' : ''} due${dueCounts.due > 1 ? 's' : ''} aujourd’hui` : 'Aucune carte due — place aux nouvelles'}
+                </p>
+                <p className='mt-1 text-sm text-[#5f5f64]'>
+                  {sessionSize} carte{sessionSize > 1 ? 's' : ''} dans cette session · ~{Math.max(1, Math.ceil(sessionSize * 0.4))} min · {dueCounts.fresh} nouvelles disponibles
+                  {maxFlashcardsPerDay != null ? ` · quota gratuit : ${flashRemainingToday} restante${(flashRemainingToday ?? 0) > 1 ? 's' : ''} aujourd’hui sur ${maxFlashcardsPerDay}/jour` : null}
+                </p>
+              </>
+            )}
             {dueCounts.due > 0 ? (
               <button type='button' onClick={handleStartDue} className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95'>
                 <RotateCcw className='h-5 w-5' aria-hidden /> Réviser ce qui est dû · {dueSessionSize} carte{dueSessionSize > 1 ? 's' : ''}
@@ -457,7 +479,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
               className={dueCounts.due > 0
                 ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 px-6 py-2.5 text-sm font-bold text-[#1b4d3e] disabled:opacity-40'
                 : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95 disabled:opacity-40'}>
-              <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
+              <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : previewLoading ? 'Préparation de ta session…' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
             </button>
             {launchError ? (
               <p role='alert' className='mt-3 text-sm font-medium text-[#c0392b]'>{launchError}</p>

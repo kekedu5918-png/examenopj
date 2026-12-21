@@ -181,7 +181,7 @@ export const NATURE_BY_ID: Record<string, InfractionNatureValue> = {
 
 /**
  * Fiches volontairement sans nature unique, affichées « Nature variable » :
- * - f01-p1-r7 : ITT ≤ 8 j simple = contravention R.625-1, aggravée = délit 222-13.
+ * - f01-p1-r7 : sans ITT = contravention R.624-1, ITT ≤ 8 j = contravention R.625-1, aggravée = délit 222-13.
  * - f01-p1-r9 : administration de substances, peine selon le résultat (renvoi violences).
  * - f01-p1-r39 : enregistrement d'images de violences, « CRIME ou DÉLIT » selon
  *   l'infraction principale (tableau F01).

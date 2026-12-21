@@ -187,8 +187,8 @@ export const flashcardsF01P2AB: Flashcard[] = [
       "**Le fait pour quiconque de s'abstenir volontairement de porter à une personne en péril l'assistance que, sans risque pour lui ou pour les tiers, il pouvait lui prêter soit par son action personnelle, soit en provoquant un secours constitue une infraction.**",
     materiel: [],
     moral: '',
-    legal: "*L'article 223-6 alinéa 2* prévoit l'incrimination et *l'article 223-6 alinéa 1* la peine applicable.",
-    versoFooter: "*L'article 223-6 alinéa 2* prévoit l'incrimination et *l'article 223-6 alinéa 1* la peine applicable.",
+    legal: "*L'article 223-6 alinéa 2* incrimine la non-assistance et la punit *des mêmes peines* que l'alinéa 1 (5 ans d'emprisonnement et 75 000 € d'amende).",
+    versoFooter: "*L'article 223-6 alinéa 2* incrimine la non-assistance et la punit *des mêmes peines* que l'alinéa 1 (5 ans d'emprisonnement et 75 000 € d'amende).",
   },
   {
     id: 'fc-f01-non-assistance-mm',
@@ -221,7 +221,7 @@ export const flashcardsF01P2AB: Flashcard[] = [
 **CONSCIENCE OU CONNAISSANCE DU PÉRIL IMMINENT**
 
 **VOLONTÉ DE NE PAS AGIR**`,
-    versoFooter: "*L'article 223-6 alinéa 2* prévoit l'incrimination et *l'article 223-6 alinéa 1* la peine applicable.",
+    versoFooter: "*L'article 223-6 alinéa 2* incrimine la non-assistance et la punit *des mêmes peines* que l'alinéa 1 (5 ans d'emprisonnement et 75 000 € d'amende).",
   },
   {
     id: 'fc-f01-abus-faiblesse-legal',

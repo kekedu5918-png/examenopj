@@ -12,7 +12,7 @@ articlesCles:
   - "Art. 53 CPP — Définition et quatre cas de flagrance"
   - "Art. 67 CPP — Infraction punie d'emprisonnement requise"
   - "Art. 56 CPP — Perquisitions en flagrance"
-  - "Art. 61 CPP — Interdiction de s'éloigner (4 h)"
+  - "Art. 61 CPP — Interdiction de s'éloigner (jusqu'à la clôture des opérations)"
   - "Art. 73 CPP — Arrestation (citoyen / OPJ)"
 stats:
   - { num: "4", label: "Cas déclencheurs (art. 53)" }
@@ -32,7 +32,7 @@ essentiel:
   etiquettes: ["Quoi", "Conditions", "Pouvoirs", "Délai", "Piège"]
   quoi: "Cadre d'exception aux pouvoirs renforcés : infraction en cours, récente, clameur publique ou indices apparents (art. 53)."
   quand: "Dès la constatation judiciaire, si l'infraction est punie d'emprisonnement ; contraventions exclues (art. 67)."
-  pouvoirs: "Perquisition sans assentiment, arrestation, interdiction de s'éloigner 4 heures, réquisitions urgentes, garde à vue."
+  pouvoirs: "Perquisition sans assentiment, arrestation, interdiction de s'éloigner jusqu'à la clôture des opérations, réquisitions urgentes, garde à vue."
   delai: "8 jours sans discontinuer, plus 8 jours par le procureur si peine d'au moins 5 ans et actes non différables."
   piege: "Qualifier sans remplir l'art. 53 expose les actes à la nullité : motiver cas et indices au procès-verbal."
 blocs:
@@ -108,7 +108,7 @@ La flagrance n'emporte **pas** automatiquement garde à vue, mais ouvre l'accès
 | Saisies et scellés | Art. 56 C.P.P. | Immédiates. |
 | Arrestation | Art. 73 C.P.P. | Par tout citoyen en **lieu public** ; par OPJ **partout**. |
 | Contrôle d'identité judiciaire | Art. 78-2 al. 2 à 6 C.P.P. | Raisons plausibles dans l'un des cinq cas (al. 2 : commis ou tenté une infraction). |
-| Interdiction de s'éloigner | Art. 61 C.P.P. | **4 h** max, personnes **présentes sur les lieux**. |
+| Interdiction de s'éloigner | Art. 61 C.P.P. | Jusqu'à la **clôture des opérations** (aucun plafond horaire — à ne pas confondre avec les 4 h de la vérification d'identité, art. 78-3), personnes **présentes sur les lieux**. |
 | Garde à vue | Art. 63 C.P.P. | Si raisons plausibles et finalités 62-2. |
 | Fouilles de véhicules | Art. 78-2-2 et 78-2-3 C.P.P. | Sur réquisition du PR ou de l'OPJ. |
 | Réquisitions urgentes | Art. 60, 60-1, 60-2 C.P.P. | Sans autorisation **préalable** du PR. |

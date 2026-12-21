@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
+import { FicheEssentiel } from '@/components/fondamentaux/fiche/FicheEssentiel';
 import { PeinesAggravantesList } from '@/components/infractions/PeinesAggravantesList';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { PageSommaire } from '@/components/layout/PageSommaire';
@@ -11,6 +12,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
+import { getInfractionEssentiel } from '@/data/infractions-essentiel';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
 import {
@@ -54,6 +56,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
   if (resolved.isLegacy) permanentRedirect(`/infractions/${resolved.slug}`);
 
   const { item, slug } = resolved;
+  const essentiel = getInfractionEssentiel(item.id);
   const plainTitle = plainInfractionName(item.infraction);
   const description = infractionSeoDescription(item);
   const base = getSiteUrl();
@@ -123,7 +126,13 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         className='mb-5 [&>span]:hidden [&>h1]:text-3xl sm:[&>h1]:text-4xl'
       />
 
-      <GlassCard padding='p-6' className='space-y-6 text-sm text-[#5f5f64]'>
+      {essentiel ? (
+        <div id='fiche-essentiel' className='scroll-mt-24 [&>section]:mt-0'>
+          <FicheEssentiel essentiel={essentiel} />
+        </div>
+      ) : null}
+
+      <GlassCard padding='p-6' className={`${essentiel ? 'mt-5 ' : ''}space-y-6 text-sm text-[#5f5f64]`}>
         <section id='element-legal' className='scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément légal
@@ -177,6 +186,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         </div>
         <PageSommaire
           items={[
+            ...(essentiel ? [{ id: 'fiche-essentiel', label: 'Essentiel' }] : []),
             { id: 'element-legal', label: 'Élément légal' },
             { id: 'element-materiel', label: 'Élément matériel' },
             { id: 'element-moral', label: 'Élément moral' },

@@ -90,22 +90,22 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     domaine: 'DPS',
     hardcoreAliases: ['222-11', 'article 222-11', '222-11 cp', 'art. 222-11 c.p.'],
     explication:
-      "Le seuil qui change tout : ITT pénale supérieure à 8 jours = délit de l'art. 222-11 C.P. À 8 jours ou moins, on retombe sur la contravention (R.625-1) sauf circonstance aggravante (222-13).",
+      "Le seuil qui change tout : ITT pénale supérieure à 8 jours = délit de l'art. 222-11 C.P. À 8 jours ou moins, on retombe sur la contravention (R.625-1 ; sans ITT, R.624-1) sauf circonstance aggravante (222-13).",
   },
   {
     id: 'f01p1-08',
-    question: 'Sans circonstances aggravantes, violences avec ITT ≤ 8 jours ou sans ITT peuvent constituer :',
+    question: 'Violences volontaires sans ITT ou avec ITT ≤ 8 jours : quelle est la bonne échelle, sans circonstance aggravante ?',
     options: [
-      "Une contravention de 4ᵉ classe dans tous les cas, même en présence d'une arme",
-      'Une contravention de 5ᵉ classe (R.625-1) ou un délit (222-13 avec CA)',
-      'Un délit systématiquement',
-      'Une contravention de 5ᵉ classe uniquement, même avec circonstance aggravante',
+      'Contravention de 5e classe dans les deux cas (art. R.625-1)',
+      'Sans ITT : 4e classe (R.624-1) ; ITT ≤ 8 jours : 5e classe (R.625-1)',
+      'Délit dans les deux cas (art. 222-13), même sans circonstance aggravante',
+      'Contravention de 4e classe dans les deux cas (art. R.624-1)',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      "Sans circonstance aggravante, des violences avec ITT ≤ 8 jours ou sans ITT relèvent de la contravention de 5e classe (art. R.625-1 C.P.). C'est la circonstance aggravante qui les fait basculer en délit (art. 222-13 C.P.).",
+      "Hors circonstances aggravantes (art. 222-13 et 222-14 C.P.) : sans ITT, contravention de 4e classe (art. R.624-1 C.P.) ; avec une ITT de 8 jours au plus, contravention de 5e classe (art. R.625-1 C.P.). C'est la circonstance aggravante de l'art. 222-13 qui fait basculer ces violences en délit (3 ans / 45 000 €).",
   },
   {
     id: 'f01p1-09',
@@ -398,7 +398,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     theme: 1,
     domaine: 'DPS',
     explication:
-      "Violences sur un policier (ou autre membre des forces de sécurité intérieure) en fonction, qualité connue, même sans ITT ou avec ITT ≤ 8 jours : délit spécial de l'art. 222-14-5 C.P., et non la simple contravention R.625-1.",
+      "Violences sur un policier (ou autre membre des forces de sécurité intérieure) en fonction, qualité connue, même sans ITT ou avec ITT ≤ 8 jours : délit spécial de l'art. 222-14-5 C.P., et non la simple contravention (R.624-1 sans ITT, R.625-1 si ITT ≤ 8 jours).",
   },
   {
     id: 'f01p1-34',

@@ -11,7 +11,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Les enquêtes — Examen OPJ';
 const description =
-  'Toutes les enquêtes de la formation : parcours Alpha → Bravo → Charly, catalogue filtrable, planches et mémos.';
+  'Les enquêtes types de la formation OPJ, travaillées pas à pas : Alpha, Bravo, Charly et les suivantes, avec procès-verbaux, articulation des infractions et points de vigilance.';
 
 export const metadata: Metadata = {
   title,

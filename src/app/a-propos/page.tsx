@@ -55,8 +55,8 @@ export default function AProposPage() {
         <div className='space-y-4 text-base leading-relaxed text-ij-text'>
           <p>{APP_NAME} est un outil de révision indépendant.</p>
           <p>
-            Il ne remplace pas la formation officielle, les supports SDCP, ni les consignes de tes formateurs. Il
-            n&apos;est pas affilié à la Police nationale ni à aucune administration.
+            Il ne remplace pas la formation officielle, les supports de cours de ta formation, ni les consignes de
+            tes formateurs. Il n&apos;est pas affilié à la Police nationale ni à aucune administration.
           </p>
         </div>
       </section>

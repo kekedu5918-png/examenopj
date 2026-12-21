@@ -9,7 +9,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 
 const cgvTitle = 'Conditions générales de vente';
 const cgvDescription =
-  'Offres ExamenOPJ : abonnement mensuel 4,99 € sans engagement ou Pass annuel 30 € pour 12 mois, garantie satisfait ou remboursé 14 jours.';
+  'Offres ExamenOPJ : abonnement mensuel 4,99 € sans engagement ou Pass annuel 30 € pour 12 mois, garantie satisfait ou remboursé 14 jours. Souscription en ligne bientôt ouverte.';
 
 export const metadata: Metadata = {
   title: cgvTitle,
@@ -22,6 +22,14 @@ export default function CgvPage() {
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.legal} pad='default'>
       <LegalProse title='Conditions générales de vente (CGV)' className='px-0 py-0'>
+        <p className='rounded-xl border border-ij-border bg-ij-surface px-5 py-4 text-sm leading-relaxed'>
+          <strong>Souscription en ligne bientôt ouverte.</strong> À ce jour, aucun paiement ne peut être effectué
+          sur le site et aucun abonnement ne peut être souscrit. Les présentes conditions décrivent les offres,
+          les prix et les règles (renouvellement, résiliation, garantie satisfait ou remboursé de 14 jours) qui
+          s&apos;appliqueront dès l&apos;ouverture des souscriptions. L&apos;identité complète de l&apos;Éditeur
+          et le médiateur de la consommation seront renseignés avant cette ouverture.
+        </p>
+
         <LegalSection title='1. Objet et éditeur'>
           <p>
             Les présentes conditions régissent la vente des offres payantes du service <strong>ExamenOPJ</strong>{' '}

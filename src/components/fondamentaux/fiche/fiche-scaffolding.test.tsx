@@ -60,7 +60,7 @@ const mockData: FicheFrontmatterV3 = {
     quand:
       "Dès la constatation judiciaire, si l'infraction est punie d'emprisonnement ; contraventions exclues (art. 67).",
     pouvoirs:
-      "Perquisition sans assentiment, arrestation, interdiction de s'éloigner 4 heures, réquisitions urgentes, garde à vue.",
+      "Perquisition sans assentiment, arrestation, interdiction de s'éloigner jusqu'à la clôture des opérations, réquisitions urgentes, garde à vue.",
     delai:
       "8 jours sans discontinuer, plus 8 jours par le procureur si peine d'au moins 5 ans et actes non différables.",
     piege: "Qualifier sans remplir l'art. 53 expose les actes à la nullité : motiver cas et indices au procès-verbal.",
@@ -124,7 +124,7 @@ describe('FichePremium (scaffolding 2H.2)', () => {
     // Chiffres et articles en gras, ancre Pièges sur la ligne Piège.
     const gras = [...essentiel.querySelectorAll('strong')].map((s) => s.textContent);
     expect(gras).toContain('art. 53');
-    expect(gras).toContain('4 heures');
+    expect(gras).toContain('art. 67');
     expect(gras).toContain('8 jours');
     expect(essentiel.querySelector('#fiche-pieges')?.textContent).toContain('Piège');
     // Doublons supprimés : ni encart 30 s, ni carte Mémo, ni blocs

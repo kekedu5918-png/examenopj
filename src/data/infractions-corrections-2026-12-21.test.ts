@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { flashcardsData } from '@/data/flashcards-data';
+import { INFRACTIONS_ESSENTIEL } from '@/data/infractions-essentiel';
+import { CHAPTERS } from '@/data/lecons-chapters';
+import { quizQuestionsF01P1 } from '@/data/quiz-questions-f01-p1';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
@@ -67,6 +71,13 @@ describe('corrections de fond — relecture fiches 2026-12-21', () => {
     expect(item?.peines?.peineSimple).toContain("2 ans d'emprisonnement et 30 000 €");
     expect(item?.peines?.aggravantes[0].peine).toContain("3 ans d'emprisonnement et 45 000 €");
     expect(item?.materiel).not.toContain('TRANQUILLITÉ PUBLIQUE');
+  });
+
+  it('L. 236-1 : la note « Piège » du rodéo ne réclame plus les éléments supprimés le 20/08/2026', () => {
+    const item = byName('rodéo motorisé');
+    expect(item?.noteExamen).toContain('une seule manœuvre dangereuse ne suffit pas');
+    expect(item?.noteExamen).toContain('2026-798');
+    expect(item?.noteExamen).not.toContain('compromettant la sécurité des usagers ou troublant la tranquillité publique');
   });
 
   it('432-11 : le trafic d’influence passif est au 2°, pas « al. 1 et 3 »', () => {
@@ -141,5 +152,50 @@ describe('corrections de fond — relecture fiches 2026-12-21', () => {
     const item = byName('captation, la détention ou la diffusion');
     expect(item?.materiel).toContain('ACQUÉRIR');
     expect(item?.materiel).toContain('CONSULTER');
+  });
+
+  it('222-31 : tentative punissable des agressions sexuelles aggravées (flashcards alignées sur les peines)', () => {
+    // Art. 222-31 C.P. : « La tentative des délits prévus par les articles
+    // 222-27 à 222-30-1 est punie des mêmes peines. » (Légifrance, en vigueur
+    // depuis le 06/08/2018) — couvre 222-29, 222-29-2, 222-29-3, 222-30-1.
+    for (const base of ['fc-f01-ag-sex', 'fc-f01-ag-vuln', 'fc-f01-ag-mineur15', 'fc-f01-ag-inceste', 'fc-f01-subst-viol']) {
+      const cards = flashcardsData.filter((c) => c.id.startsWith(base));
+      expect(cards.length, base).toBeGreaterThan(0);
+      for (const card of cards) expect(card.tentative, card.id).toBe('OUI');
+    }
+    for (const id of ['f01-p1-r35', 'f01-p1-r36', 'f01-p1-r37', 'f01-p1-r38']) {
+      expect(catalog.find((i) => i.id === id)?.peines?.tentative, id).toBe(true);
+    }
+  });
+
+  it('222-22/222-27 : le matériel de l’agression sexuelle autre que le viol exclut la pénétration', () => {
+    const item = catalog.find((i) => i.id === 'f01-p1-r11');
+    expect(item?.materiel).toContain("AUTRE QU'UNE PÉNÉTRATION");
+    expect(item?.materiel).toContain('ABSENCE DE CONSENTEMENT');
+    expect(item?.peines?.peineSimple).toContain('5 ans');
+    expect(item?.peines?.tentative).toBe(true);
+    const lecons = JSON.stringify(CHAPTERS);
+    expect(lecons).not.toContain('Agression sexuelle = délit (7 ans)');
+    expect(lecons).toContain('5 ans + 75k€');
+  });
+
+  it('R.624-1 / R.625-1 / 222-13 : échelle des violences ITT ≤ 8 j cohérente partout', () => {
+    const item = catalog.find((i) => i.id === 'f01-p1-r7');
+    expect(item?.legal).toContain('R.624-1');
+    expect(item?.legal).toContain('R.625-1');
+    expect(item?.legal).toContain('222-13');
+    expect(item?.peines?.peineSimple).toContain('4e classe (sans ITT');
+    expect(item?.peines?.peineSimple).toContain('5e classe (ITT ≤ 8 jours');
+    expect(INFRACTIONS_ESSENTIEL['f01-p1-r7'].quoi).toContain('R.624-1');
+    const card = flashcardsData.find((c) => c.id === 'fc-f01-viol-ittfaible-legal');
+    expect(card?.legal).toContain('R.624-1');
+    expect(card?.legal).toContain('R.625-1');
+    const quiz = quizQuestionsF01P1.find((q) => q.id === 'f01p1-08');
+    expect(quiz?.options[quiz.correctIndex]).toContain('R.624-1');
+    expect(quiz?.options[quiz.correctIndex]).toContain('R.625-1');
+    expect(quiz?.explication).toContain('4e classe');
+    const lecons = JSON.stringify(CHAPTERS);
+    expect(lecons).toContain('"Sans ITT (gifle)","R624-1 CP","Contravention 4e classe","750 € max"');
+    expect(lecons).toContain('"ITT ≤ 8 jours","R625-1 CP","Contravention 5e classe","1 500 € max"');
   });
 });

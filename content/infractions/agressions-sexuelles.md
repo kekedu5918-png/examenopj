@@ -14,7 +14,7 @@ Atteintes à l’intégrité sexuelle d’autrui, dont la **typologie** repose s
 | **Acte matériel** | Atteinte sexuelle **sans pénétration** | **Acte de pénétration sexuelle** ou **acte bucco-génital** (art. 222-23) |
 | **Élément moral** | Intention + connaissance de l’absence de consentement | Idem |
 | **Modalité d’absence de consentement** | Violence, menace, contrainte (physique ou morale), surprise | Idem |
-| **Peine** | **5 ans / 75 000 €** (222-22-2) | **15 ans** réclusion (222-23) |
+| **Peine** | **5 ans / 75 000 €** (222-27) | **15 ans** réclusion (222-23) |
 
 > Depuis la **loi du 21 avril 2021**, tout acte de pénétration sexuelle commis sur **mineur ≤ 15 ans** par un majeur est qualifié de **viol** (art. 222-23-1) — sans avoir à démontrer l’absence de consentement, sauf écart d’âge < 5 ans.
 

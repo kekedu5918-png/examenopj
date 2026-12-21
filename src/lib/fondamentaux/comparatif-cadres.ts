@@ -108,7 +108,7 @@ export const COMPARATIF_CADRES: readonly ComparatifCadresRow[] = [
   },
   {
     critere: 'Contrainte et limites',
-    flagrance: 'Arrestation (art. 73) ; interdiction de s’éloigner 4 h (art. 61)',
+    flagrance: 'Arrestation (art. 73) ; interdiction de s’éloigner jusqu’à la clôture des opérations (art. 61)',
     preliminaire: 'Interpellation plus restreinte, hors poursuite en flagrance',
     commissionRogatoire:
       "Actes délégués seulement : pas d'interrogatoire ni de confrontation du mis en examen ; audition de la partie civile ou du témoin assisté seulement à leur demande (art. 152) ; ni expertise ni mandat",

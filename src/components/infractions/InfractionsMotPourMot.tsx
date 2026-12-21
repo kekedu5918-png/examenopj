@@ -309,17 +309,23 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             Par cœur, mot pour mot
           </h2>
           <p className='text-sm font-semibold tabular-nums text-[#111113]' aria-live='polite'>
-            {dueCount > 0
-              ? `${dueCount} fiche${dueCount > 1 ? 's' : ''} à revoir maintenant`
-              : 'Aucune fiche due'}
-            {' · '}
-            {freshCount} nouvelle{freshCount > 1 ? 's' : ''}
-            {' · '}
-            {masteredHere}/{rows.length} maîtrisées
-            {' · '}
-            {fullList
-              ? `toutes · ${orderedRows.length}`
-              : `paquet ${Math.min(packCount, Math.max(1, Math.ceil(orderedRows.length / PACK)))}/${Math.max(1, Math.ceil(orderedRows.length / PACK))}`}
+            {!scheduleReady ? (
+              'Chargement de votre file…'
+            ) : (
+              <>
+                {dueCount > 0
+                  ? `${dueCount} fiche${dueCount > 1 ? 's' : ''} à revoir maintenant`
+                  : 'Aucune fiche due'}
+                {' · '}
+                {freshCount} nouvelle{freshCount > 1 ? 's' : ''}
+                {' · '}
+                {masteredHere}/{rows.length} maîtrisées
+                {' · '}
+                {fullList
+                  ? `toutes · ${orderedRows.length}`
+                  : `paquet ${Math.min(packCount, Math.max(1, Math.ceil(orderedRows.length / PACK)))}/${Math.max(1, Math.ceil(orderedRows.length / PACK))}`}
+              </>
+            )}
           </p>
         </div>
         <div className='mt-2.5 grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2'>

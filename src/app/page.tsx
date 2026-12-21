@@ -16,7 +16,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 
 const homeTitle = 'ExamenOPJ — Révisions OPJ 2027 | Fiches, quiz, méthodologie & procédure pénale';
 const homeDescription =
-  "Méthode structurée pour préparer l'examen OPJ 2027 : fondamentaux, infractions, enquêtes, épreuves et entraînement (quiz, flashcards).";
+  "Prépare l'examen OPJ 2027 : 168 fiches infractions avec l'essentiel en 5 lignes, 46 fondamentaux, la méthodologie des épreuves, des enquêtes types, un quiz et des flashcards.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },

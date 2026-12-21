@@ -28,6 +28,6 @@ export const HOME_PAGE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: `Comment fonctionne l’essai de ${OFFRE_ESSAI_JOURS} jours ?`,
     answer:
-      `La création d’un compte gratuit débloque automatiquement ${OFFRE_ESSAI_JOURS} jours d’accès complet, identique au Premium, sans carte bancaire. À la fin de l’essai, le compte repasse en accès gratuit (fondamentaux, infractions et mode Par cœur en accès libre, 5 quiz et 5 flashcards par jour) sauf si tu passes Premium à 4,99 €/mois ou en Pass annuel à 30 €.`,
+      `La création d’un compte gratuit débloque automatiquement ${OFFRE_ESSAI_JOURS} jours d’accès complet, identique au Premium, sans carte bancaire. À la fin de l’essai, le compte repasse en accès gratuit (fondamentaux, infractions et mode Par cœur en accès libre, 5 quiz et 5 flashcards par jour) sauf si tu passes Premium à 4,99 €/mois ou en Pass annuel à 30 € — la souscription en ligne n’est pas encore ouverte.`,
   },
 ];

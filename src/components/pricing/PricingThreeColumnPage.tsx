@@ -219,6 +219,10 @@ export function PricingThreeColumnPage({
             <span><strong className='text-ij-text'>Satisfait ou remboursé 14 jours</strong>, sans justification, sur le mensuel comme sur le pass.</span>
           </li>
         </ul>
+        <p className='mt-4 text-[13px] text-ij-text-muted'>
+          Le paiement en ligne n’est pas encore ouvert : ces garanties s’appliqueront dès l’ouverture des
+          souscriptions. L’essai de 7 jours et l’accès gratuit sont disponibles dès maintenant, sans carte.
+        </p>
         <p className='mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ij-border pt-4 text-[13px] text-ij-text-muted'>
           <span>Site indépendant, non affilié à l’administration.</span>
           <Link href='/cgv' className='inline-flex min-h-11 items-center font-medium text-ij-accent underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
@@ -357,12 +361,16 @@ export function PricingThreeColumnPage({
 
 const FAQ_ITEMS: { q: string; a: string }[] = [
   {
+    q: 'Puis-je souscrire dès maintenant ?',
+    a: "Pas encore : le paiement en ligne n'est pas ouvert. Tu peux créer un compte gratuit et profiter de l'essai de 7 jours sans carte bancaire. Les tarifs affichés (4,99 €/mois, Pass annuel 30 €) sont ceux qui s'appliqueront à l'ouverture des souscriptions.",
+  },
+  {
     q: "Quelle est la différence entre l'abonnement mensuel et le pass annuel ?",
     a: "Le mensuel à 4,99 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass annuel à 30 € est un paiement unique qui débloque tout le contenu pendant 12 mois à partir de l'achat, ce qui couvre les examens du 8 janvier et de juin 2027. Si tu prévois de réviser plus de 6 mois, le pass est plus économique.",
   },
   {
     q: 'Le contenu est-il à jour des dernières lois ?',
-    a: "Oui. Toutes les fiches sont alignées sur les dernières mises à jour officielles du programme (2025), y compris la loi du 9 juillet 2025 (homicide routier — art. 221-18 C.P.) et les évolutions récentes du Code de procédure pénale.",
+    a: "Oui. Toutes les fiches sont alignées sur les dernières mises à jour officielles du programme, y compris la loi du 9 juillet 2025 (homicide routier — art. 221-18 C.P.) et les évolutions récentes du Code de procédure pénale.",
   },
   {
     q: 'Puis-je tester avant de payer ?',
@@ -370,7 +378,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Comment fonctionne la garantie satisfait ou remboursé ?',
-    a: "Tu as 14 jours après l'achat pour demander un remboursement intégral, sans justification, par simple e-mail. Cette garantie s'applique aussi bien au mensuel qu'au pass annuel.",
+    a: "Dès l'ouverture des souscriptions, tu auras 14 jours après l'achat pour demander un remboursement intégral, sans justification, par simple e-mail. Cette garantie s'appliquera aussi bien au mensuel qu'au pass annuel.",
   },
   {
     q: 'Le site est-il accessible sur mobile ?',
@@ -382,7 +390,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Que se passe-t-il après l'examen ?",
-    a: "Le pass annuel reste accessible 12 mois à partir de l'achat, renouvelable par un nouvel achat. Il couvre ainsi les examens du 8 janvier et de juin 2027 pour un achat dès maintenant. Pour le mensuel, tu peux résilier à tout moment depuis ton espace personnel.",
+    a: "Le pass annuel reste accessible 12 mois à partir de l'achat, renouvelable par un nouvel achat. Il couvre ainsi les examens du 8 janvier et de juin 2027 pour un achat dès l'ouverture des souscriptions. Pour le mensuel, tu peux résilier à tout moment depuis ton espace personnel.",
   },
 ];
 

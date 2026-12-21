@@ -133,7 +133,7 @@ export const flashcardsF01P1: Flashcard[] = [
     'Violences volontaires',
     'Les violences ayant entraîné une ITT ≤ 8 jours ou sans ITT',
     "**Violences sans gravité physique au sens des art. 222-7 à 222-11.**",
-    "Contravention *R.625-1* ou délit *222-13* si circonstances aggravantes — 3 ans / 45 000 €.",
+    "Contravention *R.624-1* (sans ITT, 4e classe) ou *R.625-1* (ITT ≤ 8 j, 5e classe) ; délit *222-13* si circonstances aggravantes — 3 ans / 45 000 €.",
     `**ÉLÉMENT MATÉRIEL :** violences physiques ou psychiques + ITT ≤ 8 jours ou pas d'ITT.
 
 **ÉLÉMENT MORAL :** volonté de violences.
@@ -180,7 +180,9 @@ export const flashcardsF01P1: Flashcard[] = [
     "*Arts. 222-22 et 222-27 C.P.* — délit — 5 ans / 75 000 €.",
     `**ÉLÉMENT MATÉRIEL :** attouchement à connotation sexuelle / violence, contrainte, menace ou surprise / *sans* pénétration (sinon viol).
 
-**ÉLÉMENT MORAL :** absence de consentement + volonté d'accomplir l'acte à caractère sexuel.`
+**ÉLÉMENT MORAL :** absence de consentement + volonté d'accomplir l'acte à caractère sexuel.`,
+    'OUI',
+    'OUI'
   ),
   ...pair(
     'fc-f01-exhibition',

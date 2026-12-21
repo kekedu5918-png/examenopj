@@ -62,7 +62,7 @@ describe('tableau des infractions', () => {
     expect(getInfractionNature({ legal: 'Art. 999-9 C.P.' })).toBe('a-verifier');
     // Fiche mixte : contravention simple / délit aggravé.
     expect(
-      getInfractionNature({ id: 'f01-p1-r7', legal: 'Art. 222-13 C.P. / Art. R.625-1 C.P.' }),
+      getInfractionNature({ id: 'f01-p1-r7', legal: 'Art. R.624-1 C.P. (sans ITT) / Art. R.625-1 C.P. (ITT ≤ 8 j) / Art. 222-13 C.P. (circonstances aggravantes)' }),
     ).toBe('a-verifier');
   });
 

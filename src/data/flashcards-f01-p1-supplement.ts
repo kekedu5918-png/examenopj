@@ -218,7 +218,7 @@ export const flashcardsF01P1Supplement: Flashcard[] = [
     `**ÉLÉMENT MATÉRIEL :** atteinte sexuelle sans pénétration / VCMS / vulnérabilité apparente ou connue.
 
 **ÉLÉMENT MORAL :** conscience de la vulnérabilité + volonté d’acte sexuel.`,
-    'NON',
+    'OUI',
     'OUI',
   ),
   ...pair(
@@ -230,7 +230,7 @@ export const flashcardsF01P1Supplement: Flashcard[] = [
     `**ÉLÉMENT MATÉRIEL :** atteinte sans pénétration / majeur sur mineur de 15 ans.
 
 **ÉLÉMENT MORAL :** connaissance de l’âge.`,
-    'NON',
+    'OUI',
     'OUI',
   ),
   ...pair(
@@ -242,7 +242,7 @@ export const flashcardsF01P1Supplement: Flashcard[] = [
     `**ÉLÉMENT MATÉRIEL :** atteinte sans pénétration / membre de famille / mineur.
 
 **ÉLÉMENT MORAL :** connaissance du lien familial.`,
-    'NON',
+    'OUI',
     'OUI',
   ),
   ...pair(
@@ -254,7 +254,7 @@ export const flashcardsF01P1Supplement: Flashcard[] = [
     `**ÉLÉMENT MATÉRIEL :** administration à l’insu / substance altérant discernement ou contrôle / but : viol ou agression sexuelle.
 
 **ÉLÉMENT MORAL :** connaissance de la substance + volonté d’altérer pour commettre l’infraction sexuelle.`,
-    'NON',
+    'OUI',
     'OUI',
   ),
   ...pair(

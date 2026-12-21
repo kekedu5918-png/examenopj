@@ -387,11 +387,11 @@ lessons:[
  {id:'L602',em:'👊',name:'Violences & Atteintes sexuelles',ref:'Art. 222-7 à 222-33 CP',xp:15,
  intro:'L\'échelle pénale des violences dépend du résultat (ITT) et des aggravantes. Les atteintes sexuelles se distinguent selon la présence ou non d\'une pénétration.',
  secs:[
- {t:'Échelle des violences selon ITT',table:{th:['Résultat','Article','Nature','Peine base'],rows:[['Sans ITT (gifle)','R624-1 CP','Contravention','3 750 €'],['ITT ≤ 8 jours','R625-1 CP','Contravention','1 500 €'],['ITT > 8 jours','222-11 CP','Délit','3 ans / 45k€'],['Mutilation/infirmité','222-9 CP','Crime','10 ans RC'],['Mort sans intention','222-7 CP','Crime','15 ans RC']]}},
- {t:'Atteintes sexuelles — critère clé',items:[' VIOL (222-23 CP) : pénétration sexuelle, acte bucco-génital OU bucco-anal, en l\'absence de consentement — 15 ans RC ',' Agression sexuelle (222-22 CP) : acte sexuel SANS pénétration, en l\'absence de consentement — 7 ans + 100k€ ',' Critère unique : la PÉNÉTRATION fait basculer de délit à crime','Aggravant mineur < 15 ans : viol → 20 ans RC / Agression → 10 ans']},
+ {t:'Échelle des violences selon ITT',table:{th:['Résultat','Article','Nature','Peine base'],rows:[['Sans ITT (gifle)','R624-1 CP','Contravention 4e classe','750 € max'],['ITT ≤ 8 jours','R625-1 CP','Contravention 5e classe','1 500 € max'],['ITT > 8 jours','222-11 CP','Délit','3 ans / 45k€'],['Mutilation/infirmité','222-9 CP','Crime','10 ans RC'],['Mort sans intention','222-7 CP','Crime','15 ans RC']]}},
+ {t:'Atteintes sexuelles — critère clé',items:[' VIOL (222-23 CP) : pénétration sexuelle, acte bucco-génital OU bucco-anal, en l\'absence de consentement — 15 ans RC ',' Agression sexuelle (222-22, réprimée par 222-27 CP) : acte sexuel SANS pénétration, en l\'absence de consentement — 5 ans + 75k€ (7 ans si circonstance aggravante) ',' Critère unique : la PÉNÉTRATION fait basculer de délit à crime','Aggravant mineur < 15 ans : viol → 20 ans RC / Agression → 10 ans']},
  ],
- traps:['ITT = durée d\'incapacité totale de travail. Fixée par le médecin légiste.','Viol = crime (15 ans RC). Agression sexuelle = délit (7 ans). Un seul critère : la pénétration.'],
- keys:['ITT > 8j = 222-11 délit. ITT ≤ 8j = contravention','Viol vs agression : critère = PÉNÉTRATION']},
+ traps:['ITT = durée d\'incapacité totale de travail. Fixée par le médecin légiste.','Viol = crime (15 ans RC). Agression sexuelle = délit (5 ans, art. 222-27 ; 7 ans aggravée). Un seul critère : la pénétration.'],
+ keys:['ITT > 8j = 222-11 délit. Sans ITT = R624-1 (4e cl.) ; ITT ≤ 8j = R625-1 (5e cl.) ; aggravées = 222-13','Viol vs agression : critère = PÉNÉTRATION']},
  {id:'L603',em:'🔴',name:'Viol & agressions sexuelles approfondies',ref:'Art. 222-22 à 222-30 CP',xp:15,
  intro:'Le critère de la pénétration distingue crime et délit ; les qualifications aggravées suivent l\'âge de la victime et les violences.',
  secs:[

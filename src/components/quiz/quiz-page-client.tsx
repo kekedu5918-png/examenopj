@@ -505,6 +505,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
         answerMode={answerMode}
         setAnswerMode={setAnswerMode}
         poolPreviewLength={poolPreviewLength}
+        poolLoading={!quotaSnapshot}
         launching={launching || !quotaSnapshot}
         launchError={launchError}
         onLaunch={handleLaunch}

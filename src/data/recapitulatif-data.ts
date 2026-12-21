@@ -111,7 +111,7 @@ export const recapSections: RecapSection[] = [
       },
       {
         infraction: '**La non-assistance à personne en péril**',
-        legal: 'Art. 223-6 al. 2 C.P. (incrimination) — al. 1 C.P. (peine applicable)',
+        legal: 'Art. 223-6 al. 2 C.P. — prévoit et réprime la non-assistance à personne en péril (mêmes peines que l’al. 1 : 5 ans / 75 000 €)',
         materiel:
           '**IMMINENCE D\'UN PÉRIL** / **NATURE DU PÉRIL** / **UNE ABSENCE D\'ASSISTANCE** / **UNE ABSENCE DE RISQUE POUR SOI-MÊME OU POUR AUTRUI**',
         moral: '**CONSCIENCE OU CONNAISSANCE DU PÉRIL IMMINENT** / **VOLONTÉ DE NE PAS AGIR**',

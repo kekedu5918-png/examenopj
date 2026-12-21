@@ -55,6 +55,6 @@ Les plus fréquentes :
 ## Pièges examen
 
 - Confondre **violences ayant entraîné la mort** (222-7) et **homicide volontaire** (221-1) : critère = **intention de tuer**.
-- Oublier que les **violences sans ITT** restent une **contravention** (R.624-1 / R.625-1) si aucune circonstance aggravante.
+- Oublier que les **violences sans ITT** restent une **contravention de 4e classe** (R.624-1 ; R.625-1, 5e classe, si ITT ≤ 8 jours) si aucune circonstance aggravante.
 - Mal apprécier l’**ITT** : c’est une notion **médicale** indépendante de l’activité professionnelle.
 - Sous-qualifier les **menaces** (étape souvent négligée alors qu’elles sont punissables).

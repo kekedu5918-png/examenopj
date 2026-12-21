@@ -1,5 +1,9 @@
-import { APP_NAME, APP_TAGLINE } from '@/constants/site';
+import { APP_NAME } from '@/constants/site';
 import { getSiteUrl } from '@/utils/site-url';
+
+/** Description structurée du site (ne pas réduire au slogan générique). */
+const SITE_DESCRIPTION =
+  'Préparation à l’examen OPJ pour tous les candidats : 168 fiches infractions avec l’essentiel en 5 lignes, 46 fiches fondamentaux, méthodologie des épreuves, quiz et flashcards.';
 
 /** Données structurées : Organization, site Web + recherche, organisation éducative. */
 export function SiteJsonLd() {
@@ -12,7 +16,7 @@ export function SiteJsonLd() {
         '@id': `${url}/#organization`,
         name: APP_NAME,
         url,
-        description: APP_TAGLINE,
+        description: SITE_DESCRIPTION,
         inLanguage: 'fr-FR',
         areaServed: 'FR',
         educationalCredentialAwarded: 'Préparation examen OPJ — Police nationale',
@@ -26,7 +30,7 @@ export function SiteJsonLd() {
         '@id': `${url}/#website`,
         name: APP_NAME,
         url,
-        description: APP_TAGLINE,
+        description: SITE_DESCRIPTION,
         inLanguage: 'fr-FR',
         publisher: { '@id': `${url}/#organization` },
         potentialAction: {

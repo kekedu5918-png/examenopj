@@ -76,7 +76,7 @@ export const recapSectionF01P1 = {
     },
     {
       infraction: '**Les violences ayant entraîné une ITT ≤ 8 jours ou sans ITT**',
-      legal: 'Art. 222-13 C.P. / Art. R.625-1 C.P.',
+      legal: 'Art. R.624-1 C.P. (sans ITT) / Art. R.625-1 C.P. (ITT ≤ 8 j) / Art. 222-13 C.P. (circonstances aggravantes)',
       materiel:
         '**UN ACTE POSITIF** / **SUR LA PERSONNE D\'AUTRUI** / **UN RÉSULTAT DOMMAGEABLE : ITT ≤ 8 JOURS OU SANS ITT**',
       moral:

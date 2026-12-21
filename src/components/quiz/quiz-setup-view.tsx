@@ -33,6 +33,9 @@ export type QuizSetupViewProps = {
   answerMode: QuizAnswerMode;
   setAnswerMode: (a: QuizAnswerMode) => void;
   poolPreviewLength: number;
+  /** True tant que l'aperçu du pool n'est pas arrivé : ne jamais afficher
+   * un « 0 question » ni un vide définitif pendant le chargement. */
+  poolLoading?: boolean;
   onLaunch: () => void;
   launching?: boolean;
   launchError?: string | null;
@@ -53,7 +56,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
   const {
     maxDailyQuiz, quizUsedToday, quizRemainingToday, streakDays, localBest,
     mode, setMode, theme, setTheme, domain, setDomain, themeOptions,
-    limit, setLimit, answerMode, setAnswerMode, poolPreviewLength, onLaunch,
+    limit, setLimit, answerMode, setAnswerMode, poolPreviewLength, poolLoading = false, onLaunch,
     launching = false, launchError = null,
     quotaBlocked, mistakeQueueCount = 0, onReviewQueue,
   } = props;
@@ -63,7 +66,9 @@ export function QuizSetupView(props: QuizSetupViewProps) {
     mode === 'global' ? 'Tout mélangé'
     : mode === 'domain' ? domain
     : (themeOptions.find((f) => f.numero === theme)?.titre ?? 'Thème du programme');
-  const summary = `${themeLabel} · ${answerMode === 'hardcore' ? 'Réponse libre' : 'QCM'} · ${poolPreviewLength} question${poolPreviewLength > 1 ? 's' : ''} · ~${minutes} min`;
+  const summary = poolLoading
+    ? 'Préparation de ta session…'
+    : `${themeLabel} · ${answerMode === 'hardcore' ? 'Réponse libre' : 'QCM'} · ${poolPreviewLength} question${poolPreviewLength > 1 ? 's' : ''} · ~${minutes} min`;
 
   return (
     <InteriorPageShell fullBleed bleedBgClassName='bg-[#f7f7f5]' maxWidth='4xl' glow={SHELL_GLOW.quiz} pad='tight'>
@@ -88,14 +93,20 @@ export function QuizSetupView(props: QuizSetupViewProps) {
 
           <section aria-label='Lancer une session' className='mt-5 rounded-3xl border border-[#1b4d3e]/30 bg-[#ffffff] p-5 shadow-ij-card'>
             <p className='text-sm font-semibold text-[#111113]'>Prêt quand tu l’es</p>
-            <p className='mt-1 text-sm text-[#5f5f64]'>{summary}</p>
+            <p className='mt-1 text-sm text-[#5f5f64]' aria-live='polite'>{summary}</p>
+            {poolLoading ? (
+              <div aria-hidden='true' className='mt-3 space-y-2'>
+                <div className='h-3 animate-pulse rounded bg-[#e6e6e1]' />
+                <div className='h-3 w-2/3 animate-pulse rounded bg-[#e6e6e1]' />
+              </div>
+            ) : null}
             <button
               type='button'
               onClick={onLaunch}
-              disabled={poolPreviewLength === 0}
+              disabled={poolLoading || poolPreviewLength === 0}
               className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
             >
-              <Play className='h-5 w-5' aria-hidden /> Lancer · ~{minutes} min
+              <Play className='h-5 w-5' aria-hidden /> {poolLoading ? 'Préparation de ta session…' : `Lancer · ~${minutes} min`}
             </button>
             {mistakeQueueCount > 0 && onReviewQueue ? (
               <button
@@ -107,7 +118,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
                 Revoir mes erreurs · {mistakeQueueCount} question{mistakeQueueCount > 1 ? 's' : ''} en file
               </button>
             ) : null}
-            {poolPreviewLength === 0 ? (
+            {!poolLoading && poolPreviewLength === 0 ? (
               <p className='mt-3 text-sm text-[#c0392b]'>Aucune question pour cette sélection : personnalise ci-dessous ou choisis « Tout mélangé ».</p>
             ) : null}
           </section>
