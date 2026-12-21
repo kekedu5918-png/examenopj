@@ -138,7 +138,7 @@ export function PricingThreeColumnPage({
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.pricing} pad='default' innerClassName='py-14 md:py-20'>
       <header className='relative mb-12 text-center'>
         <p className='h-eyebrow'>Tarifs</p>
-        <h1 className='mt-2 text-4xl font-bold tracking-tight text-ij-text sm:text-5xl'>Choisissez votre accès</h1>
+        <h1 className='mt-2 text-4xl font-bold tracking-tight text-ij-text sm:text-5xl'>Choisis ton accès</h1>
         <p className='mx-auto mt-3 max-w-xl leading-relaxed text-ij-text-muted'>
           Gratuit pour démarrer, sans carte bancaire. Premium pour tout débloquer jusqu’au jour J —
           4,99 €/mois sans engagement, ou 30 € le pass annuel.
@@ -156,14 +156,14 @@ export function PricingThreeColumnPage({
 
       {checkoutCancelled && !error ? (
         <p className='mb-8 rounded-xl border border-ij-warning/50 bg-ij-surface px-4 py-3 text-sm text-ij-warning' role='status'>
-          Paiement annulé : aucun montant n’a été débité. Votre offre reste sélectionnée ci-dessous si vous
-          souhaitez réessayer.
+          Paiement annulé : aucun montant n’a été débité. Ton offre reste sélectionnée ci-dessous si tu
+          souhaites réessayer.
         </p>
       ) : null}
 
       {passActiveUntil ? (
         <p className='mb-8 rounded-xl border border-ij-accent/40 bg-ij-accent-soft px-4 py-3 text-sm text-ij-success' role='status'>
-          Votre Pass annuel est actif jusqu’au {formatFrDate(passActiveUntil)} : tout le contenu Premium est
+          Ton Pass annuel est actif jusqu’au {formatFrDate(passActiveUntil)} : tout le contenu Premium est
           débloqué, aucun nouvel achat de Pass n’est nécessaire.
         </p>
       ) : null}
@@ -259,7 +259,7 @@ export function PricingThreeColumnPage({
             <RowOk>Articulation : modèles corrigés Bravo et enquête incidente</RowOk>
             <RowOk>Sujets d’entraînement PV et rapport avec correction</RowOk>
             <RowOk>Rapport de synthèse type examen</RowOk>
-            <RowOk>Mises à jour au fil de la formation</RowOk>
+            <RowOk>Contenu aligné sur le programme officiel en vigueur</RowOk>
           </ul>
           {!purchaseVerdict.allowed ? (
             <Link
@@ -330,13 +330,13 @@ export function PricingThreeColumnPage({
             <RowOk>5 questions de quiz et 5 flashcards par jour</RowOk>
             <RowOk>Parcours cadres d’enquête en 7 leçons (compte gratuit)</RowOk>
             <RowOk>Articulation : exercice libre, corrigé Alpha inclus</RowOk>
-            <RowNo>9 enquêtes Premium d’entraînement (Bravo corrigée + 8 scénarios guidés)</RowNo>
-            <RowNo>Ateliers PV et rapport de synthèse, avec correction</RowNo>
-            <RowNo>Quiz et flashcards illimités</RowNo>
+            <RowNo>Premium — 9 enquêtes d’entraînement (Bravo corrigée + 8 scénarios guidés)</RowNo>
+            <RowNo>Premium — Ateliers PV et rapport de synthèse, avec correction</RowNo>
+            <RowNo>Premium — Quiz et flashcards illimités</RowNo>
             <RowOk>Méthodologie en lecture libre : parcours, plans, découpages, grilles, diagnostic</RowOk>
-            <RowNo>Méthodologies détaillées des épreuves 1, 2 et 3</RowNo>
-            <RowNo>Exercices de méthodologie corrigés et suivi de progression</RowNo>
-            <RowNo>Modèles de PV et modèles d’articulation Bravo / enquête incidente</RowNo>
+            <RowNo>Premium — Méthodologies détaillées des épreuves 1, 2 et 3</RowNo>
+            <RowNo>Premium — Exercices de méthodologie corrigés et suivi de progression</RowNo>
+            <RowNo>Premium — Modèles de PV et modèles d’articulation Bravo / enquête incidente</RowNo>
           </ul>
           <Link
             href='/inscription'
@@ -358,11 +358,11 @@ export function PricingThreeColumnPage({
 const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: "Quelle est la différence entre l'abonnement mensuel et le pass annuel ?",
-    a: "Le mensuel à 4,99 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass annuel à 30 € est un paiement unique qui débloque tout le contenu pendant 12 mois à partir de l'achat, ce qui couvre les examens du 8 janvier et de juin 2027. Si vous prévoyez de réviser plus de 6 mois, le pass est plus économique.",
+    a: "Le mensuel à 4,99 €/mois donne un accès complet sans engagement, résiliable à tout moment. Le pass annuel à 30 € est un paiement unique qui débloque tout le contenu pendant 12 mois à partir de l'achat, ce qui couvre les examens du 8 janvier et de juin 2027. Si tu prévois de réviser plus de 6 mois, le pass est plus économique.",
   },
   {
     q: 'Le contenu est-il à jour des dernières lois ?',
-    a: "Oui. Toutes les fiches sont alignées sur le cahier de mise à jour SDCP juillet-décembre 2025, y compris la loi du 9 juillet 2025 (homicide routier — art. 221-18 C.P.) et les évolutions récentes du Code de procédure pénale. Une étiquette « MAJ 2025 » signale les nouveautés.",
+    a: "Oui. Toutes les fiches sont alignées sur les dernières mises à jour officielles du programme (2025), y compris la loi du 9 juillet 2025 (homicide routier — art. 221-18 C.P.) et les évolutions récentes du Code de procédure pénale.",
   },
   {
     q: 'Puis-je tester avant de payer ?',
@@ -370,7 +370,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Comment fonctionne la garantie satisfait ou remboursé ?',
-    a: "Vous avez 14 jours après l'achat pour demander un remboursement intégral, sans justification, par simple e-mail. Cette garantie s'applique aussi bien au mensuel qu'au pass annuel.",
+    a: "Tu as 14 jours après l'achat pour demander un remboursement intégral, sans justification, par simple e-mail. Cette garantie s'applique aussi bien au mensuel qu'au pass annuel.",
   },
   {
     q: 'Le site est-il accessible sur mobile ?',
@@ -382,7 +382,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Que se passe-t-il après l'examen ?",
-    a: "Le pass annuel reste accessible 12 mois à partir de l'achat, renouvelable par un nouvel achat. Il couvre ainsi les examens du 8 janvier et de juin 2027 pour un achat dès maintenant. Pour le mensuel, vous pouvez résilier à tout moment depuis votre espace personnel.",
+    a: "Le pass annuel reste accessible 12 mois à partir de l'achat, renouvelable par un nouvel achat. Il couvre ainsi les examens du 8 janvier et de juin 2027 pour un achat dès maintenant. Pour le mensuel, tu peux résilier à tout moment depuis ton espace personnel.",
   },
 ];
 

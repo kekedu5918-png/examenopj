@@ -3,7 +3,7 @@
  * (conditions → cours → rubriques → exercices → épreuves 1 · 2 · 3).
  *
  * Les trois planches du présentiel document-centre sont traitées dans l’ordre
- * **Alpha → Bravo → Charlie** ; les autres enquêtes du site restent un complément
+ * **Alpha → Bravo → Charly** ; les autres enquêtes du site restent un complément
  * (hub), pas le fil principal de révision.
  */
 
@@ -22,7 +22,7 @@ export type RevisionLien = { href: string; label: string };
 export const FORMATION_ENQUETES_CHRONO: RevisionLien[] = [
   { href: '/enquetes/alpha', label: '1 — Alpha' },
   { href: '/enquetes/bravo', label: '2 — Bravo' },
-  { href: '/enquetes/charlie', label: '3 — Charlie' },
+  { href: '/enquetes/charlie', label: '3 — Charly' },
 ];
 
 export type RevisionEtape = {
@@ -75,7 +75,7 @@ const ETAPES_META: Record<
   },
   epreuve2: {
     titre: 'Épreuve 2',
-    hint: 'Dossier : même geste que sur les planches Alpha → Bravo → Charlie (ordre formation).',
+    hint: 'Dossier : même geste que sur les planches Alpha → Bravo → Charly (ordre formation).',
   },
   epreuve3: {
     titre: 'Épreuve 3',
@@ -166,7 +166,7 @@ export const REVISION_THEMES: RevisionTheme[] = [
       etape('epreuve2', [
         { href: '/epreuves/epreuve-2', label: 'Méthode Épreuve 2' },
         { href: '/enquetes/bravo', label: '2 — Bravo (personnes)' },
-        { href: '/enquetes/charlie', label: '3 — Charlie (sexuel / CR)' },
+        { href: '/enquetes/charlie', label: '3 — Charly (sexuel / CR)' },
       ]),
       etape('epreuve3', [{ href: '/epreuves/epreuve-3', label: 'Oral — thème personnes' }]),
     ],

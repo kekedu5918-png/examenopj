@@ -301,7 +301,7 @@ export function RevisionThemesJourney() {
         >
           <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-[#5f5f64]'>Séquence du parcours de formation</p>
           <p className='mt-1 text-xs text-[#5f5f64]'>
-            Ordre à respecter : Alpha, puis Bravo, puis Charlie — avant d’explorer les autres fiches du site.
+            Ordre à respecter : Alpha, puis Bravo, puis Charly — avant d’explorer les autres fiches du site.
           </p>
           <div className='mt-4 flex flex-wrap gap-2'>
             {FORMATION_ENQUETES_CHRONO.map((lien) => (

@@ -51,7 +51,7 @@ export function FreemiumQuizDailyLimitWall() {
     <div className='mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[#e6e6e1] bg-white px-6 py-10 text-center'>
       <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>C&apos;est tout pour aujourd&apos;hui !</h2>
       <p className='mt-4 text-sm leading-relaxed text-[#5f5f64]'>
-        Vous avez utilisé vos 5 questions du jour. Revenez demain pour continuer, ou passez à l&apos;accès complet pour
+        Tu as utilisé tes 5 questions du jour. Reviens demain pour continuer, ou passe à l&apos;accès complet pour
         réviser sans limite jusqu&apos;à l&apos;examen, avec le pass annuel.
       </p>
       <p className='mt-3 text-xs text-[#5f5f64]'>Remise à zéro automatique à minuit</p>
@@ -72,7 +72,7 @@ export function FreemiumFlashcardsDailyLimitWall() {
     <div className='mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[#e6e6e1] bg-white px-6 py-10 text-center'>
       <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>C&apos;est tout pour aujourd&apos;hui !</h2>
       <p className='mt-4 text-sm leading-relaxed text-[#5f5f64]'>
-        Vous avez vu vos 5 flashcards du jour. Revenez demain ou passez à l&apos;accès complet.
+        Tu as vu tes 5 flashcards du jour. Reviens demain ou passe à l&apos;accès complet.
       </p>
       <p className='mt-3 text-xs text-[#5f5f64]'>Remise à zéro automatique à minuit</p>
       <Link

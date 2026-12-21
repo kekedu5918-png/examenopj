@@ -11,10 +11,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Face à une ingérence de l’autorité publique dans une liberté fondamentale, quel test le juge européen retient-il en substance pour valider la mesure ?',
     options: [
-      'De la légalité des délits et des peines (DDHC et jurisprudence CEDH / Conseil constitutionnel)',
+      "Elle doit être décidée par l'autorité administrative seule, sans contrôle du juge",
       'Elle doit être prévue par la loi, poursuivre un but légitime et être nécessaire et proportionnée',
       'Elle n’est jamais justiciable devant un juge si le ministre l’a signée',
-      'Que l’ingérence soit adaptée au but poursuivi et n’aille pas au-delà du nécessaire',
+      'Elle doit être prévue par la loi et poursuivre un but légitime, sans contrôle de proportionnalité',
     ],
     correctIndex: 1,
     theme: 8,
@@ -28,8 +28,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Le principe « nul ne peut être soumis qu’à la peine prévue… avant la commission de l’infraction » relève surtout de quel ensemble de garanties ?',
     options: [
       'De la légalité des délits et des peines (DDHC et jurisprudence CEDH / Conseil constitutionnel)',
-      'Elle doit être prévue par la loi, poursuivre un but légitime et être nécessaire et proportionnée',
-      'Que l’ingérence soit adaptée au but poursuivi et n’aille pas au-delà du nécessaire',
+      'Des seules règles du code de la route applicables aux contraventions de police',
+      'De la proportionnalité des ingérences de l’État dans l’exercice des libertés individuelles (DDHC et jurisprudence CEDH)',
       'Des seules contraventions de police',
     ],
     correctIndex: 0,
@@ -43,10 +43,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'À quoi sert principalement la Question prioritaire de constitutionnalité (Q.P.C.) dans la pratique du droit répressif ?',
     options: [
-      'Parce que la responsabilité de l’État du fait du service de la justice peut être engagée, en principe pour faute lourde, et sans faute pour une détention provisoire injustifiée',
+      'Saisir directement le Conseil constitutionnel pour faire annuler une loi déjà promulguée, sans passer par le juge du fond ni par une juridiction suprême',
       'Faire contrôler une disposition légale déjà en vigueur : le juge du fond transmet la question à la Cour de cassation ou au Conseil d’État, qui peut la renvoyer au Conseil constitutionnel',
       'Suspendre automatiquement toute procédure pénale pendant cinq ans',
-      'Visiter, souvent de façon inopinée, les lieux de privation de liberté et rendre compte des conditions de détention (protection contre les traitements inhumains ou dégradants)',
+      'Faire contrôler une loi avant sa promulgation : le juge du fond saisit directement le Conseil constitutionnel, qui statue avant toute application du texte',
     ],
     correctIndex: 1,
     theme: 8,
@@ -60,9 +60,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Lorsqu’un justiciable invoque l’article 5 § 1 de la CEDH (droit à la liberté et à la sûreté), quel garde-fou structure le contrôle de la privation de liberté en France ?',
     options: [
       'Le contrôle judiciaire par une autorité judiciaire, notamment le JLD pour les mesures privatives de liberté',
-      'Parce qu’il faut concilier libertés, ordre public et proportionnalité des mesures de dispersion ou d’interdiction',
+      "La possibilité pour l'administration de prolonger seule la mesure sans aucun juge",
       'La seule possibilité de saisiner est le défenseur des droits',
-      'Le respect du droit au respect de la vie privée ; les ingérences doivent être prévues par la loi et proportionnées',
+      'Le contrôle préfectoral exercé par le préfet du département, notamment pour les mesures privatives de liberté les plus lourdes',
     ],
     correctIndex: 0,
     theme: 8,
@@ -77,8 +77,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Ce sont deux expressions strictement interchangeables',
       'Le contrôle d’identité ne suppose pas la rétention de la personne ; la vérification peut conduire à une rétention encadrée (quatre heures max)',
-      'Lorsqu’il existe des raisons plausibles de soupçonner que la personne a commis ou tenté une infraction, ou peut fournir des renseignements utiles',
-      'Protège notamment le droit à la vie, à la liberté et à la sécurité, le respect de la vie privée et familiale ; les juridictions françaises en tiennent compte',
+      'Le contrôle peut déboucher sur une rétention de vingt-quatre heures au commissariat, la vérification restant une simple demande sans rétention possible',
+      'Le contrôle d’identité peut conduire à une rétention de quatre heures ; la vérification reste une simple demande sans rétention',
     ],
     correctIndex: 1,
     theme: 8,
@@ -91,9 +91,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Quel est le rôle institutionnel majeur du Contrôleur général des lieux de privation de liberté (C.G.L.P.L.) évoqué dans l’esprit des supports officiels sur les libertés ?',
     options: [
-      'Parce que la responsabilité de l’État du fait du service de la justice peut être engagée, en principe pour faute lourde, et sans faute pour une détention provisoire injustifiée',
+      'Diriger les enquêtes de police judiciaire et contrôler directement les gardes à vue en lieu et place du procureur de la République et du juge',
       'Visiter, souvent de façon inopinée, les lieux de privation de liberté et rendre compte des conditions de détention (protection contre les traitements inhumains ou dégradants)',
-      'Faire contrôler une disposition légale déjà en vigueur : le juge du fond transmet la question à la Cour de cassation ou au Conseil d’État, qui peut la renvoyer au Conseil constitutionnel',
+      'Visiter, souvent de façon inopinée, les établissements pénitentiaires pour y contrôler leur gestion administrative et prononcer les sanctions disciplinaires applicables aux personnes détenues',
       'Remplacer le procureur de la République lors des GAV',
     ],
     correctIndex: 1,
@@ -107,10 +107,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Pourquoi le principe de laïcité et la liberté de manifester sont-ils souvent croisés dans une copie sur les libertés publiques ?',
     options: [
-      'Le respect du droit au respect de la vie privée ; les ingérences doivent être prévues par la loi et proportionnées',
+      'Parce que la loi de 1905 interdit par principe toute manifestation sur la voie publique',
       'Parce qu’il faut concilier libertés, ordre public et proportionnalité des mesures de dispersion ou d’interdiction',
       'Parce que seuls les préfets peuvent en décider sans texte',
-      'Le contrôle judiciaire par une autorité judiciaire, notamment le JLD pour les mesures privatives de liberté',
+      'Parce que la laïcité impose d’interdire toute manifestation comportant une expression religieuse sur la voie publique',
     ],
     correctIndex: 1,
     theme: 8,
@@ -123,10 +123,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Que garantit essentiellement l’article 8 CEDH dans les dossiers où l’OPJ met en œuvre des techniques d’écoute ou de géolocalisation ?',
     options: [
-      'Parce qu’il faut concilier libertés, ordre public et proportionnalité des mesures de dispersion ou d’interdiction',
+      "Que les écoutes et la géolocalisation échappent à tout cadre légal dès lors qu'elles sont utiles à l'enquête",
       'Le respect du droit au respect de la vie privée ; les ingérences doivent être prévues par la loi et proportionnées',
       'Qu’aucun juge n’est nécessaire avant les écoutes',
-      'Le contrôle judiciaire par une autorité judiciaire, notamment le JLD pour les mesures privatives de liberté',
+      'Le respect de la liberté de réunion ; les ingérences doivent être prévues par la loi et proportionnées',
     ],
     correctIndex: 1,
     theme: 8,
@@ -141,10 +141,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Un candidat distingue crime, délit et contravention : quelle conséquence procédurale majeure découle de cette tripartition du point de vue de la juridiction de jugement ?',
     options: [
-      'La loi nouvelle la plus favorable au prévenu peut s’appliquer immédiatement aux faits antérieurs (sous réserves d’ordre public)',
+      'Toutes les infractions, quelle que soit leur gravité, relèvent du seul tribunal correctionnel statuant à juge unique',
       'En principe, crimes → cour d’assises (ou C.C.D. selon le cas), délits → tribunal correctionnel, contraventions → tribunal de police',
       'Seules les contraventions passent devant la cour d’assises',
-      'La tentative de crime est toujours punissable (même peine que l’infraction consommée, sous réserve de dispositions spéciales)',
+      'En principe, crimes → tribunal correctionnel, délits → cour d’assises, contraventions → tribunal de police',
     ],
     correctIndex: 1,
     theme: 9,
@@ -157,10 +157,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Comment le Code pénal sanctionne-t-il en principe la tentative d’un crime, sans circonstances particulières le modifiant ?',
     options: [
-      'La loi nouvelle la plus favorable au prévenu peut s’appliquer immédiatement aux faits antérieurs (sous réserves d’ordre public)',
+      "Elle n'est jamais punissable : seul l'acte consommé peut donner lieu à une condamnation pénale",
       'La tentative de crime est toujours punissable (même peine que l’infraction consommée, sous réserve de dispositions spéciales)',
       'Elle n’est punie que si le juge en convient discrétionnairement',
-      'En principe, crimes → cour d’assises (ou C.C.D. selon le cas), délits → tribunal correctionnel, contraventions → tribunal de police',
+      'La tentative de crime n’est punissable que si un texte spécial le prévoit expressément, crime par crime, dans le code pénal en vigueur',
     ],
     correctIndex: 1,
     theme: 9,
@@ -172,9 +172,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f09-q-012',
     question: 'Pour un délit, dans quelle hypothèse la tentative devient-elle en principe punissable ?',
     options: [
-      'Une tentative punissable si les autres conditions sont réunies',
+      'Dans tous les délits, systématiquement, sans condition de texte particulier',
       'Uniquement si le texte incriminant la tentative l’exprès prévoit',
-      'Un acte matériel unique réalisant plusieurs infractions',
+      'Dans tous les cas où le délit est puni d’au moins cinq ans d’emprisonnement',
       'Seulement si la victime est un magistrat',
     ],
     correctIndex: 1,
@@ -188,10 +188,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Deux personnes se concertent : l’une commet le vol, l’autre garde le véhicule moteur sans entrer dans l’appartement. Comment qualifier le rôle du conducteur en droit pénal général ?',
     options: [
-      'Oui, selon les conditions de l’article 121-2 C.P., cumul possible avec la sanction de la personne physique',
+      "Il est auteur principal, car il participe matériellement à l'exécution du vol",
       'Il peut être complice par aide ou assistance si les conditions de l’article 121-7 C.P. sont réunies',
       'Il n’y a jamais de complicité sans présence physique sur les lieux',
-      'L’irresponsabilité pénale peut être retenue et conduire à une mesure de sûreté ou un suivi adapté selon les cas',
+      'Il peut être complice par provocation à l’infraction si les conditions posées par l’article 121-7 C.P. sont réunies',
     ],
     correctIndex: 1,
     theme: 9,
@@ -205,8 +205,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Toute loi nouvelle plus douce s’applique rétroactivement aux faits déjà commis au profit du condamné',
       'La loi nouvelle la plus favorable au prévenu peut s’appliquer immédiatement aux faits antérieurs (sous réserves d’ordre public)',
-      'La tentative de crime est toujours punissable (même peine que l’infraction consommée, sous réserve de dispositions spéciales)',
-      'En principe, crimes → cour d’assises (ou C.C.D. selon le cas), délits → tribunal correctionnel, contraventions → tribunal de police',
+      "Seule la loi nouvelle plus sévère peut s'appliquer aux faits commis avant son entrée en vigueur",
+      'La loi nouvelle la plus favorable au prévenu s’applique seulement aux faits commis après son entrée en vigueur et jamais aux faits antérieurs',
     ],
     correctIndex: 1,
     theme: 9,
@@ -221,8 +221,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Non, le droit pénal français ignore les personnes morales',
       'Oui, selon les conditions de l’article 121-2 C.P., cumul possible avec la sanction de la personne physique',
-      'L’irresponsabilité pénale peut être retenue et conduire à une mesure de sûreté ou un suivi adapté selon les cas',
-      'Il peut être complice par aide ou assistance si les conditions de l’article 121-7 C.P. sont réunies',
+      'Oui, mais uniquement si le dirigeant a été définitivement condamné au préalable',
+      'Oui, selon les conditions prévues par l’article 121-2 C.P., mais seulement si la personne physique mise en cause est exonérée',
     ],
     correctIndex: 1,
     theme: 9,
@@ -235,9 +235,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'En cas de trouble psychique ayant aboli le discernement au moment des faits, quelle logique retient classiquement le code pénal ?',
     options: [
-      'Non, la circulaire n’a pas valeur normative pénale ; l’incrimination vient de la loi (ou texte assimilé habilité)',
+      "La peine est automatiquement doublée en raison du danger que présente l'auteur",
       'L’irresponsabilité pénale peut être retenue et conduire à une mesure de sûreté ou un suivi adapté selon les cas',
-      'Un début d’exécution de l’infraction lorsque la loi la sanctionne (exceptions pour infractions purement formelles)',
+      'La responsabilité pénale de l’auteur reste entière, le trouble mental ne pouvant qu’atténuer la peine finalement prononcée',
       'Seul le prévenu peut invoquer la légitime défense',
     ],
     correctIndex: 1,
@@ -250,9 +250,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f09-q-017',
     question: 'Pourquoi distingue-t-on concours réel et concours idéal dans une copie sur la sanction ?',
     options: [
-      'En principe, crimes → cour d’assises (ou C.C.D. selon le cas), délits → tribunal correctionnel, contraventions → tribunal de police',
+      "Parce que le concours idéal suppose plusieurs faits distincts, quand le concours réel ne vise qu'un seul et même fait matériel",
       'Parce que le concours idéal vise une pluralité de qualifications d’un même fait matériel, le concours réel une pluralité d’infraction distinctes',
-      'La loi nouvelle la plus favorable au prévenu peut s’appliquer immédiatement aux faits antérieurs (sous réserves d’ordre public)',
+      'Parce que le concours idéal impose le cumul intégral des peines, quand le concours réel impose l’absorption par la peine la plus sévère',
       'Le concours réel suppose toujours une seule peine de prison à vie',
     ],
     correctIndex: 1,
@@ -268,10 +268,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Avant de parler de « récidive légale », quel élément temporel et juridique impose-t-on en général par rapport à une condamnation antérieure ?',
     options: [
-      'Une confusion méthodologique lourde : l’une atténue la peine si elle est retenue, l’autre peut exclure l’imputabilité',
+      'Une plainte de la victime ou un procès-verbal antérieur, même sans condamnation définitive déjà prononcée',
       'Une condamnation définitive antérieure respectant le délai légal entre les deux infractions, selon les cas (crime / délit)',
       'Une plainte de la victime suffit',
-      'Absorption au profit de l’infraction la plus sévère (concours idéal), sous contrôle de la légalité des peines',
+      'Une condamnation antérieure même non définitive, dès lors que la nouvelle infraction survient dans le délai légal',
     ],
     correctIndex: 1,
     theme: 10,
@@ -284,9 +284,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Le juge estime qu’un même geste matériel réalise plusieurs incriminations : quelle technique utilise-t-il le plus souvent pour fixer la peine ?',
     options: [
-      'Adapter la peine à l’auteur et aux circonstances des faits dans les limites légales (art. 132-24 C. pén.)',
+      'Il additionne l’ensemble des peines encourues pour chacune des qualifications retenues, sans plafond ni maximum légal applicable',
       'Absorption au profit de l’infraction la plus sévère (concours idéal), sous contrôle de la légalité des peines',
-      'Une confusion méthodologique lourde : l’une atténue la peine si elle est retenue, l’autre peut exclure l’imputabilité',
+      'Il retient toutes les qualifications et prononce une peine distincte pour chacune d’elles',
       'Il demande l’avis du procureur général uniquement pour les contraventions',
     ],
     correctIndex: 1,
@@ -300,10 +300,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'En quoi la « réitération » diffère-t-elle typiquement de la « récidive légale » au tableau de la personnalisation de la peine ?',
     options: [
-      'Une mesure visant la dangerosité ou la réinsertion sans être une peine au sens strict (ex. suivi socio-judiciaire, rétention de sûreté selon textes)',
+      'La réitération suppose une première infraction non encore jugée, quand la récidive exige deux condamnations définitives',
       'La réitération suppose une condamnation définitive antérieure, mais hors des conditions de délai et de nature exigées pour la récidive légale',
       'La réitération impose automatiquement la perpétuité',
-      'Réalise plusieurs infractions mais n’en constitue juridiquement qu’une seule pour l’application des peines (cumul juridique avec maximum légal le plus élevé)',
+      'La réitération suppose une nouvelle infraction de même nature, commise dans le délai légal précisément prévu pour caractériser la récidive légale',
     ],
     correctIndex: 1,
     theme: 10,
@@ -318,8 +318,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Remplacer systématiquement l’emprisonnement',
       'Prévenir un risque de réitération ou protéger une victime ou la société, après condamnation',
-      'Il applique la peine la plus forte sauf textes spéciaux de cumul (art. 132-3 et s. C.P.)',
-      'Adapter la peine à l’auteur et aux circonstances des faits dans les limites légales (art. 132-24 C. pén.)',
+      "Remplacer la peine principale chaque fois que le juge l'estime plus adaptée au profil",
+      'Indemniser la victime en réparant intégralement le préjudice matériel causé par l’infraction',
     ],
     correctIndex: 1,
     theme: 10,
@@ -334,9 +334,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Un OPJ veut contrôler un piéton uniquairement parce qu’il est « visiblement étranger » sans autre motif : que risque juridiquement cette pratique au vu de la jurisprudence et des supports officiels ?',
     options: [
-      'Doit décliner son identité et dire la vérité, sans avocat systématique ; ses droits diffèrent de ceux du gardé à vue',
+      "Elle est licite dès lors qu'elle intervient dans une zone frontalière ou de contrôle renforcé",
       'Elle est illicite : le contrôle sur la « seule apparence » ou le profilage ethnique viole les garanties fondamentales',
-      'Recueillir sa déclaration dans le respect du droit au silence et de l’assistance d’un avocat selon le cadre légal',
+      'Elle est licite si l’OPJ mentionne ce seul motif d’apparence dans le procès-verbal de contrôle',
       'Elle est automatiquement couverte par la zone frontalière',
     ],
     correctIndex: 1,
@@ -350,9 +350,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'En enquête préliminaire au domicile, l’occupant refuse l’accès aux forces de l’ordre : en l’absence de consentement exprès, qui peut en principe autoriser une perquisition chez lui ?',
     options: [
-      'Être écrite, motivée et circonscrite aux nécessités de l’enquête, avec mention de l’autorité de saisine',
+      "Le procureur de la République seul, par simple autorisation verbale donnée à l'OPJ",
       'Le juge des libertés et de la détention, par décision écrite et motivée dans les cas prévus par la loi',
-      'Assurer que la personne comprend la nature de la mesure et les droits applicables (loyauté et lisibilité)',
+      'Le juge d’instruction saisi du dossier, par ordonnance écrite et motivée rendue dans les cas prévus par la loi',
       'Aucune autorisation n’est jamais nécessaire en préliminaire',
     ],
     correctIndex: 1,
@@ -368,8 +368,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Parce qu’ils portent exactement les mêmes durées toujours',
       'Parce que la durée maximale de la procédure de flagrance (huit jours, prolongation encadrée) ne se confond pas avec le plafond de privation de liberté en GAV de droit commun',
-      'Il s’agit d’un crime, d’un délit puni d’au moins 3 ans d’emprisonnement ou de la recherche de biens passibles de confiscation (art. 131-21 C. pén.), sous décision écrite et motivée (art. 76 al. 4 C.P.P.)',
-      'Uniquement si l’infraction est un crime ou un délit puni d’au moins 5 ans d’emprisonnement et si les investigations ne peuvent être différées',
+      "Parce que la garde à vue et la flagrance obéissent à des durées différentes : la première est un cadre d'enquête de huit jours, la seconde une privation de liberté de vingt-quatre heures",
+      'Parce que la flagrance supprime les droits de la défense en garde à vue, qui ne s’appliquent qu’en enquête préliminaire seulement',
     ],
     correctIndex: 1,
     theme: 11,
@@ -382,9 +382,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Lors d’une perquisition au cabinet d’un avocat, quel formalisme majeur le support officiel et le C.P.P. rappellent-ils systématiquement ?',
     options: [
-      'Oui, notamment en cas de crime (périmètre à vérifier au texte applicable au moment des faits)',
+      "Aucune protection particulière : le cabinet d'avocat est traité comme tout autre local professionnel",
       'Présence du bâtonnier ou de son délégué et respect du secret professionnel (art. 56-1 C.P.P.)',
-      'Lorsque l’acte dépasse ses pouvoirs propres et que le texte exige l’accord préalable du parquet',
+      'Présence du procureur de la République et respect du secret de l’instruction (art. 56-1 C.P.P.)',
       'Interdiction absolue de tout acte d’enquête',
     ],
     correctIndex: 1,
@@ -398,9 +398,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Une personne est entendue en audition libre : quel droit matériel la distingue d’un gardé à vue dans la rédaction du procès-verbal ?',
     options: [
-      'Vers l’enquête préliminaire ou une autre forme prévue par le dossier et le parquet',
+      "Elle est tenue de rester dans les locaux jusqu'à la fin de toutes les vérifications utiles",
       'Elle peut quitter les lieux à tout moment puisqu’elle n’est pas privée de liberté',
-      'Respecter la spécialité de la mesure et documenter le lien avec les faits visés',
+      'Elle doit obligatoirement être assistée d’un avocat pendant toute la durée de l’audition',
       'La durée est plafonnée à trente minutes sans exception',
     ],
     correctIndex: 1,
@@ -430,9 +430,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Pendant l’exécution d’un acte sur le fondement d’une commission rogatoire, que doit exhiber l’OPJ selon les exigences réitérées dans les supports officiels ?',
     options: [
-      'À l’heure d’appréhension ou d’immobilisation de la personne',
+      "La seule carte professionnelle de l'officier, sans autre pièce à présenter",
       'L’original de la commission rogatoire lors des actes concernés',
-      'De la placer en garde à vue dès qu’elle est trouvée (art. 122 al. 2 C.P.P.)',
+      'Une copie de la commission rogatoire lors des actes concernés',
       'Un mandat d’arrêt systématique',
     ],
     correctIndex: 1,
@@ -445,9 +445,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f11-q-037',
     question: 'En flagrance, une perquisition au domicile d’un tiers peut-elle intervenir la nuit ?',
     options: [
-      'Présence du bâtonnier ou de son délégué et respect du secret professionnel (art. 56-1 C.P.P.)',
+      'Non, jamais : les perquisitions de nuit sont interdites même en flagrance de crime',
       'Oui, notamment en cas de crime (périmètre à vérifier au texte applicable au moment des faits)',
-      'Lorsque l’acte dépasse ses pouvoirs propres et que le texte exige l’accord préalable du parquet',
+      'Oui, uniquement sur autorisation écrite du procureur de la République, même sans risque particulier',
       'Seulement entre midi et quatorze heures',
     ],
     correctIndex: 1,
@@ -461,10 +461,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Dans quel cadre l’officier de police judiciaire doit-il en principe solliciter une autorisation écrite du procureur avant certaines réquisitions en préliminaire ?',
     options: [
-      'Faciliter l’enquête (auditions, confrontations, etc.) dans le respect des droits de la personne',
+      "Jamais : l'OPJ dispose de pouvoirs propres illimités en enquête préliminaire",
       'Lorsque l’acte dépasse ses pouvoirs propres et que le texte exige l’accord préalable du parquet',
       'Uniquement pour les contraventions de stationnement',
-      'Présence du bâtonnier ou de son délégué et respect du secret professionnel (art. 56-1 C.P.P.)',
+      'Uniquement lorsque l’OPJ agit en dehors de son ressort territorial habituel d’exercice et de compétence',
     ],
     correctIndex: 1,
     theme: 11,
@@ -479,8 +479,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Traiter le mineur comme un majeur sans aucune formalité',
       'Respecter les règles spécifiques du CJPM (représentants légaux, avocat, magistrat, durées…)',
-      'Présence du bâtonnier ou de son délégué et respect du secret professionnel (art. 56-1 C.P.P.)',
-      'Oui, notamment en cas de crime (périmètre à vérifier au texte applicable au moment des faits)',
+      "Informer uniquement le mineur, sans aviser ses représentants légaux ni prévoir d'avocat",
+      'Respecter les règles spécifiques du CJPM (avocat facultatif, parents informés après l’audition…)',
     ],
     correctIndex: 1,
     theme: 11,
@@ -494,8 +494,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Uniquement le opinions de l’OPJ sur la culpabilité',
       'Les mentions légales des droits notifiés, l’identité des personnes et le compte rendu fidèle des déclarations',
-      'Parce que le cadre juridique, les autorités compétentes et les garanties diffèrent selon l’infraction invoquée',
-      'Recueillir sa déclaration dans le respect du droit au silence et de l’assistance d’un avocat selon le cadre légal',
+      "La seule signature de l'OPJ, sans mention des droits ni des déclarations recueillies",
+      'Les mentions légales des droits notifiés, l’identité complète des personnes et les conclusions personnelles de l’OPJ sur les faits',
     ],
     correctIndex: 1,
     theme: 11,
@@ -552,9 +552,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Le contrôle judiciaire peut-il imposer à une personne physique toute obligation imaginable que le juge estimerait utile ?',
     options: [
-      'Le représentant légal et, selon les cas, l’autorité judiciaire ou administrative compétente',
+      "Oui, sans limite : le juge peut créer toute obligation qu'il estime utile",
       'Non, la liste des obligations est limitative aux textes (art. 138 C.P.P. et prolongements)',
-      'La placer en garde à vue, le procureur de la République étant avisé dès le début de la mesure',
+      'Non, les obligations ne peuvent être imposées qu’aux seules personnes morales (art. 138 C.P.P.)',
       'Uniquement pour les personnes morales',
     ],
     correctIndex: 1,
@@ -567,9 +567,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'L’assignation à résidence avec surveillance électronique (A.R.S.E.) peut-elle être ordonnée pour n’importe quel délit mineur sans condition de peine encourue ?',
     options: [
-      'L’avis de fin d’information ouvre un délai pour les soulever devant la chambre de l’instruction ; passé ce délai, elles sont purgées',
+      "Oui, systématiquement, pour tout délit puni d'emprisonnement, sans condition de peine encourue particulière",
       'Non, elle suppose notamment une infraction punie d’au moins deux ans d’emprisonnement (cadre légal à vérifier au moment de l’examen)',
-      'Le juge des libertés et de la détention, en exécution de l’ordonnance de placement en détention provisoire (art. 145)',
+      'Non, elle suppose notamment une infraction punie d’au moins trois ans d’emprisonnement effectif (cadre légal à vérifier au moment de l’examen)',
       'Non, elle est réservée aux témoins',
     ],
     correctIndex: 1,
@@ -585,8 +585,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Le juge d’instruction seul, sans autre magistrat',
       'Le juge des libertés et de la détention, saisi sur réquisitions ou observations',
-      'Le juge d’instruction par ordonnance de renvoi devant la juridiction compétente',
-      'De mettre face à face des personnes dont les dépositions doivent être comparées',
+      'Le procureur de la République, sur simple réquisitoire écrit',
+      'La chambre de l’instruction de la cour d’appel, saisie sur réquisitions ou observations',
     ],
     correctIndex: 1,
     theme: 12,
@@ -598,9 +598,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f12-q-056',
     question: 'La détention provisoire est-elle possible pour tout simple délit de signalisation routière ?',
     options: [
-      'L’avis de fin d’information ouvre un délai pour les soulever devant la chambre de l’instruction ; passé ce délai, elles sont purgées',
+      "Oui, pour tout délit, dès lors que le procureur l'estime utile aux besoins de l'enquête en cours et le demande",
       'Non, elle suppose notamment un crime ou un délit puni d’au moins trois ans d’emprisonnement et l’une des finalités légales (art. 144 C.P.P.)',
-      'Le juge des libertés et de la détention, en exécution de l’ordonnance de placement en détention provisoire (art. 145)',
+      'Non, elle suppose notamment un crime ou un délit puni d’au moins deux ans d’emprisonnement et l’une des finalités légales (art. 144 C.P.P.)',
       'Uniquement pour les contraventions',
     ],
     correctIndex: 1,
@@ -615,8 +615,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'À classer le dossier sans jamais informer les parties',
       'L’avis de fin d’information ouvre un délai pour les soulever devant la chambre de l’instruction ; passé ce délai, elles sont purgées',
-      'Non, elle suppose notamment une infraction punie d’au moins deux ans d’emprisonnement (cadre légal à vérifier au moment de l’examen)',
-      'Non, elle suppose notamment un crime ou un délit puni d’au moins trois ans d’emprisonnement et l’une des finalités légales (art. 144 C.P.P.)',
+      "Elles doivent être transmises au tribunal administratif, seul compétent pour statuer sur les nullités de l'information",
+      'L’avis de fin d’information ouvre un délai précis pour les soulever devant le tribunal correctionnel ; passé ce délai, elles sont définitivement purgées',
     ],
     correctIndex: 1,
     theme: 12,
@@ -629,10 +629,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Le juge d’instruction a-t-il le pouvoir de placer lui-même et seul un mis en examen en détention provisoire sans intervention du JLD ?',
     options: [
-      'Le juge d’instruction par ordonnance de renvoi devant la juridiction compétente',
+      'Oui, dans tous les dossiers, dès lors que les charges lui paraissent suffisantes',
       'Non, la détention provisoire est ordonnée par le JLD saisi dans les formes légales',
       'Oui, mais uniquement pour les crimes fiscaux',
-      'De mettre face à face des personnes dont les dépositions doivent être comparées',
+      'Non, la détention provisoire est ordonnée par le procureur de la République saisi dans les formes légales',
     ],
     correctIndex: 1,
     theme: 12,
@@ -645,9 +645,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Après une enquête de police, à qui le ministère public adresse-t-il son réquisitoire pour ouvrir une information ?',
     options: [
-      'Le juge des libertés et de la détention, en exécution de l’ordonnance de placement en détention provisoire (art. 145)',
+      "Au procureur général, qui ouvre lui-même l'information et désigne le magistrat instructeur chargé du dossier",
       'Au juge d’instruction, par réquisitoire introductif ; c’est lui qui décide ensuite d’une éventuelle mise en examen',
-      'Non, elle suppose notamment une infraction punie d’au moins deux ans d’emprisonnement (cadre légal à vérifier au moment de l’examen)',
+      'Au président du tribunal judiciaire, par réquisitoire introductif ; c’est lui qui décide ensuite d’une éventuelle mise en examen',
       'La cour d’appel en premier ressort',
     ],
     correctIndex: 1,
@@ -662,10 +662,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f13-q-070',
     question: 'Pourquoi dit-on que le pourvoi en cassation n’est pas un « troisième examen du fond » des faits ?',
     options: [
-      'Oui, en principe la cour d’assises est compétente pour les crimes devant un jury (sauf dévolution légale)',
+      "Parce qu'il permet un troisième examen complet des faits par des juges du fond",
       'Parce qu’il contrôle la légalité, pas l’appréciation souveraine des juges du fond sur la conviction des faits',
       'Parce qu’il est réservé aux avocats parisiens',
-      'Rendre compte clairement au parquet / au magistrat instructeur avec les éléments factuels décisifs',
+      'Parce qu’il ne réexamine les faits que lorsque la peine prononcée dépasse un certain seuil légal',
     ],
     correctIndex: 1,
     theme: 13,
@@ -693,10 +693,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'À quel magistrat ou juridiction associe-t-on en principe l’exécution des peines privatives de liberté après jugement définitif ?',
     options: [
-      'De 15 à 20 ans d’emprisonnement, par cinq magistrats professionnels sans jurés',
+      'Le procureur général près la Cour de cassation, en dernier ressort',
       'Le juge de l’application des peines (J.A.P.) et les services pénitentiaires',
       'Le procureur général de cassation seul',
-      'L’appel dans le délai légal à compter du prononcé (sauf cas spéciaux)',
+      'Le juge d’instruction qui a mené l’information et ordonné le renvoi en jugement',
     ],
     correctIndex: 1,
     theme: 13,
@@ -711,8 +711,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Non, le tribunal de police juge toujours les crimes',
       'Oui, en principe la cour d’assises est compétente pour les crimes devant un jury (sauf dévolution légale)',
-      'Parce qu’il contrôle la légalité, pas l’appréciation souveraine des juges du fond sur la conviction des faits',
-      'Rendre compte clairement au parquet / au magistrat instructeur avec les éléments factuels décisifs',
+      'Non, le tribunal correctionnel juge tous les crimes depuis la réforme de la procédure',
+      'Non, la cour d’assises ne juge que les crimes punis de plus de vingt ans de réclusion criminelle, les autres en correctionnelle',
     ],
     correctIndex: 1,
     theme: 13,
@@ -725,9 +725,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Que signifie qu’une décision pénale « a passé en force de chose jugée » pour l’action publique sur les mêmes faits ?',
     options: [
-      'Parce qu’elle permet, dans un cadre légal restreint, une sanction sans audience contradictoire préalable dans les hypothèses prévues',
+      'Que le ministère public peut toujours rouvrir les poursuites pour les mêmes faits, sans aucune limite de délai',
       'Que l’autorité de la chose jugée au pénal fait obstacle à une nouvelle poursuite pour les mêmes faits et la même qualification',
-      'Certaines mesures d’enquête ou de coopération dans les limites prévues par le code (à ne pas confondre avec l’instruction préparatoire)',
+      'Que la décision devient exécutoire, mais peut être remise en cause à tout moment par le parquet pour les mêmes faits, même après l’expiration des voies de recours',
       'Que le prévenu est automatiquement innocenté une seconde fois',
     ],
     correctIndex: 1,
@@ -743,9 +743,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Un riverain découvre un cambriolage et souhaite obtenir réparation de son préjudice devant le tribunal répressif : quel couple d’actions doit-il distinguer dans sa stratégie ?',
     options: [
-      'La constatation des infractions, la recherche des preuves et des auteurs, et la transmission à la justice',
+      "L'action publique seulement : la réparation du préjudice relève d'une médiation obligatoire",
       'L’action publique (répression) poussée par le parquet et éventuellement l’action civile (indemnisation)',
-      'Offrir une vision structurée des faits, des investigations et des pièces pour le parquet / la juridiction',
+      'L’action civile (indemnisation) et l’action disciplinaire contre l’auteur devant son employeur, hors action publique',
       'Uniquement un recours devant le tribunal des prud’hommes',
     ],
     correctIndex: 1,
@@ -759,9 +759,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Qui dispose en principe du pouvoir d’apprécier l’opportunité des poursuites au stade de l’enquête et de la poursuite ?',
     options: [
-      'L’action publique et peut renoncer à l’action publique dans les cas prévus par la loi',
+      "La victime, qui décide seule des poursuites à engager contre l'auteur",
       'Le ministère public (procureur de la République et hiérarchie) dans le cadre légal',
-      'Elle met en mouvement l’action publique dans les cas où la loi l’exige pour poursuivre',
+      'Le juge d’instruction saisi des faits, qui décide seul de l’opportunité des poursuites',
       'Le Conseil constitutionnel',
     ],
     correctIndex: 1,
@@ -791,10 +791,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Quelle autorité « surveille » l’activité des officiers de police judiciaire au sens large du contrôle prévu par le code et les supports officiels ?',
     options: [
-      'Devient partie au pénal et peut demander réparation du préjudice devant la juridiction répressive',
+      "Le maire de la commune où l'officier exerce habituellement ses fonctions",
       'Le procureur général, sans exclure les contrôles disciplinaires (chambre de l’instruction, etc.)',
       'L’inspection générale des finances uniquement',
-      'Non, ces voies sont régies par des articles précis du C.P.P. (alternatives aux poursuites)',
+      'Le procureur de la République, sans aucun contrôle hiérarchique ni disciplinaire prévu par le code',
     ],
     correctIndex: 1,
     theme: 14,
@@ -807,10 +807,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Pourquoi l’officier de police judiciaire doit-il justifier d’une habilitation pour accomplir certains actes coercitifs ?',
     options: [
-      'Dès la mise en mouvement ou le refus de poursuite : le ministère public orchestre l’action publique au nom de la société',
+      "Parce que l'habilitation remplace le Code de procédure pénale pour tous les actes accomplis par l'officier",
       'Parce que l’habilitation du procureur général conditionne l’exercice des attributions d’OPJ ; sans elle, les actes sont exposés à la nullité',
       'Parce que l’habilitation remplace le code pénal',
-      'De mise en mouvement / poursuite : informer et contraindre la personne à se présenter devant la juridiction compétente',
+      'Parce que l’habilitation du procureur de la République conditionne l’exercice des attributions d’OPJ ; sans elle, les actes sont simplement régularisables',
     ],
     correctIndex: 1,
     theme: 14,
@@ -825,8 +825,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Un simple courriel au parquet sans autre formalité',
       'La constitution de partie civile dans les formes prévues par le C.P.P.',
-      'Constater les infractions, rassembler les preuves, rechercher les auteurs',
-      'Au ministère public, sous le contrôle du juge pour certains cas spécifiques',
+      "Une simple déclaration sur l'honneur adressée au maire de son domicile",
+      'La plainte simple au parquet, qui vaut automatiquement demande de dommages-intérêts',
     ],
     correctIndex: 1,
     theme: 14,
@@ -841,8 +841,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Oui, de façon entièrement discrétionnaire sans texte',
       'Non, ces voies sont régies par des articles précis du C.P.P. (alternatives aux poursuites)',
-      'Reposer sur les faits constatés et laisser place à la saisine du parquet pour affinements',
-      'Elle met en mouvement l’action publique dans les cas où la loi l’exige pour poursuivre',
+      "Oui, dès lors que le parquet et l'auteur des faits sont d'accord entre eux",
+      'Oui, mais uniquement pour la composition pénale, la médiation restant libre de tout cadre textuel',
     ],
     correctIndex: 1,
     theme: 14,
@@ -855,10 +855,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Lorsqu’un agent de police judiciaire constate une infraction et transmet au parquet, à quel moment la notion d’« action publique » devient-elle centrale dans la copie ?',
     options: [
-      'Devant la juridiction répressive saisie, avec le ministère public ou devant le juge civil si fixation des indemnités',
+      'Seulement au stade du jugement, une fois la culpabilité définitivement établie par la juridiction saisie',
       'Dès la mise en mouvement ou le refus de poursuite : le ministère public orchestre l’action publique au nom de la société',
       'Uniquement après exécution définitive de la peine',
-      'Faits → qualification(s) → cadre procédural → actes réalisés ou à réaliser → suites judiciaires pertinentes',
+      'Dès la constatation de l’infraction par l’APJ : l’action publique est alors automatiquement mise en mouvement',
     ],
     correctIndex: 1,
     theme: 14,
@@ -873,9 +873,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Selon la logique des libertés publiques, pourquoi les maires disposent-ils encore de pouvoirs de police mais ne « jugent » pas les crimes ?',
     options: [
-      'Consacrent des principes (légalité, proportionnalité des peines, garanties fondamentales) invoqués devant les juridictions',
+      'Parce que le maire exerce une police judiciaire de jugement qui le dispense de saisir les juridictions répressives',
       'Parce que la police du maire vise surtout l’ordre public local, distincte du procès pénal devant les juridictions répressives',
-      'Le respect du droit au respect de la vie privée ; les ingérences doivent être prévues par la loi et proportionnées',
+      'Parce que la police du maire vise uniquement la circulation et le stationnement, sans aucun lien avec l’ordre public local',
       'Parce qu’il fixe seul les peines de cour d’assises',
     ],
     correctIndex: 1,
@@ -905,9 +905,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Peut-on cumuler pour une même personne physique une condamnation de la personne morale et une condamnation personnelle pour les mêmes faits ?',
     options: [
-      'L’irresponsabilité pénale peut être retenue et conduire à une mesure de sûreté ou un suivi adapté selon les cas',
+      'Non, la condamnation de la personne morale absorbe toujours celle de la personne physique',
       'Oui, le cumul des sanctions est possible lorsque les conditions de chaque qualité d’auteur sont réunies',
-      'Non, la circulaire n’a pas valeur normative pénale ; l’incrimination vient de la loi (ou texte assimilé habilité)',
+      'Oui, mais seulement si la personne physique a agi en dehors de ses fonctions au sein de la personne morale',
       'Oui, mais seulement pour les contraventions de Vᵉ classe',
     ],
     correctIndex: 1,
@@ -939,8 +939,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Aucun risque, ce sont des synonymes absolus',
       'Une confusion méthodologique lourde : l’une atténue la peine si elle est retenue, l’autre peut exclure l’imputabilité',
-      'Une condamnation définitive antérieure respectant le délai légal entre les deux infractions, selon les cas (crime / délit)',
-      'Absorption au profit de l’infraction la plus sévère (concours idéal), sous contrôle de la légalité des peines',
+      'Aucun risque réel : les deux notions produisent exactement les mêmes effets sur la peine prononcée',
+      'Un simple écart de vocabulaire : l’une et l’autre supposent que la responsabilité pénale est déjà établie avant l’examen de l’imputabilité',
     ],
     correctIndex: 1,
     theme: 10,
@@ -953,9 +953,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Dans l’esprit du cours cadres et actes de police judiciaire, après expiration du délai maximal de l’enquête de flagrance sans poursuites adaptées, vers quel régime bascule-t-on en principe ?',
     options: [
-      'Elle peut quitter les lieux à tout moment puisqu’elle n’est pas privée de liberté',
+      "Vers l'extinction automatique de l'action publique et le classement du dossier",
       'Vers l’enquête préliminaire ou une autre forme prévue par le dossier et le parquet',
-      'Respecter la spécialité de la mesure et documenter le lien avec les faits visés',
+      'Vers une prolongation automatique de la flagrance pour une durée identique, sans décision du parquet',
       'Vers une procédure administrative préfectorale exclusive',
     ],
     correctIndex: 1,
@@ -969,9 +969,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Pourquoi le support officiel insiste-t-il sur la distinction entre contrôle de régularité du séjour et contrôle judiciaire d’identité ?',
     options: [
-      'Les mentions légales des droits notifiés, l’identité des personnes et le compte rendu fidèle des déclarations',
+      'Parce que les deux contrôles relèvent du même article du C.P.P. et produisent des effets strictement identiques',
       'Parce que le cadre juridique, les autorités compétentes et les garanties diffèrent selon l’infraction invoquée',
-      'Recueillir sa déclaration dans le respect du droit au silence et de l’assistance d’un avocat selon le cadre légal',
+      'Parce que le contrôle de séjour relève du juge judiciaire, tandis que le contrôle d’identité relève du seul préfet',
       'Parce que seuls les douaniers contrôlent les Français',
     ],
     correctIndex: 1,
@@ -987,8 +987,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Saisir tout objet sans lien avec l’infraction poursuivie',
       'Respecter la spécialité de la mesure et documenter le lien avec les faits visés',
-      'Dès le début de la mesure, de façon compréhensible, avant toute audition utile',
-      'Elle peut quitter les lieux à tout moment puisqu’elle n’est pas privée de liberté',
+      'Élargir la saisie à tous les biens du mis en cause pour faire pression sur lui',
+      'Documenter le lien avec les faits uniquement pour les objets saisis au domicile du mis en cause',
     ],
     correctIndex: 1,
     theme: 11,
@@ -1013,8 +1013,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'La simple audition libre sans contrainte',
       'Les personnes en fuite ou résidant à l’étranger dans les hypothèses légales',
-      'L’assentiment de la personne ou une autorisation judiciaire selon les cas',
-      'Le juge des libertés et de la détention, saisi sur réquisitions ou observations',
+      "Les simples témoins dont la comparution est jugée utile à l'enquête",
+      'Les personnes dont l’adresse est connue et qui refusent une simple convocation écrite',
     ],
     correctIndex: 1,
     theme: 12,
@@ -1027,10 +1027,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Une fois la personne trouvée sur le fondement d’un mandat de recherche délivré par le procureur, que prescrit en substance le C.P.P. pour la suite immédiate ?',
     options: [
-      'Des perquisitions ou mesures coercitives lorsque la loi exige un contrôle judiciaire préalable',
+      'La libérer immédiatement, après simple vérification de son identité',
       'La placer en garde à vue, le procureur de la République étant avisé dès le début de la mesure',
       'La renvoyer devant le tribunal administratif',
-      'Prendre connaissance des moyens et pièces essentielles selon les garanties du procès équitable',
+      'La placer en détention provisoire, le juge d’instruction étant avisé dès le début de la mesure',
     ],
     correctIndex: 1,
     theme: 12,
@@ -1045,8 +1045,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Parce qu’elle remplace toujours l’assises',
       'Parce qu’elle permet, dans un cadre légal restreint, une sanction sans audience contradictoire préalable dans les hypothèses prévues',
-      'Certaines mesures d’enquête ou de coopération dans les limites prévues par le code (à ne pas confondre avec l’instruction préparatoire)',
-      'Que l’autorité de la chose jugée au pénal fait obstacle à une nouvelle poursuite pour les mêmes faits et la même qualification',
+      "Parce qu'elle permet de juger les crimes les plus graves sans audience ni débat contradictoire préalable",
+      'Parce qu’elle permet, dans un cadre légal restreint, une sanction prononcée par le seul procureur, sans intervention d’un juge ni débat préalable',
     ],
     correctIndex: 1,
     theme: 13,
@@ -1059,10 +1059,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Que peut demander une juridiction de jugement si elle estime utile de prolonger une mesure d’instruction pendant qu’elle statue au fond ?',
     options: [
-      'Parce qu’elle permet, dans un cadre légal restreint, une sanction sans audience contradictoire préalable dans les hypothèses prévues',
+      "L'annulation systématique des procès-verbaux d'enquête et la reprise complète de l'instruction préparatoire",
       'Certaines mesures d’enquête ou de coopération dans les limites prévues par le code (à ne pas confondre avec l’instruction préparatoire)',
       'Une commission rogatoire internationale seule sans juge',
-      'Que l’autorité de la chose jugée au pénal fait obstacle à une nouvelle poursuite pour les mêmes faits et la même qualification',
+      'Un supplément d’information confié au procureur de la République, chargé de reprendre l’enquête à son origine',
     ],
     correctIndex: 1,
     theme: 13,
@@ -1077,8 +1077,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Elle éteint systématiquement l’action civile',
       'Elle met en mouvement l’action publique dans les cas où la loi l’exige pour poursuivre',
-      'Reposer sur les faits constatés et laisser place à la saisine du parquet pour affinements',
-      'Le ministère public (procureur de la République et hiérarchie) dans le cadre légal',
+      "Elle interdit au parquet de poursuivre l'enquête sur les faits dénoncés",
+      'Elle transfère au juge d’instruction le pouvoir d’apprécier l’opportunité des poursuites à la place du parquet',
     ],
     correctIndex: 1,
     theme: 14,
@@ -1091,9 +1091,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Un OPJ constate une infraction et rédige un procès-verbal transmis au procureur : à qui incombe-t-il en principe d’engager ou de classer les poursuites ?',
     options: [
-      'Constater les infractions, rassembler les preuves, rechercher les auteurs',
+      "À l'officier de police judiciaire qui a constaté l'infraction initiale",
       'Au ministère public, sous le contrôle du juge pour certains cas spécifiques',
-      'Non, leur catalogue d’actes est limité par la loi (art. 21 C.P.P. et doctrine)',
+      'Au juge d’instruction du tribunal saisi, qui engage ou classe systématiquement les poursuites',
       'Au médiateur de la République',
     ],
     correctIndex: 1,
@@ -1117,9 +1117,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f08-q-106',
     question: 'L’article 3 de la CEDH prohibe la torture : peut-on l’écarter au motif d’une situation de crise ?',
     options: [
-      'Que l’ingérence soit adaptée au but poursuivi et n’aille pas au-delà du nécessaire',
+      'Oui, si la crise est déclarée par le préfet du département',
       'Non, l’interdiction est absolue ; aucune dérogation n’est admise',
-      'De la légalité des délits et des peines (DDHC et jurisprudence CEDH / Conseil constitutionnel)',
+      'Oui, en cas de danger public, après autorisation du Conseil constitutionnel',
       'Oui, si le ministre de la Justice l’ordonne',
     ],
     correctIndex: 1,
@@ -1133,10 +1133,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Comment qualifieriez-vous le commencement d’exécution d’un crime interrompu par des circonstances extérieures indépendantes de la volonté de l’auteur ?',
     options: [
-      'Uniquement si le texte incriminant la tentative l’exprès prévoit',
+      'Un simple acte préparatoire, jamais punissable en matière criminelle',
       'Une tentative punissable si les autres conditions sont réunies',
       'Un fait justificatif automatique',
-      'Un acte matériel unique réalisant plusieurs infractions',
+      'Une infraction consommée, dès lors que l’auteur a commencé l’exécution des faits',
     ],
     correctIndex: 1,
     theme: 9,
@@ -1149,9 +1149,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'En matière de concours réel de plusieurs infractions, que fait le juge lorsque les peines privatives de liberté sont de même nature ?',
     options: [
-      'Prévenir un risque de réitération ou protéger une victime ou la société, après condamnation',
+      'Il additionne toujours les peines, sans plafond ni maximum légal à respecter',
       'Il applique la peine la plus forte sauf textes spéciaux de cumul (art. 132-3 et s. C.P.)',
-      'Adapter la peine à l’auteur et aux circonstances des faits dans les limites légales (art. 132-24 C. pén.)',
+      'Il prononce une peine unique égale à la moyenne des peines encourues pour chaque infraction en concours',
       'Il renvoie le dossier au tribunal administratif',
     ],
     correctIndex: 1,
@@ -1165,9 +1165,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Le cours instruction préparatoire et mandats rappelle que le JLD intervient aussi pendant l’enquête : pour autoriser quoi, entre autres, sur demande motivée ?',
     options: [
-      'Prendre connaissance des moyens et pièces essentielles selon les garanties du procès équitable',
+      'Les seules amendes administratives prononcées par les autorités préfectorales',
       'Des perquisitions ou mesures coercitives lorsque la loi exige un contrôle judiciaire préalable',
-      'La placer en garde à vue, le procureur de la République étant avisé dès le début de la mesure',
+      'L’ouverture d’une information judiciaire à la place du procureur de la République, sur simple demande de l’OPJ',
       'La dissolution du syndicat des avocats',
     ],
     correctIndex: 1,
@@ -1181,9 +1181,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Que doit faire un OPJ qui constate une infraction et est tenu par la loi de la signaler au parquet sans délai (logique de l’art. 40 C.P.P.) ?',
     options: [
-      'La constatation des infractions, la recherche des preuves et des auteurs, et la transmission à la justice',
+      "Classer lui-même l'affaire, sans transmission ni avis au procureur de la République",
       'Transmettre sans retard les éléments utiles au procureur de la République pour apprécier la suite à donner',
-      'Offrir une vision structurée des faits, des investigations et des pièces pour le parquet / la juridiction',
+      'Transmettre sans retard les éléments utiles au juge d’instruction, qui appréciera seul la suite à donner au dossier',
       'Prononcer la peine sur-le-champ',
     ],
     correctIndex: 1,
@@ -1223,9 +1223,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'À partir de quel moment compte-t-on en général les vingt-quatre premières heures de garde à vue pour un majeur ?',
     options: [
-      'L’original de la commission rogatoire lors des actes concernés',
+      "À l'arrivée de la personne dans les locaux du service de police",
       'À l’heure d’appréhension ou d’immobilisation de la personne',
-      'De la placer en garde à vue dès qu’elle est trouvée (art. 122 al. 2 C.P.P.)',
+      'À l’heure de la notification formelle des droits dans les locaux de police',
       'Après la signature du conseil municipal',
     ],
     correctIndex: 1,
@@ -1240,8 +1240,8 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     options: [
       'Son incarcération immédiate sans débat',
       'Sa comparution volontaire à une date fixée devant le juge d’instruction',
-      'L’assentiment de la personne ou une autorisation judiciaire selon les cas',
-      'Les personnes en fuite ou résidant à l’étranger dans les hypothèses légales',
+      'Sa comparution contrainte par la force dès le premier jour fixé',
+      'Son placement sous contrôle judiciaire dès la réception du mandat par les services',
     ],
     correctIndex: 1,
     theme: 12,
@@ -1253,9 +1253,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f13-q-115',
     question: 'Qui exerce en principe le ministère public devant le tribunal correctionnel ?',
     options: [
-      'Par défaut (prononcé en l’absence du condamné), dans le délai légal',
+      "Le juge d'instruction chargé du dossier d'information",
       'Le procureur de la République ou ses substituts',
-      'L’appel dans le délai légal à compter du prononcé (sauf cas spéciaux)',
+      'Le procureur général ou ses avocats généraux',
       'Le préfet de département',
     ],
     correctIndex: 1,
@@ -1268,10 +1268,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f08-q-116',
     question: 'Pourquoi l’État peut-il être condamné civilement après une arrestation ou une garde à vue irrégulière ?',
     options: [
-      'Visiter, souvent de façon inopinée, les lieux de privation de liberté et rendre compte des conditions de détention (protection contre les traitements inhumains ou dégradants)',
+      "Parce que toute arrestation irrégulière engage automatiquement la responsabilité personnelle du magistrat qui l'a ordonnée, sans condition de faute",
       'Parce que la responsabilité de l’État du fait du service de la justice peut être engagée, en principe pour faute lourde, et sans faute pour une détention provisoire injustifiée',
       'Parce que tout prévenu obtient automatiquement des dommages-intérêts',
-      'Faire contrôler une disposition légale déjà en vigueur : le juge du fond transmet la question à la Cour de cassation ou au Conseil d’État, qui peut la renvoyer au Conseil constitutionnel',
+      'Parce que la responsabilité de l’État est engagée sans faute pour toute irrégularité de procédure, même sans préjudice démontré pour la personne concernée, quelle que soit la gravité du manquement constaté',
     ],
     correctIndex: 1,
     theme: 8,
@@ -1299,10 +1299,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Les agents de police judiciaire adjoints peuvent-ils accomplir tous les actes d’un officier de police judiciaire ?',
     options: [
-      'Au ministère public, sous le contrôle du juge pour certains cas spécifiques',
+      "Oui, sans aucune différence avec les pouvoirs d'un officier de police judiciaire",
       'Non, leur catalogue d’actes est limité par la loi (art. 21 C.P.P. et doctrine)',
       'Oui, dès qu’ils portent un brassard',
-      'Le ministère public (procureur de la République et hiérarchie) dans le cadre légal',
+      'Oui, dès lors qu’ils agissent sous le contrôle d’un officier de police judiciaire présent',
     ],
     correctIndex: 1,
     theme: 14,
@@ -1315,9 +1315,9 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Dans le thème des réquisitions bancaires simplifié pour l’oral, qui est titulaire du pouvoir de réquisition en flagrance selon le tableau général du support officiel ?',
     options: [
-      'Uniquement si l’infraction est un crime ou un délit puni d’au moins 5 ans d’emprisonnement et si les investigations ne peuvent être différées',
+      "Le juge d'instruction, qui doit autoriser préalablement toute réquisition bancaire, même en flagrance",
       'L’OPJ, par réquisition de l’article 60-1 C.P.P. adressée notamment aux établissements bancaires, sans autorisation préalable du procureur',
-      'Non : certaines formalités (garde à vue, perquisitions au domicile, etc.) relèvent de cadres et niveaux d’habilitation précis',
+      'Le procureur de la République, par réquisition de l’article 60-1 C.P.P., l’OPJ ne pouvant agir qu’après son autorisation écrite préalable',
       'Aucun acteur ne peut réquisitionner',
     ],
     correctIndex: 1,
@@ -1331,10 +1331,10 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Qui clôt juridiquement l’information après instruction si le juge estime la mise en cause suffisamment établie pour renvoyer ?',
     options: [
-      'Le juge des libertés et de la détention, saisi sur réquisitions ou observations',
+      'Le procureur de la République, par réquisitoire définitif de renvoi',
       'Le juge d’instruction par ordonnance de renvoi devant la juridiction compétente',
       'L’OPJ qui a rédigé le PV',
-      'De mettre face à face des personnes dont les dépositions doivent être comparées',
+      'Le juge des libertés et de la détention par ordonnance de renvoi devant la juridiction compétente',
     ],
     correctIndex: 1,
     theme: 12,

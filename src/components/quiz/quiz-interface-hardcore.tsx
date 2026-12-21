@@ -101,7 +101,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
     } catch {
       answeringRef.current = false;
       setLocked(false);
-      setSubmitError('Correction impossible pour le moment — réessayez votre réponse.');
+      setSubmitError('Correction impossible pour le moment — réessaie ta réponse.');
     }
   }
 
@@ -165,7 +165,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
             <div className='mt-6'>
               <label htmlFor={`hardcore-input-${q.id}`} className='sr-only'>
-                Votre réponse
+                Ta réponse
               </label>
               <textarea
                 ref={inputRef}
@@ -180,7 +180,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                     handleSubmit();
                   }
                 }}
-                placeholder='Votre réponse…'
+                placeholder='Ta réponse…'
                 className={cn(
                   'w-full resize-y rounded-xl border bg-[#111113]/30 px-4 py-3 text-base text-[#111113] placeholder:text-[#6b6b70]',
                   'border-[#e6e6e1] focus:border-[#9a6b12]/40 focus:outline-none focus:ring-2 focus:ring-[#9a6b12]/25',

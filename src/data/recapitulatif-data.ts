@@ -90,8 +90,8 @@ export const recapSections: RecapSection[] = [
         infraction: '**La mise en danger par la diffusion d\'informations personnelles**',
         legal: 'Art. 223-1-1 C.P. — définit et réprime la mise en danger par la diffusion d\'informations personnelles',
         materiel:
-          '**LA RÉVÉLATION, DIFFUSION OU TRANSMISSION, PAR QUELQUE MOYEN QUE CE SOIT** / **D\'INFORMATIONS RELATIVES À LA VIE PRIVÉE, FAMILIALE OU PROFESSIONNELLE** / **PERMETTANT D\'IDENTIFIER OU DE LOCALISER LA PERSONNE** / **COMMISE PAR TOUTE PERSONNE**',
-        moral: '**INTENTION DE NUIRE GRAVEMENT À AUTRUI**',
+          '**LA RÉVÉLATION, DIFFUSION OU TRANSMISSION, PAR QUELQUE MOYEN QUE CE SOIT** / **D\'INFORMATIONS RELATIVES À LA VIE PRIVÉE, FAMILIALE OU PROFESSIONNELLE** / **PERMETTANT D\'IDENTIFIER OU DE LOCALISER LA PERSONNE** / **DANS LE BUT D\'EXPOSER LA PERSONNE OU LES MEMBRES DE SA FAMILLE À UN RISQUE DIRECT D\'ATTEINTE À LA PERSONNE OU AUX BIENS** / **COMMISE PAR TOUTE PERSONNE**',
+        moral: '**CONSCIENCE D’EXPOSER LA PERSONNE OU SA FAMILLE À UN RISQUE DIRECT D’ATTEINTE À LA PERSONNE OU AUX BIENS, RISQUE QUE L’AUTEUR NE POUVAIT IGNORER**',
         priorite: 'secours',
       },
       {
@@ -160,6 +160,7 @@ export const recapSections: RecapSection[] = [
           'Six situations (art. 225-2) / **LES MOTIFS DISCRIMINATOIRES** / **UNE VICTIME** / **LES EXCEPTIONS**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE SE LIVRER À DES AGISSEMENTS DISCRIMINATOIRES**',
         priorite: 'secours',
+        noteExamen: 'Piège : il faut un motif de l’art. 225-1 ET une situation de l’art. 225-2 ; commise par une personne dépositaire de l’autorité publique, c’est l’art. 432-7.',
       },
       {
         infraction: '**La traite des êtres humains**',
@@ -390,10 +391,11 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**La demande de fonds sous contrainte**',
         legal: 'Art. 312-12-1 C.P. — définit et réprime la demande de fonds sous contrainte',
-        materiel: 'UN COMPORTEMENT / UNE SOLLICITATION',
+        materiel: 'UNE SOLLICITATION, SUR LA VOIE PUBLIQUE, DE LA REMISE DE FONDS, DE VALEURS OU D’UN BIEN / EN RÉUNION ET DE MANIÈRE AGRESSIVE, OU SOUS LA MENACE D’UN ANIMAL DANGEREUX',
         moral:
-          'CONSCIENCE DE L\'AUTEUR D\'AVOIR UN COMPORTEMENT MENAÇANT POUR OBTENIR LA REMISE DE FONDS, DE VALEURS OU D\'UN BIEN',
+          'CONSCIENCE DE SOLLICITER, EN RÉUNION ET DE MANIÈRE AGRESSIVE OU SOUS LA MENACE D\'UN ANIMAL DANGEREUX, LA REMISE DE FONDS, DE VALEURS OU D\'UN BIEN',
         priorite: 'secours',
+        noteExamen: 'Piège : sans voie publique + réunion agressive, ou menace d’un animal dangereux, l’infraction n’existe pas — ces circonstances sont constitutives, pas aggravantes.',
       },
       {
         infraction: '**L\'escroquerie**',
@@ -409,6 +411,7 @@ export const recapSections: RecapSection[] = [
         materiel: 'IMPOSSIBILITÉ ABSOLUE DE PAYER OU REFUS DE PAYER / UNE REMISE (4 cas)',
         moral: 'CONSCIENCE DE L\'AUTEUR DE SON IMPÉCUNIOSITÉ / VOLONTÉ DE L\'AUTEUR DE NE PAS PAYER',
         priorite: 'secours',
+        noteExamen: 'Piège : quatre cas limitatifs seulement, et l’auteur doit savoir, au moment de la remise, qu’il est dans l’impossibilité absolue de payer ou être déterminé à ne pas payer.',
       },
       {
         infraction: '**L\'abus de confiance**',
@@ -485,6 +488,7 @@ export const recapSections: RecapSection[] = [
         moral:
           'AGIR SCIEMMENT ET VOLONTAIREMENT SACHANT NE PAS ÊTRE PROPRIÉTAIRE DU BIEN ET N\'AVOIR AUCUN DROIT DE DISPOSITION',
         priorite: 'secours',
+        noteExamen: 'Piège : le tag est un dommage léger — amende et travail d’intérêt général, jamais d’emprisonnement, contrairement au dommage important (art. 322-1 I).',
       },
       {
         infraction: '**Destructions portant sur des biens culturels**',
@@ -539,10 +543,11 @@ export const recapSections: RecapSection[] = [
       },
       {
         infraction: '**Menaces de destruction sans condition**',
-        legal: 'Art. 322-12 C.P. — définit et réprime les menaces d\'atteintes aux biens sans condition',
-        materiel: 'LA FORME DE LA MENACE / L\'OBJET DE LA MENACE',
+        legal: 'Art. 322-12 C.P. — définit et réprime les menaces de destruction, dégradation ou détérioration dangereuses pour les personnes, sans condition',
+        materiel: 'UNE MENACE DE DESTRUCTION, DÉGRADATION OU DÉTÉRIORATION DANGEREUSES POUR LES PERSONNES / MENACE RÉITÉRÉE OU MATÉRIALISÉE PAR UN ÉCRIT, UNE IMAGE OU TOUT AUTRE OBJET',
         moral: 'VOLONTÉ D\'ATTEINDRE MORALEMENT LA VICTIME',
         priorite: 'secours',
+        noteExamen: 'Piège : seules les menaces de destruction dangereuses pour les personnes sont punies ici, et seulement si elles sont réitérées ou matérialisées (écrit, image, objet).',
       },
       {
         infraction: '**Menaces de destruction avec condition**',
@@ -583,6 +588,7 @@ export const recapSections: RecapSection[] = [
         moral:
           'CONSCIENCE DE L\'AUTEUR DE L\'ENTRAVE APPORTÉE AU SYSTÈME OU DU FAIT QU\'IL FAUSSE LE FONCTIONNEMENT DU SYSTÈME',
         priorite: 'secours',
+        noteExamen: 'Piège : ne pas confondre avec l’accès frauduleux (art. 323-1) — l’entrave vise le fait d’entraver ou de fausser le fonctionnement, sans exiger un accès préalable.',
       },
       {
         infraction: '**Introduction/suppression/modification frauduleuse de données**',

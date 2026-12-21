@@ -25,10 +25,10 @@ export const quizQuestionsF03: QuizQuestion[] = [
     id: 'f03-q02',
     question: "L'état d'ivresse manifeste se distingue de la CEA notamment par :",
     options: [
-      'L. 317-2 / I, L. 317-3 / I, L. 317-4 / I et L. 317-4-1 / I C.R.',
+      "La nécessité d'un taux d'alcoolémie au moins égal au seuil délictuel",
       'L’appréciation par signes extérieurs, sans seuil chiffré obligatoire',
       'Le fait qu’il ne soit punissable que pour les conducteurs de VTM',
-      'L’exposition d’autrui à un risque de mort ou de blessures, avec une peine aggravée',
+      'L’appréciation par un taux mesuré obligatoirement à l’éthylomètre',
     ],
     correctIndex: 1,
     theme: 3,
@@ -168,7 +168,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     theme: 3,
     domaine: 'DPS',
     explication:
-      "Le rodéo motorisé est défini à l'art. L.236-1 C.R. : répéter intentionnellement des manœuvres dangereuses, en violation des obligations de prudence ou de sécurité, portant atteinte à la sécurité des usagers ou troublant la tranquillité publique.",
+      "Le rodéo motorisé est défini à l'art. L.236-1 C.R. : répéter de façon intentionnelle des manœuvres constituant des violations d'obligations particulières de sécurité ou de prudence du code de la route (depuis le 20/08/2026, sans condition d'atteinte à la sécurité des usagers ni de trouble à la tranquillité publique) ; peine : 2 ans d'emprisonnement et 30 000 € d'amende.",
   },
   {
     id: 'f03-q16',

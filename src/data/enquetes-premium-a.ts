@@ -2,7 +2,7 @@ export type EnqueteActe = { titre: string; base: string; pvAttendu: string; pieg
 export type EnqueteComplete = { id: string; scenario: string[]; faitsCles: string[]; actes: EnqueteActe[]; documentsAttendus: string[]; piegesNullites: string[]; corrige: string[] };
 
 /**
- * Enquêtes Premium d’entraînement (Charlie à Foxtrot).
+ * Enquêtes Premium d’entraînement (Charly à Foxtrot).
  * Scénarios entièrement fictifs, rédigés pour la révision : aucun document
  * n’est un acte officiel réel. Contenu synthétique, à recouper avec les cours.
  */

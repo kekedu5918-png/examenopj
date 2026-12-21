@@ -273,9 +273,10 @@
     html { scroll-padding-top: 4.5rem; }
   }
   body[data-session-focus='1'] { padding: 0 !important; }
-  /* Bandeau cookies visible : réserve sa hauteur pour ne recouvrir aucun texte. */
+  /* Mini-barre cookies visible : réserve sa hauteur pour ne recouvrir aucun texte.
+     Mobile : nav basse (5,75rem) + mini-barre (~3,6rem) + marge. */
   @media (max-width: 1023.98px) {
-    body[data-cookie-banner-open='1'] { padding-bottom: calc(10.75rem + env(safe-area-inset-bottom)); }
+    body[data-cookie-banner-open='1'] { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
   }
   @media (min-width: 1024px) {
     body[data-cookie-banner-open='1'] { padding-bottom: 5.5rem; }

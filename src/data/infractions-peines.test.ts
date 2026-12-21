@@ -18,7 +18,7 @@ describe('peines et circonstances aggravantes des 168 fiches', () => {
   });
 
   it.each([
-    ['F01', 69, 69, 53],
+    ['F01', 69, 69, 54],
     ['F02', 28, 28, 22],
     ['F03', 14, 14, 4],
     ['F04', 25, 25, 12],

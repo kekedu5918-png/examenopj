@@ -23,6 +23,14 @@ import { quizQuestions } from '@/data/quiz-questions';
  * aurait altéré le filtre d'exclusion « cadre légal » sont exclues
  * du traitement.
  *
+ * Application de la relecture pédagogique des distracteurs
+ * (2026-12-21) : les 161 questions dont un distracteur emprunté était
+ * « clairement hors-sujet » ont reçu des distracteurs reconstruits
+ * (faux, plausibles, même champ), avec contrôle de longueur pour ne
+ * pas réintroduire le biais — mesure après application sur la banque
+ * distribuée reconstruite (n = 252) : bonne réponse strictement la
+ * plus longue dans 15,9 % des questions (21,4 % avant application).
+ *
  * Seuils verrouillés (mesure après rééquilibrage entre parenthèses) :
  * part « bonne réponse strictement la plus longue » ≤ 35 % (21 %),
  * écart moyen de longueur ≤ +25 caractères (+14), et part des

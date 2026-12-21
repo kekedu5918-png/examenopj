@@ -52,6 +52,11 @@ describe('confiance visible', () => {
     expect(faq).toContain('8 janvier 2027');
     expect(faq).toContain('juin 2027');
     expect(faq).not.toMatch(/pas encore publiée|non publiée/);
+    // Conditions d'accès : art. A. 13 CPP (arrêté du 10 mars 2026) — dès la
+    // nomination comme gardien de la paix stagiaire, sans condition d'ancienneté.
+    expect(faq).toContain('dès leur nomination en qualité de gardiens de la paix stagiaires');
+    expect(faq).not.toContain('casier judiciaire vierge');
+    expect(faq).not.toContain('3 ans de services effectifs');
   });
 
   it('middleware : anciens slugs infractions redirigés en 301', () => {

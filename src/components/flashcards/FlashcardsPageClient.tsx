@@ -428,7 +428,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       {phase === 'select' ? (
         <>
           <h1 className='[font-family:Georgia,serif] text-2xl font-black tracking-tight text-[#111113] sm:text-3xl'>Flashcards</h1>
-          <p className='mt-1 text-sm text-[#5f5f64]'>Rappel actif : récitez de tête, retournez, auto-évaluez-vous. {maxFlashcardsPerDay != null ? `En gratuit : ${maxFlashcardsPerDay} cartes par jour.` : 'Sessions plafonnées à 20 cartes.'}</p>
+          <p className='mt-1 text-sm text-[#5f5f64]'>Rappel actif : récite de tête, retourne, auto-évalue-toi. {maxFlashcardsPerDay != null ? `En gratuit : ${maxFlashcardsPerDay} cartes par jour.` : 'Sessions plafonnées à 20 cartes.'}</p>
         </>
       ) : null}
 

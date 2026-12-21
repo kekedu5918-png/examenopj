@@ -130,7 +130,7 @@
     "fascicule": "F05",
     "infraction": "La cession ou l’offre illicite de stupéfiants en vue d’une consommation personnelle",
     "legal": "Art. 222-39 al. 1 C.P. (définit et réprime)",
-    "peineSimple": "5 ans d’emprisonnement et 75 000 € d’amende, période de sûreté (délit)",
+    "peineSimple": "5 ans d'emprisonnement et 75 000 € d'amende (délit)",
     "aggravantes": [
       {
         "circonstance": "Stupéfiants offerts ou cédés à des mineurs (art. 222-39 al. 2 C.P.)",

@@ -2,7 +2,7 @@
  * Date ISO (YYYY-MM-DD) utilisée si `NEXT_PUBLIC_SITE_LAST_UPDATED_ISO` est absent.
  * En CI / Vercel : définir `NEXT_PUBLIC_SITE_LAST_UPDATED_ISO` au moment du build pour refléter la release.
  */
-const FALLBACK_SITE_LAST_UPDATED_ISO = '2026-12-19';
+const FALLBACK_SITE_LAST_UPDATED_ISO = '2026-12-21';
 
 export function getSiteLastUpdatedIso(): string {
   const env = process.env.NEXT_PUBLIC_SITE_LAST_UPDATED_ISO?.trim();

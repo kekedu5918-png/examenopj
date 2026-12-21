@@ -139,7 +139,7 @@ export default function EpreuvesHubPage() {
                     </div>
                     <h2 className='mt-4 font-display text-xl font-bold text-ij-text'>{e.titre}</h2>
                     <p className='mt-1 text-sm text-ij-text'>
-                      Durée indicative : <strong className='text-ij-text'>{e.duree}</strong>
+                      Durée officielle : <strong className='text-ij-text'>{e.duree}</strong>
                     </p>
                     <p className='mt-2 text-sm text-ij-text'>{e.focus}</p>
                   </div>

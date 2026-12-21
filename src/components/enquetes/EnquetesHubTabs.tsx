@@ -63,7 +63,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
         <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-[#1b4d3e]/90'>Ordre du parcours de formation</p>
         <p className='mx-auto mt-2 max-w-xl text-center text-sm text-[#111113]'>
           Comme en formation : enchaîner <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
-          <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charlie</strong> avant
+          <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charly</strong> avant
           d’explorer le reste du catalogue.
         </p>
 
@@ -81,7 +81,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                 <div className='flex w-full max-w-[240px] flex-col items-center'>
                   <div
                     className={cn(
-                      // Largeur fluide : « CHARLIE » (7 lettres) débordait du cadre fixe de 7rem en desktop.
+                      // Largeur fluide : « CHARLY » (7 lettres) débordait du cadre fixe de 7rem en desktop.
                       'flex h-24 w-full max-w-[11rem] flex-col items-center justify-center rounded-2xl border-2 px-3 shadow-ij-card ring-2 md:h-28',
                       st.bubble,
                       st.ring,
@@ -277,8 +277,8 @@ function MemosPanel() {
         </MethodoRappel>
         <MethodoRappel title='Qualification (épreuve 1)' id='methodo-ep1'>
           <p>
-            Gardez la <strong>PRQC</strong> et citez les éléments <strong>mot pour mot</strong> depuis votre référentiel — pas
-            depuis votre cahier de brouillon.
+            Garde la <strong>PRQC</strong> et cite les éléments <strong>mot pour mot</strong> depuis ton référentiel — pas
+            depuis ton cahier de brouillon.
           </p>
           <p>
             <Link href='/entrainement/recapitulatif' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#111113] underline'>

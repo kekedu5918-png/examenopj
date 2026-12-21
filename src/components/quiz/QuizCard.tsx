@@ -52,7 +52,7 @@ export function QuizCard({
       setFeedback(await onSubmit(index));
     } catch {
       setSelectedIndex(null);
-      setSubmitError('Correction impossible pour le moment — réessayez votre choix.');
+      setSubmitError('Correction impossible pour le moment — réessaie ton choix.');
     } finally {
       setSubmitting(false);
     }

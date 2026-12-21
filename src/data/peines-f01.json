@@ -81,7 +81,7 @@
         "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
       },
       {
-        "circonstance": "Agression par un chien avec deux ou plusieurs des circonstances de l'art. 221-6-2 al. 2 (art. 221-6-2 al. 10 C.P.)",
+        "circonstance": "Agression par un chien avec deux ou plusieurs des circonstances du I de l'art. 222-19-2 (art. 222-19-2, I, dernier alinéa C.P.)",
         "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
       },
       {
@@ -291,7 +291,7 @@
     "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende",
     "aggravantes": [
       {
-        "circonstance": "Une des circonstances de l'art. 222-33 III 1° à 8° C.P. : par abus de l'autorité conférée par les fonctions ; sur un mineur de 15 ans ; sur une personne particulièrement vulnérable (âge, maladie, infirmité, déficience physique ou psychique, grossesse) ou vulnérable/dépendante du fait de la précarité économique ou sociale, apparente ou connue ; par plusieurs personnes en qualité d'auteur ou de complice ; par l'utilisation d'un service de communication au public en ligne ou d'un support numérique ou électronique ; alors qu'un mineur était présent et y a assisté ; par un ascendant ou une personne ayant autorité de droit ou de fait",
+        "circonstance": "Une des circonstances de l'art. 222-33 III 1° à 9° C.P. : par abus de l'autorité conférée par les fonctions ; sur un mineur de 15 ans ; sur une personne particulièrement vulnérable (âge, maladie, infirmité, déficience physique ou psychique, grossesse) ou vulnérable/dépendante du fait de la précarité économique ou sociale, apparente ou connue ; par plusieurs personnes en qualité d'auteur ou de complice ; par l'utilisation d'un service de communication au public en ligne ou d'un support numérique ou électronique ; alors qu'un mineur était présent et y a assisté ; par un ascendant ou une personne ayant autorité de droit ou de fait ; dans un moyen de transport collectif de voyageurs ou dans un lieu destiné à l'accès à un moyen de transport collectif de voyageurs",
         "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
       }
     ],
@@ -383,11 +383,11 @@
         "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
       },
       {
-        "circonstance": "Agression par un chien avec une des situations de l'art. 222-19-2 al. 2 : propriété/détention illicite du chien, propriétaire/détenteur en état d'ivresse manifeste ou sous l'emprise manifeste de stupéfiants, mesures prescrites par le maire non exécutées, absence de permis de détention, absence de vaccination antirabique, chien de 1re ou 2e catégorie non muselé ou non tenu en laisse par une personne majeure, chien ayant fait l'objet de mauvais traitements",
+        "circonstance": "Agression par un chien avec une des situations de l'art. 222-19-2, I, 1° à 7° : propriété/détention illicite du chien, propriétaire/détenteur en état d'ivresse manifeste ou sous l'emprise manifeste de stupéfiants, mesures prescrites par le maire non exécutées, absence de permis de détention, absence de vaccination antirabique, chien de 1re ou 2e catégorie non muselé ou non tenu en laisse par une personne majeure, chien ayant fait l'objet de mauvais traitements",
         "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
       },
       {
-        "circonstance": "Agression par un chien avec deux ou plusieurs des circonstances de l'art. 222-19-2 al. 2 (art. 222-19-2 al. 10 C.P.)",
+        "circonstance": "Agression par un chien avec deux ou plusieurs des circonstances du I de l'art. 222-19-2 (art. 222-19-2, I, dernier alinéa C.P.)",
         "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
       },
       {
@@ -614,7 +614,16 @@
     "infraction": "Les atteintes involontaires à l'intégrité par conducteur de VTM — ITT ≤ 3 mois (sans violence routière)",
     "legal": "Art. 222-20-1 C.P.",
     "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende",
-    "aggravantes": [],
+    "aggravantes": [
+      {
+        "circonstance": "Une des circonstances des 1° à 6° de l'art. 222-20-1 C.P. (violation manifestement délibérée d'une obligation particulière de prudence ou de sécurité ; ivresse manifeste, état alcoolique caractérisé ou refus des vérifications ; usage de stupéfiants ou refus des vérifications ; défaut, annulation, invalidation, suspension ou rétention du permis ; dépassement de la vitesse maximale autorisée d'au moins 50 km/h ; délit de fuite)",
+        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+      },
+      {
+        "circonstance": "Deux ou plus des circonstances des 1° à 6° de l'art. 222-20-1 C.P.",
+        "peine": "5 ans d'emprisonnement et 75 000 € d'amende"
+      }
+    ],
     "tentative": false,
     "complicite": "Oui — non exclue par les art. 121-6 et 121-7 C.P., mais difficile à envisager (preuve de l'intention du complice de s'associer à une infraction non intentionnelle).",
     "immunite": null,

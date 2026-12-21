@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from 'react';
 
-import { ANALYTICS_CONSENT_KEY } from '@/lib/analytics/consent';
+import { ANALYTICS_CONSENT_KEY, OPEN_COOKIE_CONSENT_EVENT } from '@/lib/analytics/consent';
 import { cn } from '@/utils/cn';
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface';
 
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
@@ -17,8 +20,18 @@ export function CookieConsentBanner() {
     }
   }, []);
 
+  // Réouverture à la demande (lien « Gérer les cookies » du pied de page) :
+  // même panneau, même stockage — le nouveau choix écrase l'ancien via
+  // choose(), et PostHog ne se chargera aux visites suivantes que si le
+  // choix vaut « granted » (contrôle dans posthog-init.ts).
+  useEffect(() => {
+    const open = () => setVisible(true);
+    window.addEventListener(OPEN_COOKIE_CONSENT_EVENT, open);
+    return () => window.removeEventListener(OPEN_COOKIE_CONSENT_EVENT, open);
+  }, []);
+
   // Réserve la hauteur en bas de page (globals.css) : le texte de fin de
-  // page défile au-dessus du bandeau au lieu de rester recouvert.
+  // page défile au-dessus de la mini-barre au lieu de rester recouvert.
   useEffect(() => {
     if (!visible) return;
     document.body.dataset.cookieBannerOpen = '1';
@@ -29,52 +42,60 @@ export function CookieConsentBanner() {
 
   if (!visible) return null;
 
+  const choose = (value: 'granted' | 'denied') => {
+    try {
+      localStorage.setItem(ANALYTICS_CONSENT_KEY, value);
+    } catch {
+      // Stockage indisponible : on masque quand même la barre pour la session.
+    }
+    setVisible(false);
+    window.dispatchEvent(new Event('examenopj:analytics-consent'));
+  };
+
   return (
     <div
       role='dialog'
       data-cookie-banner
       aria-label='Cookies et mesure d’audience'
       className={cn(
-        // Mobile et tablette (< lg, là où la navigation basse flottante
-        // existe) : carte compacte AU-DESSUS de cette navigation — la nav
-        // occupe ~4,9rem depuis le bas (offset 0,75rem + hauteur ~4,15rem),
-        // la bannière démarre donc à 5,75rem + safe-area et ne la recouvre
-        // jamais. À partir de lg (plus de nav basse), barre pleine largeur
-        // collée en bas.
-        'fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[1100] rounded-xl border border-ij-border bg-ij-surface p-2 shadow-2xl backdrop-blur-md',
-        'lg:inset-x-0 lg:bottom-0 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:p-4',
+        // Mini-barre flottante, jamais bloquante : le contenu défile dessous
+        // et reste lisible sans répondre. Mobile : une seule rangée compacte
+        // au-dessus de la navigation basse (qui occupe ~5,75rem depuis le
+        // bas), texte court sur 2 lignes max, boutons ≥ 44 px. Desktop :
+        // pastille discrète en bas à droite, largeur limitée — plus de
+        // bandeau pleine largeur.
+        'fixed inset-x-2 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[1100] rounded-full border border-ij-border bg-ij-surface p-1.5 shadow-lg',
+        'lg:inset-x-auto lg:bottom-5 lg:right-5 lg:w-[24rem] lg:p-2',
       )}
     >
-      <div className='mx-auto flex max-w-4xl items-center gap-2 md:justify-between md:gap-3'>
-        <p className='min-w-0 flex-1 text-xs leading-tight text-ij-text md:text-sm md:leading-snug'>
-          Cookies de mesure d’audience (PostHog)<span className='hidden sm:inline'> pour améliorer le service</span>. Refuser ne change rien<span className='hidden sm:inline'> à votre accès</span>.{' '}
+      <div className='flex items-center gap-2 pl-2'>
+        <p className='min-w-0 flex-1 text-xs leading-snug text-ij-text'>
+          Cookies d’audience : seulement avec ton accord.{' '}
           <a
             href='/mentions-legales'
-            className='inline-block px-0.5 font-semibold text-ij-accent underline'
+            className={cn('whitespace-nowrap font-semibold text-ij-accent underline', focusRing)}
           >
-            Mentions légales
+            En savoir plus
           </a>
         </p>
-        <div className='flex shrink-0 gap-1.5 md:gap-2'>
+        <div className='flex shrink-0 gap-1.5'>
           <button
             type='button'
-            className='min-h-11 rounded-lg border border-ij-border px-3 py-2 text-sm font-semibold text-ij-text hover:bg-ij-surface-2 md:px-4'
-            onClick={() => {
-              localStorage.setItem(ANALYTICS_CONSENT_KEY, 'denied');
-              setVisible(false);
-              window.dispatchEvent(new Event('examenopj:analytics-consent'));
-            }}
+            className={cn(
+              'min-h-11 rounded-full border border-ij-border bg-ij-surface-2 px-3 py-2 text-sm font-semibold text-ij-text hover:bg-ij-border/40',
+              focusRing,
+            )}
+            onClick={() => choose('denied')}
           >
             Refuser
           </button>
           <button
             type='button'
-            className='min-h-11 rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-ij-bg hover:opacity-95 md:px-4'
-            onClick={() => {
-              localStorage.setItem(ANALYTICS_CONSENT_KEY, 'granted');
-              setVisible(false);
-              window.dispatchEvent(new Event('examenopj:analytics-consent'));
-            }}
+            className={cn(
+              'min-h-11 rounded-full bg-ij-accent px-3 py-2 text-sm font-semibold text-ij-bg hover:opacity-95',
+              focusRing,
+            )}
+            onClick={() => choose('granted')}
           >
             Accepter
           </button>

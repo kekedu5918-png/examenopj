@@ -188,9 +188,9 @@ export const flashcardsF03: Flashcard[] = [
     'fc-f03-rodeo',
     'Comportements dangereux',
     'Rodéo motorisé',
-    '**Manœuvres répétées et intentionnelles portant atteinte à la sécurité ou à la tranquillité publique.**',
+    '**Manœuvres répétées et intentionnelles, en violation d’obligations particulières de sécurité ou de prudence (depuis le 20/08/2026, sans condition d’atteinte à la sécurité des usagers ni de trouble à la tranquillité publique).**',
     '*Art. L.236-1 du Code de la route* — ca : réunion ; récidive (texte).',
-    `**ÉLÉMENT MATÉRIEL :** véhicule terrestre à moteur ; conduite répétant intentionnellement des manœuvres violant obligations de prudence/sécurité ; conditions d’atteinte à la sécurité des usagers ou trouble à la tranquillité publique.
+    `**ÉLÉMENT MATÉRIEL :** véhicule terrestre à moteur ; conduite répétant de façon intentionnelle des manœuvres constituant des violations d’obligations particulières de sécurité ou de prudence du code de la route (depuis le 20/08/2026, sans condition d’atteinte à la sécurité des usagers ni de trouble à la tranquillité publique).
 
 **ÉLÉMENT MORAL :** volonté d’adopter cette conduite dangereuse de façon répétée.`,
     'NON',

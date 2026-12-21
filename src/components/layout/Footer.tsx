@@ -5,6 +5,21 @@ import { usePathname } from 'next/navigation';
 
 import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { getSiteLastUpdatedLabel } from '@/constants/site';
+import { requestCookieConsentOpen } from '@/lib/analytics/consent';
+
+/**
+ * « Gérer les cookies » : rouvre le panneau de consentement existant
+ * (CookieConsentBanner) pour modifier ou retirer son accord — les
+ * mentions légales promettent un consentement révocable à tout moment.
+ * Rendu comme les liens légaux voisins, mais c'est une action, pas une page.
+ */
+function CookieSettingsButton() {
+  return (
+    <button type='button' onClick={requestCookieConsentOpen} className={colLink}>
+      Gérer les cookies
+    </button>
+  );
+}
 
 const colLink =
   'inline-flex min-h-10 items-center text-sm text-ij-text-muted transition-colors duration-150 hover:text-ij-text hover:translate-x-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
@@ -80,6 +95,7 @@ export function Footer() {
                   {l.label}
                 </Link>
               ))}
+              <CookieSettingsButton />
             </nav>
           </div>
           <details className='group mt-2 border-t border-ij-border'>
@@ -102,6 +118,11 @@ export function Footer() {
                         </Link>
                       </li>
                     ))}
+                    {group.title === 'Informations' && (
+                      <li>
+                        <CookieSettingsButton />
+                      </li>
+                    )}
                   </ul>
                 </div>
               ))}
@@ -146,6 +167,11 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                {group.title === 'Informations' && (
+                  <li>
+                    <CookieSettingsButton />
+                  </li>
+                )}
               </ul>
             </div>
           ))}

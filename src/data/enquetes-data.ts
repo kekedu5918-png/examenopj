@@ -106,8 +106,8 @@ export const ENQUETES: EnqueteMeta[] = [
   },
   fichePedago({
     id: 'charlie',
-    code: 'CHARLIE',
-    titre: 'Enquête Charlie — Infractions sexuelles et commission rogatoire',
+    code: 'CHARLY',
+    titre: 'Enquête Charly — Infractions sexuelles et commission rogatoire',
     cadre: 'Enquête préliminaire (coopération)',
     resume:
       "Victime d'une agression sexuelle sur la voie publique. Auditions, relevés vidéo, saisine d'un juge d'instruction et commission rogatoire vers une BRI. Thème : qualifications 222-22 / 222-23, mineurs éventuels, exercice des droits.",

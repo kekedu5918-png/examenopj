@@ -11,7 +11,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Les enquêtes — Examen OPJ';
 const description =
-  'Toutes les enquêtes de la formation : parcours Alpha → Bravo → Charlie, catalogue filtrable, planches et mémos.';
+  'Toutes les enquêtes de la formation : parcours Alpha → Bravo → Charly, catalogue filtrable, planches et mémos.';
 
 export const metadata: Metadata = {
   title,
@@ -34,7 +34,7 @@ export default function EnquetesHubPage() {
         badge='FORMATION'
         badgeClassName='bg-[#e8efe9] text-[#1b4d3e]'
         title='Les enquêtes'
-        subtitle='Mises en situation alignées sur l’examen : sujet, enchaînement procédural, restitution écrite. Filtrez le catalogue et ouvrez chaque dossier.'
+        subtitle='Mises en situation alignées sur l’examen : sujet, enchaînement procédural, restitution écrite. Filtre le catalogue et ouvre chaque dossier.'
         size='display'
         titleGradient
         titleAs='h1'

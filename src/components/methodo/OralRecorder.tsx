@@ -87,7 +87,7 @@ export function OralRecorder({
         </button>
       </div>
       <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
-        <p className='text-sm font-semibold text-[#111113]'>Enregistrez votre exposé</p>
+        <p className='text-sm font-semibold text-[#111113]'>Enregistre ton exposé</p>
         {supported ? (
           <div className='mt-2 flex flex-wrap items-center gap-3'>
             <button
@@ -107,7 +107,7 @@ export function OralRecorder({
           <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>{fallbackText}</p>
         )}
         <p className='mt-2 text-xs text-[#5f5f64]'>
-          L’enregistrement reste sur votre appareil : rien n’est envoyé ni conservé par le site.
+          L’enregistrement reste sur ton appareil : rien n’est envoyé ni conservé par le site.
         </p>
       </div>
     </div>

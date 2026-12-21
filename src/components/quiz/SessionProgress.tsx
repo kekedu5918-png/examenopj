@@ -199,7 +199,7 @@ export function SessionProgress({
           <DialogHeader>
             <DialogTitle>Quitter la session ?</DialogTitle>
             <DialogDescription className="text-[#5f5f64]">
-              Votre progression de cette session sera perdue.
+              Ta progression de cette session sera perdue.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-end">

@@ -382,7 +382,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       if (streakMilestone) {
         toast({
           title: `Série de ${gamification.streak} jours`,
-          description: 'Continuez sur cette lancée — la régularité est votre meilleure alliée.',
+          description: 'Continuez sur cette lancée — la régularité est ta meilleure alliée.',
         });
       }
     }
@@ -390,7 +390,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     if (isPB && prevBest != null && earnedNow.length === 0) {
       toast({
         title: 'Nouveau record personnel',
-        description: `${roundedPct} % sur cette session — votre meilleur score sur ce mode.`,
+        description: `${roundedPct} % sur cette session — ton meilleur score sur ce mode.`,
       });
     }
   }

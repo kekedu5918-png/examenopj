@@ -94,8 +94,8 @@ export const quizQuestionsF05: QuizQuestion[] = [
     id: 'f05-q10',
     question: 'La tentative est-elle, en principe, punissable pour 222-37 al.1 C.P. ?',
     options: [
-      'Code de la santé publique',
-      '706-73 CPP (criminalité organisée)',
+      'Non, aucun texte ne le prévoit ici',
+      'Oui, selon le seul article 121-5 C.P.',
       'Oui, textes spéciaux (222-40)',
       'Uniquement pour les mineurs',
     ],

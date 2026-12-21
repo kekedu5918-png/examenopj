@@ -88,9 +88,10 @@ export const recapSectionsF03F07 = [
         infraction: '**Le défaut d’assurance**',
         legal: 'Art. L. 324-2 / I C.R.',
         materiel:
-          '**MISE EN CIRCULATION** d’un **VÉHICULE TERRESTRE À MOTEUR** ou **REMORQUE** / **ABSENCE DE GARANTIE RC** obligatoire',
-        moral: '**CONSCIENCE DE NE PAS ÊTRE ASSURÉ**',
+          '**MISE OU MAINTIEN EN CIRCULATION** d’un **VÉHICULE TERRESTRE À MOTEUR** ou **REMORQUE OU SEMI-REMORQUE** / **ABSENCE DE GARANTIE RC** obligatoire',
+        moral: '**INCRIMINATION Y COMPRIS PAR NÉGLIGENCE (art. L. 324-2, I, C.R.) : aucune conscience de ne pas être assuré n’est exigée**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : la négligence suffit — aucune conscience de ne pas être assuré n’est exigée (art. L. 324-2/I C.R.).',
       },
       {
         infraction: '**Les délits relatifs aux plaques et inscriptions**',
@@ -113,7 +114,7 @@ export const recapSectionsF03F07 = [
         infraction: '**Le rodéo motorisé**',
         legal: 'Art. L. 236-1 C.R.',
         materiel:
-          '**VÉHICULE TERRESTRE À MOTEUR** / **CONDUITE RÉPÉTANT INTENTIONNELLEMENT DES MANŒUVRES** violent des obligations de prudence ou sécurité / **CONDITIONS** compromettant la **SÉCURITÉ DES USAGERS** ou troublant la **TRANQUILLITÉ PUBLIQUE**',
+          '**VÉHICULE TERRESTRE À MOTEUR** / **CONDUITE RÉPÉTANT DE FAÇON INTENTIONNELLE DES MANŒUVRES** constituant des violations d’obligations particulières de sécurité ou de prudence du code de la route (depuis le 20 août 2026, sans condition de compromission de la sécurité des usagers ni de trouble à la tranquillité publique)',
         moral: '**VOLONTÉ D’ADOPTER UNE CONDUITE DANGEREUSE RÉPÉTÉE ET INTENTIONNELLE**',
         priorite: 'freq' as const,
         noteExamen: 'Piège : manœuvres répétées intentionnellement, compromettant la sécurité des usagers ou troublant la tranquillité publique ; une seule manœuvre dangereuse ne suffit pas.',
@@ -199,11 +200,12 @@ export const recapSectionsF03F07 = [
       },
       {
         infraction: '**Le trafic d’influence passif (personne publique, mission de SP ou mandat électif)**',
-        legal: 'Art. 432-11 al. 1 et 3 C.P. (définit et réprime)',
+        legal: 'Art. 432-11, 2° C.P. (définit et réprime)',
         materiel:
           '**SOLLICITER OU AGRÉER SANS DROIT** des offres, promesses, dons, présents ou avantages / **POUR ABUSER OU AVOIR ABUSÉ** de son **INFLUENCE RÉELLE OU SUPPOSÉE** / **EN VUE D’OBTENIR** distinctions, emplois, marchés ou **Toute AUTRE DÉCISION FAVORABLE** d’une autorité ou administration',
         moral: '**CONSCIENCE D’ABUSER DE SON INFLUENCE** / **VOLONTÉ D’OBTENIR UN AVANTAGE**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : dans l’art. 432-11, le 1° est la corruption passive et le 2° le trafic d’influence passif — ne pas inverser.',
       },
       {
         infraction: '**Le trafic d’influence actif (corrupteur d’influence — particulier)**',
@@ -288,6 +290,7 @@ export const recapSectionsF03F07 = [
           '**CONNAISSANCE D’UN CRIME** encore **PRÉVENABLE** ou dont les auteurs peuvent **RECIDIVER** / **ABSENCE D’INFORMATION** aux autorités judiciaires ou administratives',
         moral: '**CONSCIENCE DE L’EXISTENCE DU CRIME** / **VOLONTÉ DE NE PAS INFORMER**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : l’immunité familiale et le secret professionnel protègent — sauf pour les crimes commis sur les mineurs.',
       },
       {
         infraction: '**Le témoignage mensonger**',
@@ -296,6 +299,7 @@ export const recapSectionsF03F07 = [
           '**DÉPOSITION MENSONGÈRE SOUS SERMENT** / **DEVANT JURIDICTION** ou **OPJ EN COMMISSION ROGATOIRE**',
         moral: '**CONSCIENCE DE LA FAUSSETÉ** / **VOLONTÉ DE TROMPER LA JUSTICE**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : le serment est constitutif ; et le faux témoin qui se rétracte spontanément avant la fin de la procédure est exempté de peine.',
       },
       {
         infraction: '**Le faux et l’usage de faux**',
@@ -304,6 +308,7 @@ export const recapSectionsF03F07 = [
           '**ALTÉRATION FRAUDULEUSE DE LA VÉRITÉ** dans un écrit ou support d’expression de la pensée / **DE NATURE À CAUSER UN PRÉJUDICE** / **MOYENS LÉGAUX** : contrefaçon, falsification, suppression, addition, etc.',
         moral: '**CONSCIENCE DE L’ALTÉRATION** / **INTENTION FRAUDULEUSE (TROMPER)**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : l’usage de faux est puni des mêmes peines que le faux, et le préjudice peut être seulement éventuel.',
       },
       {
         infraction: '**Le faux dans un document administratif**',
@@ -351,6 +356,7 @@ export const recapSectionsF03F07 = [
           '**GROUPEMENT OU ENTENTE** / **EN VUE DE LA PRÉPARATION** d’**INFRACTIONS PUNIES D’AU MOINS 5 ANS** / **FAITS MATÉRIELS** caractérisant la participation (réunions, échanges, moyens…) / **AU MOINS 2 PERSONNES**',
         moral: '**PARTICIPATION SCIEMMENT VOLONTAIRE** / **CONNAISSANCE DU BUT**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : infraction formelle — la participation est punie dès la préparation caractérisée par un ou plusieurs faits matériels, sans que l’infraction visée soit commise ni même tentée.',
       },
       {
         infraction: '**Les actes de terrorisme**',
@@ -442,6 +448,7 @@ export const recapSectionsF03F07 = [
           '**OFFRE OU CESSION** de stupéfiants **À UNE PERSONNE DÉTERMINÉE** en vue de sa **CONSOMMATION PERSONNELLE** (« petits trafics » — *offrir à un mineur pour sa conso* peut poser **222-39 *al.2*** aggravé).',
         moral: '**CONSCIENCE DE CÉDER OU D’OFFRIR DANS CE CADRE**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : la période de sûreté ne vise que la forme aggravée (art. 222-39 al. 2), pas la forme simple.',
       },
       {
         infraction: '**Le blanchiment du produit du trafic de stupéfiants**',
@@ -466,6 +473,7 @@ export const recapSectionsF03F07 = [
           '**INEXÉCUTION** d’une **DÉCISION JUDICIAIRE** ou **TITRE EXÉCUTOIRE** (373-2-2, 229-1 C.civ., etc.) imposant pension, contribution, subsides ou prestations / **> DEUX MOIS** sans acquitter **INTÉGRALEMENT** / **BÉNÉFICIAIRE** : enfant mineur, ascendant, descendant ou conjoint',
         moral: '**VOLONTÉ DE NE PAS EXÉCUTER** (non involontaire si précarité non imputable)',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : il faut plus de deux mois sans s’acquitter intégralement de l’obligation — le paiement partiel ne suffit pas à éteindre le délit.',
       },
       {
         infraction:
@@ -480,9 +488,10 @@ export const recapSectionsF03F07 = [
         infraction: '**Le défaut de notification de changement de domicile au créancier d’une pension (ordonnance de protection)**',
         legal: 'Art. 227-4-3 C.P. (définit et réprime)',
         materiel:
-          '**INSCRIPTION DU CRÉANCIER** sur ordonnance *515-13-1 C.civ.* / **CHANGEMENT DE DOMICILE** sans **NOTIFICATION** alors qu’elle est **IMPOSÉE**',
+          '**PERSONNE TENUE DE VERSER UNE CONTRIBUTION OU DES SUBSIDES AU TITRE D’UNE ORDONNANCE DE PROTECTION** (*art. 515-9 C.civ.*) / **CHANGEMENT DE DOMICILE** / **DÉFAUT DE NOTIFICATION AU CRÉANCIER DANS LE DÉLAI D’UN MOIS** à compter du changement',
         moral: '**VOLONTÉ DE NE PAS NOTIFIER**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : le délai d’un mois à compter du changement de domicile est un élément constitutif, pas une simple modalité.',
       },
       {
         infraction: '**La non-représentation d’enfant mineur**',
@@ -491,6 +500,7 @@ export const recapSectionsF03F07 = [
           '**DÉTENTION LÉGALE** de l’enfant mineur / **REFUS DE LE PRÉSENTER** à la personne ayant **DROIT DE VISION** ou garde judiciaire non exclusif',
         moral: '**VOLONTÉ DE PRIVIER L’AUTRE PARENT OU TITULAIRE DU DROIT**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : le refus doit être « indû » et le droit invoqué est le droit de réclamer l’enfant — plus large que le seul droit de visite.',
       },
       {
         infraction: '**Le défaut de notification de transfert de domicile d’enfant**',
@@ -590,16 +600,17 @@ export const recapSectionsF03F07 = [
         infraction: '**La captation, la détention ou la diffusion d’images à caractère pornographique de mineurs**',
         legal: 'Art. 227-23 C.P. — plusieurs figures (à l’al. 1 notamment : prévoit et réprime la captation en vue de diffusion)',
         materiel:
-          '**FIXER, ENREGISTRER, TRANSMETTRE, DIFFUSER, OFFRIR, DÉTENIR** des **IMAGES À CARACTÈRE PORNOGRAPHIQUE** impliquant un **MINEUR OU PERSONNE AYANT L’APPARENCE D’UN MINEUR** (selon al.)',
+          '**FIXER, ENREGISTRER OU TRANSMETTRE EN VUE DE LA DIFFUSION** (même sans vue de diffusion si mineur de quinze ans) / **OFFRIR, RENDRE DISPONIBLE, DIFFUSER, IMPORTER, EXPORTER** / **CONSULTER HABITUELLEMENT OU CONTRE PAIEMENT UN SERVICE EN LIGNE, ACQUÉRIR OU DÉTENIR** des **IMAGES À CARACTÈRE PORNOGRAPHIQUE** d’un **MINEUR OU PERSONNE AYANT L’APPARENCE D’UN MINEUR**',
         moral: '**CONSCIENCE DU CARACTÈRE PORNOGRAPHIQUE ET DE LA MINORITÉ (OU APPARENCE)**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : depuis la loi du 21 avril 2021, la détention et la consultation habituelle ou payante sont punies de 5 ans / 75 000 €, comme la fabrication en vue de diffusion — l’ancien quantum de 2 ans / 30 000 € n’existe plus.',
       },
       {
         infraction:
           '**La diffusion d’un message à caractère violent, terroriste, pornographique ou dangereux susceptible d’être vu par un mineur**',
         legal: 'Art. 227-24 al. 1 C.P. (prévoit et réprime)',
         materiel:
-          '**DIFFUSION** (selon modalités du texte) d’un **MESSAGE** violent, incitant au terrorisme, pornographique ou dangereux / **SUSCEPTIBLE D’ÊTRE VU OU PERÇU PAR UN MINEUR**',
+          '**FABRIQUER, TRANSPORTER, DIFFUSER** (par quelque moyen et sur quelque support que ce soit) **OU FAIRE COMMERCE** d’un **MESSAGE** à caractère violent, incitant au terrorisme, pornographique ou de nature à porter gravement atteinte à la dignité humaine ou à inciter des mineurs à se livrer à des jeux les mettant physiquement en danger / **SUSCEPTIBLE D’ÊTRE VU OU PERÇU PAR UN MINEUR**',
         moral: '**CONSCIENCE DE LA DIFFUSION ET DU CONTENU**',
         priorite: 'secours' as const,
       },
@@ -607,9 +618,10 @@ export const recapSectionsF03F07 = [
         infraction: '**La provocation à la pédopornographie**',
         legal: 'Art. 227-28-3 C.P. (prévoit et réprime)',
         materiel:
-          '**PROVOCATION** d’un second **À COMMETTRE** les faits du **227-23** / **PAR ORDRE, DON D’INSTRUCTIONS, DON OU OFFRE DE MOYENS**',
+          '**OFFRES, PROMESSES, DONS, PRÉSENTS OU AVANTAGES QUELCONQUES** faits à une personne **AFIN QU’ELLE COMMETTE À L’ENCONTRE D’UN MINEUR** l’un des crimes ou délits visés aux art. **222-22 à 222-31, 225-5 à 225-11, 227-22, 227-23, 227-25 à 227-28 C.P.** / **INFRACTION PROVOQUÉE NI COMMISE NI TENTÉE**',
         moral: '**VOLONTÉ DE PROVOQUER LA COMMISSION**',
         priorite: 'secours' as const,
+        noteExamen: 'Piège : l’infraction provoquée ne doit avoir été ni commise ni tentée — sinon, c’est la complicité qui s’applique.',
       },
       {
         infraction: '**Les atteintes sexuelles sur mineur de quinze ans par un majeur**',
@@ -664,7 +676,7 @@ export const recapSectionsF03F07 = [
           '**Le port ou le transport sans motif légitime d’armes, munitions ou éléments des catégories C ou D (hors faible dangerosité non visée)**',
         legal: 'Art. L. 317-8 C.S.I. (prévoit et réprime)',
         materiel:
-          '**PORT** : arme **SUR SOI, UTILISABLE IMMÉDIATEMENT** / **TRANSPORT** : arme **AUPRÈS DE SOI, INUTILISABLE IMMÉDIATEMENT** / **HORS DU DOMICILE** / d’**ARMES, MUNITIONS OU LEURS ÉLÉMENTS** de **CATÉGORIE C** ou de **CATÉGORIE D FIGURANT SUR LISTE** fixée par arrêté, **ÉLÉMENTS INCLUS** / **SANS MOTIF LÉGITIME**, sauf exceptions des **L. 315-1 et L. 315-2 C.S.I.** / **MÊME EN ÉTANT RÉGULIÈREMENT DÉTENTEUR** — **exception** : les matériels de **FAIBLE DANGEROSITÉ** figurant sur la liste dédiée sont exclus',
+          '**PORT** : arme **SUR SOI, UTILISABLE IMMÉDIATEMENT** / **TRANSPORT** : arme **AUPRÈS DE SOI, INUTILISABLE IMMÉDIATEMENT** / **HORS DU DOMICILE** / d’**ARMES, MUNITIONS OU LEURS ÉLÉMENTS** de **CATÉGORIE C** ou de **CATÉGORIE D**, **À L’EXCEPTION DE CEUX QUI PRÉSENTENT UNE FAIBLE DANGEROSITÉ ET FIGURENT SUR UNE LISTE FIXÉE PAR ARRÊTÉ** / **SANS MOTIF LÉGITIME**, sauf exceptions des **L. 315-1 et L. 315-2 C.S.I.** / **MÊME EN ÉTANT RÉGULIÈREMENT DÉTENTEUR** — **exception** : les matériels de **FAIBLE DANGEROSITÉ** figurant sur la liste dédiée sont exclus',
         moral:
           '**VOLONTÉ DE PORTER OU TRANSPORTER UNE ARME EN DEHORS DE SON DOMICILE** / **CONSCIENCE DE PORTER OU TRANSPORTER UNE ARME SANS MOTIF LÉGITIME**',
         priorite: 'freq' as const,

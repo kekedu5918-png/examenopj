@@ -204,7 +204,7 @@ export const flashcardsF04: Flashcard[] = [
     'Association de malfaiteurs',
     '**Groupe structuré en vue de préparer des crimes ou délits ≥ 5 ans de peine.**',
     '*Art. 450-1 du Code pénal* — **à distinguer** de la bande organisée (*132-71*), circonstance aggravante.',
-    `**MATÉRIEL :** entente ou groupement ; visant préparation d’infractions punies d’au moins 5 ans (ou crimes 10 ans pour qualification crime) ; faits matériels de préparation ; au moins 2 personnes.
+    `**MATÉRIEL :** entente ou groupement ; visant la préparation, caractérisée par un ou plusieurs faits matériels, d’un ou plusieurs crimes ou d’un ou plusieurs délits punis d’au moins cinq ans d’emprisonnement. Échelle des peines (loi du 13 juin 2025) : crime préparé puni de la réclusion criminelle à perpétuité ou à répression aggravée en bande organisée → 15 ans de réclusion criminelle (crime) ; autres crimes préparés ou délits punis de dix ans → 10 ans d’emprisonnement ; délits punis d’au moins cinq ans → 5 ans d’emprisonnement.
 
 **MORAL :** participation sciemment volontaire ; connaissance du but.`,
     'NON',

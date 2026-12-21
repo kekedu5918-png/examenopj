@@ -33,6 +33,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONNAISSANCE DE LA NATURE MORTELLE DE LA SUBSTANCE EMPLOYÉE** / **INTENTION DE DONNER LA MORT**',
       priorite: 'secours',
+        noteExamen: 'Piège : infraction formelle — elle est consommée dès l’emploi ou l’administration de substances de nature à entraîner la mort, même si la victime survit.',
     },
     {
       infraction: '**L\'homicide involontaire**',
@@ -100,6 +101,7 @@ export const recapSectionF01P1 = {
       moral:
         '**LA CONNAISSANCE DU CARACTÈRE NUISIBLE DE LA SUBSTANCE** / **L\'INTENTION DE NUIRE À LA SANTÉ PHYSIQUE OU PSYCHIQUE DE LA PERSONNE**',
       priorite: 'secours',
+        noteExamen: 'Piège : pas de peine propre — les peines sont celles des violences (art. 222-7 à 222-14-1) selon le résultat causé.',
     },
     {
       infraction: '**Le viol**',
@@ -146,7 +148,7 @@ export const recapSectionF01P1 = {
       materiel:
         '**HARCÈLEMENT SEXUEL EXIGEANT DES ACTES RÉPÉTÉS** / **OU HARCÈLEMENT SEXUEL RÉSULTANT DE LA COMMISSION D\'UN ACTE UNIQUE**',
       moral:
-        '**CONSCIENCE DE L\'AUTEUR DE SE LIVRER À UN ACTE DE HARCÈLEMENT** / **VOLONTÉ POUR L\'AUTEUR D\'OBTENIR UN ACTE DE NATURE SEXUELLE**',
+        '**CONSCIENCE D\'IMPOSER DES PROPOS OU COMPORTEMENTS À CONNOTATION SEXUELLE OU SEXISTE** / **POUR LA FORME ASSIMILÉE (PRESSION GRAVE, MÊME NON RÉPÉTÉE) : BUT RÉEL OU APPARENT D\'OBTENIR UN ACTE DE NATURE SEXUELLE, POUR L\'AUTEUR OU POUR UN TIERS**',
       priorite: 'freq',
       noteExamen: 'Piège : propos ou comportements à connotation sexuelle ou sexiste répétés, ou pression grave même non répétée en vue d’obtenir un acte de nature sexuelle.',
     },
@@ -175,6 +177,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE D\'EXERCER UNE PRESSION SUR LA VICTIME EN VUE DE LA CONTRAINDRE À FAIRE OU NE PAS FAIRE UN ACTE DÉTERMINÉ**',
       priorite: 'secours',
+        noteExamen: 'Piège : sans l’ordre de remplir une condition, ce n’est pas l’art. 222-18 mais l’art. 222-17 (menace sans condition).',
     },
     {
       infraction: '**Les menaces de mort — avec condition**',
@@ -183,6 +186,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE D\'EXERCER UNE PRESSION SUR LA VICTIME EN VUE DE LA CONTRAINDRE À FAIRE OU NE PAS FAIRE UN ACTE DÉTERMINÉ**',
       priorite: 'secours',
+        noteExamen: 'Piège : la condition est l’élément qui fait basculer de l’art. 222-17 al. 2 (3 ans) à l’art. 222-18 al. 2 (5 ans).',
     },
     {
       infraction: '**Les blessures involontaires — ITT > 3 mois**',
@@ -277,6 +281,7 @@ export const recapSectionF01P1 = {
       moral:
         '**LA MALVEILLANCE** / **VOLONTÉ DE TROUBLER LA TRANQUILLITÉ D\'AUTRUI**',
       priorite: 'secours',
+        noteExamen: 'Piège : les appels et messages exigent la réitération ; les agressions sonores, non.',
     },
     {
       infraction: '**L\'homicide routier**',

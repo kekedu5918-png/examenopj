@@ -173,7 +173,7 @@ const cardsTransversal: HubCard[] = [
     badge: 'Premium',
     badgeClass: 'bg-white text-[#9a6b12]',
     exam: 'transversal',
-    duration: '≈ 3 h',
+    duration: '3 h + 4 h + oral',
   },
   {
     href: '/entrainement/parcours/cadres-enquetes',

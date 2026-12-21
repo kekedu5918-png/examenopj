@@ -129,7 +129,7 @@ export function SessionComplete({
             ))}
           </ul>
           {mistakesQueued > 0 ? (
-            <p className="mt-3 text-sm text-[#5f5f64]">{mistakesQueued} question{mistakesQueued > 1 ? 's' : ''} ajoutée{mistakesQueued > 1 ? 's' : ''} à votre file d’erreurs.</p>
+            <p className="mt-3 text-sm text-[#5f5f64]">{mistakesQueued} question{mistakesQueued > 1 ? 's' : ''} ajoutée{mistakesQueued > 1 ? 's' : ''} à ta file d’erreurs.</p>
           ) : null}
         </div>
       ) : null}
@@ -142,7 +142,7 @@ export function SessionComplete({
             hasMistakes && reviewBlockedByQuota
               ? {
                   label: 'Reprendre la file d’erreurs demain',
-                  detail: 'Quota gratuit du jour atteint : vos erreurs restent en file pour demain, à froid.',
+                  detail: 'Quota gratuit du jour atteint : tes erreurs restent en file pour demain, à froid.',
                   onClick: onContinue,
                 }
               : hasMistakes

@@ -69,9 +69,9 @@ export const quizQuestionsF04: QuizQuestion[] = [
     id: 'f04-q07',
     question: "L'outrage suppose notamment que les propos ou écrits soient :",
     options: [
-      'La personne est l’ascendant, le descendant, le frère, la sœur ou le conjoint de l’auteur, ou tenue au secret professionnel',
+      'Adressés à un tiers absent des lieux',
       'Non publics et adressés à l’agent',
-      'La sollicitation ou l’agrément d’offres, promesses, dons ou avantages pour accomplir ou s’abstenir d’accomplir un acte de sa fonction',
+      'Publics et diffusés devant des témoins',
       'Diffusés sur internet uniquement',
     ],
     correctIndex: 1,

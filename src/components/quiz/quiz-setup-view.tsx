@@ -87,7 +87,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
           ) : null}
 
           <section aria-label='Lancer une session' className='mt-5 rounded-3xl border border-[#1b4d3e]/30 bg-[#ffffff] p-5 shadow-ij-card'>
-            <p className='text-sm font-semibold text-[#111113]'>Prêt quand vous l’êtes</p>
+            <p className='text-sm font-semibold text-[#111113]'>Prêt quand tu l’es</p>
             <p className='mt-1 text-sm text-[#5f5f64]'>{summary}</p>
             <button
               type='button'
@@ -108,7 +108,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               </button>
             ) : null}
             {poolPreviewLength === 0 ? (
-              <p className='mt-3 text-sm text-[#c0392b]'>Aucune question pour cette sélection : personnalisez ci-dessous ou choisissez « Tout mélangé ».</p>
+              <p className='mt-3 text-sm text-[#c0392b]'>Aucune question pour cette sélection : personnalise ci-dessous ou choisis « Tout mélangé ».</p>
             ) : null}
           </section>
 

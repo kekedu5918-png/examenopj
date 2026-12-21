@@ -114,7 +114,7 @@ export function Epreuve3Sections() {
         </p>
         <p className='mt-3 text-sm text-ij-text-muted'>
           Le compte-rendu téléphonique au parquet garde une valeur pédagogique pour structurer l’oral, mais le format exact
-          est celui fixé par votre session et le livret de l’examen OPJ.
+          est celui fixé par ta session et le livret de l’examen OPJ.
         </p>
       </GlassCard>
 
@@ -207,11 +207,11 @@ export function Epreuve3Sections() {
 
       <Phase1Card n={5} title="SOLLICITER SON INTERLOCUTEUR">
         <p className='text-sm leading-relaxed text-ij-text-muted'>
-          Sur sollicitation de votre interlocuteur, effectuer des propositions de nouveaux actes d&apos;investigation, de
+          Sur sollicitation de ton interlocuteur, effectuer des propositions de nouveaux actes d&apos;investigation, de
           mesures à prendre ou exprimer un point de vue.
         </p>
         <p className='text-sm text-ij-warning'>
-          Ni en service, ni à l&apos;examen oral, vos interlocuteurs ne se contenteront d&apos;un argument tel que «
+          Ni en service, ni à l&apos;examen oral, tes interlocuteurs ne se contenteront d&apos;un argument tel que «
           j&apos;appelle le parquet » ou « je vous appelle ». Ce sont des obligations incontournables.
         </p>
       </Phase1Card>
@@ -304,7 +304,7 @@ export function Epreuve3Sections() {
   const flecheContent = (
     <div className='space-y-8'>
       <p className='text-sm text-ij-text-muted'>
-        Tous les actes en partant de votre saisine jusqu&apos;à la date et l&apos;heure de votre avis. Il faut également
+        Tous les actes en partant de ta saisine jusqu&apos;à la date et l&apos;heure de ton avis. Il faut également
         anticiper sur la suite des investigations.
       </p>
       <div>

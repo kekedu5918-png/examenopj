@@ -26,7 +26,7 @@ export const SUJETS_ORAL: SujetOral[] = [
     titre: 'Le vol de nuit dans la pharmacie',
     enonce: [
       'À 3 h 40, l’alarme d’une pharmacie se déclenche. Sur place, la vitrine est brisée ; un homme est interpellé à 3 h 55 dans la réserve, un sac de médicaments et 600 € de caisse à ses pieds. Il est placé en garde à vue à 4 h 10 et demande un avocat.',
-      'Vous appelez le procureur de permanence à 4 h 30 pour rendre compte et recueillir ses instructions.',
+      'Tu appelles le procureur de permanence à 4 h 30 pour rendre compte et recueillir ses instructions.',
     ],
     attendusPreparation: [
       'Cadre : flagrance (délit en train de se commettre / temps très voisin), à annoncer dès le chapeau.',
@@ -40,7 +40,7 @@ export const SUJETS_ORAL: SujetOral[] = [
     titre: 'L’accident et la fuite',
     enonce: [
       'À 22 h 15, un piéton est percuté par un véhicule qui prend la fuite (ITT prévisible de plus de 3 mois). La plaque, relevée par un témoin, permet d’interpeller le conducteur à son domicile à 23 h 40 ; son alcootest est positif. Il est placé en garde à vue à 23 h 55.',
-      'Vous rendez compte au procureur le lendemain à 8 h 00, avant la demande de prolongation éventuelle.',
+      'Tu rends compte au procureur le lendemain à 8 h 00, avant la demande de prolongation éventuelle.',
     ],
     attendusPreparation: [
       'Cadre à discuter honnêtement : flagrance ou préliminaire selon l’enchaînement des diligences — le jury attend la discussion, pas un réflexe.',
@@ -53,8 +53,8 @@ export const SUJETS_ORAL: SujetOral[] = [
     id: 'oral-temoin-suspect',
     titre: 'Le témoin qui devient suspect',
     enonce: [
-      'Dans une enquête préliminaire pour escroqueries en ligne, un « témoin » entendu librement reconnaît à mi-audition avoir lui-même créé deux des faux sites utilisés. Vous interrompez l’audition.',
-      'Vous appelez le procureur pour rendre compte de ce changement de situation et proposer la suite.',
+      'Dans une enquête préliminaire pour escroqueries en ligne, un « témoin » entendu librement reconnaît à mi-audition avoir lui-même créé deux des faux sites utilisés. Tu interromps l’audition.',
+      'Tu appelles le procureur pour rendre compte de ce changement de situation et proposer la suite.',
     ],
     attendusPreparation: [
       'Le point central : bascule de statut, raisons plausibles de soupçonner, droits à notifier avant toute nouvelle question (art. 61-1 ou garde à vue selon la contrainte envisagée).',
@@ -67,7 +67,7 @@ export const SUJETS_ORAL: SujetOral[] = [
     titre: 'L’entrepôt de nuit (version orale)',
     enonce: [
       'Même affaire que le sujet écrit de calibration : vol avec effraction dans un entrepôt, un auteur interpellé en flagrance, un salarié complice identifié le lendemain par la vidéoprotection.',
-      'Vous rendez compte au procureur au moment où l’identification du salarié tombe : état de l’enquête, mesures en cours, suites proposées.',
+      'Tu rends compte au procureur au moment où l’identification du salarié tombe : état de l’enquête, mesures en cours, suites proposées.',
     ],
     attendusPreparation: [
       'Rendre compte d’une enquête en cours : ce qui est établi, ce qui est en cours, ce qui reste à faire — dans cet ordre.',
@@ -80,7 +80,7 @@ export const SUJETS_ORAL: SujetOral[] = [
     titre: 'Les violences au domicile',
     enonce: [
       'À 21 h 30, les voisins alertent : cris et coups dans l’appartement du dessus. Sur place, une femme présente des traces de coups (ITT à déterminer), son conjoint, alcoolisé, reconnaît « une dispute » et nie les coups. Deux enfants sont présents.',
-      'Vous appelez le procureur à 22 h 15 : mesures prises, protection de la victime et des enfants, sort du conjoint.',
+      'Tu appelles le procureur à 22 h 15 : mesures prises, protection de la victime et des enfants, sort du conjoint.',
     ],
     attendusPreparation: [
       'Mesures de protection d’abord : victime (examen médical, mise en sécurité), enfants (signalement et mesures prévues par le texte).',
@@ -93,7 +93,7 @@ export const SUJETS_ORAL: SujetOral[] = [
     titre: 'Les stupéfiants dans le véhicule',
     enonce: [
       'Lors d’un contrôle routier à 18 h 20, 480 g de résine de cannabis et une balance sont découverts sous le siège d’un véhicule. Le conducteur, 24 ans, dit transporter « pour un ami ». Il est placé en garde à vue à 18 h 45.',
-      'Vous rendez compte au procureur à 20 h 00 : cadre du contrôle et de la fouille, qualification envisagée, suites proposées.',
+      'Tu rends compte au procureur à 20 h 00 : cadre du contrôle et de la fouille, qualification envisagée, suites proposées.',
     ],
     attendusPreparation: [
       'Régularité du contrôle et de la fouille du véhicule : fondement et conditions, sans réciter hors sujet.',
@@ -150,7 +150,7 @@ export const SCRIPT_BINOME = {
 };
 
 export const PROTOCOLE_ENREGISTREMENT = [
-  'Option 1 — enregistreur du site : le module d’oral propose un enregistrement audio dans le navigateur (MediaRecorder). L’enregistrement reste sur l’appareil, rien n’est envoyé ni conservé côté serveur : réécoutez-le avec la grille d’écoute, puis supprimez-le.',
-  'Option 2 — téléphone : si le navigateur ne permet pas l’enregistrement, utilisez le dictaphone du téléphone, posé à un mètre, et réécoutez avec la même grille.',
+  'Option 1 — enregistreur du site : le module d’oral propose un enregistrement audio dans le navigateur (MediaRecorder). L’enregistrement reste sur l’appareil, rien n’est envoyé ni conservé côté serveur : réécoute-le avec la grille d’écoute, puis supprime-le.',
+  'Option 2 — téléphone : si le navigateur ne permet pas l’enregistrement, utilise le dictaphone du téléphone, posé à un mètre, et réécoute avec la même grille.',
   'Dans les deux cas : un seul critère par réécoute. Première écoute pour les faits et les heures, deuxième pour les qualifications, troisième pour la posture (débit, phrases terminées, demandes nettes).',
 ];
