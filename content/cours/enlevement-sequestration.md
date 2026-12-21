@@ -37,6 +37,13 @@ schemaMemo:
       Contenu: Retenir contre son gré, privation prolongée
     - Mode: Séquestration
       Contenu: Détention doublée d’inconfort / isolement (doctrine)
+essentiel:
+  etiquettes: ["Quoi", "Élément moral", "Peine", "Aggravations", "Piège"]
+  quoi: "Crime consistant, sans titre légal, à arrêter, enlever, détenir ou séquestrer une personne, chaque verbe étant autonome."
+  quand: "Élément moral : conscience d'entraver la liberté d'aller et venir ; vérifier l'absence d'ordre ou de titre légal."
+  pouvoirs: "20 ans de réclusion en forme simple, 30 ans si mutilation ou infirmité, perpétuité si torture, barbarie ou mort."
+  delai: "Prise d'otage pour rançon, crime ou impunité réprimée par l'art. 224-4 ; victime mineure de 15 ans aggravante."
+  piege: "Retenir la mort à la fois comme homicide et comme simple circonstance aggravée de la séquestration."
 blocs:
   definition: >-
     Le fait, sans ordre des autorités constituées et hors les cas prévus par la loi, d’arrêter, d’enlever, de

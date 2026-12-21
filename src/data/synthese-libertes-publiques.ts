@@ -2,16 +2,16 @@ import type { SyntheseTheme } from './syntheses-types';
 
 /**
  * Synthèse libertés publiques, résumée du cours officiel.
- * Périmètre prudent : notion, sources, hiérarchie, régimes, recours,
- * Défenseur des droits, CNIL, manifestations, attroupements, presse.
- * Les développements détaillés (histoire, séjour, circulation, vie
- * privée, discriminations) sont signalés en limites, pas repris ici.
+ * Périmètre : notion, sources, hiérarchie, régimes, recours,
+ * Défenseur des droits, CNIL, sûreté, vie privée, manifestations,
+ * attroupements, presse. Histoire détaillée, séjour, circulation et
+ * discriminations restent signalés en limites, pas repris ici.
  */
 export const LIBERTES_PUBLIQUES: SyntheseTheme = {
   slug: 'libertes-publiques',
   titre: 'Libertés publiques',
   description:
-    'Notion et sources, hiérarchie des normes, régimes répressif et préventif, recours et QPC, Défenseur des droits, CNIL, manifestations, attroupements et presse.',
+    'Notion et sources, hiérarchie des normes, régimes, recours et QPC, Défenseur des droits, CNIL, sûreté, vie privée, manifestations, attroupements et presse.',
   source: 'Support officiel — Les libertés publiques, version au 01/12/2025',
   stats: [
     { valeur: '1789', label: 'Déclaration des droits de l’homme et du citoyen' },
@@ -145,6 +145,66 @@ export const LIBERTES_PUBLIQUES: SyntheseTheme = {
       ],
     },
     {
+      id: 'surete',
+      titre: 'Sûreté ou liberté individuelle',
+      essentiel:
+        'Nul ne peut être arrêté ou détenu que dans les cas déterminés par la loi et selon ses formes : l’autorité judiciaire, gardienne de la liberté individuelle, contrôle toute privation de liberté.',
+      points: [
+        'Fondements : article 7 de la Déclaration de 1789 (cas et formes déterminés par la loi) et article 66 de la Constitution de 1958 (nul ne peut être arbitrairement détenu).',
+        'Deux logiques : sanction d’un trouble à l’ordre public, décidée par l’autorité judiciaire ; ou préservation de l’ordre public, décidée par l’autorité administrative, dans des cas exceptionnels et limités.',
+        'Quatre garanties en matière pénale : légalité des délits et des peines, non-rétroactivité de la loi pénale plus sévère (rétroactivité de la loi plus douce), présomption d’innocence, respect des règles de procédure pénale.',
+        'Mesures judiciaires : garde à vue, contrôles, vérifications et relevés d’identité, mandats, contrôle judiciaire, détention provisoire, emprisonnement et réclusion.',
+        'Rétention de sûreté : mesure exceptionnelle après une peine de réclusion d’au moins 15 ans pour les crimes visés, si la cour d’assises l’a prévue ; un an renouvelable, surveillance de sûreté de 2 ans renouvelable à défaut.',
+        'Mesures administratives : interdiction de paraître liée au trafic de stupéfiants (1 mois au plus, jamais le domicile), assignation à résidence en circonstances exceptionnelles, retenues de 4 heures au plus (vérification de situation, perquisition administrative, visite domiciliaire), soins psychiatriques sans consentement.',
+        'Protection judiciaire : le juge décide lui-même la mesure ou contrôle sa légalité et les conditions de la détention, y compris pour les mesures administratives.',
+        'Sanctions de l’arbitraire : arrestation ou détention arbitraire par un fonctionnaire (art. 432-4 à 432-6 du code pénal), par un particulier (art. 224-1), indemnisation de la détention provisoire abusive.',
+      ],
+      tableau: {
+        colonnes: ['', 'Mesure judiciaire', 'Mesure administrative'],
+        lignes: [
+          ['Finalité', 'Sanctionner, instruire, juger', 'Préserver ou rétablir l’ordre public'],
+          ['Décidée par', 'Autorité judiciaire, policiers dans les cas légaux', 'Préfet, ministre, autorité de police administrative'],
+          ['Exemples', 'Garde à vue, mandat, détention provisoire', 'Assignation à résidence, retenue de 4 heures'],
+          ['Contrôle', 'Juge judiciaire, gardien de la liberté individuelle', 'Juge judiciaire également'],
+        ],
+      },
+      pieges: [
+        'Sûreté ne veut pas dire absence de privation de liberté : elle exige un cas prévu par la loi, ses formes, et un contrôle judiciaire.',
+        'Une mesure administrative privative de liberté n’est pas une sanction : sa finalité est préventive, et elle reste limitée et contrôlée.',
+      ],
+    },
+    {
+      id: 'vie-privee',
+      titre: 'Vie privée, correspondances et domicile',
+      essentiel:
+        'Chacun a droit au respect de sa vie privée : vidéoprotection autorisée et limitée, atteintes pénales ciblées, secret des correspondances et inviolabilité du domicile, avec des exceptions strictement prévues par la loi.',
+      points: [
+        'Fondements : article 8 de la Convention européenne des droits de l’homme, article 9 du code civil, loi du 17 juillet 1970 ; rattachement à l’article 2 de la Déclaration de 1789 par le Conseil constitutionnel (23 juillet 1999).',
+        'Vidéoprotection sur la voie publique : finalités listées par la loi, autorisation du préfet après avis de la commission départementale, 5 ans renouvelable ; jamais l’intérieur des immeubles d’habitation ni, de façon spécifique, leurs entrées.',
+        'Enregistrements de vidéoprotection : destruction dans le délai fixé par l’autorisation, 1 mois au plus, hors enquête de flagrance, préliminaire ou information judiciaire.',
+        'Caméras individuelles des policiers et gendarmes : pas d’enregistrement permanent, caméra apparente avec signal, personnes informées sauf impossibilité, accès limité aux nécessités du service.',
+        'Protection pénale : atteinte à l’intimité de la vie privée (art. 226-1 : paroles privées, image en lieu privé, localisation, sans consentement), conservation ou diffusion de l’enregistrement (226-2), diffusion d’images sexuelles sans accord (226-2-1), voyeurisme (226-3-1), montage ou contenu généré algorithmiquement sans consentement (226-8).',
+        'Secret des correspondances : atteinte par un particulier (art. 226-15, y compris par voie électronique) ou par une personne publique dans ses fonctions (art. 432-9 : 3 ans et 45 000 €), hors les cas prévus par la loi.',
+        'Interceptions judiciaires : juge d’instruction, peine encourue d’au moins 3 ans d’emprisonnement, 4 mois au plus renouvelables dans les mêmes conditions ; protections renforcées pour avocats, parlementaires et magistrats.',
+        'Domicile : notion extensive, lieu où l’on a le droit de se dire chez soi, y compris résidence secondaire, chambre d’hôtel, dépendances proches et lieux normalement clos ; le véhicule n’est pas un domicile sauf s’il est aménagé pour l’habitation.',
+        'Violation de domicile : par un particulier (art. 226-4, introduction par manœuvres, menaces, voies de fait ou contrainte, ou maintien) ou par une personne publique hors cas légaux (art. 432-8 : 2 ans et 30 000 €).',
+        'Entrée des policiers dans un domicile : heures légales de 6 heures à 21 heures en principe ; hors de ces heures, cas limités comme la réclamation de l’intérieur, l’incendie ou l’inondation, l’assistance à personne en péril, la criminalité organisée ou l’état de nécessité.',
+      ],
+      tableau: {
+        colonnes: ['Protection', 'Texte repère', 'Exception ou limite'],
+        lignes: [
+          ['Vie privée', 'Art. 9 du code civil, art. 226-1 du code pénal', 'Consentement, faits notoires'],
+          ['Vidéoprotection', 'Autorisation préfectorale, 5 ans', 'Conservation 1 mois au plus, pas l’intérieur des habitations'],
+          ['Correspondances', 'Art. 226-15 et 432-9 du code pénal', 'Interceptions du juge d’instruction, 4 mois renouvelables'],
+          ['Domicile', 'Art. 226-4 et 432-8 du code pénal', 'Cas légaux, heures de 6 h à 21 h en principe'],
+        ],
+      },
+      pieges: [
+        'Un enregistrement obtenu avec consentement peut quand même fonder un délit s’il est diffusé sans accord quand il porte sur des paroles ou images à caractère sexuel.',
+        'Le véhicule n’est ni un domicile ni son prolongement, sauf aménagé pour l’habitation : sa fouille n’est pas une perquisition.',
+      ],
+    },
+    {
       id: 'manifestations-presse',
       titre: 'Manifestations, attroupements et presse',
       essentiel:
@@ -256,9 +316,37 @@ export const LIBERTES_PUBLIQUES: SyntheseTheme = {
       reponse: '3 mois pour l’action publique et civile ; 1 an pour certains délits à caractère discriminatoire.',
       source: 'Support officiel — Les libertés publiques, liberté de la presse',
     },
+    {
+      id: 'lp-13',
+      question: 'Quels textes fondent la sûreté, et qui en est le gardien ?',
+      reponse:
+        'Article 7 de la Déclaration de 1789 et article 66 de la Constitution de 1958 ; l’autorité judiciaire est gardienne de la liberté individuelle.',
+      source: 'Support officiel — Les libertés publiques, sûreté',
+    },
+    {
+      id: 'lp-14',
+      question: 'Durée maximale d’une retenue administrative de vérification, et qui peut y mettre fin ?',
+      reponse:
+        '4 heures au plus à compter du début du contrôle ; le procureur de la République, informé dès le début, peut y mettre fin à tout moment.',
+      source: 'Support officiel — Les libertés publiques, sûreté',
+    },
+    {
+      id: 'lp-15',
+      question: 'Durée d’autorisation d’un système de vidéoprotection et conservation maximale des enregistrements ?',
+      reponse:
+        'Autorisation de 5 ans renouvelable ; enregistrements détruits dans le délai fixé, 1 mois au plus, hors procédure pénale.',
+      source: 'Support officiel — Les libertés publiques, vie privée',
+    },
+    {
+      id: 'lp-16',
+      question: 'Quelles sont les heures légales d’entrée dans un domicile, et un véhicule est-il un domicile ?',
+      reponse:
+        'De 6 heures à 21 heures en principe, hors cas limités prévus par la loi. Le véhicule n’est pas un domicile, sauf s’il est aménagé pour l’habitation.',
+      source: 'Support officiel — Les libertés publiques, domicile',
+    },
   ],
   limites: [
-    'Synthèse de révision, pas un substitut au cours : les chapitres détaillés sur la sûreté et les mesures privatives de liberté, la liberté d’aller et venir, le séjour des étrangers, la police de la circulation, la vie privée (vidéoprotection, domicile, correspondances) et les discriminations ne sont pas développés ici.',
+    'Synthèse de révision, pas un substitut au cours : la liberté d’aller et venir, le séjour des étrangers, la police de la circulation et les discriminations ne sont pas développés ici ; sûreté et vie privée sont résumées à leurs repères, sans le détail de chaque mesure.',
     'L’évolution historique des libertés publiques avant 1958 est seulement esquissée par ses grandes dates.',
     'Les seuils de concentration de la presse et le statut détaillé des journalistes ne sont pas repris : à relire dans le cours si le sujet tombe.',
   ],

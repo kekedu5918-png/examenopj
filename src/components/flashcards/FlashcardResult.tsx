@@ -1,7 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
+
+import { SessionReturnPanel } from '@/components/session/SessionReturnPanel';
+import type { SessionReturnSummary } from '@/lib/session-return';
 
 type FlashcardResultProps = {
   know: number;
@@ -10,6 +12,8 @@ type FlashcardResultProps = {
   /** Quota gratuit du jour atteint : relancer ne servirait aucune carte. */
   quotaExhausted?: boolean;
   quotaPerDay?: number | null;
+  /** Bilan retour (lot A) : sécurisé, demain, point faible, progression. */
+  retour?: SessionReturnSummary;
   onReviewWeak: () => void;
   onRestartAll: () => void;
   onChangeTheme: () => void;
@@ -66,6 +70,7 @@ export function FlashcardResult({
   dontKnow,
   quotaExhausted = false,
   quotaPerDay = null,
+  retour,
   onReviewWeak,
   onRestartAll,
   onChangeTheme,
@@ -104,30 +109,33 @@ export function FlashcardResult({
           strokeClass='stroke-[#c0392b]'
         />
       </div>
-      <section aria-label='Et demain' className='mx-auto max-w-lg rounded-2xl border border-[#e6e6e1] bg-white px-5 py-4 shadow-ij-card'>
-        <h3 className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>Et demain</h3>
-        <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
-          {dontKnow > 0
-            ? `Les ${dontKnow} carte${dontKnow > 1 ? 's' : ''} « je ne sais pas » reviennent demain. Les autres sont reprogrammées selon leur intervalle de répétition espacée — la session du jour vous dira ce qui est dû.`
-            : 'Aucune carte « je ne sais pas » : rien ne revient demain pour cette session. Les cartes revues sont reprogrammées selon leur intervalle de répétition espacée.'}
-        </p>
-      </section>
-      {quotaExhausted ? (
-        <section aria-label='Quota du jour atteint' className='mx-auto max-w-lg rounded-2xl border border-[#9a6b12]/30 bg-white px-5 py-4 text-center shadow-ij-card'>
-          <p className='text-sm leading-relaxed text-[#5f5f64]'>
-            Quota gratuit du jour atteint{quotaPerDay != null ? ` (${quotaPerDay} cartes)` : ''} : les
-            prochaines cartes reviennent demain. Premium débloque les flashcards en illimité.
-          </p>
-          <Link
-            href='/pricing'
-            className='mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#1b4d3e] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-95'
-          >
-            Voir Premium
-          </Link>
-        </section>
+      {retour ? (
+        <SessionReturnPanel
+          summary={retour}
+          className='mx-auto max-w-lg'
+          nextAction={
+            quotaExhausted
+              ? {
+                  label: 'Voir Premium',
+                  detail: `Quota gratuit du jour atteint${quotaPerDay != null ? ` (${quotaPerDay} cartes)` : ''} : les prochaines cartes reviennent demain, Premium débloque l’illimité.`,
+                  href: '/pricing',
+                }
+              : review + dontKnow > 0
+                ? {
+                    label: 'Revoir les non maîtrisées maintenant',
+                    detail: 'Ou demain, à froid : elles sont déjà reprogrammées.',
+                    onClick: onReviewWeak,
+                  }
+                : {
+                    label: 'Continuer',
+                    detail: 'Session bouclée sans carte à retravailler.',
+                    onClick: onChangeTheme,
+                  }
+          }
+        />
       ) : null}
       <div className='flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center'>
-        {!quotaExhausted && review + dontKnow > 0 ? (
+        {!retour && !quotaExhausted && review + dontKnow > 0 ? (
           <button
             type='button'
             onClick={onReviewWeak}
@@ -145,13 +153,15 @@ export function FlashcardResult({
             Recommencer tout
           </button>
         ) : null}
-        <button
-          type='button'
-          onClick={onChangeTheme}
-          className='min-h-[52px] rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-6 py-4 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
-        >
-          Continuer
-        </button>
+        {retour && !quotaExhausted && review + dontKnow === 0 ? null : (
+          <button
+            type='button'
+            onClick={onChangeTheme}
+            className='min-h-[52px] rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-6 py-4 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
+          >
+            Continuer
+          </button>
+        )}
       </div>
     </motion.div>
   );

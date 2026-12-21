@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 
 import { HomeFaqSection } from '@/components/home/home-faq-section';
 import { HomeInfractionsSeoIndex } from '@/components/home/home-infractions-seo-index';
-import { HomePageClient } from '@/components/home/home-page-client';
+import { HomePageClient, type HomeResume } from '@/components/home/home-page-client';
 import { HomeFaqJsonLd } from '@/components/seo/home-faq-json-ld';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { quizQuestions } from '@/data/quiz-questions';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
+import { getSession } from '@/features/account/controllers/get-session';
+import { getDailyHabit } from '@/features/habit/get-daily-habit';
 import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
@@ -21,7 +23,14 @@ export const metadata: Metadata = {
   ...openGraphForPage('/', homeTitle, homeDescription),
 };
 
-export default function HomePage() {
+/**
+ * Accueil hybride (2026-12-20) : la session est lue côté serveur.
+ * Visiteur anonyme → vitrine nouveau (promesse, présentation de la méthode,
+ * preuve, prix). Visiteur connecté → bloc « Reprendre » en première
+ * section (mission, dues, point faible réels) et présentation repliée.
+ * Tout échec de lecture retombe sur la vitrine anonyme, jamais d’erreur.
+ */
+export default async function HomePage() {
   const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
   const infractionPreview = catalog.slice(0, 12).map((i) => {
     const fam = i.family;
@@ -33,10 +42,50 @@ export default function HomePage() {
     };
   });
 
+  let resume: HomeResume | null = null;
+  try {
+    const session = await getSession();
+    if (session) {
+      const habit = await getDailyHabit(session.user.id, null).catch(() => null);
+      if (habit) {
+        const displayName =
+          (session.user.user_metadata as { full_name?: string } | null)?.full_name?.trim() ||
+          session.user.email?.split('@')[0] ||
+          null;
+        resume = {
+          displayName,
+          nextAction: {
+            label: habit.nextAction.label,
+            detail: habit.nextAction.detail,
+            href: habit.nextAction.href,
+            ctaLabel: habit.nextAction.ctaLabel,
+          },
+          questsDone: habit.mission.quests.filter((q) => q.status === 'done').length,
+          questsTotal: habit.mission.quests.length,
+          dueToday: habit.tomorrow.flashcardsAlreadyDue + habit.tomorrow.parCoeurAlreadyDue,
+          weakestTheme: habit.weakestTheme
+            ? {
+                titre: habit.weakestTheme.titre,
+                bestPercent: habit.weakestTheme.bestPercent,
+                href: habit.weakestTheme.href,
+              }
+            : null,
+        };
+      }
+    }
+  } catch {
+    resume = null;
+  }
+
   return (
     <>
       <HomeFaqJsonLd />
-      <HomePageClient catalogTotal={catalog.length} quizTotal={quizQuestions.length} infractionPreview={infractionPreview} />
+      <HomePageClient
+        catalogTotal={catalog.length}
+        quizTotal={quizQuestions.length}
+        infractionPreview={infractionPreview}
+        resume={resume}
+      />
       <HomeInfractionsSeoIndex catalog={catalog} />
       <HomeFaqSection />
     </>

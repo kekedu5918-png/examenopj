@@ -1,4 +1,4 @@
-import type { ModelePV, PVBloc } from '@/types/pv';
+import type { ModelePVServi, PVBloc } from '@/types/pv';
 
 function blocToPlain(b: PVBloc): string {
   switch (b.type) {
@@ -16,7 +16,7 @@ function blocToPlain(b: PVBloc): string {
   }
 }
 
-function cartouchePlain(m: ModelePV): string[] {
+function cartouchePlain(m: ModelePVServi): string[] {
   const { cartouche } = m;
   return [
     ...cartouche.enteteGauche,
@@ -32,7 +32,7 @@ function cartouchePlain(m: ModelePV): string[] {
 }
 
 /** Texte brut pour copier / imprimer (approximation de la liasse). */
-export function modelePVToPlainText(m: ModelePV): string {
+export function modelePVToPlainText(m: ModelePVServi): string {
   const head = [...cartouchePlain(m), ...m.corps.map(blocToPlain)];
   if (m.notesPedagogiques?.length) {
     head.push('', '— Notes pédagogiques —', ...m.notesPedagogiques);
@@ -40,7 +40,7 @@ export function modelePVToPlainText(m: ModelePV): string {
   return head.filter(Boolean).join('\n');
 }
 
-export function modelePVSearchBlob(m: ModelePV): string {
+export function modelePVSearchBlob(m: ModelePVServi): string {
   const parts = [
     m.titre,
     m.source,
@@ -53,7 +53,7 @@ export function modelePVSearchBlob(m: ModelePV): string {
   return parts.join(' ').toLowerCase();
 }
 
-export function modelePVCardExcerpt(m: ModelePV, maxLen = 120): string {
+export function modelePVCardExcerpt(m: ModelePVServi, maxLen = 120): string {
   const first = m.corps[0];
   let raw = '';
   if (first?.type === 'rubrique-numerotee' || first?.type === 'paragraphe') raw = first.texte;

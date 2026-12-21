@@ -53,6 +53,13 @@ schemaMemo:
       Mandat: Art. 695-23 CPP
       Autorité: Autorité judiciaire
       Effet: Espace UE
+essentiel:
+  etiquettes: ["Quoi", "Compétence", "Mandats", "Dépôt", "Piège"]
+  quoi: "Magistrat du siège statuant sur les mesures privatives ou restrictives de liberté, saisi par le juge d'instruction ou le procureur."
+  quand: "Détention provisoire, contrôle judiciaire, assignation sous surveillance, prolongations de garde à vue, autorisations de perquisition."
+  pouvoirs: "6 mandats de justice : recherche, comparution, amener, arrêt, dépôt et mandat d'arrêt européen dans l'Union européenne."
+  delai: "Le mandat de dépôt, décerné par le juge des libertés, exécute l'ordonnance de placement en détention provisoire."
+  piege: "Attribuer le mandat de dépôt au juge d'instruction : il le demande, seul le juge des libertés le décerne."
 blocs:
   definition: >-
     Le JLD est un magistrat du siège du tribunal judiciaire statuant sur les mesures privatives ou
@@ -80,7 +87,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 28](/fondamentaux/jld-mandats-tableau-p28.jpg)
 
 # JLD, détention provisoire, mandats de justice
 
@@ -95,3 +101,21 @@ plan:
 > Art. 122 à 135-2 CPP Mandat Article Autorité Effet Mandat de recherche 122 al. 2 CPP (PR : art. 70 en flagrance, 77-4 en préliminaire, crime/délit ≥ 3 ans) JI ou PR Rechercher la personne et la placer en garde à vue dès qu'elle est trouvée Mandat de comparution 122 al. 4 CPP JI Mise en demeure de se présenter devant le JI à la date et l'heure fixées, sans coercition Mandat d'amener 122 al. 5 CPP JI Conduite immédiate devant le JI par la force publique Mandat d'arrêt 122 al. 6 CPP (conditions art. 131) JI Personne en fuite ou résidant hors du territoire. Recherche, conduite et détention en maison d'arrêt Mandat de dépôt 122 al. 8 CPP JLD Ordre au chef d'établissement pénitentiaire de recevoir et détenir la personne mise en examen placée en détention provisoire (ordonnance art. 145) Mandat d'arrêt européen (MAE) 695-23 CPP Autorité judiciaire Espace UE — pour exécuter une peine ou poursuivre
 
 > ATTENTION Appréhension d'une personne sous mandat: les formalités diffèrent. Mandat d'amener: notification + conduite selon le lieu. Mandat d'arrêt: conduite immédiate en maison d'arrêt, avec PV de recherches infructueuses en cas de fuite non appréhendée. Si mandat d'amener et personne en fuite, il devient caduc à la fin de l'information.
+
+## Rédiger en épreuve 2 — exécuter un mandat est un acte, pas une formalité
+
+**Articulation.** Le mandat reçu ouvre une séquence que vous devez tracer :
+
+1. **Titre** : nature du mandat (recherche, amener, arrêt, dépôt), autorité qui l'a délivré, identité exacte de la personne visée.
+2. **Exécution** : date, heure, lieu, présentation du mandat, vérification d'identité.
+3. **Notification** : remise de copie, droits énoncés selon le mandat, avis à l'autorité mandante.
+4. **Présentation** : conduite devant le juge mandant ou le juge des libertés et de la détention dans le délai, ou rétention motivée si la présentation immédiate est impossible.
+5. **Compte rendu** : PV d'exécution ou de recherches infructueuses, transmis sans délai.
+
+**Mentions qui protègent l’acte.**
+
+- L'identité vérifiée avant l'exécution : exécuter un mandat sur un homonyme est la faute que le PV ne peut pas rattraper.
+- Les heures : interpellation, notification, présentation — les délais de présentation se calculent sur vos mentions.
+- Pour la détention provisoire et le contrôle judiciaire : les obligations notifiées et les manquements constatés, factuels et datés, sans appréciation.
+
+**Piège de rédaction.** Écrire « mandat exécuté ce jour » sans heures ni notification : le juge des libertés et de la détention statue sur la régularité de la privation de liberté à partir de votre chronologie, pas de votre conclusion.

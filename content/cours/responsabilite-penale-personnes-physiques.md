@@ -47,6 +47,13 @@ schemaMemo:
     - Type: Praeter int.
       Caractérisation: Résultat dépasse l'intention
       Exemple: Violences ayant entraîné la mort (222-7 CP)
+essentiel:
+  etiquettes: ["Quoi", "Principe", "Dol", "Causalité", "Piège"]
+  quoi: "2 composantes cumulatives : culpabilité, la faute pénale, et imputabilité, discernement et libre arbitre."
+  quand: "Nul n'est responsable que de son propre fait (art. 121-1) ; pas de crime ou délit sans intention, en principe."
+  pouvoirs: "6 types de dol ; imprudence seulement si la loi le prévoit, mise en danger délibérée en causalité indirecte."
+  delai: "Causalité indirecte : seule une faute caractérisée exposant autrui à un risque d'une particulière gravité engage la responsabilité."
+  piege: "Se contenter d'une simple négligence en causalité indirecte : elle ne fonde pas la responsabilité pénale."
 blocs:
   definition: >-
     La responsabilité pénale repose sur deux composantes cumulatives : la culpabilité (faute pénale
@@ -80,7 +87,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 39](/fondamentaux/responsabilite-penale-personnes-physiques-tableau-p39.jpg)
 
 # La responsabilité pénale des personnes physiques
 

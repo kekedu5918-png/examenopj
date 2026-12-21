@@ -8,7 +8,7 @@ type Props = {
 /** Bloc titre de section (h3 visuel). */
 export function FormationH3({ children, className }: Props) {
   return (
-    <h3 className={cn('mt-8 scroll-mt-24 font-display text-base font-bold tracking-tight text-ij-text first:mt-0 md:text-lg', className)}>
+    <h3 className={cn('mt-8 scroll-mt-24 font-display text-base font-bold tracking-normal [word-spacing:0.05em] text-ij-text first:mt-0 md:text-lg', className)}>
       {children}
     </h3>
   );

@@ -44,6 +44,13 @@ schemaMemo:
     - Type: Zone frontière
       Base: Art. 78-2 al. 9 à 17
       Motif: Bande des 20 km, zones portuaires/aéroportuaires (al. 10) — ni permanent ni systématique
+essentiel:
+  etiquettes: ["Quoi", "Cadre", "Pouvoirs", "Délai", "Piège"]
+  quoi: "6 types de contrôles aux bases strictes : judiciaire, sur réquisitions, préventif, administratif, zone frontière."
+  quand: "L'officier, ou l'agent sur instructions, invite à justifier de son identité dans les cas des art. 78-2 et suivants."
+  pouvoirs: "Refus ou impossibilité : vérification d'identité, relevé signalétique, avis à un proche ; fouille interdite sans raison plausible."
+  delai: "Vérification limitée à 4 heures, procureur informé dès que possible, puis libération ou garde à vue."
+  piege: "Dépasser 4 heures sans libération ni garde à vue viole l'art. 78-3 : nullité textuelle, grief requis."
 blocs:
   definition: >-
     Le contrôle d'identité est l'acte par lequel un OPJ ou APJ (sur instructions) invite une
@@ -86,7 +93,6 @@ timeline:
     detail: → Libération obligatoire (ou GAV) à 4h — nullité textuelle si dépassé, grief requis (art. 802)
 ---
 
-![p. 24](/fondamentaux/requisition-commission-rogatoire-tableau-p24.jpg)
 
 # Identité, rétention, interpellation
 
@@ -101,3 +107,21 @@ Type de contrôle Base Précisions Police judiciaire, initiative des policiers (
 Lorsque la personne refuse ou se trouve dans l'impossibilité de justifier de son identité, elle peut être retenue pour vérification sur place ou conduite dans un local de police. Durée max: 4 heures à compter de l'interpellation (8 heures pour les ressortissants de certains États en matière de séjour). Aspect Règle Durée maximale 4 heures (8h matière séjour) Autorité OPJ ou sur instructions OPJ Information PR Dès que possible pendant la vérification Droit au silence Notifié Avis à proche Possible Fouille à corps NON (sans raison plausible d'infraction) Relevé signalétique Possible (art. 55-1 CPP) Passage automatique en GAV Si raisons plausibles d'infraction apparaissent
 
 > ATTENTION Nullité textuelle: le dépassement du délai de 4 heures sans décision de placement en GAV ni de libération viole une formalité prescrite à peine de nullité par l'art. 78-3 CPP ; la nullité ne peut être prononcée que si l'irrégularité a porté atteinte aux intérêts de la partie concernée (art. 802 CPP), hors nullités d'ordre public. PARTIE III LA PHASE JURIDICTIONNELLE Cette partie couvre l'interface entre l'enquête et le jugement. Elle traite de l'action publique et civile, de l'instruction, du JLD, du contrôle judiciaire, de la détention provisoire, des modes de saisine des juridictions, et du contrôle de légalité via les nullités. C'est le passage du terrain vers la salle d'audience — phase décisive où la rigueur procédurale est sanctionnée.
+
+## Rédiger en épreuve 2 — le motif du contrôle est le PV
+
+**Articulation.** Le contrôle ne vaut que par son fondement écrit :
+
+1. **Fondement** : l'hypothèse précise de l'article 78-2 (indices de commission, réquisition du procureur, zone frontalière…) rattachée à des éléments objectifs.
+2. **Déroulement** : lieu, heure, identité des agents, pièces demandées et produites.
+3. **Vérification** : si l'identité ne peut être établie, présentation à l'OPJ et retenue de l'article 78-3, avec heures de début et de fin (quatre heures maximum).
+4. **Droits** : avis au procureur, information de la famille ou de l'employeur, mention des diligences pour établir l'identité.
+5. **Issue** : identité établie et libération, ou bascule vers un cadre d'enquête si une infraction apparaît — la bascule se rédige, elle ne se devine pas.
+
+**Mentions qui protègent l’acte.**
+
+- Les éléments objectifs et extérieurs qui fondent le contrôle : comportement, lieu, signalement précis — jamais une appréciation générale.
+- La réquisition du procureur jointe ou citée (lieux, période) quand le contrôle repose sur elle.
+- Le procès-verbal de vérification transmis au procureur, avec la durée exacte de retenue.
+
+**Piège de rédaction.** Écrire « contrôle d'identité de routine » : sans hypothèse de l'article 78-2 motivée, tout ce qui suit (découverte d'objet, interpellation) est contaminé.

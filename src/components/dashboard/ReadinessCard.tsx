@@ -21,16 +21,16 @@ export function ReadinessCard({ readiness }: { readiness: ReadinessIndex }) {
   }
 
   return (
-    <section className='h-card p-5 sm:p-6' aria-labelledby='dashboard-indice-title'>
+    <section className='h-card p-4 sm:p-6' aria-labelledby='dashboard-indice-title'>
       <div className='flex flex-wrap items-end justify-between gap-3'>
         <div>
           <p className='h-eyebrow'>Indice de préparation</p>
-          <h2 id='dashboard-indice-title' className='mt-1.5 font-ij-serif text-xl font-bold tracking-tight text-ij-text'>
+          <h2 id='dashboard-indice-title' className='mt-1.5 font-ij-serif text-lg font-bold tracking-tight text-ij-text'>
             Où vous en êtes, sans flou
           </h2>
         </div>
         {calibration.isCalibrating ? (
-          <span className='rounded-full bg-ij-accent-soft px-3 py-1 text-[13px] font-semibold text-ij-accent'>
+          <span className='rounded-full bg-ij-accent-soft px-3 py-1 text-sm font-semibold text-ij-accent'>
             En calibration
           </span>
         ) : (
@@ -42,7 +42,7 @@ export function ReadinessCard({ readiness }: { readiness: ReadinessIndex }) {
       </div>
 
       {calibration.isCalibrating ? (
-        <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>
+        <p className='mt-3 text-[15px] leading-relaxed text-ij-text-muted'>
           Pas encore assez d’historique pour un indice fiable ({missing.join(' · ')}). Voici déjà
           vos composantes réelles ; l’indice s’affichera quand ces seuils seront atteints.
         </p>
@@ -53,7 +53,7 @@ export function ReadinessCard({ readiness }: { readiness: ReadinessIndex }) {
           const pct = Math.min(100, Math.max(0, Math.round(component.ratio * 100)));
           return (
             <div key={component.key}>
-              <div className='flex flex-wrap items-baseline justify-between gap-2 text-sm'>
+              <div className='flex flex-wrap items-baseline justify-between gap-2 text-[15px]'>
                 <span className='font-medium text-ij-text'>
                   {component.label}{' '}
                   <span className='font-normal text-ij-text-muted'>
@@ -63,6 +63,11 @@ export function ReadinessCard({ readiness }: { readiness: ReadinessIndex }) {
                 <span className='text-ij-text-muted'>
                   {component.detail} ·{' '}
                   <strong className='tabular-nums text-ij-text'>{pct} %</strong>
+                  {' · '}
+                  <span className='tabular-nums'>
+                    +{component.points.toLocaleString('fr-FR')} pts sur{' '}
+                    {Math.round(component.weight * 100)}
+                  </span>
                 </span>
               </div>
               <div
@@ -83,7 +88,7 @@ export function ReadinessCard({ readiness }: { readiness: ReadinessIndex }) {
         })}
       </div>
 
-      <p className='mt-4 text-[13px] leading-relaxed text-ij-text-muted'>{readiness.disclaimer}</p>
+      <p className='mt-4 text-sm leading-relaxed text-ij-text-muted'>{readiness.disclaimer}</p>
     </section>
   );
 }

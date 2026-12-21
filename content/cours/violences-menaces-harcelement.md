@@ -27,58 +27,65 @@ stats:
     label: 3 ans + 45 000 € pour harcèlement moral conjugal (art. 22…
 schemaMemo:
   type: comparatif
-  titre: Synthèse CH30 + CH32
+  titre: Tortures, menaces et harcèlement moral — peines
   rows:
-    - Bloc: CH30
+    - Bloc: Tortures et menaces
       Infraction: Tortures/barbarie simple
       Art.: 222-1
       Peine: 15 ans
       Particularité: Actes cruels, inhumains, dégradants
-    - Bloc: CH30
+    - Bloc: Tortures et menaces
       Infraction: Torture + autre crime
       Art.: 222-3/222-4
       Peine: 20 ou 30 ans
       Particularité: Accompagnée/précédée d'un crime
-    - Bloc: CH30
+    - Bloc: Tortures et menaces
       Infraction: Torture ayant causé mort
       Art.: 222-6
       Peine: Perpétuité
       Particularité: Résultat non intentionnel
-    - Bloc: CH30
+    - Bloc: Tortures et menaces
       Infraction: Menace simple réitérée
       Art.: 222-17 al.1
       Peine: 6 mois + 7 500 €
       Particularité: Crime/délit contre personnes
-    - Bloc: CH30
+    - Bloc: Tortures et menaces
       Infraction: Menace de mort
       Art.: 222-17 al.2
       Peine: 3 ans + 45 000 €
       Particularité: Aggravation de la menace simple
-    - Bloc: CH30
+    - Bloc: Tortures et menaces
       Infraction: Menace avec condition
       Art.: 222-18
       Peine: 3 ans + 45 000 €
       Particularité: Contraint la victime
-    - Bloc: CH32
+    - Bloc: Harcèlement moral
       Cadre: Professionnel
       Art.: 222-33-2
       Peine: 2 ans + 30 k€
       Condition: Agissements répétés → dégradation conditions travail
-    - Bloc: CH32
+    - Bloc: Harcèlement moral
       Cadre: Conjugal
       Art.: 222-33-2-1
       Peine: 3 ans + 45 k€
       Condition: Par conjoint/concubin/PACS ou ex
-    - Bloc: CH32
+    - Bloc: Harcèlement moral
       Cadre: Scolaire
       Art.: 222-33-2-2
       Peine: Jusqu'à 10 ans
       Condition: Réitéré en milieu scolaire → suicide
-    - Bloc: CH32
+    - Bloc: Harcèlement moral
       Cadre: Général
       Art.: 222-33-2-2
       Peine: 1 an + 15 k€
       Condition: Hors cadre pro/conjugal, aggravations possibles
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Harcèlement", "Piège"]
+  quoi: "Tortures, menaces, appels malveillants, harcèlements : atteintes graduées à l'intégrité et à la tranquillité."
+  quand: "Tortures : actes cruels, inhumains ou dégradants volontaires ; harcèlement moral : agissements répétés dégradant les conditions de vie."
+  pouvoirs: "15 ans de réclusion pour les tortures, perpétuité si mort sans intention de la donner ; menaces de mort 3 à 5 ans."
+  delai: "Harcèlement moral au travail 2 ans, conjugal 3 ans ; appels malveillants réitérés punis de 1 an."
+  piege: "Punir une menace orale unique sans réitération ni matérialisation : non constituée au titre de l'art. 222-17."
 blocs:
   definition: >-
     Les tortures et actes de barbarie (art. 222-1 CP) sont des actes cruels, inhumains ou dégradants
@@ -130,8 +137,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 51](/fondamentaux/violences-menaces-harcelement-tableau-p51.jpg)
-![p. 55](/fondamentaux/mineurs-cjpm-tableau-p55.jpg)
 
 # Violences, menaces, harcèlement
 

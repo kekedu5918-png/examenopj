@@ -37,6 +37,13 @@ schemaMemo:
     - Repère: Interruption par circonstances EXTÉRIEURES
     - Repère: → TENTATIVE PUNISSABLE
     - Repère: (comme l'infraction consommée)
+essentiel:
+  etiquettes: ["Quoi", "Tentative", "Punissabilité", "Récidive", "Piège"]
+  quoi: "Tentative, récidive et concours règlent la punissabilité de l'inachevé, l'aggravation après condamnation et le cumul d'infractions."
+  quand: "Tentative : commencement d'exécution interrompu par des circonstances indépendantes de la volonté de l'auteur (art. 121-5)."
+  pouvoirs: "Crime : tentative toujours punissable ; délit : si le texte le prévoit ; contravention : jamais. Peine de l'infraction consommée."
+  delai: "Récidive après condamnation définitive : délais et identité d'infractions selon les 4 cas des art. 132-8 à 132-11."
+  piege: "Confondre récidive et concours, ou oublier que le désistement volontaire avant consommation emporte impunité complète."
 blocs:
   definition: >-
     La tentative (art. 121-5 CP) est la manifestation extérieure d'une résolution criminelle par un
@@ -82,8 +89,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 44](/fondamentaux/personne-morale-mineurs-tableau-p44.jpg)
-![p. 46](/fondamentaux/prescription-extinction-tableau-p46.jpg)
 
 # Tentative, récidive, circonstances, causes d'aggravation
 

@@ -57,6 +57,13 @@ schemaMemo:
       CRIMES: OBLIGATOIRE
       DÉLITS: Facultative
       CONTRAVENTIONS: Exceptionnelle
+essentiel:
+  etiquettes: ["Quoi", "Délais", "Exceptions", "Départ", "Piège"]
+  quoi: "Prescription, amnistie et extinction éteignent l'action publique ou la peine après l'écoulement des délais légaux."
+  quand: "Délais selon la catégorie : 20 ans pour les crimes, 6 pour les délits, 1 pour les contraventions."
+  pouvoirs: "30 ans pour certaines infractions comme le trafic de stupéfiants ; crimes contre l'humanité imprescriptibles."
+  delai: "Infraction continue : le délai court à la cessation ; mineur victime : à sa majorité ; abus de confiance : à la découverte."
+  piege: "Appliquer rétroactivement une loi plus sévère : seule la loi nouvelle plus douce rétroagit, la procédure s'applique immédiatement."
 blocs:
   definition: >-
     La classification tripartite des infractions (art. 111-1 CP) distingue crimes, délits et
@@ -90,8 +97,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 37](/fondamentaux/classification-tripartite-application-loi-tableau-p37.jpg)
-![p. 38](/fondamentaux/classification-tripartite-application-loi-tableau-p38.jpg)
 
 # Prescription, amnistie, extinction de l'action
 

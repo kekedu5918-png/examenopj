@@ -153,8 +153,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: UNAVAILABLE }, { status: 503 });
   }
 
+  const corrige = sujet.corrigeAnnote
+    ? `
+Mentions clés du corrigé annoté : ${sujet.corrigeAnnote.mentionsCles.join(' ; ')}
+Pièges fréquents à sanctionner s'ils sont présents : ${sujet.corrigeAnnote.pieges.join(' ; ')}`
+    : '';
   const userPrompt = `Sujet : ${sujet.miseEnSituation}
-Éléments obligatoires à vérifier : ${sujet.elementsObligatoires.join(' ; ')}
+Éléments obligatoires à vérifier : ${sujet.elementsObligatoires.join(' ; ')}${corrige}
 Copie du candidat : ${redaction}`;
 
   let result = await fetchAnthropicCorrection(userPrompt, apiKey);

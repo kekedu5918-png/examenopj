@@ -16,14 +16,14 @@ articlesCles:
   - "Art. 122-7 CP — État de nécessité"
 stats:
   - { num: "9", label: "Causes (122-1 → 122-9)" }
-  - { num: "2/3", label: "Atténuation si altération (122-1 al. 2)" }
+  - { num: "-1/3", label: "Peine réduite du tiers si altération (122-1 al. 2)" }
   - { num: "2", label: "Cas présomption LD (122-6)" }
   - { num: "<13 ans", label: "Présomption non-capacité (122-8)" }
 schemaMemo:
   type: comparatif
   titre: "Les neuf causes — repères"
   rows:
-    - { Art: "122-1", Cause: "Trouble psychique", Type: "Non-imputabilité", Effet: "Irresponsabilité ou atténuation 2/3" }
+    - { Art: "122-1", Cause: "Trouble psychique", Type: "Non-imputabilité", Effet: "Irresponsabilité ou peine réduite du tiers" }
     - { Art: "122-2", Cause: "Contrainte", Type: "Non-imputabilité", Effet: "Irrésistible et imprévisible" }
     - { Art: "122-3", Cause: "Erreur de droit", Type: "Non-imputabilité", Effet: "Si non évitable (rare)" }
     - { Art: "122-4", Cause: "Ordre de la loi", Type: "Fait justificatif", Effet: "Sauf ordre manifestement illégal" }
@@ -32,11 +32,18 @@ schemaMemo:
     - { Art: "122-7", Cause: "État de nécessité", Type: "Fait justificatif", Effet: "Danger actuel, proportionné" }
     - { Art: "122-8", Cause: "Minorité", Type: "Non-imputabilité", Effet: "<13 ans : pas de peine; 13-16 : 1/2" }
     - { Art: "122-9", Cause: "Lanceur d'alerte", Type: "Fait justificatif", Effet: "Divulgation nécessaire et proportionnée" }
+essentiel:
+  etiquettes: ["Quoi", "Discernement", "Défense", "Minorité", "Piège"]
+  quoi: "9 causes qui suppriment ou réduisent la responsabilité : trouble psychique, contrainte, erreur, faits justificatifs, minorité."
+  quand: "Abolition du discernement : irresponsabilité totale ; altération : responsabilité maintenue, peine réduite du tiers, perpétuité ramenée à 30 ans (art. 122-1 al. 2)."
+  pouvoirs: "Légitime défense actuelle, injuste, proportionnée et concomitante ; 2 présomptions simples et réfutables de l'art. 122-6."
+  delai: "Moins de 13 ans : présomption de non-capacité, mesures éducatives seulement, aucune peine prononcée."
+  piege: "Obéir à un ordre manifestement illégal, torture ou atteinte à la vie : le subordonné reste responsable pénalement."
 blocs:
   definition: "Les causes d'irresponsabilité ou d'atténuation suppriment ou réduisent la responsabilité pénale, soit par altération du discernement, soit par la justification de l'acte par des circonstances extérieures."
   piege: "Ordre manifestement illégal : le subordonné doit refuser ; s'il obéit (torture, atteinte à la vie), il reste responsable (Cass. crim. 25/02/1998)."
   pointCle: "Légitime défense : riposte concomitante à l'attaque injuste ; postérieure = vengeance. Les présomptions 122-6 sont simples et réfutables."
-  memo: "Abolition = irresponsabilité totale · Altération = peine divisée par 2/3 · LD = actuelle + injuste + proportionnée + concomitante · <13 ans = mesures éducatives."
+  memo: "Abolition = irresponsabilité totale · Altération = peine réduite du tiers (ramenée aux 2/3) · LD = actuelle + injuste + proportionnée + concomitante · <13 ans = mesures éducatives."
 plan:
   - { num: "1", titre: "Trouble psychique (122-1)", duree: "1 min 30" }
   - { num: "2", titre: "Contrainte et erreur (122-2–3)", duree: "1 min 30" }
@@ -53,12 +60,12 @@ Deux grands blocs : **causes de non-imputabilité** (trouble psychique, contrain
 ## 19.1 Le trouble psychique ou neuropsychique (art. 122-1 C. pén.)
 
 **Désignation pénale** : *n'est pas pénalement responsable* la personne qui était, au moment des faits, atteinte d'un trouble psychique ou neuropsychique ayant **aboli** son **discernement** ou le **contrôle** de ses actes (al. 1).  
-En cas d'**altération** (al. 2), la responsabilité peut subsister, avec **atténuation** **obligatoire** (à **2/3**).
+En cas d'**altération** (al. 2), la personne **demeure punissable** : la peine privative de liberté encourue est **réduite du tiers** (ramenée aux deux tiers), et la **perpétuité** est ramenée à **30 ans**. En matière correctionnelle, la juridiction peut toutefois, par **décision spécialement motivée**, ne pas appliquer cette diminution.
 
 | Aspect | Article | Règle |
 |--------|---------|------|
 | Abolition du discernement | Art. 122-1 al. 1 C. pén. | **Irresponsabilité** totale — arrêt de **déclaration d'irresponsabilité pénale** (ch. d'instruction / jugement). |
-| Altération du discernement | Art. 122-1 al. 2 C. pén. | **Responsabilité maintenue** — **atténuation obligatoire** de peine (à **2/3**). |
+| Altération du discernement | Art. 122-1 al. 2 C. pén. | **Responsabilité maintenue** — peine privative de liberté **réduite du tiers** ; perpétuité ramenée à **30 ans** ; écart possible en correctionnel par décision spécialement motivée. |
 | Conditions (résumé) | — | **Trouble contemporain** des faits, perte **totale** de discernement, preuve (souvent **expertise**). |
 | Effets | — | L'**infraction** n'est pas *supprimée* ; **complices** restent **punissables** ; **mesures de sûreté** possibles. |
 
@@ -116,7 +123,6 @@ N'est pas pénalement responsable celle/celui qui accomplit un acte **prescrit**
 
 > **Jurisprudence** — *Cass. crim. 17 janv. 2017* : violences de riposte en réponse à des **coups** d'un agresseur : peut relever de la L.D. sans **disproportion** de moyens, **peu importe** le **résultat** (blessure, etc.).
 
-![Capture p. 41 : tableaux autour de la légitime défense, état de nécessité, et jurisprudence.](/fondamentaux/causes-irresponsabilite-attenuation-p41.jpg)
 
 ## 19.7 L'état de nécessité (art. 122-7 C. pén.)
 

@@ -44,7 +44,7 @@ export default function EnquetesHubPage() {
       <GlassCard className='mb-10 space-y-3 p-6' padding=''>
         <p className='font-sans text-sm font-bold text-[#111113]'>Pourquoi cette rubrique</p>
         <p className='text-sm leading-relaxed text-[#111113]'>
-          Les enquêtes fictives condensent le présentiel : <strong className='text-[#111113]'>sujet</strong>,{' '}
+          Les enquêtes fictives condensent la formation : <strong className='text-[#111113]'>sujet</strong>,{' '}
           <strong className='text-[#111113]'>procédure</strong> et{' '}
           <strong className='text-[#111113]'>rédaction</strong> sous contrainte — le même geste que le jour J.
         </p>

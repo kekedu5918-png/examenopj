@@ -470,8 +470,9 @@ export function Epreuve1Sections() {
           <p className='mt-3 font-medium text-ij-text'>→ DÉLIT si changement de classification, ne pas oublier → CRIME</p>
         </div>
         <div className='mt-4 rounded-lg border border-ij-danger/20 bg-ij-danger/[0.05] p-3 text-xs text-ij-text'>
-          Pour deux CA d&apos;une même infraction : on peut faire un SEUL paragraphe avec les 2 CA. Les articles prévu (P)
-          et réprimé (R) doivent référencer la CA la plus grave.
+          La formation admet, pour deux CA d’une même infraction, un seul développement groupé : les articles prévu (P) et
+          réprimé (R) référencent alors la CA la plus grave. À défaut, chaque CA se démontre en deux paragraphes (matérialité,
+          puis phrase légale).
         </div>
       </GlassCard>
     </div>
@@ -494,7 +495,7 @@ export function Epreuve1Sections() {
             </div>
             <div className='flex gap-4 rounded-xl border border-ij-danger/20 bg-ij-danger/10 p-5'>
               <XCircle className='h-6 w-6 shrink-0 text-ij-danger' />
-              <p className='text-sm font-medium text-ij-danger'>Note inférieure à 5/20 = ÉLIMINATOIRE</p>
+              <p className='text-sm font-medium text-ij-danger'>Note de 5/20 ou moins = ÉLIMINATOIRE</p>
             </div>
           </div>
         </div>
@@ -589,7 +590,9 @@ export function Epreuve1Sections() {
     <div className='mx-auto max-w-4xl space-y-10 px-6 pb-24'>
       <MethodoRappel title='Attendu épreuve 1 — qualification' variant='accent'>
         <p>
-          Chaque infraction doit être traitée en <strong>PRQC</strong> avec des éléments légal, matériel et moral{' '}
+          Chaque infraction se démontre dans l’ordre : <strong>élément matériel</strong> contextualisé,{' '}
+          <strong>élément moral</strong> contextualisé, puis <strong>élément légal</strong> — la phrase qui se contrôle par{' '}
+          <strong>PRQC (Prévu – Réprimé – Qualification – Classification)</strong> — avec les éléments constitutifs{' '}
           <strong>reproduits tels que dans le référentiel</strong> (titres EXACTS), pas approximés.
         </p>
         <p>

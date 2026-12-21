@@ -67,6 +67,37 @@ async function persistDailyHabit(userId: string, habit: DailyHabit): Promise<voi
   }
 }
 
+/**
+ * Réservations quota du jour (table dédiée, service-role), pour plafonner
+ * les cibles de quête au quota restant sans confondre réservé et réalisé.
+ * Tolérant : table pas encore migrée ou clé absente → 0, l'assemblage
+ * retombe sur les anciennes lignes quota: du journal.
+ */
+async function getReservedToday(
+  userId: string,
+  parisDay: string,
+): Promise<{ quizQuestions: number; flashcards: number }> {
+  if (!hasSupabaseAdminKey()) return { quizQuestions: 0, flashcards: 0 };
+  try {
+    const admin = getSupabaseAdminClient() as unknown as SupabaseClient<any>;
+    const { data, error } = await admin
+      .from('quota_reservations')
+      .select('kind')
+      .eq('user_id', userId)
+      .eq('paris_day', parisDay)
+      .in('kind', ['quiz', 'flashcards']);
+    if (error) throw new Error(error.message);
+    const rows = (data ?? []) as Array<{ kind: string }>;
+    return {
+      quizQuestions: rows.filter((r) => r.kind === 'quiz').length,
+      flashcards: rows.filter((r) => r.kind === 'flashcards').length,
+    };
+  } catch (e) {
+    console.error('[getDailyHabit] réservations quota illisibles (migration ?)', e);
+    return { quizQuestions: 0, flashcards: 0 };
+  }
+}
+
 export async function getDailyHabit(
   userId: string,
   nextLesson: { title: string; href: string } | null,
@@ -74,11 +105,11 @@ export async function getDailyHabit(
   const supabase = (await createSupabaseServerClient()) as unknown as SupabaseClient<any>;
   const parisDay = parisDayId();
 
-  const [journalRes, quizRes, cardsRes, masteryRes, lessonsRes, xpRes, access] =
+  const [journalRes, quizRes, cardsRes, masteryRes, lessonsRes, xpRes, access, reservedToday] =
     await Promise.all([
       supabase
         .from('activity_journal')
-        .select('kind, paris_day, source_ref')
+        .select('kind, paris_day, source_ref, idempotency_key')
         .eq('user_id', userId)
         .order('paris_day', { ascending: false })
         .limit(2000),
@@ -106,6 +137,7 @@ export async function getDailyHabit(
         .limit(500),
       supabase.schema('learning_path').from('xp_events').select('amount').eq('user_id', userId),
       getContentAccess().catch(() => ({ tier: 'freemium' as const })),
+      getReservedToday(userId, parisDay),
     ]);
 
   const habit = assembleDailyHabit({
@@ -115,6 +147,7 @@ export async function getDailyHabit(
       flashcardReviews: (cardsRes.data ?? []) as CardRow[],
       mastery: (masteryRes.data ?? []) as MasteryRow[],
       lessonProgress: (lessonsRes.data ?? []) as LessonRow[],
+      reservedToday,
       xpTotal: xpRes.error
         ? null
         : ((xpRes.data ?? []) as Array<{ amount: number }>).reduce(

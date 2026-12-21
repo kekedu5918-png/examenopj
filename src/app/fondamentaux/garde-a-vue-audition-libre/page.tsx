@@ -1,31 +1,35 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { Me2AutoTest } from '@/components/fondamentaux/me2/Me2AutoTest';
+import { ComparatifPleinEcran } from '@/components/content/ComparatifPleinEcran';
+import { comparatifFromRows, ComparatifTable } from '@/components/content/ComparatifTable';
+import { GavAutoTest } from '@/components/fondamentaux/gav/GavAutoTest';
+import { GavMobileSommaire } from '@/components/fondamentaux/gav/GavMobileSommaire';
 import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
+import { PageSommaire } from '@/components/layout/PageSommaire';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import {
-  ME2_AUDITION_LIBRE,
-  ME2_COMPARATIF_GAV_AL,
-  ME2_CONTROLE,
-  ME2_DROITS,
-  ME2_DUREES,
-  ME2_FAITS_DISTINCTS,
-  ME2_FOUILLE,
-  ME2_LIENS,
-  ME2_LIMITES_FASCICULE,
-  ME2_MAJEUR_PROTEGE,
-  ME2_MINEURS,
-  ME2_MINEURS_DETAIL,
-  ME2_OBJECTIFS_62_2,
-  ME2_PIEGES,
-  ME2_PLACEMENT,
-  ME2_SOURCE,
-  ME2_STATS,
-  ME2_TIMELINE,
-} from '@/data/me2-garde-a-vue-audition-libre';
+  GAV_AUDITION_LIBRE,
+  GAV_COMPARATIF_GAV_AL,
+  GAV_CONTROLE,
+  GAV_DROITS,
+  GAV_DUREES,
+  GAV_FAITS_DISTINCTS,
+  GAV_FOUILLE,
+  GAV_LIENS,
+  GAV_LIMITES,
+  GAV_MAJEUR_PROTEGE,
+  GAV_MINEURS,
+  GAV_MINEURS_DETAIL,
+  GAV_OBJECTIFS_62_2,
+  GAV_PIEGES,
+  GAV_PLACEMENT,
+  GAV_SOURCE,
+  GAV_STATS,
+  GAV_TIMELINE,
+} from '@/data/gav-audition-libre';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 const TITLE = 'Garde à vue et audition libre — synthèse';
@@ -49,7 +53,7 @@ function Module({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className='scroll-mt-24 space-y-4'>
+    <section id={id} className='scroll-mt-32 space-y-4'>
       <h2 className='font-ij-display text-2xl font-semibold tracking-tight text-ij-text'>
         {titre}
       </h2>
@@ -59,48 +63,8 @@ function Module({
 }
 
 function Table({ titre, rows }: { titre: string; rows: Array<Record<string, string>> }) {
-  const keys = rows[0] ? Object.keys(rows[0]) : [];
-  return (
-    <div className='rounded-xl border border-ij-border/50 bg-ij-surface'>
-      <h3 className='border-b border-ij-border/40 px-4 py-3 font-semibold text-ij-text'>
-        {titre}
-      </h3>
-      <div className='space-y-3 p-4 sm:hidden'>
-        {rows.map((row, i) => (
-          <div key={i} className='rounded-lg border border-ij-border/40 p-3'>
-            {keys.map((k) => (
-              <p key={k} className='text-sm leading-relaxed text-ij-text'>
-                <span className='font-semibold text-ij-text-muted'>{k} : </span>
-                {row[k] ?? '—'}
-              </p>
-            ))}
-          </div>
-        ))}
-      </div>
-      <table className='hidden w-full text-left text-sm sm:table'>
-        <thead>
-          <tr className='border-b border-ij-border/35'>
-            {keys.map((k) => (
-              <th key={k} scope='col' className='px-4 py-3 font-semibold text-ij-text-muted'>
-                {k}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className='border-b border-ij-border/25 last:border-0'>
-              {keys.map((k) => (
-                <td key={k} className='px-4 py-3 align-top text-ij-text'>
-                  {row[k] ?? '—'}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  const { colonnes, lignes } = comparatifFromRows(rows);
+  return <ComparatifTable titre={titre} colonnes={colonnes} lignes={lignes} />;
 }
 
 function Badge({ children }: { children: React.ReactNode }) {
@@ -111,11 +75,13 @@ function Badge({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function Me2SynthesePage() {
+export default function GavAuditionLibrePage() {
   return (
-    <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.fondamentaux} pad='default'>
+    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.fondamentaux} pad='tight'>
       <ReadingProgressTracker slug='garde-a-vue-audition-libre' title='Garde à vue et audition libre' kind='Synthèse' />
-      <nav className='mb-6 text-sm text-ij-text-muted'>
+      <div className='lg:grid lg:grid-cols-[minmax(0,42rem)_13rem] lg:justify-center lg:gap-8 xl:gap-10'>
+      <div className='min-w-0'>
+      <nav className='mb-3 text-sm text-ij-text-muted'>
         <Link href='/fondamentaux' className='text-ij-accent'>
           Fondamentaux
         </Link>
@@ -131,10 +97,10 @@ export default function Me2SynthesePage() {
         subtitle='L’essentiel en modules courts : délais, autorités et pièges d’abord, détail repliable ensuite.'
         titleAs='h1'
       />
-      <p className='mt-3 text-xs text-ij-text-subtle'>Source : {ME2_SOURCE}.</p>
+      <p className='mt-3 text-xs text-ij-text-subtle'>Source : {GAV_SOURCE}.</p>
 
-      <div className='mt-8 grid grid-cols-2 gap-3 md:grid-cols-4'>
-        {ME2_STATS.map((s) => (
+      <div className='mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4'>
+        {GAV_STATS.map((s) => (
           <div key={s.label} className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
             <p className='font-ij-display text-2xl font-semibold text-ij-text'>{s.valeur}</p>
             <p className='mt-1 text-xs leading-snug text-ij-text-muted'>{s.label}</p>
@@ -142,37 +108,45 @@ export default function Me2SynthesePage() {
         ))}
       </div>
 
-      <nav aria-label='Sommaire de la synthèse' className='mt-6 flex flex-wrap gap-2'>
-        {[
-          ['#placement', 'Placement'],
-          ['#durees', 'Durées'],
-          ['#droits', 'Droits'],
-          ['#mineurs', 'Mineurs'],
-          ['#audition-libre', 'Audition libre'],
-          ['#auto-test', 'Auto-test'],
-        ].map(([href, label]) => (
-          <a
-            key={href}
-            href={href}
-            className='inline-flex min-h-[44px] items-center rounded-full border border-ij-border bg-ij-surface px-4 text-sm font-semibold text-ij-text'
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
+      <GavMobileSommaire
+        items={[
+          { id: 'comparatif', label: 'Comparer' },
+          { id: 'placement', label: 'Placement' },
+          { id: 'durees', label: 'Durées' },
+          { id: 'droits', label: 'Droits' },
+          { id: 'mineurs', label: 'Mineurs' },
+          { id: 'audition-libre', label: 'Audition libre' },
+          { id: 'pieges', label: 'Pièges d’oral' },
+          { id: 'auto-test', label: 'Auto-test' },
+        ]}
+      />
 
-      <div className='mt-12 space-y-14'>
+      <div className='mt-8 space-y-10'>
+        <Module id='comparatif' titre='Le comparatif d’abord : garde à vue ou audition libre'>
+          <p className='leading-relaxed text-ij-text-muted'>
+            Tous les critères qui distinguent les deux statuts, avant le détail module par module :
+            contrainte, autorité, droits, enregistrement, mineurs, bascule et nullité.
+          </p>
+          <ComparatifPleinEcran
+            id='comparatif-gav-audition-libre-plein-ecran'
+            titre='Garde à vue contre audition libre'
+            essentiel='Contrainte, durée, avocat, mineurs, bascule, nullité : tableau entier, différences en gras.'
+            {...comparatifFromRows(GAV_COMPARATIF_GAV_AL)}
+          />
+          <Table titre='Garde à vue contre audition libre' rows={GAV_COMPARATIF_GAV_AL} />
+        </Module>
+
         <Module id='placement' titre='1. Placement : les conditions qui font tout'>
-          <p className='leading-relaxed text-ij-text'>{ME2_PLACEMENT.essentiel}</p>
+          <p className='leading-relaxed text-ij-text'>{GAV_PLACEMENT.essentiel}</p>
           <ul className='list-disc space-y-2 pl-5 text-ij-text-muted'>
-            {ME2_PLACEMENT.conditions.map((c) => (
+            {GAV_PLACEMENT.conditions.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
           <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
             <h3 className='font-semibold text-ij-text'>Les 6 objectifs de l’art. 62-2 — un seul suffit</h3>
             <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text-muted'>
-              {ME2_OBJECTIFS_62_2.map((o) => (
+              {GAV_OBJECTIFS_62_2.map((o) => (
                 <li key={o}>{o}</li>
               ))}
             </ol>
@@ -182,21 +156,20 @@ export default function Me2SynthesePage() {
               Avis au magistrat, point de départ, cas limites
             </summary>
             <div className='mt-3 space-y-3 text-sm leading-relaxed text-ij-text-muted'>
-              <p>{ME2_PLACEMENT.avisMagistrat}</p>
-              <p>{ME2_PLACEMENT.pointDepart}</p>
+              <p>{GAV_PLACEMENT.avisMagistrat}</p>
+              <p>{GAV_PLACEMENT.pointDepart}</p>
               <ul className='list-disc space-y-2 pl-5'>
-                {ME2_PLACEMENT.casLimites.map((c) => (
+                {GAV_PLACEMENT.casLimites.map((c) => (
                   <li key={c}>{c}</li>
                 ))}
               </ul>
             </div>
           </details>
-          <Table titre='Garde à vue contre audition libre' rows={ME2_COMPARATIF_GAV_AL} />
         </Module>
 
         <Module id='durees' titre='2. Durées et prolongations par régime'>
           <ol className='space-y-3'>
-            {ME2_TIMELINE.map((t) => (
+            {GAV_TIMELINE.map((t) => (
               <li
                 key={t.moment}
                 className='flex gap-3 rounded-xl border border-ij-border/50 bg-ij-surface p-4'
@@ -208,12 +181,12 @@ export default function Me2SynthesePage() {
               </li>
             ))}
           </ol>
-          <Table titre='Plafond, autorité, condition' rows={ME2_DUREES} />
+          <Table titre='Plafond, autorité, condition' rows={GAV_DUREES} />
         </Module>
 
         <Module id='droits' titre='3. Les droits, un par un'>
           <div className='space-y-3'>
-            {ME2_DROITS.map((d) => (
+            {GAV_DROITS.map((d) => (
               <article
                 key={d.droit}
                 className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'
@@ -240,44 +213,44 @@ export default function Me2SynthesePage() {
           <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
             <h3 className='font-semibold text-ij-text'>Contrôle, fin de mesure, fouille</h3>
             <ul className='mt-3 list-disc space-y-2 pl-5 text-sm text-ij-text-muted'>
-              {ME2_CONTROLE.map((c) => (
+              {GAV_CONTROLE.map((c) => (
                 <li key={c}>{c}</li>
               ))}
-              {ME2_FOUILLE.map((c) => (
+              {GAV_FOUILLE.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
-            <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>{ME2_FAITS_DISTINCTS}</p>
-            <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{ME2_MAJEUR_PROTEGE}</p>
+            <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>{GAV_FAITS_DISTINCTS}</p>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{GAV_MAJEUR_PROTEGE}</p>
           </div>
         </Module>
 
         <Module id='mineurs' titre='4. Mineurs : trois tranches, trois régimes'>
-          <Table titre='Retenue et garde à vue du mineur' rows={ME2_MINEURS} />
+          <Table titre='Retenue et garde à vue du mineur' rows={GAV_MINEURS} />
           <ul className='list-disc space-y-2 pl-5 text-sm text-ij-text-muted'>
-            {ME2_MINEURS_DETAIL.map((c) => (
+            {GAV_MINEURS_DETAIL.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
         </Module>
 
         <Module id='audition-libre' titre='5. Audition libre : libre, donc sans contrainte'>
-          <p className='leading-relaxed text-ij-text'>{ME2_AUDITION_LIBRE.essentiel}</p>
+          <p className='leading-relaxed text-ij-text'>{GAV_AUDITION_LIBRE.essentiel}</p>
           <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
             <h3 className='font-semibold text-ij-text'>Droits notifiés avant l’audition (art. 61-1)</h3>
             <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text-muted'>
-              {ME2_AUDITION_LIBRE.droits.map((d) => (
+              {GAV_AUDITION_LIBRE.droits.map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ol>
           </div>
-          <p className='text-sm leading-relaxed text-ij-text-muted'>{ME2_AUDITION_LIBRE.avocat}</p>
-          <p className='text-sm leading-relaxed text-ij-text-muted'>{ME2_AUDITION_LIBRE.bascule}</p>
+          <p className='text-sm leading-relaxed text-ij-text-muted'>{GAV_AUDITION_LIBRE.avocat}</p>
+          <p className='text-sm leading-relaxed text-ij-text-muted'>{GAV_AUDITION_LIBRE.bascule}</p>
         </Module>
 
         <Module id='pieges' titre='6. Pièges d’oral'>
           <ul className='space-y-2'>
-            {ME2_PIEGES.map((p) => (
+            {GAV_PIEGES.map((p) => (
               <li
                 key={p}
                 className='rounded-xl border border-ij-warning/40 bg-ij-surface p-4 text-sm leading-relaxed text-ij-text'
@@ -289,7 +262,7 @@ export default function Me2SynthesePage() {
         </Module>
 
         <Module id='auto-test' titre='7. Auto-test : délais et seuils par cœur'>
-          <Me2AutoTest />
+          <GavAutoTest />
         </Module>
 
         <section className='space-y-4'>
@@ -297,7 +270,7 @@ export default function Me2SynthesePage() {
             Continuer
           </h2>
           <div className='grid gap-3 sm:grid-cols-2'>
-            {ME2_LIENS.map((l) => (
+            {GAV_LIENS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
@@ -312,12 +285,26 @@ export default function Me2SynthesePage() {
               Ce que cette synthèse ne couvre pas
             </summary>
             <ul className='mt-2 list-disc space-y-1 pl-5 text-sm text-ij-text-muted'>
-              {ME2_LIMITES_FASCICULE.map((l) => (
+              {GAV_LIMITES.map((l) => (
                 <li key={l}>{l}</li>
               ))}
             </ul>
           </details>
         </section>
+      </div>
+      </div>
+      <PageSommaire
+        items={[
+          { id: 'comparatif', label: 'Comparer' },
+          { id: 'placement', label: 'Placement' },
+          { id: 'durees', label: 'Durées' },
+          { id: 'droits', label: 'Droits' },
+          { id: 'mineurs', label: 'Mineurs' },
+          { id: 'audition-libre', label: 'Audition libre' },
+          { id: 'pieges', label: 'Pièges d’oral' },
+          { id: 'auto-test', label: 'Auto-test' },
+        ]}
+      />
       </div>
     </InteriorPageShell>
   );

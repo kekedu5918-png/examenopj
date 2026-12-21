@@ -13,11 +13,32 @@ function msDays(d: number) {
   return d * MS_PER_DAY;
 }
 
-/** Fin de la période d’essai (7 jours après création du compte Auth). */
+/** Fin de la période d’essai (7 jours après le démarrage de l’essai). */
 export function getTrialEndsAt(createdAt: string): Date | null {
   const created = new Date(createdAt);
   if (Number.isNaN(created.getTime())) return null;
   return new Date(created.getTime() + msDays(TRIAL_DAYS));
+}
+
+/**
+ * Début de l’essai d’inscription : la confirmation du compte, pas sa
+ * création. Pour l’inscription e-mail, Supabase renseigne
+ * `email_confirmed_at` au clic sur le lien de confirmation — l’horloge
+ * des 7 jours démarre donc à ce moment-là, jamais pendant l’attente de
+ * l’e-mail. Pour Google (compte confirmé dès l’inscription) et les
+ * comptes sans confirmation e-mail, `email_confirmed_at` coïncide avec
+ * la création ou reste absent : on retombe alors sur `created_at`.
+ * Un compte e-mail non confirmé n’a de toute façon aucune session,
+ * donc aucun accès d’essai avant confirmation.
+ */
+export function getTrialStartAt(
+  user:
+    | { email_confirmed_at?: string | null; created_at?: string | null }
+    | null
+    | undefined,
+): string | null {
+  if (!user) return null;
+  return user.email_confirmed_at ?? user.created_at ?? null;
 }
 
 /** L’utilisateur est encore dans les 7 jours gratuits complets (hors abonnement). */

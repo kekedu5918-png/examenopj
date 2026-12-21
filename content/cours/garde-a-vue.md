@@ -47,6 +47,13 @@ schemaMemo:
     - '#': '6'
       Lettre: Garantir
       Objectif: Mise en œuvre des mesures pour faire cesser l'infraction
+essentiel:
+  etiquettes: ["Quoi", "Conditions", "Droits", "Délai", "Piège"]
+  quoi: "Mesure de contrainte maintenant un suspect à disposition des enquêteurs, décidée par le seul officier de police judiciaire."
+  quand: "Raisons plausibles de soupçonner une infraction punie d'emprisonnement et au moins 1 des 6 objectifs de l'art. 62-2."
+  pouvoirs: "12 droits notifiés, avocat, médecin, avis au procureur immédiat, enregistrement audiovisuel obligatoire en matière criminelle."
+  delai: "24 heures renouvelables 1 fois en droit commun ; 96 heures en criminalité organisée, 144 heures en terrorisme."
+  piege: "Une motivation générique des objectifs, non rattachée aux faits concrets, expose le placement à la nullité."
 blocs:
   definition: >-
     La GAV est la mesure de contrainte par laquelle une personne soupçonnée est maintenue à la
@@ -93,7 +100,6 @@ timeline:
     detail: 'Passeur in corpore : hyper-prolongation'
 ---
 
-![p. 17](/fondamentaux/garde-a-vue-schema-p17.jpg)
 
 # La garde à vue
 
@@ -136,3 +142,22 @@ La notification des droits est un acte essentiel dont le défaut entraîne la nu
 Obligation Règle Précisions Avis au PR Immédiat dès le début (art. 63 al. 1) Oral possible mais à confirmer par écrit (modèle standardisé) Notification des droits Dès le début, langue comprise (63-1) PV signé par la personne. Formulaire remis Registre GAV Tenu à jour en permanence Horaires repas, sommeil, interruptions, visites médicales Enregistrement audiovisuel Obligatoire pour CRIME (64-1) Impossibilité technique: à mentionner au PV + avis PR/JI Notification des prolongations Motivée et signée par PR Présentation si PR l'estime utile Entretien avocat Conditions matérielles de confidentialité Registre d'entretien Examen médical Sur demande ou d'office Médecin choisi par l'OPJ ou sur demande Notification de fin de GAV PV de déroulement et de fin Décompte précis des durées Transmission PV au PR en fin d'enquête Avec l'ensemble des pièces et scellés
 
 > JURISPRUDENCE Cass. crim. 26/03/2008 — Le défaut d'enregistrement d'une audition de mineur placé en garde à vue, en l'absence d'impossibilité technique mentionnée au PV, est une cause de nullité (bascule dans l'ordre public).
+
+## Rédiger en épreuve 2 — une chronologie sans trou, des droits sans retard
+
+**Articulation.** Le dossier de garde à vue est une ligne du temps :
+
+1. **Interpellation** : heure, lieu, motif, usage éventuel de la contrainte proportionnée.
+2. **Placement** : décision de l'OPJ, les trois conditions de l'article 62-2 (infraction punie d'emprisonnement, raisons plausibles, objectif parmi les six), heure de début qui est celle de l'interpellation.
+3. **Avis au procureur** : dès le placement, heure et magistrat.
+4. **Notification des droits** : article 63-1, dans une langue comprise, avec l'heure de chaque diligence (avocat, médecin, proche) et de chaque réponse.
+5. **Auditions et repos** : heures de début et de fin, temps de repos, confrontations.
+6. **Fin de mesure** : prolongation autorisée et motivée, ou levée avec heure et issue (libération, défèrement).
+
+**Mentions qui protègent l’acte.**
+
+- L'heure de début identique partout : interpellation, placement, notification — un écart inexpliqué est un grief.
+- Chaque droit : demandé ou non, exercé ou différé, avec l'heure de la demande et celle de l'exécution ; le retard imputable à l'enquête doit être justifié par des circonstances insurmontables écrites.
+- L'état de santé et les examens médicaux, y compris le refus de la personne.
+
+**Piège de rédaction.** Notifier les droits « dès que possible » sans heure précise, ou dater le début de garde à vue à l'arrivée au service alors que l'interpellation est antérieure : la durée légale se calcule sur votre propre chronologie.

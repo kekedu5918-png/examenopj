@@ -69,7 +69,7 @@ export const flashcardsF03: Flashcard[] = [
     'État alcoolique et ivresse',
     'Conduite en état d’ivresse manifeste',
     '**Ivresse appréciée par signes extérieurs, sans seuil de taux obligatoire (distinct de la CEA chiffrée).**',
-    '*Art. L. 234-1 / II et V du Code de la route* (état d’ivresse manifeste) — délit.',
+    '*Art. L. 237-1 du Code de la route* (état d’ivresse manifeste ; ancien art. L. 234-1 II, abrogé au 20/08/2026) — délit.',
     `**ÉLÉMENT MATÉRIEL :** conducteur ou accompagnateur ; ivresse *manifeste* (troubles de l’élocution, équilibre, coordination, agressivité…).
 
 **ÉLÉMENT MORAL :** conscience d’être en état d’ivresse au moment de conduire.`,

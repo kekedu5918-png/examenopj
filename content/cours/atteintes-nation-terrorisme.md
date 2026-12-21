@@ -36,6 +36,13 @@ schemaMemo:
     - Repère: (413-1) Favoritisme (432-14) Usurpation fonction (433-12)
     - Repère: Atteintes Répub. (412-1) Détournement fonds pub. (432-15) Évasion (434-27)
     - Repère: 15 ans → perpétuité 2 ans → 10 ans + 1 M€ 6 mois → 10 ans
+essentiel:
+  etiquettes: ["Quoi", "Peine", "Association", "Garde à vue", "Piège"]
+  quoi: "Atteintes aux intérêts fondamentaux de la Nation, à la paix publique et terrorisme, aux régimes procéduraux renforcés."
+  quand: "Qualifications graves pouvant aller jusqu'à la perpétuité pour l'atteinte aux intérêts fondamentaux de la Nation."
+  pouvoirs: "Participation terroriste (421-2-1) : 10 ans + 225 000 € (421-5), 30 ans (421-6) ; direction : 30 ans, perpétuité si 421-6."
+  delai: "Garde à vue portée à 144 heures en matière terroriste, au-delà du régime de criminalité organisée."
+  piege: "Confondre ces atteintes avec les infractions des agents publics : vérifier la qualification et le régime procédural applicable."
 blocs:
   definition: >-
     Les atteintes à l'administration publique commises par des agents publics (art. 432-7 à 432-15
@@ -69,7 +76,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 64](/fondamentaux/infractions-numeriques-tableau-p64.jpg)
 
 # Atteintes à la nation, terrorisme, paix publique
 
@@ -86,3 +92,9 @@ Infraction Article Peine Concussion 432-10 CP 5 ans + 500 000 € Corruption pas
 ## 39.3 Atteintes à l'action de la justice
 
 Infraction Article Peine Outrage 433-5 CP al. 1 (mission de service public) 7 500 € + TIG ; al. 2 (dépositaire de l'autorité publique, sapeur-pompier) 1 an + 15 000 € ; en réunion (al. 4) 6 mois + 7 500 € (réf. al. 1) ou 2 ans + 30 000 € (réf. al. 2) Rébellion 433-6/433-7 CP 2 ans + 30 000 € (réunion : 3 ans + 45 000 € ; armée : 5 ans + 75 000 € ; armée en réunion : 10 ans + 150 000 €) Refus de déférer à convocation 434-15-1 CP 6 mois + 7 500 € Évasion 434-27 CP 3 ans + 45 000 € (aggrav. jusqu'à 7 ans) Non-dénonciation crime 434-1 CP 3 ans + 45 000 € Non-dénonciation mauvais traitement mineur 434-3 CP 3 ans + 45 000 € (5 si MDS 15) Entrave à exercice de la justice 434-7-1 et suiv. Variable Usurpation de fonction 433-12 CP 3 ans + 45 000 € Usurpation de titre 433-17 CP 1 an + 15 000 €
+
+## 39.4 Association de malfaiteurs à visée terroriste (art. 421-2-1 C. pén.)
+
+**Participation** à un groupement formé ou à une entente établie en vue de la préparation, caractérisée par un ou plusieurs faits matériels, d'un acte de terrorisme : **10 ans + 225 000 €** (art. 421-5 C. pén.). Peines portées à **30 ans + 450 000 €** lorsque le groupement ou l'entente a pour objet la préparation de crimes contre les personnes, de destructions par explosif ou incendie susceptibles d'entraîner la mort, ou de l'acte de terrorisme écologique susceptible d'entraîner la mort (art. 421-6 C. pén.).
+
+**Diriger ou organiser** le groupement ou l'entente : **30 ans + 500 000 €** (art. 421-5 C. pén.) ; **perpétuité + 500 000 €** dans le cas de l'art. 421-6 C. pén.

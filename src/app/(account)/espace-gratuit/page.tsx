@@ -57,7 +57,7 @@ export default async function FreemiumDashboardPage() {
             {userName ? `Bonjour ${userName},` : 'Bonjour,'} continuons votre préparation
           </h1>
           <p className='max-w-3xl text-[#5f5f64] '>
-            Vous avez accès gratuitement aux 46 fondamentaux, aux 164 infractions et au mode Par
+            Vous avez accès gratuitement aux 46 fondamentaux, aux 168 infractions et au mode Par
             cœur, à un quiz quotidien et aux flashcards. Passez Premium pour débloquer l&apos;atelier
             rédaction de PV, le rapport de synthèse, les enquêtes d’entraînement et l&apos;illimité.
           </p>
@@ -153,7 +153,7 @@ const FREE_LINKS = [
   {
     href: '/infractions',
     title: 'Référentiel infractions',
-    description: '164 infractions au référentiel — éléments légal, matériel, moral.',
+    description: '168 infractions au référentiel — éléments légal, matériel, moral.',
     Icon: FileSearch,
   },
   {
@@ -214,11 +214,11 @@ const PREMIUM_LINKS = [
   },
   {
     label: 'Rédaction de PV',
-    description: '6 sujets de rédaction de PV avec correction + atelier guidé.',
+    description: '15 sujets de rédaction de PV avec corrigés annotés, articulation et correction + atelier guidé.',
   },
   {
     label: 'Rapport de synthèse',
-    description: 'Atelier complet avec correction IA pas à pas.',
+    description: '6 dossiers d’entraînement avec corrigés annotés et correction IA pas à pas.',
   },
   {
     label: 'Quiz illimités',

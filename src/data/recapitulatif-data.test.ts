@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import { matchesInfractionFamily } from '@/data/infractions-family-filter';
-import { getInfractionsCatalog } from '@/data/recapitulatif-data';
+import { getInfractionsCatalog, recapSections } from '@/data/recapitulatif-data';
 import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
 describe('catalogue des infractions', () => {
   const catalog = getInfractionsCatalog();
 
-  it('compte 164 fiches (homicide routier fusionné, sans doublon)', () => {
-    expect(catalog).toHaveLength(164);
+  it('compte 168 fiches (homicide routier fusionné, sans doublon)', () => {
+    expect(catalog).toHaveLength(168);
   });
 
   it.each(['433-3', '433-3-1', '433-10', '441-5', '441-6'])(
@@ -56,6 +56,52 @@ describe('catalogue des infractions', () => {
     expect(byId.get('f05-stupefiants-r0')).toBeDefined();
     for (const item of catalog) {
       expect(item.id).toMatch(/^[a-z0-9][a-z0-9-]{0,79}$/);
+    }
+  });
+
+  it.each([
+    ['le refus de se soumettre aux vérifications de l’imprégnation alcoolique', 'L. 234-8', '3 ans'],
+    ['le refus de se soumettre aux vérifications de l’usage de stupéfiants', 'L. 235-3', '3 ans'],
+    ['le blanchiment', '324-1', '5 ans'],
+    ['les actes de terrorisme', '421-1', '421-3'],
+  ])('fiche ajoutée lot contenu : %s (art. %s), priorité, piège et peine de référence', (name, article, peine) => {
+    const item = catalog.find(
+      (i) => normalizeForSearch(i.infraction.replace(/\*\*/g, '')) === normalizeForSearch(name),
+    );
+    expect(item, name).toBeDefined();
+    expect(item?.legal).toContain(article);
+    expect(item?.priorite).toBe('freq');
+    expect(item?.noteExamen).toContain('Piège');
+    expect(item?.peines?.peineSimple).toContain(peine);
+    expect(item?.materiel).toContain('**');
+    expect(item?.moral).toContain('**');
+  });
+
+  it('blanchiment et terrorisme : peines aggravées de référence liées à la fiche', () => {
+    const blanchiment = catalog.find((i) => normalizeForSearch(i.infraction.replace(/\*\*/g, '')) === 'le blanchiment');
+    expect(blanchiment?.peines?.aggravantes).toHaveLength(2);
+    expect(blanchiment?.peines?.aggravantes[0]?.peine).toContain('10 ans');
+    const terrorisme = catalog.find(
+      (i) => normalizeForSearch(i.infraction.replace(/\*\*/g, '')) === 'les actes de terrorisme',
+    );
+    expect(terrorisme?.peines?.aggravantes.length).toBeGreaterThanOrEqual(7);
+    expect(terrorisme?.peines?.aggravantes[0]?.peine).toContain('perpétuité');
+  });
+
+  it('priorité examen explicite sur 168/168 fiches, piège sur chaque core/fréquence', () => {
+    // Aucune ligne ne repose sur le défaut « secours » du catalogue :
+    // la priorité est écrite dans les données, ligne par ligne.
+    for (const section of recapSections) {
+      for (const row of section.rows) {
+        expect(row.priorite, row.infraction).toBeDefined();
+      }
+    }
+    const count = (p: string) => catalog.filter((i) => i.priorite === p).length;
+    expect(count('core') + count('freq') + count('secours')).toBe(168);
+    expect(count('core')).toBeGreaterThan(0);
+    expect(count('freq')).toBeGreaterThan(0);
+    for (const item of catalog.filter((i) => i.priorite !== 'secours')) {
+      expect(item.noteExamen?.length, item.infraction).toBeGreaterThan(20);
     }
   });
 

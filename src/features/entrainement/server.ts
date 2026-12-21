@@ -11,6 +11,7 @@ import {
 } from '@/features/access/quota-limits';
 import { getSession } from '@/features/account/controllers/get-session';
 import { parisDayId } from '@/lib/habit';
+import { createSupabaseQuotaReservationStore } from '@/lib/quota-reservations';
 import { getSupabaseAdminClient, hasSupabaseAdminKey } from '@/libs/supabase/supabase-admin';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -53,11 +54,13 @@ import 'server-only';
  *   émettre un item le compte, qu'il soit ensuite répondu ou non. Sans
  *   cela, enchaîner les sessions sans répondre moissonnerait la banque.
  * - Compte connecté gratuit : réservation atomique en base, par slots
- *   numérotés 1..5 dans le journal d'activité existant
- *   (`activity_journal`, écriture service-role, contrainte d'unicité
- *   `(user_id, idempotency_key)`) — aucune migration nécessaire, la
- *   table est déjà en production. Deux requêtes concurrentes ne peuvent
- *   pas réserver le même slot.
+ *   numérotés 1..5 dans la table dédiée `quota_reservations`
+ *   (migration 20261220210000, écriture service-role, unicité
+ *   `(user_id, kind, paris_day, slot)`). Séparée du journal
+ *   d'activité : ouvrir puis abandonner une session consomme le quota
+ *   mais ne valide ni série, ni quête, ni XP — seuls les réponses quiz
+ *   enregistrées et les flashcards notées journalisent une activité.
+ *   Deux requêtes concurrentes ne peuvent pas réserver le même slot.
  * - Premium, Pass annuel et essai d'inscription : illimité, vérifié
  *   serveur via `getContentAccess()` à chaque émission, aucune
  *   réservation.
@@ -104,6 +107,12 @@ export interface QuotaStore {
   ): Promise<boolean>;
   /** Usage du jour enregistré avant la réservation par slots (transition). */
   legacyUsed(userId: string, kind: QuotaKind, day: string): Promise<number>;
+  /**
+   * Réservations du jour écrites dans l'ancien emplacement
+   * (`activity_journal`, clés `quota:`) avant la table dédiée : amorce
+   * la transition pour ne pas remettre le quota du jour à zéro.
+   */
+  legacyReserved(userId: string, kind: QuotaKind, day: string): Promise<number>;
 }
 
 export type EntrainementDeps = {
@@ -170,7 +179,8 @@ async function baselineUsed(
   const claimed = await store.listClaimedSlots(actor.userId, kind, day);
   const visitorUsed = kind === 'quiz' ? actor.visitor.quizUsed : actor.visitor.flashcardsUsed;
   const legacy = await store.legacyUsed(actor.userId, kind, day);
-  const target = Math.min(limit, Math.max(claimed.length, legacy, visitorUsed));
+  const legacyReserved = await store.legacyReserved(actor.userId, kind, day);
+  const target = Math.min(limit, Math.max(claimed.length, legacy, legacyReserved, visitorUsed));
   if (target > claimed.length) {
     const origin = visitorUsed > legacy ? 'visitor-transfer' : 'legacy-seed';
     await claimUnits(actor, kind, day, target - claimed.length, [], origin, deps);
@@ -785,7 +795,8 @@ export function revealFlashcard(
 }
 
 // ---------------------------------------------------------------------------
-// Magasin Supabase (service-role) : slots du journal d'activité existant
+// Magasin Supabase (service-role) : slots quota_reservations, séparés
+// du journal d'activité réelle
 // ---------------------------------------------------------------------------
 
 const JOURNAL_KIND: Record<QuotaKind, string> = {
@@ -793,15 +804,23 @@ const JOURNAL_KIND: Record<QuotaKind, string> = {
   flashcards: 'flashcard_review',
 };
 
-function slotKey(kind: QuotaKind, day: string, slot: number): string {
-  return `quota:${kind}:${day}:slot:${slot}`;
-}
-
 export function createSupabaseQuotaStore(
   admin: SupabaseClient<any> = getSupabaseAdminClient() as unknown as SupabaseClient<any>,
 ): QuotaStore {
+  const reservations = createSupabaseQuotaReservationStore(admin);
   return {
     async listClaimedSlots(userId, kind, day) {
+      return reservations.listSlots(userId, kind, day);
+    },
+
+    async claimSlot(userId, kind, day, slot, itemPublicId, origin) {
+      return reservations.claimSlot(userId, kind, day, slot, itemPublicId, origin);
+    },
+
+    async legacyReserved(userId, kind, day) {
+      // Ancien emplacement (avant quota_reservations) : lignes quota:
+      // du journal d'activité. Lecture seule, transition uniquement ;
+      // ces lignes sont exclues de toute lecture d'activité réelle.
       const { data, error } = await admin
         .from('activity_journal')
         .select('idempotency_key')
@@ -809,32 +828,8 @@ export function createSupabaseQuotaStore(
         .eq('paris_day', day)
         .eq('kind', JOURNAL_KIND[kind])
         .like('idempotency_key', `quota:${kind}:${day}:slot:%`);
-      if (error) throw new Error(`quota list: ${error.message}`);
-      return (data ?? [])
-        .map((row: { idempotency_key: string }) =>
-          Number.parseInt(row.idempotency_key.split(':slot:')[1] ?? '', 10),
-        )
-        .filter((n: number) => Number.isInteger(n) && n >= 1);
-    },
-
-    async claimSlot(userId, kind, day, slot, itemPublicId, origin) {
-      const { data, error } = await admin
-        .from('activity_journal')
-        .upsert(
-          {
-            user_id: userId,
-            kind: JOURNAL_KIND[kind],
-            paris_day: day,
-            source_ref: `quota:${kind}:${itemPublicId ?? origin}`,
-            idempotency_key: slotKey(kind, day, slot),
-            metadata: { quota: kind, item: itemPublicId, origin },
-            occurred_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id,idempotency_key', ignoreDuplicates: true },
-        )
-        .select('id');
-      if (error) throw new Error(`quota claim: ${error.message}`);
-      return (data?.length ?? 0) > 0;
+      if (error) return 0;
+      return data?.length ?? 0;
     },
 
     async legacyUsed(userId, kind, day) {

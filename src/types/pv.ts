@@ -31,6 +31,22 @@ export type ModelePV = {
   isPremium: boolean;
 };
 
+/**
+ * Corrigé annoté d'un sujet d'entraînement (atelier PV / rapport) :
+ * plan de rédaction, mentions qui font les points, pièges fréquents et
+ * articulation de la procédure complète autour de l'acte demandé.
+ * Synthèse pédagogique originale — jamais la copie d'un corrigé officiel.
+ */
+export type CorrigeAnnote = {
+  plan: string[];
+  mentionsCles: string[];
+  pieges: string[];
+  articulation: string[];
+};
+
+/** Modèle tel que servi au client : sans le repère interne de classement. */
+export type ModelePVServi = Omit<ModelePV, 'fascicule'>;
+
 export type PVCategorie =
   | 'plainte'
   | 'constatation'

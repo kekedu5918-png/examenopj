@@ -19,7 +19,8 @@ export const NAV_ENTRAINER_CHILDREN: readonly NavDropdownItem[] = [
   { href: '/entrainement/quiz', label: 'Quiz' },
   { href: '/entrainement/flashcards', label: 'Flashcards' },
   { href: '/entrainement/articulation', label: 'Articulation' },
-  { href: '/entrainement/redaction-pv', label: 'Rédaction PV' },
+  { href: '/entrainement/redaction-pv', label: 'Atelier PV' },
+  { href: '/entrainement/examen-blanc', label: 'Examen blanc' },
 ] as const;
 
 export const NAV_PRIMARY_LINKS = [
@@ -27,6 +28,7 @@ export const NAV_PRIMARY_LINKS = [
   { href: '/infractions', label: 'Infractions' },
   { href: '/enquetes', label: 'Enquêtes' },
   { href: '/epreuves', label: 'Épreuves' },
+  { href: '/methodologie', label: 'Méthodologie' },
   { href: '/entrainement', label: 'Entraînement' },
 ] as const;
 
@@ -75,9 +77,14 @@ export const NAV_ENTRAINEMENT_CHILDREN: readonly NavMegaChild[] = [
     description: 'Flagrance, GAV, EP — leçons, QCM, synthèse débloquée',
   },
   {
-    name: 'Rédaction PV',
+    name: 'Atelier PV',
     href: '/entrainement/redaction-pv',
     description: 'Atelier procès-verbaux et correction IA',
+  },
+  {
+    name: 'Examen blanc',
+    href: '/entrainement/examen-blanc',
+    description: 'Sujets chronométrés, copie sauvegardée, corrigé après soumission',
   },
   {
     name: 'Rapport de synthèse',
@@ -112,6 +119,7 @@ export const SITE_HEADER_ENTRAINER_LINKS: readonly NavDropdownItem[] = [
   { href: '/entrainement/quiz', label: 'Quiz' },
   { href: '/entrainement/flashcards', label: 'Flashcards' },
   { href: '/entrainement/articulation', label: 'Articulation' },
-  { href: '/entrainement/redaction-pv', label: 'Rédaction PV' },
+  { href: '/entrainement/redaction-pv', label: 'Atelier PV' },
+  { href: '/entrainement/examen-blanc', label: 'Examen blanc' },
   { href: '/entrainement/rapport-synthese', label: 'Rapport de synthèse' },
 ] as const;

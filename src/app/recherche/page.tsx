@@ -12,7 +12,7 @@ import { type RechercheResultat, searchPublicContent } from '@/lib/recherche-pub
 export const metadata: Metadata = {
   title: 'Recherche — infractions et fondamentaux | ExamenOPJ',
   description:
-    'Recherchez dans les 164 infractions et les 46 fiches fondamentaux de préparation à l’examen OPJ.',
+    'Recherchez dans les 168 infractions et les 46 fiches fondamentaux de préparation à l’examen OPJ.',
   robots: { index: false, follow: true },
 };
 
@@ -66,7 +66,7 @@ export default async function RecherchePage({ searchParams }: Props) {
         title='Rechercher'
         titleAs='h1'
         titleGradient
-        subtitle='Dans les 164 infractions et les 46 fiches fondamentaux, sans accents si vous voulez.'
+        subtitle='Dans les 168 infractions et les 46 fiches fondamentaux, sans accents si vous voulez.'
         className='mb-5'
       />
 

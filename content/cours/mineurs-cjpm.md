@@ -42,6 +42,13 @@ schemaMemo:
     - Repère: Aucune peine ½ max légal Atténuation
     - Repère: Mesures éduc. possible possible
     - Repère: si disc. établi
+essentiel:
+  etiquettes: ["Quoi", "Âges", "Droits", "Peine", "Piège"]
+  quoi: "Régime pénal spécifique fondé sur la primauté éducative, les seuils d'âge et des juridictions spécialisées."
+  quand: "Moins de 13 ans : présomption d'irresponsabilité ; 13 à 16 : atténuation obligatoire ; 16 à 18 : facultative."
+  pouvoirs: "Mesures éducatives, enregistrement audiovisuel de la garde à vue, avocat dès le début, représentants légaux informés."
+  delai: "13 à 16 ans : peine réduite de moitié ; prolongation de garde à vue seulement si peine d'au moins 5 ans."
+  piege: "Écarter l'atténuation des 16 à 18 ans sans motivation spéciale : elle s'applique alors automatiquement."
 blocs:
   definition: >-
     Le Code de la Justice Pénale des Mineurs (CJPM) est le régime pénal spécifique applicable aux
@@ -93,7 +100,6 @@ timeline:
     detail: Avocat commis d'office (IMMÉDIAT + entretien 30 min)
 ---
 
-![p. 63](/fondamentaux/traites-dignite-personne-tableau-p63.jpg)
 
 # Mineurs, famille, mœurs, proxénétisme
 

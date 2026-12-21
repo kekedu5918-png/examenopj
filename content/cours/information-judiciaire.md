@@ -45,6 +45,13 @@ schemaMemo:
       Indices requis: Victime
       Avocat: Via avocat
       DP / CJ possible: N/A
+essentiel:
+  etiquettes: ["Quoi", "Ouverture", "Actes", "Délai", "Piège"]
+  quoi: "Phase menée par un juge indépendant, à charge et à décharge, pour décider si les charges justifient un renvoi."
+  quand: "Obligatoire en matière criminelle (art. 79), sur réquisitoire du procureur ou plainte avec constitution de partie civile."
+  pouvoirs: "Actes du juge, statuts gradués du témoin au mis en examen, commission rogatoire au seul officier de police judiciaire."
+  delai: "Clôture (art. 175) : 1 mois si détenu, 3 mois si libre, pour soulever les nullités."
+  piege: "Entendre comme témoin une personne visée par des indices graves et concordants viole l'art. 105 : nullité d'ordre public."
 blocs:
   definition: >-
     L'instruction préparatoire est la phase d'information judiciaire menée par un juge indépendant,
@@ -91,8 +98,6 @@ timeline:
     detail: Ordonnance de MISE EN ACCUSATION (crime → CA/CCD)
 ---
 
-![p. 25](/fondamentaux/parquet-instruction-tableau-p25.jpg)
-![p. 26](/fondamentaux/parquet-instruction-tableau-p26.jpg)
 
 # L'information judiciaire
 
@@ -121,3 +126,21 @@ Statut Article Conditions Régime Témoin Art. 101 CPP Obligation de comparaîtr
 ## 3.5 Clôture de l'instruction (art. 175 et suiv.)
 
 Décision Effet Ordonnance de renvoi Si charges suffisantes en matière délictuelle. Saisit le tribunal correctionnel Ordonnance de mise en accusation Art. 181 CPP — Matière criminelle. Saisit la cour d'assises ou la CCD. Couvre les vices de procédure (sauf cas limités) Ordonnance de non-lieu Art. 177 CPP — Absence de charges suffisantes ou causes d'irresponsabilité pénale Délais 1 mois si MCI détenu, 3 mois sinon pour soulever nullités post-175 CPP
+
+## Rédiger en épreuve 2 — l'OPJ exécute, le juge d'instruction décide
+
+**Articulation.** Votre rédaction est celle d'un délégataire, pas d'un directeur d'enquête :
+
+1. **Commission rogatoire reçue** : date, juge mandant, actes demandés, délai d'exécution — elle ouvre votre partie du dossier.
+2. **Actes exécutés** : chaque PV renvoie à la commission rogatoire et reste dans son périmètre ; un acte hors périmètre exige une commission rogatoire complémentaire.
+3. **Découvertes incidentes** : faits nouveaux constatés en cours d'exécution : vous les consignez et en avisez le juge, vous ne les instruisez pas d'initiative.
+4. **Retour au juge** : transmission des PV et scellés dans le délai, avec un PV de synthèse d'exécution.
+5. **Statuts** : témoin, témoin assisté, mis en examen : le statut écrit dans la cartouche doit être celui décidé par le juge.
+
+**Mentions qui protègent l’acte.**
+
+- Votre qualité d'OPJ nommément désigné ou du service désigné : la subdélégation à un APJ seul est interdite.
+- Les indices graves ou concordants apparus contre un témoin : vous stoppez l'audition et avisez le juge (art. 105), vous ne « finissez pas l'audition ».
+- Le secret de l'instruction (art. 11) : rien de ce que vous rédigez ne se communique hors procédure.
+
+**Piège de rédaction.** Entendre une personne « à titre de témoin » alors que le dossier contient déjà des indices graves ou concordants contre elle : nullité d'ordre public, et c'est votre PV qui la prouve.

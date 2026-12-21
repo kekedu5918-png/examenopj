@@ -1,5 +1,5 @@
 import { recordLessonHabit } from '@/features/habit/record-habit';
-import { computeStreak, parisDayId } from '@/lib/habit';
+import { computeStreak, parisDayId, realActivityDays } from '@/lib/habit';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -277,13 +277,20 @@ export async function getUserStreakCurrent(userId: string): Promise<number> {
   const supabase = (await createSupabaseServerClient()) as unknown as SupabaseClient<any>;
   const { data, error } = await supabase
     .from('activity_journal')
-    .select('paris_day')
+    .select('paris_day, source_ref, idempotency_key')
     .eq('user_id', userId)
     .order('paris_day', { ascending: false })
     .limit(2000);
   if (error) throw new Error(`activity_journal: ${error.message}`);
+  // Réservations quota: historiques exclues (ouverture ≠ activité).
   return computeStreak(
-    ((data ?? []) as Array<{ paris_day: string }>).map((r) => r.paris_day),
+    realActivityDays(
+      (data ?? []) as Array<{
+        paris_day: string;
+        source_ref: string;
+        idempotency_key: string;
+      }>,
+    ),
     parisDayId(),
   ).currentStreak;
 }

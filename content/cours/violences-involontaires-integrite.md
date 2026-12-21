@@ -37,6 +37,13 @@ schemaMemo:
       Après loi 2025-622: Blessures routières ITT ≤ 3 mois (art. 221-20 CP)
     - Avant 2025: Alcool délit = 2 ans + 4 500 €
       Après loi 2025-622: Alcool délit = 4 ans + 9 000 € (L. 234-1 CR)
+essentiel:
+  etiquettes: ["Quoi", "Faute", "Peine", "Contrôles", "Piège"]
+  quoi: "Homicide et blessures involontaires par faute non intentionnelle, désormais distingués des infractions routières autonomes de 2025."
+  quand: "Maladresse, imprudence, inattention, négligence ou manquement à une obligation de sécurité (art. 221-6 et 121-3)."
+  pouvoirs: "Homicide involontaire simple : 3 ans et 45 000 € ; homicide routier autonome depuis la loi du 9 juillet 2025."
+  delai: "Contrôle d'alcoolémie obligatoire après accident corporel ou mortel, prélèvement sanguin obligatoire dans ce dernier cas."
+  piege: "Qualifier encore un homicide routier sous l'ancien art. 221-6 aggravé, supprimé et absorbé par la nouvelle infraction."
 blocs:
   definition: >-
     L'homicide involontaire (art. 221-6 CP) est le fait de causer la mort d'autrui par maladresse,
@@ -84,7 +91,6 @@ timeline:
     detail: (Cass. 26/03/2019)
 ---
 
-![p. 50](/fondamentaux/violences-involontaires-integrite-tableau-p50.jpg)
 
 # Atteintes involontaires, mise en danger
 

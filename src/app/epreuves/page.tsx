@@ -11,7 +11,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 
 const epTitle = 'Les 3 épreuves — Vue d’ensemble | Examen OPJ';
 const epDescription =
-  'Durées, compétences évaluées et attentes des correcteurs pour les trois épreuves de l’examen OPJ : qualification juridique, procédure rédigée, oral.';
+  'Les trois épreuves de l’examen OPJ, une par une : durées, ce qui est noté, ce qui fait perdre des points. Qualification, procédure rédigée, oral.';
 
 export const metadata: Metadata = {
   title: epTitle,
@@ -26,12 +26,12 @@ const epreuves = [
     num: '1',
     titre: 'Qualification juridique',
     duree: '3 h',
-    focus: 'DPG / DPS — éléments légal, matériel, moral',
+    focus: 'DPG / DPS — démontrer chaque infraction à partir des faits',
     icon: Scale,
     attendus: [
-      'Qualification exhaustive et verbatim des textes (articles + incriminations).',
-      'PRQC : Problème → Règle → Qualification → Conclusion pour chaque qualification.',
-      'Distinction qualification / procédure : ici seulement le droit substantif.',
+      'Toutes les infractions du thème, articles exacts, éléments démontrés — pas récités.',
+      'Ouverture par la phrase type et la liste numérotée, puis un développement par infraction : matériel, moral, légal (phrase PRQC).',
+      'Que du droit substantif : la procédure reste pour l’épreuve 2.',
     ],
     accent: 'from-ij-danger/20 to-transparent border-ij-danger/20',
   },
@@ -40,12 +40,12 @@ const epreuves = [
     num: '2',
     titre: 'Procédure (articulation, PV, rapport)',
     duree: '4 h',
-    focus: 'Enchaînement des actes, forme des PV, synthèse parquet',
+    focus: 'Enchaîner les actes, rédiger les PV, synthétiser pour le parquet',
     icon: ClipboardCheck,
     attendus: [
-      'Articulation : une cartouche = date, heure, qualité OPJ/APJ, titre clair, faits télégraphiques.',
-      'Respect des consignes de mise en forme (gras, italique, renvois) — une erreur de format peut coûter cher.',
-      'Cohérence du cadre (flagrance, préliminaire, saisine) tout au long du dossier.',
+      'Articulation : une cartouche = date, heure, qualité OPJ/APJ, titre, faits en télégraphique.',
+      'La consigne d’abord : elle dit quels PV rédiger en entier, et dans quelle forme.',
+      'Un cadre (flagrance, préliminaire, commission rogatoire), tenu du premier au dernier acte.',
     ],
     accent: 'from-ij-accent-soft to-transparent border-ij-accent/20',
   },
@@ -53,13 +53,13 @@ const epreuves = [
     href: '/epreuves/epreuve-3',
     num: '3',
     titre: 'Oral — mise en situation',
-    duree: '40 min de préparation + jury',
-    focus: 'Sujet type enquête, déroulé, questions magistrat & commissaire',
+    duree: '40 min de préparation + 20 min',
+    focus: 'Compte rendu téléphonique à un magistrat',
     icon: Mic,
     attendus: [
-      'Préparation sur une situation tirée au sort (esprit dossiers Alpha / Bravo) : faits, cadre procédural, actes et suites.',
-      'Oral devant 1 magistrat et 1 commissaire : présenter l’enquête de manière structurée et répondre aux questions.',
-      'Équilibre entre autonomie OPJ et rapport aux autorités ; ton factuel et références juridiques justes.',
+      '40 minutes pour préparer : faits, cadre, actes accomplis, demandes.',
+      'Un exposé en 5 blocs : chapeau, faits, qualifications, actes, demandes — le magistrat décide, tu proposes.',
+      'Puis ses questions : réponses courtes, justifiées par le texte.',
     ],
     accent: 'from-ij-accent-soft to-transparent border-ij-accent/20',
   },
@@ -82,7 +82,7 @@ export default function EpreuvesHubPage() {
           badge='EXAMEN OPJ'
           badgeClassName='bg-ij-accent/20 text-ij-accent'
           title='Les trois épreuves'
-          subtitle='Ce que les correcteurs attendent — méthode commune et liens vers chaque épreuve détaillée'
+          subtitle='Durées, coefficients, et ce qui se note — épreuve par épreuve.'
           size='display'
           titleGradient
           titleAs='h1'
@@ -90,23 +90,34 @@ export default function EpreuvesHubPage() {
         />
 
         <div className='mb-10 grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start'>
-          <MethodoRappel title='Norme de restitution (toutes épreuves)' variant='accent'>
+          <MethodoRappel title='Le geste qui revient partout' variant='accent'>
             <p>
-              <strong>PRQC</strong> pour la partie « droit pur » ; articulation <strong>chronologique</strong> et{' '}
-              <strong>propre à l’épreuve 2</strong> pour la partie procédurale.
-            </p>
-            <p>
-              La <strong>qualification</strong> doit reprendre les éléments matériel et moral <strong>tels que dans le programme</strong>{' '}
-              (titres EXACTS), pas une paraphrase approximative.
+              Qualifier à partir des faits : élément matériel, élément moral, puis la phrase légale —{' '}
+              <strong>PRQC : Prévu, Réprimé, Qualification, Classification</strong>. En épreuve 1 sur la copie, en épreuve 2 dans
+              les qualifications de l’articulation, à l’oral dans l’exposé.
             </p>
           </MethodoRappel>
           <MethodoRappel title='Piège fréquent' variant='warn'>
             <p>
-              Mélanger sur la copie d’épreuve 1 des développements procéduraux longs, ou inversement : développer du DPG dans l’articulation au lieu
-              d’enchaîner les actes. <strong>Une épreuve = un registre.</strong>
+              Mélanger les registres : de longs développements de procédure sur la copie d’épreuve 1, ou du droit pénal récité dans
+              l’articulation au lieu d’enchaîner les actes. <strong>Une épreuve, un registre.</strong>
             </p>
           </MethodoRappel>
         </div>
+
+        <GlassCard className='mb-10 border-ij-accent/30 p-5 md:p-6' padding='p-0'>
+          <h2 className='font-display text-lg font-bold text-ij-text'>La méthode, pas seulement les fiches</h2>
+          <p className='mt-2 max-w-3xl text-sm leading-relaxed text-ij-text-muted'>
+            La rubrique Méthodologie te fait travailler ces trois épreuves : diagnostic d’entrée, découpages des 3 h et des 4 h,
+            erreurs qui coûtent des points, grilles /20, jour J au code vierge. Lecture gratuite.
+          </p>
+          <Link
+            href='/methodologie'
+            className='mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-ij-accent underline underline-offset-4'
+          >
+            Ouvrir la rubrique Méthodologie <ArrowRight className='size-4' aria-hidden />
+          </Link>
+        </GlassCard>
 
         <ul className='grid gap-8 lg:grid-cols-3'>
           {epreuves.map((e) => {

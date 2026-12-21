@@ -25,6 +25,8 @@ const FORBIDDEN_DATA_MODULES = [
   'src/data/enquete-alpha.ts',
   'src/data/enquete-bravo.ts',
   'src/data/examen-blanc.ts',
+  'src/data/examen-blanc-jeu2.ts',
+  'src/components/epreuves/copies-annotees-data.ts',
 ].map((p) => resolve(process.cwd(), p));
 
 const EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx'];

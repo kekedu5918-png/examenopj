@@ -109,6 +109,17 @@ export type DailyMissionInput = {
   weakestTheme: { numero: number; titre: string; bestPercent: number } | null;
   masteredDefinitions: number;
   totalDefinitions: number;
+  /**
+   * Définitions « Par cœur » dues (SM-2, scope `par-coeur` de
+   * `flashcard_reviews`) : file distincte des flashcards. Quand elle est
+   * non vide, la quête définitions du jour vise ces dues — jamais les
+   * deux files à la fois, et une carte Par cœur ne compte jamais comme
+   * une flashcard due (double comptage exclu, y compris si elle arrive
+   * par erreur dans `dueCards`).
+   */
+  parCoeurDueCards?: readonly DueCard[];
+  /** Révisions Par cœur réellement notées aujourd'hui (progression de la quête dues). */
+  parCoeurReviewedToday?: number;
   /** Prochaine leçon du parcours (href réel), ou `null`. */
   nextLesson: { title: string; href: string } | null;
   /** Consommation réelle du jour, pour plafonner les cibles au quota restant. */
@@ -153,7 +164,14 @@ function quest(
  */
 export function buildDailyMission(input: DailyMissionInput): DailyMission {
   const { parisDay, hasFullAccess } = input;
-  const due = dedupeDueCards(input.dueCards, input.now ?? new Date());
+  // Source unique par file : les flashcards dues excluent le scope
+  // `par-coeur`, les définitions Par cœur dues viennent de leur propre
+  // entrée. Une même révision ne peut donc valider qu'une seule quête.
+  const due = dedupeDueCards(
+    input.dueCards.filter((c) => c.scope !== 'par-coeur'),
+    input.now ?? new Date(),
+  );
+  const parCoeurDue = dedupeDueCards(input.parCoeurDueCards ?? [], input.now ?? new Date());
   // Capacité du jour = quota restant + progression déjà réalisée : une
   // quête terminée reste affichée « done » même quand le quota gratuit
   // est épuisé, au lieu de disparaître de la mission.
@@ -235,6 +253,25 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
   };
 
   const definitionsQuest = (): MissionQuest | null => {
+    // Dues Par cœur d'abord : la quête définitions (kind inchangé, donc
+    // même idempotence XP/journal et aucune migration) vise les
+    // définitions arrivées à échéance SM-2, avec pour progression les
+    // révisions Par cœur du jour — pas les nouvelles maîtrises, pas les
+    // flashcards.
+    if (parCoeurDue.length > 0) {
+      const target = Math.min(
+        parCoeurDue.length,
+        hasFullAccess ? MISSION_PREMIUM_CAPS.definitions : MISSION_FREE_DEFINITIONS_TARGET,
+      );
+      return quest(parisDay, 'definitions', {
+        label: 'Par cœur : définitions dues',
+        detail: `${parCoeurDue.length} définition${parCoeurDue.length > 1 ? 's' : ''} Par cœur due${parCoeurDue.length > 1 ? 's' : ''} · ${input.masteredDefinitions}/${input.totalDefinitions} maîtrisées`,
+        href: '/infractions?vue=mot-pour-mot',
+        target,
+        rawProgress: input.parCoeurReviewedToday ?? 0,
+        unit: 'définitions',
+      });
+    }
     if (definitionsTarget <= 0) return null;
     return quest(parisDay, 'definitions', {
       label: 'Par cœur : nouvelles définitions',

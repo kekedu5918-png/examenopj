@@ -112,17 +112,17 @@ function OnboardingStage({
 // ─────────────────────────────────────────────────────────
 // ÉTAPE 1 — Phase de formation
 // ─────────────────────────────────────────────────────────
-const PHASES: Array<{ id: FormationPhase; label: string; desc: string; icon: string }> = [
-  { id: 'early', label: 'Je viens de démarrer', desc: 'Formation commencée il y a moins de 2 semaines', icon: '🌱' },
-  { id: 'mid', label: 'Je suis à mi-parcours', desc: '4 à 8 semaines de formation déjà effectuées', icon: '📚' },
-  { id: 'late', label: 'Je suis en phase finale', desc: 'Révision intensive, examen en ligne de mire', icon: '🎯' },
+const PHASES: Array<{ id: FormationPhase; label: string; desc: string }> = [
+  { id: 'early', label: 'Je viens de démarrer', desc: 'Formation commencée il y a moins de 2 semaines' },
+  { id: 'mid', label: 'Je suis à mi-parcours', desc: '4 à 8 semaines de formation déjà effectuées' },
+  { id: 'late', label: 'Je suis en phase finale', desc: 'Révision intensive, examen en ligne de mire' },
 ];
 
 function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
   const [selected, setSelected] = useState<FormationPhase | null>(null);
 
   return (
-    <OnboardingStage step={1} total={4} title='📍 Où en êtes-vous ?' subtitle="En 2 minutes, créons VOTRE plan d'études personnalisé.">
+    <OnboardingStage step={1} total={4} title='Où en êtes-vous ?' subtitle='Deux minutes pour construire votre plan de révision.'>
       <div className='space-y-3'>
         {PHASES.map((p) => (
           <button
@@ -135,12 +135,9 @@ function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
                 : 'border-[#e6e6e1] bg-[#ffffff]/60 text-[#111113] hover:border-[#c9c9c2]',
             )}
           >
-            <div className='flex items-start gap-3'>
-              <span className='text-xl'>{p.icon}</span>
-              <div>
-                <p className='font-semibold'>{p.label}</p>
-                <p className='text-xs text-[#5f5f64]'>{p.desc}</p>
-              </div>
+            <div>
+              <p className='font-semibold'>{p.label}</p>
+              <p className='text-xs text-[#5f5f64]'>{p.desc}</p>
             </div>
           </button>
         ))}
@@ -167,7 +164,7 @@ const STRENGTHS_OPTIONS = [
 ];
 
 const WEAKNESSES_OPTIONS = [
-  { id: 'infractions', label: 'Infractions (les 55)', desc: 'Les articles et éléments, trop à retenir' },
+  { id: 'infractions', label: 'Infractions (les 168)', desc: 'Les articles et éléments, trop à retenir' },
   { id: 'oral', label: 'Oral (stress, expression)', desc: 'Peur de m\'exprimer devant le jury' },
   { id: 'time', label: 'Gestion du temps', desc: 'Peur de ne pas finir les 3h ou 4h d\'épreuve' },
   { id: 'procedure', label: 'Procédure pénale', desc: 'GAV, nullités, délais — peu maîtrisés' },
@@ -229,10 +226,10 @@ function Stage2StrengthsWeaknesses({
   };
 
   return (
-    <OnboardingStage step={2} total={4} title='🎯 Vos forces et faiblesses' subtitle='Cochez tout ce qui vous correspond (plusieurs choix possibles).'>
+    <OnboardingStage step={2} total={4} title='Vos forces et vos points à travailler' subtitle='Cochez tout ce qui vous correspond (plusieurs choix possibles).'>
       <div className='space-y-4'>
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#1a7f4b]'>✅ Mes forces</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#1a7f4b]'>Mes forces</p>
           <div className='space-y-2'>
             {STRENGTHS_OPTIONS.map((o) => (
               <CheckItem
@@ -247,7 +244,7 @@ function Stage2StrengthsWeaknesses({
         </div>
 
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#c0392b]'>⚠️ Mes points faibles</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#c0392b]'>Mes points faibles</p>
           <div className='space-y-2'>
             {WEAKNESSES_OPTIONS.map((o) => (
               <CheckItem
@@ -392,7 +389,7 @@ function Stage3Diagnostic({
       <OnboardingStage
         step={3}
         total={4}
-        title='⚡ Diagnostic éclair'
+        title='Diagnostic — 5 questions'
         subtitle={loadError ?? 'Chargement…'}
       >
         <div className='h-32 animate-pulse rounded-xl bg-[#f1f1ee]' />
@@ -404,8 +401,8 @@ function Stage3Diagnostic({
     <OnboardingStage
       step={3}
       total={4}
-      title={`⚡ Diagnostic éclair — Q${currentQ + 1}/5`}
-      subtitle="Pas de panique ! C'est juste pour adapter votre plan."
+      title={`Diagnostic — question ${currentQ + 1}/5`}
+      subtitle='Pour adapter votre plan. Sans enjeu : ce diagnostic ne compte pas dans vos résultats.'
     >
       <div className='relative min-h-[min(70vh,28rem)]'>
         {isSubmitting ? (
@@ -415,8 +412,7 @@ function Stage3Diagnostic({
             aria-live='polite'
             aria-busy='true'
           >
-            <div className='mb-4 text-4xl'>⚙️</div>
-            <p className='text-lg font-bold text-[#111113]'>Génération de votre plan…</p>
+            <p className='text-lg font-bold text-[#111113]'>Préparation de votre plan…</p>
             <p className='mt-2 text-sm text-[#5f5f64]'>Analyse de vos réponses</p>
           </div>
         ) : null}
@@ -480,7 +476,7 @@ function Stage3Diagnostic({
             isCorrect ? 'bg-white text-[#1a7f4b]' : 'bg-white text-[#9a6b12]',
           )}
         >
-          {isCorrect ? '✅ Bonne réponse ! ' : '❌ Pas tout à fait. '}
+          {isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
           <span className='text-[#111113]'>{feedback?.explanation}</span>
         </div>
       )}
@@ -508,19 +504,19 @@ function Stage3Diagnostic({
 const LEVEL_META: Record<string, { color: string; message: string }> = {
   Expert: {
     color: 'text-[#1a7f4b]',
-     message: 'Excellent ! Vous avez déjà de solides bases. Focalisez-vous sur les cas pratiques avancés.',
+     message: 'Vous avez déjà de solides bases. Cap sur les cas pratiques avancés.',
   },
   Intermédiaire: {
     color: 'text-[#1b4d3e]',
-     message: 'Très bien ! Vous avez les fondamentaux. Consolidez et entraînez-vous sur les enquêtes.',
+     message: 'Vous avez les fondamentaux. Consolidez, puis entraînez-vous sur les enquêtes.',
   },
   Débutant: {
     color: 'text-[#9a6b12]',
-     message: 'Pas de panique ! Le programme va vous guider pas à pas vers la réussite.',
+     message: 'Le programme vous guide pas à pas, en commençant par les bases.',
   },
   Novice: {
     color: 'text-[#c0392b]',
-     message: 'C\'est un bon début ! On commence par les bases, brique par brique.',
+     message: 'On commence par les bases, une étape à la fois.',
   },
 };
 
@@ -561,9 +557,9 @@ function Stage4Results({
         {/* Résultat */}
         <div className='rounded-2xl border border-[#1b4d3e]/30 bg-[#ffffff] p-6 shadow-ij-card'>
           <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>
-            Diagnostic complété !
+            Diagnostic terminé
           </h1>
-          <p className='mt-1 text-sm text-[#5f5f64]'>Voici votre profil et votre plan d&apos;études personnalisé.</p>
+          <p className='mt-1 text-sm text-[#5f5f64]'>Votre niveau estimé et votre plan de révision.</p>
 
           <div className='mt-4 flex items-center gap-4'>
             <div>
@@ -595,7 +591,7 @@ function Stage4Results({
               <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#9a6b12]'>À améliorer</p>
               <ul className='space-y-1'>
                 {result.weaknesses_feedback.map((w, i) => (
-                  <li key={i} className='text-sm text-[#9a6b12]'>⚠️ {w}</li>
+                  <li key={i} className='text-sm text-[#9a6b12]'>– {w}</li>
                 ))}
               </ul>
             </div>
@@ -635,7 +631,7 @@ function Stage4Results({
                     </li>
                   ))}
                 </ul>
-                <p className='mt-2 text-xs text-[#5f5f64]'>⏱ {phase.daily_time_minutes} min / jour</p>
+                <p className='mt-2 text-xs text-[#5f5f64]'>{phase.daily_time_minutes} min par jour</p>
               </div>
             ))}
           </div>
@@ -646,15 +642,15 @@ function Stage4Results({
           <p className='mb-1 text-xs font-semibold uppercase tracking-wider text-[#5f5f64]'>Accès inclus</p>
           <ul className='mb-4 space-y-1 text-sm text-[#111113]'>
             <li>✓ 7 jours d&apos;accès complet offerts à l&apos;inscription</li>
-            <li>✓ Ensuite : 5 quiz/jour gratuits, illimités en Premium</li>
+            <li>✓ Ensuite : 5 quiz et 5 flashcards par jour en gratuit, illimités en Premium</li>
             <li>✓ Flashcards avec révisions programmées</li>
           </ul>
 
           <Button
             className='w-full bg-[#1b4d3e] hover:bg-[#1b4d3e] text-base font-semibold'
-            onClick={() => router.push('/account')}
+            onClick={() => router.push('/dashboard')}
           >
-            🚀 Commencer mon plan →
+            Commencer mon plan →
           </Button>
           <Button
             variant='outline'
@@ -676,15 +672,14 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
   return (
     <OnboardingScreenShell>
       <div className='w-full max-w-lg text-center'>
-        <div className='mb-6 text-6xl'>🎓</div>
         <h1 className='[font-family:Georgia,serif] mb-3 text-3xl font-bold text-[#111113]'>
           Bienvenue sur ExamenOPJ
         </h1>
         <p className='mb-2 text-lg text-[#111113]'>
-          Excellente décision ! Vous êtes au bon endroit pour préparer votre examen OPJ.
+          Préparez votre examen OPJ avec un plan adapté à votre niveau.
         </p>
         <p className='mb-8 text-sm text-[#5f5f64]'>
-          En 2 minutes, créons <span className='font-semibold text-[#1b4d3e]'>VOTRE</span> plan d&apos;études personnalisé.
+          Trois étapes pour construire votre plan de révision personnalisé.
         </p>
 
         <div className='mx-auto mb-8 max-w-xs space-y-3'>
@@ -706,9 +701,9 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
           className='w-full max-w-xs bg-[#1b4d3e] text-base font-semibold hover:bg-[#1b4d3e]'
           onClick={onStart}
         >
-          C&apos;est parti ! →
+          Commencer →
         </Button>
-        <p className='mt-3 text-xs text-[#5f5f64]'>⏱ Durée estimée : 2 minutes</p>
+        <p className='mt-3 text-xs text-[#5f5f64]'>Durée estimée : 2 minutes</p>
       </div>
     </OnboardingScreenShell>
   );

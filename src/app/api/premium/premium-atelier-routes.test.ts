@@ -32,8 +32,10 @@ describe('routes Premium ateliers PV / rapport de synthèse', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toContain('no-store');
     const body = (await res.json()) as { sujets: unknown[]; modeles: unknown[] };
-    expect(body.sujets.length).toBeGreaterThan(0);
-    expect(body.modeles.length).toBeGreaterThan(0);
+    expect(body.sujets).toHaveLength(15);
+    expect(body.modeles).toHaveLength(40);
+    // Aucun repère interne de classement dans le payload servi.
+    expect(JSON.stringify(body)).not.toContain('"fascicule"');
   });
 
   it('rapport-synthese : 403 sans droit Premium, aucun contenu, no-store', async () => {
@@ -53,7 +55,8 @@ describe('routes Premium ateliers PV / rapport de synthèse', () => {
     const body = (await res.json()) as {
       sujets: { pieces: unknown[]; piecesModeles: { corps: unknown[] }[] }[];
     };
-    expect(body.sujets.length).toBeGreaterThan(0);
+    expect(body.sujets).toHaveLength(6);
+    expect(JSON.stringify(body)).not.toContain('"fascicule"');
     for (const sujet of body.sujets) {
       expect(sujet.piecesModeles).toHaveLength(sujet.pieces.length);
       for (const modele of sujet.piecesModeles) {

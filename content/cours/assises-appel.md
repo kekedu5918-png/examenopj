@@ -39,6 +39,13 @@ schemaMemo:
     - Repère: + CCD (5 mag.) unique (certains)
     - Repère: ══════════ CJPM (mineurs) ══════════
     - Repère: JE · TPE · CA mineurs · TC mineurs
+essentiel:
+  etiquettes: ["Quoi", "Compétence", "Composition", "Appel", "Piège"]
+  quoi: "Juridictions répressives organisées selon la classification tripartite : police, correctionnel, assises et cour criminelle départementale."
+  quand: "Crimes jugés par la cour d'assises, ou par la cour criminelle départementale pour les peines encourues jusqu'à 20 ans, hors récidive."
+  pouvoirs: "5 magistrats professionnels à la cour criminelle ; 6 jurés en 1er degré d'assises, 9 en appel."
+  delai: "L'appel d'assises rejuge entièrement l'affaire, sans se limiter aux points contestés par les parties."
+  piege: "Saisir la cour criminelle pour un crime puni de plus de 20 ans ou un récidiviste : compétence de la cour d'assises."
 blocs:
   definition: >-
     Les juridictions répressives sont les juridictions spécialisées dans le jugement des infractions
@@ -67,7 +74,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 32](/fondamentaux/assises-appel-schema-p32.jpg)
 
 # Cour d'assises, appel, procédures spéciales
 
@@ -86,3 +92,21 @@ Juridiction Composition Compétence Cour d'appel (chambre correctionnelle) 3 mag
 ## 15.3 Juridictions spécialisées mineurs (CJPM)
 
 > Code de la justice pénale des mineurs - L. 11-1 et suiv. Juridiction Composition Compétence Juge des enfants Juge unique Mesures éducatives, contraventions 5e classe et délits simples Juridiction Composition Compétence Tribunal pour enfants Juge des enfants + 2 assesseurs Délits plus graves, contraventions 5e classe Cour d'assises des mineurs 3 magistrats + 6 jurés Crimes commis par mineurs de 16 à 18 ans Tribunal correctionnel mineurs Juge + 2 assesseurs Délits par récidivistes 16-18 ans
+
+## Rédiger en épreuve 2 — votre procédure sera relue par des juges qui n'y étaient pas
+
+**Articulation.** Ce qui se joue au jugement se prépare dans vos PV :
+
+1. **Charges** : les éléments qui fondent la mise en accusation ou le renvoi, rattachés aux qualifications retenues par le juge d'instruction ou le parquet.
+2. **Pièces de forme** : notifications, mandats, délais — les vices de forme se plaident avant le fond.
+3. **Témoignages** : auditions fidèles et signées ; à l'audience, le témoin sera confronté à votre PV.
+4. **Scellés** : chaîne de conservation ininterrompue, du prélèvement à la présentation à l'audience.
+5. **Voies de recours** : appel de la décision, délais et formes relèvent des parties et du parquet ; votre dossier doit permettre de vérifier chaque délai.
+
+**Mentions qui protègent l’acte.**
+
+- Les dates de notification : elles font courir les délais d'appel et de pourvoi.
+- L'identité exacte des personnes et des qualifications : une erreur d'identité dans une cartouche suit le dossier jusqu'à l'audience.
+- La régularité des actes de contrainte (mandats exécutés, garde à vue) : c'est elle qui sera plaidée en nullité avant l'examen des faits.
+
+**Piège de rédaction.** Rédiger pour le seul procureur en supposant les faits connus : devant la cour d'assises comme en appel, seuls comptent les actes écrits, datés et signés — ce qui n'est pas au dossier n'existe pas.

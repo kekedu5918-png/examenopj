@@ -36,6 +36,13 @@ schemaMemo:
     - Repère: (413-1) Favoritisme (432-14) Usurpation fonction (433-12)
     - Repère: Atteintes Répub. (412-1) Détournement fonds pub. (432-15) Évasion (434-27)
     - Repère: 15 ans → perpétuité 2 ans → 10 ans + 1 M€ 6 mois → 10 ans
+essentiel:
+  etiquettes: ["Quoi", "Agents", "Corruption", "Outrage", "Piège"]
+  quoi: "Atteintes à l'administration par les agents, corruption, trafic d'influence, outrage, rébellion, non-dénonciation."
+  quand: "Abus d'autorité, discrimination, atteinte au domicile, prise illégale d'intérêts, favoritisme et détournement de fonds publics."
+  pouvoirs: "Corruption passive et trafic d'influence : 10 ans et 1 000 000 € ; favoritisme : 2 ans et 200 000 €."
+  delai: "Outrage : 7 500 € et travail d'intérêt général, ou 1 an selon la qualité de la victime ; rébellion par voies de fait."
+  piege: "Punir la non-dénonciation de crime sans vérifier le risque encouru, la parenté ou le secret professionnel exonératoires."
 blocs:
   definition: >-
     Les atteintes à l'administration publique commises par des agents publics (art. 432-7 à 432-15
@@ -69,7 +76,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 64](/fondamentaux/infractions-numeriques-tableau-p64.jpg)
 
 # Atteintes à l'autorité, corruptions, fausses
 

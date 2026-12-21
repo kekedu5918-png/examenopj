@@ -43,8 +43,8 @@ export default async function InscriptionPage({
           {alreadyConnectedNoPremium
             ? 'Poursuivez avec le contenu gratuit ou passez au Premium.'
             : offer
-              ? `Vous avez choisi : ${OFFERS[offer].name} (${OFFERS[offer].priceLabel} ${OFFERS[offer].periodLabel}). Créez votre compte, le paiement sécurisé Stripe suivra immédiatement.`
-              : "Dès la création du compte : 7 jours d’accès complet automatique (identique au Premium), puis freemium ou abonnement. Aucune carte bancaire pour s’inscrire."}
+              ? `Vous avez choisi : ${OFFERS[offer].name} (${OFFERS[offer].priceLabel} ${OFFERS[offer].periodLabel}). Créez votre compte : vous commencerez par 7 jours d’accès complet sans carte, le temps de décider.`
+              : "Après confirmation de votre e-mail : 7 jours d’accès complet automatique (identique au Premium), puis gratuit ou abonnement. Aucune carte bancaire pour s’inscrire."}
         </p>
 
         {alreadyConnectedNoPremium ? (

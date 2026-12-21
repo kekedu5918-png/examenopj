@@ -37,6 +37,13 @@ schemaMemo:
     - Repère: GPS si **> 7 ans** **et**
     - Repère: '**suivi socio-judiciaire**'
     - Repère: encouru (mobile)
+essentiel:
+  etiquettes: ["Quoi", "Seuils", "Mesures", "Détention", "Piège"]
+  quoi: "Échelle des mesures avant jugement : contrôle judiciaire, assignation sous surveillance électronique, détention provisoire."
+  quand: "Indices graves ou concordants pour la mise en examen ; chaque mesure suppose des seuils de peine encourue croissants."
+  pouvoirs: "20 obligations de contrôle judiciaire possibles ; bracelet dès 2 ans encourus ; détention dès 3 ans si les alternatives sont insuffisantes."
+  delai: "7 finalités de l'art. 144 à motiver spécialement, après débat contradictoire, pour placer ou prolonger la détention."
+  piege: "Ordonner la détention sans motiver l'insuffisance du contrôle judiciaire et de l'assignation expose la décision à l'annulation."
 blocs:
   definition: >-
     L'**ARSE** suppose que la personne encourt une peine d'emprisonnement **correctionnel d'au moins
@@ -71,8 +78,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 29](/fondamentaux/mise-en-examen-instruction-tableau-p29.jpg)
-![p. 30](/fondamentaux/mise-en-examen-instruction-tableau-p30.jpg)
 
 # Mise en examen, juge d'instruction
 
@@ -99,3 +104,21 @@ Peine encourue Durée initiale Prolongations Maximum < 20 ans de rec./dét. 1 an
 Peine encourue Durée initiale Prolongations Maximum < 5 ans, sans antécédent 4 mois Non renouvelable 4 mois ≥ 5 ans 4 mois 2 × 4 mois (certaines inf.) 1 an Trafic stup., terro., proxénétisme, aide étrangers 4 mois 2 × 4 mois + exceptionnelle 2 ans 4 mois
 
 > CLÉ Toute décision de placement ou de prolongation en DP suppose un débat contradictoire. La révocation du CJ qui suit une mesure initiale de DP permet le placement en détention pour une durée supplémentaire de 4 mois au-delà des durées maximales.
+
+## Rédiger en épreuve 2 — constater les manquements, ne pas les qualifier à la place du juge
+
+**Articulation.** Sous contrôle judiciaire, assignation à résidence ou détention provisoire, votre rédaction est factuelle :
+
+1. **Mesure en cours** : nature, obligations notifiées, autorité qui l'a ordonnée.
+2. **Constatation** : le manquement ou le respect, daté, localisé, décrit sans appréciation (« présent au domicile à 22 h 10 », pas « semble respecter »).
+3. **Vérifications** : pointages, visites, auditions de contrôle, chacune avec son heure.
+4. **Transmission** : compte rendu au juge d'instruction ou au procureur sans délai en cas de manquement.
+5. **Interpellation éventuelle** : fondement (mandat, flagrance du manquement), heures, présentation au juge.
+
+**Mentions qui protègent l’acte.**
+
+- Le statut exact de la personne (mis en examen, témoin assisté) : il commande ses droits à chaque audition.
+- Les durées de détention provisoire et leurs prolongations ordonnées : votre dossier doit permettre de vérifier qu'aucune détention ne se poursuit sans titre.
+- Les demandes de mise en liberté transmises, avec leur date de réception.
+
+**Piège de rédaction.** Entendre un mis en examen sur les faits sans l'avocat ou hors commission rogatoire : sous instruction, l'audition sur les faits appartient au juge, votre PV d'audition sauvage est une nullité d'ordre public.

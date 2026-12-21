@@ -10,6 +10,7 @@ import { AccountCheckoutSuccessAnalytics } from '@/components/analytics/Checkout
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { Button } from '@/components/ui/button';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
+import { getTrialStartAt } from '@/features/access/trial-window';
 import {
   buildAccountPlanStatus,
   PREMIUM_UNLOCKED_ITEMS,
@@ -37,7 +38,9 @@ export default async function AccountPage({
   const plan = buildAccountPlanStatus({
     pass,
     subscription,
-    accountCreatedAt: session.user.created_at,
+    // L’essai démarre à la confirmation du compte (e-mail confirmé),
+    // pas à sa création : voir getTrialStartAt.
+    accountCreatedAt: getTrialStartAt(session.user),
   });
 
   const checkoutSuccess = searchParams.checkout === 'success';

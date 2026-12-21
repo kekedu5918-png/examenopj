@@ -1,5 +1,5 @@
 import { signOut } from '@/app/(auth)/auth-actions';
-import { getTrialEndingReminder, isUserInSignupTrialPeriod } from '@/features/access/trial-window';
+import { getTrialEndingReminder, getTrialStartAt, isUserInSignupTrialPeriod } from '@/features/access/trial-window';
 import { getPremiumPass } from '@/features/account/controllers/get-premium-pass';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getSubscription } from '@/features/account/controllers/get-subscription';
@@ -17,9 +17,9 @@ import { SiteHeaderClient } from './SiteHeaderClient';
 export async function Header() {
   const session = await getSession();
   const [subscription, pass] = await Promise.all([getSubscription(), getPremiumPass()]);
-  const premium = !!subscription || !!pass || isUserInSignupTrialPeriod(session?.user?.created_at);
+  const premium = !!subscription || !!pass || isUserInSignupTrialPeriod(getTrialStartAt(session?.user));
   const trialReminder =
-    session && !subscription && !pass ? getTrialEndingReminder(session.user.created_at) : null;
+    session && !subscription && !pass ? getTrialEndingReminder(getTrialStartAt(session.user)) : null;
   const [initialStreak, initialXp] = session
     ? await Promise.all([
         getUserStreakCurrent(session.user.id).catch(() => 0),

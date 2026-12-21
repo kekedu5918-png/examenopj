@@ -83,6 +83,8 @@ export const recapSections: RecapSection[] = [
         legal: 'Art. 223-1 C.P. — prévoit et réprime le risque causé à autrui',
         materiel: '**OBLIGATION PARTICULIÈRE DE PRUDENCE OU DE SÉCURITÉ** / **EXPOSITION DIRECTE AU RISQUE**',
         moral: '**VIOLATION MANIFESTEMENT DÉLIBÉRÉE D\'UNE OBLIGATION DE PRUDENCE OU DE SÉCURITÉ**',
+        priorite: 'freq',
+        noteExamen: 'Piège : aucun dommage exigé ; il faut une obligation particulière de prudence ou de sécurité, une violation manifestement délibérée et une exposition directe au risque.',
       },
       {
         infraction: '**La mise en danger par la diffusion d\'informations personnelles**',
@@ -90,12 +92,14 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**LA RÉVÉLATION, DIFFUSION OU TRANSMISSION, PAR QUELQUE MOYEN QUE CE SOIT** / **D\'INFORMATIONS RELATIVES À LA VIE PRIVÉE, FAMILIALE OU PROFESSIONNELLE** / **PERMETTANT D\'IDENTIFIER OU DE LOCALISER LA PERSONNE** / **COMMISE PAR TOUTE PERSONNE**',
         moral: '**INTENTION DE NUIRE GRAVEMENT À AUTRUI**',
+        priorite: 'secours',
       },
       {
         infraction: '**Le délaissement d\'une personne qui n\'est pas en mesure de se protéger**',
         legal: 'Art. 223-3 C.P. — prévoit et réprime le délaissement d\'une personne qui n\'est pas en mesure de se protéger',
         materiel: '**QUALITÉ DE LA VICTIME** / **UN ACTE POSITIF**',
         moral: '**VOLONTÉ DE DÉLAISSER LA VICTIME**',
+        priorite: 'secours',
       },
       {
         infraction: '**Le non-obstacle à la commission d\'un crime ou d\'un délit**',
@@ -103,6 +107,7 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**IMMINENCE D\'UN CRIME OU DÉLIT CONTRE L\'INTÉGRITÉ CORPORELLE** / **UNE POSSIBILITÉ D\'ACTION IMMÉDIATE** / **UNE ABSENCE DE RISQUE POUR SOI-MÊME OU LES TIERS**',
         moral: '**CONSCIENCE DE L\'IMMINENCE D\'UNE INFRACTION** / **VOLONTÉ DE NE PAS EMPÊCHER L\'INFRACTION**',
+        priorite: 'secours',
       },
       {
         infraction: '**La non-assistance à personne en péril**',
@@ -110,6 +115,8 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**IMMINENCE D\'UN PÉRIL** / **NATURE DU PÉRIL** / **UNE ABSENCE D\'ASSISTANCE** / **UNE ABSENCE DE RISQUE POUR SOI-MÊME OU POUR AUTRUI**',
         moral: '**CONSCIENCE OU CONNAISSANCE DU PÉRIL IMMINENT** / **VOLONTÉ DE NE PAS AGIR**',
+        priorite: 'freq',
+        noteExamen: 'Piège : péril imminent, conscience du péril et absence de risque pour soi ou autrui ; à distinguer du non-obstacle à un crime ou délit contre l’intégrité corporelle (alinéa 1).',
       },
       {
         infraction: '**L\'abus frauduleux de l\'état d\'ignorance ou de faiblesse**',
@@ -117,6 +124,7 @@ export const recapSections: RecapSection[] = [
         materiel: '**UN ACTE D\'ABUS FRAUDULEUX** / **UNE VICTIME PARTICULIÈRE** / **UN PRÉJUDICE POUR LA VICTIME**',
         moral:
           '**CONNAISSANCE DE LA MINORITÉ OU DE LA VULNÉRABILITÉ DE LA VICTIME** / **CONSCIENCE DE POUSSER LA VICTIME À ACCOMPLIR UN ACTE OU UNE ABSTENTION QUI LUI EST GRAVEMENT PRÉJUDICIABLE**',
+        priorite: 'secours',
       },
     ],
   },
@@ -132,6 +140,8 @@ export const recapSections: RecapSection[] = [
         legal: 'Art. 224-1 C.P. — prévoit et réprime l\'enlèvement et la séquestration (y compris arrestation, enlèvement, détention)',
         materiel: '**LA COMMISSION D\'UN ACTE** / **ABSENCE D\'ÉLÉMENT JUSTIFICATIF**',
         moral: '**CONSCIENCE D\'ENTRAVER LA LIBERTÉ D\'ALLER ET DE VENIR DE LA VICTIME**',
+        priorite: 'freq',
+        noteExamen: 'Piège : arrestation, enlèvement, détention ou séquestration sans élément justificatif ; la durée et les circonstances changent la peine, pas l’élément moral.',
       },
     ],
   },
@@ -149,6 +159,7 @@ export const recapSections: RecapSection[] = [
         materiel:
           'Six situations (art. 225-2) / **LES MOTIFS DISCRIMINATOIRES** / **UNE VICTIME** / **LES EXCEPTIONS**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE SE LIVRER À DES AGISSEMENTS DISCRIMINATOIRES**',
+        priorite: 'secours',
       },
       {
         infraction: '**La traite des êtres humains**',
@@ -156,6 +167,8 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**UN ACTE POSITIF DE L\'AUTEUR À L\'ENCONTRE D\'UNE PERSONNE** / **UNE CIRCONSTANCE DE COMMISSION DE L\'ACTE** / **UNE MISE À DISPOSITION DE LA PERSONNE** / **UN OBJECTIF CRIMINEL**',
         moral: '**CONSCIENCE DE L\'AUTEUR DU DEVENIR DE LA VICTIME**',
+        priorite: 'freq',
+        noteExamen: 'Piège : acte, circonstance de commission et objectif d’exploitation doivent se cumuler ; ne pas réduire la traite au seul proxénétisme.',
       },
       {
         infraction: '**La dissimulation forcée du visage**',
@@ -163,6 +176,7 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**UNE DISSIMULATION DU VISAGE IMPOSÉE** / **UNE OU PLUSIEURS AUTRES PERSONNES** / **LA DISSIMULATION DOIT ÊTRE OBTENUE PAR UN DES CINQ MOYENS ÉNUMÉRÉS** / **CETTE DISSIMULATION DOIT ÊTRE IMPOSÉE SUR LE FONDEMENT DU SEXE DE LA VICTIME**',
         moral: '**CONSCIENCE D\'EXERCER UNE PRESSION SUR LA VICTIME** / **VOLONTÉ D\'IMPOSER À AUTRUI DE DISSIMULER SON VISAGE**',
+        priorite: 'secours',
       },
       {
         infraction: '**Le proxénétisme**',
@@ -170,6 +184,8 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**AIDE, ASSISTANCE OU PROTECTION DE LA PROSTITUTION D\'AUTRUI** / **BÉNÉFICIER DE LA PROSTITUTION D\'AUTRUI** / **UNE INCITATION À LA PROSTITUTION**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE FAVORISER OU PROFITER DE LA PROSTITUTION D\'AUTRUI**',
+        priorite: 'freq',
+        noteExamen: 'Piège : aide, assistance ou protection, bénéfice ou incitation sont trois formes alternatives ; la conscience de favoriser ou de profiter de la prostitution d’autrui est le cœur moral.',
       },
       {
         infraction: '**Le proxénétisme par assimilation**',
@@ -177,6 +193,7 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**FAIRE OFFICE D\'INTERMÉDIAIRE** / **FACILITER LA JUSTIFICATION DE RESSOURCES FICTIVES** / **NON-JUSTIFICATION DE RESSOURCES** / **ENTRAVER L\'ACTION DE PRÉVENTION OU DE RÉÉDUCATION**',
         moral: '**INTENTION COUPABLE DE L\'AUTEUR**',
+        priorite: 'secours',
       },
       {
         infraction: '**Le proxénétisme hôtelier**',
@@ -184,6 +201,7 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**TENUE D\'UN ÉTABLISSEMENT DE PROSTITUTION** / **TOLÉRANCE DE LA PROSTITUTION** / **VENDRE OU METTRE À DISPOSITION DES LOCAUX OU EMPLACEMENTS** / **VENDRE, LOUER OU METTRE À DISPOSITION DES VÉHICULES**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE FACILITER LA PROSTITUTION**',
+        priorite: 'secours',
       },
       {
         infraction: '**Le recours à la prostitution de mineur ou de personne particulièrement vulnérable**',
@@ -191,6 +209,8 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**SOLLICITER, ACCEPTER, OBTENIR DES RELATIONS DE NATURE SEXUELLE** / **AVEC UN MINEUR OU UNE PERSONNE PARTICULIÈREMENT VULNÉRABLE SE LIVRANT A LA PROSTITUTION** / **UNE RÉMUNÉRATION OU UNE PROMESSE DE RÉMUNÉRATION**',
         moral: '**VOLONTÉ DE L\'AUTEUR D\'AVOIR DES RELATIONS DE NATURE SEXUELLE AVEC UN MINEUR OU UNE PERSONNE VULNÉRABLE**',
+        priorite: 'freq',
+        noteExamen: 'Piège : solliciter, accepter ou obtenir suffit, avec rémunération ou promesse ; la minorité ou la particulière vulnérabilité de la victime fait la qualification.',
       },
       {
         infraction: '**La rétribution inexistante ou insuffisante du travail d\'une personne vulnérable ou dépendante**',
@@ -198,6 +218,7 @@ export const recapSections: RecapSection[] = [
         materiel: '**LA FOURNITURE DE SERVICES** / **ABSENCE OU INSUFFISANCE DE RÉMUNÉRATION** / **UNE VICTIME VULNÉRABLE OU EN ÉTAT DE DÉPENDANCE**',
         moral:
           '**CONSCIENCE DE LA VULNÉRABILITÉ OU DE L\'ÉTAT DE DÉPENDANCE DE LA VICTIME** / **CONSCIENCE DE L\'AUTEUR D\'EXIGER LA FOURNITURE DE SERVICES NON RÉTRIBUÉS OU RÉTRIBUÉS INSUFFISAMMENT**',
+        priorite: 'secours',
       },
       {
         infraction:
@@ -207,12 +228,14 @@ export const recapSections: RecapSection[] = [
           '**CONDITIONS DE TRAVAIL OU D\'HÉBERGEMENT INCOMPATIBLES AVEC LA DIGNITÉ HUMAINE** / **UNE VICTIME VULNÉRABLE OU EN ÉTAT DE DÉPENDANCE**',
         moral:
           '**CONSCIENCE DE LA VULNÉRABILITÉ OU DE L\'ÉTAT DE DÉPENDANCE DE LA VICTIME** / **CONSCIENCE DE L\'AUTEUR D\'HÉBERGER OU DE FAIRE TRAVAILLER UNE PERSONNE VULNÉRABLE OU DÉPENDANTE DANS DES CONDITIONS INCOMPATIBLES AVEC LA DIGNITÉ HUMAINE**',
+        priorite: 'secours',
       },
       {
         infraction: '**L\'atteinte à l\'intégrité du cadavre**',
         legal: 'Art. 225-17 al. 1 C.P. — prévoit et réprime l\'atteinte à l\'intégrité du cadavre',
         materiel: '**LE CORPS D\'UN DÉFUNT** / **UNE ATTEINTE A L\'INTÉGRITÉ DU CADAVRE**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE COMMETTRE UN ACTE DE NATURE A PORTER ATTEINTE A L\'INTÉGRITÉ DU CADAVRE**',
+        priorite: 'secours',
       },
       {
         infraction:
@@ -221,6 +244,7 @@ export const recapSections: RecapSection[] = [
         materiel: '**LES LIEUX ET OBJETS PROTÉGÉS** / **UN ACTE DE VIOLATION OU DE PROFANATION**',
         moral:
           '**CONSCIENCE DE L\'AUTEUR DE VIOLER OU PROFANER UN TOMBEAU, UNE SÉPULTURE, UNE URNE CINÉRAIRE OU UN MONUMENT ÉDIFIÉ À LA MÉMOIRE DES MORTS**',
+        priorite: 'secours',
       },
     ],
   },
@@ -238,6 +262,8 @@ export const recapSections: RecapSection[] = [
         materiel:
           'AU MOYEN D\'UN PROCÉDÉ QUELCONQUE / **LA CAPTATION, L\'ENREGISTREMENT OU LA TRANSMISSION DES PAROLES…** / **LA FIXATION, L\'ENREGISTREMENT OU LA TRANSMISSION DE L\'IMAGE…** / **LA LOCALISATION…** / **LA CONSERVATION, LA DIVULGATION OU L\'UTILISATION D\'UN ENREGISTREMENT…**',
         moral: '**CONSCIENCE DE SE LIVRER À UN ACTE ILLICITE** / **VOLONTÉ DE PORTER ATTEINTE À LA VIE PRIVÉE D\'AUTRUI**',
+        priorite: 'freq',
+        noteExamen: 'Piège : paroles privées ou confidentielles, image dans un lieu privé, ou localisation, toujours sans consentement ; la conservation ou diffusion de l’enregistrement est une infraction de conséquence distincte.',
       },
       {
         infraction:
@@ -248,12 +274,15 @@ export const recapSections: RecapSection[] = [
           '**UN ENREGISTREMENT OU DOCUMENT OBTENU AVEC LE CONSENTEMENT EXPRÈS OU PRÉSUMÉ DE LA PERSONNE, OU PAR ELLE-MÊME** / **UN CARACTÈRE SEXUEL** / **UNE DIFFUSION SANS ACCORD**',
         moral:
           '**CONSCIENCE DE L\'AUTEUR DE DIFFUSER, SANS ACCORD DE LA PERSONNE, UN ENREGISTREMENT OU DOCUMENT PORTANT SUR DES PAROLES OU IMAGES À CARACTÈRE SEXUEL**',
+        priorite: 'freq',
+        noteExamen: 'Piège : l’enregistrement a pu être obtenu avec consentement, c’est la diffusion sans accord qui est punie ; ne pas confondre avec l’atteinte initiale à la vie privée.',
       },
       {
         infraction: '**L\'atteinte à l\'intimité d\'une personne**',
         legal: 'Art. 226-3-1 C.P. — prévoit et réprime l\'atteinte à l\'intimité d\'une personne',
         materiel: '**UNE OBSERVATION DES PARTIES INTIMES DISSIMULÉES D\'UNE PERSONNE** / **À SON INSU OU SANS SON CONSENTEMENT**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE COMMETTRE UN ACTE IMPUDIQUE** / **VOLONTÉ D\'ATTENTER À L\'INTIMITÉ DE LA PERSONNE**',
+        priorite: 'secours',
       },
       {
         infraction: '**La violation de domicile**',
@@ -262,6 +291,8 @@ export const recapSections: RecapSection[] = [
           '**UN DOMICILE** / **INTRODUCTION AU MOYEN DE MANŒUVRES, MENACES, VOIES DE FAIT OU CONTRAINTE** / **MAINTIEN À L\'ISSUE D\'UNE ENTRÉE ILLÉGITIME** / **HORS LES CAS OÙ LA LOI LE PERMET**',
         moral:
           '**LA VOLONTÉ DE S\'INTRODUIRE OU DE SE MAINTENIR DANS LE DOMICILE D\'AUTRUI À SON INSU OU CONTRE SON GRÉ** / **LA CONSCIENCE D\'AGIR EN DEHORS DES CAS PRÉVUS PAR LOI**',
+        priorite: 'freq',
+        noteExamen: 'Piège : introduction par manœuvres, menaces, voies de fait ou contrainte, ou maintien après entrée illégitime, hors cas permis par la loi ; le domicile s’entend largement, y compris résidence non principale.',
       },
       {
         infraction: '**L\'usurpation de l\'identité d\'un tiers en vue de lui nuire**',
@@ -271,6 +302,8 @@ export const recapSections: RecapSection[] = [
           '**UNE USURPATION D\'IDENTITÉ** / **UN USAGE DE DONNÉES DE TOUTE NATURE** / **PERMETTANT D\'IDENTIFIER LE TIERS** / **UNE VICTIME PARTICULIÈRE**',
         moral:
           '**VOLONTÉ DE TROUBLER LA TRANQUILLITÉ DE LA PERSONNE OU CELLE D\'AUTRUI** / **VOLONTÉ DE PORTER ATTEINTE À L\'HONNEUR OU À LA CONSIDÉRATION DE LA PERSONNE**',
+        priorite: 'freq',
+        noteExamen: 'Piège : usurpation ou usage de données permettant d’identifier le tiers, avec volonté de troubler sa tranquillité ou de porter atteinte à son honneur ou à sa considération.',
       },
       {
         infraction: '**L\'atteinte à la représentation de la personne**',
@@ -278,6 +311,7 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**UN MONTAGE** / **UN CONTENU VISUEL OU SONORE GÉNÉRÉ ALGORITHMIQUEMENT** / **PORTER À LA CONNAISSANCE DU PUBLIC OU D\'UN TIERS PAR QUELQUE VOIE QUE CE SOIT** / **UNE ABSENCE DE CONSENTEMENT DE LA PERSONNE (SAUF TRUCAGE MANIFESTEMENT APPARENT OU SIGNALÉ)**',
         moral: '**LA VOLONTÉ DE CRÉER UN MONTAGE EN VUE DE TROMPER LE PUBLIC**',
+        priorite: 'secours',
       },
       {
         infraction: '**La dénonciation calomnieuse**',
@@ -285,12 +319,15 @@ export const recapSections: RecapSection[] = [
         materiel:
           '**UNE DÉNONCIATION** / **CARACTÈRE SPONTANÉ DE LA DÉNONCIATION** / **UNE DÉNONCIATION PRÉJUDICIABLE** / **INEXACTITUDE DES FAITS DÉNONCÉS**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE DÉNONCER DES FAITS INEXACTS AU MOMENT OÙ IL LES DÉNONCE**',
+        priorite: 'freq',
+        noteExamen: 'Piège : dénonciation spontanée de faits inexacts, préjudiciable, avec conscience de leur inexactitude au moment de dénoncer ; une plainte de bonne foi non établie ne suffit pas.',
       },
       {
         infraction: '**L\'atteinte au secret professionnel**',
         legal: 'Art. 226-13 C.P. — définit et réprime l\'atteinte au secret professionnel',
         materiel: '**UNE PERSONNE DÉPOSITAIRE D\'UN SECRET** / **UN SECRET** / **UN ACTE DE RÉVÉLATION**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE RÉVÉLER UN SECRET DONT IL EST DÉPOSITAIRE**',
+        priorite: 'secours',
       },
       {
         infraction: '**L\'atteinte au secret des correspondances commise par un particulier**',
@@ -298,6 +335,7 @@ export const recapSections: RecapSection[] = [
         materiel: '**L\'OBJET DE L\'ATTEINTE** / **UN ACTE MATÉRIEL D\'ATTEINTE**',
         moral:
           '**CONSCIENCE DE L\'AUTEUR D\'OUVRIR, SUPPRIMER, RETARDER, DETOURNER OU PRENDRE CONNAISSANCE DU CONTENU D\'UNE CORRESPONDANCE QUI NE LUI ETAIT PAS DESTINEE**',
+        priorite: 'secours',
       },
       {
         infraction: '**La violation des correspondances émises par la voie électronique**',
@@ -305,6 +343,7 @@ export const recapSections: RecapSection[] = [
         materiel: '**DES CORRESPONDANCES ÉMISES, TRANSMISES, REÇUES PAR LA VOIE ÉLECTRONIQUE** / **UN ACTE MATÉRIEL D\'ATTEINTE**',
         moral:
           '**CONSCIENCE DE L\'AUTEUR D\'INTERCEPTER, DÉTOURNER, UTILISER, DIVULGUER DES CORRESPONDANCES ÉMISES PAR LA VOIE ÉLECTRONIQUE, OU DE PROCÉDER A L\'INSTALLATION D\'APPAREILS POUR RÉALISER DE TELLES INTERCEPTIONS**',
+        priorite: 'secours',
       },
     ],
   },
@@ -336,6 +375,8 @@ export const recapSections: RecapSection[] = [
         legal: 'Art. 312-1 C.P. — définit et réprime l\'extorsion',
         materiel: 'DES MOYENS MIS EN ŒUVRE / UNE REMISE PAR LA VICTIME / L\'OBJET DE LA REMISE',
         moral: 'VOLONTÉ DE L\'AUTEUR D\'OBTENIR CE QUI NE PEUT ÊTRE LIBREMENT CONSENTI EN USANT DE PROCÉDÉS CONTRAIGNANTS',
+        priorite: 'freq',
+        noteExamen: 'Piège : remise obtenue par violence, menace de violence ou contrainte ; sans contrainte, penser vol ou escroquerie selon le moyen employé.',
       },
       {
         infraction: '**Le chantage**',
@@ -343,6 +384,8 @@ export const recapSections: RecapSection[] = [
         materiel: 'MENACE DE RÉVÉLATIONS OU D\'IMPUTATIONS DIFFAMATOIRES / L\'EXPRESSION DE LA MENACE / L\'OBJET DE LA MENACE',
         moral:
           'VOLONTÉ DE L\'AUTEUR DE CONTRAINDRE AUTRUI POUR OBTENIR CE QUI N\'AURAIT PU ÊTRE OBTENU PAR UN ACCORD LIBREMENT CONSENTI',
+        priorite: 'freq',
+        noteExamen: 'Piège : la menace porte sur des révélations ou imputations diffamatoires ; c’est ce moyen précis qui distingue le chantage de l’extorsion.',
       },
       {
         infraction: '**La demande de fonds sous contrainte**',
@@ -350,6 +393,7 @@ export const recapSections: RecapSection[] = [
         materiel: 'UN COMPORTEMENT / UNE SOLLICITATION',
         moral:
           'CONSCIENCE DE L\'AUTEUR D\'AVOIR UN COMPORTEMENT MENAÇANT POUR OBTENIR LA REMISE DE FONDS, DE VALEURS OU D\'UN BIEN',
+        priorite: 'secours',
       },
       {
         infraction: '**L\'escroquerie**',
@@ -357,12 +401,14 @@ export const recapSections: RecapSection[] = [
         materiel: 'UN MOYEN DE TROMPERIE / UNE REMISE / AU PRÉJUDICE D\'UNE VICTIME',
         moral: 'CONSCIENCE DE L\'AUTEUR D\'UTILISER DES MOYENS FRAUDULEUX EN VUE D\'OBTENIR UNE REMISE DE LA VICTIME',
         priorite: 'freq',
+        noteExamen: 'Piège : moyen de tromperie, remise et préjudice ; sans remise obtenue par la tromperie, pas d’escroquerie consommée.',
       },
       {
         infraction: '**Les filouteries**',
         legal: 'Art. 313-5 C.P. — définit et réprime la filouterie',
         materiel: 'IMPOSSIBILITÉ ABSOLUE DE PAYER OU REFUS DE PAYER / UNE REMISE (4 cas)',
         moral: 'CONSCIENCE DE L\'AUTEUR DE SON IMPÉCUNIOSITÉ / VOLONTÉ DE L\'AUTEUR DE NE PAS PAYER',
+        priorite: 'secours',
       },
       {
         infraction: '**L\'abus de confiance**',
@@ -371,6 +417,7 @@ export const recapSections: RecapSection[] = [
           'UNE REMISE PRÉALABLE DE LA CHOSE / UN ACTE MATÉRIEL DE DÉTOURNEMENT / AU PRÉJUDICE D\'AUTRUI',
         moral: 'CONSCIENCE DE LA PRÉCARITÉ DE LA DÉTENTION ET DE L\'OBLIGATION COMBINÉE DE RESTITUTION',
         priorite: 'freq',
+        noteExamen: 'Piège : remise préalable à titre précaire puis détournement ; sans remise préalable, penser vol ou escroquerie.',
       },
     ],
   },
@@ -385,6 +432,8 @@ export const recapSections: RecapSection[] = [
         legal: 'Art. 321-1 C.P. — définit et réprime le recel',
         materiel: 'UN ACTE MATÉRIEL / L\'OBJET DE L\'ACTE',
         moral: 'CONNAISSANCE DE L\'ORIGINE FRAUDULEUSE DE LA CHOSE',
+        priorite: 'freq',
+        noteExamen: 'Piège : acte matériel sur la chose et connaissance de son origine frauduleuse ; à distinguer du blanchiment, qui vise la justification mensongère ou le concours à une opération sur le produit.',
       },
       {
         infraction: '**La non-justification de ressources**',
@@ -393,6 +442,17 @@ export const recapSections: RecapSection[] = [
           'ABSENCE DE JUSTIFICATION DE RESSOURCES OU DE L\'ORIGINE DES BIENS POSSÉDÉS / RELATIONS HABITUELLES DU MIS EN CAUSE',
         moral:
           'CONSCIENCE DE BÉNÉFICIER DU PRODUIT DE LA COMMISSION D\'INFRACTIONS / CONSCIENCE DE PROFITER DES RESSOURCES DE LA VICTIME',
+        priorite: 'secours',
+      },
+      {
+        infraction: '**Le blanchiment**',
+        legal: 'Art. 324-1 C.P. — définit et réprime le blanchiment ; Art. 324-2 C.P. — blanchiment aggravé',
+        materiel:
+          '**FACILITER, PAR TOUT MOYEN, LA JUSTIFICATION MENSONGÈRE DE L’ORIGINE DES BIENS OU DES REVENUS** de l’auteur d’un **CRIME OU D’UN DÉLIT** lui ayant procuré un **PROFIT DIRECT OU INDIRECT** / **OU APPORTER UN CONCOURS À UNE OPÉRATION DE PLACEMENT, DE DISSIMULATION OU DE CONVERSION DU PRODUIT DIRECT OU INDIRECT D’UN CRIME OU D’UN DÉLIT**',
+        moral: '**CONNAISSANCE DE L’ORIGINE ILLICITE DES BIENS, REVENUS OU PRODUIT** / **VOLONTÉ DE FACILITER OU D’APPORTER SON CONCOURS**',
+        priorite: 'freq',
+        noteExamen:
+          'Piège : deux formes alternatives (justification mensongère ou concours à un placement, une dissimulation ou une conversion) ; à distinguer du recel, qui porte sur la chose provenant de l’infraction, et du blanchiment du produit du trafic de stupéfiants, texte spécial.',
       },
     ],
   },
@@ -408,12 +468,15 @@ export const recapSections: RecapSection[] = [
         materiel: 'UNE ATTEINTE MATÉRIELLE / SUR UN BIEN APPARTENANT A AUTRUI / ENTRAÎNANT UN DOMMAGE IMPORTANT',
         moral:
           'AGIR SCIEMMENT ET VOLONTAIREMENT SACHANT NE PAS ÊTRE PROPRIÉTAIRE DU BIEN ET N\'AVOIR AUCUN DROIT DE DISPOSITION',
+        priorite: 'freq',
+        noteExamen: 'Piège : dommage important et bien d’autrui, sans danger pour les personnes ; dommage léger et tags relèvent d’autres qualifications.',
       },
       {
         infraction: '**Destruction/dégradation/détérioration — dommage léger**',
         legal: 'Art. R. 635-1 C.P. — définit et réprime les atteintes sans danger pour les personnes entraînant un dommage léger',
         materiel: 'UNE ATTEINTE MATÉRIELLE / SUR UN BIEN APPARTENANT À AUTRUI / ENTRAÎNANT UN DOMMAGE LÉGER',
         moral: 'Dommage « volontaire » (intention coupable requise)',
+        priorite: 'secours',
       },
       {
         infraction: '**Tags**',
@@ -421,12 +484,14 @@ export const recapSections: RecapSection[] = [
         materiel: 'UNE ATTEINTE MATÉRIELLE PAR TRAÇAGE / SUR UN BIEN APPARTENANT À AUTRUI / ENTRAÎNANT UN DOMMAGE LÉGER',
         moral:
           'AGIR SCIEMMENT ET VOLONTAIREMENT SACHANT NE PAS ÊTRE PROPRIÉTAIRE DU BIEN ET N\'AVOIR AUCUN DROIT DE DISPOSITION',
+        priorite: 'secours',
       },
       {
         infraction: '**Destructions portant sur des biens culturels**',
         legal: 'Art. 322-3-1 C.P. — définit et réprime les atteintes portant sur des biens culturels publics ou classés',
         materiel: 'UNE ATTEINTE MATÉRIELLE / SUR UN BIEN CULTUREL PUBLIC OU CLASSÉ / ENTRAÎNANT UN DOMMAGE',
         moral: 'VOLONTÉ D\'OCCASIONNER UN DOMMAGE SUR UN BIEN EN SACHANT QU\'IL PRÉSENTE UN INTÉRÊT POUR LA COLLECTIVITÉ',
+        priorite: 'secours',
       },
       {
         infraction: '**Destructions dangereuses — intentionnelle**',
@@ -435,6 +500,8 @@ export const recapSections: RecapSection[] = [
           'UNE ATTEINTE MATÉRIELLE DE NATURE A CRÉER UN DANGER POUR LES PERSONNES / SUR UN BIEN APPARTENANT À AUTRUI / ENTRAÎNANT UN DOMMAGE',
         moral:
           'AGIR EN CONNAISSANT L\'EFFICACITÉ DU MOYEN MIS EN ŒUVRE, AINSI QUE LE DANGER REPRÉSENTE PAR CE MOYEN POUR LA SÉCURITÉ DES PERSONNES',
+        priorite: 'freq',
+        noteExamen: 'Piège : moyen de nature à créer un danger pour les personnes et conscience de ce danger ; sans intention, basculer vers la forme non intentionnelle.',
       },
       {
         infraction: '**Destructions dangereuses — non intentionnelle**',
@@ -443,6 +510,7 @@ export const recapSections: RecapSection[] = [
           'UN MANQUEMENT A UNE OBLIGATION DE PRUDENCE OU DE SÉCURITÉ / UNE ATTEINTE MATÉRIELLE / SUR UN BIEN APPARTENANT A AUTRUI / ENTRAÎNANT UN DOMMAGE / UN LIEN DE CAUSALITÉ',
         moral:
           'AGIR EN MÉCONNAISSANT LES EXIGENCES LÉGALES OU RÉGLEMENTAIRES (al.1) / AGIR EN MÉCONNAISSANT VOLONTAIREMENT LES EXIGENCES LÉGALES OU RÉGLEMENTAIRES EN TOUTE CONNAISSANCE DES RISQUES ENCOURUS (al.2)',
+        priorite: 'secours',
       },
       {
         infraction: '**Diffusion de procédés pour fabriquer des engins**',
@@ -451,6 +519,7 @@ export const recapSections: RecapSection[] = [
           'LES MOYENS DE DIFFUSION / LA DIFFUSION A L\'ÉGARD DE TOUT PUBLIC / LES PROCÉDÉS PERMETTANT LA FABRICATION D\'ENGINS DE DESTRUCTION',
         moral:
           'CONNAISSANCE DU RISQUE COURU EN DIFFUSANT DES MODES D\'EMPLOI DONT L\'UTILISATION S\'AVÈRE DANGEREUSE / DIFFUSER SCIEMMENT UN MODE D\'EMPLOI DESTINE A FABRIQUER UN ENGIN DE DESTRUCTION',
+        priorite: 'secours',
       },
       {
         infraction: '**Détention/transport de substances en vue de destructions**',
@@ -458,6 +527,7 @@ export const recapSections: RecapSection[] = [
         materiel: 'NATURE DES SUBSTANCES / PRÉPARATION CARACTÉRISÉE / ABSENCE D\'UTILISATION',
         moral:
           'CONSCIENCE DE DÉTENIR OU DE TRANSPORTER DES PRODUITS OU SUBSTANCES INCENDIAIRES OU EXPLOSIFS DANS LE BUT DE COMMETTRE UNE INFRACTION DANGEREUSE POUR LES PERSONNES',
+        priorite: 'secours',
       },
       {
         infraction: '**Détention/transport de substances sans motif légitime**',
@@ -465,18 +535,21 @@ export const recapSections: RecapSection[] = [
         materiel: 'LA POSSESSION SANS MOTIF LÉGITIME / NATURE DES SUBSTANCES / ABSENCE D\'UTILISATION',
         moral:
           'CONSCIENCE DE DÉTENIR OU DE TRANSPORTER DES SUBSTANCES OU PRODUITS EXPLOSIFS SANS MOTIF LÉGITIME (1°) / N\'AVOIR AUCUN MOTIF LÉGITIME ET NE PAS RESPECTER L\'ARRÊTÉ PRÉFECTORAL (2°)',
+        priorite: 'secours',
       },
       {
         infraction: '**Menaces de destruction sans condition**',
         legal: 'Art. 322-12 C.P. — définit et réprime les menaces d\'atteintes aux biens sans condition',
         materiel: 'LA FORME DE LA MENACE / L\'OBJET DE LA MENACE',
         moral: 'VOLONTÉ D\'ATTEINDRE MORALEMENT LA VICTIME',
+        priorite: 'secours',
       },
       {
         infraction: '**Menaces de destruction avec condition**',
         legal: 'Art. 322-13 al. 1 C.P. — définit et réprime les menaces d\'atteintes aux biens avec condition',
         materiel: 'LA FORME DE LA MENACE / L\'OBJET DE LA MENACE / LA CONDITION',
         moral: 'VOLONTÉ D\'ATTEINDRE MORALEMENT LA VICTIME',
+        priorite: 'secours',
       },
       {
         infraction: '**Fausses alertes**',
@@ -484,6 +557,8 @@ export const recapSections: RecapSection[] = [
         materiel: 'LA COMMUNICATION OU LA DIVULGATION / UNE FAUSSE INFORMATION',
         moral:
           'CONNAISSANCE DE LA FAUSSETÉ DE L\'INFORMATION / VOLONTÉ DE FAIRE CROIRE A AUTRUI SOIT L\'EXISTENCE OU LA SURVENUE D\'UNE DESTRUCTION OU D\'UN SINISTRE',
+        priorite: 'freq',
+        noteExamen: 'Piège : fausse information communiquée ou divulguée en connaissance de sa fausseté, pour faire croire à une destruction ou à un sinistre.',
       },
     ],
   },
@@ -498,6 +573,8 @@ export const recapSections: RecapSection[] = [
         legal: 'Art. 323-1 C.P. — définit et réprime l\'accès ou le maintien frauduleux dans un STAD',
         materiel: 'UN SYSTÈME DE TRAITEMENT AUTOMATISÉ DE DONNÉES / UN ACCÈS OU UN MAINTIEN',
         moral: 'CONSCIENCE DE L\'AUTEUR D\'ACCÉDER OU DE SE MAINTENIR SANS DROIT DANS UN SYSTÈME AUTOMATISÉ DE DONNÉES',
+        priorite: 'freq',
+        noteExamen: 'Piège : accès ou maintien sans droit, en conscience ; l’entrave au fonctionnement et les actes sur les données sont des infractions distinctes.',
       },
       {
         infraction: '**Entrave au fonctionnement d\'un STAD**',
@@ -505,6 +582,7 @@ export const recapSections: RecapSection[] = [
         materiel: 'UNE ENTRAVE / L\'ACTION DE FAUSSER',
         moral:
           'CONSCIENCE DE L\'AUTEUR DE L\'ENTRAVE APPORTÉE AU SYSTÈME OU DU FAIT QU\'IL FAUSSE LE FONCTIONNEMENT DU SYSTÈME',
+        priorite: 'secours',
       },
       {
         infraction: '**Introduction/suppression/modification frauduleuse de données**',
@@ -512,18 +590,21 @@ export const recapSections: RecapSection[] = [
         materiel: 'DES ACTES PORTANT SUR LES DONNÉES',
         moral:
           'CONSCIENCE DE L\'AUTEUR D\'INTRODUIRE, DÉTENIR, REPRODUIRE, EXTRAIRE ET TRANSMETTRE, SUPPRIMER OU MODIFIER FRAUDULEUSEMENT DES DONNÉES',
+        priorite: 'secours',
       },
       {
         infraction: '**Importation/détention/offre/cession/mise à disposition de données adaptées**',
         legal: 'Art. 323-3-1 C.P. — définit et réprime la mise à disposition de moyens adaptés pour commettre les infractions aux art. 323-1 à 323-3',
         materiel: 'UNE FOURNITURE DE MOYEN / UNE ÉVENTUELLE COMMISSION D\'INFRACTION / UNE ABSENCE DE MOTIF LÉGITIME',
         moral: 'Simple détention réprimée même sans intention directe de nuire',
+        priorite: 'secours',
       },
       {
         infraction: '**Association de malfaiteurs en informatique**',
         legal: 'Art. 323-4 C.P. — définit et réprime l\'association de malfaiteurs en informatique',
         materiel: 'UN GROUPEMENT OU UNE ENTENTE / LA PRÉPARATION A LA COMMISSION D\'INFRACTIONS',
         moral: 'CONSCIENCE DE L\'AUTEUR DE L\'ACTIVITÉ DU GROUPEMENT ET DE SON OBJET',
+        priorite: 'secours',
       },
     ],
   },
@@ -539,6 +620,7 @@ export const recapSections: RecapSection[] = [
         materiel: 'UN MOYEN DE PAIEMENT / UN COMPORTEMENT RÉPRÉHENSIBLE (contrefaçon ou falsification / usage / acceptation)',
         moral:
           'AGIR SCIEMMENT ET VOLONTAIREMENT SACHANT QUE SON INTERVENTION PERMET DE CONTREFAIRE, FALSIFIER, USER OU ACCEPTER UN MOYEN DE PAIEMENT CONTREFAISANT',
+        priorite: 'secours',
       },
     ],
   },

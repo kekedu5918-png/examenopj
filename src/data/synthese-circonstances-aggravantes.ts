@@ -346,6 +346,6 @@ export const CIRCONSTANCES_AGGRAVANTES: SyntheseTheme = {
   limites: [
     'Le cours passe de l’article 132-77 (caractère homophobe ou sexiste) à l’article 132-79 (cryptologie) : aucun article 132-78 n’y est traité, la grille n’en invente pas.',
     'Pour les 17 circonstances sans définition générale, la grille cite des exemples de textes spéciaux relevés dans le cours ; le champ d’application complet de chacune n’est pas reproduit et doit être vérifié dans le code pénal.',
-    'La peine aggravée exacte n’est donnée que pour l’échelle générale de l’article 132-76 CP ; pour les autres circonstances, elle dépend du texte spécial applicable à l’infraction.',
+    'La peine aggravée exacte dépend du texte spécial applicable à l’infraction : la grille donne, pour 26 des 27 circonstances, des exemples de fiches avec leur peine aggravée de référence ; la cryptologie n’a pas d’exemple dans les références des fiches.',
   ],
 };

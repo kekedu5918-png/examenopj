@@ -1,4 +1,5 @@
-import type { PVCategorie } from '@/types/pv';
+import { CORRIGES_PV_EXISTANTS, SUJETS_PV_LOT4 } from '@/data/sujets-atelier-lot4';
+import type { CorrigeAnnote, PVCategorie } from '@/types/pv';
 
 export type SujetRedactionPV = {
   id: string;
@@ -9,6 +10,7 @@ export type SujetRedactionPV = {
   miseEnSituation: string;
   elementsObligatoires: string[];
   modeleReference?: string;
+  corrigeAnnote?: CorrigeAnnote;
   dureeConseillee: number;
   isPremium: boolean;
 };
@@ -168,7 +170,7 @@ Ce sujet teste la maîtrise de la *consolidation* et du *ton magistrat* : phrase
   isPremium: true,
 };
 
-export const SUJETS_REDACTION_PV: SujetRedactionPV[] = [
+const SUJETS_REDACTION_PV_BASE: SujetRedactionPV[] = [
   SUJET_REDAC_VOL_FLAGRANCE,
   SUJET_REDAC_AUDITION_AGRESSION,
   SUJET_REDAC_GAV_NOTIFICATION,
@@ -176,6 +178,18 @@ export const SUJETS_REDACTION_PV: SujetRedactionPV[] = [
   SUJET_REDAC_SAISIE_STUP,
   SUJET_REDAC_SYNTHESE_VIOLENCES,
 ];
+
+/** Sujets de l'atelier, corrigé annoté joint à chacun (15 sujets). */
+export const SUJETS_REDACTION_PV: SujetRedactionPV[] = [
+  ...SUJETS_REDACTION_PV_BASE.map((sujet) => ({
+    ...sujet,
+    corrigeAnnote: sujet.corrigeAnnote ?? CORRIGES_PV_EXISTANTS[sujet.id],
+  })),
+  ...SUJETS_PV_LOT4,
+];
+
+/** Sujet tel que servi au client : sans le repère interne de classement. */
+export type SujetRedactionPVServi = Omit<SujetRedactionPV, 'fascicule'>;
 
 export function getSujetRedactionPVById(id: string): SujetRedactionPV | undefined {
   return SUJETS_REDACTION_PV.find((s) => s.id === id);

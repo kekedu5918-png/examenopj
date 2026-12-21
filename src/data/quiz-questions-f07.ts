@@ -17,7 +17,8 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "L'arme par nature est définie à l'art. 132-75 al. 1 C.P. : « tout objet conçu pour tuer ou blesser ». L'alinéa 2 vise l'arme par usage ou par destination, l'objet détourné de sa fonction.",
+    explication:
+      "L'arme par nature est définie à l'art. 132-75 al. 1 C.P. : « tout objet conçu pour tuer ou blesser ». L'alinéa 2 vise l'arme par usage ou par destination, l'objet détourné de sa fonction.",
   },
   {
     id: 'f07-q03',
@@ -35,7 +36,8 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "Porter ou transporter hors de son domicile, sans motif légitime, une arme de catégorie A ou B : art. 222-54 al. 1 C.P. L'art. 222-52 vise, lui, l'acquisition, la détention ou la cession sans autorisation.",
+    explication:
+      "Porter ou transporter hors de son domicile, sans motif légitime, une arme de catégorie A ou B : art. 222-54 al. 1 C.P. L'art. 222-52 vise, lui, l'acquisition, la détention ou la cession sans autorisation.",
   },
   {
     id: 'f07-q05',
@@ -44,7 +46,8 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "Port ou transport hors domicile, sans motif légitime, d'une arme de catégorie C : art. L.317-8 2° C.S.I. Le code pénal ne prend le relais que pour les catégories A et B (222-54).",
+    explication:
+      "Port ou transport hors domicile, sans motif légitime, d'une arme de catégorie C : art. L.317-8 2° C.S.I. Le code pénal ne prend le relais que pour les catégories A et B (222-54).",
   },
   {
     id: 'f07-q06',
@@ -53,7 +56,8 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "Pour les armes de catégorie D figurant sur la liste, le port ou transport hors domicile sans motif légitime relève de l'art. L.317-8 3° C.S.I. Les armes de faible dangerosité listées échappent à cette incrimination.",
+    explication:
+      "Pour les armes de catégorie D figurant sur la liste, le port ou transport hors domicile sans motif légitime relève de l'art. L.317-8 3° C.S.I. Les armes de faible dangerosité listées échappent à cette incrimination.",
   },
   {
     id: 'f07-q07',
@@ -67,7 +71,12 @@ export const quizQuestionsF07: QuizQuestion[] = [
   {
     id: 'f07-q08',
     question: '222-54 distingue notamment :',
-    options: ['Vol et abus de confiance', 'Port (arme utilisable) et transport (déplacée, inutilisable immédiatement)', 'Meurtre et assassinat', 'Délit et crime uniquement sur la victime'],
+    options: [
+      'Matériels de guerre et armes interdites à l’acquisition ou la détention',
+      'Port (arme utilisable) et transport (déplacée, inutilisable immédiatement)',
+      'Peut constituer un transport illicite si hors domicile sans autorisation / motif',
+      'Délit et crime uniquement sur la victime',
+    ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
@@ -79,13 +88,14 @@ export const quizQuestionsF07: QuizQuestion[] = [
     options: [
       'C’est toujours légal avec un permis de chasse',
       'Peut constituer un transport illicite si hors domicile sans autorisation / motif',
-      'Impossible car B est « libre »',
-      'Règle uniquement européenne',
+      'Port (arme utilisable) et transport (déplacée, inutilisable immédiatement)',
+      'Matériels de guerre et armes interdites à l’acquisition ou la détention',
     ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "Être détenteur régulier d'une arme de catégorie B n'autorise pas à la transporter librement : hors du domicile, sans autorisation de port ni motif légitime de transport, le transport en voiture peut constituer l'infraction de l'art. 222-54 C.P.",
+    explication:
+      "Être détenteur régulier d'une arme de catégorie B n'autorise pas à la transporter librement : hors du domicile, sans autorisation de port ni motif légitime de transport, le transport en voiture peut constituer l'infraction de l'art. 222-54 C.P.",
   },
   {
     id: 'f07-q10',
@@ -105,7 +115,8 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "La responsabilité pénale des personnes morales pour ces infractions sur les armes est spécialement prévue par l'art. 222-61 C.P. (amende selon l'art. 131-38 et peines de l'art. 131-39).",
+    explication:
+      "La responsabilité pénale des personnes morales pour ces infractions sur les armes est spécialement prévue par l'art. 222-61 C.P. (amende selon l'art. 131-38 et peines de l'art. 131-39).",
   },
   {
     id: 'f07-q12',
@@ -114,16 +125,23 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 0,
     theme: 7,
     domaine: 'DPS',
-    explication: "Les dérogations au port d'arme résultent notamment des art. L.315-1 et L.315-2 C.S.I. : certaines professions (militaires, policiers, transport de fonds…) peuvent être autorisées à s'armer, mais seulement pendant l'exercice de leurs fonctions.",
+    explication:
+      "Les dérogations au port d'arme résultent notamment des art. L.315-1 et L.315-2 C.S.I. : certaines professions (militaires, policiers, transport de fonds…) peuvent être autorisées à s'armer, mais seulement pendant l'exercice de leurs fonctions.",
   },
   {
     id: 'f07-q13',
     question: 'Circonstance aggravée du transport d’armes par plusieurs personnes (222-54) :',
-    options: ['N’existe pas', 'Prévue à l’al.3 du même article', 'Relève de 450-1', 'Est une contravention'],
+    options: [
+      'L.315-1 et L.315-2 C.S.I.',
+      'Prévue à l’al.3 du même article',
+      'Certains lieux assimilés (prolongement du domicile clos)',
+      'Est une contravention',
+    ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "Oui, elle existe : l'art. 222-54 al. 3 C.P. aggrave le transport d'armes effectué par au moins deux personnes, ou lorsque deux personnes au moins sont trouvées ensemble porteuses d'armes.",
+    explication:
+      "Oui, elle existe : l'art. 222-54 al. 3 C.P. aggrave le transport d'armes effectué par au moins deux personnes, ou lorsque deux personnes au moins sont trouvées ensemble porteuses d'armes.",
   },
   {
     id: 'f07-q14',
@@ -131,13 +149,14 @@ export const quizQuestionsF07: QuizQuestion[] = [
     options: [
       'Définition de l’arme par usage',
       'Circonstance aggravée du transport (cat. C ou D)',
-      'Code de procédure pénale',
-      'Loi sur les mines',
+      'Certains lieux assimilés (prolongement du domicile clos)',
+      'Le code pénal, avec des peines d’emprisonnement de plusieurs années',
     ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "L'art. L.317-9 C.S.I. joue le rôle de circonstance aggravée du transport d'armes de catégorie C ou D lorsqu'il est effectué par au moins deux personnes (ou porteurs trouvés ensemble), en écho à l'art. 222-54 al. 3 pour les catégories A et B.",
+    explication:
+      "L'art. L.317-9 C.S.I. joue le rôle de circonstance aggravée du transport d'armes de catégorie C ou D lorsqu'il est effectué par au moins deux personnes (ou porteurs trouvés ensemble), en écho à l'art. 222-54 al. 3 pour les catégories A et B.",
   },
   {
     id: 'f07-q15',
@@ -145,13 +164,14 @@ export const quizQuestionsF07: QuizQuestion[] = [
     options: [
       'Armes soumises à déclaration seulement',
       'Matériels de guerre et armes interdites à l’acquisition ou la détention',
-      'Couteaux de cuisine',
-      'Armes neutralisées sans condition',
+      'Port (arme utilisable) et transport (déplacée, inutilisable immédiatement)',
+      'Le code pénal, avec des peines d’emprisonnement de plusieurs années',
     ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "La catégorie A regroupe les matériels de guerre et les armes interdits à l'acquisition et à la détention (sauf autorisations dérogatoires). La catégorie B, elle, est soumise à autorisation, la C à déclaration.",
+    explication:
+      "La catégorie A regroupe les matériels de guerre et les armes interdits à l'acquisition et à la détention (sauf autorisations dérogatoires). La catégorie B, elle, est soumise à autorisation, la C à déclaration.",
   },
   {
     id: 'f07-q16',
@@ -159,12 +179,13 @@ export const quizQuestionsF07: QuizQuestion[] = [
     options: [
       'Uniquement la pièce à vivre déclarée en mairie',
       'Certains lieux assimilés (prolongement du domicile clos)',
-      'Tout lieu public',
-      'Les véhicules toujours, sans condition',
+      'Circonstance aggravée du transport (cat. C ou D)',
+      'Le code pénal, avec des peines d’emprisonnement de plusieurs années',
     ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: "Pour l'art. 222-54 C.P., le domicile ne se limite pas au lieu d'habitation : la jurisprudence l'étend aux lieux clos qui en constituent le prolongement, dans l'enceinte ou à proximité immédiate de la maison, et qui ne sont pas librement accessibles.",
+    explication:
+      "Pour l'art. 222-54 C.P., le domicile ne se limite pas au lieu d'habitation : la jurisprudence l'étend aux lieux clos qui en constituent le prolongement, dans l'enceinte ou à proximité immédiate de la maison, et qui ne sont pas librement accessibles.",
   },
 ];

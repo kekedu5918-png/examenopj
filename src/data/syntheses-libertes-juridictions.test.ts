@@ -32,8 +32,10 @@ describe('synthèses libertés publiques et juridictions/exécution', () => {
     expect(JURIDICTIONS_EXECUTION.slug).toBe('juridictions-execution');
   });
 
-  it('nombre de sections : 6 libertés publiques, 3 juridictions/exécution', () => {
-    expect(LIBERTES_PUBLIQUES.sections).toHaveLength(6);
+  it('nombre de sections : 8 libertés publiques (sûreté et vie privée comprises), 3 juridictions/exécution', () => {
+    expect(LIBERTES_PUBLIQUES.sections).toHaveLength(8);
+    expect(LIBERTES_PUBLIQUES.sections.map((s) => s.id)).toContain('surete');
+    expect(LIBERTES_PUBLIQUES.sections.map((s) => s.id)).toContain('vie-privee');
     expect(JURIDICTIONS_EXECUTION.sections).toHaveLength(3);
   });
 
@@ -41,7 +43,7 @@ describe('synthèses libertés publiques et juridictions/exécution', () => {
     for (const theme of themes) {
       expect(theme.stats).toHaveLength(4);
       expect(theme.autotest.length).toBeGreaterThanOrEqual(10);
-      expect(theme.autotest.length).toBeLessThanOrEqual(12);
+      expect(theme.autotest.length).toBeLessThanOrEqual(16);
       const ids = theme.autotest.map((item) => item.id);
       expect(new Set(ids).size).toBe(ids.length);
       for (const item of theme.autotest) {

@@ -27,68 +27,75 @@ stats:
     label: 10 ans + 150 000 € pour association de malfaiteurs en vue…
 schemaMemo:
   type: comparatif
-  titre: Synthèse CH36 + CH43
+  titre: Recel, blanchiment, destructions et faux — peines
   rows:
-    - Bloc: CH36
+    - Bloc: Recel, blanchiment, destructions
       Infraction: Recel simple
       Art.: 321-1
       Peine simple: 5 ans + 375 k€
       Particularité: Peut > peine infraction d'origine
-    - Bloc: CH36
+    - Bloc: Recel, blanchiment, destructions
       Infraction: Recel habituel/BO
       Art.: 321-2
       Peine simple: 10 ans + 750 k€
       Particularité: Par PM exerçant activité pro aussi
-    - Bloc: CH36
+    - Bloc: Recel, blanchiment, destructions
       Infraction: Non-justification ressources
       Art.: 321-6
       Peine simple: 3 ans + 75 k€
       Particularité: Relations habituelles + train de vie
-    - Bloc: CH36
+    - Bloc: Recel, blanchiment, destructions
       Infraction: Blanchiment simple
       Art.: 324-1
       Peine simple: 5 ans + 375 k€
       Particularité: Justification mensongère OU conversion
-    - Bloc: CH36
+    - Bloc: Recel, blanchiment, destructions
       Infraction: Blanchiment aggravé
       Art.: 324-2
       Peine simple: 10 ans + 750 k€
-      Particularité: Habituel, BO, vulnérable
-    - Bloc: CH36
+      Particularité: Habituel / facilités activité pro, ou bande organisée
+    - Bloc: Recel, blanchiment, destructions
       Infraction: Destruction sans danger
       Art.: 322-1
       Peine simple: 2 ans + 30 k€
       Particularité: Dommage important
-    - Bloc: CH43
+    - Bloc: Faux
       Type de faux: Faux en écriture publique
       Art.: 441-4 CP
       Peine: 15 ans + 225 k€
       Auteur: Magistrat/officier public en exercice
-    - Bloc: CH43
+    - Bloc: Faux
       Type de faux: Faux document administratif
       Art.: 441-2 CP
       Peine: 5 ans + 75 k€
       Auteur: Tout auteur (aggravé si agent public)
-    - Bloc: CH43
+    - Bloc: Faux
       Type de faux: Faux en écriture privée
       Art.: 441-1 CP
       Peine: 3 ans + 45 k€
       Auteur: Tout auteur
-    - Bloc: CH43
+    - Bloc: Faux
       Type de faux: Usage de faux
       Art.: 441-1 CP
       Peine: 3 ans + 45 k€
       Auteur: Utilisateur du faux (même sans l'avoir fabriqué)
-    - Bloc: CH43
+    - Bloc: Faux
       Type de faux: Obtention indue document admin.
       Art.: 441-6 CP
       Peine: 2 ans + 30 k€
       Auteur: Fausse déclaration
-    - Bloc: CH43
+    - Bloc: Faux
       Type de faux: Faux certificats/attestations
       Art.: 441-7 CP
       Peine: 1 an + 15 k€
       Auteur: Établissement, falsification ou usage
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Association", "Piège"]
+  quoi: "Blanchiment, recel, faux et association de malfaiteurs : infractions économiques et de préparation aux peines renforcées."
+  quand: "Blanchiment de fonds ou revenus par justification mensongère ou conversion ; faux par altération frauduleuse de la vérité."
+  pouvoirs: "5 ans et 375 000 € pour blanchiment simple ; 15 ans pour faux en écriture publique par un magistrat."
+  delai: "Association de malfaiteurs, infraction-obstacle : 5 ou 10 ans dès la préparation caractérisée par des faits matériels."
+  piege: "Exiger la commission de l'infraction projetée pour l'association de malfaiteurs : la préparation suffit à la constituer."
 blocs:
   definition: >-
     Le recel (art. 321-1 CP) est le fait de dissimuler, détenir, transmettre une chose ou d'en faire
@@ -134,9 +141,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 58](/fondamentaux/stupefiants-trafic-tableau-p58.jpg)
-![p. 65](/fondamentaux/blanchiment-infractions-economiques-tableau-p65.jpg)
-![p. 66](/fondamentaux/blanchiment-infractions-economiques-tableau-p66.jpg)
 
 # Blanchiment, économie, DPS transversal
 
@@ -146,7 +150,7 @@ plan:
 
 ## 36.2 Le blanchiment (art. 324-1 et suiv. CP)
 
-Qualification Article Peine Précisions Blanchiment simple 324-1 CP 5 ans + 375 000 € Faciliter justification mensongère origine des biens/revenus OU concours à placement/dissimulation/conversion du produit d'un crime/délit Blanchiment aggravé 324-2 CP 10 ans + 750 000 € Habituel, bande organisée, vulnérable, auteur d'infraction d'origine
+Qualification Article Peine Précisions Blanchiment simple 324-1 CP 5 ans + 375 000 € Faciliter justification mensongère origine des biens/revenus OU concours à placement/dissimulation/conversion du produit d'un crime/délit Blanchiment aggravé 324-2 CP 10 ans + 750 000 € Deux cas seulement : 1° commis de façon habituelle ou en utilisant les facilités que procure l'exercice d'une activité professionnelle ; 2° commis en bande organisée
 
 ## 36.3 Destructions, dégradations, détériorations (art. 322-1 et
 
@@ -162,4 +166,4 @@ Infraction Article Peine Précisions Détention de faux document administratif 4
 
 ## 43.2 L'association de malfaiteurs (art. 450-1 CP)
 
-> DÉFINITION – ASSOCIATION DE MALFAITEURS Groupement formé ou entente établie en vue de la préparation, caractérisée par un ou plusieurs faits matériels, de crimes ou de délits punis d'au moins 5 ans d'emprisonnement. Infraction-obstacle: elle permet de frapper la préparation. Cas Article Peine Préparation de crime 450-1 al. 1 10 ans + 150 000 € Préparation de délit 5 ans + 450-1 al. 2 5 ans + 75 000 € Aggravation terrorisme 421-2-1 Jusqu'à 20/30 ans selon acte préparé Aggravation stups 450-1 + 706-26 Jusqu'à 30 ans PARTIE VI ACTUALISATION 2025 & OUTILS POUR L'ORAL Cette dernière partie consolide les évolutions législatives 2025 à maîtriser absolument pour l'examen de juin 2026, propose une méthodologie structurée pour construire ton oral en 3 temps (chapeau, déroulé, suites judiciaires), et offre une fiche de révision finale des 70 points clés à avoir en mémoire le jour J.
+> DÉFINITION – ASSOCIATION DE MALFAITEURS Groupement formé ou entente établie en vue de la préparation, caractérisée par un ou plusieurs faits matériels, de crimes ou de délits punis d'au moins 5 ans d'emprisonnement. Infraction-obstacle: elle permet de frapper la préparation. Cas Article Peine Préparation de crime 450-1 al. 1 10 ans + 150 000 € Préparation de délit 5 ans + 450-1 al. 2 5 ans + 75 000 € Association terroriste 421-2-1 Participation : 10 ans + 225 000 € (421-5), portée à 30 ans + 450 000 € si préparation de crimes contre les personnes ou destructions susceptibles d'entraîner la mort (421-6) ; direction ou organisation : 30 ans + 500 000 € (421-5), perpétuité + 500 000 € dans le cas de l'art. 421-6 Aggravation stups 450-1 + 706-26 Jusqu'à 30 ans PARTIE VI ACTUALISATION 2025 & OUTILS POUR L'ORAL Cette dernière partie consolide les évolutions législatives 2025 à maîtriser absolument pour l'examen de juin 2026, propose une méthodologie structurée pour construire ton oral en 3 temps (chapeau, déroulé, suites judiciaires), et offre une fiche de révision finale des 70 points clés à avoir en mémoire le jour J.

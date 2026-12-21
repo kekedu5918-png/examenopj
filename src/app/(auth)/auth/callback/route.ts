@@ -3,7 +3,7 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
-import { isUserInSignupTrialPeriod } from '@/features/access/trial-window';
+import { getTrialStartAt, isUserInSignupTrialPeriod } from '@/features/access/trial-window';
 import { getPremiumPassForUser } from '@/features/account/controllers/get-premium-pass';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { Database } from '@/libs/supabase/types';
@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
     .maybeSingle();
 
   const premiumPass = await getPremiumPassForUser(user.id);
-  const inSignupTrial = isUserInSignupTrialPeriod(user.created_at);
+  const inSignupTrial = isUserInSignupTrialPeriod(getTrialStartAt(user));
   const isPasswordRecovery = nextPath === '/reinitialiser-mot-de-passe';
   if (!isPasswordRecovery && !userSubscription && !premiumPass && !inSignupTrial) {
     return NextResponse.redirect(new URL('/pricing', siteUrl));

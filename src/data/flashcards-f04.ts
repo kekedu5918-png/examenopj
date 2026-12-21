@@ -107,7 +107,7 @@ export const flashcardsF04: Flashcard[] = [
     'Corruption et finances publiques',
     'Trafic d’influence (passif et actif)',
     '**Abuser de son influence réelle ou supposée pour obtenir une décision favorable.**',
-    '*Art. 432-11 2°* (passif) et *433-2* (actif) *du Code pénal*.',
+    '*Art. 432-11 2°* (passif) et *433-1* (actif, envers une personne publique) *du Code pénal* ; l’article 433-2 vise le particulier qui abuse de sa propre influence.',
     `**MATÉRIEL :** sollicitation ou agrément d’avantages en vue d’abuser d’une influence (passif) ; offre de gratification pour obtenir d’une autorité une décision grâce à l’influence d’un tiers (actif).
 
 **MORAL :** conscience d’agir sur le marché de l’influence.`,

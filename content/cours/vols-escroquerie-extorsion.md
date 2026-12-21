@@ -27,48 +27,55 @@ stats:
     label: 5 ans + 375 000 € pour escroquerie simple (art. 313-1 CP)
 schemaMemo:
   type: comparatif
-  titre: Synthèse CH34 + CH35
+  titre: Vol et appropriations frauduleuses — qualifications et peines
   rows:
-    - Bloc: CH34
+    - Bloc: Vol
       Qualification: Vol simple
       Art.: 311-3
       Peine: 3 ans + 45 k€
-    - Bloc: CH34
+    - Bloc: Vol
       Qualification: Vol avec 1 circ. aggrav.
       Art.: 311-4
       Peine: 5 ans + 75 k€
-    - Bloc: CH34
+    - Bloc: Vol
       Qualification: Vol avec 2 circ. aggrav.
       Art.: 311-4-1
       Peine: 7 ans + 100 k€
-    - Bloc: CH34
+    - Bloc: Vol
       Qualification: Vol avec 3 circ. aggrav.
       Art.: 311-4-2
       Peine: 10 ans + 150 k€
-    - Bloc: CH34
+    - Bloc: Vol
       Qualification: Vol avec violence ITT ≤ 8 j
       Art.: 311-5
       Peine: 7 ans + 100 k€
-    - Bloc: CH34
+    - Bloc: Vol
       Qualification: Vol avec violence ITT > 8 j
       Art.: 311-6
       Peine: 10 ans + 150 k€
-    - Bloc: CH35
+    - Bloc: Extorsion, escroquerie, abus de confiance
       Infraction: Extorsion
       Mécanisme: Violence/menace/contrainte → remise forcée
       Peine simple: 7 ans + 100 k€
-    - Bloc: CH35
+    - Bloc: Extorsion, escroquerie, abus de confiance
       Infraction: Chantage
       Mécanisme: Menace révélations diffamatoires → remise
       Peine simple: 5 ans + 75 k€
-    - Bloc: CH35
+    - Bloc: Extorsion, escroquerie, abus de confiance
       Infraction: Escroquerie
       Mécanisme: Tromperie (faux nom/manœuvres) → remise volontaire
       Peine simple: 5 ans + 375 k€
-    - Bloc: CH35
+    - Bloc: Extorsion, escroquerie, abus de confiance
       Infraction: Abus de confiance
       Mécanisme: Remise précaire préalable → détournement
       Peine simple: 5 ans + 375 k€
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Immunité", "Piège"]
+  quoi: "Vol, extorsion, escroquerie, abus de confiance : appropriations frauduleuses distinguées par le mode d'obtention."
+  quand: "Vol : soustraction frauduleuse de la chose d'autrui, avec volonté de se comporter en maître de la chose."
+  pouvoirs: "Vol simple 3 ans, avec arme 20 ans, barbarie perpétuité ; extorsion 7 ans, escroquerie et abus de confiance 5 ans."
+  delai: "Immunité familiale entre époux et ascendants ou descendants, levée si violences ou biens indispensables soustraits."
+  piege: "Oublier la remise préalable précaire de l'abus de confiance, ou la tromperie viciant le consentement en escroquerie."
 blocs:
   definition: >-
     Le vol (art. 311-1 CP) est la soustraction frauduleuse de la chose d'autrui — nécessitant un
@@ -120,8 +127,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 56](/fondamentaux/vols-escroquerie-extorsion-schema-p56.jpg)
-![p. 57](/fondamentaux/stupefiants-usage-tableau-p57.jpg)
 
 # Vol, escroquerie, abus de confiance, extorsion
 

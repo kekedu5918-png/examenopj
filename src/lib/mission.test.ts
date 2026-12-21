@@ -118,3 +118,39 @@ describe('mission du jour — quota gratuit 5 + 5', () => {
     expect(mission.quests).toHaveLength(3);
   });
 });
+
+describe('définitions Par cœur dues dans la quête définitions (lot 6)', () => {
+  const parCoeurDue = (id: string, daysAgo: number): DueCard => ({
+    cardId: `par-coeur:${id}`,
+    scope: 'par-coeur',
+    intervalDays: 6,
+    nextReviewAt: new Date(now.getTime() - daysAgo * 86_400_000).toISOString(),
+  });
+
+  it('des dues Par cœur transforment la quête définitions (même kind, progression Par cœur du jour)', () => {
+    const mission = buildDailyMission({
+      ...baseInput,
+      parCoeurDueCards: [parCoeurDue('a', 2), parCoeurDue('b', 1), parCoeurDue('c', 0), parCoeurDue('d', 0)],
+      parCoeurReviewedToday: 2,
+      doneToday: { ...baseInput.doneToday, definitionsMastered: 0 },
+    });
+    const q = mission.quests.find((quest) => quest.kind === 'definitions');
+    expect(q).toMatchObject({ label: 'Par cœur : définitions dues', target: 3, progress: 2, id: '2026-12-19:definitions' });
+    expect(q?.detail).toContain('4 définitions Par cœur dues');
+  });
+
+  it('aucun double comptage : une carte Par cœur dans dueCards ne crée pas de quête flashcards', () => {
+    const mission = buildDailyMission({
+      ...baseInput,
+      dueCards: [parCoeurDue('a', 1)],
+      parCoeurDueCards: [parCoeurDue('a', 1)],
+    });
+    expect(mission.quests.some((q) => q.kind === 'due_cards')).toBe(false);
+    expect(mission.quests.find((q) => q.kind === 'definitions')?.label).toBe('Par cœur : définitions dues');
+  });
+
+  it('sans dues Par cœur, la quête définitions reste celle des nouvelles définitions', () => {
+    const mission = buildDailyMission({ ...baseInput, parCoeurDueCards: [parCoeurDue('future', -3)] });
+    expect(mission.quests.find((q) => q.kind === 'definitions')?.label).toBe('Par cœur : nouvelles définitions');
+  });
+});

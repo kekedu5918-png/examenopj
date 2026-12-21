@@ -65,6 +65,15 @@ export async function recordFlashcardReview(input: RecordFlashcardReviewInput): 
     return { ok: true };
   }
 
+  // Notation réelle uniquement : bucket et scope validés côté serveur.
+  // Ouvrir/retourner une carte sans la noter ne journalise rien.
+  if (!['know', 'review', 'dontKnow'].includes(input.bucket)) {
+    return { ok: false };
+  }
+  if (typeof input.scope !== 'string' || !/^[a-z0-9:_-]{1,60}$/i.test(input.scope)) {
+    return { ok: false };
+  }
+
   // Le client ne connaît que l'identifiant public opaque ; la base
   // conserve l'identifiant interne historique. Carte inconnue : no-op.
   if (input.scope === 'par-coeur') {

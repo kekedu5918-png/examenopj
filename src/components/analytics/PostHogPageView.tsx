@@ -2,13 +2,13 @@
 
 import { useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import posthog from 'posthog-js';
 
 import { ANALYTICS_CONSENT_KEY } from '@/lib/analytics/consent';
-import { ensurePosthog } from '@/lib/analytics/posthog-init';
+import { capturePosthogPageview } from '@/lib/analytics/posthog-init';
 
 /**
  * Pageviews manuels (capture_pageview: false à l’init) pour App Router.
+ * Ne charge PostHog qu’après consentement : voir posthog-init.ts.
  */
 export function PostHogPageView() {
   const pathname = usePathname();
@@ -19,13 +19,7 @@ export function PostHogPageView() {
     if (typeof window === 'undefined') return;
     if (localStorage.getItem(ANALYTICS_CONSENT_KEY) !== 'granted') return;
     if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
-    ensurePosthog();
-    try {
-      const url = window.location.href;
-      posthog.capture('$pageview', { $current_url: url });
-    } catch {
-      /* noop */
-    }
+    void capturePosthogPageview(window.location.href);
   }, [pathname, searchParams]);
 
   return null;

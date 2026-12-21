@@ -12,7 +12,7 @@ import { splitRecapElements } from '@/utils/recap-bullets';
 import { FlashcardRichText } from './flashcard-rich-text';
 import type { FlashcardFacet, PreparedFlashcard } from './types';
 
-const VERSO_TEXT = 'text-[15px] leading-snug tracking-tight text-[#111113] sm:text-base sm:leading-relaxed';
+const VERSO_TEXT = 'text-[15px] leading-snug tracking-normal text-[#111113] sm:text-base sm:leading-relaxed';
 
 const slideVariants = {
   enter: (dir: number) => ({ x: dir > 0 ? 24 : -24, opacity: 0 }),

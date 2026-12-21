@@ -32,7 +32,7 @@ export function RecapBulletCell({
         <li key={i} className='flex gap-1.5 align-top sm:gap-2'>
           <span
             className={cn(
-              'mt-0.5 shrink-0 select-none text-[#1a7f4b]',
+              'mt-0.5 shrink-0 select-none text-[#1b4d3e]',
               isMicro ? 'text-[10px]' : '',
             )}
             aria-hidden

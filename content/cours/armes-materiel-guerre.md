@@ -44,6 +44,13 @@ schemaMemo:
     - Catégorie: D
       Régime: Acquisition/détention LIBRE
       Exemples: Poignards, matraques, lacrymogènes ≤ 100 ml, TASER contact (arrêté 04/07/2025 modifié)
+essentiel:
+  etiquettes: ["Quoi", "Régime", "Port", "Détention", "Piège"]
+  quoi: "Classification en catégories A1, A2, B, C et D selon la dangerosité : acquisition, détention et port encadrés."
+  quand: "Autorisation pour A et B, déclaration pour C, régime libre pour D."
+  pouvoirs: "Port sans autorisation ni motif légitime : 7 ans en A/B, 2 ans en C, 1 an en D listées."
+  delai: "Détention non autorisée en A ou B : 5 à 7 ans ; trafic organisé jusqu'à 30 ans."
+  piege: "Classer le pistolet à impulsion de contact en B : il relève de la D depuis 2025, contrairement à celui à distance."
 blocs:
   definition: >-
     La classification légale des armes (art. R. 311-2 CSI) répartit les armes en 5 sous-catégories
@@ -74,7 +81,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 62](/fondamentaux/atteintes-nation-terrorisme-tableau-p62.jpg)
 
 # Armes, matériels de guerre, munitions
 

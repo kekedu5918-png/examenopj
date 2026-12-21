@@ -43,7 +43,7 @@ export function TrialReminderBanner({ daysLeft, endsAtIso }: TrialReminderBanner
     <div className='relative z-50 border-b border-ij-warning/40 bg-ij-warning/10 px-4 py-2.5 text-center text-sm text-ij-text'>
       <p className='mx-auto max-w-3xl'>
         <span className='font-semibold text-ij-warning'>Fin de votre essai gratuit dans {jourLabel}.</span>{' '}
-        Après cette date, votre compte passera en <strong className='text-ij-text'>freemium</strong> (quotas quiz /
+        Après cette date, votre compte passera en <strong className='text-ij-text'>accès gratuit</strong> (quotas quiz /
         flashcards). Pour garder un accès illimité,{' '}
         <Link href='/pricing#tarifs-premium' className='font-semibold underline underline-offset-2'>
           choisissez une offre Premium

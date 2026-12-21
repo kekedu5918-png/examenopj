@@ -10,7 +10,9 @@ import { Button } from '@/components/ui/button';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { PRIORITE_EXAMEN_BADGE, type PublicInfractionItem, type RecapPriorite } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
-import { derivePeineFromLegal, peineTierTextClass } from '@/utils/infraction-display-derive';
+import { derivePeineFromLegal, PEINE_NON_RENSEIGNEE_LABEL,peineTierTextClass } from '@/utils/infraction-display-derive';
+
+import { PeinesAggravantesList } from './PeinesAggravantesList';
 
 function legifranceSearchUrl(legalLine: string): string {
   const q = legalLine
@@ -21,7 +23,16 @@ function legifranceSearchUrl(legalLine: string): string {
   return `https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query=${encodeURIComponent(q)}`;
 }
 
-type Props = { item: PublicInfractionItem; className?: string };
+type Props = {
+  item: PublicInfractionItem;
+  className?: string;
+  /** Panneau de détail : l'en-tête, le piège et les actions sont rendus par le panneau. */
+  hideHeader?: boolean;
+  hideNote?: boolean;
+  hideActions?: boolean;
+  /** Panneau : matériel/moral déjà rendus en « mot pour mot » par le panneau. */
+  hideElements?: boolean;
+};
 
 function familleBadgeLabel(item: PublicInfractionItem): string {
   const fam = item.family;
@@ -41,18 +52,20 @@ function SectionShell({
   accent: 'emerald' | 'sky' | 'slate';
   children: ReactNode;
 }) {
+  // Palette DA H uniquement : accent-soft / surface, texte ij-text.
+  // (Avant : fond vert vif #1a7f4b avec titre gris = contraste 1,26:1.)
   const border =
     accent === 'emerald'
-      ? 'border-[#1a7f4b]/35 bg-[#1a7f4b]'
+      ? 'border-ij-accent/30 bg-ij-accent-soft'
       : accent === 'sky'
-        ? 'border-[#1b4d3e]/35 bg-[#e8efe9]'
-        : 'border-[#e6e6e1] bg-[#111113]/[0.03]';
+        ? 'border-ij-border bg-ij-surface'
+        : 'border-ij-border bg-ij-surface-2/60';
   const iconBg =
     accent === 'emerald'
-      ? 'bg-white text-[#1a7f4b]'
+      ? 'bg-ij-accent text-white'
       : accent === 'sky'
-        ? 'bg-[#e8efe9] text-[#1b4d3e]'
-        : 'bg-[#111113]/10 text-[#111113]';
+        ? 'bg-ij-accent-soft text-ij-accent'
+        : 'bg-ij-surface-2 text-ij-text';
 
   return (
     <div className={cn('rounded-2xl border p-4 sm:p-5', border)}>
@@ -61,8 +74,8 @@ function SectionShell({
           <Icon className='h-5 w-5' />
         </span>
         <div className='min-w-0'>
-          <h3 className='font-ij-sans text-xs font-bold uppercase tracking-[0.14em] text-[#5f5f64]'>{title}</h3>
-          {subtitle ? <p className='mt-1 text-[11px] leading-snug text-[#6b6b70]'>{subtitle}</p> : null}
+          <h3 className='font-ij-sans text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>{title}</h3>
+          {subtitle ? <p className='mt-1 text-[11px] leading-snug text-ij-text-subtle'>{subtitle}</p> : null}
         </div>
       </div>
       <div className='pl-0 sm:pl-[52px]'>{children}</div>
@@ -73,13 +86,14 @@ function SectionShell({
 /**
  * Corps de fiche express (réutilisable : modale bulle, drawer tableau).
  */
-export function InfractionDetailContent({ item, className }: Props) {
+export function InfractionDetailContent({ item, className, hideHeader, hideNote, hideActions, hideElements }: Props) {
   const pTier = (item.priorite ?? 'secours') as RecapPriorite;
   const badge = PRIORITE_EXAMEN_BADGE[pTier];
   const peine = derivePeineFromLegal(item.legal);
 
   return (
     <div className={cn('space-y-5', className)}>
+      {!hideHeader ? (
       <div className='relative overflow-hidden rounded-2xl border border-[#e6e6e1] bg-white p-5 shadow-ij-inset sm:p-6'>
         <div
           className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white blur-3xl'
@@ -115,7 +129,7 @@ export function InfractionDetailContent({ item, className }: Props) {
             <Scale className='h-3.5 w-3.5 shrink-0 text-[#1b4d3e]/80' aria-hidden />
             {item.legal}
           </span>
-          {peine.label !== '—' ? (
+          {peine.label !== PEINE_NON_RENSEIGNEE_LABEL ? (
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-xl border border-[#e6e6e1] bg-[#111113]/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
@@ -128,6 +142,7 @@ export function InfractionDetailContent({ item, className }: Props) {
           ) : null}
         </div>
       </div>
+      ) : null}
 
       {(item.tentative || item.complicite) && (
         <div className='flex flex-wrap gap-2'>
@@ -158,6 +173,7 @@ export function InfractionDetailContent({ item, className }: Props) {
         </details>
       ) : null}
 
+      {!hideElements ? (
       <div className='grid gap-4 lg:grid-cols-2 lg:items-start'>
         <SectionShell
           icon={Layers}
@@ -177,6 +193,7 @@ export function InfractionDetailContent({ item, className }: Props) {
           <RecapBulletCell text={item.moral} density='compact' />
         </SectionShell>
       </div>
+      ) : null}
 
       {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
         <details className='group rounded-2xl border border-[#e6e6e1] bg-[#111113]/[0.02]'>
@@ -186,29 +203,24 @@ export function InfractionDetailContent({ item, className }: Props) {
               Peines et circonstances aggravantes
               <span className='hidden text-xs font-normal text-[#6b6b70] sm:inline'>référence, pas par cœur</span>
             </span>
-            <span className='flex shrink-0 items-center gap-2'>
+            <span className='flex min-w-0 items-center gap-2'>
               {item.peines.peineSimple ? (
-                <span className='font-ij-mono text-xs font-semibold text-[#5f5f64]'>{item.peines.peineSimple}</span>
+                <span className='min-w-0 break-words text-right font-ij-mono text-xs font-semibold text-[#5f5f64]'>{item.peines.peineSimple}</span>
               ) : null}
               <span className='text-[#6b6b70] transition group-open:rotate-180' aria-hidden>▼</span>
             </span>
           </summary>
           <div className='space-y-3 border-t border-[#e6e6e1] px-4 py-3 text-sm'>
             {item.peines.peineSimple ? (
-              <p className='text-[#111113]'>
+              <p className='break-words text-[#111113]'>
                 <span className='font-semibold'>Peine simple : </span>
                 {item.peines.peineSimple}
               </p>
             ) : null}
             {item.peines.aggravantes.length > 0 ? (
-              <ul className='space-y-1.5'>
-                {item.peines.aggravantes.map((a, i) => (
-                  <li key={i} className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
-                    <span className='min-w-0 text-[#5f5f64]'>{a.circonstance}</span>
-                    <span className='shrink-0 font-ij-mono text-xs font-semibold text-[#111113]'>{a.peine}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className='text-[#5f5f64]'>
+                <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
+              </div>
             ) : null}
             <div className='flex flex-wrap gap-2 pt-1'>
               {item.peines.tentative !== null ? (
@@ -235,7 +247,7 @@ export function InfractionDetailContent({ item, className }: Props) {
         <InfractionAudioCoach legal={item.legal} materiel={item.materiel} moral={item.moral} />
       </div>
 
-      {item.noteExamen ? (
+      {item.noteExamen && !hideNote ? (
         <div className='rounded-xl border border-[#9a6b12]/30 bg-[#111113] px-4 py-3'>
           <p className='text-[11px] font-semibold uppercase tracking-wide text-[#9a6b12]'>Repère examen</p>
           <p className='mt-1.5 text-sm leading-relaxed text-[#9a6b12]'>{item.noteExamen}</p>
@@ -259,6 +271,7 @@ export function InfractionDetailContent({ item, className }: Props) {
         </a>
       </div>
 
+      {!hideActions ? (
       <div className='flex flex-col gap-2 sm:flex-row sm:flex-wrap'>
         {item.flashcardsCat ? (
           <Button
@@ -271,11 +284,12 @@ export function InfractionDetailContent({ item, className }: Props) {
         <Button
           asChild
           variant='outline'
-          className='h-11 rounded-xl border-[#1a7f4b]/40 bg-white text-[#1a7f4b] hover:bg-white'
+          className='h-11 rounded-xl border-ij-accent/40 bg-white text-ij-accent hover:bg-ij-accent-soft'
         >
           <Link href={`/entrainement/recapitulatif?f=${item.recapParam}`}>Tableau récapitulatif</Link>
         </Button>
       </div>
+      ) : null}
     </div>
   );
 }

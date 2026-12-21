@@ -13,7 +13,7 @@ describe('payload public infractions', () => {
   it('ne contient ni code interne, ni source interne, ni TODO une fois sérialisé', () => {
     const raw = getInfractionsCatalog();
     const publicCatalog = toPublicInfractionsCatalog(enrichInfractionCatalog(raw), raw);
-    expect(publicCatalog).toHaveLength(164);
+    expect(publicCatalog).toHaveLength(168);
     const serialized = JSON.stringify(publicCatalog);
     expect(serialized).not.toMatch(/fascicule/i);
     expect(serialized).not.toMatch(/\bF\d{2}\b/);

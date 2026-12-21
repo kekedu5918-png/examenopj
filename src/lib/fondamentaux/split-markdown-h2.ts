@@ -1,8 +1,20 @@
 /**
  * Découpe un markdown en sections pour accordéons (tout bloc avant le premier ## + chaque ##).
+ *
+ * Nettoyage candidat (défense en profondeur, le contenu source est déjà propre) :
+ * - les scans de synthèse `![p. xx](…)` ne partent jamais dans le payload ;
+ * - le H1 du corps est retiré où qu'il soit dans l'intro (il doublait le
+ *   titre du hero dans l'accordéon « Introduction et repères » sur 39/46 fiches,
+ *   parce que des images précédaient le H1 et bloquaient l'ancien strip).
  */
+const PAGE_SCAN_IMAGE = /^!\[(?:Capture )?p\. \d+[^\]]*\]\([^)]+\)\s*$/gm;
+
+export function stripPageScanImages(markdown: string): string {
+  return markdown.replace(PAGE_SCAN_IMAGE, '').replace(/\n{3,}/g, '\n\n');
+}
+
 export function splitMarkdownByH2(markdown: string): Array<{ id: string; title: string; bodyMd: string }> {
-  const trimmed = markdown.trim();
+  const trimmed = stripPageScanImages(markdown).trim();
   if (!trimmed) return [];
 
   const re = /^## (.+)$/gm;
@@ -10,10 +22,14 @@ export function splitMarkdownByH2(markdown: string): Array<{ id: string; title: 
   const out: Array<{ id: string; title: string; bodyMd: string }> = [];
 
   if (matches.length === 0) {
-    return [{ id: 'contenu', title: 'Contenu', bodyMd: trimmed }];
+    const bodyMd = trimmed.replace(/^#\s[^\n]*\n+/u, '').trim();
+    return bodyMd ? [{ id: 'contenu', title: 'Contenu', bodyMd }] : [];
   }
 
-  const head = trimmed.slice(0, matches[0].index!).trim();
+  const head = trimmed
+    .slice(0, matches[0].index!)
+    .replace(/^#\s[^\n]*$/mu, '')
+    .trim();
   if (head) {
     out.push({ id: 'intro', title: 'Introduction et repères', bodyMd: head });
   }
@@ -37,7 +53,11 @@ export function splitMarkdownByH2(markdown: string): Array<{ id: string; title: 
   return out;
 }
 
-/** Retire le premier titre `# …` pour éviter le doublon avec le hero V3. */
+/** Retire le titre `# …` de tête (même précédé d'images) pour éviter le doublon avec le hero V3. */
 export function stripLeadingH1(markdown: string): string {
-  return markdown.replace(/^\s*#\s[^\n]*\n+/u, '').trimStart();
+  const clean = stripPageScanImages(markdown);
+  const firstH2 = clean.search(/^## /mu);
+  const head = firstH2 === -1 ? clean : clean.slice(0, firstH2);
+  const rest = firstH2 === -1 ? '' : clean.slice(firstH2);
+  return `${head.replace(/^#\s[^\n]*\n*/mu, '')}${rest}`.trimStart();
 }

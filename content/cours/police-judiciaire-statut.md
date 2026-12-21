@@ -37,6 +37,13 @@ schemaMemo:
     - Repère: Seconde OPJ Compétence limitée
     - Repère: ↓
     - Repère: AE (art. 21-3) — Sur instructions expresses
+essentiel:
+  etiquettes: ["Quoi", "Habilitation", "Pouvoirs", "Territoire", "Piège"]
+  quoi: "5 niveaux d'acteurs hiérarchisés, du procureur qui dirige aux assistants d'enquête, chacun avec des prérogatives strictement délimitées."
+  quand: "L'officier, habilité par le procureur général, constate, rassemble les preuves et recherche les auteurs (art. 14)."
+  pouvoirs: "Seul l'officier place en garde à vue et exécute une commission rogatoire ; l'agent seconde, l'adjoint appréhende en flagrance, l'assistant notifie."
+  delai: "Compétence territoriale limitée au ressort d'exercice, extensions encadrées par l'art. 18 avec avis préalables."
+  piege: "Agir hors ressort sans extension expose les actes à une nullité d'ordre public relevable d'office à tout moment."
 blocs:
   definition: >-
     L'OPJ est le fonctionnaire habilité par le procureur général près la cour d'appel pour constater
@@ -87,9 +94,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 14](/fondamentaux/information-judiciaire-schema-p14.jpg)
-![p. 15](/fondamentaux/police-judiciaire-statut-tableau-p15.jpg)
-![p. 16](/fondamentaux/police-judiciaire-statut-tableau-p16.jpg)
 
 # Acteurs, statut, direction et contrôle de la police judiciaire
 
@@ -146,3 +150,21 @@ Type d'extension Article Régime Mise à disposition temporaire Art. 18 al. 2 OP
 > ATTENTION Le défaut de compétence territoriale d'un OPJ est une nullité d'ordre public qui peut être relevée à tout moment et d'office par les juridictions. Elle entraîne l'annulation de tous les actes accomplis en dehors du ressort légal, et de tous les actes subséquents.
 
 > JURISPRUDENCE Cass. crim. 29/05/2013 — Une GAV ordonnée par un OPJ territorialement incompétent est annulée en raison de la violation d'une règle d'ordre public, même en l'absence de grief démontré. PARTIE II MESURES DE CONTRAINTE ET DE RECHERCHE Cette partie couvre les actes coercitifs — garde à vue, perquisition, saisie, réquisition, contrôle d'identité — qui constituent le cœur de l'enquête. Leur régime strict, fondé sur le principe constitutionnel de protection des libertés individuelles, impose à l'OPJ une maîtrise absolue des conditions, délais et formalités. Les nullités en matière de contrainte sont fréquentes et lourdes de conséquences.
+
+## Rédiger en épreuve 2 — la qualité de l'auteur de l'acte est une mention de validité
+
+**Articulation.** Chaque cartouche commence par l'identité procédurale de celui qui agit :
+
+1. **Qualité** : OPJ, APJ ou APJA, service d'appartenance, et le cadre (flagrance, préliminaire, commission rogatoire).
+2. **Compétence territoriale** : le ressort où vous agissez ; hors ressort, l'extension de compétence (art. 18) et l'avis au procureur local.
+3. **Actes réservés** : placement en garde à vue, perquisition en flagrance, réquisitions : réservés à l'OPJ, l'APJ assiste et rend compte.
+4. **Compte rendu** : l'APJ transmet sans délai ses constatations à l'OPJ ; la transmission se mentionne, elle ne se suppose pas.
+5. **Direction** : instructions du procureur (ou du juge d'instruction) reçues, avec heure et identité du magistrat.
+
+**Mentions qui protègent l’acte.**
+
+- « OPJ en fonction au sein de… », jamais la seule fonction administrative : c'est l'habilitation qui fonde le pouvoir.
+- L'avis au procureur du lieu d'intervention en cas d'extension de compétence, avant ou dès l'acte selon le cas.
+- La signature de l'auteur de chaque PV : un acte non signé par son auteur est un acte fragile.
+
+**Piège de rédaction.** Faire signer un placement en garde à vue ou une perquisition par un APJ « pour l'OPJ » : l'acte réservé signé par un non-OPJ est irrégulier, même si l'OPJ était présent.

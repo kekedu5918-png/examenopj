@@ -24,7 +24,7 @@ export function FicheTimeline({ items }: FicheTimelineProps) {
             />
             <time className='text-xs font-medium text-ij-accent'>{item.temps}</time>
             <p className='font-medium text-ij-text'>{item.event}</p>
-            <p className='text-sm text-ij-text-muted'>{item.detail}</p>
+            <p className='text-[15px] leading-relaxed text-ij-text-muted'>{item.detail}</p>
           </li>
         ))}
       </ol>

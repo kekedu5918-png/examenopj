@@ -94,7 +94,7 @@ export function ReadingProgressTracker({
 
   return (
     <div
-      className='fixed inset-x-0 top-0 z-[70] h-1 bg-ij-accent-soft lg:left-60'
+      className='fixed inset-x-0 top-0 z-[70] h-1 bg-ij-accent-soft lg:left-20 xl:left-60'
       role='progressbar'
       aria-valuenow={pct}
       aria-valuemin={0}
@@ -124,19 +124,11 @@ export function ResumeReadingCard() {
 
   if (!loaded) return null;
 
-  if (!entry) {
-    return (
-      <section className='h-card mb-8 p-5' aria-label='Reprise de lecture'>
-        <p className='h-eyebrow'>Reprendre où vous en étiez</p>
-        <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>
-          Votre reprise apparaîtra ici après une première fiche ou synthèse lue sur cet appareil.
-        </p>
-      </section>
-    );
-  }
+  // Pas de reprise : aucune carte vide ne pousse les fiches sous le pli.
+  if (!entry) return null;
 
   return (
-    <section className='h-card mb-8 p-5 sm:p-6' aria-labelledby='fondamentaux-reprise-title'>
+    <section className='h-card mb-4 p-4 sm:p-5' aria-labelledby='fondamentaux-reprise-title'>
       <div className='flex flex-wrap items-center justify-between gap-3'>
         <div className='min-w-0'>
           <p className='h-eyebrow'>Reprendre où vous en étiez</p>

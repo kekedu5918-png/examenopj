@@ -27,7 +27,7 @@ export const COMPETENCIES_BY_EXAM: Record<ExamNumber, ExamCompetency[]> = {
       id: 'e1-prqc',
       label: 'Structuration PRQC',
       description:
-        'Plan clair : élément légal, matériel, moral ; transitions et hiérarchie des arguments (dissertation ou cas).',
+        'Plan clair : un développement par infraction, démontré dans l’ordre matériel, moral, légal (phrase PRQC) ; transitions et hiérarchie des arguments.',
     },
     {
       id: 'e1-programme',

@@ -39,6 +39,13 @@ schemaMemo:
     - Repère: '→ NON : pas de nullité'
     - Repère: Nullité d'ORDRE PUBLIC ? (compétence, délégation expertise OPJ par CR)
     - Repère: '→ OUI : relevée d''office, sans grief, pas de purge'
+essentiel:
+  etiquettes: ["Quoi", "Types", "Règle", "Délai", "Piège"]
+  quoi: "Régime annulant l'acte vicié et, éventuellement, les actes subséquents, pour détruire les effets de l'irrégularité."
+  quand: "Nullités textuelles prévues par la loi et substantielles de l'art. 171 ; ordre privé ou ordre public."
+  pouvoirs: "Pas de nullité sans grief pour l'ordre privé (art. 802) ; l'ordre public se relève d'office, sans purge."
+  delai: "Forclusion après 1 mois si détenu, 3 mois si libre ; dernier mémoire récapitulatif depuis septembre 2025."
+  piege: "Omettre un moyen dans le dernier mémoire devant la chambre de l'instruction : il est réputé abandonné."
 blocs:
   definition: >-
     Le régime des nullités a pour objet d'assurer le respect des règles procédurales en annulant
@@ -70,8 +77,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 34](/fondamentaux/nullites-procedure-tableau-p34.jpg)
-![p. 35](/fondamentaux/nullites-procedure-tableau-p35.jpg)
 
 # La nullité des actes de procédure
 
@@ -98,3 +103,21 @@ Nullités textuelles (liste non exhaustive): • Perquisitions — art. 56, 56-1
 Effet Conséquence Sur la procédure Retrait du dossier et classement au greffe de la CA. Interdiction d'y puiser renseignements Sur les parties Impossibilité pour avocats et magistrats d'utiliser les actes annulés. Poursuites disciplinaires si violation Sur les actes subséquents La chambre de l'instruction décide si l'annulation s'étend à tout ou partie de la procédure ultérieure Purge La chambre de l'instruction purge les nullités. Pas d'appel possible par les parties pour celles qu'elle n'a pas retenues Délais Délictuel: 1 mois si MCI détenu, 3 mois sinon post-175. Forclusion si dépassé Cancellation Actes partiellement annulés: rayés/bâtonnés pour être rendus illisibles. Copie certifiée conforme classée au greffe CA
 
 > CLÉ Règle applicable depuis le 30/09/2025: le dernier mémoire déposé par une partie devant la chambre de l'instruction doit récapituler l'ensemble des moyens de nullité. À défaut, ils sont réputés abandonnés. (Art. 198 CPP modifié.) PARTIE IV DROIT PÉNAL GÉNÉRAL Le droit pénal général pose les principes fondamentaux qui gouvernent toute infraction: classification des infractions, application de la loi dans le temps et l'espace, responsabilité pénale, causes d'irresponsabilité, tentative, complicité, coaction, sanctions, récidive, concours. Sans maîtrise de ces principes, aucune qualification pénale rigoureuse n'est possible.
+
+## Rédiger en épreuve 2 — chaque mention est une réponse à une nullité future
+
+**Articulation.** Relisez votre dossier comme l'avocat qui plaidera la nullité :
+
+1. **Cadre** : flagrance motivée, préliminaire consentie ou autorisée, commission rogatoire respectée — le cadre écrit en tête de chaque acte.
+2. **Qualité et compétence** : auteur de l'acte, habilitation, ressort.
+3. **Droits** : notifications datées et horaires, dans une langue comprise, avec les diligences qui suivent.
+4. **Délais** : heures de début et de fin de chaque mesure de contrainte, prolongations autorisées avant l'expiration.
+5. **Signatures et copies** : relecture, signature ou refus, remise des copies prévues.
+
+**Mentions qui protègent l’acte.**
+
+- Le grief : la plupart des nullités supposent une atteinte aux intérêts de la partie concernée (art. 802) — votre rédaction doit montrer que le droit a été effectivement exercé ou offert.
+- Les circonstances insurmontables invoquées pour un retard : écrites au moment du retard, pas reconstruites après.
+- Les ratures et renvois paraphés : un PV corrigé sans paraphe nourrit le doute sur tout l'acte.
+
+**Piège de rédaction.** « Droits notifiés conformément à la loi » sans heure ni contenu : la formule de style ne prouve rien ; ce qui protège l'acte, c'est la mention précise, datée, de ce qui a été dit et fait.

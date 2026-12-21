@@ -1,17 +1,57 @@
-export type ExamenBlancSujet = { id: string; epreuve: string; titre: string; dureeMinutes: number; coefficient: number; consignes: string[]; sujet: { titre: string; paragraphes: string[] }[]; grille: { critere: string; points: number; attendu: string }[]; corrige: { titre: string; paragraphes: string[] }[]; autoEvaluation: string[] };
+import { EXAMEN_BLANC_JEU2_SUJETS } from '@/data/examen-blanc-jeu2';
+import type {
+  ExamenBlancCorrection,
+  ExamenBlancSujet,
+  ExamenBlancSujetPublic,
+} from '@/data/examen-blanc-types';
 
-export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
+import 'server-only';
+
+export type {
+  ExamenBlancCorrection,
+  ExamenBlancSujet,
+  ExamenBlancSujetPublic,
+  JuryQuestion,
+} from '@/data/examen-blanc-types';
+
+/**
+ * Examen blanc — deux jeux complets de trois épreuves (formats et
+ * coefficients des épreuves : écrit 1, 3 h, coefficient 2 ; écrit 2, 4 h,
+ * coefficient 3 ; oral, préparation 40 min et entretien 20 min,
+ * coefficient 1). Sujets fictifs d'entraînement, rédigés à partir des
+ * matières des cours de formation, sans republication ni code interne
+ * visible. Module serveur uniquement : le sujet peut être transmis en
+ * props à un candidat Premium, mais la grille, le corrigé, l'auto-
+ * évaluation et les attendus du jury ne sont servis qu'après soumission
+ * de la copie (voir `toPublicSujet` et l'API Premium examen-blanc).
+ */
+
+export const EXAMEN_BLANC_JEUX = [
+  {
+    id: 'jeu-1' as const,
+    label: 'Jeu 1',
+    description: 'Violences et vol, procédure en flagrance, compte rendu au magistrat.',
+  },
+  {
+    id: 'jeu-2' as const,
+    label: 'Jeu 2',
+    description: 'Escroquerie et abus de confiance, enquête préliminaire, jury sur le témoin devenu suspect.',
+  },
+];
+
+const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
   {
     id: 'ecrit-1',
+    jeu: 'jeu-1',
     epreuve: 'Écrit 1 — Droit pénal général et spécial (3 h, coefficient 2)',
     titre: 'Cas pratique fictif d’entraînement — Une soirée qui dérape : violences, vol, dégradation et légitime défense discutée',
     dureeMinutes: 180,
     coefficient: 2,
     consignes: [
       'Sujet d’entraînement fictif, créé pour la préparation : ce n’est ni un sujet officiel ni une annale.',
-      'Durée : 3 heures. Coefficient 2. Gérez votre temps : environ 20 minutes de lecture et de plan, le reste en rédaction.',
-      'Pour chaque fait, qualifiez pénalement : élément légal (article exact), élément matériel, élément moral, puis discussion (circonstances aggravantes, causes d’irresponsabilité ou de justification, tentative, complicité, concours).',
-      'N’affirmez un quantum de peine que si vous en êtes certain ; la qualification juste et motivée vaut mieux qu’une peine récitée de travers.',
+      'Durée : 3 heures. Coefficient 2. Environ 20 minutes de lecture et de plan, le reste en rédaction.',
+      'Pour chaque fait, qualifiez pénalement dans l’ordre de la démonstration : élément matériel, élément moral, élément légal (phrase PRQC : prévu, réprimé, qualification, classification), puis discussion (circonstances aggravantes, causes d’irresponsabilité ou de justification, tentative, complicité, concours). Ouvrez la copie par « Dans le thème proposé, il est possible de relever les faits suivants : » et la liste numérotée des infractions.',
+      'Aucun quantum de peine sans certitude : une qualification juste et motivée vaut mieux qu’une peine récitée de travers.',
       'Copie structurée : introduction courte, une partie par fait, conclusion sur l’ensemble des responsabilités. Écriture lisible, articles cités à chaque qualification.',
     ],
     sujet: [
@@ -35,7 +75,7 @@ export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
       },
     ],
     grille: [
-      { critere: 'Méthode et plan', points: 2, attendu: 'Introduction, faits découpés dans l’ordre chronologique, une partie par fait, conclusion. Articles cités dès la qualification.' },
+      { critere: 'Méthode et plan', points: 2, attendu: 'Ouverture par la phrase type et la liste numérotée, faits découpés dans l’ordre chronologique, une partie par fait démontrée dans l’ordre (matériel, moral, légal PRQC), conclusion par personne. Barème de formation : −5 points par mauvaise infraction identifiée.' },
       { critere: 'Fait 1 — Vol et dégradation du véhicule', points: 5, attendu: 'Vol (art. 311-1 du code pénal) : soustraction frauduleuse de la chose d’autrui ; discussion de l’effraction / dégradation comme circonstance aggravante du vol (art. 311-4) et, à titre subsidiaire, dégradation du bien d’autrui (art. 322-1) avec le problème du cumul avec la circonstance aggravante.' },
       { critere: 'Fait 2 — Violences sur M. Petit', points: 5, attendu: 'Violences ayant entraîné une ITT supérieure à 8 jours (art. 222-11) ; discussion de la circonstance aggravante liée à la qualité ou à la vulnérabilité de la victime (art. 222-12) sans l’affirmer si la vulnérabilité n’est pas établie ; élément moral : intention de porter atteinte à l’intégrité, sans exiger l’intention du résultat exact.' },
       { critere: 'Défenses de Nadia', points: 3, attendu: 'Légitime défense (art. 122-5) écartée avec motivation : riposte à une interpellation légitime d’un tiers, absence d’agression injustifiée, disproportion ; ivresse volontaire sans effet exonératoire ; trouble psychique (art. 122-1) subordonné à une expertise établissant l’abolition ou l’altération du discernement au moment des faits.' },
@@ -46,20 +86,20 @@ export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
       {
         titre: 'Corrigé type — Méthode',
         paragraphes: [
-          'Corrigé d’entraînement fictif : il propose une qualification motivée, pas une réponse officielle. On découpe les faits en trois temps : l’atteinte au véhicule et la soustraction du sac, les violences sur M. Petit, puis les défenses et le rôle de Sofiane.',
+          'Corrigé d’entraînement fictif : il propose une qualification motivée, pas une réponse officielle. La copie s’ouvre par la phrase de la formation : « Dans le thème proposé, il est possible de relever les faits suivants : » suivie de la liste numérotée des infractions simples contextualisées : 1) le vol du sac de M. Petit ; 2) les violences volontaires ayant entraîné une incapacité totale de travail supérieure à huit jours commises sur M. Petit. Chaque infraction se démontre ensuite dans l’ordre : élément matériel contextualisé, élément moral contextualisé, puis la phrase légale PRQC (prévu, réprimé, qualification, classification). On découpe les faits en trois temps : l’atteinte au véhicule et la soustraction du sac, les violences sur M. Petit, puis les défenses et le rôle de Sofiane.',
         ],
       },
       {
         titre: 'Fait 1 — Bris de vitre et soustraction du sac',
         paragraphes: [
-          'Qualification principale : vol. Élément légal : article 311-1 du code pénal, « la soustraction frauduleuse de la chose d’autrui ». Élément matériel : Nadia s’empare du sac, chose mobilière appartenant à M. Petit, sans son consentement, après avoir brisé la vitre pour y accéder. Élément moral : intention de soustraire et de s’approprier, établie par ses propos (« je prends le sac, on partage ») et par la fuite avec le butin.',
+          'Qualification principale : vol. Élément matériel : Nadia s’empare du sac, chose mobilière appartenant à M. Petit, sans son consentement, après avoir brisé la vitre pour y accéder. Élément moral : intention de soustraire et de s’approprier, établie par ses propos (« je prends le sac, on partage ») et par la fuite avec le butin. Élément légal : ces faits, prévus par l’article 311-1 du code pénal (« la soustraction frauduleuse de la chose d’autrui ») et réprimés par l’article 311-3 du même code, constituent un vol, qui est un délit.',
           'Discussion : le bris de vitre constitue une effraction au sens de la circonstance aggravante du vol prévue à l’article 311-4 du code pénal (vol commis en pénétrant dans les lieux par effraction, selon la rédaction applicable au véhicule, à vérifier dans le texte en vigueur) ; à défaut, on retiendra le vol simple aggravé par la dégradation. La dégradation du bien d’autrui (art. 322-1) est matériellement constituée (destruction partielle de la vitre, bien d’autrui, intention de dégrader), mais si l’effraction est retenue comme circonstance aggravante du vol, la même dégradation ne doit pas être comptée deux fois : le candidat doit poser le problème du cumul et choisir en le motivant.',
         ],
       },
       {
         titre: 'Fait 2 — Violences sur M. Petit',
         paragraphes: [
-          'Qualification : violences ayant entraîné une incapacité totale de travail supérieure à huit jours, article 222-11 du code pénal. Élément matériel : le repoussement violent des deux mains, la chute et les blessures constatées par certificat médical (ITT de 12 jours, donc supérieure au seuil de 8 jours qui sépare ce délit des violences de moindre gravité). Élément moral : Nadia a volontairement porté atteinte à l’intégrité physique de M. Petit pour se dégager ; il n’est pas nécessaire qu’elle ait voulu la fracture précisément, l’intention de violences suffit, le résultat aggravant la qualification.',
+          'Qualification : violences ayant entraîné une incapacité totale de travail supérieure à huit jours. Élément matériel : le repoussement violent des deux mains, la chute et les blessures constatées par certificat médical (ITT de 12 jours, donc supérieure au seuil de 8 jours qui sépare ce délit des violences de moindre gravité). Élément moral : Nadia a volontairement porté atteinte à l’intégrité physique de M. Petit pour se dégager ; il n’est pas nécessaire qu’elle ait voulu la fracture précisément, l’intention de violences suffit, le résultat aggravant la qualification. Élément légal : ces faits, prévus et réprimés par l’article 222-11 du code pénal, constituent des violences volontaires ayant entraîné une incapacité totale de travail supérieure à huit jours, qui sont un délit.',
           'Discussion : l’âge de M. Petit (71 ans) ne suffit pas, à lui seul, à établir la circonstance aggravante de vulnérabilité de l’article 222-12 du code pénal : il faudrait démontrer une particulière vulnérabilité due à l’âge, apparente ou connue de l’auteur. Le candidat signale la piste, la discute et ne l’affirme pas sans élément au dossier. En revanche, le lien avec le vol (violences commises pour assurer la fuite) doit être relevé et discuté au regard des qualifications de vol avec violences, en vérifiant si les conditions textuelles sont réunies ; à défaut de certitude, on retient les deux qualifications distinctes en concours.',
         ],
       },
@@ -80,7 +120,7 @@ export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
       },
     ],
     autoEvaluation: [
-      'Ai-je cité l’article exact pour chaque qualification, avant de décrire les faits ?',
+      'Ai-je démontré chaque infraction dans l’ordre — matériel, moral, puis phrase légale PRQC avec l’article exact ?',
       'Ai-je distingué élément matériel et élément moral pour chaque fait ?',
       'Ai-je discuté le cumul entre dégradation et circonstance aggravante du vol, au lieu de les empiler ?',
       'Ai-je vérifié le seuil d’ITT (plus de 8 jours) et ses conséquences sur la qualification ?',
@@ -92,6 +132,7 @@ export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
   },
   {
     id: 'ecrit-2',
+    jeu: 'jeu-1',
     epreuve: 'Écrit 2 — Procédure pénale (4 h, coefficient 3)',
     titre: 'Sujet d’entraînement fourni en formation — Vol dans une habitation, menaces, garde à vue et perquisition (affaire FELDMAN)',
     dureeMinutes: 240,
@@ -237,6 +278,7 @@ export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
   },
   {
     id: 'oral',
+    jeu: 'jeu-1',
     epreuve: 'Oral — Simulation de compte rendu téléphonique à un magistrat (préparation 40 min, entretien 20 min, coefficient 1)',
     titre: 'Scénario fictif d’entraînement — Compte rendu au magistrat de permanence : vol avec violences en supérette, suspect en garde à vue, complice en fuite',
     dureeMinutes: 40,
@@ -314,5 +356,102 @@ export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
       'Mes propositions sont-elles hiérarchisées et soumises aux instructions du magistrat, sans décider à sa place ?',
       'Ai-je reformulé les instructions reçues en fin d’appel ?',
     ],
+    jury: [
+      {
+        id: 'j1o-q1',
+        membre: 'Magistrat',
+        question: 'Votre qualification de vol avec violences et menace d’une arme tient-elle, alors que la victime n’a qu’une ITT de 6 jours ?',
+        relances: [
+          'Les violences sont-elles absorbées dans le vol aggravé, ou retenez-vous deux qualifications ?',
+          'Qu’est-ce qui ferait basculer votre qualification ?',
+        ],
+        attendu: 'La qualification est présentée comme provisoire et motivée par les circonstances : soustraction, violences pour s’emparer du butin et fuir, menace d’une arme ; l’ITT de 6 jours est rapportée sans en faire le pivot de la qualification. Le candidat discute l’articulation des circonstances aggravantes des articles 311-4 et suivants du code pénal sans double qualification hâtive, et dit ce qui la ferait évoluer (identification du complice, exploitation vidéo, évolution médicale).',
+      },
+      {
+        id: 'j1o-q2',
+        membre: 'Commissaire',
+        question: 'Le suspect nie et dit avoir trouvé le couteau et l’argent dans la rue. Comment traitez-vous cette dénégation ?',
+        relances: [
+          'Quels éléments à charge et à décharge présentez-vous au magistrat, sans les gonfler ?',
+          'La reconnaissance de la voix et de la silhouette suffit-elle à identifier ?',
+        ],
+        attendu: 'Dénégations rapportées honnêtement, explication invérifiée signalée comme telle. Éléments à charge : proximité temporelle et géographique, couteau, somme correspondant à une partie du butin, reconnaissance de voix et de silhouette. Limites dites : pas de reconnaissance faciale, visages dissimulés sur la vidéo, empreintes et ADN en attente. L’identification repose sur un faisceau d’indices, pas sur un élément unique.',
+      },
+      {
+        id: 'j1o-q3',
+        membre: 'Magistrat',
+        question: 'La garde à vue a commencé à 19 h 40. Quels délais devez-vous tenir, et que proposez-vous ?',
+        relances: [
+          'Demandez-vous la prolongation dès maintenant ? Pourquoi ?',
+          'Quels droits ont été notifiés, et l’avocat a-t-il pu intervenir ?',
+        ],
+        attendu: 'Point de départ à l’interpellation, délai initial courant jusqu’au lendemain à la même heure, point d’étape proposé avant expiration plutôt que prolongation demandée par principe. Droits notifiés, avocat demandé et présent à la première audition, avis au procureur. La prolongation, si elle est sollicitée, est motivée par les investigations restantes et les objectifs de l’article 62-2 du code de procédure pénale.',
+      },
+      {
+        id: 'j1o-q4',
+        membre: 'Commissaire',
+        question: 'Le complice est en fuite. Quelles investigations proposez-vous, dans quel ordre ?',
+        relances: [
+          'Le témoin n’a relevé qu’une partie de l’immatriculation : comment l’exploitez-vous ?',
+          'Quelles réquisitions envisagez-vous, et dans quel cadre ?',
+        ],
+        attendu: 'Propositions hiérarchisées : exploitation de la vidéosurveillance saisie, identification du véhicule partiellement relevé, diffusion du signalement, réquisitions utiles dans le cadre de la flagrance, audition des témoins, perquisition éventuelle dans les formes si les conditions sont réunies. Chaque acte est rattaché à son cadre et soumis aux instructions du magistrat.',
+      },
+      {
+        id: 'j1o-q5',
+        membre: 'Magistrat',
+        question: 'Que devient la victime, et que faites-vous des scellés ?',
+        relances: [
+          'L’ITT évolue à la hausse : qu’est-ce que cela change pour votre procédure ?',
+          'L’argent saisi peut-il être restitué dès maintenant ?',
+        ],
+        attendu: 'État de la victime rapporté (ITT initiale de 6 jours, plainte, droits notifiés), évolution médicale suivie et portée à la connaissance du magistrat, sans préjuger de son effet sur la qualification. Couteau et numéraire saisis et placés sous scellés numérotés ; aucune restitution sans décision du magistrat, exploitation technique en attente.',
+      },
+      {
+        id: 'j1o-q6',
+        membre: 'Commissaire',
+        question: 'À l’issue de la garde à vue, quelles suites proposez-vous au magistrat ?',
+        relances: [
+          'Et si les charges ne se confirment pas ?',
+          'Comment terminez-vous votre appel ?',
+        ],
+        attendu: 'Suites proposées sans décider à la place du magistrat : présentation au parquet si les charges se confirment, à défaut décision du magistrat sur la remise en liberté et les poursuites. L’appel se termine par une demande d’instructions et la reformulation de celles reçues.',
+      },
+    ],
   },
 ];
+
+/** Les deux jeux complets, dans l'ordre de passage conseillé. */
+export const EXAMEN_BLANC_SUJETS: ExamenBlancSujet[] = [
+  ...EXAMEN_BLANC_JEU1_SUJETS,
+  ...EXAMEN_BLANC_JEU2_SUJETS,
+];
+
+export function getExamenBlancSujet(id: string): ExamenBlancSujet | undefined {
+  return EXAMEN_BLANC_SUJETS.find((s) => s.id === id);
+}
+
+/**
+ * DTO transmis au candidat Premium avant soumission : sujet, consignes et
+ * questions du jury avec leurs relances, mais ni grille, ni corrigé, ni
+ * auto-évaluation, ni attendus du jury. Ceux-ci ne sont livrés que par
+ * l'API Premium, après soumission de la copie.
+ */
+export function toPublicSujet(sujet: ExamenBlancSujet): ExamenBlancSujetPublic {
+  const { grille: _grille, corrige: _corrige, autoEvaluation: _autoEvaluation, jury, ...publicSujet } = sujet;
+  return {
+    ...publicSujet,
+    ...(jury
+      ? { juryQuestions: jury.map(({ attendu: _attendu, ...question }) => question) }
+      : {}),
+  };
+}
+
+export function toCorrection(sujet: ExamenBlancSujet): ExamenBlancCorrection {
+  return {
+    grille: sujet.grille,
+    corrige: sujet.corrige,
+    autoEvaluation: sujet.autoEvaluation,
+    juryAttendus: (sujet.jury ?? []).map((q) => ({ id: q.id, attendu: q.attendu })),
+  };
+}

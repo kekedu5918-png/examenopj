@@ -38,6 +38,13 @@ schemaMemo:
     - Repère: Sans défèrement → COPJ (art. 390-1)
     - Repère: Culpabilité reconnue → CRPC (art. 495-7)
     - Repère: Amende uniquement → ORDONNANCE PÉNALE (art. 495)
+essentiel:
+  etiquettes: ["Quoi", "Saisine", "Acteurs", "Comparution", "Piège"]
+  quoi: "8 modes de saisine portent l'affaire devant la juridiction de jugement, selon gravité, flagrance et état du dossier."
+  quand: "Alternatives aux poursuites et composition pénale en amont ; comparution immédiate, convocation, comparution sur reconnaissance préalable ensuite."
+  pouvoirs: "Le procureur ou la victime saisissent le tribunal ; l'officier délivre la convocation en justice sur instructions."
+  delai: "Comparution immédiate : délit flagrant puni d'au moins 6 mois, ou charges suffisantes et affaire en état d'être jugée."
+  piege: "Confondre alternatives de l'art. 41-1, qui n'éteignent pas l'action publique, et composition pénale validée, qui l'éteint."
 blocs:
   definition: >-
     Les modes de saisine sont les actes juridiques par lesquels le Procureur de la République ou la
@@ -66,7 +73,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 31](/fondamentaux/juridictions-jugement-tableau-p31.jpg)
 
 # Renvoi, jugement, juridictions répressives
 
@@ -85,3 +91,21 @@ Procédure alternative aux poursuites pour certains délits et contraventions de
 Mode Article Usage / Condition Citation directe 389 CPP Par le PR ou la victime — plainte avec citation Convocation en justice (COPJ) 390-1 CPP Notifiée par OPJ/APJ/AE. Voie très courante en TTR Convocation par PV 394 CPP Après défèrement. Délai 10 jours à 6 mois Comparution immédiate 395 CPP Délit flagrant ≥ 6 mois OU charges suffisantes ≥ 2 ans. Jugement le jour même ou 3e jour Comparution à délai différé 397-1-1 CPP Délai max 2 mois, si pas en état d'être jugé CRPC (plaider-coupable) 495-7 CPP Reconnaissance préalable de culpabilité. Homologation par président Ordonnance pénale 495 CPP Délits simples punis d'amende uniquement + peines mineures Réquisitoire introductif 80 CPP Saisine du JI pour instruction (obligatoire en matière criminelle)
 
 > ASTUCE JURY Pour l'oral, sache articuler les modes de saisine: une affaire en flagrance avec charges suffisantes et délit ≥ 6 mois → comparution immédiate si affaire en état. Sinon COPJ ou convocation par PV. Crime → réquisitoire introductif au JI (instruction obligatoire).
+
+## Rédiger en épreuve 2 — le mode de saisine se prépare dans le dossier
+
+**Articulation.** Le choix du procureur (alternatives, composition pénale, comparution immédiate, convocation, instruction) dépend de ce que votre dossier établit :
+
+1. **Faits et qualification** : éléments constitutifs constatés, circonstances aggravantes, peine encourue.
+2. **Charges** : aveux, témoignages, constatations matérielles — ce qui rend l'affaire en état d'être jugée ou non.
+3. **Personne mise en cause** : antécédents, domicile, garanties de représentation, situation pendant l'enquête.
+4. **Victime** : préjudice chiffré, plainte, demande de réparation — condition des alternatives et de la composition pénale.
+5. **Transmission** : rapport de synthèse qui permet au parquet de choisir sans vous rappeler.
+
+**Mentions qui protègent l’acte.**
+
+- La reconnaissance des faits quand elle existe : elle conditionne la composition pénale et la comparution sur reconnaissance préalable de culpabilité, elle se consigne mot pour mot.
+- Les délais de garde à vue et de défèrement : la comparution immédiate se joue sur votre chronologie.
+- L'information de la victime sur les suites et ses droits, datée.
+
+**Piège de rédaction.** Un rapport de synthèse qui ne dit ni les charges ni les garanties de représentation : le parquet ne peut ni orienter ni motiver, et l'épreuve sanctionne le dossier inutilisable, pas seulement l'acte irrégulier.

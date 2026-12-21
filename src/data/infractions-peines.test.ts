@@ -8,20 +8,20 @@ import { normalizeForSearch } from '@/utils/search-normalize';
  * F01 à F07 (version 01/12/2025), sections IV et V de chaque chapitre.
  * Référence consultable, pas à apprendre par cœur.
  */
-describe('peines et circonstances aggravantes des 164 fiches', () => {
+describe('peines et circonstances aggravantes des 168 fiches', () => {
   const catalog = getInfractionsCatalog();
   const byFam = (f: string) => catalog.filter((i) => i.fascicule === f);
 
   it('chaque fiche a une entrée peines', () => {
-    expect(catalog).toHaveLength(164);
-    expect(catalog.filter((i) => i.peines)).toHaveLength(164);
+    expect(catalog).toHaveLength(168);
+    expect(catalog.filter((i) => i.peines)).toHaveLength(168);
   });
 
   it.each([
     ['F01', 69, 69, 53],
-    ['F02', 27, 27, 21],
-    ['F03', 12, 12, 4],
-    ['F04', 24, 20, 11],
+    ['F02', 28, 28, 22],
+    ['F03', 14, 14, 4],
+    ['F04', 25, 25, 12],
     ['F05', 9, 9, 8],
     ['F06', 20, 20, 12],
     ['F07', 3, 3, 3],
@@ -32,14 +32,11 @@ describe('peines et circonstances aggravantes des 164 fiches', () => {
     expect(rows.filter((i) => (i.peines?.aggravantes.length ?? 0) > 0)).toHaveLength(agg);
   });
 
-  it('les 4 fiches sans peine simple le disent en libellé candidat', () => {
+  it('toutes les fiches ont une peine simple renseignée (corrections du 2026-12-21)', () => {
+    // Les 4 dernières fiches F04 sans peine (432-15, 433-17 et les deux fiches
+    // trafic d'influence / corruption) ont été renseignées depuis les textes.
     const sans = catalog.filter((i) => !i.peines?.peineSimple);
-    expect(sans).toHaveLength(4);
-    for (const item of sans) {
-      expect(normalizeForSearch(item.peines?.source ?? '')).toContain(
-        'peine simple non renseignee dans le programme officiel',
-      );
-    }
+    expect(sans).toHaveLength(0);
   });
 
   it.each([

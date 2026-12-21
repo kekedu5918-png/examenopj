@@ -152,3 +152,17 @@ describe('Par cœur : file, segments, maîtrise', () => {
     expect(screen.getByText(/1 fiche à revoir maintenant/)).toBeTruthy();
   });
 });
+
+describe('Par cœur : mode focus (lot design C)', () => {
+  it('masque le chrome, barre sticky affichée, sortie restaure', async () => {
+    renderParCoeur();
+    await screen.findAllByTestId('mot-pour-mot-card');
+    fireEvent.click(screen.getByRole('button', { name: /Mode focus/ }));
+    expect(document.body.dataset.sessionFocus).toBe('1');
+    const bar = screen.getByTestId('par-coeur-focus-bar');
+    expect(bar.className).toContain('sticky');
+    fireEvent.click(within(bar).getByRole('button', { name: /Quitter le focus/ }));
+    expect(document.body.dataset.sessionFocus).toBeUndefined();
+    expect(screen.queryByTestId('par-coeur-focus-bar')).toBeNull();
+  });
+});

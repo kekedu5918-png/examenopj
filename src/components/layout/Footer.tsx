@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { getSiteLastUpdatedLabel } from '@/constants/site';
@@ -6,12 +9,118 @@ import { getSiteLastUpdatedLabel } from '@/constants/site';
 const colLink =
   'inline-flex min-h-10 items-center text-sm text-ij-text-muted transition-colors duration-150 hover:text-ij-text hover:translate-x-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
 
+const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: 'Apprendre',
+    links: [
+      { href: '/fondamentaux', label: 'Fondamentaux' },
+      { href: '/infractions', label: 'Infractions' },
+      { href: '/enquetes', label: 'Enquêtes' },
+      { href: '/epreuves', label: 'Épreuves' },
+    ],
+  },
+  {
+    title: "S'entraîner",
+    links: [
+      { href: '/entrainement/quiz', label: 'Quiz' },
+      { href: '/entrainement/flashcards', label: 'Flashcards' },
+      { href: '/entrainement/articulation', label: 'Articulation' },
+      { href: '/entrainement/redaction-pv', label: 'Rédaction PV' },
+      { href: '/entrainement', label: 'Hub entraînement' },
+    ],
+  },
+  {
+    title: 'Premium',
+    links: [
+      { href: '/pricing', label: 'Tarifs & abonnements' },
+      { href: '/inscription', label: 'Créer un compte' },
+      { href: '/login', label: 'Se connecter' },
+    ],
+  },
+  {
+    title: 'Informations',
+    links: [
+      { href: '/a-propos', label: 'À propos' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/mentions-legales', label: 'Mentions légales' },
+      { href: '/cgv', label: 'CGV' },
+    ],
+  },
+];
+
+const ESSENTIAL_LINKS = [
+  { href: '/pricing', label: 'Tarifs' },
+  { href: '/a-propos', label: 'À propos' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/mentions-legales', label: 'Mentions légales' },
+  { href: '/cgv', label: 'CGV' },
+];
+
 export function Footer() {
+  const pathname = usePathname();
+
+  // Accueil allégé (2026-12-20) : le footer complet faisait 1 205 px sur
+  // mobile, soit 1,4 écran à lui seul. Sur l'accueil, liens essentiels
+  // visibles et tous les autres repliés dans un <details> rendu côté
+  // serveur — aucun lien perdu pour les moteurs ni pour l'utilisateur.
+  if (pathname === '/') {
+    return (
+      <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface'>
+        <div className='relative mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-6'>
+          <div className='flex flex-wrap items-start justify-between gap-x-6 gap-y-3'>
+            <div>
+              <BrandWordmark href='/' size='footer' />
+              <p className='mt-1.5 max-w-xs text-sm leading-relaxed text-ij-text-muted'>
+                OPJ 2027 · indépendant, non affilié à l&apos;administration.
+              </p>
+            </div>
+            <nav aria-label='Liens essentiels' className='flex flex-wrap gap-x-4'>
+              {ESSENTIAL_LINKS.map((l) => (
+                <Link key={l.href} href={l.href} className={colLink}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <details className='group mt-2 border-t border-ij-border'>
+            <summary className='inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-ij-accent [&::-webkit-details-marker]:hidden'>
+              <span className='group-open:hidden'>Tous les liens du site</span>
+              <span className='hidden group-open:inline'>Replier les liens du site</span>
+              <span aria-hidden className='transition-transform group-open:rotate-180'>
+                ▾
+              </span>
+            </summary>
+            <div className='grid gap-6 pb-2 pt-2 sm:grid-cols-2 lg:grid-cols-4'>
+              {GROUPS.map((group) => (
+                <div key={group.title}>
+                  <p className='mb-2 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>{group.title}</p>
+                  <ul className='space-y-0.5'>
+                    {group.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className={colLink}>
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+          <div className='flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-ij-border pt-2.5'>
+            <p className='text-xs text-ij-text-muted' suppressHydrationWarning>
+              © {new Date().getFullYear()} ExamenOPJ.fr
+            </p>
+            <p className='text-xs text-ij-text-muted'>Dernière mise à jour : {getSiteLastUpdatedLabel()}</p>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface'>
-
       <div className='relative mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12'>
-        {/* Top section */}
         <div className='mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end'>
           <div>
             <div className='mb-3'>
@@ -23,91 +132,30 @@ export function Footer() {
               Site indépendant · Non affilié à l&apos;administration.
             </p>
           </div>
-
         </div>
 
-        {/* Links grid */}
         <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-4'>
-          <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Apprendre</p>
-            <ul className='space-y-0.5'>
-              {[
-                { href: '/fondamentaux', label: 'Fondamentaux' },
-                { href: '/infractions', label: 'Infractions' },
-                { href: '/enquetes', label: 'Enquêtes' },
-                { href: '/epreuves', label: 'Épreuves' },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={colLink}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>
-              S&apos;entraîner
-            </p>
-            <ul className='space-y-0.5'>
-              {[
-                { href: '/entrainement/quiz', label: 'Quiz' },
-                { href: '/entrainement/flashcards', label: 'Flashcards' },
-                { href: '/entrainement/articulation', label: 'Articulation' },
-                { href: '/entrainement/redaction-pv', label: 'Rédaction PV' },
-                { href: '/entrainement', label: 'Hub entraînement' },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={colLink}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Premium</p>
-            <ul className='space-y-0.5'>
-              {[
-                { href: '/pricing', label: 'Tarifs & abonnements' },
-                { href: '/inscription', label: "Créer un compte" },
-                { href: '/login', label: 'Se connecter' },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={colLink}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>Informations</p>
-            <ul className='space-y-0.5'>
-              {[
-                { href: '/a-propos', label: 'À propos' },
-                { href: '/contact', label: 'Contact' },
-                { href: '/mentions-legales', label: 'Mentions légales' },
-                { href: '/cgv', label: 'CGV' },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={colLink}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {GROUPS.map((group) => (
+            <div key={group.title}>
+              <p className='mb-4 text-xs font-bold uppercase tracking-[0.14em] text-ij-text'>{group.title}</p>
+              <ul className='space-y-0.5'>
+                {group.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={colLink}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Bottom bar */}
         <div className='mt-8 flex flex-col items-center justify-between gap-3 border-t border-ij-border pt-6 md:flex-row'>
           <p className='text-xs text-ij-text-muted' suppressHydrationWarning>
-            © {new Date().getFullYear()} ExamenOPJ.fr · Tous droits réservés
+            © {new Date().getFullYear()} ExamenOPJ.fr
           </p>
-          <p className='text-xs text-ij-text-muted'>
-            Dernière mise à jour : {getSiteLastUpdatedLabel()}
-          </p>
+          <p className='text-xs text-ij-text-muted'>Dernière mise à jour : {getSiteLastUpdatedLabel()}</p>
         </div>
       </div>
     </footer>

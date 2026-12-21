@@ -8,10 +8,13 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Flame,
   Home,
   Layers,
   Menu,
+  Route,
   Scale,
   Search,
   Target,
@@ -60,24 +63,44 @@ const sideInactive = 'text-ij-text-muted hover:bg-ij-surface-2 hover:text-ij-tex
 function SideNavLink({
   href,
   label,
+  shortLabel,
   icon,
   active,
+  expanded,
 }: {
   href: string;
   label: string;
+  /** Libellé court du rail 1024–1279px (icône + mot, jamais tronqué). */
+  shortLabel?: string;
   icon: ReactNode;
   active: boolean;
+  /** Rail déplié en surimpression (< 1280px) : libellés complets visibles. */
+  expanded: boolean;
 }) {
   return (
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={cn(sideLink, active ? sideActive : sideInactive, focusRing)}
+      aria-label={shortLabel && shortLabel !== label ? `${shortLabel} — ${label}` : label}
+      title={label}
+      className={cn(
+        sideLink,
+        expanded
+          ? 'justify-start'
+          : 'flex-col justify-center gap-1 px-1 py-2 text-center xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-left',
+        active ? sideActive : sideInactive,
+        focusRing,
+      )}
     >
       <span className='shrink-0 [&>svg]:size-[18px]' aria-hidden>
         {icon}
       </span>
-      {label}
+      <span className={expanded ? 'inline' : 'hidden xl:inline'}>{label}</span>
+      {!expanded ? (
+        <span aria-hidden className='whitespace-nowrap text-xs font-semibold leading-none xl:hidden'>
+          {shortLabel ?? label}
+        </span>
+      ) : null}
     </Link>
   );
 }
@@ -100,11 +123,14 @@ export function SiteHeaderClient({
   const pathname = usePathname();
   const reduceMotion = useReducedMotion() === true;
   const [mobileOpen, setMobileOpen] = useState(false);
+  /** Sidebar repliée en rail d'icônes entre 1024 et 1279px ; dépliée en surimpression. */
+  const [railOpen, setRailOpen] = useState(false);
   const quizStreak = initialStreak;
   const mobileMenuId = useId();
 
   useEffect(() => {
     setMobileOpen(false);
+    setRailOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -119,7 +145,7 @@ export function SiteHeaderClient({
   const examLabel =
     daysUntilExam === null ? null : daysUntilExam <= 0 ? 'Jour J' : `J-${daysUntilExam}`;
 
-  const pills = (
+  const pills = (avecExamen: boolean) => (
     <>
       {isLoggedIn ? (
         <Link
@@ -144,10 +170,47 @@ export function SiteHeaderClient({
           <span className='text-ij-text-muted'>XP</span>
         </span>
       ) : null}
-      {examLabel ? (
+      {avecExamen && examLabel ? (
         <span className='inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'>
           <strong className='font-bold tabular-nums text-ij-text'>{examLabel}</strong>
           <span className='text-ij-text-muted'>8 janvier 2027</span>
+        </span>
+      ) : null}
+    </>
+  );
+
+  // Pilules compactes de la barre mobile unique (lot B) : chiffres seuls,
+  // libellés complets conservés en aria-label et dans le tiroir.
+  const pillsCompact = (
+    <>
+      {isLoggedIn ? (
+        <Link
+          href='/dashboard/badges'
+          className={cn(
+            'inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-ij-border bg-ij-surface px-2.5 py-1 text-xs shadow-ij-soft',
+            focusRing,
+          )}
+          aria-label={`Série : ${quizStreak} jour${quizStreak > 1 ? 's' : ''} — un jour de repos ne la casse pas`}
+        >
+          <Flame className='size-3.5 text-ij-accent' aria-hidden />
+          <strong className='font-bold tabular-nums text-ij-text'>{quizStreak}</strong>
+        </Link>
+      ) : null}
+      {isLoggedIn && initialXp !== null ? (
+        <span
+          className='inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-ij-border bg-ij-surface px-2.5 py-1 text-xs shadow-ij-soft'
+          aria-label={`${initialXp.toLocaleString('fr-FR')} points d'expérience`}
+        >
+          <strong className='font-bold tabular-nums text-ij-text'>{initialXp.toLocaleString('fr-FR')}</strong>
+          <span className='text-ij-text-muted'>XP</span>
+        </span>
+      ) : null}
+      {examLabel ? (
+        <span
+          className='inline-flex min-h-11 shrink-0 items-center rounded-full border border-ij-border bg-ij-surface px-2.5 py-1 text-xs shadow-ij-soft'
+          aria-label={`Examen dans ${daysUntilExam} jours, le 8 janvier 2027`}
+        >
+          <strong className='font-bold tabular-nums text-ij-text'>{examLabel}</strong>
         </span>
       ) : null}
     </>
@@ -157,38 +220,35 @@ export function SiteHeaderClient({
     {
       href: homeHref,
       label: 'Accueil',
+      shortLabel: 'Accueil',
       icon: <Home aria-hidden />,
       active: pathname === '/' || pathname === homeHref,
     },
     {
       href: '/fondamentaux',
       label: 'Fondamentaux',
+      shortLabel: 'Fiches',
       icon: <BookOpen aria-hidden />,
       active: isActivePath(pathname, '/fondamentaux'),
     },
     {
+      href: '/infractions',
+      label: 'Infractions',
+      shortLabel: 'Infractions',
+      icon: <Layers aria-hidden />,
+      active: isActivePath(pathname, '/infractions'),
+    },
+    {
       href: '/entrainement/quiz',
       label: 'Quiz',
+      shortLabel: 'Quiz',
       icon: <Target aria-hidden />,
       active: isActivePath(pathname, '/entrainement/quiz') || isActivePath(pathname, '/quiz'),
     },
-    isLoggedIn
-      ? {
-          href: '/dashboard',
-          label: 'Bilan',
-          icon: <CheckCircle2 aria-hidden />,
-          active: isActivePath(pathname, '/dashboard'),
-        }
-      : {
-          href: '/pricing',
-          label: 'Tarifs',
-          icon: <Scale aria-hidden />,
-          active: isActivePath(pathname, '/pricing'),
-        },
   ];
-  // Page hors barre basse (infractions, enquêtes, épreuves, entraînement
-  // hors quiz, tarifs connecté…) : c'est « Menu » qui porte l'état actif,
-  // jamais un onglet voisin au hasard.
+  // Page hors barre basse (enquêtes, épreuves, entraînement hors quiz,
+  // bilan, tarifs, connexion…) : c'est « Menu » qui porte l'état actif,
+  // jamais un onglet voisin au hasard. Bilan/Tarifs vivent dans le menu.
   const mobileMenuActive = !mobileBarItems.some((item) => item.active);
 
   // contents : le wrapper ne doit pas borner la barre mobile sticky
@@ -200,141 +260,217 @@ export function SiteHeaderClient({
 
       {/* ——— Sidebar desktop ——— */}
       <aside
-        className='fixed inset-y-0 left-0 z-[60] hidden w-60 flex-col border-r border-ij-border bg-ij-surface lg:flex'
+        className={cn(
+          'fixed inset-y-0 left-0 z-[60] hidden flex-col border-r border-ij-border bg-ij-surface transition-[width] duration-200 motion-reduce:transition-none lg:flex',
+          railOpen ? 'w-60 shadow-ij-elevated' : 'w-20 xl:w-60',
+        )}
         aria-label='Navigation principale'
       >
-        <div className='px-6 pb-2 pt-7'>
-          <BrandWordmark href={homeHref} />
+        <div
+          className={cn(
+            'flex gap-2 pb-2 pt-5 xl:pt-7',
+            railOpen
+              ? 'items-start justify-between px-6'
+              : 'flex-col items-center px-2 xl:flex-row xl:items-start xl:justify-between xl:px-6',
+          )}
+        >
+          <div className={railOpen ? 'block' : 'hidden xl:block'}>
+            <BrandWordmark href={homeHref} />
+          </div>
+          <Link
+            href={homeHref}
+            aria-label='examenopj.fr — accueil'
+            title='examenopj.fr — accueil'
+            className={cn(
+              'inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-1 font-ij-serif text-lg font-bold leading-none tracking-tight text-ij-text',
+              railOpen ? 'hidden' : 'block xl:hidden',
+              focusRing,
+            )}
+          >
+            opj
+          </Link>
+          <button
+            type='button'
+            onClick={() => setRailOpen((o) => !o)}
+            aria-expanded={railOpen}
+            aria-label={railOpen ? 'Replier la navigation' : 'Déplier la navigation'}
+            title={railOpen ? 'Replier la navigation' : 'Déplier la navigation'}
+            className={cn(
+              'hidden h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text lg:flex xl:hidden',
+              focusRing,
+            )}
+          >
+            {railOpen ? (
+              <ChevronLeft className='size-5' aria-hidden />
+            ) : (
+              <ChevronRight className='size-5' aria-hidden />
+            )}
+          </button>
         </div>
-        <nav className='min-h-0 flex-1 overflow-y-auto px-4 py-5' aria-label='Menu'>
+        <nav className={cn('min-h-0 flex-1 overflow-y-auto py-4 xl:py-5', railOpen ? 'px-4' : 'px-2 xl:px-4')} aria-label='Menu'>
           <div className='space-y-1'>
-            <SideNavLink href={homeHref} label='Accueil' icon={<Home />} active={pathname === '/' || pathname === '/account'} />
-            <SideNavLink href='/fondamentaux' label='Fondamentaux' icon={<BookOpen />} active={isActivePath(pathname, '/fondamentaux')} />
-            <SideNavLink href='/infractions' label='Infractions' icon={<Layers />} active={isActivePath(pathname, '/infractions')} />
-            <SideNavLink href='/enquetes' label='Enquêtes' icon={<Search />} active={isActivePath(pathname, '/enquetes')} />
+            <SideNavLink href={homeHref} label='Accueil' icon={<Home />} active={pathname === '/' || pathname === '/account'} expanded={railOpen} />
+            <SideNavLink href='/fondamentaux' label='Fondamentaux' shortLabel='Fiches' icon={<BookOpen />} active={isActivePath(pathname, '/fondamentaux')} expanded={railOpen} />
+            <SideNavLink href='/infractions' label='Infractions' icon={<Layers />} active={isActivePath(pathname, '/infractions')} expanded={railOpen} />
+            <SideNavLink href='/enquetes' label='Enquêtes' icon={<Search />} active={isActivePath(pathname, '/enquetes')} expanded={railOpen} />
+            <SideNavLink href='/methodologie' label='Méthodologie' icon={<Route />} active={isActivePath(pathname, '/methodologie')} expanded={railOpen} />
           </div>
 
           <details className='group mt-2' open={isActivePath(pathname, '/epreuves')}>
-            <summary className={cn(sideLink, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', isActivePath(pathname, '/epreuves') ? sideActive : sideInactive, focusRing)}>
+            <summary
+              title='Épreuves'
+              onClick={() => {
+                if (!railOpen && window.innerWidth < 1280) setRailOpen(true);
+              }}
+              className={cn(sideLink, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', railOpen ? 'justify-start' : 'flex-col justify-center gap-1 px-1 py-2 text-center xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-left', isActivePath(pathname, '/epreuves') ? sideActive : sideInactive, focusRing)}
+            >
               <Scale className='size-[18px] shrink-0' aria-hidden />
-              Épreuves
-              <ChevronDown className='ml-auto size-4 transition-transform group-open:rotate-180' aria-hidden />
+              <span className={railOpen ? 'inline' : 'hidden xl:inline'}>Épreuves</span>
+              {!railOpen ? <span aria-hidden className='whitespace-nowrap text-xs font-semibold leading-none xl:hidden'>Épreuves</span> : null}
+              <ChevronDown className={cn('ml-auto size-4 transition-transform group-open:rotate-180', railOpen ? 'block' : 'hidden xl:block')} aria-hidden />
             </summary>
-            <div className='ml-9 space-y-0.5 py-1'>
-              {SITE_HEADER_EPREUVES_LINKS.map((item) => (
-                <Link key={item.href} href={item.href} className={cn('flex min-h-10 items-center rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
+            <div className={cn('ml-9 space-y-0.5 py-1', railOpen ? 'block' : 'hidden xl:block')}>
+              {SITE_HEADER_EPREUVES_LINKS.map((item) => {
+                const itemActive = pathname === item.href;
+                return (
+                <Link key={item.href} href={item.href} aria-current={itemActive ? 'page' : undefined} className={cn('flex min-h-11 items-center rounded-lg px-3 py-2 text-sm transition-colors hover:bg-ij-surface-2 hover:text-ij-text', itemActive ? 'bg-ij-accent-soft font-semibold text-ij-accent' : 'text-ij-text-muted', focusRing)}>
                   {item.label}
                 </Link>
-              ))}
+                );
+              })}
             </div>
           </details>
 
           <details className='group' open={isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz')}>
-            <summary className={cn(sideLink, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz') ? sideActive : sideInactive, focusRing)}>
+            <summary
+              title="S'entraîner"
+              onClick={() => {
+                if (!railOpen && window.innerWidth < 1280) setRailOpen(true);
+              }}
+              className={cn(sideLink, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', railOpen ? 'justify-start' : 'flex-col justify-center gap-1 px-1 py-2 text-center xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:text-left', isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz') ? sideActive : sideInactive, focusRing)}
+            >
               <Target className='size-[18px] shrink-0' aria-hidden />
-              S&apos;entraîner
-              <ChevronDown className='ml-auto size-4 transition-transform group-open:rotate-180' aria-hidden />
+              <span className={railOpen ? 'inline' : 'hidden xl:inline'}>S&apos;entraîner</span>
+              {!railOpen ? <span aria-hidden className='whitespace-nowrap text-xs font-semibold leading-none xl:hidden'>Entraîner</span> : null}
+              <ChevronDown className={cn('ml-auto size-4 transition-transform group-open:rotate-180', railOpen ? 'block' : 'hidden xl:block')} aria-hidden />
             </summary>
-            <div className='ml-9 space-y-0.5 py-1'>
-              {SITE_HEADER_ENTRAINER_LINKS.map((item) => (
-                <Link key={item.href} href={item.href} className={cn('flex min-h-10 items-center rounded-lg px-3 py-2 text-sm text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text', focusRing)}>
+            <div className={cn('ml-9 space-y-0.5 py-1', railOpen ? 'block' : 'hidden xl:block')}>
+              {SITE_HEADER_ENTRAINER_LINKS.map((item) => {
+                const itemActive = pathname === item.href;
+                return (
+                <Link key={item.href} href={item.href} aria-current={itemActive ? 'page' : undefined} className={cn('flex min-h-11 items-center rounded-lg px-3 py-2 text-sm transition-colors hover:bg-ij-surface-2 hover:text-ij-text', itemActive ? 'bg-ij-accent-soft font-semibold text-ij-accent' : 'text-ij-text-muted', focusRing)}>
                   {item.label}
                 </Link>
-              ))}
+                );
+              })}
             </div>
           </details>
 
           {isLoggedIn ? (
             <div className='mt-5 space-y-1 border-t border-ij-border pt-5'>
-              <SideNavLink href='/dashboard' label='Bilan' icon={<CheckCircle2 />} active={pathname === '/dashboard'} />
-              <SideNavLink href='/dashboard/parcours' label='Mon parcours' icon={<Zap />} active={isActivePath(pathname, '/dashboard/parcours')} />
-              <SideNavLink href='/dashboard/progression' label='Progression' icon={<Trophy />} active={isActivePath(pathname, '/dashboard/progression')} />
-              <SideNavLink href='/account' label='Compte' icon={<User />} active={isActivePath(pathname, '/account')} />
+              <SideNavLink href='/dashboard' label='Bilan' icon={<CheckCircle2 />} active={pathname === '/dashboard'} expanded={railOpen} />
+              <SideNavLink href='/dashboard/parcours' label='Mon parcours' shortLabel='Parcours' icon={<Zap />} active={isActivePath(pathname, '/dashboard/parcours')} expanded={railOpen} />
+              <SideNavLink href='/dashboard/progression' label='Progression' shortLabel='Progrès' icon={<Trophy />} active={isActivePath(pathname, '/dashboard/progression')} expanded={railOpen} />
+              <SideNavLink href='/account' label='Compte' icon={<User />} active={isActivePath(pathname, '/account')} expanded={railOpen} />
             </div>
           ) : null}
           <div className='mt-5 space-y-1 border-t border-ij-border pt-5'>
-            <SideNavLink href='/pricing' label='Tarifs' icon={<Scale />} active={isActivePath(pathname, '/pricing')} />
+            <SideNavLink href='/pricing' label='Tarifs' icon={<Scale />} active={isActivePath(pathname, '/pricing')} expanded={railOpen} />
           </div>
         </nav>
 
-        <div className='shrink-0 space-y-3 bg-ij-surface px-4 pb-6 pt-2'>
+        <div className={cn('shrink-0 space-y-3 bg-ij-surface pb-6 pt-2', railOpen ? 'px-4' : 'px-2 xl:px-4')}>
           {examLabel ? (
-            <div className='rounded-2xl border border-ij-accent/25 bg-ij-accent-soft px-4 py-3.5'>
+            <div className={cn('rounded-2xl border border-ij-accent/25 bg-ij-accent-soft px-4 py-3.5', railOpen ? 'block' : 'hidden xl:block')}>
               <p className='font-ij-serif text-2xl font-bold leading-none text-ij-accent'>{examLabel}</p>
               <p className='mt-1.5 text-[13px] leading-snug text-ij-text-muted'>
                 Écrits du 8 janvier 2027. Douze minutes par jour suffisent à avancer.
               </p>
             </div>
           ) : null}
-          {!isPremium ? (
+          {!isPremium && pathname !== '/pricing' ? (
             <Link
               href='/pricing'
-              className={cn('flex min-h-11 items-center justify-center rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}
+              title='Premium · 4,99 €/mois ou Pass annuel 30 € · 12 mois'
+              className={cn('flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ij-accent px-2 py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90 xl:px-4', focusRing)}
             >
-              Premium · 4,99 €/mois
+              <span className={cn('flex-col items-center gap-1', railOpen ? 'hidden' : 'flex xl:hidden')}>
+                <Zap className='size-4 shrink-0' aria-hidden />
+                <span aria-hidden className='whitespace-nowrap text-xs font-semibold leading-none'>Premium</span>
+              </span>
+              <span className={railOpen ? 'block' : 'hidden xl:block'}>
+                Premium · 4,99 €/mois
+                <span className='block text-xs font-medium text-white/85'>ou Pass annuel 30 € · 12 mois</span>
+              </span>
             </Link>
           ) : null}
           {isLoggedIn ? (
-            <div className='flex items-center justify-between px-1'>
+            <div className={cn('items-center px-1', railOpen ? 'flex' : 'hidden xl:flex')}>
               <span className='text-sm font-medium text-ij-text-muted'>{isPremium ? 'Premium actif' : 'Compte gratuit'}</span>
-              <AccountMenu signOut={signOut} />
             </div>
           ) : (
-            <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-sm'>
-              <Link href='/login' className={cn('inline-flex min-h-10 items-center rounded-md px-1 font-medium text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}>
-                Connexion
+            <>
+            {!railOpen ? (
+              <Link
+                href='/login'
+                aria-label='Connexion'
+                title='Connexion'
+                className={cn('flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-ij-text-muted transition-colors hover:bg-ij-surface-2 hover:text-ij-text xl:hidden', focusRing)}
+              >
+                <User className='size-[18px]' aria-hidden />
+                <span aria-hidden className='whitespace-nowrap text-xs font-semibold leading-none'>Connexion</span>
               </Link>
-              <Link href='/inscription' className={cn('inline-flex min-h-10 items-center rounded-md px-1 font-semibold text-ij-accent hover:underline hover:underline-offset-4', focusRing)}>
-                Commencer gratuitement
+            ) : null}
+            <div className={cn('items-center px-1 text-sm', railOpen ? 'flex' : 'hidden xl:flex')}>
+              <Link href='/login' className={cn('inline-flex min-h-11 items-center rounded-md px-1 font-medium text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}>
+                Déjà un compte ? Connexion
               </Link>
             </div>
+            </>
           )}
         </div>
       </aside>
 
       {/* ——— En-tête état desktop (série / XP / J-) ——— */}
-      <div className='fixed left-60 right-0 top-0 z-40 hidden h-14 items-center gap-2.5 bg-ij-bg/90 px-8 backdrop-blur lg:flex' role='group' aria-label='Votre état de préparation'>
-        {pills}
+      <header className='fixed left-20 right-0 top-0 z-40 hidden h-14 xl:left-60 items-center gap-2.5 bg-ij-bg/90 px-8 backdrop-blur lg:flex' aria-label='Votre état de préparation'>
+        {pills(false)}
         <div className='ml-auto'>
           {isLoggedIn ? (
             <AccountMenu signOut={signOut} />
-          ) : (
+          ) : pathname !== '/' ? (
             <Link href='/inscription' className={cn('inline-flex min-h-11 items-center rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}>
               Commencer gratuitement
             </Link>
-          )}
+          ) : null}
         </div>
-      </div>
+      </header>
 
-      {/* ——— Barre supérieure mobile ——— */}
+      {/* ——— Barre supérieure mobile : une seule ligne (lot B, ~60px) ——— */}
       <header className='sticky top-0 z-[60] border-b border-ij-border bg-ij-surface/95 backdrop-blur lg:hidden' aria-label='Navigation principale'>
-        <div className='flex items-center justify-between gap-3 px-4 pb-2 pt-3'>
-          <BrandWordmark href={homeHref} />
-          <div className='flex shrink-0 items-center gap-2'>
-            {!isPremium ? (
-              <Link href='/pricing' className={cn('inline-flex min-h-11 items-center rounded-full bg-ij-accent px-3.5 py-2 text-xs font-semibold text-white', focusRing)}>
-                Premium
-              </Link>
-            ) : null}
-            <button
-              type='button'
-              className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}
-              aria-expanded={mobileOpen}
-              aria-controls={mobileMenuId}
-              onClick={() => setMobileOpen(true)}
-              aria-label='Ouvrir le menu'
-            >
-              <Menu className='h-6 w-6' aria-hidden />
-            </button>
+        <div className='flex items-center gap-2 px-3 py-2'>
+          <BrandWordmark href={homeHref} compact className='shrink-0' />
+          <div
+            className='flex min-w-0 flex-1 items-center justify-end gap-1.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            role='group'
+            aria-label='Votre état de préparation'
+          >
+            {pillsCompact}
           </div>
-        </div>
-        <div className='flex gap-2 overflow-x-auto px-4 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' role='group' aria-label='Votre état de préparation'>
-          {pills}
-          {!isLoggedIn ? (
-            <Link href='/inscription' className={cn('inline-flex min-h-11 shrink-0 items-center rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm font-semibold text-ij-accent shadow-ij-soft', focusRing)}>
-              Essai 7 jours, sans carte
+          {!isPremium && pathname !== '/pricing' ? (
+            <Link href='/pricing' className={cn('inline-flex min-h-11 shrink-0 items-center rounded-full bg-ij-accent px-3 py-1.5 text-xs font-semibold text-white', focusRing)}>
+              Premium
             </Link>
           ) : null}
+          <button
+            type='button'
+            className={cn('inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}
+            aria-expanded={mobileOpen}
+            aria-controls={mobileMenuId}
+            onClick={() => setMobileOpen(true)}
+            aria-label='Ouvrir le menu'
+          >
+            <Menu className='h-6 w-6' aria-hidden />
+          </button>
         </div>
       </header>
 
@@ -350,14 +486,15 @@ export function SiteHeaderClient({
               key={item.label}
               href={item.href}
               aria-current={item.active ? 'page' : undefined}
+              aria-label={item.shortLabel !== item.label ? `${item.shortLabel} — ${item.label}` : item.label}
               className={cn(
-                'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-[10px] font-medium tracking-tight transition-colors [&>svg]:size-5',
+                'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-xs font-medium tracking-tight transition-colors [&>svg]:size-5',
                 item.active ? 'bg-ij-accent-soft font-semibold text-ij-accent' : 'text-ij-text-muted hover:text-ij-text',
                 focusRing,
               )}
             >
               {item.icon}
-              <span className='max-w-full truncate'>{item.label}</span>
+              <span aria-hidden className='whitespace-nowrap leading-none'>{item.shortLabel}</span>
             </Link>
           ))}
           <button
@@ -367,7 +504,7 @@ export function SiteHeaderClient({
             aria-controls={mobileMenuId}
             aria-label={mobileMenuActive ? 'Menu (page actuelle dans le menu)' : 'Menu'}
             className={cn(
-              'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-[10px] font-medium tracking-tight transition-colors [&>svg]:size-5',
+              'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-xs font-medium tracking-tight transition-colors [&>svg]:size-5',
               mobileMenuActive
                 ? 'bg-ij-accent-soft font-semibold text-ij-accent'
                 : 'text-ij-text-muted hover:text-ij-text',
@@ -417,6 +554,9 @@ export function SiteHeaderClient({
                 </button>
               </div>
               <nav className='flex-1 overflow-y-auto px-3 py-4' aria-label='Navigation mobile'>
+                <div className='flex flex-wrap gap-2 pb-4' role='group' aria-label='Votre état de préparation'>
+                  {pills(true)}
+                </div>
                 <form action='/recherche' method='get' role='search' className='pb-3'>
                   <label htmlFor='menu-mobile-recherche' className='sr-only'>
                     Rechercher une infraction ou une fiche fondamentaux
@@ -459,14 +599,14 @@ export function SiteHeaderClient({
                     {item.label}
                   </Link>
                 ))}
-                <MobileAccordion title='Épreuves'>
+                <MobileAccordion title='Épreuves' defaultOpen={isActivePath(pathname, '/epreuves')}>
                   {SITE_HEADER_EPREUVES_LINKS.map((item) => (
                     <Link key={item.href} href={item.href} className='flex min-h-11 items-center border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
                       {item.label}
                     </Link>
                   ))}
                 </MobileAccordion>
-                <MobileAccordion title="S'entraîner">
+                <MobileAccordion title="S'entraîner" defaultOpen={isActivePath(pathname, '/entrainement') || isActivePath(pathname, '/quiz')}>
                   {SITE_HEADER_ENTRAINER_LINKS.map((item) => (
                     <Link key={item.href} href={item.href} className='flex min-h-11 items-center border-b border-ij-border py-2.5 pl-2 text-sm text-ij-text transition-colors hover:bg-ij-surface-2' onClick={() => setMobileOpen(false)}>
                       {item.label}
@@ -479,7 +619,7 @@ export function SiteHeaderClient({
                   onClick={() => setMobileOpen(false)}
                 >
                   Tarifs
-                  <span className='text-xs font-medium text-ij-text-muted'>Essai 7 jours · 4,99 €/mois</span>
+                  <span className='text-xs font-medium text-ij-text-muted'>Essai 7 jours · 4,99 €/mois ou Pass 30 €</span>
                 </Link>
               </nav>
               <div className='border-t border-ij-border p-4'>
@@ -511,17 +651,19 @@ export function SiteHeaderClient({
 
 function MobileAccordion({
   title,
+  defaultOpen = false,
   children,
 }: {
   title: string;
+  defaultOpen?: boolean;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   return (
     <div className='border-b border-ij-border'>
       <button
         type='button'
-        className='flex w-full items-center justify-between py-3 text-left text-sm font-semibold text-ij-text transition-colors hover:text-ij-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+        className='flex min-h-11 w-full items-center justify-between py-3 text-left text-sm font-semibold text-ij-text transition-colors hover:text-ij-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
       >

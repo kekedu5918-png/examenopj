@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
+import { PeinesAggravantesList } from '@/components/infractions/PeinesAggravantesList';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
+import { PageSommaire } from '@/components/layout/PageSommaire';
 import { RecapBulletCell } from '@/components/recapitulatif/RecapBulletCell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -94,13 +96,15 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
   };
 
   return (
-    <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.infractions} pad='default'>
+    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.infractions} pad='tight'>
       <script
         type='application/ld+json'
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav className='mb-6 font-ij-sans text-sm text-[#5f5f64]'>
+      <div className='lg:grid lg:grid-cols-[minmax(0,42rem)_13rem] lg:justify-center lg:gap-8 xl:gap-10'>
+        <div className='min-w-0'>
+      <nav className='mb-3 font-ij-sans text-sm text-[#5f5f64]'>
         <Link href='/infractions' className='text-[#1b4d3e] hover:underline'>
           Infractions
         </Link>
@@ -116,11 +120,11 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         title={plainTitle}
         titleAs='h1'
         subtitle={`${item.groupTitle} — élément légal, matériel et moral de l'infraction.`}
-        className='mb-8'
+        className='mb-5 [&>span]:hidden [&>h1]:text-3xl sm:[&>h1]:text-4xl'
       />
 
       <GlassCard padding='p-6' className='space-y-6 text-sm text-[#5f5f64]'>
-        <section>
+        <section id='element-legal' className='scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément légal
           </h2>
@@ -128,7 +132,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
             <FlashcardRichText text={item.legal} inline />
           </div>
         </section>
-        <section>
+        <section id='element-materiel' className='scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément matériel
           </h2>
@@ -136,7 +140,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
             <RecapBulletCell text={item.materiel} />
           </div>
         </section>
-        <section>
+        <section id='element-moral' className='scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément moral
           </h2>
@@ -145,25 +149,18 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           </div>
         </section>
         {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
-          <section>
+          <section id='peines' className='scroll-mt-24'>
             <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
               Peines et circonstances aggravantes
             </h2>
             {item.peines.peineSimple ? (
-              <p className='mt-2 text-[#111113]'>
+              <p className='mt-2 break-words text-[#111113]'>
                 <span className='font-semibold'>Peine simple : </span>
                 {item.peines.peineSimple}
               </p>
             ) : null}
             {item.peines.aggravantes.length > 0 ? (
-              <ul className='mt-2 space-y-1.5'>
-                {item.peines.aggravantes.map((a, i) => (
-                  <li key={i} className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
-                    <span className='min-w-0'>{a.circonstance}</span>
-                    <span className='shrink-0 font-ij-mono text-xs font-semibold text-[#111113]'>{a.peine}</span>
-                  </li>
-                ))}
-              </ul>
+              <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
             ) : null}
           </section>
         ) : null}
@@ -177,6 +174,18 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           Ouvrir dans le référentiel interactif
         </Link>
       </p>
+        </div>
+        <PageSommaire
+          items={[
+            { id: 'element-legal', label: 'Élément légal' },
+            { id: 'element-materiel', label: 'Élément matériel' },
+            { id: 'element-moral', label: 'Élément moral' },
+            ...(item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0)
+              ? [{ id: 'peines', label: 'Peines et circonstances aggravantes' }]
+              : []),
+          ]}
+        />
+      </div>
     </InteriorPageShell>
   );
 }

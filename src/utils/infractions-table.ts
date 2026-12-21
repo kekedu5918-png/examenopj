@@ -1,6 +1,6 @@
 import { NATURE_BY_ARTICLE, NATURE_BY_ID, NATURE_MIXTE_IDS } from '@/data/infraction-nature';
 import { PRIORITE_ORDER, type PublicInfractionItem, type RecapPriorite } from '@/data/infractions-public';
-import { derivePeineFromLegal, stripMdBold } from '@/utils/infraction-display-derive';
+import { derivePeineFromLegal, PEINE_NON_RENSEIGNEE_LABEL, stripMdBold } from '@/utils/infraction-display-derive';
 
 export type InfractionNature = 'crime' | 'delit' | 'contravention' | 'a-verifier';
 export type InfractionSortKey = 'priorite' | 'classification' | 'nom' | 'article' | 'nature';
@@ -54,7 +54,7 @@ export function getInfractionNature(
     if (nature) return nature;
   }
   const peine = derivePeineFromLegal(item.legal);
-  if (peine.label === '—') return 'a-verifier';
+  if (peine.label === PEINE_NON_RENSEIGNEE_LABEL) return 'a-verifier';
   if (peine.tier === 'crime') return 'crime';
   if (peine.tier === 'contravention') return 'contravention';
   return 'delit';

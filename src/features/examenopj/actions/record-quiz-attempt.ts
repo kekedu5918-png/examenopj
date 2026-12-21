@@ -32,6 +32,23 @@ export async function recordQuizAttempt(input: RecordQuizAttemptInput): Promise<
     return { ok: true };
   }
 
+  // Activité réelle uniquement : une session terminée, réponses à
+  // l'appui, chiffres cohérents. Ouvrir/abandonner ne passe jamais ici ;
+  // un payload incohérent ne journalise rien (ni série, ni quête, ni XP).
+  const { score, total, percent } = input;
+  if (
+    !Number.isInteger(score) ||
+    !Number.isInteger(total) ||
+    total <= 0 ||
+    total > 100 ||
+    score < 0 ||
+    score > total ||
+    !Number.isFinite(percent) ||
+    Math.abs(percent - (score / total) * 100) > 1
+  ) {
+    return { ok: false };
+  }
+
   const dbMode = input.mode === 'module' ? 'fascicule' : input.mode;
 
   const row: QuizAttemptInsert = {

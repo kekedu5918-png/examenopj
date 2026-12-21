@@ -7,7 +7,7 @@ import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { useToast } from '@/components/ui/use-toast';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { publicThemes } from '@/data/themes-public';
+import { publicThemes, themeShortLabel } from '@/data/themes-public';
 import { mirrorServerQuota } from '@/features/access/daily-quota-client';
 import type { ContentAccessSnapshot } from '@/features/access/get-content-access';
 import {
@@ -28,6 +28,7 @@ import {
   recordQuizCompleted,
   recordThemePerfectScore,
 } from '@/lib/quiz-gamification';
+import { buildQuizReturn, type SessionReturnSummary } from '@/lib/session-return';
 
 import { QuizInterface, type QuizMcqSessionResult } from './quiz-interface';
 import { QuizInterfaceHardcore } from './quiz-interface-hardcore';
@@ -111,6 +112,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
   const [mistakeQueueCount, setMistakeQueueCount] = useState(0);
   const [deltaVsPrevious, setDeltaVsPrevious] = useState<number | null>(null);
   const [mistakesQueued, setMistakesQueued] = useState(0);
+  const [retour, setRetour] = useState<SessionReturnSummary | null>(null);
   useEffect(() => { if (phase === 'setup') setMistakeQueueCount(readMistakeQueue().length); }, [phase]);
 
   // État serveur du quota, relu à chaque retour à l'écran de lancement.
@@ -313,6 +315,19 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
     writeMistakeQueue([...queue, ...wrongIds]);
     setMistakesQueued(added.length);
     setMistakeQueueCount(readMistakeQueue().length);
+    // Bilan retour (lot A) : file d'erreurs réelle après écriture et
+    // résultats par thème de cette session, rien d'estimé.
+    setRetour(
+      buildQuizReturn({
+        correct,
+        total,
+        mistakeQueueCount: readMistakeQueue().length,
+        outcomes: sessionQuestions.map((q) => ({
+          themeLabel: themeShortLabel(q.theme),
+          ok: !wrongIds.includes(q.id),
+        })),
+      }),
+    );
     recordQuizBestPercent(key, pct);
     setLastQuizPersonalBest(isPB);
     setSessionResult(result);
@@ -452,6 +467,8 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
           mistakeTopics={sessionResult.mistakeTopics}
           deltaVsPrevious={deltaVsPrevious}
           mistakesQueued={mistakesQueued}
+          retour={retour ?? undefined}
+          reviewBlockedByQuota={quizRemainingToday === 0}
           onContinue={handleChangerMode}
           onReviewMistakes={() => {
             const ids = sessionResult.mistakeIds ?? [];

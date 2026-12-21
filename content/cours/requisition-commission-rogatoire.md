@@ -53,6 +53,13 @@ schemaMemo:
       Objet: Télécoms
       Cadre: Préliminaire
       Autorisation: JLD
+essentiel:
+  etiquettes: ["Quoi", "Autorisation", "Pouvoirs", "Délai", "Piège"]
+  quoi: "La réquisition demande un acte technique ou une remise ; la commission rogatoire délègue les actes du juge d'instruction."
+  quand: "Flagrance sans autorisation préalable, préliminaire avec autorisation du procureur ; télécoms sur ordonnance du juge des libertés."
+  pouvoirs: "Dans son périmètre, l'officier délégué a les pouvoirs du juge : perquisition, saisies, auditions, réquisitions."
+  delai: "La commission rogatoire fixe un délai d'exécution ; procès-verbaux et scellés transmis au juge à son issue."
+  piege: "Dépasser le périmètre autorisé ou déléguer à un agent seul expose l'acte à la nullité."
 blocs:
   definition: >-
     La réquisition est l'acte par lequel les enquêteurs sollicitent d'un organisme ou d'une personne
@@ -84,7 +91,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 23](/fondamentaux/controle-identite-tableau-p23.jpg)
 
 # Réquisition, commission rogatoire, actes d'enquête
 
@@ -99,3 +105,32 @@ plan:
 ## 9.2 Formalisme de la réquisition
 
 Chaque réquisition doit comporter: (1) l'identification du requérant (OPJ ou, sur autorisation, APJ/AE); (2) la base légale précise; (3) l'objet précis et délimité; (4) le cadre d'enquête (flagrance, préliminaire, CR); (5) la mention de l'autorisation préalable du PR ou JLD lorsque requise; (6) le délai de réponse le cas échéant.
+
+## 9.3 La commission rogatoire, délégation du juge d'instruction
+
+En information judiciaire, le juge d'instruction peut déléguer l'accomplissement d'actes d'instruction à un **OPJ** par commission rogatoire (art. 151 C.P.P.) :
+
+- **Périmètre** : les actes demandés sont énumérés ; l'OPJ ne peut ni interroger ni confronter le mis en examen, ni dépasser les actes délégués sans commission rogatoire complémentaire (art. 152 C.P.P.).
+- **Pouvoirs** : dans ce périmètre, l'OPJ dispose des pouvoirs du juge pour les actes délégués (perquisition, saisies, auditions de témoins, réquisitions).
+- **Délai et retour** : la commission rogatoire fixe un délai d'exécution ; les PV et scellés sont transmis au juge à son issue.
+- **Subdélégation** : impossible à un APJ seul ; seuls les OPJ du service désigné peuvent exécuter.
+
+> **À retenir.** Réquisition = je demande un acte technique dans mon enquête ; commission rogatoire = le juge me délègue ses actes dans son instruction.
+
+## Rédiger en épreuve 2 — une réquisition précise, une réponse tracée
+
+**Articulation.** Chaque demande technique laisse deux pièces :
+
+1. **La réquisition** : requérant et qualité, base légale exacte, cadre d'enquête, objet délimité, autorisation du procureur ou ordonnance du juge des libertés et de la détention quand elle est requise.
+2. **La transmission** : date, destinataire nommé, délai imparti.
+3. **La réponse** : PV de réception et d'exploitation des éléments remis, sans les recopier en bloc.
+4. **Le classement** : pièces jointes numérotées et renvoyées dans l'articulation.
+5. **En commission rogatoire** : même logique, mais le fondement est la délégation du juge d'instruction et le périmètre est celui des actes demandés.
+
+**Mentions qui protègent l’acte.**
+
+- Le périmètre exact : documents, période, identifiants — une réquisition de vidéoprotection ne demande que la remise des enregistrements.
+- L'autorisation préalable datée avant l'envoi en enquête préliminaire ; en flagrance, la mention du cadre suffit pour les réquisitions techniques.
+- Le serment de l'expert ou de la personne qualifiée requis, quand il est exigé.
+
+**Piège de rédaction.** Une réquisition « tous documents utiles » sans objet délimité : le dépassement du périmètre autorisé est une nullité textuelle, et c'est le texte de votre réquisition qui la caractérise.

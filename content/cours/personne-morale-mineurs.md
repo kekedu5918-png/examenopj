@@ -38,6 +38,13 @@ schemaMemo:
     - Repère: ↓
     - Repère: RESPONSABILITÉ PM ENGAGÉE
     - Repère: (Cumul possible avec PP auteur/complice)
+essentiel:
+  etiquettes: ["Quoi", "Conditions", "Cumul", "Mineurs", "Piège"]
+  quoi: "Responsabilité des personnes morales et régime des mineurs : 2 responsabilités spéciales aux conditions strictes."
+  quand: "Personne morale engagée si l'infraction est commise par un organe ou représentant, pour son compte ; État exclu."
+  pouvoirs: "Cumul avec les personnes physiques auteurs ou complices ; amende au quintuple de celle des personnes physiques."
+  delai: "Atteinte sexuelle sur mineur de 15 ans : 7 ans, 10 en forme aggravée, consentement indifférent."
+  piege: "Engager la personne morale pour un acte au seul profit personnel du dirigeant, hors compte de la personne morale."
 blocs:
   definition: >-
     La responsabilité pénale des personnes morales (art. 121-2 CP) est engagée lorsqu'une infraction
@@ -86,7 +93,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 43](/fondamentaux/complicite-concours-tableau-p43.jpg)
 
 # Personne morale, mineurs (général DPG)
 

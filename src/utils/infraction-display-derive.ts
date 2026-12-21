@@ -33,6 +33,8 @@ export function condenseMaterielKeys(materiel: string): string {
 const EURO_RE = /(\d[\d\s\u00a0]{0,12})\s*€/i;
 const YEAR_RE = /(\d{1,2})\s*ans/i;
 
+export const PEINE_NON_RENSEIGNEE_LABEL = 'Peine non renseignée';
+
 export function derivePeineFromLegal(legal: string): { label: string; tier: PeineTier } {
   const t = legal.toLowerCase();
   if (/contravention|classe\s*[1-5]\b/i.test(legal)) {
@@ -56,7 +58,7 @@ export function derivePeineFromLegal(legal: string): { label: string; tier: Pein
   if (/amende\s+de/i.test(t)) {
     return { label: 'Amende', tier: 'delit-le3' };
   }
-  return { label: '—', tier: 'delit-le3' };
+  return { label: PEINE_NON_RENSEIGNEE_LABEL, tier: 'delit-le3' };
 }
 
 export function moralKindLabel(k: MoralKind): string {

@@ -48,6 +48,84 @@ describe('assembleDailyHabit — mission, indice, série réels', () => {
     expect(habit.streak.status).toBe('done_today');
   });
 
+  it('P0-2 : ouvrir/abandonner (réservations quota:) ne valide ni série ni quête', () => {
+    const quotaRows = [
+      ...[1, 2, 3, 4, 5].map((i) => ({
+        kind: 'quiz_session',
+        paris_day: '2026-12-20',
+        source_ref: `quota:quiz:item-${i}`,
+        idempotency_key: `quota:quiz:2026-12-20:slot:${i}`,
+      })),
+      ...[1, 2, 3, 4, 5].map((i) => ({
+        kind: 'flashcard_review',
+        paris_day: '2026-12-20',
+        source_ref: `quota:flashcards:item-${i}`,
+        idempotency_key: `quota:flashcards:2026-12-20:slot:${i}`,
+      })),
+    ];
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        journal: quotaRows,
+        // Cartes dues réelles : la quête due_cards existerait si le quota
+        // flashcards n'était pas déjà réservé en entier.
+        flashcardReviews: [1, 2, 3].map((i) => ({
+          card_id: `fc-${i}`,
+          interval_days: 3,
+          next_review_at: '2026-12-19T08:00:00Z',
+          scope: null,
+          updated_at: '2026-12-18T09:00:00Z',
+        })),
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: { title: 'Garde à vue', href: '/dashboard/parcours' },
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    // Aucune activité réalisée : série à 0, semaine inactive, aucune
+    // quête validée, et pas de quête quiz/flashcards impossible
+    // (quota réservé épuisé) affichée bloquée.
+    expect(habit.streak.currentStreak).toBe(0);
+    expect(habit.streak.status).toBe('none');
+    expect(habit.activityWeek.every((d) => !d.active)).toBe(true);
+    expect(habit.mission.quests.every((q) => q.status === 'todo')).toBe(true);
+    expect(habit.mission.quests.some((q) => q.kind.startsWith('quiz'))).toBe(false);
+    expect(habit.mission.quests.some((q) => q.kind === 'due_cards')).toBe(false);
+    expect(habit.mission.quests).toHaveLength(3);
+  });
+
+  it('P0-2 : réservé partiel + réalisé — cible plafonnée au restant, progression réelle seule', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        reservedToday: { quizQuestions: 5, flashcards: 3 },
+        journal: [1, 2].map((i) => ({
+          kind: 'flashcard_review',
+          paris_day: '2026-12-20',
+          source_ref: `c${i}`,
+        })),
+        flashcardReviews: [1, 2, 3, 4, 5].map((i) => ({
+          card_id: `c${i}`,
+          interval_days: 3,
+          next_review_at: '2026-12-19T08:00:00Z',
+          scope: null,
+          updated_at: i <= 2 ? '2026-12-20T09:00:00Z' : '2026-12-18T09:00:00Z',
+        })),
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    const due = habit.mission.quests.find((q) => q.kind === 'due_cards');
+    // 3 réservées, 2 notées : capacité = 2 restantes + 2 réalisées = 4,
+    // progression = 2 (le réalisé), pas 3 (le réservé).
+    expect(due?.target).toBe(4);
+    expect(due?.progress).toBe(2);
+    expect(due?.status).toBe('todo');
+    expect(habit.streak.status).toBe('done_today');
+  });
+
   it('progression du jour réelle : quiz et cartes du jour valident leurs quêtes', () => {
     const habit = assembleDailyHabit({
       rows: {
@@ -157,8 +235,195 @@ describe('assembleDailyHabit — mission, indice, série réels', () => {
     expect(due?.detail).toContain('1 carte due');
     const anchored = habit.readiness.components.find((c) => c.key === 'anchoredCards');
     expect(anchored?.numerator).toBe(1);
-    expect(anchored?.denominator).toBe(418);
+    expect(anchored?.denominator).toBe(425);
     const definitions = habit.readiness.components.find((c) => c.key === 'definitions');
-    expect(definitions?.denominator).toBe(164);
+    expect(definitions?.denominator).toBe(168);
+  });
+
+  it('bloc demain : échéances réelles dédupliquées, Par cœur séparé, déjà-dues à part', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        flashcardReviews: [
+          // 2 flashcards dues demain (21 déc. Paris), dont une en double scope.
+          { card_id: 'fc-1', interval_days: 3, next_review_at: '2026-12-21T07:00:00Z', scope: 'all', updated_at: null },
+          { card_id: 'fc-1', interval_days: 3, next_review_at: '2026-12-21T09:00:00Z', scope: 'module', updated_at: null },
+          { card_id: 'fc-2', interval_days: 1, next_review_at: '2026-12-20T23:30:00Z', scope: null, updated_at: null },
+          // 1 flashcard déjà due hier, 1 dans 5 jours (hors bloc demain).
+          { card_id: 'fc-3', interval_days: 1, next_review_at: '2026-12-19T08:00:00Z', scope: null, updated_at: null },
+          { card_id: 'fc-4', interval_days: 5, next_review_at: '2026-12-25T08:00:00Z', scope: null, updated_at: null },
+          // Par cœur : 1 demain, 1 déjà due, jamais comptées en flashcards.
+          { card_id: 'par-coeur:vol', interval_days: 2, next_review_at: '2026-12-21T08:00:00Z', scope: 'par-coeur', updated_at: null },
+          { card_id: 'par-coeur:escroquerie', interval_days: 1, next_review_at: '2026-12-20T08:00:00Z', scope: 'par-coeur', updated_at: null },
+        ],
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    expect(habit.tomorrow.parisDay).toBe('2026-12-21');
+    expect(habit.tomorrow.flashcardsDueTomorrow).toBe(2);
+    expect(habit.tomorrow.flashcardsAlreadyDue).toBe(1);
+    expect(habit.tomorrow.parCoeurDueTomorrow).toBe(1);
+    expect(habit.tomorrow.parCoeurAlreadyDue).toBe(1);
+  });
+
+  it('point faible réel : record le plus bas et nombre de sessions du thème', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        quizAttempts: [
+          { fascicule_num: 11, percent: 40, total: 5, created_at: '2026-12-18T09:00:00Z' },
+          { fascicule_num: 11, percent: 55, total: 5, created_at: '2026-12-19T09:00:00Z' },
+          { fascicule_num: 2, percent: 90, total: 5, created_at: '2026-12-19T10:00:00Z' },
+          { fascicule_num: null, percent: 10, total: 5, created_at: '2026-12-19T11:00:00Z' },
+        ],
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    expect(habit.weakestTheme?.numero).toBe(11);
+    expect(habit.weakestTheme?.bestPercent).toBe(55);
+    expect(habit.weakestTheme?.attempts).toBe(2);
+    expect(habit.weakestTheme?.href).toBe('/entrainement/quiz?mode=module&f=11');
+  });
+
+  it('sans quiz par thème : aucun point faible inventé', () => {
+    const habit = assembleDailyHabit({
+      rows: emptyRows,
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    expect(habit.weakestTheme).toBeNull();
+    expect(habit.tomorrow.flashcardsDueTomorrow).toBe(0);
+    expect(habit.tomorrow.parCoeurDueTomorrow).toBe(0);
+  });
+
+  it('action unique : première quête non terminée de la mission', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        flashcardReviews: [
+          { card_id: 'fc-1', interval_days: 1, next_review_at: '2026-12-19T08:00:00Z', scope: null, updated_at: null },
+        ],
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: { title: 'Garde à vue', href: '/dashboard/parcours' },
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    const firstTodo = habit.mission.quests.find((q) => q.status === 'todo');
+    expect(habit.nextAction.kind).toBe('mission_quest');
+    expect(habit.nextAction.href).toBe(firstTodo?.href);
+    expect(habit.nextAction.label).toBe(firstTodo?.label);
+  });
+
+  it('mission complète : action unique = rendez-vous de demain, repos protégé', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        journal: [
+          { kind: 'quiz_session', paris_day: '2026-12-20', source_ref: 's1' },
+          ...[1, 2, 3, 4, 5].map((i) => ({
+            kind: 'flashcard_review',
+            paris_day: '2026-12-20',
+            source_ref: `c${i}`,
+          })),
+        ],
+        quizAttempts: [
+          { fascicule_num: 11, percent: 80, total: 5, created_at: '2026-12-20T09:00:00Z' },
+        ],
+        flashcardReviews: [
+          ...[1, 2, 3, 4, 5].map((i) => ({
+            card_id: `c${i}`,
+            interval_days: 3,
+            next_review_at: '2026-12-19T08:00:00Z',
+            scope: null,
+            updated_at: '2026-12-20T09:30:00Z',
+          })),
+          {
+            card_id: 'c-demain',
+            interval_days: 1,
+            next_review_at: '2026-12-21T08:00:00Z',
+            scope: null,
+            updated_at: '2026-12-20T09:30:00Z',
+          },
+        ],
+        mastery: [1, 2, 3].map((i) => ({
+          infraction_id: `def-${i}`,
+          mastered: true,
+          updated_at: '2026-12-20T09:45:00Z',
+        })),
+        lessonProgress: [],
+        xpTotal: 0,
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    expect(habit.mission.isComplete).toBe(true);
+    expect(habit.nextAction.kind).toBe('tomorrow');
+    expect(habit.nextAction.href).toBe('#dashboard-demain');
+    expect(habit.nextAction.detail).toContain('1 révision');
+    expect(habit.nextAction.detail).toContain('repos est protégé');
+  });
+
+  it('semaine d’activité : 7 jours Paris réels, aujourd’hui marqué', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        journal: [
+          { kind: 'quiz_session', paris_day: '2026-12-18', source_ref: 'a' },
+          { kind: 'quiz_session', paris_day: '2026-12-20', source_ref: 'b' },
+          { kind: 'quiz_session', paris_day: '2026-12-01', source_ref: 'hors-fenêtre' },
+        ],
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    expect(habit.activityWeek).toHaveLength(7);
+    expect(habit.activityWeek[0]?.parisDay).toBe('2026-12-14');
+    expect(habit.activityWeek.filter((d) => d.active).map((d) => d.parisDay)).toEqual([
+      '2026-12-18',
+      '2026-12-20',
+    ]);
+    expect(habit.activityWeek[6]?.isToday).toBe(true);
+  });
+});
+
+describe('assembleDailyHabit — dues Par cœur (lot 6)', () => {
+  it('les lignes par-coeur alimentent la quête définitions, jamais les flashcards dues', () => {
+    const habit = assembleDailyHabit({
+      rows: {
+        ...emptyRows,
+        flashcardReviews: [
+          {
+            card_id: 'par-coeur:vol',
+            interval_days: 6,
+            next_review_at: '2026-12-19T08:00:00Z',
+            scope: 'par-coeur',
+            updated_at: '2026-12-19T08:00:00Z',
+          },
+        ],
+      },
+      parisDay: '2026-12-20',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-20T10:00:00Z'),
+    });
+    expect(habit.mission.quests.some((q) => q.kind === 'due_cards')).toBe(false);
+    expect(habit.mission.quests.find((q) => q.kind === 'definitions')).toMatchObject({
+      label: 'Par cœur : définitions dues',
+      target: 1,
+    });
+    expect(habit.tomorrow.parCoeurAlreadyDue).toBe(1);
+    expect(habit.tomorrow.flashcardsAlreadyDue).toBe(0);
   });
 });

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronRight, Eye, EyeOff, List, RotateCcw, Shuffle } from 'lucide-react';
+import { Check, ChevronRight, Eye, EyeOff, List, Maximize2, Minimize2, RotateCcw, Shuffle } from 'lucide-react';
 
 import { PriorityDots } from '@/components/infractions/InfractionsTable';
 import {
@@ -17,12 +17,15 @@ import {
   parseParCoeurLocalPayload,
   seededRandom,
 } from '@/components/infractions/par-coeur-queue';
+import { SessionReturnPanel } from '@/components/session/SessionReturnPanel';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import type { PublicInfractionItem } from '@/data/infractions-public';
 import {
   recordParCoeurReviewAction,
   syncParCoeurScheduleAction,
 } from '@/features/infractions/actions/par-coeur-schedule-actions';
+import { useSessionFocus } from '@/hooks/use-session-focus';
+import { buildParCoeurReturn } from '@/lib/session-return';
 import { cn } from '@/utils/cn';
 import { stripMdBold } from '@/utils/infraction-display-derive';
 import { shortLegalRef } from '@/utils/infractions-table';
@@ -82,7 +85,7 @@ function SegmentList({
         return (
           <div key={i}>
             {heading ? (
-              <p className='mb-1.5 mt-3 text-[11px] font-black uppercase tracking-wider text-[#1b4d3e] first:mt-0'>
+              <p className='mb-1.5 mt-3 text-xs font-black uppercase tracking-wider text-[#1b4d3e] first:mt-0'>
                 {heading}
               </p>
             ) : null}
@@ -130,6 +133,15 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
   const [syncMode, setSyncMode] = useState<SyncMode>('pending');
   const [orderedIds, setOrderedIds] = useState<string[]>([]);
   const [syncTick, setSyncTick] = useState(0);
+  const [focus, setFocus] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  useSessionFocus(focus);
+
+  const toggleFocus = useCallback(() => {
+    setFocus((v) => !v);
+    // Le chrome disparaît : on ramène la file en haut de l'écran.
+    requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ block: 'start' }));
+  }, []);
 
   const scheduleRef = useRef<ParCoeurSchedule>({});
   const ownerRef = useRef<string | null>(null);
@@ -255,6 +267,29 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
     [applySchedule, autoTest, graded, hasMaitrise, maitriseReady, revealedCounts, toggleMaitrise],
   );
 
+  // Bilan retour (lot A) : la « session » Par cœur est le paquet visible.
+  // Il s'affiche quand toutes les fiches notables du paquet sont notées,
+  // avec les échéances réelles de la file (local + compte fusionnés).
+  const packRows = fullList ? visibleRows : visibleRows.slice((packCount - 1) * PACK);
+  const packGradeable = packRows.filter((r) => flatSegments(r).length > 0);
+  const packGraded = packGradeable.filter((r) => graded.has(r.id));
+  const packComplete =
+    scheduleReady && packGradeable.length > 0 && packGraded.length === packGradeable.length;
+  const retour = packComplete
+    ? buildParCoeurReturn({
+        knowInPack: packGraded.filter((r) => graded.get(r.id) === 'know').length,
+        gradedInPack: packGraded.length,
+        masteredTotal: masteredHere,
+        selectionTotal: rows.length,
+        scheduleNextReviewAts: rows.map((r) => schedule[r.id]?.nextReviewAt),
+        outcomes: packGraded.map((r) => ({
+          themeLabel: familyLabel(r),
+          ok: graded.get(r.id) === 'know',
+        })),
+      })
+    : null;
+  const hasNextPack = !fullList && visibleRows.length < orderedRows.length;
+
   const syncLabel =
     syncMode === 'account'
       ? 'File synchronisée avec votre compte.'
@@ -265,69 +300,117 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
           : 'Chargement de votre file…';
 
   return (
-    <section aria-label='Révision mot pour mot' data-testid='infractions-mot-pour-mot'>
-      <div className='mb-3 rounded-3xl border border-[#e6e6e1] bg-white p-4 shadow-ij-card'>
-        <h2 className='[font-family:Georgia,serif] text-lg font-black text-[#111113]'>Par cœur, mot pour mot</h2>
-        <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
-          Uniquement les formulations en gras des tableaux de synthèse : élément matériel et élément
-          moral, rien d’autre. {coverage.complete}/{coverage.total} fiches complètes
-          {coverage.partial > 0 ? `, ${coverage.partial} partielles signalées` : ''}.
-        </p>
-        <p className='mt-2 text-sm font-semibold tabular-nums text-[#111113]' aria-live='polite'>
-          {dueCount > 0
-            ? `${dueCount} fiche${dueCount > 1 ? 's' : ''} à revoir maintenant`
-            : 'Aucune fiche due maintenant'}
-          {' · '}
-          {freshCount} nouvelle{freshCount > 1 ? 's' : ''}
-          {' · '}
-          {masteredHere}/{rows.length} maîtrisées ici
-        </p>
-        <p className='mt-1 text-sm text-[#5f5f64]'>{syncLabel}</p>
-        <div className='mt-3 flex flex-wrap items-center gap-2'>
+    <section ref={sectionRef} aria-label='Révision mot pour mot' data-testid='infractions-mot-pour-mot' className='scroll-mt-2'>
+      {/* Barre de session compacte (lot A) : la première fiche doit être
+          visible sans scroll ; l'explication vit dans un details. */}
+      <div className='mb-3 rounded-2xl border border-[#e6e6e1] bg-white px-3.5 py-3 shadow-ij-card sm:px-4'>
+        <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
+          <h2 className='[font-family:Georgia,serif] text-lg font-black leading-tight text-[#111113]'>
+            Par cœur, mot pour mot
+          </h2>
+          <p className='text-sm font-semibold tabular-nums text-[#111113]' aria-live='polite'>
+            {dueCount > 0
+              ? `${dueCount} fiche${dueCount > 1 ? 's' : ''} à revoir maintenant`
+              : 'Aucune fiche due'}
+            {' · '}
+            {freshCount} nouvelle{freshCount > 1 ? 's' : ''}
+            {' · '}
+            {masteredHere}/{rows.length} maîtrisées
+            {' · '}
+            {fullList
+              ? `toutes · ${orderedRows.length}`
+              : `paquet ${Math.min(packCount, Math.max(1, Math.ceil(orderedRows.length / PACK)))}/${Math.max(1, Math.ceil(orderedRows.length / PACK))}`}
+          </p>
+        </div>
+        <div className='mt-2.5 grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2'>
           <button
             type='button'
             aria-pressed={!autoTest}
+            aria-label={autoTest ? 'Mode lecture (tout visible)' : 'Revenir à l’auto-test'}
             onClick={() => {
               setAutoTest((v) => !v);
               setRevealedCounts(new Map());
             }}
             className={cn(
-              'inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
+              'inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-1.5 py-2 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm',
               !autoTest
                 ? 'bg-[#1b4d3e] text-white'
                 : 'border border-[#1b4d3e]/40 bg-[#ffffff] text-[#111113]',
             )}
           >
             {autoTest ? <Eye className='h-4 w-4' aria-hidden /> : <EyeOff className='h-4 w-4' aria-hidden />}
-            {autoTest ? 'Mode lecture (tout visible)' : 'Revenir à l’auto-test'}
+            {autoTest ? 'Lecture' : 'Auto-test'}
           </button>
           <button
             type='button'
+            aria-label='Mélanger les nouvelles'
             onClick={() => setSeed(Math.floor(Math.random() * 2 ** 31))}
-            className='inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
           >
-            <Shuffle className='h-4 w-4' aria-hidden /> Mélanger les nouvelles
+            <Shuffle className='h-4 w-4' aria-hidden /> Mélanger
           </button>
           <button
             type='button'
             aria-pressed={fullList}
+            aria-label={fullList ? 'Revenir aux paquets' : 'Tout afficher'}
             onClick={() => setFullList((v) => !v)}
-            className='inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
           >
-            <List className='h-4 w-4' aria-hidden /> {fullList ? 'Revenir aux paquets' : 'Tout afficher'}
+            <List className='h-4 w-4' aria-hidden /> {fullList ? 'Paquets' : 'Tout'}
+          </button>
+          <button
+            type='button'
+            aria-pressed={focus}
+            aria-label={focus ? 'Quitter le focus' : 'Mode focus'}
+            onClick={toggleFocus}
+            className={cn(
+              'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:px-4',
+              focus
+                ? 'bg-[#1b4d3e] text-white'
+                : 'border border-[#e6e6e1] bg-[#ffffff] text-[#111113]',
+            )}
+          >
+            {focus ? <Minimize2 className='h-4 w-4' aria-hidden /> : <Maximize2 className='h-4 w-4' aria-hidden />}
+            {focus ? 'Quitter' : 'Focus'}
           </button>
         </div>
-        <p className='mt-2 text-sm text-[#5f5f64]'>
-          {autoTest
-            ? 'Récitez de tête, révélez segment par segment, puis notez-vous une fois tout révélé : la fiche revient à sa date de révision. Les dues passent d’abord, puis les nouvelles mélangées, incontournables et forte chance en premier.'
-            : 'Mode lecture : tout est visible, aucune notation ni maîtrise ne peut être validée ici. Revenez à l’auto-test pour vous noter.'}
-        </p>
-        <p className='mt-2 text-sm font-semibold tabular-nums text-[#5f5f64]'>
-          {fullList
-            ? `Toutes les fiches · ${orderedRows.length}`
-            : `Paquet ${Math.min(packCount, Math.max(1, Math.ceil(orderedRows.length / PACK)))}/${Math.max(1, Math.ceil(orderedRows.length / PACK))} · ${visibleRows.length}/${orderedRows.length} fiches`}
-        </p>
+        <details className='text-sm text-[#5f5f64]'>
+          <summary className='inline-flex min-h-11 cursor-pointer list-none items-center py-1 font-semibold text-[#1b4d3e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 [&::-webkit-details-marker]:hidden'>
+            Comment ça marche ?
+          </summary>
+          <div className='space-y-1.5 pb-1 leading-relaxed'>
+            <p>
+              Uniquement les formulations en gras des tableaux de synthèse : élément matériel et
+              élément moral, rien d’autre. {coverage.complete}/{coverage.total} fiches complètes
+              {coverage.partial > 0 ? `, ${coverage.partial} partielles signalées` : ''}.
+            </p>
+            <p>
+              {autoTest
+                ? 'Récitez de tête, révélez segment par segment, puis notez-vous une fois tout révélé : la fiche revient à sa date de révision. Les dues passent d’abord, puis les nouvelles mélangées, incontournables et forte chance en premier.'
+                : 'Mode lecture : tout est visible, aucune notation ni maîtrise ne peut être validée ici. Revenez à l’auto-test pour vous noter.'}
+            </p>
+            <p>{syncLabel}</p>
+          </div>
+        </details>
       </div>
+
+      {focus ? (
+        <div
+          data-testid='par-coeur-focus-bar'
+          className='sticky top-2 z-30 mb-3 flex min-h-11 flex-nowrap items-center gap-x-3 rounded-2xl border border-[#e6e6e1] bg-white/95 px-4 py-2 shadow-ij-card backdrop-blur'
+        >
+          <span className='min-w-0 truncate text-sm font-bold tabular-nums text-[#111113]'>
+            Par cœur · {visibleRows.length}/{orderedRows.length} · {masteredHere} maîtrisées
+          </span>
+          <button
+            type='button'
+            onClick={toggleFocus}
+            className='ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#e6e6e1] px-3 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          >
+            <Minimize2 className='h-4 w-4' aria-hidden /> Quitter le focus
+          </button>
+        </div>
+      ) : null}
 
       {!scheduleReady ? (
         <p className='rounded-3xl border border-[#e6e6e1] bg-white p-4 text-sm font-semibold text-[#5f5f64]'>
@@ -376,12 +459,12 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                       <span className='font-ij-mono text-xs font-bold text-[#1b4d3e]'>
                         {shortLegalRef(item.legal)}
                       </span>
-                      <span className='text-[11px] font-semibold uppercase tracking-wide text-[#6b6b70]'>
+                      <span className='text-xs font-semibold uppercase tracking-wide text-[#6b6b70]'>
                         {familyLabel(item)}
                       </span>
                       <span
                         className={cn(
-                          'rounded-full px-2 py-0.5 text-[11px] font-bold',
+                          'rounded-full px-2 py-0.5 text-xs font-bold',
                           entry && new Date(entry.nextReviewAt).getTime() <= now.getTime()
                             ? 'bg-[#c0392b]/10 text-[#c0392b]'
                             : 'bg-[#f7f7f5] text-[#5f5f64]',
@@ -524,7 +607,25 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
           })}
         </div>
       )}
-      {scheduleReady && !fullList && visibleRows.length < orderedRows.length ? (
+      {retour ? (
+        <SessionReturnPanel
+          summary={retour}
+          className='mt-4'
+          nextAction={
+            hasNextPack
+              ? {
+                  label: `Paquet suivant · ${Math.min(PACK, orderedRows.length - visibleRows.length)} fiches`,
+                  detail: 'Ou arrêtez là : les échéances de demain sont déjà programmées.',
+                  onClick: () => setPackCount((n) => n + 1),
+                }
+              : {
+                  label: 'Voir le tableau complet',
+                  detail: 'File terminée pour cette sélection. Demain, les dues repasseront devant.',
+                  href: '/infractions?vue=tableau',
+                }
+          }
+        />
+      ) : scheduleReady && !fullList && visibleRows.length < orderedRows.length ? (
         <button
           type='button'
           onClick={() => setPackCount((n) => n + 1)}

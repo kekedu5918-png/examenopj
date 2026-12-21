@@ -50,6 +50,13 @@ schemaMemo:
     - Infraction: Secret professionnel
       Art.: 226-13
       Peine: 1 an + 15 k€
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peines", "Secret", "Piège"]
+  quoi: "Atteintes à la vie privée et aux données : captation, images intimes, correspondances, secret professionnel."
+  quand: "Captation de paroles ou d'images en lieu privé, localisation sans consentement, diffusion sexuelle sans accord de la personne."
+  pouvoirs: "1 an et 45 000 € pour l'atteinte à l'intimité, 2 ans pour la diffusion d'images sexuelles, 5 ans pour les données."
+  delai: "Violation du secret professionnel : 1 an et 15 000 €, pour tout dépositaire d'un secret dans ses fonctions."
+  piege: "Exiger l'absence de consentement à la prise d'image : seule la diffusion sans accord constitue l'infraction."
 blocs:
   definition: >-
     Les atteintes à la vie privée (art. 226-1 CP) couvrent la captation de paroles/images dans un

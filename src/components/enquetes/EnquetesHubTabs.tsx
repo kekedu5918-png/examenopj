@@ -62,7 +62,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
       <div className='rounded-3xl border border-[#e6e6e1] bg-white p-6 md:p-8'>
         <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-[#1b4d3e]/90'>Ordre du parcours de formation</p>
         <p className='mx-auto mt-2 max-w-xl text-center text-sm text-[#111113]'>
-          En présentiel comme ici : enchaîner <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
+          Comme en formation : enchaîner <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
           <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charlie</strong> avant
           d’explorer le reste du catalogue.
         </p>

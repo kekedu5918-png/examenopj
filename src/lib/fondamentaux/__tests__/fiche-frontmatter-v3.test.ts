@@ -35,6 +35,13 @@ const validMinimal = {
       { lettre: 'R', mot: 'Récent', desc: 'Temps très voisin' },
     ],
   },
+  essentiel: {
+    quoi: "Cadre d'exception aux pouvoirs renforcés : infraction en cours, récente, clameur publique ou indices apparents (art. 53).",
+    quand: "Dès la constatation judiciaire, si l'infraction est punie d'emprisonnement ; contraventions exclues (art. 67).",
+    pouvoirs: "Perquisition sans assentiment, arrestation, interdiction de s'éloigner quatre heures, réquisitions urgentes, garde à vue.",
+    delai: "Huit jours sans discontinuer, plus huit par le procureur si peine d'au moins cinq ans et actes non différables.",
+    piege: "Qualifier sans remplir l'art. 53 expose les actes à la nullité : motiver cas et indices au procès-verbal.",
+  },
   blocs: {
     definition: 'Définition de la flagrance.',
     piege: 'Piège fréquent.',

@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BookOpen, CheckCircle2, Flame, RotateCcw, Target, TrendingDown, TrendingUp, Trophy, Zap } from 'lucide-react';
 
+import { SessionReturnPanel } from '@/components/session/SessionReturnPanel';
 import { Button } from '@/components/ui/button';
+import type { SessionReturnSummary } from '@/lib/session-return';
 import { cn } from '@/utils/cn';
 
 export interface SessionCompleteProps {
@@ -18,6 +20,10 @@ export interface SessionCompleteProps {
   /** Delta réel en points vs session précédente du même mode (null si aucune). */
   deltaVsPrevious?: number | null;
   mistakesQueued?: number;
+  /** Bilan retour (lot A) : sécurisé, demain, point faible, progression. */
+  retour?: SessionReturnSummary;
+  /** Quota gratuit du jour épuisé : relancer les erreurs ne servirait rien. */
+  reviewBlockedByQuota?: boolean;
   onContinue: () => void;
   onReviewMistakes: () => void;
 }
@@ -32,7 +38,7 @@ function mentionForScore(score: number): { text: string; Icon: typeof Trophy; cl
 export function SessionComplete({
   score, totalQuestions, correctAnswers, xpGained, streakAfter,
   isPersonalBest, mistakeTopics, deltaVsPrevious = null, mistakesQueued = 0,
-  onContinue, onReviewMistakes,
+  retour, reviewBlockedByQuota = false, onContinue, onReviewMistakes,
 }: SessionCompleteProps) {
   const reduceMotion = useReducedMotion();
   const [displayScore, setDisplayScore] = useState(0);
@@ -128,28 +134,51 @@ export function SessionComplete({
         </div>
       ) : null}
 
-      <section aria-label="Et demain" className="mt-8 w-full rounded-2xl border border-[#e6e6e1] bg-white px-5 py-4 text-left shadow-ij-card">
-        <h2 className="[font-family:Georgia,serif] text-lg font-bold text-[#111113]">Et demain</h2>
-        <p className="mt-1 text-sm leading-relaxed text-[#5f5f64]">
-          {mistakesQueued > 0
-            ? `${mistakesQueued} question${mistakesQueued > 1 ? 's' : ''} de cette session ${mistakesQueued > 1 ? 'sont' : 'est'} en file d’erreurs : reprenez-${mistakesQueued > 1 ? 'les' : 'la'} demain, à froid, avant toute nouvelle session.`
-            : hasMistakes
-              ? 'Vos erreurs de cette session sont en file : reprenez-les demain, à froid, avant toute nouvelle session.'
-              : 'Aucune erreur en file après cette session. Demain, une session courte sur un autre thème suffira à entretenir.'}
-        </p>
-        <p className="mt-2 text-xs text-[#6b6b70]">Points de session : ils comptent pour cette session uniquement et ne se cumulent pas.</p>
-      </section>
+      {retour ? (
+        <SessionReturnPanel
+          summary={retour}
+          className="mt-8"
+          nextAction={
+            hasMistakes && reviewBlockedByQuota
+              ? {
+                  label: 'Reprendre la file d’erreurs demain',
+                  detail: 'Quota gratuit du jour atteint : vos erreurs restent en file pour demain, à froid.',
+                  onClick: onContinue,
+                }
+              : hasMistakes
+                ? {
+                    label: 'Revoir mes erreurs maintenant',
+                    detail: 'Ou demain, à froid : elles restent en file, rien ne se perd.',
+                    onClick: onReviewMistakes,
+                  }
+              : {
+                  label: 'Choisir la prochaine session',
+                  detail: 'Points de session : ils comptent pour cette session uniquement et ne se cumulent pas.',
+                  onClick: onContinue,
+                }
+          }
+        />
+      ) : null}
 
-      <div className="mt-6 flex w-full flex-col gap-3">
-        {hasMistakes ? (
-          <Button type="button" className="min-h-[52px] w-full" onClick={onReviewMistakes}>
-            <RotateCcw className="mr-2 h-4 w-4" aria-hidden /> Revoir mes erreurs maintenant
+      {retour && hasMistakes && !reviewBlockedByQuota ? (
+        <div className="mt-4 flex w-full flex-col gap-3">
+          <Button type="button" variant="outline" className="min-h-[52px] w-full" onClick={onContinue}>
+            Continuer sans revoir les erreurs
           </Button>
-        ) : null}
-        <Button type="button" variant={hasMistakes ? 'outline' : 'default'} className="min-h-[52px] w-full" onClick={onContinue}>
-          Continuer
-        </Button>
-      </div>
+        </div>
+      ) : null}
+      {!retour ? (
+        <div className="mt-6 flex w-full flex-col gap-3">
+          {hasMistakes ? (
+            <Button type="button" className="min-h-[52px] w-full" onClick={onReviewMistakes}>
+              <RotateCcw className="mr-2 h-4 w-4" aria-hidden /> Revoir mes erreurs maintenant
+            </Button>
+          ) : null}
+          <Button type="button" variant={hasMistakes ? 'outline' : 'default'} className="min-h-[52px] w-full" onClick={onContinue}>
+            Continuer
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 }

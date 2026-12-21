@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 
+import { CorrigeAnnotePanel } from '@/components/atelier/CorrigeAnnotePanel';
 import { ModelePVOfficielLayout } from '@/components/modeles-pv/ModelePVOfficielLayout';
 import { PVMe1DocumentShell } from '@/components/pv/pv-me1-document-shell';
 import {
@@ -15,10 +16,10 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/components/ui/use-toast';
 import type { SujetRapportSynthese } from '@/data/sujets-rapport-synthese';
-import type { ModelePV } from '@/types/pv';
+import type { ModelePVServi } from '@/types/pv';
 
 /** Sujet servi par l'API Premium, pièces déjà converties en modèles côté serveur. */
-type SujetRapportAvecPieces = SujetRapportSynthese & { piecesModeles: ModelePV[] };
+type SujetRapportAvecPieces = SujetRapportSynthese & { piecesModeles: ModelePVServi[] };
 
 const colClass =
   'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-[#111113] placeholder:text-[#6b6b70] focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
@@ -171,13 +172,23 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
           contexte: `${sujet.titre}\n\n${sujet.contexte}\n\nStructure attendue :\n${sujet.structureAttendue.join('\n')}`,
         }),
       });
-      const j = (await r.json()) as { correction?: string; error?: string };
+      const j = (await r.json()) as {
+        correction?: string;
+        error?: string;
+        usage?: { today: number; limit: number; remaining: number };
+      };
       if (!r.ok) {
         toast({ title: 'Correction impossible', description: j.error ?? 'Erreur serveur', variant: 'destructive' });
         return;
       }
       setCorrection(j.correction ?? '');
       setTab('correction');
+      if (j.usage) {
+        toast({
+          title: 'Correction générée',
+          description: `${j.usage.today}/${j.usage.limit} corrections aujourd'hui.`,
+        });
+      }
     } catch {
       toast({ title: 'Réseau', description: 'Réessayez plus tard.', variant: 'destructive' });
     } finally {
@@ -228,6 +239,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
             ))}
           </ol>
         </div>
+        {sujet.corrigeAnnote ? <CorrigeAnnotePanel corrige={sujet.corrigeAnnote} /> : null}
       </aside>
 
       <div className='min-w-0'>

@@ -92,7 +92,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
       <PasswordField
         autoComplete='new-password'
         minLength={6}
-        hint='6 caractères minimum. Vos 7 jours d’accès complet démarrent à la création du compte.'
+        hint='6 caractères minimum. Vos 7 jours d’accès complet démarrent à la confirmation de votre compte, pas avant.'
         disabled={pending}
       />
       <Button
@@ -106,6 +106,11 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
             ? `Créer mon compte et continuer — ${OFFERS[offer].name} ${OFFERS[offer].priceLabel}`
             : 'Créer mon compte gratuitement'}
       </Button>
+      <p className='text-sm leading-relaxed text-[#5f5f64]'>
+        Après l’envoi, vous recevrez un e-mail de confirmation : cliquez sur son lien pour
+        activer votre compte. Vos 7 jours d’accès complet démarrent à cette confirmation,
+        pas à l’envoi du formulaire.
+      </p>
     </form>
   );
 }

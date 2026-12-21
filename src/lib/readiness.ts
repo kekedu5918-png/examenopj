@@ -4,8 +4,8 @@
  * Formule (poids fixes, affichables tels quels dans l'UI) :
  *   0,40 × quiz par thème   (moyenne, sur les 15 thèmes, du meilleur score
  *                            par thème ; thème jamais tenté = 0)
- * + 0,25 × cartes ancrées   (cartes SM-2 avec intervalle ≥ 6 jours / 418)
- * + 0,20 × définitions      (définitions maîtrisées / 164)
+ * + 0,25 × cartes ancrées   (cartes SM-2 avec intervalle ≥ 6 jours / 425)
+ * + 0,20 × définitions      (définitions maîtrisées / 168)
  * + 0,15 × parcours         (leçons validées à ≥ 80 % / 35)
  *
  * Tant que l'historique est trop mince (< 3 sessions de quiz ou < 20 cartes
@@ -23,9 +23,9 @@ export const READINESS_TOTALS = {
   /** Thèmes/fascicules (`src/data/fascicules-list.ts`). */
   themes: 15,
   /** Cartes du deck (`src/data/flashcards-data.ts`, ids uniques). */
-  flashcards: 418,
+  flashcards: 425,
   /** Fiches infractions (`user_infraction_mastery`). */
-  definitions: 164,
+  definitions: 168,
   /** Leçons du parcours (`learning_path.lessons`, 7 modules × 5). */
   lessons: 35,
 } as const;

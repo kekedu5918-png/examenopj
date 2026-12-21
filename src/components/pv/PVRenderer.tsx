@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { modelePVToPlainText } from '@/lib/modele-pv-plaintext';
-import type { ModelePV, PVBloc } from '@/types/pv';
+import type { ModelePVServi, PVBloc } from '@/types/pv';
 import { cn } from '@/utils/cn';
 
 type Theme = 'light' | 'dark';
@@ -76,7 +76,7 @@ function renderCorpsBloc(b: PVBloc, i: number, theme: Theme): ReactNode {
 }
 
 type Props = {
-  modele: ModelePV;
+  modele: ModelePVServi;
   variant?: 'page' | 'embed';
   /** Si false (ex. aperçu Premium verrouillé), masque la barre d’actions fixe. */
   canCopyFull?: boolean;

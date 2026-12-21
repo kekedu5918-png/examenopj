@@ -1,3 +1,4 @@
+import { CopiesAnnoteesSection } from '@/components/epreuves/CopiesAnnoteesSection';
 import { Epreuve3Header } from '@/components/epreuves/epreuve-3/epreuve-3-header';
 import { Epreuve3Sections } from '@/components/epreuves/epreuve-3/epreuve-3-sections';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
@@ -13,6 +14,7 @@ export function Epreuve3Layout({ wrapWithShell = true }: Epreuve3LayoutProps) {
     <>
       <Epreuve3Header />
       <Epreuve3Sections />
+      <CopiesAnnoteesSection epreuve='epreuve-3' />
     </>
   );
 

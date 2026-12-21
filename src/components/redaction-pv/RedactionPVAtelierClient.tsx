@@ -3,15 +3,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, HelpCircle, ListOrdered, Maximize2, Minimize2 } from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, HelpCircle, ListOrdered, Maximize2, Minimize2, PanelRightClose, PanelRightOpen } from 'lucide-react';
 
+import { CorrigeAnnotePanel } from '@/components/atelier/CorrigeAnnotePanel';
 import { ModelePVOfficielLayout } from '@/components/modeles-pv/ModelePVOfficielLayout';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useToast } from '@/components/ui/use-toast';
-import type { SujetRedactionPV } from '@/data/sujets-redaction-pv';
+import type { SujetRedactionPV, SujetRedactionPVServi } from '@/data/sujets-redaction-pv';
+import { useSessionFocus } from '@/hooks/use-session-focus';
 import { PV_CATEGORIE_META, PV_CATEGORIES_ORDER } from '@/lib/pv-categories';
-import type { ModelePV, PVCategorie } from '@/types/pv';
+import type { ModelePVServi, PVCategorie } from '@/types/pv';
 import { cn } from '@/utils/cn';
 
 type CorrectionPVResult = {
@@ -126,7 +128,7 @@ function StatutIcon({ statut }: { statut: CorrectionPVResult['elements'][0]['sta
 
 type Props = { initialSujetId?: string; initialModeleSlug?: string };
 
-type AtelierPVData = { sujets: SujetRedactionPV[]; modeles: ModelePV[] };
+type AtelierPVData = { sujets: SujetRedactionPVServi[]; modeles: ModelePVServi[] };
 
 /**
  * Sujets et modèles sont Premium : ils ne sont plus importés dans le bundle
@@ -248,11 +250,15 @@ function RedactionPVAtelierInner({
   const [history, setHistory] = useState<CorrectionPVHistoryEntry[]>([]);
   /** Modèle masqué à côté de la rédaction : le candidat démasque seulement si besoin. */
   const [modeleDemasque, setModeleDemasque] = useState(false);
+  /** Aide-mémoire repliée par défaut (lot B) : l'éditeur occupe toute la largeur. */
+  const [aideMemoireOpen, setAideMemoireOpen] = useState(false);
 
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const espaceEtendu = searchParams.get('espace') === '1';
+  // Focus rédaction : chrome du site (nav, cookies, pastille) masqué.
+  useSessionFocus(espaceEtendu);
   const [sujetsSheetOpen, setSujetsSheetOpen] = useState(false);
   const [aidePvOpen, setAidePvOpen] = useState(false);
   const [aidePvSlug, setAidePvSlug] = useState<string | null>(null);
@@ -299,6 +305,7 @@ function RedactionPVAtelierInner({
     setResult(null);
     setViewMode('edit');
     setModeleDemasque(false);
+    setAideMemoireOpen(false);
     setHydrated(true);
   }, [sujet.id]);
 
@@ -596,8 +603,8 @@ function RedactionPVAtelierInner({
         ) : null}
         <aside
           className={cn(
-            'space-y-4 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-4 lg:sticky lg:top-24 lg:self-start',
-            espaceEtendu && 'hidden',
+            'hidden space-y-4 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-4 lg:sticky lg:top-24 lg:block lg:self-start',
+            espaceEtendu && 'lg:hidden',
           )}
         >
           {renderSidebarBody()}
@@ -700,28 +707,33 @@ function RedactionPVAtelierInner({
           </div>
         </header>
 
-        <div
+        <details
+          open
           className={cn(
-            'rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4',
+            'group rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4',
             viewMode === 'result' && result && !loading ? 'hidden' : '',
           )}
         >
-          <p className='flex items-center gap-2 text-sm font-semibold text-[#111113]'>
+          <summary className='flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-[#111113] [&::-webkit-details-marker]:hidden'>
             Mise en situation
-          </p>
+            <ChevronDown className='ml-auto h-4 w-4 text-[#5f5f64] transition-transform group-open:rotate-180' aria-hidden />
+          </summary>
           <p className='mt-3 whitespace-pre-wrap text-sm leading-relaxed text-[#111113]'>{sujet.miseEnSituation}</p>
           {modeleRef ? (
             <Button type='button' variant='outline' size='sm' className='mt-4' onClick={() => setSheetOpen(true)}>
               Voir le modèle de référence
             </Button>
           ) : null}
-        </div>
+        </details>
+        {sujet.corrigeAnnote ? <CorrigeAnnotePanel corrige={sujet.corrigeAnnote} /> : null}
 
         {!loading && (viewMode === 'edit' || !result) ? (
           <div
             className={cn(
-              'grid gap-6',
-              modeleRef ? 'lg:grid-cols-[minmax(0,1fr)_minmax(260px,380px)]' : '',
+              'grid gap-4 lg:gap-6',
+              modeleRef && aideMemoireOpen
+                ? 'lg:grid-cols-[minmax(0,1fr)_minmax(260px,380px)]'
+                : '',
             )}
           >
             <div className='relative min-w-0'>
@@ -733,7 +745,7 @@ function RedactionPVAtelierInner({
                 placeholder={
                   'Rédigez votre procès-verbal ici...\nCommencez par la formule d\'ouverture officielle.'
                 }
-                className='box-border min-h-[600px] w-full resize-y rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 pb-10 text-sm leading-relaxed text-[#111113] placeholder:text-[#6b6b70] focus:border-[#1b4d3e]/50 focus:outline-none focus:ring-1 focus:ring-[#1b4d3e]/30'
+                className='box-border min-h-[52dvh] w-full resize-y rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 pb-10 text-base leading-relaxed sm:text-sm lg:min-h-[600px] text-[#111113] placeholder:text-[#6b6b70] focus:border-[#1b4d3e]/50 focus:outline-none focus:ring-1 focus:ring-[#1b4d3e]/30'
                 style={{
                   fontFamily: 'var(--font-jetbrains-mono), ui-monospace, monospace',
                 }}
@@ -743,7 +755,19 @@ function RedactionPVAtelierInner({
               </span>
             </div>
 
-            {modeleRef ? (
+            {modeleRef && !aideMemoireOpen ? (
+              <button
+                type='button'
+                onClick={() => setAideMemoireOpen(true)}
+                aria-expanded={false}
+                className='flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-[#c9c9c2] bg-[#ffffff] px-4 py-2.5 text-left text-sm font-semibold text-[#111113] transition hover:border-[#1b4d3e]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+              >
+                <PanelRightOpen className='h-4 w-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+                Aide-mémoire
+                <span className='font-normal text-[#5f5f64]'>modèle masqué, à ouvrir seulement si besoin</span>
+              </button>
+            ) : null}
+            {modeleRef && aideMemoireOpen ? (
               <aside className='flex min-w-0 flex-col gap-3 lg:sticky lg:top-24 lg:self-start'>
                 <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e6e6e1] bg-[#ffffff]/80 px-3 py-2'>
                   <div>
@@ -772,6 +796,17 @@ function RedactionPVAtelierInner({
                         Démasquer
                       </>
                     )}
+                  </Button>
+                  <Button
+                    type='button'
+                    variant='outline'
+                    size='sm'
+                    className='shrink-0 gap-1.5 border-[#e6e6e1]'
+                    aria-expanded={true}
+                    onClick={() => setAideMemoireOpen(false)}
+                  >
+                    <PanelRightClose className='h-3.5 w-3.5' aria-hidden />
+                    Replier
                   </Button>
                 </div>
 

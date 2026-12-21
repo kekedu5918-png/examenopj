@@ -248,18 +248,38 @@
   h2 {
     @apply font-ij-serif font-bold tracking-tight text-ij-text;
   }
+  /* Titres courts sans gras : pas de tracking-tight, il écrase les
+     espaces entre mots en Inter Tight gras ≤ 16 px (audit design). */
   h3 {
-    @apply font-ij-sans font-semibold tracking-tight text-ij-text;
+    @apply font-ij-sans font-semibold tracking-normal text-ij-text;
+    word-spacing: 0.04em;
   }
-  /* Structure H : sidebar desktop (15rem) + barre d'état, barre flottante mobile.
-     Le chrome est fixe (SiteHeaderClient) ; le corps réserve l'espace. */
-  @media (min-width: 1024px) {
+  /* Structure H : sidebar desktop + barre d'état, barre flottante mobile.
+     Le chrome est fixe (SiteHeaderClient) ; le corps réserve l'espace.
+     Lot B/A : sous 1280px la sidebar se replie en rail icônes + libellés courts (5rem),
+     dépliable en surimpression ; pleine largeur (15rem) à partir de 1280px. */
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    body { padding-left: 5rem; padding-top: 3.5rem; }
+  }
+  @media (min-width: 1280px) {
     body { padding-left: 15rem; padding-top: 3.5rem; }
   }
   @media (max-width: 1023.98px) {
     body { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+    /* Ancres et focus clavier : jamais sous l'en-tête sticky ni la nav basse. */
+    html { scroll-padding-top: 4.5rem; scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  }
+  @media (min-width: 1024px) {
+    html { scroll-padding-top: 4.5rem; }
   }
   body[data-session-focus='1'] { padding: 0 !important; }
+  /* Bandeau cookies visible : réserve sa hauteur pour ne recouvrir aucun texte. */
+  @media (max-width: 1023.98px) {
+    body[data-cookie-banner-open='1'] { padding-bottom: calc(10.75rem + env(safe-area-inset-bottom)); }
+  }
+  @media (min-width: 1024px) {
+    body[data-cookie-banner-open='1'] { padding-bottom: 5.5rem; }
+  }
 }
 
 @layer utilities {
@@ -287,8 +307,19 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .h-rise { animation: h-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  /* Panneau d'onglet fiche (lot B) : entrée 240 ms à la bascule,
+     transform/opacity uniquement, supprimée en reduced-motion. */
+  @keyframes fiche-panel-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fiche-panel-enter { animation: fiche-panel-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    .fiche-panel-enter { animation: none; }
+  }
   .h-eyebrow {
-    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
     text-transform: uppercase; color: rgb(var(--ij-accent));
   }
   .h-card {
@@ -352,7 +383,7 @@
     gap: 0.375rem;
     border-radius: 999px;
     padding: 0.125rem 0.625rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -397,6 +428,10 @@
 
 /* Impression sujet blanc / rapport : masquer chrome site */
 @media print {
+  /* Fiche fondamentaux : imprimer les trois panneaux, pas les bulles. */
+  [data-fiche-panel][hidden] { display: block !important; }
+  [data-testid='fiche-tabs'] { display: none !important; }
+
   @page {
     size: A4 portrait;
     margin: 14mm 14mm 16mm 14mm;
@@ -454,4 +489,68 @@
 /* Session focalisée (quiz/flashcards) : aucun chrome, question au premier écran. */
 body[data-session-focus='1'] [data-site-header],
 body[data-session-focus='1'] [data-site-footer],
-body[data-session-focus='1'] [data-floating-flashcards] { display: none !important; }
+body[data-session-focus='1'] [data-floating-flashcards],
+body[data-session-focus='1'] [data-cookie-banner] { display: none !important; }
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Planchers design C (2026-12-20) — finitions P2.
+ * Micro-texte : jamais sous 12 px, y compris les utilitaires arbitraires
+ * historiques text-[9px]…text-[11px] encore présents dans le code.
+ * Tactile : cibles d'au moins 44 px sur pointeur grossier (doigt) ;
+ * les liens en ligne dans un paragraphe de lecture sont exclus pour ne
+ * pas casser l'interlignage de la prose.
+ * Lecture : la prose de cours reste à 16 px / 1.75 (voir MarkdownArticle).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+[class*='text-[8px]'],
+[class*='text-[9px]'],
+[class*='text-[10px]'],
+[class*='text-[11px]'] {
+  font-size: 12px !important;
+}
+@media (pointer: coarse) {
+  button,
+  summary,
+  select,
+  textarea,
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+  [role='button'],
+  [role='tab'],
+  a[class*='inline-flex'],
+  a[class*='flex'],
+  a[class*='block'] {
+    min-height: 44px !important;
+  }
+  button,
+  [role='button'] {
+    min-width: 44px !important;
+  }
+}
+
+/*
+ * Comparatifs plein écran (pattern parfait, lot C) — entrée/sortie du
+ * panneau en 240 ms (fourchette 220–260 ms). Le bloc global
+ * prefers-reduced-motion en tête de fichier neutralise ces animations ;
+ * le composant supprime aussi le délai de fermeture dans ce cas.
+ */
+@keyframes comparatif-panel-entree {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes comparatif-panel-sortie {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(28px); }
+}
+@keyframes comparatif-scrim-entree {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes comparatif-scrim-sortie {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.comparatif-panel-entree { animation: comparatif-panel-entree 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+.comparatif-panel-sortie { animation: comparatif-panel-sortie 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.comparatif-scrim-entree { animation: comparatif-scrim-entree 240ms ease-out; }
+.comparatif-scrim-sortie { animation: comparatif-scrim-sortie 240ms ease-out forwards; }

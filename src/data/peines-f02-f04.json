@@ -38,7 +38,7 @@
         "peine": "7 ans d'emprisonnement et 100 000 € d'amende"
       },
       {
-        "circonstance": "Art. 311-5 al. 5 C.P. — deux des circonstances de l'art. 311-5 ou commis dans une des circonstances de l'art. 311-4 (tableau V)",
+        "circonstance": "Art. 311-5 al. 5 C.P. — deux des circonstances de l'art. 311-5 ou commis dans une des circonstances de l'art. 311-4",
         "peine": "10 ans d'emprisonnement et 150 000 € d'amende"
       },
       {
@@ -609,7 +609,7 @@
     "fascicule": "F02",
     "infraction": "Association de malfaiteurs en informatique",
     "legal": "Art. 323-4 C.P. — définit et réprime l'association de malfaiteurs en informatique",
-    "peineSimple": "peines prévues respectivement pour l'infraction elle-même ou pour l'infraction la plus sévèrement réprimée (art. 323-4 C.P.) : art. 323-1 al. 1, 3 ans d'emprisonnement et 100 000 € d'amende ; art. 323-2 al. 1 et 323-3 al. 1, 5 ans d'emprisonnement et 100 000 € d'amende (montant tel qu'imprimé au tableau V)",
+    "peineSimple": "peines prévues respectivement pour l'infraction elle-même ou pour l'infraction la plus sévèrement réprimée (art. 323-4 C.P.) : art. 323-1 al. 1, 3 ans d'emprisonnement et 100 000 € d'amende ; art. 323-2 al. 1 et 323-3 al. 1, 5 ans d'emprisonnement et 100 000 € d'amende",
     "aggravantes": [
       {
         "circonstance": "Art. 323-1 al. 2 C.P. — suppression ou modification de données contenues dans le système, ou altération du fonctionnement du système",
@@ -663,8 +663,8 @@
   {
     "fascicule": "F03",
     "infraction": "La conduite en état d’ivresse manifeste",
-    "legal": "Art. L. 234-1 / II et V du C.R.",
-    "peineSimple": "3 ans d'emprisonnement et 9 000 € d'amende (art. L. 234-1/II C.R.)",
+    "legal": "Art. L. 237-1 C.R.",
+    "peineSimple": "3 ans d'emprisonnement et 9 000 € d'amende (art. L. 237-1 C.R. ; ancien art. L. 234-1/II, abrogé au 20/08/2026)",
     "aggravantes": [],
     "tentative": false,
     "complicite": true,
@@ -710,7 +710,7 @@
       },
       {
         "circonstance": "Art. L. 233-1-1/I al. 2 C.R. — circonstances exposant directement les fonctionnaires ou agents chargés de constater les infractions (art. L. 233-1/I) à un risque de mort ou de blessures de nature à entraîner une mutilation ou une infirmité permanente",
-        "peine": "7 ans d'emprisonnement et 1 000 000 € d'amende (montant tel qu'imprimé au tableau V)"
+        "peine": "7 ans d'emprisonnement et 1 000 000 € d'amende"
       }
     ],
     "tentative": false,
@@ -892,35 +892,35 @@
   {
     "fascicule": "F04",
     "infraction": "Le trafic d’influence actif (corrupteur d’influence — particulier)",
-    "legal": "Art. 433-2 C.P.",
-    "peineSimple": null,
+    "legal": "Art. 433-1 C.P.",
+    "peineSimple": "10 ans d'emprisonnement et 1 000 000 € d'amende, montant pouvant être porté au double du produit tiré de l'infraction (art. 433-1 C.P.)",
     "aggravantes": [],
-    "tentative": null,
-    "complicite": null,
+    "tentative": false,
+    "complicite": true,
     "immunite": null,
-    "source": "Peine simple non renseignée dans le programme officiel"
+    "source": "Code pénal, art. 433-1 (Légifrance) — correction d'exactitude du 21/12/2026 : le comportement décrit (proposer à une personne publique pour qu'elle abuse de son influence) relève de l'art. 433-1 ; l'art. 433-2 vise le particulier qui sollicite ou agrée pour abuser de sa propre influence (5 ans / 500 000 €)"
   },
   {
     "fascicule": "F04",
     "infraction": "La prise illégale d’intérêts",
     "legal": "Art. 432-12 C.P. (prévoit et réprime)",
-    "peineSimple": null,
+    "peineSimple": "5 ans d'emprisonnement et 500 000 € d'amende, montant pouvant être porté au double du produit tiré de l'infraction (art. 432-12 C.P.)",
     "aggravantes": [],
-    "tentative": null,
-    "complicite": null,
+    "tentative": false,
+    "complicite": true,
     "immunite": null,
-    "source": "Peine simple non renseignée dans le programme officiel"
+    "source": "Code pénal, art. 432-12, dans sa rédaction issue de la loi n° 2025-1249 du 22/12/2025 (Légifrance) — correction d'exactitude du 21/12/2026"
   },
   {
     "fascicule": "F04",
     "infraction": "La soustraction et le détournement de biens publics",
     "legal": "Art. 432-15 C.P. (prévoit et réprime)",
-    "peineSimple": null,
+    "peineSimple": "10 ans d'emprisonnement et 1 000 000 € d'amende, montant pouvant être porté au double du produit tiré de l'infraction (art. 432-15 C.P.)",
     "aggravantes": [],
-    "tentative": null,
-    "complicite": null,
+    "tentative": true,
+    "complicite": true,
     "immunite": null,
-    "source": "Peine simple non renseignée dans le programme officiel"
+    "source": "Code pénal, art. 432-15 (Légifrance) — peine renseignée lors de la correction d'exactitude du 21/12/2026"
   },
   {
     "fascicule": "F04",
@@ -1020,12 +1020,12 @@
     "fascicule": "F04",
     "infraction": "L’usurpation de titres ou qualités (personne chargée de service public)",
     "legal": "Art. 433-17 C.P.",
-    "peineSimple": null,
+    "peineSimple": "1 an d'emprisonnement et 15 000 € d'amende (art. 433-17 C.P.)",
     "aggravantes": [],
-    "tentative": null,
-    "complicite": null,
+    "tentative": false,
+    "complicite": true,
     "immunite": null,
-    "source": "Peine simple non renseignée dans le programme officiel"
+    "source": "Code pénal, art. 433-17 (Légifrance, vérifié le 21/12/2026) — peine renseignée lors de la correction d'exactitude"
   },
   {
     "fascicule": "F04",
@@ -1122,15 +1122,15 @@
     "aggravantes": [
       {
         "circonstance": "Art. 441-5 1° C.P. — infraction commise par une personne dépositaire de l'autorité publique ou chargée d'une mission de service public agissant dans l'exercice de ses fonctions",
-        "peine": "7 ans de réclusion (terme tel qu'imprimé au tableau V, qualification délit) et 100 000 € d'amende"
+        "peine": "7 ans de réclusion et 100 000 € d'amende"
       },
       {
         "circonstance": "Art. 441-5 2° C.P. — infraction commise de manière habituelle",
-        "peine": "7 ans de réclusion (terme tel qu'imprimé au tableau V, qualification délit) et 100 000 € d'amende"
+        "peine": "7 ans de réclusion et 100 000 € d'amende"
       },
       {
         "circonstance": "Art. 441-5 3° C.P. — infraction commise dans le dessein de faciliter la commission d'un crime ou de procurer l'impunité à son auteur",
-        "peine": "7 ans de réclusion (terme tel qu'imprimé au tableau V, qualification délit) et 100 000 € d'amende"
+        "peine": "7 ans de réclusion et 100 000 € d'amende"
       }
     ],
     "tentative": true,
@@ -1175,5 +1175,91 @@
     "complicite": true,
     "immunite": null,
     "source": "Programme officiel — nation, état, paix publique, chapitre « La participation à une association de malfaiteurs », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; les trois peines du tableau de répression relèvent de la qualification simple"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le refus de se soumettre aux vérifications de l’imprégnation alcoolique",
+    "legal": "Art. L. 234-8 C.R.",
+    "peineSimple": "3 ans d’emprisonnement et 9 000 € d’amende (délit) ; réduction de moitié du nombre maximal de points du permis de conduire",
+    "aggravantes": [],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "Programme officiel — circulation routière, chapitre « La conduite sous l’empire d’un état alcoolique » (refus des vérifications, art. L. 234-8 C.R.) et chapitre « Le refus de se soumettre aux vérifications » (infraction autonome), version 01/12/2025 ; quantum à jour du texte en vigueur au 20/08/2026, le programme ne donnant pas la peine de ce refus"
+  },
+  {
+    "fascicule": "F03",
+    "infraction": "Le refus de se soumettre aux vérifications de l’usage de stupéfiants",
+    "legal": "Art. L. 235-3 C.R.",
+    "peineSimple": "3 ans d’emprisonnement et 9 000 € d’amende (délit) ; réduction de moitié du nombre maximal de points du permis de conduire",
+    "aggravantes": [],
+    "tentative": null,
+    "complicite": null,
+    "immunite": null,
+    "source": "Programme officiel — circulation routière, chapitre « La conduite après usage de substances ou plantes classées comme stupéfiants » (refus des vérifications, art. L. 235-3 C.R.) et chapitre « Le refus de se soumettre aux vérifications » (infraction autonome), version 01/12/2025 ; quantum à jour du texte en vigueur au 20/08/2026, le programme ne donnant pas la peine de ce refus"
+  },
+  {
+    "fascicule": "F02",
+    "infraction": "Le blanchiment",
+    "legal": "Art. 324-1 C.P. ; Art. 324-2 C.P. (aggravé)",
+    "peineSimple": "5 ans d’emprisonnement et 375 000 € d’amende (délit) ; l’amende peut être élevée jusqu’à la moitié de la valeur des biens ou des fonds sur lesquels ont porté les opérations de blanchiment (art. 324-3 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Blanchiment commis de façon habituelle ou en utilisant les facilités que procure l’exercice d’une activité professionnelle (art. 324-2, 1° C.P.)",
+        "peine": "10 ans d’emprisonnement et 750 000 € d’amende"
+      },
+      {
+        "circonstance": "Blanchiment commis en bande organisée (art. 324-2, 2° C.P.)",
+        "peine": "10 ans d’emprisonnement et 750 000 € d’amende"
+      }
+    ],
+    "tentative": true,
+    "complicite": "Oui — punissable (art. 121-6 et 121-7 C.P.)",
+    "immunite": null,
+    "source": "Articles 324-1 à 324-3 du code pénal, cités par le programme officiel (cadres juridiques et actes de la mission de police judiciaire : délits de blanchiment des art. 324-1 et 324-2 ; sanction : blanchiment de l’art. 324-2, 2°), version 01/12/2025 — aucun chapitre dédié au blanchiment général dans le programme des infractions, fiche construite sur le texte des articles cités"
+  },
+  {
+    "fascicule": "F04",
+    "infraction": "Les actes de terrorisme",
+    "legal": "Art. 421-1 et 421-2 C.P. ; Art. 421-3 et 421-4 C.P. (peines)",
+    "peineSimple": "Pas de peine unique : le maximum de la peine privative de liberté encourue pour l’infraction de la liste de l’art. 421-1 est relevé selon l’échelle de l’art. 421-3 C.P. ; terrorisme écologique de l’art. 421-2 : 20 ans de réclusion criminelle et 350 000 € d’amende (art. 421-4 C.P.)",
+    "aggravantes": [
+      {
+        "circonstance": "Infraction punie de 30 ans de réclusion criminelle, qualifiée acte de terrorisme (art. 421-3, 1° C.P.)",
+        "peine": "Réclusion criminelle à perpétuité"
+      },
+      {
+        "circonstance": "Infraction punie de 20 ans de réclusion criminelle, qualifiée acte de terrorisme (art. 421-3, 2° C.P.)",
+        "peine": "30 ans de réclusion criminelle"
+      },
+      {
+        "circonstance": "Infraction punie de 15 ans de réclusion criminelle, qualifiée acte de terrorisme (art. 421-3, 3° C.P.)",
+        "peine": "20 ans de réclusion criminelle"
+      },
+      {
+        "circonstance": "Infraction punie de 10 ans d’emprisonnement, qualifiée acte de terrorisme (art. 421-3, 4° C.P.)",
+        "peine": "15 ans de réclusion criminelle"
+      },
+      {
+        "circonstance": "Infraction punie de 7 ans d’emprisonnement, qualifiée acte de terrorisme (art. 421-3, 5° C.P.)",
+        "peine": "10 ans d’emprisonnement"
+      },
+      {
+        "circonstance": "Infraction punie de 5 ans d’emprisonnement, qualifiée acte de terrorisme (art. 421-3, 6° C.P.)",
+        "peine": "7 ans d’emprisonnement"
+      },
+      {
+        "circonstance": "Infraction punie d’un emprisonnement de 3 ans au plus, qualifiée acte de terrorisme (art. 421-3, 7° C.P.)",
+        "peine": "Maximum porté au double"
+      },
+      {
+        "circonstance": "Terrorisme écologique ayant entraîné la mort d’une ou plusieurs personnes (art. 421-4 C.P.)",
+        "peine": "Réclusion criminelle à perpétuité et 750 000 € d’amende"
+      }
+    ],
+    "tentative": null,
+    "complicite": "Oui — punissable (art. 121-6 et 121-7 C.P.)",
+    "immunite": null,
+    "source": "Articles 421-1 à 421-4 du code pénal, cités par le programme officiel (loi pénale : liste des art. 421-1 à 421-6 et peines aggravées des art. 421-3 à 421-6 ; libertés publiques et cadres juridiques : actes de terrorisme des art. 421-1 à 421-6), version 01/12/2025 — aucun chapitre dédié au terrorisme dans le programme des infractions, fiche construite sur le texte des articles cités"
   }
 ]

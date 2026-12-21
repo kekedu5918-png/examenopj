@@ -412,7 +412,7 @@
       "titre": "LE VIOL",
       "accroche": "Le viol est tout acte de pénétration sexuelle ou bucco-génital/bucco-anal commis sur la personne d'autrui ou sur la personne de l'auteur, par violence, contrainte, menace ou surprise (art. 222-23 C.P.). Crime de droit commun puni de 15 ans, aggravé jusqu'à 30 ans (art. 222-24).",
       "element_legal": {
-        "article": "Art. 222-23 C.P. (définition) — Art. 222-23-1 C.P. (répression : 15 ans)",
+        "article": "Art. 222-23 C.P. (définit et réprime : 15 ans)",
         "formulation_exacte": "Tout acte de pénétration sexuelle, de quelque nature qu'il soit, ou tout acte bucco-génital ou bucco-anal commis sur la personne d'autrui ou sur la personne de l'auteur par violence, contrainte, menace ou surprise est un viol."
       },
       "element_materiel": {
@@ -444,13 +444,13 @@
         "texte": "L'auteur doit avoir conscience de l'absence de consentement de la victime et la volonté d'imposer l'acte de nature sexuelle. La preuve s'établit par les circonstances : refus exprimé, recours à la force, exploitation d'un état d'inconscience."
       },
       "circonstances_aggravantes": [
-        { "degre": "VIOL SIMPLE", "description": "15 ans de réclusion criminelle (222-23-1)." },
+        { "degre": "VIOL SIMPLE", "description": "15 ans de réclusion criminelle (222-23)." },
         { "degre": "VIOL AGGRAVÉ (222-24)", "description": "20 ans (mutilation, mineur 15 ans, ascendant, etc.)." },
         { "degre": "VIOL AYANT ENTRAÎNÉ LA MORT (222-25)", "description": "30 ans de réclusion criminelle." },
         { "degre": "VIOL AVEC TORTURE OU ACTES DE BARBARIE (222-26)", "description": "Réclusion criminelle à perpétuité." }
       ],
       "repression": [
-        { "qualification": "VIOL", "article": "Art. 222-23-1 C.P.", "peines": "15 ans de réclusion criminelle." }
+        { "qualification": "VIOL", "article": "Art. 222-23 C.P.", "peines": "15 ans de réclusion criminelle." }
       ],
       "tentative": "OUI",
       "complicite": "OUI",

@@ -28,6 +28,13 @@ schemaMemo:
     - { lettre: "R", mot: "Récent", desc: "Infraction terminée depuis très peu de temps." }
     - { lettre: "C", mot: "Clameur", desc: "Poursuite par la clameur publique." }
     - { lettre: "I", mot: "Indices", desc: "Indices matériels apparents sur la personne." }
+essentiel:
+  etiquettes: ["Quoi", "Conditions", "Pouvoirs", "Délai", "Piège"]
+  quoi: "Cadre d'exception aux pouvoirs renforcés : infraction en cours, récente, clameur publique ou indices apparents (art. 53)."
+  quand: "Dès la constatation judiciaire, si l'infraction est punie d'emprisonnement ; contraventions exclues (art. 67)."
+  pouvoirs: "Perquisition sans assentiment, arrestation, interdiction de s'éloigner 4 heures, réquisitions urgentes, garde à vue."
+  delai: "8 jours sans discontinuer, plus 8 jours par le procureur si peine d'au moins 5 ans et actes non différables."
+  piege: "Qualifier sans remplir l'art. 53 expose les actes à la nullité : motiver cas et indices au procès-verbal."
 blocs:
   definition: "L'enquête de flagrance est un cadre juridique d'exception offrant des pouvoirs renforcés à la PJ, déclenché par une infraction en cours, récente ou révélée par indices apparents, et exigeant une infraction punie d'emprisonnement."
   piege: "Qualifier la flagrance sans remplir l'art. 53 expose les actes à nullité d'ordre public : motivation rigoureuse au PV de constatation."
@@ -132,3 +139,21 @@ Certaines personnes, en raison de leurs **fonctions** ou **statuts**, bénéfici
 | **Poursuite en préliminaire** | Les actes de flagrance **restent** valides ; l'enquête se poursuit en **droit commun**. |
 | **Saisine d'une information** | Réquisitoire introductif du PR ; l'affaire est sous **juge d'instruction** (obligatoire en criminel). |
 | **Classement** | Auteur non identifié ou charges insuffisantes — **classement sans suite** (PR). |
+
+## Rédiger en épreuve 2 — la flagrance se prouve dans le premier PV
+
+**Articulation.** Le PV de constatation ouvre le dossier et porte toute la suite :
+
+1. **Saisine** : comment l'infraction est portée à votre connaissance (appel, patrouille, plainte sur place), heure exacte.
+2. **Constatations** : ce que vous voyez vous-même, au présent de constatation, sans conclusion.
+3. **Qualification du cadre** : le cas de l'article 53 qui s'applique, rattaché aux faits constatés, et la peine d'emprisonnement encourue (art. 67).
+4. **Avis au procureur** : heure, magistrat avisé, instructions reçues.
+5. **Actes enchaînés** : interpellation, perquisition, placement en garde à vue, chacun avec son heure de début.
+
+**Mentions qui protègent l’acte.**
+
+- L'heure de constatation judiciaire : elle fait courir les 8 jours, elle doit être unique et cohérente dans toutes les cartouches.
+- Les indices apparents et particuliers, décrits concrètement (traces, objet, comportement), jamais la formule vague « en flagrance ».
+- La continuité des actes : tout temps mort non expliqué fragilise le cadre ; motivez les interruptions.
+
+**Piège de rédaction.** Écrire « nous nous transportons en flagrance » sans rattacher les faits à l'un des quatre cas de l'article 53 : le correcteur sanctionne comme le juge, la qualification non motivée expose les actes qui suivent à la nullité. La flagrance se démontre, elle ne se décrète pas.

@@ -40,6 +40,8 @@ export const recapSectionF01P1 = {
       materiel:
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE**',
       moral: '**ABSENCE D\'INTENTION DE DONNER LA MORT**',
+      priorite: 'freq',
+      noteExamen: 'Piège : pas d’intention homicide ; tout se joue sur la faute (imprudence, négligence, manquement) et le lien de causalité avec le décès.',
     },
     {
       infraction: '**Les violences ayant entraîné la mort sans intention de la donner**',
@@ -49,6 +51,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI** / **ABSENCE D\'INTENTION DE DONNER LA MORT**',
       priorite: 'freq',
+      noteExamen: 'Piège : violences volontaires, mort sans intention de la donner, lien de causalité ; à distinguer du meurtre, où l’intention homicide est exigée.',
     },
     {
       infraction: '**Les violences ayant entraîné une mutilation ou infirmité permanente**',
@@ -58,6 +61,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI**',
       priorite: 'freq',
+      noteExamen: 'Piège : le résultat (mutilation ou infirmité permanente) commande la qualification ; l’intention de violenter suffit, pas l’intention du résultat.',
     },
     {
       infraction: '**Les violences ayant entraîné une ITT supérieure à 8 jours**',
@@ -77,6 +81,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI**',
       priorite: 'freq',
+      noteExamen: 'Piège : seuil d’ITT et circonstances aggravantes font basculer entre contravention et délit ; toujours vérifier la qualité de la victime et le moyen employé.',
     },
     {
       infraction: '**Les violences habituelles sur conjoint ou concubin**',
@@ -98,7 +103,7 @@ export const recapSectionF01P1 = {
     },
     {
       infraction: '**Le viol**',
-      legal: 'Art. 222-23 C.P. (définition) — Art. 222-23-1 C.P. (répression : 15 ans)',
+      legal: 'Art. 222-23 C.P. (définit et réprime : 15 ans)',
       materiel:
         '**UN ACTE DE PÉNÉTRATION SEXUELLE OU UN ACTE BUCCO-GÉNITAL OU BUCCO-ANAL** / **COMMIS SUR LA PERSONNE DE LA VICTIME OU SUR LA PERSONNE DE L\'AUTEUR** / **UNE VICTIME** / **UNE ABSENCE DE CONSENTEMENT**',
       moral:
@@ -125,6 +130,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE L\'AUTEUR DE COMMETTRE UN ACTE IMMORAL OU OBSCÈNE CONTRE LE GRÉ DE LA VICTIME** / **LA CONNAISSANCE DE L\'ÂGE INFÉRIEUR À QUINZE ANS DE LA VICTIME**',
       priorite: 'freq',
+      noteExamen: 'Piège : pas de pénétration, sinon viol ; violence, contrainte, menace ou surprise et minorité de 15 ans se cumulent.',
     },
     {
       infraction: '**L\'exhibition sexuelle**',
@@ -132,6 +138,7 @@ export const recapSectionF01P1 = {
       materiel: '**UN ACTE MATÉRIEL IMPUDIQUE** / **LA PUBLICITÉ DE L\'ACTE**',
       moral: '**CONSCIENCE DE L\'IMPUDICITÉ DE L\'ACTE**',
       priorite: 'freq',
+      noteExamen: 'Piège : exhibition imposée à la vue d’autrui dans un lieu accessible aux regards du public ; un lieu privé sans public visé ne suffit pas.',
     },
     {
       infraction: '**Le harcèlement sexuel**',
@@ -141,6 +148,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE L\'AUTEUR DE SE LIVRER À UN ACTE DE HARCÈLEMENT** / **VOLONTÉ POUR L\'AUTEUR D\'OBTENIR UN ACTE DE NATURE SEXUELLE**',
       priorite: 'freq',
+      noteExamen: 'Piège : propos ou comportements à connotation sexuelle ou sexiste répétés, ou pression grave même non répétée en vue d’obtenir un acte de nature sexuelle.',
     },
     {
       infraction: '**Les menaces de commettre un crime ou un délit contre les personnes — sans condition**',
@@ -149,6 +157,7 @@ export const recapSectionF01P1 = {
         '**MENACE D\'UN CRIME OU DÉLIT DONT LA TENTATIVE EST PUNISSABLE** / **DIRIGÉE CONTRE UNE PERSONNE** / **UN MOYEN DÉTERMINÉ**',
       moral: '**CONSCIENCE D\'EXERCER UNE PRESSION SUR LA VICTIME**',
       priorite: 'freq',
+      noteExamen: 'Piège : menace réitérée ou matérialisée par un écrit, une image ou un objet ; avec condition, c’est l’article suivant.',
     },
     {
       infraction: '**Les menaces de mort — sans condition**',
@@ -156,6 +165,7 @@ export const recapSectionF01P1 = {
       materiel: '**MENACE DE MORT** / **MATÉRIALISÉE**',
       moral: '**CONSCIENCE D\'EXERCER UNE PRESSION SUR LA VICTIME**',
       priorite: 'freq',
+      noteExamen: 'Piège : menace de mort réitérée ou matérialisée ; la condition éventuelle change d’article, pas seulement la peine.',
     },
     {
       infraction: '**Les menaces de crime ou délit contre les personnes — avec condition**',
@@ -181,6 +191,7 @@ export const recapSectionF01P1 = {
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE : ITT > 3 MOIS**',
       moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
       priorite: 'freq',
+      noteExamen: 'Piège : faute involontaire et ITT supérieure à 3 mois ; la violation manifestement délibérée relève d’un texte distinct à ITT moindre.',
     },
     {
       infraction: '**Les blessures involontaires — ITT ≤ 3 mois (contraventions)**',
@@ -189,6 +200,7 @@ export const recapSectionF01P1 = {
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE : ITT ≤ 3 MOIS**',
       moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
       priorite: 'freq',
+      noteExamen: 'Piège : ITT de 3 mois au plus et faute simple ; violation manifestement délibérée = délit, même à ITT égale.',
     },
     {
       infraction: '**Les atteintes involontaires par violation manifestement délibérée d\'une obligation de sécurité ou de prudence — ITT ≤ 3 mois**',
@@ -206,6 +218,7 @@ export const recapSectionF01P1 = {
       moral:
         '**INTENTION COUPABLE** / **VOLONTÉ DE CAUSER UNE SOUFFRANCE**',
       priorite: 'core',
+      noteExamen: 'Piège : actes d’une gravité exceptionnelle dépassant de simples violences ; la volonté de soumettre la victime à ces actes est au centre.',
     },
     {
       infraction: '**Les violences habituelles sur mineur de 15 ans ou personne vulnérable**',
@@ -215,6 +228,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI**',
       priorite: 'core',
+      noteExamen: 'Piège : habitude, qualité de la victime et résultat selon l’ITT ; un fait isolé relève des violences simples ou aggravées, pas de l’habitude.',
     },
     {
       infraction:
@@ -225,6 +239,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI** / **VOLONTÉ DE COMMETTRE DES VIOLENCES SUR UNE PERSONNE DONT LA QUALITÉ EST DÉTERMINÉE**',
       priorite: 'core',
+      noteExamen: 'Piège : arme, qualité de la victime et résultat (ITT, mutilation, mort) se cumulent et font monter la qualification jusqu’au crime.',
     },
     {
       infraction: '**La participation à un groupement violent**',
@@ -234,6 +249,7 @@ export const recapSectionF01P1 = {
       moral:
         '**L\'AUTEUR PARTICIPE SCIEMMENT AU GROUPEMENT** / **L\'AUTEUR A CONNAISSANCE DES FAITS DE PRÉPARATION DE VIOLENCES OU DE DESTRUCTIONS**',
       priorite: 'freq',
+      noteExamen: 'Piège : participation sciemment à un groupement, même formé temporairement, en vue de violences volontaires ou de destructions ; pas besoin d’avoir soi-même frappé.',
     },
     {
       infraction:
@@ -244,6 +260,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI** / **VOLONTÉ DE COMMETTRE DES VIOLENCES SUR UNE PERSONNE DONT LA QUALITÉ EST DÉTERMINÉE**',
       priorite: 'freq',
+      noteExamen: 'Piège : qualité de la victime et ITT de 8 jours au plus ou sans ITT ; au-delà, d’autres qualifications prennent le relais.',
     },
     {
       infraction: '**L\'embuscade**',
@@ -259,6 +276,7 @@ export const recapSectionF01P1 = {
         '**DES APPELS TÉLÉPHONIQUES, DES ENVOIS DE MESSAGES ÉMIS PAR LA VOIE DES COMMUNICATIONS ÉLECTRONIQUES** / **UN CARACTÈRE MALVEILLANT** / **UNE RÉITÉRATION** / **AGRESSIONS SONORES**',
       moral:
         '**LA MALVEILLANCE** / **VOLONTÉ DE TROUBLER LA TRANQUILLITÉ D\'AUTRUI**',
+      priorite: 'secours',
     },
     {
       infraction: '**L\'homicide routier**',
@@ -268,6 +286,7 @@ export const recapSectionF01P1 = {
       moral: '**ABSENCE D\'INTENTION HOMICIDE** / **COMMISSION D\'UNE FAUTE QUALIFIÉE AVEC COMPORTEMENT DANGEREUX**',
       priorite: 'core',
       alsoInFascicules: ['F03'],
+      noteExamen: 'Piège : conducteur de véhicule terrestre à moteur, circonstance de violence routière et mort sans intention de la donner ; sans cette circonstance, homicide involontaire de droit commun.',
     },
     {
       infraction: '**Les blessures routières — ITT > 3 mois**',
@@ -277,6 +296,7 @@ export const recapSectionF01P1 = {
       moral: '**ABSENCE D\'INTENTION DE BLESSER** / **FAUTE QUALIFIÉE + CIRCONSTANCE AGGRAVANTE ROUTIÈRE**',
       priorite: 'freq',
       alsoInFascicules: ['F03'],
+      noteExamen: 'Piège : circonstance de violence routière et ITT supérieure à 3 mois ; vérifier d’abord la circonstance, ensuite le seuil d’ITT.',
     },
     {
       infraction: '**Les blessures routières — ITT ≤ 3 mois**',
@@ -285,6 +305,8 @@ export const recapSectionF01P1 = {
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE** / **CONDUCTEUR DE VTM (ITT ≤ 3 MOIS)**',
       moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
       alsoInFascicules: ['F03'],
+      priorite: 'freq',
+      noteExamen: 'Piège : même seuil d’ITT que les blessures involontaires, mais la circonstance de violence routière change la qualification ; vérifier l’article selon le résultat.',
     },
     {
       infraction:
@@ -295,23 +317,27 @@ export const recapSectionF01P1 = {
       moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
       priorite: 'freq',
       alsoInFascicules: ['F03'],
+      noteExamen: 'Piège : conducteur de véhicule terrestre à moteur sans circonstance de violence routière ; avec cette circonstance, basculer vers les blessures routières.',
     },
     {
       infraction: '**Le viol commis par un majeur sur un mineur de 15 ans**',
-      legal: 'Art. 222-23-1 C.P.',
+      legal: 'Art. 222-23-1 C.P. (définition) — Art. 222-23-3 C.P. (répression)',
       materiel:
         '**UN ACTE DE PÉNÉTRATION SEXUELLE OU UN ACTE BUCCO-GÉNITAL OU BUCCO-ANAL** / **COMMIS SUR LA PERSONNE DE LA VICTIME OU SUR LA PERSONNE DE L\'AUTEUR** / **UN AUTEUR MAJEUR** / **UNE VICTIME MINEURE DE MOINS DE 15 ANS** / **UNE DIFFÉRENCE D\'ÂGE D\'AU MOINS CINQ ANS, SAUF CONTREPARTIE**',
       moral:
         '**CONNAISSANCE DE L\'ÂGE INFÉRIEUR À QUINZE ANS DE LA VICTIME** / **VOLONTÉ DE L\'AUTEUR D\'IMPOSER UN ACTE DE NATURE SEXUELLE**',
+      priorite: 'freq',
+      noteExamen: 'Piège : qualité d’auteur majeur et victime de moins de 15 ans au centre ; ne pas confondre avec les atteintes sexuelles sans violence, contrainte, menace ni surprise.',
     },
     {
       infraction: '**Le viol incestueux**',
-      legal: 'Art. 222-23-2 C.P.',
+      legal: 'Art. 222-23-2 C.P. (définition) — Art. 222-23-3 C.P. (répression)',
       materiel:
         '**UN ACTE DE PÉNÉTRATION SEXUELLE OU UN ACTE BUCCO-GÉNITAL OU BUCCO-ANAL** / **COMMIS SUR LA PERSONNE DE LA VICTIME OU SUR LA PERSONNE DE L\'AUTEUR** / **UN AUTEUR MAJEUR** / **UNE VICTIME MINEURE** / **UN LIEN DE PARENTÉ DIRECT OU INDIRECT** / **UNE AUTORITÉ DE DROIT OU DE FAIT SUR LA VICTIME**',
       moral:
         '**CONNAISSANCE DU LIEN DE PARENTÉ ET DE LA MINORITÉ DE LA VICTIME** / **VOLONTÉ DE L\'AUTEUR D\'IMPOSER UN ACTE DE NATURE SEXUELLE**',
       priorite: 'core',
+      noteExamen: 'Piège : viol et lien familial visé par le texte ; la qualité de l’auteur par rapport à la victime fait la qualification, en plus des éléments du viol.',
     },
     {
       infraction: '**Les agressions sexuelles sur personne vulnérable**',
@@ -321,6 +347,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONNAISSANCE DE L\'AUTEUR DE L\'ABSENCE DE CONSENTEMENT** / **VOLONTÉ DE L\'AUTEUR DE COMMETTRE UN ACTE IMMORAL OU OBSCÈNE**',
       priorite: 'freq',
+      noteExamen: 'Piège : pas de pénétration et particulière vulnérabilité apparente ou connue de l’auteur ; vérifier l’état préexistant de la victime.',
     },
     {
       infraction: '**L\'agression sexuelle commise par un majeur sur un mineur de 15 ans**',
@@ -329,6 +356,8 @@ export const recapSectionF01P1 = {
         '**UN ACTE DE NATURE SEXUELLE AUTRE QU\'UNE PÉNÉTRATION OU QU\'UN ACTE BUCCO-GÉNITAL OU BUCCO-ANAL** / **COMMIS SUR LA PERSONNE DE LA VICTIME OU SUR LA PERSONNE DE L\'AUTEUR** / **UN AUTEUR MAJEUR** / **UNE VICTIME MINEURE DE MOINS DE 15 ANS** / **UNE DIFFÉRENCE D\'ÂGE D\'AU MOINS CINQ ANS, SAUF CONTREPARTIE**',
       moral:
         '**CONNAISSANCE DE L\'ÂGE INFÉRIEUR À QUINZE ANS DE LA VICTIME** / **VOLONTÉ DE L\'AUTEUR D\'IMPOSER UN ACTE IMMORAL OU OBSCÈNE**',
+      priorite: 'freq',
+      noteExamen: 'Piège : pas de pénétration, sinon viol ; l’âge de la victime et la qualité de majeur de l’auteur font la qualification spéciale.',
     },
     {
       infraction: '**L\'agression sexuelle incestueuse**',
@@ -338,6 +367,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONNAISSANCE DU LIEN DE PARENTÉ ET DE LA MINORITÉ DE LA VICTIME** / **VOLONTÉ DE L\'AUTEUR D\'IMPOSER UN ACTE IMMORAL OU OBSCÈNE**',
       priorite: 'freq',
+      noteExamen: 'Piège : agression sexuelle et lien familial visé ; sans pénétration, sinon viol incestueux.',
     },
     {
       infraction: '**L\'administration de substance pour viol ou agression sexuelle**',
@@ -347,6 +377,7 @@ export const recapSectionF01P1 = {
       moral:
         '**CONNAISSANCE DU CARACTÈRE SÉDATIF/AMNÉSIANT DE LA SUBSTANCE** / **VOLONTÉ DE PROFITER DE LA SOUMISSION CHIMIQUE DE LA VICTIME POUR COMMETTRE UN VIOL OU UNE AGRESSION SEXUELLE**',
       priorite: 'freq',
+      noteExamen: 'Piège : administrer une substance à l’insu de la victime pour altérer son discernement ou le contrôle de ses actes, en vue d’un viol ou d’une agression sexuelle.',
     },
     {
       infraction: '**L\'enregistrement d\'images de violences (happy slapping)**',
@@ -354,6 +385,8 @@ export const recapSectionF01P1 = {
       materiel: '**ENREGISTREMENT D\'IMAGES DE VIOLENCE** / **FAITS JUSTIFICATIFS**',
       moral:
         '**ENREGISTREMENT RÉALISÉ SCIEMMENT** / **CONSCIENCE QUE LES IMAGES SONT RELATIVES À DES INFRACTIONS DE VIOLENCE**',
+      priorite: 'freq',
+      noteExamen: 'Piège : enregistrer sciemment des violences n’est pas seulement être témoin ; la diffusion relève de l’alinéa suivant, à distinguer.',
     },
     {
       infraction: '**La diffusion d\'images de violences**',

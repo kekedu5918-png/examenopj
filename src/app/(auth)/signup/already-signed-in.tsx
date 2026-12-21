@@ -10,7 +10,7 @@ export function AlreadySignedInPanel({ offer = null }: { offer?: OfferId | null 
       <div className='rounded-md border border-[#9a6b12]/30 bg-white px-3 py-2 text-sm text-[#9a6b12]'>
         <p className='font-medium'>Vous êtes déjà connecté.</p>
         <p className='mt-1 text-[#9a6b12]'>
-          L&apos;essai de 7 jours concerne la création d&apos;un nouveau compte. En freemium, vous avez accès aux fiches de cours,
+          L&apos;essai de 7 jours concerne la création d&apos;un nouveau compte. En accès gratuit, vous avez accès aux fiches de cours,
           au récapitulatif et à des quotas quotidiens quiz / flashcards. Pour tout débloquer, souscrivez au Premium
           (paiement sécurisé).
         </p>

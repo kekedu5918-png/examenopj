@@ -28,7 +28,10 @@ export async function GET() {
 
   const sujets = SUJETS_RAPPORT_SYNTHESE.map((sujet) => ({
     ...sujet,
-    piecesModeles: sujet.pieces.map((piece, index) => pieceJointeToModelePV(piece, index)),
+    piecesModeles: sujet.pieces.map((piece, index) => {
+      const { fascicule: _fascicule, ...modele } = pieceJointeToModelePV(piece, index);
+      return modele;
+    }),
   }));
 
   return NextResponse.json({ sujets }, { headers: NO_STORE });

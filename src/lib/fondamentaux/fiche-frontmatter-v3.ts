@@ -32,7 +32,7 @@ const schemaMemoSchema = z.discriminatedUnion('type', [
           lettre: z.string(),
           mot: z.string(),
           desc: z.string(),
-        }),
+        })
       )
       .optional(),
   }),
@@ -53,6 +53,39 @@ const schemaMemoSchema = z.discriminatedUnion('type', [
   }),
 ]);
 
+/**
+ * Essentiel en tête de fiche : cinq lignes, 70 à 90 mots au total,
+ * synthétisées depuis le contenu existant de la fiche. Les étiquettes sont
+ * propres à chaque fiche (Éléments / Peine / Prescription sur les fiches
+ * substantielles, Conditions / Pouvoirs / Délai en procédure) plutôt qu'un
+ * gabarit Quoi/Quand/Pouvoirs/Délai souvent faux. Remplace l'ancien
+ * doublon mémo (encart 30 s + carte Mémo).
+ */
+const essentielSchema = z
+  .object({
+    etiquettes: z
+      .tuple([
+        z.string().min(2).max(16),
+        z.string().min(2).max(16),
+        z.string().min(2).max(16),
+        z.string().min(2).max(16),
+        z.string().min(2).max(16),
+      ])
+      .optional(),
+    quoi: z.string().min(20),
+    quand: z.string().min(20),
+    pouvoirs: z.string().min(20),
+    delai: z.string().min(20),
+    piege: z.string().min(20),
+  })
+  .refine(
+    (e) => {
+      const mots = [e.quoi, e.quand, e.pouvoirs, e.delai, e.piege].join(' ').split(/\s+/).filter(Boolean).length;
+      return mots >= 70 && mots <= 90;
+    },
+    { message: 'Essentiel : 70 à 90 mots au total attendus' }
+  );
+
 const blocsSchema = z.object({
   definition: z.string(),
   piege: z.string(),
@@ -71,6 +104,7 @@ export const ficheFrontmatterV3Schema = z.object({
   articlesCles: z.array(z.string()).length(5),
   stats: z.array(statEntrySchema).length(4),
   schemaMemo: schemaMemoSchema,
+  essentiel: essentielSchema,
   blocs: blocsSchema,
   timeline: z.array(timelineEntrySchema).optional(),
   plan: z.array(planEntrySchema).min(1),
@@ -81,6 +115,7 @@ export type FicheSchemaMemo = z.infer<typeof schemaMemoSchema>;
 export type FicheStatEntry = z.infer<typeof statEntrySchema>;
 export type FichePlanEntry = z.infer<typeof planEntrySchema>;
 export type FicheTimelineEntry = z.infer<typeof timelineEntrySchema>;
+export type FicheEssentiel = z.infer<typeof essentielSchema>;
 
 export function parseFicheFrontmatterV3(data: unknown) {
   return ficheFrontmatterV3Schema.safeParse(data);

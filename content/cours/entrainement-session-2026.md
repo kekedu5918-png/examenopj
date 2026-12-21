@@ -62,6 +62,13 @@ schemaMemo:
     - Thème: K
       Points: 67-70
       Domaine: Juridictionnel / Poursuites
+essentiel:
+  etiquettes: ["Quoi", "Thèmes", "Socle", "Repères", "Piège"]
+  quoi: "Révision finale des 70 notions, articles, durées et chiffres clés, répartis en 11 thèmes du programme."
+  quand: "Cadres d'enquête, garde à vue, perquisitions, acteurs, nullités, droit pénal général et actualité 2025 à verrouiller."
+  pouvoirs: "Fondamentaux, actualité législative et méthode d'exposé : le socle minimum de maîtrise exigé par le jury."
+  delai: "Repères : flagrance 16 jours maximum, garde à vue 48 heures en droit commun, perquisitions de 6 à 21 heures."
+  piege: "Réciter sans structurer, ou inventer une règle incertaine plutôt que d'annoncer honnêtement sa vérification."
 blocs:
   definition: >-
     Cette fiche finale rassemble les 70 notions, articles, durées et chiffres clés à connaître
@@ -82,8 +89,6 @@ plan:
     duree: 9 min
 ---
 
-![p. 70](/fondamentaux/entrainement-session-2026-tableau-p70.jpg)
-![p. 71](/fondamentaux/entrainement-session-2026-tableau-p71.jpg)
 
 # Dernière ligne droite, session 2026
 
@@ -95,6 +100,6 @@ Cette fiche de révision finale rassemble les notions, articles, durées et chif
 
 • Saisines: COPJ (390-1) / CPV (394) / comparution immédiate (395: délit flagrant ≥ 6 mois OU charges ≥ 2 ans) / CRPC (495-7)
 
-CONCLUSION Un mot pour finir Tu tiens entre les mains une synthèse dense mais structurée du programme complet de l'examen OPJ session juin 2026. Elle intègre les dernières évolutions législatives de 2025 — toutes majeures — et couvre l'ensemble des supports officiels/DOCPRO dans leur version mise à jour au 1er décembre 2025. Ne cherche pas à tout mémoriser d'un coup. Travaille par parties en suivant le plan proposé. Commence par les cadres d'enquête (partie I) et les mesures de contrainte (partie II) — ce sont les fondations procédurales. Consolide ensuite la phase juridictionnelle (III) et le droit pénal général (IV). Puis attaque les infractions spéciales (V) par grandes thématiques (personnes, biens, routier, stups, armes, mineurs, nation). Termine par l'actualisation 2025 et la fiche des 70 points clés (VI). Entraîne-toi à l'oral avec la trame en 3 temps (chapeau / déroulé / suites). Simule des affaires avec des camarades ou ton trainer. Chronomètre tes exposés. Cible les sujets les plus probables: violences aggravées, vol avec arme, conduite sous alcool/stup, trafic stupéfiants, viol (réforme 2025), agressions sur mineurs, délits routiers nouveaux, criminalité organisée. Le jour J, fais confiance à ta préparation. Respire. Prends 30 secondes pour structurer ta pensée avant de parler. Ne te précipite pas — un exposé structuré et posé vaut mieux qu'une récitation hachée. Cite les articles avec précision. Rappelle systématiquement les durées-clés (24h GAV, avis avocat sans délai et attente de 2h, 8 jours flagrance...). Si tu hésites, ne t'invente pas une règle: dis que tu vérifierais, c'est professionnel.
+CONCLUSION Un mot pour finir Tu tiens entre les mains une synthèse dense mais structurée du programme complet de l'examen OPJ session juin 2026. Elle intègre les dernières évolutions législatives de 2025 — toutes majeures — et couvre l'ensemble des supports officiels dans leur version mise à jour au 1er décembre 2025. Ne cherche pas à tout mémoriser d'un coup. Travaille par parties en suivant le plan proposé. Commence par les cadres d'enquête (partie I) et les mesures de contrainte (partie II) — ce sont les fondations procédurales. Consolide ensuite la phase juridictionnelle (III) et le droit pénal général (IV). Puis attaque les infractions spéciales (V) par grandes thématiques (personnes, biens, routier, stups, armes, mineurs, nation). Termine par l'actualisation 2025 et la fiche des 70 points clés (VI). Entraîne-toi à l'oral avec la trame en 3 temps (chapeau / déroulé / suites). Simule des affaires avec des camarades ou ton trainer. Chronomètre tes exposés. Cible les sujets les plus probables: violences aggravées, vol avec arme, conduite sous alcool/stup, trafic stupéfiants, viol (réforme 2025), agressions sur mineurs, délits routiers nouveaux, criminalité organisée. Le jour J, fais confiance à ta préparation. Respire. Prends 30 secondes pour structurer ta pensée avant de parler. Ne te précipite pas — un exposé structuré et posé vaut mieux qu'une récitation hachée. Cite les articles avec précision. Rappelle systématiquement les durées-clés (24h GAV, avis avocat sans délai et attente de 2h, 8 jours flagrance...). Si tu hésites, ne t'invente pas une règle: dis que tu vérifierais, c'est professionnel.
 
-> CLÉ La clé du succès: maîtriser les fondamentaux (cadres, droits GAV, causes de nullité) + actualité 2025 (consentement viol, homicide routier, passeur in corpore) + méthodologie de présentation (trame en 3 temps). Bonne chance pour l'examen OPJ — Session Juin 2026 Synthèse consolidée à partir des supports officiels/DOCPRO – Académie de Police Mise à jour au 01/12/2025 — Lois n° 2025-532, 2025-622, 2025-623, 2025-1057
+> CLÉ La clé du succès: maîtriser les fondamentaux (cadres, droits GAV, causes de nullité) + actualité 2025 (consentement viol, homicide routier, passeur in corpore) + méthodologie de présentation (trame en 3 temps). Bonne chance pour l'examen OPJ — Session Juin 2026 Synthèse consolidée à partir des supports officiels – Académie de Police Mise à jour au 01/12/2025 — Lois n° 2025-532, 2025-622, 2025-623, 2025-1057

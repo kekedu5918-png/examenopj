@@ -31,9 +31,13 @@ const PARTIE_OPTIONS: { value: string; label: string }[] = [
   { value: '6', label: 'Partie VI' },
 ];
 
+export const FONDAMENTAUX_PAGE_SIZE = 12;
+
 export function CoursFichesListClient({ items, basePath = '/fondamentaux', initialQuery = '', syntheses = [] }: Props) {
   const [q, setQ] = useState(initialQuery);
   const [partieFilter, setPartieFilter] = useState('');
+  /** Liste bornée (lot A) : 12 fiches rendues, « Afficher plus » par paliers. */
+  const [visibleCount, setVisibleCount] = useState(FONDAMENTAUX_PAGE_SIZE);
   const listRef = useRef<HTMLUListElement>(null);
   const shouldReduceMotion = usePrefersReducedMotion();
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -55,8 +59,22 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
     }
   }, []);
 
+  // Liste dédupliquée (lot C) : un slug = une carte, même si la source
+  // en contient deux entrées ; les synthèses ne répètent pas une fiche.
+  const uniqueItems = useMemo(() => {
+    const seen = new Set<string>();
+    return items.filter((it) => (seen.has(it.slug) ? false : (seen.add(it.slug), true)));
+  }, [items]);
+  const uniqueSyntheses = useMemo(() => {
+    const ficheSlugs = new Set(uniqueItems.map((it) => it.slug));
+    const seen = new Set<string>();
+    return syntheses.filter(
+      (t) => !ficheSlugs.has(t.slug) && (seen.has(t.slug) ? false : (seen.add(t.slug), true)),
+    );
+  }, [syntheses, uniqueItems]);
+
   const filtered = useMemo(() => {
-    let list = items;
+    let list = uniqueItems;
     const s = normalizeForSearch(debouncedQ);
     if (s) {
       list = list.filter((it) => {
@@ -71,28 +89,38 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
       }
     }
     return list;
-  }, [items, debouncedQ, partieFilter]);
+  }, [uniqueItems, debouncedQ, partieFilter]);
 
   /** Même recherche texte que les fiches (le filtre Partie ne concerne que les fiches). */
   const filteredSyntheses = useMemo(() => {
     const s = normalizeForSearch(debouncedQ);
-    if (!s) return syntheses;
-    return syntheses.filter((t) =>
+    if (!s) return uniqueSyntheses;
+    return uniqueSyntheses.filter((t) =>
       normalizeForSearch(`${t.titre} ${t.description}`).includes(s),
     );
-  }, [syntheses, debouncedQ]);
+  }, [uniqueSyntheses, debouncedQ]);
+
+  useEffect(() => {
+    setVisibleCount(FONDAMENTAUX_PAGE_SIZE);
+  }, [debouncedQ, partieFilter]);
+
+  const visibleFiltered = useMemo(
+    () => filtered.slice(0, visibleCount),
+    [filtered, visibleCount],
+  );
+  const remainingCount = filtered.length - visibleFiltered.length;
 
   useEffect(() => {
     if (shouldReduceMotion) {
       const next: Record<string, boolean> = {};
-      for (const it of filtered) next[it.slug] = true;
+      for (const it of visibleFiltered) next[it.slug] = true;
       setRevealed(next);
       return;
     }
 
     setRevealed({});
     const root = listRef.current;
-    if (!root || filtered.length === 0) return;
+    if (!root || visibleFiltered.length === 0) return;
 
     const obs = new IntersectionObserver(
       (entries) => {
@@ -111,7 +139,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
     const nodes = root.querySelectorAll<HTMLElement>('[data-fiche-slug]');
     nodes.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, [filtered, shouldReduceMotion]);
+  }, [visibleFiltered, shouldReduceMotion]);
 
   const rm = shouldReduceMotion ? 'true' : 'false';
 
@@ -122,15 +150,30 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
   };
 
   return (
-    <div className='space-y-4 sm:space-y-6'>
-      <p className='font-ij-sans text-sm text-ij-text-muted' data-testid='fondamentaux-count-total'>
-        <span className='font-medium text-ij-text'>{items.length} fiches en accès libre</span> — ordre
-        officiel du programme OPJ
-      </p>
-      <div className='h-card p-3 sm:p-5'>
-        <div className='flex flex-col gap-3 sm:mb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4'>
+    <div className='space-y-3 sm:space-y-4'>
+      {/* Ancres + filtre unique (lot C) : le select « Partie » et les chips
+          faisaient doublon ; il ne reste que les chips (tactiles 44 px),
+          précédées d'ancres vers les deux sections de la liste. */}
+      <nav aria-label='Sections des fondamentaux' className='flex flex-wrap gap-2'>
+        <a
+          href='#fondamentaux-fiches'
+          className='inline-flex min-h-11 items-center rounded-full border border-ij-border bg-ij-surface px-3.5 py-2 text-sm font-semibold text-ij-text transition-colors hover:border-ij-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+        >
+          Fiches du programme ({uniqueItems.length})
+        </a>
+        {uniqueSyntheses.length > 0 ? (
+          <a
+            href='#fondamentaux-syntheses'
+            className='inline-flex min-h-11 items-center rounded-full border border-ij-border bg-ij-surface px-3.5 py-2 text-sm font-semibold text-ij-text transition-colors hover:border-ij-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          >
+            Synthèses ({uniqueSyntheses.length})
+          </a>
+        ) : null}
+      </nav>
+      <div className='h-card p-3 sm:p-4'>
+        <div className='flex flex-col gap-3 sm:flex-row sm:items-end'>
           <div className='min-w-0 flex-1'>
-            <label htmlFor='fondamentaux-filter' className='mb-2 block font-ij-sans text-sm font-medium text-ij-text'>
+            <label htmlFor='fondamentaux-filter' className='sr-only'>
               Filtrer les fiches
             </label>
             <input
@@ -141,62 +184,37 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
               onChange={(e) => setQ(e.target.value)}
               placeholder='Rechercher une fiche…'
               aria-label='Rechercher une fiche, un article, un délai'
-              className='min-h-12 w-full rounded-xl border border-ij-border bg-ij-bg px-4 py-3 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
+              className='min-h-11 w-full rounded-xl border border-ij-border bg-ij-bg px-4 py-2.5 text-base text-ij-text outline-none placeholder:text-ij-text-subtle focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
             />
           </div>
-          <div className='flex w-full items-end gap-2 sm:w-auto sm:gap-4'>
-            <div className='min-w-0 flex-1 sm:w-56 sm:flex-none'>
-              <label htmlFor='fondamentaux-partie' className='mb-2 block font-ij-sans text-sm font-medium text-ij-text'>
-                Partie (programme)
-              </label>
-              <select
-                id='fondamentaux-partie'
-                data-testid='fondamentaux-filter-partie'
-                value={partieFilter}
-                onChange={(e) => setPartieFilter(e.target.value)}
-                className='min-h-12 w-full rounded-xl border border-ij-border bg-ij-bg px-3 py-3 text-ij-text outline-none focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25'
+          <div className='flex shrink-0 items-center gap-2'>
+            <p
+              className='flex min-h-11 items-center rounded-xl border border-ij-border/80 bg-ij-surface-2/50 px-3 py-2 text-center font-ij-sans text-sm text-ij-text-muted'
+              aria-live='polite'
+              data-testid='fondamentaux-filter-count'
+            >
+              <span className='tabular-nums'>
+                <strong className='font-semibold text-ij-text'>{filtered.length}</strong>
+                {' / '}
+                {uniqueItems.length} fiches
+                {uniqueSyntheses.length > 0
+                  ? ` · ${filteredSyntheses.length} / ${uniqueSyntheses.length} synthèses`
+                  : ''}
+                {q.trim() ? ` pour « ${q.trim()} »` : ''}
+              </span>
+            </p>
+            {hasActiveFilters ? (
+              <button
+                type='button'
+                onClick={resetFilters}
+                className='inline-flex min-h-11 shrink-0 items-center rounded-xl border border-ij-border bg-ij-surface px-3 py-2 font-ij-sans text-sm font-semibold text-ij-text-muted transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
               >
-                {PARTIE_OPTIONS.map((o) => (
-                  <option key={o.value || 'all'} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className='flex shrink-0 items-center gap-2'>
-              <p
-                className='flex-1 rounded-xl border border-ij-border/80 bg-ij-surface-2/50 px-3 py-2 text-center font-ij-sans text-sm text-ij-text-muted sm:py-3'
-                aria-live='polite'
-                data-testid='fondamentaux-filter-count'
-              >
-                <span className='font-semibold tabular-nums text-ij-text'>{filtered.length}</span>
-                <span className='text-ij-text-subtle'> / </span>
-                <span className='tabular-nums text-ij-text'>{items.length}</span> fiche
-                {filtered.length > 1 ? 's' : ''}
-                {syntheses.length > 0 ? (
-                  <>
-                    <span className='text-ij-text-subtle'> · </span>
-                    <span className='font-semibold tabular-nums text-ij-text'>{filteredSyntheses.length}</span>
-                    <span className='text-ij-text-subtle'> / </span>
-                    <span className='tabular-nums text-ij-text'>{syntheses.length}</span> synthèse
-                    {filteredSyntheses.length > 1 ? 's' : ''}
-                  </>
-                ) : null}
-                {q.trim() ? <span> pour « {q.trim()} »</span> : null}
-              </p>
-              {hasActiveFilters ? (
-                <button
-                  type='button'
-                  onClick={resetFilters}
-                  className='inline-flex min-h-11 shrink-0 items-center rounded-xl border border-ij-border bg-ij-surface px-3 py-2 font-ij-sans text-sm font-semibold text-ij-text-muted transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
-                >
-                  Réinitialiser
-                </button>
-              ) : null}
-            </div>
+                Réinitialiser
+              </button>
+            ) : null}
           </div>
         </div>
-        <div className='mt-3 flex flex-wrap gap-2' role='group' aria-label='Filtrer par partie du programme'>
+        <div className='mt-2.5 flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] sm:flex-wrap sm:overflow-visible' role='group' aria-label='Filtrer par partie du programme' data-testid='fondamentaux-filter-partie'>
           {PARTIE_OPTIONS.map((o) => (
             <button
               key={o.value || 'all'}
@@ -204,7 +222,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
               aria-pressed={partieFilter === o.value}
               onClick={() => setPartieFilter(o.value)}
               className={cn(
-                'inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
+                'inline-flex min-h-11 shrink-0 items-center rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                 partieFilter === o.value
                   ? 'border-ij-accent bg-ij-accent font-semibold text-white'
                   : 'border-ij-border bg-ij-surface text-ij-text-muted hover:border-ij-border-strong hover:text-ij-text',
@@ -216,36 +234,25 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
         </div>
       </div>
 
-      {filteredSyntheses.length > 0 ? (
-        <section aria-label='Fiches synthèse' data-testid='fondamentaux-syntheses'>
-          <h2 className='text-2xl font-bold tracking-tight text-ij-text'>Synthèses par thème</h2>
-          <p className='mt-1 text-sm text-ij-text-muted'>
-            L’essentiel en modules courts, tableaux et auto-test : garde à vue, libertés publiques, juridictions,
-            circonstances aggravantes, police judiciaire, classifications.
+      <section id='fondamentaux-fiches' aria-labelledby='fondamentaux-fiches-title' className='scroll-mt-32 lg:scroll-mt-24'>
+        <div className='flex flex-wrap items-baseline justify-between gap-2'>
+          <h2 id='fondamentaux-fiches-title' className='text-xl font-bold tracking-tight text-ij-text sm:text-2xl'>
+            Fiches du programme
+          </h2>
+          <p className='text-sm tabular-nums text-ij-text-muted' data-testid='fondamentaux-count-total' aria-live='polite'>
+            {remainingCount > 0
+              ? `${visibleFiltered.length} sur ${filtered.length} fiches affichées`
+              : `${filtered.length} fiches`}
           </p>
-          <div className='mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
-            {filteredSyntheses.map((t) => (
-              <Link
-                key={t.slug}
-                href={`${basePath}/${t.slug}`}
-                className='h-card flex min-h-[44px] flex-col justify-center px-5 py-4 transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
-              >
-                <span className='h-eyebrow'>Synthèse</span>
-                <span className='mt-1.5 font-ij-serif text-lg font-bold leading-snug text-ij-text'>{t.titre}</span>
-                <span className='mt-1 line-clamp-2 text-xs leading-snug text-ij-text-muted'>{t.description}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
+        </div>
+      </section>
       <ul
         ref={listRef}
         data-testid='fondamentaux-grid'
         data-reduced-motion={rm}
         className='grid gap-3 sm:grid-cols-2'
       >
-        {filtered.map((it) => {
+        {visibleFiltered.map((it) => {
           const show = revealed[it.slug] ?? false;
           return (
             <li
@@ -264,7 +271,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
               <Link
                 href={`${basePath}/${it.slug}`}
                 className={cn(
-                  'h-card block p-5 transition-transform duration-200 motion-safe:hover:-translate-y-0.5',
+                  'h-card block p-4 transition-transform sm:p-5 duration-200 motion-safe:hover:-translate-y-0.5',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                 )}
               >
@@ -281,7 +288,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                     ) : null}
                     {it.themeLabel ? (
                       <span
-                        className='rounded-md border border-ij-border/70 bg-ij-surface-2/60 px-2 py-0.5 font-ij-sans text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted'
+                        className='rounded-md border border-ij-border/70 bg-ij-surface-2/60 px-2 py-0.5 font-ij-sans text-xs font-semibold uppercase tracking-wide text-ij-text-muted'
                         title='Thème du programme'
                       >
                         {it.themeLabel}
@@ -295,13 +302,13 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                   </p>
                 ) : null}
                 {it.description ? (
-                  <p className='mt-2 line-clamp-2 font-ij-sans text-sm leading-snug text-ij-text-muted'>
+                  <p className='mt-2 line-clamp-2 font-ij-sans text-[15px] leading-snug text-ij-text-muted'>
                     {it.description}
                   </p>
                 ) : null}
                 {it.loi2025 ? (
                   <span
-                    className='mt-2 inline-flex w-fit items-center rounded-md border border-ij-accent/35 bg-ij-accent/10 px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-ij-accent'
+                    className='mt-2 inline-flex w-fit items-center rounded-md border border-ij-accent/35 bg-ij-accent/10 px-2 py-0.5 font-ij-sans text-xs font-semibold text-ij-accent'
                     data-testid='fondamentaux-badge-2025'
                   >
                     Mise à jour 2025
@@ -330,13 +337,16 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                           t !== 'synthèse-46' &&
                           t !== '2F.1.b' &&
                           !/^F\d{2}$/.test(t) &&
-                          !/^Partie [IVX]+$/i.test(t),
+                          !/^Partie [IVX]+$/i.test(t) &&
+                          // Pas de doublon avec le thème déjà affiché en haut de carte.
+                          t.toLocaleLowerCase('fr-FR') !== (it.themeLabel ?? '').toLocaleLowerCase('fr-FR'),
                       )
-                      .slice(0, 5)
+                      // Tags max 2 (lot C) : au-delà, la carte devient illisible.
+                      .slice(0, 2)
                       .map((t) => (
                         <span
                           key={t}
-                          className='rounded-md border border-ij-border bg-ij-surface-2 px-2 py-0.5 font-ij-sans text-[11px] font-medium text-ij-text'
+                          className='rounded-md border border-ij-border bg-ij-surface-2 px-2 py-0.5 font-ij-sans text-xs font-medium text-ij-text'
                         >
                           {t}
                         </span>
@@ -349,9 +359,52 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
         })}
       </ul>
 
+      {remainingCount > 0 ? (
+        <div className='flex flex-wrap items-center justify-center gap-2'>
+          <button
+            type='button'
+            onClick={() => setVisibleCount((c) => c + FONDAMENTAUX_PAGE_SIZE)}
+            className='inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          >
+            Afficher plus ({Math.min(FONDAMENTAUX_PAGE_SIZE, remainingCount)} suivantes · {remainingCount} restantes)
+          </button>
+          <button
+            type='button'
+            onClick={() => setVisibleCount(filtered.length)}
+            className='inline-flex min-h-11 items-center rounded-full border border-ij-border bg-ij-surface px-5 py-2.5 text-sm font-semibold text-ij-text-muted transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          >
+            Tout afficher ({filtered.length})
+          </button>
+        </div>
+      ) : null}
+
+      {filteredSyntheses.length > 0 ? (
+        <section id='fondamentaux-syntheses' aria-label='Fiches synthèse' data-testid='fondamentaux-syntheses' className='scroll-mt-32 lg:scroll-mt-24'>
+          <h2 className='text-xl font-bold sm:text-2xl tracking-tight text-ij-text'>Synthèses par thème</h2>
+          <p className='mt-1 text-[15px] leading-relaxed text-ij-text-muted'>
+            L’essentiel en modules courts, tableaux et auto-test : garde à vue, libertés publiques, juridictions,
+            circonstances aggravantes, police judiciaire, classifications.
+          </p>
+          <div className='mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+            {filteredSyntheses.map((t) => (
+              <Link
+                key={t.slug}
+                href={`${basePath}/${t.slug}`}
+                className='h-card flex min-h-[44px] flex-col justify-center px-4 py-4 sm:px-5 transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              >
+                <span className='h-eyebrow'>Synthèse</span>
+                <span className='mt-1.5 font-ij-serif text-lg font-bold leading-snug text-ij-text'>{t.titre}</span>
+                <span className='mt-1 line-clamp-2 text-[13px] leading-snug text-ij-text-muted'>{t.description}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+
       {filtered.length === 0 && filteredSyntheses.length > 0 ? (
         <p className='rounded-2xl border border-dashed border-ij-border bg-ij-surface px-6 py-6 text-center font-ij-sans text-sm text-ij-text-muted' role='status'>
-          Aucune fiche ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'} — les synthèses ci-dessus, si.
+          Aucune fiche ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'} — les synthèses ci-dessous, si.
         </p>
       ) : null}
       {filtered.length === 0 && filteredSyntheses.length === 0 ? (

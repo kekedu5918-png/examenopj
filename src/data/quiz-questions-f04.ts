@@ -8,7 +8,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "La discrimination commise par une personne dépositaire de l'autorité publique ou chargée d'une mission de service public (refus d'un droit, d'un bien, d'un service…) est réprimée par l'art. 432-7 C.P.",
+    explication:
+      "La discrimination commise par une personne dépositaire de l'autorité publique ou chargée d'une mission de service public (refus d'un droit, d'un bien, d'un service…) est réprimée par l'art. 432-7 C.P.",
   },
   {
     id: 'f04-q02',
@@ -17,7 +18,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "L'agent public qui s'introduit ou tente de s'introduire dans le domicile d'autrui contre son gré, hors les cas prévus par la loi : art. 432-8 C.P. La qualité publique de l'auteur fait la qualification.",
+    explication:
+      "L'agent public qui s'introduit ou tente de s'introduire dans le domicile d'autrui contre son gré, hors les cas prévus par la loi : art. 432-8 C.P. La qualité publique de l'auteur fait la qualification.",
   },
   {
     id: 'f04-q03',
@@ -26,7 +28,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Détourner, supprimer, ouvrir ou prendre frauduleusement connaissance de correspondances par un agent public : art. 432-9 C.P., atteinte au secret des correspondances commise dans l'exercice des fonctions.",
+    explication:
+      "Détourner, supprimer, ouvrir ou prendre frauduleusement connaissance de correspondances par un agent public : art. 432-9 C.P., atteinte au secret des correspondances commise dans l'exercice des fonctions.",
   },
   {
     id: 'f04-q04',
@@ -34,8 +37,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     options: [
       'L’acceptation d’un pot-de-vin pour classer sans suite',
       'Percevoir une somme indue au titre d’impôt ou taxe, ou accorder illégalement une exonération ou franchise de droits, contributions, impôts ou taxes publics',
-      'Un faux certificat médical',
-      'Une injure publique',
+      'L’outrage est constitué par des paroles, gestes, menaces, écrits ou envois non publics portant atteinte à la dignité ou au respect dû à la fonction, sans violence physique',
+      'La sollicitation ou l’agrément d’offres, promesses, dons ou avantages pour accomplir ou s’abstenir d’accomplir un acte de sa fonction',
     ],
     correctIndex: 1,
     theme: 4,
@@ -49,21 +52,28 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Trafic d'influence passif : art. 432-11 2° C.P. — l'agent public sollicite ou agrée un avantage pour abuser de son influence afin de faire obtenir une décision favorable. Le 1° vise la corruption, c'est-à-dire l'acte de sa propre fonction.",
+    explication:
+      "Trafic d'influence passif : art. 432-11 2° C.P. — l'agent public sollicite ou agrée un avantage pour abuser de son influence afin de faire obtenir une décision favorable. Le 1° vise la corruption, c'est-à-dire l'acte de sa propre fonction.",
   },
   {
     id: 'f04-q06',
     question: 'Le trafic d’influence actif est incriminé par :',
     options: ['432-11 C.P.', '433-1 C.P.', '433-2 C.P.', '434-1 C.P.'],
-    correctIndex: 2,
+    correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Trafic d'influence actif : art. 433-2 C.P., côté particulier qui propose un avantage à l'agent pour qu'il abuse de son influence. Le versant passif, côté agent, est à l'art. 432-11.",
+    explication:
+      "Trafic d'influence actif : art. 433-1 C.P., côté particulier qui propose un avantage à une personne publique pour qu'elle abuse de son influence. L'art. 433-2 vise un autre comportement : le particulier qui sollicite ou agrée des avantages pour abuser de sa propre influence. Le versant passif, côté agent, est à l'art. 432-11.",
   },
   {
     id: 'f04-q07',
     question: "L'outrage suppose notamment que les propos ou écrits soient :",
-    options: ['Publiés à la presse', 'Non publics et adressés à l’agent', 'Rendus devant tribunal seulement', 'Diffusés sur internet uniquement'],
+    options: [
+      'La personne est l’ascendant, le descendant, le frère, la sœur ou le conjoint de l’auteur, ou tenue au secret professionnel',
+      'Non publics et adressés à l’agent',
+      'La sollicitation ou l’agrément d’offres, promesses, dons ou avantages pour accomplir ou s’abstenir d’accomplir un acte de sa fonction',
+      'Diffusés sur internet uniquement',
+    ],
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
@@ -85,7 +95,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Ne pas informer les autorités d'un crime dont on a connaissance et dont il est encore possible de prévenir ou limiter les effets (ou dont les auteurs sont susceptibles de commettre de nouveaux crimes) : art. 434-1 C.P.",
+    explication:
+      "Ne pas informer les autorités d'un crime dont on a connaissance et dont il est encore possible de prévenir ou limiter les effets (ou dont les auteurs sont susceptibles de commettre de nouveaux crimes) : art. 434-1 C.P.",
   },
   {
     id: 'f04-q10',
@@ -94,7 +105,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Le témoignage mensonger fait sous serment devant une juridiction ou un officier de police judiciaire agissant sur commission rogatoire relève de l'art. 434-13 C.P. Sans serment, pas de faux témoignage.",
+    explication:
+      "Le témoignage mensonger fait sous serment devant une juridiction ou un officier de police judiciaire agissant sur commission rogatoire relève de l'art. 434-13 C.P. Sans serment, pas de faux témoignage.",
   },
   {
     id: 'f04-q11',
@@ -103,7 +115,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Faux ou usage de faux dans un document administratif délivré par une administration publique aux fins de constater un droit, une identité ou une qualité : art. 441-2 C.P., délit aggravé par rapport au faux de droit commun (441-1).",
+    explication:
+      'Faux ou usage de faux dans un document administratif délivré par une administration publique aux fins de constater un droit, une identité ou une qualité : art. 441-2 C.P., délit aggravé par rapport au faux de droit commun (441-1).',
   },
   {
     id: 'f04-q12',
@@ -112,7 +125,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Le faux dans une écriture publique ou authentique (acte notarié, acte d'état civil…) est un crime : art. 441-4 C.P. La confiance attachée à l'acte authentique explique ce saut de gravité.",
+    explication:
+      "Le faux dans une écriture publique ou authentique (acte notarié, acte d'état civil…) est un crime : art. 441-4 C.P. La confiance attachée à l'acte authentique explique ce saut de gravité.",
   },
   {
     id: 'f04-q13',
@@ -121,7 +135,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Établir ou utiliser une attestation ou un certificat faisant état de faits matériellement inexacts, ou falsifier un certificat originairement sincère : art. 441-7 C.P.",
+    explication:
+      'Établir ou utiliser une attestation ou un certificat faisant état de faits matériellement inexacts, ou falsifier un certificat originairement sincère : art. 441-7 C.P.',
   },
   {
     id: 'f04-q14',
@@ -139,12 +154,18 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: "Corruption passive : art. 432-11 1° C.P. — l'agent public sollicite ou agrée un avantage pour accomplir (ou s'abstenir d'accomplir) un acte de sa fonction. Si l'avantage vise à abuser de son influence sur une autre autorité, c'est le trafic d'influence (2°).",
+    explication:
+      "Corruption passive : art. 432-11 1° C.P. — l'agent public sollicite ou agrée un avantage pour accomplir (ou s'abstenir d'accomplir) un acte de sa fonction. Si l'avantage vise à abuser de son influence sur une autre autorité, c'est le trafic d'influence (2°).",
   },
   {
     id: 'f04-q16',
     question: 'L’usage de faux commis avec les moyens du 441-1 est :',
-    options: ['Une impunité si l’auteur regrette', 'Une infraction autonome', 'Absorbé par le faux initial', 'Une simple contravention'],
+    options: [
+      'Une impunité si l’auteur regrette',
+      'Une infraction autonome',
+      'Absorbé par le faux initial',
+      'Une simple contravention',
+    ],
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',

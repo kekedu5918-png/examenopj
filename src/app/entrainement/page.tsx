@@ -28,7 +28,7 @@ type CardExamFocus = ExamNumber | 'transversal';
 
 const entTitle = 'Entraînement — Examen OPJ';
 const entDescription =
-  'Outils classés par épreuve : DPS (écrit 1), procédure et dossier (écrit 2), oral — plus le transversal (parcours, sujets blancs).';
+  'Les outils, classés par épreuve : écrit 1 (droit pénal), écrit 2 (procédure), oral — et ce qui sert aux trois : parcours, examen blanc.';
 
 export const metadata: Metadata = {
   title: entTitle,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   ...openGraphForPage('/entrainement', entTitle, entDescription),
 };
 
-const iconClass = 'size-8 shrink-0 text-[#1b4d3e]';
+const iconClass = 'size-6 shrink-0 text-[#1b4d3e]';
 const stroke = 1.75;
 
 type HubCard = {
@@ -50,6 +50,8 @@ type HubCard = {
   badge: string | null;
   badgeClass?: string;
   exam: CardExamFocus;
+  /** Durée indicative d’une session, affichée sur la carte. */
+  duration: string;
 };
 
 function ExamTag({ n }: { n: CardExamFocus }) {
@@ -72,27 +74,30 @@ const cardsE1: HubCard[] = [
     href: '/entrainement/quiz',
     Icon: Target,
     title: 'Quiz',
-    desc: 'QCM par thème du programme, domaine DPS/DPG/procédure ou mode global — socle Épreuve 1.',
+    desc: 'QCM par thème : droit pénal, procédure, ou tout mélangé. Corrigés aussitôt.',
     badge: 'Banque de questions',
     badgeClass: 'bg-white text-[#c0392b]',
     exam: 1,
+    duration: '≈ 5 min',
   },
   {
     href: '/entrainement/flashcards',
     Icon: Layers2,
     title: 'Flashcards',
-    desc: 'Éléments constitutifs et titres du programme : mémorisation active pour l’écrit.',
-    badge: '164 infractions',
+    desc: 'Les éléments constitutifs, à restituer de mémoire — pas à relire.',
+    badge: '168 infractions',
     badgeClass: 'bg-white text-[#c0392b]',
     exam: 1,
+    duration: '≈ 5 min',
   },
   {
     href: '/entrainement/recapitulatif',
     Icon: BarChart3,
     title: 'Tableau récapitulatif',
-    desc: 'Vue synthétique légal / matériel / moral — utile dissertation et cas pratiques.',
+    desc: 'Toutes les infractions côte à côte : légal, matériel, moral. Pour comparer les voisines avant un sujet.',
     badge: null,
     exam: 1,
+    duration: '≈ 10 min',
   },
 ];
 
@@ -101,36 +106,40 @@ const cardsE2: HubCard[] = [
     href: '/entrainement/articulation',
     Icon: ClipboardList,
     title: 'Articulation de procédure',
-    desc: 'Cartouches qualification / actes — cœur de l’épreuve dossier.',
+    desc: 'Enchaîner les cartouches d’une enquête, dans l’ordre, sans trou.',
     badge: 'Cartouches',
     badgeClass: 'bg-white text-[#9a6b12]',
     exam: 2,
+    duration: '≈ 15 min',
   },
   {
     href: '/entrainement/redaction-pv',
     Icon: PenLine,
     title: 'Atelier rédaction PV',
-    desc: 'Gabarit officiel, mentions légales et correction IA (Premium).',
+    desc: 'Rédiger un PV dans les formes, mentions comprises. Correction IA en Premium.',
     badge: 'IA',
     badgeClass: 'bg-[#e8efe9] text-[#1b4d3e]',
     exam: 2,
+    duration: '≈ 20 min',
   },
   {
     href: '/enquetes',
     Icon: FileText,
     title: 'Enquêtes type examen OPJ',
-    desc: 'Planches complètes : sujet, PV, articulation — pont vers épreuve 2.',
+    desc: 'Des dossiers complets : sujet, articulation, PV — le format de l’épreuve 2.',
     badge: null,
     exam: 2,
+    duration: '≈ 30 min',
   },
   {
     href: '/entrainement/rapport-synthese',
     Icon: FileText,
     title: 'Rapport de synthèse',
-    desc: 'Dossiers type parquet, onglets et chronologie pour la rédaction sous contrainte.',
+    desc: 'Synthétiser un dossier pour le parquet : faits, enquête, conclusion — au minuteur.',
     badge: 'IA',
     badgeClass: 'bg-[#e8efe9] text-[#1b4d3e]',
     exam: 2,
+    duration: '≈ 25 min',
   },
 ];
 
@@ -139,17 +148,19 @@ const cardsE3: HubCard[] = [
     href: '/epreuves/epreuve-3',
     Icon: Mic,
     title: 'Méthode Épreuve 3',
-    desc: 'Structure du compte-rendu, axes et pièges fréquents devant le jury.',
+    desc: 'Le compte rendu au magistrat : les 5 blocs, et les questions qui reviennent.',
     badge: null,
     exam: 3,
+    duration: '≈ 10 min',
   },
   {
     href: '/infractions',
     Icon: BookOpen,
     title: 'Référentiel infractions',
-    desc: 'Répondre avec précision sur qualification et éléments — utile aux questions orales.',
+    desc: 'La qualification exacte, article à l’appui — ce que le jury demande après l’exposé.',
     badge: null,
     exam: 3,
+    duration: '≈ 10 min',
   },
 ];
 
@@ -158,41 +169,45 @@ const cardsTransversal: HubCard[] = [
     href: '/entrainement/examen-blanc',
     Icon: Timer,
     title: 'Examen blanc chronométré',
-    desc: 'Trois sujets fictifs au format des épreuves, minuteur, grille sur 20 et corrigé type (Premium).',
+    desc: 'Deux jeux de sujets fictifs, au minuteur, copie sauvegardée. Corrigé seulement après soumission (Premium).',
     badge: 'Premium',
     badgeClass: 'bg-white text-[#9a6b12]',
     exam: 'transversal',
+    duration: '≈ 3 h',
   },
   {
     href: '/entrainement/parcours/cadres-enquetes',
     Icon: Route,
     title: 'Parcours cadres d’enquête',
-    desc: 'Flagrance, GAV, enquête préliminaire — leçons courtes, QCM et synthèse débloquée (compte).',
+    desc: 'Flagrance, garde à vue, préliminaire : leçons courtes, QCM, synthèse à débloquer (compte).',
     badge: 'Parcours',
     badgeClass: 'bg-white text-[#9a6b12]',
     exam: 'transversal',
+    duration: '≈ 10 min par leçon',
   },
   {
     href: '/epreuves',
     Icon: Sparkles,
     title: 'Les 3 épreuves',
-    desc: 'Vue d’ensemble des attendus et accès direct à chaque épreuve.',
+    desc: 'Durées, coefficients, ce qui se note — pour chaque épreuve.',
     badge: null,
     exam: 'transversal',
+    duration: '≈ 5 min',
   },
   {
     href: '/fondamentaux',
     Icon: BookOpen,
     title: 'Fondamentaux',
-    desc: 'Synthèses procédure et thématiques : cadres, GAV, perquisitions, fiches filtrables.',
+    desc: '46 fiches de procédure : cadres, garde à vue, perquisitions — l’essentiel en 5 lignes, le détail dessous.',
     badge: null,
     exam: 'transversal',
+    duration: '≈ 10 min par fiche',
   },
 ];
 
 function CardGrid({ items }: { items: HubCard[] }) {
   return (
-    <div className='grid gap-6 md:grid-cols-2'>
+    <div className='grid gap-3 sm:gap-4 md:grid-cols-2'>
       {items.map((c) => {
         const { Icon } = c;
         return (
@@ -201,7 +216,7 @@ function CardGrid({ items }: { items: HubCard[] }) {
             href={c.href}
             className='group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/50'
           >
-            <GlassCard padding='p-6' radius='3xl' topGlow className='h-full transition hover:border-[#1b4d3e]/25'>
+            <GlassCard padding='p-4' radius='3xl' topGlow className='h-full transition hover:border-[#1b4d3e]/25'>
               <div className='flex items-start justify-between gap-3'>
                 <Icon className={iconClass} strokeWidth={stroke} aria-hidden />
                 <div className='flex shrink-0 flex-wrap items-center justify-end gap-1'>
@@ -211,9 +226,12 @@ function CardGrid({ items }: { items: HubCard[] }) {
                   ) : null}
                 </div>
               </div>
-              <h3 className='mt-4 font-sans text-xl font-extrabold tracking-tight text-[#111113]'>{c.title}</h3>
-              <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>{c.desc}</p>
-              <p className='mt-4 text-sm font-semibold text-[#1b4d3e]'>Ouvrir →</p>
+              <h3 className='mt-2 font-sans text-lg font-extrabold tracking-tight text-[#111113]'>{c.title}</h3>
+              <p className='mt-1 text-sm leading-snug text-[#5f5f64]'>{c.desc}</p>
+              <p className='mt-2.5 flex items-baseline justify-between gap-3'>
+                <span className='text-sm font-semibold text-[#1b4d3e]'>Ouvrir →</span>
+                <span className='text-xs font-medium tabular-nums text-[#5f5f64]'>{c.duration}</span>
+              </p>
             </GlassCard>
           </Link>
         );
@@ -235,13 +253,13 @@ function SectionBlock({
 }) {
   return (
     <section className='scroll-mt-24' aria-labelledby={`ent-${examNum}`}>
-      <div className='mb-6 flex flex-wrap items-baseline gap-3'>
+      <div className='mb-3 flex flex-wrap items-baseline gap-3'>
         <ExamTag n={examNum} />
         <h2 id={`ent-${examNum}`} className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-[#111113] md:text-2xl'>
           {title}
         </h2>
       </div>
-      <p className='mb-6 max-w-3xl text-sm text-[#5f5f64]'>{subtitle}</p>
+      <p className='mb-4 max-w-3xl text-sm text-[#5f5f64]'>{subtitle}</p>
       {children}
     </section>
   );
@@ -257,15 +275,50 @@ export default function EntrainementHubPage() {
         titleAs='h1'
         titleGradient
         size='display'
-        subtitle='Chaque outil est étiqueté E1 / E2 / E3 selon l’épreuve qu’il sert le plus. Enchaînez d’abord les fondamentaux, puis le mode d’entraînement correspondant.'
-        className='mb-12'
+        subtitle='Classés par épreuve. Tu débutes ? Fais la session « Commence ici », puis choisis ton épreuve.'
+        className='mb-8'
       />
 
-      <div className='space-y-16'>
+      <section className='mb-10 rounded-2xl border border-[#1b4d3e]/30 bg-[#ffffff] p-4 shadow-ij-card sm:p-5' aria-labelledby='ent-commence-ici'>
+        <h2 id='ent-commence-ici' className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-[#111113]'>
+          Commence ici
+        </h2>
+        <p className='mt-1 text-sm text-[#5f5f64]'>
+          Une première session complète, une vingtaine de minutes, dans cet ordre :
+        </p>
+        <ol className='mt-3 grid gap-2 md:grid-cols-3'>
+          {[
+            { href: '/entrainement/quiz', label: '1. Quiz du jour', detail: '5 questions corrigées, pour voir où tu en es.', duration: '≈ 5 min' },
+            { href: '/fondamentaux', label: '2. Une fiche', detail: 'L’essentiel en 5 lignes, puis le détail si besoin.', duration: '≈ 10 min' },
+            { href: '/entrainement/flashcards', label: '3. Cartes', detail: 'Quelques définitions, à restituer de mémoire.', duration: '≈ 5 min' },
+          ].map((step) => (
+            <li key={step.href}>
+              <Link
+                href={step.href}
+                className='block h-full rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2.5 transition hover:border-[#1b4d3e]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/50'
+              >
+                <span className='flex items-baseline justify-between gap-2'>
+                  <span className='font-semibold text-[#111113]'>{step.label}</span>
+                  <span className='text-xs font-medium tabular-nums text-[#5f5f64]'>{step.duration}</span>
+                </span>
+                <span className='mt-0.5 block text-[13px] leading-snug text-[#5f5f64]'>{step.detail}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <p className='mt-3 border-t border-[#e6e6e1] pt-2.5 text-[13px] leading-snug text-[#5f5f64]'>
+          <strong className='text-[#111113]'>Légende :</strong>{' '}
+          <strong className='text-[#111113]'>E1</strong> = écrit 1, droit pénal (un thème à qualifier) ·{' '}
+          <strong className='text-[#111113]'>E2</strong> = écrit 2, procédure (un dossier à traiter) ·{' '}
+          <strong className='text-[#111113]'>E3</strong> = l’oral. Le jour J, seuls les codes sont autorisés, aux trois épreuves.
+        </p>
+      </section>
+
+      <div className='space-y-10'>
         <SectionBlock
           examNum={1}
           title={EXAM_SHORT_LABEL[1]}
-          subtitle='Dissertation ou cas pratique sans documents : qualifications du programme, structure PRQC, peines et compétence lorsque le sujet l’exige.'
+          subtitle='Un thème, des infractions à démontrer : matériel, moral, légal. Les peines se vérifient dans le code, pas de mémoire.'
         >
           <CardGrid items={cardsE1} />
         </SectionBlock>
@@ -273,7 +326,7 @@ export default function EntrainementHubPage() {
         <SectionBlock
           examNum={2}
           title={EXAM_SHORT_LABEL[2]}
-          subtitle='Dossier avec codes : articulation, PV, questions ciblées — calé sur la même logique que les sujets blancs et les enquêtes type examen OPJ.'
+          subtitle='Un dossier, des actes à enchaîner : articulation, PV demandés, rapport. Codes ouverts, comme le jour J.'
         >
           <CardGrid items={cardsE2} />
         </SectionBlock>
@@ -281,17 +334,17 @@ export default function EntrainementHubPage() {
         <SectionBlock
           examNum={3}
           title={EXAM_SHORT_LABEL[3]}
-          subtitle='Synthèse orale et réponses jury : précision technique + posture professionnelle.'
+          subtitle='Rendre compte à un magistrat en 20 minutes : chapeau, faits, qualifications, demandes. Puis répondre à ses questions.'
         >
           <CardGrid items={cardsE3} />
         </SectionBlock>
 
-        <section className='border-t border-[#e6e6e1] pt-12' aria-labelledby='ent-transversal'>
+        <section className='border-t border-[#e6e6e1] pt-8' aria-labelledby='ent-transversal'>
           <h2 id='ent-transversal' className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-[#111113] md:text-2xl'>
             Transversal
           </h2>
-          <p className='mt-2 mb-6 max-w-3xl text-sm text-[#5f5f64]'>
-            Parcours complet, simulations trois épreuves et guide : à combiner avec les sections ci-dessus.
+          <p className='mt-2 mb-4 max-w-3xl text-sm text-[#5f5f64]'>
+            Ce qui sert aux trois épreuves : sujets entiers, parcours, fiches.
           </p>
           <CardGrid items={cardsTransversal} />
         </section>

@@ -9,6 +9,8 @@ export type Aggravante = {
   article: string;
   categorie: string;
   effet: string;
+  /** Fiches exemples liées, avec leur peine aggravée de référence. */
+  exemples?: { infraction: string; slug: string; peineAggravee: string }[];
 };
 
 /**
@@ -75,6 +77,23 @@ export function AggravantesGrille({ items }: { items: Aggravante[] }) {
               </span>
             </div>
             <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{i.effet}</p>
+            {i.exemples && i.exemples.length > 0 ? (
+              <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>
+                Dans les fiches :{' '}
+                {i.exemples.map((ex, index) => (
+                  <span key={ex.slug}>
+                    {index > 0 ? ' · ' : ''}
+                    <a
+                      href={`/infractions/${ex.slug}`}
+                      className='font-semibold text-ij-accent underline-offset-2 hover:underline'
+                    >
+                      {ex.infraction}
+                    </a>{' '}
+                    — peine aggravée de référence : {ex.peineAggravee}
+                  </span>
+                ))}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>

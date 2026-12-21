@@ -1,51 +1,16 @@
 import Link from 'next/link';
 
+import { ComparatifTable } from '@/components/content/ComparatifTable';
 import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
 import { SyntheseAutoTest } from '@/components/fondamentaux/synthese/SyntheseAutoTest';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
+import { PageSommaire } from '@/components/layout/PageSommaire';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import type { SyntheseTheme } from '@/data/syntheses-types';
 
 function Tableau({ colonnes, lignes }: { colonnes: string[]; lignes: string[][] }) {
-  return (
-    <div className='rounded-xl border border-ij-border/50 bg-ij-surface'>
-      <div className='space-y-3 p-4 sm:hidden'>
-        {lignes.map((ligne, i) => (
-          <div key={i} className='rounded-lg border border-ij-border/40 p-3'>
-            {colonnes.map((c, j) => (
-              <p key={c} className='text-sm leading-relaxed text-ij-text'>
-                <span className='font-semibold text-ij-text-muted'>{c} : </span>
-                {ligne[j] ?? '—'}
-              </p>
-            ))}
-          </div>
-        ))}
-      </div>
-      <table className='hidden w-full text-left text-sm sm:table'>
-        <thead>
-          <tr className='border-b border-ij-border/35'>
-            {colonnes.map((c) => (
-              <th key={c} scope='col' className='px-4 py-3 font-semibold text-ij-text-muted'>
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {lignes.map((ligne, i) => (
-            <tr key={i} className='border-b border-ij-border/25 last:border-0'>
-              {colonnes.map((c, j) => (
-                <td key={c} className='px-4 py-3 align-top text-ij-text'>
-                  {ligne[j] ?? '—'}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return <ComparatifTable colonnes={colonnes} lignes={lignes} />;
 }
 
 /**
@@ -63,9 +28,11 @@ export function SyntheseThemePage({
   children?: React.ReactNode;
 }) {
   return (
-    <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.fondamentaux} pad='default'>
+    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.fondamentaux} pad='tight'>
       <ReadingProgressTracker slug={theme.slug} title={theme.titre} kind='Synthèse' />
-      <nav className='mb-6 text-sm text-ij-text-muted'>
+      <div className='lg:grid lg:grid-cols-[minmax(0,42rem)_13rem] lg:justify-center lg:gap-8 xl:gap-10'>
+      <div className='min-w-0'>
+      <nav className='mb-3 text-sm text-ij-text-muted'>
         <Link href='/fondamentaux' className='text-ij-accent'>
           Fondamentaux
         </Link>
@@ -78,7 +45,7 @@ export function SyntheseThemePage({
       <SectionTitle badge={badge} title={theme.titre} subtitle={theme.description} titleAs='h1' />
       <p className='mt-3 text-xs text-ij-text-subtle'>Source : {theme.source}.</p>
 
-      <div className='mt-8 grid grid-cols-2 gap-3 md:grid-cols-4'>
+      <div className='mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4'>
         {theme.stats.map((s) => (
           <div key={s.label} className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
             <p className='font-ij-display text-2xl font-semibold text-ij-text'>{s.valeur}</p>
@@ -87,27 +54,27 @@ export function SyntheseThemePage({
         ))}
       </div>
 
-      <nav aria-label='Sommaire de la synthèse' className='mt-6 flex flex-wrap gap-2'>
+      <nav aria-label='Sommaire de la synthèse' className='mt-5 flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:hidden'>
         {theme.sections.map((s) => (
           <a
             key={s.id}
             href={`#${s.id}`}
-            className='inline-flex min-h-[44px] items-center rounded-full border border-ij-border bg-ij-surface px-4 text-sm font-semibold text-ij-text'
+            className='inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-ij-border bg-ij-surface px-4 text-sm font-semibold text-ij-text'
           >
             {s.titre}
           </a>
         ))}
         <a
           href='#auto-test'
-          className='inline-flex min-h-[44px] items-center rounded-full border border-ij-border bg-ij-surface px-4 text-sm font-semibold text-ij-text'
+          className='inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-ij-border bg-ij-surface px-4 text-sm font-semibold text-ij-text'
         >
           Auto-test
         </a>
       </nav>
 
-      <div className='mt-12 space-y-14'>
+      <div className='mt-8 space-y-10'>
         {theme.sections.map((section, index) => (
-          <section key={section.id} id={section.id} className='scroll-mt-24 space-y-4'>
+          <section key={section.id} id={section.id} className='scroll-mt-32 space-y-4'>
             <h2 className='font-ij-display text-2xl font-semibold tracking-tight text-ij-text'>
               {index + 1}. {section.titre}
             </h2>
@@ -135,7 +102,7 @@ export function SyntheseThemePage({
 
         {children}
 
-        <section id='auto-test' className='scroll-mt-24 space-y-4'>
+        <section id='auto-test' className='scroll-mt-32 space-y-4'>
           <h2 className='font-ij-display text-2xl font-semibold tracking-tight text-ij-text'>
             Auto-test : délais et seuils par cœur
           </h2>
@@ -171,6 +138,14 @@ export function SyntheseThemePage({
             </details>
           ) : null}
         </section>
+      </div>
+      </div>
+      <PageSommaire
+        items={[
+          ...theme.sections.map((sec) => ({ id: sec.id, label: sec.titre })),
+          { id: 'auto-test', label: 'Auto-test' },
+        ]}
+      />
       </div>
     </InteriorPageShell>
   );

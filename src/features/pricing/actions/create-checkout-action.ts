@@ -14,6 +14,7 @@ import {
   signupPathForOffer,
 } from '@/features/pricing/offers';
 import type { Price } from '@/features/pricing/types';
+import { CHECKOUT_UNAVAILABLE_MESSAGE, evaluateCheckoutGuard } from '@/libs/stripe/checkout-guard';
 import { getStripeAdmin } from '@/libs/stripe/stripe-admin';
 import { getURL } from '@/utils/get-url';
 
@@ -34,11 +35,20 @@ export type CreateCheckoutResult =
  *
  * Anti double achat côté serveur : Pass actif -> pas de nouveau checkout Pass
  * (idem abonnement mensuel actif), redirection vers le compte avec message.
+ *
+ * Garde P0-4 : checkout fermé par défaut (`checkout-guard.ts`). Sans
+ * activation explicite — et, en live, sans second verrou explicite —
+ * aucune session n'est créée, avant même l'auth, la résolution de prix
+ * ou la création du client Stripe. Les prix affichés restent inchangés.
  */
 export async function createCheckoutAction(args: {
   offer?: OfferId | string;
   price?: Price;
 }): Promise<CreateCheckoutResult> {
+  if (!evaluateCheckoutGuard().allowed) {
+    return { ok: false, error: CHECKOUT_UNAVAILABLE_MESSAGE };
+  }
+
   const offer: OfferId | null =
     parseOfferParam(args.offer) ??
     (args.price ? (args.price.type === 'recurring' ? 'mensuel' : 'pass') : null);

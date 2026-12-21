@@ -27,6 +27,7 @@ import type {
 } from '@/features/entrainement/types';
 import { getFlashcardSchedule } from '@/features/examenopj/actions/get-flashcard-schedule';
 import { recordFlashcardReview } from '@/features/examenopj/actions/record-flashcard-review';
+import { buildFlashcardsReturn } from '@/lib/session-return';
 import { cn } from '@/utils/cn';
 
 import { FlashcardInterface } from './FlashcardInterface';
@@ -94,6 +95,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   const [know, setKnow] = useState(0);
   const [review, setReview] = useState(0);
   const [dontKnow, setDontKnow] = useState(0);
+  const [sessionKnowIds, setSessionKnowIds] = useState<string[]>([]);
   const [sessionReviewIds, setSessionReviewIds] = useState<string[]>([]);
   const [sessionDontKnowIds, setSessionDontKnowIds] = useState<string[]>([]);
   const [schedule, setSchedule] = useState<FlashcardSchedule>({});
@@ -263,6 +265,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
         setKnow(0);
         setReview(0);
         setDontKnow(0);
+        setSessionKnowIds([]);
         setSessionReviewIds([]);
         setSessionDontKnowIds([]);
         exitToResultRef.current = false;
@@ -317,7 +320,10 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       setSchedule(loadFlashcardSchedule());
       void recordFlashcardReview({ cardId: id, scope: progressScope, bucket: kind });
 
-      if (kind === 'know') setKnow((n) => n + 1);
+      if (kind === 'know') {
+        setKnow((n) => n + 1);
+        setSessionKnowIds((r) => [...r, id]);
+      }
       else if (kind === 'review') {
         setReview((n) => n + 1);
         setSessionReviewIds((r) => [...r, id]);
@@ -390,6 +396,29 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
   const dueCounts = { due: preview?.dueCount ?? 0, fresh: preview?.freshCount ?? 0 };
 
   const dueSessionSize = Math.min(20, dueCounts.due, sessionCap);
+
+  // Bilan retour (lot A) : échéances réelles du planning fusionné
+  // local + compte, résultats par thème des cartes effectivement notées.
+  const retour =
+    phase === 'result'
+      ? buildFlashcardsReturn({
+          know,
+          review,
+          dontKnow,
+          scheduleNextReviewAts: Object.values(schedule).map((entry) => entry.nextReviewAt),
+          outcomes: deck
+            .filter(
+              (p) =>
+                sessionKnowIds.includes(p.card.id) ||
+                sessionReviewIds.includes(p.card.id) ||
+                sessionDontKnowIds.includes(p.card.id),
+            )
+            .map((p) => ({
+              themeLabel: themeShortLabel(p.card.theme),
+              ok: sessionKnowIds.includes(p.card.id),
+            })),
+        })
+      : null;
 
   const prepared = index < deck.length ? deck[index] : null;
   const fascMeta = prepared ? themeMeta(prepared.card.theme) : null;
@@ -651,6 +680,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
             maxFlashcardsPerDay != null && flashUsedToday >= maxFlashcardsPerDay
           }
           quotaPerDay={maxFlashcardsPerDay}
+          retour={retour ?? undefined}
           onReviewWeak={handleReviewWeak}
           onRestartAll={handleRestartAll}
           onChangeTheme={handleChangeTheme}

@@ -45,6 +45,13 @@ schemaMemo:
     - Repère: ║ • Auditions, confrontations, expertises ║
     - Repère: ╠══════════════════════════════════════════════════╣
     - Repère: ║ TEMPS 3 — SUITES JUDICIAIRES ║
+essentiel:
+  etiquettes: ["Quoi", "Déroulé", "Réflexes", "Préparation", "Piège"]
+  quoi: "Méthode d'exposé oral en 3 temps : chapeau, déroulé circonstancié, suites judiciaires, pour démontrer sa rigueur procédurale."
+  quand: "Qualifier les faits, déterminer le cadre, dérouler les actes dans l'ordre, anticiper les suites et les nullités."
+  pouvoirs: "10 réflexes devant le jury : article précis à chaque acte, durées citées, cadre justifié, droits notifiés."
+  delai: "30 secondes de structuration mentale avant de parler ; un exposé structuré vaut mieux qu'une récitation désordonnée."
+  piege: "Inventer une règle par peur du silence : dire qu'on vérifierait le texte plutôt qu'affirmer une règle approximative."
 blocs:
   definition: >-
     L'oral OPJ évalue la capacité à mener une procédure de manière structurée et conforme — le jury
@@ -82,7 +89,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 69](/fondamentaux/outils-oral-entrainement-tableau-p69.jpg)
 
 # Outils, méthode et entraînement oral
 

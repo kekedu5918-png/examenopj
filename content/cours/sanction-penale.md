@@ -44,6 +44,13 @@ schemaMemo:
     - Repère: ║ 1re cl. 38€ · 2e 150€ · 3e 450€║
     - Repère: ║ 4e 750€ · 5e 1 500€ (3 000 rec.)║
     - Repère: ╚══════════════════════════════════╝
+essentiel:
+  etiquettes: ["Quoi", "Échelle", "Casier", "Effacement", "Piège"]
+  quoi: "Échelle des peines et casier judiciaire : sanctions, mesures de sûreté, mémoire des condamnations en 3 bulletins."
+  quand: "Réclusion à perpétuité, 30, 20, 15, 10 ans pour les crimes ; emprisonnement jusqu'à 10 ans pour les délits."
+  pouvoirs: "Bulletin 1 intégral pour les magistrats, bulletin 2 pour les administrations, bulletin 3 seul accessible à la personne."
+  delai: "Le bulletin un fait preuve de la récidive ; amnistie et réhabilitation effacent les mentions."
+  piege: "Croire un casier vierge sur le seul bulletin 3 : les bulletins 1 et 2 peuvent contenir des mentions."
 blocs:
   definition: >-
     L'échelle des peines est l'ensemble des sanctions pénales hiérarchisées selon la classification
@@ -92,9 +99,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 45](/fondamentaux/peines-modes-individuation-tableau-p45.jpg)
-![p. 47](/fondamentaux/sanction-penale-tableau-p47.jpg)
-![p. 48](/fondamentaux/sanction-penale-tableau-p48.jpg)
 
 # Sanction pénale, mesures, règles communes de sûreté
 

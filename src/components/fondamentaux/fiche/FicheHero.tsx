@@ -6,7 +6,6 @@ import { cn } from '@/utils/cn';
 
 export type FicheHeroProps = {
   title: string;
-  description: string;
   chapitre: number;
   partie: number;
   loi2025: boolean;
@@ -15,67 +14,48 @@ export type FicheHeroProps = {
   dureeIndicative?: string;
 };
 
+/**
+ * Hero compact : fil d'Ariane en une ligne (sans répéter le titre),
+ * méta chapitre/partie en une ligne, titre. Pas de description : la ligne
+ * Quoi de l'essentiel, juste en dessous, la remplace (doublon supprimé) ;
+ * l'essentiel reste ainsi au premier écran mobile.
+ */
 export function FicheHero({
   title,
-  description,
   chapitre,
   partie,
   loi2025,
   breadcrumbItems,
   dureeIndicative,
 }: FicheHeroProps) {
-  const titleId = 'fiche-hero-title';
+  const parent = breadcrumbItems[0];
+  const meta = [
+    `Chapitre ${chapitre}`,
+    `Partie ${partie}`,
+    ...(loi2025 ? ['MAJ 2025'] : []),
+    ...(dureeIndicative ? [dureeIndicative] : []),
+  ].join(' · ');
 
   return (
-    <header
-      className={cn(
-        'h-card relative overflow-hidden px-6 py-10 sm:px-10',
-      )}
-      data-testid='fiche-hero'
-    >
+    <header className='h-card relative overflow-hidden px-4 py-4 sm:px-8 sm:py-6' data-testid='fiche-hero'>
       <div className='relative'>
-      <nav aria-label='Fil d’Ariane' className='mb-6 text-sm text-ij-text-muted'>
-        <ol className='flex flex-wrap items-center gap-2'>
-          {breadcrumbItems.map((item, i) => (
-            <li key={item.href} className='flex items-center gap-2'>
-              {i > 0 ? <span aria-hidden className='text-ij-text-subtle'>/</span> : null}
-              <Link
-                href={item.href}
-                className='text-ij-accent transition-colors hover:text-ij-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
-      <div className='mb-4 flex flex-wrap items-center gap-2'>
-        <span className='rounded-full border border-ij-border/50 bg-ij-surface/80 px-3 py-1 text-xs font-medium text-ij-text'>
-          Chapitre {chapitre}
-        </span>
-        <span className='rounded-full border border-ij-border/50 bg-ij-surface/80 px-3 py-1 text-xs font-medium text-ij-text-muted'>
-          Partie {partie}
-        </span>
-        {loi2025 ? (
-          <span className='rounded-full border border-ij-accent/40 bg-ij-accent-soft px-3 py-1 text-xs font-medium text-ij-accent'>
-            2025
-          </span>
+        {parent ? (
+          <nav aria-label='Fil d’Ariane' className='text-sm text-ij-text-muted'>
+            <Link
+              href={parent.href}
+              className='inline-flex min-h-11 items-center gap-1 text-ij-accent transition-colors hover:text-ij-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+            >
+              <span aria-hidden>←</span> {parent.label}
+            </Link>
+          </nav>
         ) : null}
-      </div>
-
-      <h1
-        id={titleId}
-        className={cn(
-'font-ij-serif text-3xl font-bold tracking-tight text-ij-text sm:text-4xl',
-        )}
-      >
-        {title}
-      </h1>
-      <p className='mt-4 max-w-3xl text-base text-ij-text-muted'>{description}</p>
-      {dureeIndicative ? (
-        <p className='mt-2 text-sm text-ij-text-subtle'>Durée indicative : {dureeIndicative}</p>
-      ) : null}
+        <p className='mt-1 text-xs font-medium uppercase tracking-wide text-ij-text-muted'>{meta}</p>
+        <h1
+          id='fiche-hero-title'
+          className={cn('mt-1.5 font-ij-serif text-[26px] font-bold leading-tight tracking-tight text-ij-text sm:text-4xl')}
+        >
+          {title}
+        </h1>
       </div>
     </header>
   );

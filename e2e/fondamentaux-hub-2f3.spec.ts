@@ -5,13 +5,16 @@ async function gotoFondamentauxHub(page: import('@playwright/test').Page) {
   await page.goto('/fondamentaux', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'Fondamentaux', level: 1 })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('fondamentaux-grid')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByTestId('fondamentaux-filter-partie').locator('option')).toHaveCount(7, { timeout: 20_000 });
+  // Filtre unique en chips (lot design C) : Tout + Parties I à VI.
+  await expect(page.getByTestId('fondamentaux-filter-partie').getByRole('button')).toHaveCount(7, { timeout: 20_000 });
 }
 
 test.describe('/fondamentaux — 2F.3 (hub)', () => {
   test.describe.configure({ mode: 'serial' });
   test('badge 2025 sur la fiche viol-agressions-sexuelles', async ({ page }) => {
     await gotoFondamentauxHub(page);
+    // Liste bornée (lot A) : déplier avant de chercher une fiche lointaine.
+    await page.getByRole('button', { name: /Tout afficher/ }).click();
     const card = page.locator('[data-fiche-slug="viol-agressions-sexuelles"]');
     await expect(card).toBeVisible();
     await expect(card.getByTestId('fondamentaux-badge-2025')).toHaveText(/Mise à jour 2025/);
@@ -19,10 +22,12 @@ test.describe('/fondamentaux — 2F.3 (hub)', () => {
 
   test('filtre par partie 1 : fiche Partie V absente, flagrance visible', async ({ page }) => {
     await gotoFondamentauxHub(page);
-    const select = page.getByTestId('fondamentaux-filter-partie');
+    const chips = page.getByTestId('fondamentaux-filter-partie');
+    // Liste bornée (lot A) : déplier pour prouver la présence partie V avant filtre.
+    await page.getByRole('button', { name: /Tout afficher/ }).click();
     expect(await page.locator('[data-partie-index="5"]').count()).toBeGreaterThan(0);
-    await select.selectOption('1');
-    await expect(select).toHaveValue('1', { timeout: 10_000 });
+    await chips.getByRole('button', { name: 'Partie I', exact: true }).click();
+    await expect(chips.getByRole('button', { name: 'Partie I', exact: true })).toHaveAttribute('aria-pressed', 'true', { timeout: 10_000 });
     // Aucune fiche de la partie V ne doit rester (plus robuste qu’un slug seul, charge parallèle Playwright)
     await expect
       .poll(async () => page.locator('[data-partie-index="5"]').count(), { timeout: 15_000 })
@@ -49,10 +54,11 @@ test.describe('/fondamentaux — 2F.3 (hub)', () => {
     await expect(page.getByTestId('fondamentaux-card').first()).toHaveAttribute('data-fiche-slug', 'enquete-flagrance');
   });
 
-  test('compteur de fiches cohérent', async ({ page }) => {
+  test('compteur de fiches cohérent (liste bornée)', async ({ page }) => {
     await gotoFondamentauxHub(page);
-    const total = await page.getByTestId('fondamentaux-card').count();
+    const rendered = await page.getByTestId('fondamentaux-card').count();
+    expect(rendered).toBeLessThanOrEqual(12);
     const text = await page.getByTestId('fondamentaux-count-total').textContent();
-    expect(text).toMatch(new RegExp(`${total} fiches`));
+    expect(text).toMatch(new RegExp(`${rendered} sur \\d+ fiches affichées`));
   });
 });

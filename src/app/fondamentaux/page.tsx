@@ -34,44 +34,32 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
   const partiesCouvertes = new Set(items.map((i) => i.partieIndex).filter((n): n is number => n != null)).size;
 
   return (
-    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.coursHub} pad='default'>
-      <header className='mb-8'>
+    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.coursHub} pad='tight'>
+      {/* Premier écran utile (lot A) : titre compact, fiches sans scroll. */}
+      <header className='mb-3 sm:mb-4'>
         <p className='h-eyebrow'>Fondamentaux</p>
-        <h1 className='mt-2 text-4xl font-bold tracking-tight text-ij-text sm:text-5xl'>Fondamentaux</h1>
-        <p className='mt-3 max-w-2xl leading-relaxed text-ij-text-muted sm:text-lg'>
-          {items.length} fiches et les synthèses, rangées par matière. Reprenez exactement où vous vous étiez
-          arrêté — en accès libre, sans compte.
-        </p>
-        <p className='mt-2 text-sm text-ij-text-muted'>
-          Premium ajoute les ateliers PV et rapport, les enquêtes d’entraînement et le quiz illimité.
+        <h1 className='mt-1 text-3xl font-bold leading-tight tracking-tight text-ij-text sm:text-4xl'>Fondamentaux</h1>
+        <p className='mt-1 max-w-3xl text-[15px] leading-snug text-ij-text-muted'>
+          {items.length} fiches et les synthèses, rangées par matière — en accès libre, sans compte.
+          Premium ajoute les ateliers PV et rapport, les enquêtes et le quiz illimité.
         </p>
       </header>
 
       <ResumeReadingCard />
 
 
-      <div
-        className='mb-8 hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4'
+      {/* Indicateurs en une ligne (lot C) : les 4 cartes KPI dupliquaient
+          le compteur de la liste et poussaient les fiches sous le pli. */}
+      <p
+        className='mb-3 text-[13px] leading-snug text-ij-text-muted sm:mb-4 sm:text-sm'
         data-testid='fondamentaux-kpi'
         role='group' aria-label='Indicateurs du hub fondamentaux'
       >
-        <div className='h-card px-4 py-3'>
-          <p className='font-ij-serif text-2xl font-bold tabular-nums text-ij-text'>{items.length}</p>
-          <p className='font-ij-sans text-xs text-ij-text-muted'>Fiches publiées</p>
-        </div>
-        <div className='h-card px-4 py-3'>
-          <p className='font-ij-serif text-2xl font-bold tabular-nums text-ij-text'>{partiesCouvertes}</p>
-          <p className='font-ij-sans text-xs text-ij-text-muted'>Parties du programme (I–VI) couvertes</p>
-        </div>
-        <div className='h-card px-4 py-3'>
-          <p className='font-ij-serif text-2xl font-bold tabular-nums text-ij-text'>{countAvecDuree}</p>
-          <p className='font-ij-sans text-xs text-ij-text-muted'>Avec repère de lecture</p>
-        </div>
-        <div className='h-card px-4 py-3'>
-          <p className='font-ij-serif text-2xl font-bold tabular-nums text-ij-accent'>{countLoi2025}</p>
-          <p className='font-ij-sans text-xs text-ij-text-muted'>Mention loi / réforme 2025</p>
-        </div>
-      </div>
+        <strong className='tabular-nums text-ij-text'>{items.length}</strong> fiches publiées ·{' '}
+        <strong className='tabular-nums text-ij-text'>{partiesCouvertes}</strong> parties du programme (I–VI) ·{' '}
+        <strong className='tabular-nums text-ij-text'>{countAvecDuree}</strong> avec repère de lecture ·{' '}
+        <strong className='tabular-nums text-ij-accent'>{countLoi2025}</strong> mention loi / réforme 2025
+      </p>
 
       {/* Synthèses rendues par le client pour suivre la même recherche que les fiches. */}
       <CoursFichesListClient

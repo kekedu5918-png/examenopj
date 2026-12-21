@@ -27,7 +27,7 @@ stats:
     label: 'Hors service : uniquement légitime défense ou état de néc…'
 schemaMemo:
   type: tableau
-  titre: Les 5 situations dans l'ordre du cours officiel (3.2.1 à 3.2.5)
+  titre: Les 5 situations d'usage des armes
   rows:
     - '#': '1'
       Situation (réf. fasc.): Légitime défense (3.2.1) — 1a atteintes (3.2.1.1), 1b personnes armées (3.2.1.2)
@@ -52,6 +52,13 @@ schemaMemo:
       Élément clé: >-
         But **exclusif** : éviter, en temps **rapproché**, **réitération** de **meurtres ou
         tentatives** déjà commis ; **raisons réelles et objectives** au moment du tir
+essentiel:
+  etiquettes: ["Quoi", "Conditions", "Situations", "Sommations", "Piège"]
+  quoi: "Régime spécial de l'art. L. 435-1 du code de la sécurité intérieure pour policiers actifs, adjoints et réservistes."
+  quand: "3 conditions cumulatives : en fonctions, tenue ou insignes apparents, absolue nécessité et proportionnalité."
+  pouvoirs: "5 situations : légitime défense, lieux ou personnes confiées, fuite de personnes, fuite de véhicule, périple meurtrier."
+  delai: "2 sommations en principe pour la défense des lieux et la fuite de personnes, avant l'usage de l'arme."
+  piege: "Hors service, pas de régime spécial : légitime défense ou état de nécessité de droit commun seulement."
 blocs:
   definition: >-
     L'usage des armes (art. **L. 435-1 CSI**) s'applique aux **fonctionnaires actifs de la police
@@ -86,7 +93,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 42](/fondamentaux/usage-armes-forces-ordre-tableau-p42.jpg)
 
 # Usage des armes par les forces de l'ordre
 

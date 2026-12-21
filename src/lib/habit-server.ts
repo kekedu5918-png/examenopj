@@ -16,6 +16,7 @@ import {
   type ActivityKind,
   buildActivityIdempotencyKey,
   computeStreak,
+  isQuotaReservationJournalRow,
   type ParisDayId,
   parisDayId,
   type StreakState,
@@ -119,6 +120,11 @@ export async function recordActivity(
   if (!ACTIVITY_KINDS.includes(input.kind)) throw new Error('habit-server: kind invalide');
   const sourceRef = input.sourceRef.trim().slice(0, 200);
   if (!sourceRef) throw new Error('habit-server: sourceRef vide');
+  // Une réservation de quota n'est pas une activité : elle vit dans
+  // quota_reservations, jamais dans le journal (série/quêtes/XP).
+  if (sourceRef.startsWith('quota:')) {
+    throw new Error('habit-server: réservation quota interdite dans le journal');
+  }
 
   const now = input.now ?? new Date();
   const parisDay = parisDayId(now);
@@ -235,12 +241,19 @@ export function createSupabaseHabitStore(admin: SupabaseClient<any>): HabitStore
     async listActivityDays(userId) {
       const { data, error } = await admin
         .from('activity_journal')
-        .select('paris_day')
+        .select('paris_day, source_ref, idempotency_key')
         .eq('user_id', userId)
         .order('paris_day', { ascending: false })
         .limit(2000);
       throwIfError('activity_journal list', error);
-      return (data ?? []).map((row: { paris_day: string }) => row.paris_day);
+      // Anciennes réservations quota: exclues : ouvrir une session
+      // n'a jamais validé un jour de série.
+      return (data ?? [])
+        .filter(
+          (row: { source_ref: string; idempotency_key: string }) =>
+            !isQuotaReservationJournalRow(row),
+        )
+        .map((row: { paris_day: string }) => row.paris_day);
     },
 
     async upsertStreakProjection(userId, streak) {

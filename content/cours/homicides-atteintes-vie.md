@@ -45,6 +45,13 @@ schemaMemo:
       Art.: 223-13
       Peine: 3 ans
       Particularité: Aggravé si victime < 15 ans
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Repères", "Piège"]
+  quoi: "Meurtre, assassinat, empoisonnement et provocation au suicide : atteintes volontaires à la vie aux éléments distincts."
+  quand: "Meurtre : donner volontairement la mort, avec intention homicide, dol spécial qui le distingue des atteintes involontaires."
+  pouvoirs: "30 ans de réclusion pour le meurtre ; perpétuité si préméditation ou guet-apens, qui en font un assassinat."
+  delai: "Provocation au suicide : 3 ans et 45 000 € ; prescription criminelle de 20 ans pour les homicides volontaires."
+  piege: "Exiger le décès pour l'empoisonnement : infraction formelle, consommée dès l'administration de la substance mortelle."
 blocs:
   definition: >-
     Le meurtre (art. 221-1 CP) est le fait de donner volontairement la mort à autrui, caractérisé
@@ -77,7 +84,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 49](/fondamentaux/homicides-atteintes-vie-tableau-p49.jpg)
 
 # Homicides, atteintes à la vie
 

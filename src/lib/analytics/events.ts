@@ -1,7 +1,5 @@
-import posthog from 'posthog-js';
-
 import { ANALYTICS_CONSENT_KEY } from '@/lib/analytics/consent';
-import { ensurePosthog } from '@/lib/analytics/posthog-init';
+import { capturePosthogEvent } from '@/lib/analytics/posthog-init';
 
 export { ANALYTICS_CONSENT_KEY } from '@/lib/analytics/consent';
 
@@ -24,10 +22,6 @@ export const AnalyticsEvents = {
 export function track(event: string, properties?: Record<string, unknown>): void {
   if (typeof window === 'undefined') return;
   if (localStorage.getItem(ANALYTICS_CONSENT_KEY) !== 'granted') return;
-  ensurePosthog();
-  try {
-    posthog.capture(event, properties);
-  } catch {
-    /* noop */
-  }
+  // Chargement différé : posthog-js n'est importé qu'ici, après consentement.
+  void capturePosthogEvent(event, properties);
 }

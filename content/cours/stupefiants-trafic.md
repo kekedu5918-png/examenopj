@@ -53,6 +53,13 @@ schemaMemo:
     - Infraction: Conduite sous stup.
       Art.: L. 235-1 CR
       Peine: 3 ans + 9 000 €
+essentiel:
+  etiquettes: ["Quoi", "Champ", "Régime", "Peine", "Piège"]
+  quoi: "Trafic de stupéfiants relevant de la criminalité organisée, ouvrant le régime procédural dérogatoire renforcé."
+  quand: "Crimes et délits des art. 222-34 à 222-40 seulement ; l'usage simple n'en relève pas et reste hors régime dérogatoire."
+  pouvoirs: "Garde à vue de 96 heures, perquisitions de nuit, infiltration, interceptions, gel de patrimoine, avocat reportable."
+  delai: "Direction d'un réseau : perpétuité ; transport ou cession : 10 ans ; passeur in corpore : hyper-prolongation depuis 2025."
+  piege: "Appliquer le régime dérogatoire à un simple usager, ou traiter le passeur in corpore en régime standard."
 blocs:
   definition: >-
     Seuls les crimes et délits de trafic de stupéfiants (art. 222-34 à 222-40 CP) relèvent de la
@@ -85,7 +92,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 61](/fondamentaux/atteintes-autorite-corruption-tableau-p61.jpg)
 
 # Stupéfiants : trafic, bandes, blanchiment
 

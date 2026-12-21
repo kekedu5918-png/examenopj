@@ -133,11 +133,11 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
     sortKey !== k ? <ArrowUpDown className='h-3.5 w-3.5 opacity-45' aria-hidden /> : sortDir === 'asc' ? <ArrowUp className='h-3.5 w-3.5' aria-hidden /> : <ArrowDown className='h-3.5 w-3.5' aria-hidden />;
 
   return (
-    <div className='space-y-2.5 sm:space-y-4'>
+    <div className='space-y-2'>
       <div className='flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between'>
         <div className='min-w-0'>
-          <p className='hidden text-xs font-bold uppercase tracking-[0.12em] text-[#6b6b70] sm:block'>Classer le tableau</p>
-          <div className='flex gap-2 overflow-x-auto pb-1 sm:mt-2 [-webkit-overflow-scrolling:touch] sm:flex-wrap sm:overflow-visible'>
+          <p className='sr-only'>Classer le tableau</p>
+          <div className='flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] sm:flex-wrap sm:overflow-visible'>
             {SORT_OPTIONS.map((opt) => (
               <button
                 key={opt.key}
@@ -145,7 +145,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                 onClick={() => toggleSort(opt.key)}
                 aria-pressed={sortKey === opt.key}
                 className={cn(
-                  'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition sm:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
+                  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
                   sortKey === opt.key
                     ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white shadow-sm'
                     : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#1b4d3e]/40 hover:text-[#111113]',

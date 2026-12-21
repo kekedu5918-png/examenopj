@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import confetti from 'canvas-confetti';
@@ -8,16 +8,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, CheckCircle2, PartyPopper, Zap } from 'lucide-react';
 
 import { MarkdownArticle } from '@/components/content/MarkdownArticle';
-import {
-  CADRES_QUIZ_PASS_PCT,
-  CADRES_QUIZZES,
-  type CadresStepMeta,
-  type CadresStepSlug,
-} from '@/data/parcours-cadres-enquetes';
+import { CADRES_QUIZ_PASS_PCT, type CadresStepMeta, type CadresStepSlug } from '@/data/parcours-cadres-enquetes';
 import { isCadresStepUnlocked } from '@/data/parcours-cadres-unlock';
-import { cadresMarkLessonCompleteAction, cadresSubmitQuizAction } from '@/features/parcours/cadres-enquetes-actions';
+import { cadresMarkLessonCompleteAction } from '@/features/parcours/cadres-enquetes-actions';
 import type { CadresProgressRow } from '@/features/parcours/cadres-progress';
 import { cn } from '@/utils/cn';
+
+type CadresQuizQuestionDTO = { id: string; prompt: string; options: string[] };
+type CadresQuizFeedback = { id: string; isCorrect: boolean; correctIndex: number; explain: string };
 
 type Props = {
   step: CadresStepMeta;
@@ -43,13 +41,49 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
     return 'lesson';
   });
 
-  const quiz = useMemo(() => {
-    if (step.kind !== 'lesson') return null;
-    return CADRES_QUIZZES[step.slug as keyof typeof CADRES_QUIZZES] ?? null;
-  }, [step]);
-
-  const [answers, setAnswers] = useState<number[]>(() => (quiz ? quiz.map(() => 0) : []));
+  // Mini-QCM distribué par le serveur : le client ne reçoit que prompt +
+  // propositions mélangées (aucune réponse, aucune explication) via
+  // /api/entrainement/cadres/session ; la correction (réponses +
+  // explications) n'arrive qu'après envoi, via /api/entrainement/cadres/answer.
+  const [quiz, setQuiz] = useState<CadresQuizQuestionDTO[] | null>(null);
+  const [sessionToken, setSessionToken] = useState<string | null>(null);
+  const [quizError, setQuizError] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<number[]>([]);
   const [result, setResult] = useState<{ scorePct: number; passed: boolean } | null>(null);
+  const [feedback, setFeedback] = useState<CadresQuizFeedback[] | null>(null);
+
+  useEffect(() => {
+    if (phase !== 'quiz' || quiz || sessionToken) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/entrainement/cadres/session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ step: step.slug }),
+          cache: 'no-store',
+        });
+        const body = (await res.json().catch(() => null)) as {
+          sessionToken: string;
+          questions: CadresQuizQuestionDTO[];
+          error?: string;
+        } | null;
+        if (cancelled) return;
+        if (!res.ok || !body?.sessionToken || !body.questions) {
+          setQuizError(body?.error ?? 'Quiz temporairement indisponible. Réessayez.');
+          return;
+        }
+        setSessionToken(body.sessionToken);
+        setQuiz(body.questions);
+        setAnswers(body.questions.map(() => 0));
+      } catch {
+        if (!cancelled) setQuizError('Quiz temporairement indisponible. Réessayez.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [phase, quiz, sessionToken, step.slug]);
 
   if (!unlocked) {
     return (
@@ -71,7 +105,12 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
       const r = await cadresMarkLessonCompleteAction(step.slug);
       if (r.ok) {
         if (step.kind === 'intro' || step.kind === 'synthese') {
-          void confetti({ particleCount: 90, spread: 60, origin: { y: 0.65 }, colors: ['#1b4d3e', '#111113', '#e8efe9'] });
+          void confetti({
+            particleCount: 90,
+            spread: 60,
+            origin: { y: 0.65 },
+            colors: ['#1b4d3e', '#111113', '#e8efe9'],
+          });
           setPhase('done');
         } else {
           setPhase('quiz');
@@ -82,11 +121,26 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
   }
 
   async function onSubmitQuiz() {
-    if (!quiz || step.kind !== 'lesson') return;
+    if (!quiz || !sessionToken || step.kind !== 'lesson') return;
     startTransition(async () => {
-      const r = await cadresSubmitQuizAction(step.slug as CadresStepSlug, answers);
-      if (r.ok) {
+      try {
+        const res = await fetch('/api/entrainement/cadres/answer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ step: step.slug, sessionToken, answers }),
+          cache: 'no-store',
+        });
+        const r = (await res.json().catch(() => null)) as {
+          scorePct: number;
+          passed: boolean;
+          feedback: CadresQuizFeedback[];
+        } | null;
+        if (!res.ok || !r) {
+          setQuizError('Correction temporairement indisponible. Réessayez.');
+          return;
+        }
         setResult({ scorePct: r.scorePct, passed: r.passed });
+        setFeedback(r.feedback);
         if (r.passed) {
           void confetti({
             particleCount: 130,
@@ -98,11 +152,21 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
             origin: { x: 0.5, y: 0.55 },
             colors: ['#1b4d3e', '#111113', '#9a6b12', '#1a7f4b', '#e8efe9'],
           });
-          setPhase('done');
         }
         router.refresh();
+      } catch {
+        setQuizError('Correction temporairement indisponible. Réessayez.');
       }
     });
+  }
+
+  function onRetryQuiz() {
+    setQuiz(null);
+    setSessionToken(null);
+    setResult(null);
+    setFeedback(null);
+    setQuizError(null);
+    setAnswers([]);
   }
 
   return (
@@ -121,13 +185,15 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
         className={cn(
           'relative overflow-hidden rounded-3xl border p-6 md:p-8',
           'border-[#e6e6e1] bg-white shadow-ij-card ring-1 ring-[#e6e6e1]',
-          'bg-white',
+          'bg-white'
         )}
       >
         <div className='relative flex flex-wrap items-start justify-between gap-4'>
           <div>
             <p className='text-xs font-bold uppercase tracking-[0.18em] text-[#111113]/70'>{step.shortTitle}</p>
-            <h1 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-[#111113] md:text-3xl'>{step.title}</h1>
+            <h1 className='mt-2 text-2xl font-bold text-[#111113] [font-family:Georgia,serif] md:text-3xl'>
+              {step.title}
+            </h1>
             <p className='mt-2 max-w-2xl text-sm text-[#111113]/85'>{step.subtitle}</p>
           </div>
           <span className='rounded-full border border-[#e6e6e1] bg-[#111113]/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#111113]/90'>
@@ -174,12 +240,16 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                   onClick={() => onCompleteLesson()}
                   className='mt-5 w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10 transition hover:opacity-95 disabled:opacity-50'
                 >
-                  {pending ? 'Enregistrement…' : step.kind === 'lesson' ? 'J’ai lu — passer au QCM' : 'Valider et continuer'}
+                  {pending
+                    ? 'Enregistrement…'
+                    : step.kind === 'lesson'
+                    ? 'J’ai lu — passer au QCM'
+                    : 'Valider et continuer'}
                 </button>
               </motion.div>
             )}
 
-            {phase === 'quiz' && quiz && (
+            {phase === 'quiz' && (
               <motion.div
                 key='quiz'
                 initial={{ opacity: 0, scale: 0.98 }}
@@ -188,50 +258,87 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 className='space-y-4 rounded-2xl border border-[#1b4d3e]/30 bg-white p-5 shadow-lg shadow-[#111113]/15'
               >
                 <p className='text-sm font-bold text-[#1b4d3e]'>Mini-QCM ({CADRES_QUIZ_PASS_PCT}% pour valider)</p>
-                {quiz.map((q, qi) => (
-                  <div key={q.id} className='rounded-xl border border-[#e6e6e1] bg-[#111113]/30 p-3'>
-                    <p className='text-xs font-medium leading-snug text-[#111113]'>{q.prompt}</p>
-                    <div className='mt-2 space-y-1.5'>
-                      {q.options.map((opt, oi) => (
-                        <label
-                          key={oi}
-                          className={cn(
-                            'flex cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-[11px] transition',
-                            answers[qi] === oi
-                              ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#111113]'
-                              : 'border-transparent hover:bg-[#f1f1ee]',
-                          )}
-                        >
-                          <input
-                            type='radio'
-                            className='mt-0.5'
-                            checked={answers[qi] === oi}
-                            onChange={() => {
-                              setAnswers((prev) => {
-                                const n = [...prev];
-                                n[qi] = oi;
-                                return n;
-                              });
-                            }}
-                          />
-                          <span>{opt}</span>
-                        </label>
-                      ))}
+                {quizError && <p className='text-center text-xs text-[#9a6b12]'>{quizError}</p>}
+                {!quiz && !quizError && <p className='text-center text-xs text-[#5f5f64]'>Chargement du QCM…</p>}
+                {quiz?.map((q, qi) => {
+                  const fb = feedback?.find((f) => f.id === q.id);
+                  return (
+                    <div key={q.id} className='rounded-xl border border-[#e6e6e1] bg-[#111113]/30 p-3'>
+                      <p className='text-xs font-medium leading-snug text-[#111113]'>{q.prompt}</p>
+                      <div className='mt-2 space-y-1.5'>
+                        {q.options.map((opt, oi) => (
+                          <label
+                            key={oi}
+                            className={cn(
+                              'flex cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-[11px] transition',
+                              fb && fb.correctIndex === oi
+                                ? 'border-[#1a7f4b]/60 bg-[#e8efe9] text-[#111113]'
+                                : answers[qi] === oi
+                                ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#111113]'
+                                : 'border-transparent hover:bg-[#f1f1ee]'
+                            )}
+                          >
+                            <input
+                              type='radio'
+                              className='mt-0.5'
+                              disabled={Boolean(feedback)}
+                              checked={answers[qi] === oi}
+                              onChange={() => {
+                                setAnswers((prev) => {
+                                  const n = [...prev];
+                                  n[qi] = oi;
+                                  return n;
+                                });
+                              }}
+                            />
+                            <span>{opt}</span>
+                          </label>
+                        ))}
+                      </div>
+                      {fb && (
+                        <p className='mt-2 text-[11px] leading-relaxed text-[#5f5f64]'>
+                          {fb.isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
+                          {fb.explain}
+                        </p>
+                      )}
                     </div>
-                  </div>
-                ))}
-                <button
-                  type='button'
-                  disabled={pending}
-                  onClick={() => onSubmitQuiz()}
-                  className='w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
-                >
-                  {pending ? 'Correction…' : 'Valider mes réponses'}
-                </button>
-                {result && !result.passed && (
-                  <p className='text-center text-xs text-[#9a6b12]'>
-                    Score {result.scorePct}% — réessaie pour atteindre {CADRES_QUIZ_PASS_PCT}%.
-                  </p>
+                  );
+                })}
+                {quiz && !feedback && (
+                  <button
+                    type='button'
+                    disabled={pending}
+                    onClick={() => onSubmitQuiz()}
+                    className='w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                  >
+                    {pending ? 'Correction…' : 'Valider mes réponses'}
+                  </button>
+                )}
+                {result && feedback && !result.passed && (
+                  <>
+                    <p className='text-center text-xs text-[#9a6b12]'>
+                      Score {result.scorePct}% — réessaie pour atteindre {CADRES_QUIZ_PASS_PCT}%.
+                    </p>
+                    <button
+                      type='button'
+                      onClick={onRetryQuiz}
+                      className='w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                    >
+                      Recommencer le QCM
+                    </button>
+                  </>
+                )}
+                {result && feedback && result.passed && (
+                  <>
+                    <p className='text-center text-xs text-[#1a7f4b]'>Score {result.scorePct}% — étape validée.</p>
+                    <button
+                      type='button'
+                      onClick={() => setPhase('done')}
+                      className='w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                    >
+                      Continuer
+                    </button>
+                  </>
                 )}
               </motion.div>
             )}
@@ -249,7 +356,11 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                   transition={{ type: 'spring', stiffness: 260, damping: 18 }}
                   className='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#1a7f4b]'
                 >
-                  {step.kind === 'synthese' ? <PartyPopper className='h-8 w-8' /> : <CheckCircle2 className='h-8 w-8' />}
+                  {step.kind === 'synthese' ? (
+                    <PartyPopper className='h-8 w-8' />
+                  ) : (
+                    <CheckCircle2 className='h-8 w-8' />
+                  )}
                 </motion.div>
                 <p className='mt-4 font-display text-lg font-bold text-[#111113]'>
                   {step.kind === 'synthese' ? 'Parcours terminé' : 'Étape validée'}

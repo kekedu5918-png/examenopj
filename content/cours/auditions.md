@@ -53,6 +53,13 @@ schemaMemo:
       Droit au silence: OUI
       Avocat: OBLIGATOIRE
       Contrainte: DP/CJ/ARSE possibles
+essentiel:
+  etiquettes: ["Quoi", "Audition libre", "Actes", "Bascule", "Piège"]
+  quoi: "6 statuts gradués, de la victime au mis en examen, chacun avec des droits et un formalisme propres."
+  quand: "Audition libre : suspect consentant, informé de ses 5 droits, libre de quitter les locaux (art. 61-1)."
+  pouvoirs: "Parade d'identification à 4 personnes minimum ; confrontation au régime de la personne la plus protégée présente."
+  delai: "Si la personne veut partir et doit être retenue, bascule immédiate en garde à vue ou libération."
+  piege: "Continuer une audition libre malgré la volonté de partir porte atteinte à la liberté : nullité encourue."
 blocs:
   definition: >-
     L'audition libre est une mesure sans contrainte permettant d'entendre un suspect pour les
@@ -83,7 +90,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 20](/fondamentaux/perquisition-tableau-p20.jpg)
 
 # Auditions, mineurs, expertises
 
@@ -106,3 +112,21 @@ Acte d'audition simultanée de plusieurs personnes entendues séparément, pour 
 ## 7.4 La parade d'identification (art. 61-3 CPP)
 
 Technique d'identification visuelle par la victime ou un témoin parmi plusieurs personnes présentées. Conditions: • Au moins 4 personnes présentant une similitude d'apparence générale • Information préalable du suspect de son droit à un avocat • Présence possible de l'avocat • Procès-verbal détaillé: composition, déclarations du témoin/victime, résultats • Interdiction de toute mise en scène manifestement discriminante
+
+## Rédiger en épreuve 2 — le statut d'abord, les questions ensuite
+
+**Articulation.** Un PV d'audition se lit en trois temps :
+
+1. **Ouverture** : identité vérifiée, qualité en laquelle la personne est entendue (victime, témoin, suspect libre, gardé à vue), cadre d'enquête.
+2. **Droits notifiés** : pour le suspect libre, les droits de l'article 61-1 (qualification des faits, droit de partir, avocat, silence) avant la première question sur les faits.
+3. **Déclarations** : questions et réponses fidèles, à la première personne pour les réponses ; les silences et refus sont consignés, pas comblés.
+4. **Relecture et signature** : mention de la relecture, des corrections éventuelles et de la signature — ou du refus de signer.
+5. **Clôture** : heure de fin ; pour l'audition libre, la personne repart libre, et c'est écrit.
+
+**Mentions qui protègent l’acte.**
+
+- Le changement de statut en cours d'audition : dès que les indices le justifient, l'audition libre bascule en garde à vue, avec notification complète ; l'heure du basculement est la mention clé.
+- L'enregistrement audiovisuel lorsqu'il est obligatoire (mineur victime, confrontation) et son numéro de support.
+- La présence de l'avocat ou du représentant légal quand elle est requise, avec son identité.
+
+**Piège de rédaction.** Continuer une audition libre alors que la personne est de fait retenue (porte fermée, effets retenus, durée) : la contrainte de fait sans statut est le grief classique, et vos propres heures de début et de fin le démontrent.

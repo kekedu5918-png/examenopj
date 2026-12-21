@@ -44,6 +44,13 @@ schemaMemo:
     - Repère: ║ 1re cl. 38€ · 2e 150€ · 3e 450€║
     - Repère: ║ 4e 750€ · 5e 1 500€ (3 000 rec.)║
     - Repère: ╚══════════════════════════════════╝
+essentiel:
+  etiquettes: ["Quoi", "Échelle", "Compléments", "Repères", "Piège"]
+  quoi: "Échelle des sanctions selon la classification tripartite, de la réclusion à perpétuité à l'amende contraventionnelle."
+  quand: "Crimes : réclusion ou détention ; délits : 10 ans maximum et amende d'au moins 3 750 € ; contraventions en 5 classes."
+  pouvoirs: "Peines complémentaires ajoutées ou à titre principal : privations de droits, permis, armes, exercice professionnel."
+  delai: "5e classe : 1 500 € maximum, 3 000 en récidive ; détention à domicile sous surveillance, 6 mois maximum."
+  piege: "Confondre détention à domicile, peine après jugement, et assignation sous surveillance, mesure avant jugement."
 blocs:
   definition: >-
     L'échelle des peines est l'ensemble des sanctions pénales hiérarchisées selon la classification
@@ -73,7 +80,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 45](/fondamentaux/peines-modes-individuation-tableau-p45.jpg)
 
 # Peines : principes, modes, individuation
 

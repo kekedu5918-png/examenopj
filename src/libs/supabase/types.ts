@@ -85,6 +85,41 @@ export interface Database {
         };
         Relationships: [];
       };
+      examen_blanc_copies: {
+        Row: {
+          redaction: string;
+          reponses_jury: Json;
+          submitted_at: string | null;
+          sujet_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          redaction?: string;
+          reponses_jury?: Json;
+          submitted_at?: string | null;
+          sujet_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          redaction?: string;
+          reponses_jury?: Json;
+          submitted_at?: string | null;
+          sujet_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'examen_blanc_copies_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          }
+        ];
+      };
       flashcards: {
         Row: {
           article_ref: string | null;

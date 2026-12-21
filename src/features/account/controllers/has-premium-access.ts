@@ -1,4 +1,4 @@
-import { isUserInSignupTrialPeriod } from '@/features/access/trial-window';
+import { getTrialStartAt, isUserInSignupTrialPeriod } from '@/features/access/trial-window';
 import { getPremiumPass } from '@/features/account/controllers/get-premium-pass';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getSubscription } from '@/features/account/controllers/get-subscription';
@@ -13,5 +13,5 @@ export async function hasPremiumAccess(): Promise<boolean> {
   if (subscription || pass) return true;
 
   const session = await getSession();
-  return isUserInSignupTrialPeriod(session?.user?.created_at);
+  return isUserInSignupTrialPeriod(getTrialStartAt(session?.user));
 }

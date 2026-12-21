@@ -7,10 +7,51 @@ const withPWA = require('next-pwa')({
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
-  // Documents Premium : jamais précachés, servis uniquement via /api/premium/docs.
-  // logo.png (7,4 Mo, inutilisé dans l'UI) : jamais précaché.
-  publicExcludes: ['!enquetes/bravo-*.pdf', '!enquetes/raster/bravo-*.png', '!docs/rapport-synthese-officiel.pdf', '!logo.png'],
+  // Rappel des anciens caches (stratégie sûre, sans purge globale) :
+  // - précache : à l'activation du nouveau SW, Workbox supprime les entrées
+  //   qui ne sont plus dans le manifeste (cleanupOutdatedCaches + purge des
+  //   URL retirées) : les clients existants récupèrent les ~27 Mio des
+  //   PDF/rasters Alpha et images retirées ci-dessous, sans action.
+  // - caches runtime : bornés par expiration (entrées + âge) ci-dessous,
+  //   noms inchangés pour ne pas orpheliner les anciens caches.
+  // - jamais de caches.delete() global : il effacerait le contenu hors
+  //   ligne déjà consulté (fiches, Alpha) pour aucun gain.
+  cleanupOutdatedCaches: true,
+  // Précache allégé (35,5 Mio → ~3,5 Mio, vérifié par `npm run pwa:check`) :
+  // ne précacher que le shell applicatif (/_next/static, icônes, manifest).
+  // - Documents Premium : jamais précachés, servis via /api/premium/docs.
+  // - Enquête Alpha (PDF + rasters, ~21,6 Mio) : consultée à la demande,
+  //   mise en cache runtime CacheFirst après première visite (ci-dessous).
+  // - Images des fiches fondamentaux (~5 Mio) : même logique, le HTML des
+  //   fiches n'étant lui-même qu'en cache runtime après visite.
+  // - logo.png (7,4 Mo, inutilisé dans l'UI) et og-*.png (crawlers, pas le
+  //   SW) : jamais précachés.
+  publicExcludes: [
+    '!enquetes/bravo-*.pdf',
+    '!enquetes/raster/bravo-*.png',
+    '!enquetes/alpha-*.pdf',
+    '!enquetes/raster/alpha-*.png',
+    '!docs/rapport-synthese-officiel.pdf',
+    '!fondamentaux/*.jpg',
+    '!logo.png',
+    '!og-*.png',
+    '!example*.png',
+    '!section-bg.png',
+    '!hero-shape.png',
+  ],
   runtimeCaching: [
+    {
+      // Alpha + schémas de fiches : CacheFirst à la demande (hors ligne
+      // après première consultation), borné en entrées et en âge.
+      urlPattern:
+        /^https?:\/\/[^/]+\/(enquetes\/(alpha-[^/]+\.pdf|raster\/alpha-[^/]+\.png)|fondamentaux\/[^/]+\.(jpg|png))$/,
+      handler: 'CacheFirst',
+      options: {
+        cacheName: 'content-media-cache',
+        expiration: { maxEntries: 80, maxAgeSeconds: 30 * 24 * 60 * 60 },
+        cacheableResponse: { statuses: [0, 200] },
+      },
+    },
     {
       urlPattern:
         /^https?:\/\/[^/]+\/(fondamentaux|infractions)\/.+/,

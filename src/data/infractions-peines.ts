@@ -5,7 +5,7 @@ import { stripMdBold } from '@/utils/infraction-display-derive';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
 /**
- * Peines et circonstances aggravantes des 164 fiches infractions,
+ * Peines et circonstances aggravantes des 168 fiches infractions,
  * extraites des fascicules officiels F01 à F07 (version 01/12/2025),
  * sections IV Circonstances aggravantes et V Répression de chaque chapitre.
  * Champ absent = le fascicule ne donne pas l'information, rien n'est inventé.

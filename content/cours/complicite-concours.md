@@ -44,6 +44,13 @@ schemaMemo:
     - Critère: Guet
       COACTION: OUI, coauteur possible (Cass. 1984)
       COMPLICITÉ: Possible si aide/assistance
+essentiel:
+  etiquettes: ["Quoi", "Conditions", "Circonstances", "Limite", "Piège"]
+  quoi: "Participation punissable à l'infraction d'autrui par provocation, instructions ou aide, le complice étant puni comme l'auteur."
+  quand: "3 conditions cumulatives : fait principal punissable, acte positif antérieur ou concomitant, intention de s'associer à l'infraction."
+  pouvoirs: "Les circonstances aggravantes réelles, comme l'arme ou la réunion, s'appliquent aussi au complice ; les personnelles, non."
+  delai: "L'aide postérieure aux faits n'est pas une complicité : elle peut constituer un recel (art. 321-1)."
+  piege: "Qualifier de complicité une aide apportée après la consommation de l'infraction principale, sans acte antérieur ni concomitant."
 blocs:
   definition: >-
     La complicité (art. 121-7 CP) est la participation punissable d'une personne à l'infraction

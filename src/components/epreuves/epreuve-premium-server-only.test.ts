@@ -22,10 +22,14 @@ const ALLOWED_CLIENT_FILES = [
   'epreuve-2/sticky-toc.tsx',
   'epreuve-3/sticky-toc.tsx',
   'epreuve-interactive.tsx',
+  'CopieAnnoteeExercices.tsx',
 ];
 
 /** Fichiers de contenu qui doivent rester serveur. */
 const SERVER_CONTENT_FILES = [
+  'CopiesAnnoteesSection.tsx',
+  'copies-annotees-data.ts',
+  'copies-annotees-types.ts',
   'EpreuveTabs.tsx',
   'epreuve-1/bareme-bars.tsx',
   'epreuve-1/epreuve-1-header.tsx',
@@ -57,6 +61,9 @@ const METHODOLOGY_SENTINELS = [
   'Bloc 5 — Conclusion',
   'suis-je bien en relation avec la permanence du parquet',
   'huit points du chapeau introductif',
+  'Frontière escroquerie / abus de confiance manquée',
+  'Perquisition préliminaire sans assentiment ni autorisation mentionnés',
+  'Questions après la bascule, avant les droits',
 ];
 
 function listSourceFiles(dir: string, prefix = ''): string[] {
@@ -111,6 +118,10 @@ describe('méthodologies épreuves — verrouillage serveur Premium', () => {
 
   it('phrases-data est protégé par server-only', () => {
     expect(contents.get('epreuve-1/phrases-data.ts')).toContain("import 'server-only'");
+  });
+
+  it('copies-annotees-data est protégé par server-only', () => {
+    expect(contents.get('copies-annotees-data.ts')).toContain("import 'server-only'");
   });
 
   it('la page épreuves ne rend les layouts qu’après le contrôle getContentAccess', () => {

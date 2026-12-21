@@ -53,6 +53,8 @@ npm run dev
 | `SUPABASE_SERVICE_ROLE_KEY` | Clé service-role, serveur uniquement (webhooks, cron) |
 | `STRIPE_SECRET_KEY` | Clé secrète Stripe |
 | `STRIPE_WEBHOOK_SECRET` | Secret de signature du webhook Stripe |
+| `STRIPE_CHECKOUT_ENABLED` | Kill-switch checkout, désactivé par défaut (`true` requis, y compris en test) |
+| `STRIPE_LIVE_CHECKOUT_ENABLED` | Second verrou live, désactivé par défaut (requis en plus avec une clé live) |
 | `NEXT_PUBLIC_SITE_URL` | URL publique du site |
 | `RESEND_API_KEY` / `RESEND_FROM_EMAIL` | Envoi d'e-mails |
 | `CRON_SECRET` | Protection du cron de rappels |
@@ -74,6 +76,17 @@ Les produits et prix de référence sont décrits dans `stripe-fixtures.json`
 métadonnée `price_card_variant`). Le webhook doit déclarer au minimum :
 `checkout.session.completed`, `checkout.session.expired`, `charge.refunded`,
 les événements produits/prix/abonnements et `invoice.payment_failed`.
+
+**Garde checkout (fermée par défaut).** Aucun encaissement réel n'est
+autorisé sans autorisation de cumul et statut : `createCheckoutAction`
+évalue `src/libs/stripe/checkout-guard.ts` avant toute création de session.
+Sans `STRIPE_CHECKOUT_ENABLED=true`, le checkout est inactif (même en mode
+test) ; avec une clé live, `STRIPE_LIVE_CHECKOUT_ENABLED=true` est en plus
+requis — activer le test n'active donc jamais le live. Clé absente ou de
+format inconnu = blocage. Pour tester localement : clé de test +
+`STRIPE_CHECKOUT_ENABLED=true`, verrou live laissé désactivé. L'activation
+live est une décision explicite ultérieure (autorisation, statut, CGV,
+hébergement commercial), pas un simple changement de clé.
 
 ## Qualité
 

@@ -45,6 +45,13 @@ schemaMemo:
       Art.: 222-33-2-2
       Peine: 1 an + 15 k€
       Condition: Hors cadre pro/conjugal, aggravations possibles
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Aggravations", "Piège"]
+  quoi: "Traite des êtres humains, proxénétisme, harcèlements moral et sexuel : atteintes à la dignité des personnes."
+  quand: "Harcèlement moral par agissements répétés ; sexuel par actes répétés ou pression unique pour obtenir un acte sexuel."
+  pouvoirs: "Traite simple : 10 ans et 150 000 € ; proxénétisme simple : 7 ans ; harcèlement conjugal : 3 ans."
+  delai: "Harcèlement scolaire ayant conduit au suicide : 10 ans ; médiation pénale exclue en violences conjugales."
+  piege: "Exiger des actes répétés pour le harcèlement sexuel alors qu'une pression unique suffit à le constituer."
 blocs:
   definition: >-
     Le harcèlement moral (art. 222-33-2 CP) est le fait d'imposer à une personne, par des
@@ -78,7 +85,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 55](/fondamentaux/mineurs-cjpm-tableau-p55.jpg)
 
 # Traite, atteintes à la dignité, prostitution (hors 31/32)
 

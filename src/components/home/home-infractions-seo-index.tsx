@@ -12,49 +12,53 @@ type Props = {
   catalog: PublicInfractionItem[];
 };
 
-/** Liste compacte indexable (titres seuls) — complète le bloc accordéon interactif plus haut. */
+/**
+ * Index textuel replié : les liens restent rendus côté serveur dans le
+ * HTML (crawlables et suivables), mais l'accueil allégé ne montre qu'une
+ * ligne. <details> natif : aucun JS requis, clavier comme tactile.
+ */
 export function HomeInfractionsSeoIndex({ catalog }: Props) {
   const base = getSiteUrl();
   const sample = catalog.slice(0, 72);
   const slugMap = buildInfractionSlugMap(catalog);
 
   return (
-    <section
-      className='border-t border-ij-border/40 bg-ij-bg/80 px-4 py-12 md:py-16'
-      aria-labelledby='home-infractions-index-heading'
-    >
+    <section className='px-4 pb-2 pt-0.5 sm:px-6' aria-labelledby='home-infractions-index-heading'>
       <div className='mx-auto max-w-6xl'>
-        <h2 id='home-infractions-index-heading' className='font-ij-sans text-lg font-bold text-ij-text'>
-          Référentiel infractions ({catalog.length} entrées) — aperçu textuel
-        </h2>
-        <p className='mt-2 max-w-3xl text-sm text-ij-text-muted'>
-          Extraits des qualifications traitées dans le référentiel complet (
-          <Link href='/infractions' className='text-ij-accent underline underline-offset-2'>
-            voir la page dédiée
-          </Link>
-          ). Les fiches détaillées (éléments constitutifs, pièges d&apos;examen) sont dans l&apos;espace révision.
-        </p>
-        <ul className='mt-6 grid list-none gap-x-6 gap-y-1 text-xs leading-snug text-ij-text-muted sm:columns-2 lg:columns-3'>
-          {sample.map((row) => (
-            <li key={row.id} className='break-inside-avoid py-0.5'>
-              <Link
-                href={`/infractions/${encodeURIComponent(slugMap.get(row.id) ?? row.id)}`}
-                className='text-ij-text-muted transition hover:text-ij-accent'
-              >
-                {stripInfractionTitle(row.infraction)}
+        <details className='group rounded-xl border border-ij-border bg-ij-surface'>
+          <summary className='flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 [&::-webkit-details-marker]:hidden sm:px-5'>
+            <span>
+              <span id='home-infractions-index-heading' className='block text-base font-bold tracking-normal [word-spacing:0.05em] text-ij-text'>
+                Référentiel infractions — {catalog.length} entrées
+              </span>
+              <span className='block text-sm text-ij-text-muted'>Afficher l’index des {sample.length} premières infractions.</span>
+            </span>
+            <span aria-hidden className='shrink-0 text-ij-accent transition-transform group-open:rotate-180'>
+              ▾
+            </span>
+          </summary>
+          <div className='border-t border-ij-border px-4 py-3 sm:px-5'>
+            <ul className='list-none gap-x-6 text-[13px] leading-snug text-ij-text-muted sm:columns-2 lg:columns-3'>
+              {sample.map((row) => (
+                <li key={row.id} className='break-inside-avoid'>
+                  <Link
+                    href={`/infractions/${encodeURIComponent(slugMap.get(row.id) ?? row.id)}`}
+                    className='flex min-h-11 items-center py-1 text-ij-text-muted transition hover:text-ij-accent'
+                  >
+                    {stripInfractionTitle(row.infraction)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className='mt-2 text-sm text-ij-text-muted'>
+              … et {catalog.length - sample.length} autres entrées —{' '}
+              <Link href='/infractions' className='font-medium text-ij-accent underline underline-offset-2'>
+                parcourir tout le référentiel
               </Link>
-            </li>
-          ))}
-        </ul>
-        {catalog.length > sample.length ? (
-          <p className='mt-4 text-xs text-ij-text-subtle'>
-            … et {catalog.length - sample.length} autres entrées —{' '}
-            <Link href='/infractions' className='text-ij-accent underline underline-offset-2'>
-              parcourir tout le référentiel
-            </Link>
-            .
-          </p>
-        ) : null}
+              .
+            </p>
+          </div>
+        </details>
         {/* Référence absolue pour crawlers (cohérence canonique) */}
         <p className='sr-only'>
           Liste partielle à titre d&apos;index SEO ; catalogue complet sur {base}/infractions .

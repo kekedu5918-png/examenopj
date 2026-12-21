@@ -62,6 +62,13 @@ schemaMemo:
     - Infraction: Rodéo motorisé
       Article: L. 236-1 CR
       Peine: 1 an + 15 000 €
+essentiel:
+  etiquettes: ["Quoi", "Seuils", "Peine", "Mesure", "Piège"]
+  quoi: "Infractions routières majeures réformées en 2025 : alcool, stupéfiants, homicide et blessures routiers, refus d'obtempérer."
+  quand: "Conduite sous alcool délictueuse dès 0,40 milligramme par litre d'air expiré ou 0,80 gramme par litre de sang."
+  pouvoirs: "4 ans et 9 000 € pour l'alcool, 3 ans pour les stupéfiants, 5 ans cumulés, refus d'obtempérer dangereux 5 ans."
+  delai: "Marges d'erreur de l'éthylomètre obligatoires ; délit de fuite puni de 3 ans et 75 000 €."
+  piege: "Omettre au procès-verbal le taux mesuré ou le taux retenu après marge : contestation fondée de la mesure."
 blocs:
   definition: >-
     La conduite sous l'empire d'un état alcoolique (art. L. 234-1 CR) est l'infraction commise par
@@ -104,8 +111,6 @@ timeline:
     detail: 135-750 € + 6 pts ↓
 ---
 
-![p. 59](/fondamentaux/delits-circulation-routiere-tableau-p59.jpg)
-![p. 60](/fondamentaux/delits-circulation-routiere-tableau-p60.jpg)
 
 # Infractions à la circulation routière
 

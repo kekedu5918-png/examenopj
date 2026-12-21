@@ -1,3 +1,6 @@
+import { CORRIGES_RAPPORT_EXISTANTS, SUJETS_RAPPORT_LOT4 } from '@/data/sujets-atelier-lot4';
+import type { CorrigeAnnote } from '@/types/pv';
+
 export type PieceJointe = {
   numero: string;
   type: string;
@@ -10,6 +13,7 @@ export type SujetRapportSynthese = {
   contexte: string;
   pieces: PieceJointe[];
   structureAttendue: string[];
+  corrigeAnnote?: CorrigeAnnote;
   dureeConseillee: number;
   difficulte: 'intermediaire' | 'avance';
   isPremium: boolean;
@@ -284,10 +288,19 @@ Les scellés biologiques et photographies médico-légales sont inventoriés sou
   ],
 };
 
-export const SUJETS_RAPPORT_SYNTHESE: SujetRapportSynthese[] = [
+const SUJETS_RAPPORT_SYNTHESE_BASE: SujetRapportSynthese[] = [
   SUJET_RAPPORT_MARTIN,
   SUJET_RAPPORT_ECHO,
   SUJET_RAPPORT_GOLF,
+];
+
+/** Sujets de l'atelier, corrigé annoté joint à chacun (6 sujets). */
+export const SUJETS_RAPPORT_SYNTHESE: SujetRapportSynthese[] = [
+  ...SUJETS_RAPPORT_SYNTHESE_BASE.map((sujet) => ({
+    ...sujet,
+    corrigeAnnote: sujet.corrigeAnnote ?? CORRIGES_RAPPORT_EXISTANTS[sujet.id],
+  })),
+  ...SUJETS_RAPPORT_LOT4,
 ];
 
 export function getSujetRapportById(id: string): SujetRapportSynthese | undefined {

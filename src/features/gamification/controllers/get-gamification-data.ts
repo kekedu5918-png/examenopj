@@ -1,4 +1,4 @@
-import { computeStreak, parisDayId } from '@/lib/habit';
+import { computeStreak, parisDayId, realActivityDays } from '@/lib/habit';
 import { createSupabaseServerClient } from '@/libs/supabase/supabase-server-client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -52,14 +52,20 @@ export async function getGamificationData(userId: string): Promise<GamificationD
   const db = supabase as unknown as SupabaseClient<any>;
 
   const [journalRes, badgesRes, attemptsRes] = await Promise.all([
-    db.from('activity_journal').select('paris_day').eq('user_id', userId).order('paris_day', { ascending: false }).limit(2000),
+    db.from('activity_journal').select('paris_day, source_ref, idempotency_key').eq('user_id', userId).order('paris_day', { ascending: false }).limit(2000),
     db.from('user_badges').select('*').eq('user_id', userId),
     db.from('quiz_attempts').select('fascicule_num, percent, mode').eq('user_id', userId).order('created_at', { ascending: false }).limit(200),
   ]);
 
   // ── Série : source unique, journal d'activité (repos protégé) ──
   const streakState = computeStreak(
-    ((journalRes.data ?? []) as Array<{ paris_day: string }>).map((r) => r.paris_day),
+    realActivityDays(
+      (journalRes.data ?? []) as Array<{
+        paris_day: string;
+        source_ref: string;
+        idempotency_key: string;
+      }>,
+    ),
     parisDayId(),
   );
   const currentStreak = streakState.currentStreak;

@@ -1,13 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { cn } from '@/utils/cn';
 
 export type InfractionsViewMode = 'tableau' | 'liste' | 'mot-pour-mot';
-
-const LS_KEY = 'infractions-view-mode';
 
 export function parseInfractionsVue(v: string | null): InfractionsViewMode | null {
   if (v === 'tableau' || v === 'liste' || v === 'mot-pour-mot') return v;
@@ -22,35 +20,17 @@ export function ViewToggle({ className }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const vueFromUrl = useMemo(() => parseInfractionsVue(searchParams.get('vue')), [searchParams]);
 
-  useEffect(() => {
-    if (!mounted || vueFromUrl != null) return;
-    const ls = parseInfractionsVue(window.localStorage.getItem(LS_KEY));
-    if (ls && ls !== 'tableau') {
-      const p = new URLSearchParams(searchParams.toString());
-      p.set('vue', ls);
-      router.replace(`${pathname}?${p.toString()}`, { scroll: false });
-    }
-  }, [mounted, pathname, router, searchParams, vueFromUrl]);
-
-  const mode: InfractionsViewMode = vueFromUrl ?? 'tableau';
+  // Entrée par défaut : hub familles + cartes. Tableau et Par cœur restent
+  // accessibles explicitement (?vue=tableau / ?vue=mot-pour-mot), sans
+  // redirection silencieuse depuis une ancienne préférence locale.
+  const mode: InfractionsViewMode = vueFromUrl ?? 'liste';
 
   const setMode = useCallback(
     (next: InfractionsViewMode) => {
-      try {
-        window.localStorage.setItem(LS_KEY, next);
-      } catch {
-        /* ignore */
-      }
       const p = new URLSearchParams(searchParams.toString());
-      if (next === 'tableau') p.delete('vue');
+      if (next === 'liste') p.delete('vue');
       else p.set('vue', next);
       const qs = p.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
@@ -70,9 +50,9 @@ export function ViewToggle({ className }: Props) {
   }, [pathname, router, searchParams]);
 
   const items: { id: InfractionsViewMode; label: string; icon: string }[] = [
+    { id: 'liste', label: 'Cartes', icon: '☰' },
     { id: 'tableau', label: 'Tableau', icon: '⊞' },
     { id: 'mot-pour-mot', label: 'Par cœur', icon: '♥' },
-    { id: 'liste', label: 'Liste', icon: '☰' },
   ];
 
   return (

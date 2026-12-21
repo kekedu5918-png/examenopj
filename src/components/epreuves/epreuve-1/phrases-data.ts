@@ -34,6 +34,22 @@ export const EPREUVE1_PHRASES: Epreuve1Phrase[] = [
     noteClassName: 'text-ij-text-muted',
   },
   {
+    badge: 'ÉLÉMENT MATÉRIEL',
+    badgeClassName: 'bg-ij-danger/15 text-ij-danger',
+    title: 'Élément matériel — contextualisation',
+    text: '« En [fait précis du thème], X réalise [élément constitutif] : les éléments du thème contextualisent l’élément matériel de [I°]. »',
+    note: 'La tentative se démontre ici : commencement d’exécution + absence de désistement volontaire.',
+    noteClassName: 'text-ij-text-muted',
+  },
+  {
+    badge: 'ÉLÉMENT MORAL',
+    badgeClassName: 'bg-ij-warning/15 text-ij-warning',
+    title: 'Élément moral — contextualisation',
+    text: '« En [fait précis du thème], X a conscience de [ce que l’élément moral exige] et marque sa volonté de [intention requise] : l’élément moral de [I°] est caractérisé. »',
+    note: 'Conscience + volonté, démontrées par les faits du thème — jamais seulement affirmées.',
+    noteClassName: 'text-ij-text-muted',
+  },
+  {
     badge: 'ÉLÉMENT LÉGAL',
     badgeClassName: 'bg-ij-accent-soft text-ij-accent',
     title: 'Infraction simple',
@@ -43,7 +59,7 @@ export const EPREUVE1_PHRASES: Epreuve1Phrase[] = [
     badge: 'ÉLÉMENT LÉGAL',
     badgeClassName: 'bg-ij-accent-soft text-ij-accent',
     title: 'Tentative',
-    text: '« Ces faits prévus par les articles 121-5 et — du code pénal et réprimés par l\'article — du CP, constituent une tentative de [I°] qui est un crime. »',
+    text: '« Ces faits prévus par les articles 121-5 et — du code pénal et réprimés par l\'article — du CP, constituent une tentative de [I°] qui est un(e) [classification : crime / délit / contravention]. »',
     note: "Attention : penser à ajouter l'article qui réprime la tentative pour un délit",
   },
   {

@@ -10,6 +10,7 @@ import { getSubscription } from '@/features/account/controllers/get-subscription
 import { createCheckoutAction } from '@/features/pricing/actions/create-checkout-action';
 import { parseOfferParam, signupPathForOffer } from '@/features/pricing/offers';
 import { AnalyticsEvents } from '@/lib/analytics/events';
+import { evaluateCheckoutGuard } from '@/libs/stripe/checkout-guard';
 
 export type PricingSearchParams = {
   offer?: string;
@@ -58,6 +59,7 @@ export async function PricingPageServer({ searchParams = {} }: { searchParams?: 
         autoCheckout={wantsCheckout && !!session}
         passActiveUntil={pass?.access_until ?? null}
         subscriptionActive={!!subscription}
+        checkoutOpen={evaluateCheckoutGuard().allowed}
         checkoutCancelled={searchParams.checkout === 'cancelled'}
         createCheckoutAction={createCheckoutAction}
       />

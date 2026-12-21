@@ -7,7 +7,7 @@ import { APP_NAME } from '@/constants/site';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = "À propos d'ExamenOPJ";
-const description = `${APP_NAME} — rédigé par un gardien de la paix en formation OPJ à Paris ; contenu issu de la formation en présentiel.`;
+const description = `${APP_NAME} — conçu par un gardien de la paix qui a suivi la formation OPJ en présentiel et réussi l'examen en juin 2026.`;
 
 export const metadata: Metadata = {
   title,
@@ -24,14 +24,15 @@ export default function AProposPage() {
         <h2 className='font-display text-xl font-bold text-ij-text'>Qui crée ce contenu ?</h2>
         <div className='space-y-4 text-base leading-relaxed text-ij-text'>
           <p>
-            {APP_NAME} est rédigé par un gardien de la paix à Paris, actuellement en formation OPJ en présentiel.
+            {APP_NAME} est conçu et rédigé par un gardien de la paix à Paris, qui a suivi la formation OPJ en
+            présentiel et passé l&apos;examen en juin 2026 — avec réussite.
           </p>
           <p>L&apos;identité reste volontairement anonyme pour des raisons professionnelles.</p>
           <p>
-            La légitimité du contenu repose sur une seule chose : ce site retranscrit la formation réelle, au fil des
-            cours.
+            La légitimité du contenu repose sur une seule chose : il transmet la méthode et les contenus de cette
+            formation, tels qu&apos;ils y sont enseignés.
           </p>
-          <p>Ce que tu révises ici, c&apos;est ce qui est enseigné aujourd&apos;hui.</p>
+          <p>Ce que tu révises ici, c&apos;est ce qui est enseigné en formation.</p>
         </div>
       </section>
 
@@ -61,7 +62,7 @@ export default function AProposPage() {
       </section>
 
       <p className='not-prose mt-12 rounded-xl border border-ij-border bg-ij-surface px-5 py-4 text-center text-xs leading-relaxed text-ij-text-muted'>
-        Gardien de la paix · Formation OPJ · Paris
+        Gardien de la paix · Formation OPJ en présentiel · Examen réussi en juin 2026 · Paris
         <br />
         Site indépendant · Non affilié à l&apos;administration
       </p>

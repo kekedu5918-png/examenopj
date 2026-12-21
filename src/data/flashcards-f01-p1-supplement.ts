@@ -106,7 +106,7 @@ export const flashcardsF01P1Supplement: Flashcard[] = [
     'Violences sur agents et services publics',
     'Les violences sur forces de sécurité intérieure ou élus locaux (ITT ≤ 8 j ou sans ITT)',
     '**Violences sur GN, PN, pénitentiaire, douanes ou élu local — ITT faible ou nulle mais délit.**',
-    '*Art. 222-14-5 C.P.* — délit — 3 ans / 45 000 € (dérogation : pas une simple contravention).',
+    '*Art. 222-14-5 C.P.* — délit — 5 ans / 75 000 € (dérogation : pas une simple contravention).',
     `**ÉLÉMENT MATÉRIEL :** violences / victime parmi les personnels désignés / exercice ou fait des fonctions / ITT ≤ 8 j ou sans ITT.
 
 **ÉLÉMENT MORAL :** volonté de violences + connaissance de la qualité.`,

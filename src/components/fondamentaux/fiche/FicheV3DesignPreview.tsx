@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 
 import type { FicheAccordionItem } from '@/components/fondamentaux/fiche/FicheAccordion';
 import { FichePremium } from '@/components/fondamentaux/fiche/FichePremium';
+import { toFicheClientData } from '@/lib/fondamentaux/fiche-client-data';
 import { FICHE_V3_DEMO_DATA } from '@/lib/fondamentaux/fiche-v3-demo-fixture';
 
 export function FicheV3DesignPreview() {
@@ -21,10 +22,10 @@ export function FicheV3DesignPreview() {
   return (
     <div className='min-h-screen bg-ij-bg text-ij-text' data-fiche-v3-preview>
       <FichePremium
-        data={FICHE_V3_DEMO_DATA}
+        data={toFicheClientData(FICHE_V3_DEMO_DATA)}
         slug='v3-preview'
         tabsBasePath='/design-system/fiche-v3'
-        callout30s='En flagrance : vérifiez les quatre hypothèses et la peine d’emprisonnement avant d’engager les actes.'
+        quizHref='/entrainement/quiz'
         breadcrumbItems={[
           { href: '/fondamentaux', label: 'Fondamentaux' },
           { href: '/design-system/fiche-v3', label: 'Preview V3' },

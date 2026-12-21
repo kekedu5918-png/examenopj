@@ -22,8 +22,10 @@ export async function GET() {
     );
   }
 
-  return NextResponse.json(
-    { sujets: SUJETS_REDACTION_PV, modeles: MODELES_PV },
-    { headers: NO_STORE },
-  );
+  // Le repère interne de classement des sujets et modèles ne part pas
+  // dans le payload : seul le contenu pédagogique est servi.
+  const sujets = SUJETS_REDACTION_PV.map(({ fascicule: _fascicule, ...sujet }) => sujet);
+  const modeles = MODELES_PV.map(({ fascicule: _fascicule, ...modele }) => modele);
+
+  return NextResponse.json({ sujets, modeles }, { headers: NO_STORE });
 }

@@ -44,6 +44,13 @@ schemaMemo:
     - Infraction: Conduite après usage de stupéfiants (infraction distincte)
       Art.: L. 235-1 CR
       Peine: 3 ans + 9 000 €
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Alternative", "Piège"]
+  quoi: "Usage illicite de stupéfiants et détention pour usage personnel, à distinguer strictement du trafic."
+  quand: "Consommation d'une substance classée ; acquisition, détention ou transport assimilés si destinés à l'usage exclusif de la personne."
+  pouvoirs: "1 an et 3 750 €, ou amende forfaitaire de 200 € ; 5 ans si usage dans l'exercice de fonctions sensibles."
+  delai: "Injonction thérapeutique possible à tous les stades, avec suspension des poursuites lorsqu'elle émane du procureur."
+  piege: "Appliquer à l'usage simple le régime du trafic : ni garde à vue de 96 heures, ni perquisitions de nuit."
 blocs:
   definition: >-
     L'usage illicite de stupéfiants (art. L. 3421-1 al. 1 CSP) est la consommation ou l'absorption
@@ -78,7 +85,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 57](/fondamentaux/stupefiants-usage-tableau-p57.jpg)
 
 # Stupéfiants : usage, détention, courses
 

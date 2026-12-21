@@ -69,13 +69,14 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
   useEffect(() => {
     refreshVoices();
     const w = window.speechSynthesis;
+    if (!w) return;
     w.addEventListener('voiceschanged', refreshVoices);
     return () => w.removeEventListener('voiceschanged', refreshVoices);
   }, [refreshVoices]);
 
   const stop = useCallback(() => {
     cancelRef.current = true;
-    window.speechSynthesis.cancel();
+    window.speechSynthesis?.cancel();
     setPlaying(false);
     setPhase('');
   }, []);

@@ -1,21 +1,21 @@
 import type { Flashcard } from '@/data/flashcards-types';
 import {
-  ME2_AUDITION_LIBRE,
-  ME2_AUTOTEST,
-  ME2_COMPARATIF_GAV_AL,
-  ME2_CONTROLE,
-  ME2_DROITS,
-  ME2_DUREES,
-  ME2_FAITS_DISTINCTS,
-  ME2_FOUILLE,
-  ME2_MAJEUR_PROTEGE,
-  ME2_MINEURS,
-  ME2_MINEURS_DETAIL,
-  ME2_OBJECTIFS_62_2,
-  ME2_PIEGES,
-  ME2_PLACEMENT,
-  ME2_TIMELINE,
-} from '@/data/me2-garde-a-vue-audition-libre';
+  GAV_AUDITION_LIBRE,
+  GAV_AUTOTEST,
+  GAV_COMPARATIF_GAV_AL,
+  GAV_CONTROLE,
+  GAV_DROITS,
+  GAV_DUREES,
+  GAV_FAITS_DISTINCTS,
+  GAV_FOUILLE,
+  GAV_MAJEUR_PROTEGE,
+  GAV_MINEURS,
+  GAV_MINEURS_DETAIL,
+  GAV_OBJECTIFS_62_2,
+  GAV_PIEGES,
+  GAV_PLACEMENT,
+  GAV_TIMELINE,
+} from '@/data/gav-audition-libre';
 
 /**
  * Cartes procédure et garde à vue, esprit Par cœur : délais, seuils,
@@ -48,7 +48,7 @@ function proc(
 
 const GAV = 'Garde à vue et audition libre';
 
-const droits: Flashcard[] = ME2_DROITS.map((d, i) =>
+const droits: Flashcard[] = GAV_DROITS.map((d, i) =>
   proc(`fc-proc-droit-${i + 1}`, 11, `Garde à vue — ${d.droit} : délai, autorité, sanction ?`, `Art. ${d.article} C.P.P.`, [
     `**Délai :** ${d.delai}`,
     `**Autorité :** ${d.autorite}`,
@@ -57,7 +57,7 @@ const droits: Flashcard[] = ME2_DROITS.map((d, i) =>
   ], GAV),
 );
 
-const durees: Flashcard[] = ME2_DUREES.map((d, i) =>
+const durees: Flashcard[] = GAV_DUREES.map((d, i) =>
   proc(`fc-proc-duree-${i + 1}`, 11, `Durée de garde à vue — ${d['Régime']} ?`, 'Garde à vue et audition libre', [
     `**Durée :** ${d['Durée']}`,
     `**Autorité :** ${d['Autorité']}`,
@@ -65,7 +65,7 @@ const durees: Flashcard[] = ME2_DUREES.map((d, i) =>
   ], GAV),
 );
 
-const mineurs: Flashcard[] = ME2_MINEURS.map((m, i) =>
+const mineurs: Flashcard[] = GAV_MINEURS.map((m, i) =>
   proc(`fc-proc-mineur-${i + 1}`, 11, `Mineur ${m['Âge']} en garde à vue : mesure, avocat, médecin, seuil ?`, 'Garde à vue et audition libre', [
     `**Mesure :** ${m['Mesure']}`,
     `**Avocat :** ${m['Avocat']}`,
@@ -74,68 +74,68 @@ const mineurs: Flashcard[] = ME2_MINEURS.map((m, i) =>
   ], GAV),
 );
 
-const autotest: Flashcard[] = ME2_AUTOTEST.map((t) =>
+const autotest: Flashcard[] = GAV_AUTOTEST.map((t) =>
   proc(`fc-proc-test-${t.id}`, 11, t.question, 'Garde à vue et audition libre', [t.reponse], GAV),
 );
 
-const timeline: Flashcard[] = ME2_TIMELINE.map((t, i) =>
+const timeline: Flashcard[] = GAV_TIMELINE.map((t, i) =>
   proc(`fc-proc-temps-${i + 1}`, 11, `Garde à vue, repère ${t.moment} : que se passe-t-il ?`, 'Garde à vue et audition libre', [t.texte], GAV),
 );
 
-const comparatif: Flashcard[] = ME2_COMPARATIF_GAV_AL.map((c, i) =>
+const comparatif: Flashcard[] = GAV_COMPARATIF_GAV_AL.map((c, i) =>
   proc(`fc-proc-comp-${i + 1}`, 11, `Garde à vue ou audition libre — ${c['Critère']} ?`, 'Art. 61-1 et 62-2 C.P.P.', [
     `**Garde à vue :** ${c['Garde à vue']}`,
     `**Audition libre :** ${c['Audition libre']}`,
   ], GAV),
 );
 
-const pieges: Flashcard[] = ME2_PIEGES.map((p, i) =>
+const pieges: Flashcard[] = GAV_PIEGES.map((p, i) =>
   proc(`fc-proc-piege-${i + 1}`, 11, `Piège d'oral n°${i + 1} — garde à vue`, 'Garde à vue et audition libre', [p], GAV),
 );
 
 const gavDivers: Flashcard[] = [
   proc('fc-proc-placement', 11, 'Conditions du placement en garde à vue ?', 'Art. 62-2 C.P.P.', [
-    ME2_PLACEMENT.essentiel,
-    ...ME2_PLACEMENT.conditions,
+    GAV_PLACEMENT.essentiel,
+    ...GAV_PLACEMENT.conditions,
   ], GAV),
   proc('fc-proc-objectifs', 11, 'Les 6 objectifs de l’art. 62-2 C.P.P. ?', 'Art. 62-2 C.P.P.', [
-    ...ME2_OBJECTIFS_62_2,
+    ...GAV_OBJECTIFS_62_2,
     '**Un seul suffit**, ils ne sont pas cumulatifs.',
   ], GAV),
   proc('fc-proc-avis-magistrat', 11, 'Avis au magistrat lors du placement en garde à vue ?', 'Art. 63 C.P.P.', [
-    ME2_PLACEMENT.avisMagistrat,
+    GAV_PLACEMENT.avisMagistrat,
   ], GAV),
   proc('fc-proc-point-depart', 11, 'Point de départ du délai de garde à vue et imputations ?', 'Art. 63/III C.P.P.', [
-    ME2_PLACEMENT.pointDepart,
+    GAV_PLACEMENT.pointDepart,
   ], GAV),
-  ...ME2_PLACEMENT.casLimites.map((c, i) =>
+  ...GAV_PLACEMENT.casLimites.map((c, i) =>
     proc(`fc-proc-limite-${i + 1}`, 11, `Cas limite de garde à vue n°${i + 1} ?`, 'Garde à vue et audition libre', [c], GAV),
   ),
   proc('fc-proc-al-essentiel', 11, 'Audition libre : définition et contrainte ?', 'Art. 61-1 C.P.P.', [
-    ME2_AUDITION_LIBRE.essentiel,
+    GAV_AUDITION_LIBRE.essentiel,
   ], GAV),
   proc('fc-proc-al-droits', 11, 'Droits notifiés en audition libre ?', 'Art. 61-1 C.P.P.', [
-    ...ME2_AUDITION_LIBRE.droits,
+    ...GAV_AUDITION_LIBRE.droits,
   ], GAV),
   proc('fc-proc-al-avocat', 11, 'Avocat en audition libre : carence, absence, entretien ?', 'Art. 61-1 C.P.P.', [
-    ME2_AUDITION_LIBRE.avocat,
+    GAV_AUDITION_LIBRE.avocat,
   ], GAV),
   proc('fc-proc-al-bascule', 11, 'Bascule audition libre → garde à vue : imputation du délai ?', 'Art. 61-1 et 63 C.P.P.', [
-    ME2_AUDITION_LIBRE.bascule,
+    GAV_AUDITION_LIBRE.bascule,
   ], GAV),
   proc('fc-proc-faits-distincts', 11, 'Audition en garde à vue sur des faits distincts ?', 'Art. 65 C.P.P.', [
-    ME2_FAITS_DISTINCTS,
+    GAV_FAITS_DISTINCTS,
   ], GAV),
   proc('fc-proc-majeur-protege', 11, 'Majeur protégé en garde à vue : avis et sanction ?', 'Art. 706-112-1 C.P.P.', [
-    ME2_MAJEUR_PROTEGE,
+    GAV_MAJEUR_PROTEGE,
   ], GAV),
-  ...ME2_CONTROLE.map((c, i) =>
+  ...GAV_CONTROLE.map((c, i) =>
     proc(`fc-proc-controle-${i + 1}`, 11, `Contrôle de la garde à vue n°${i + 1} ?`, 'Art. 41, 62-3, 64, 154 C.P.P.', [c], GAV),
   ),
-  ...ME2_FOUILLE.map((c, i) =>
+  ...GAV_FOUILLE.map((c, i) =>
     proc(`fc-proc-fouille-${i + 1}`, 11, `Fouille et cellule en garde à vue n°${i + 1} ?`, 'Art. 63-7 C.P.P.', [c], GAV),
   ),
-  ...ME2_MINEURS_DETAIL.map((c, i) =>
+  ...GAV_MINEURS_DETAIL.map((c, i) =>
     proc(`fc-proc-mineur-detail-${i + 1}`, 11, `Mineur en garde à vue, règle n°${i + 1} ?`, 'Garde à vue et audition libre', [c], GAV),
   ),
 ];
@@ -197,7 +197,7 @@ const procedureGenerale: Flashcard[] = [
   ], 'Instruction et mandats'),
   proc('fc-proc-nullite-171-802', 15, 'Nullités : articles 171 et 802, quel rôle pour chacun ?', 'Art. 171 et 802 C.P.P.', [
     '**Art. 171** : nullité en cas de violation d’une formalité substantielle prévue à peine de nullité ou d’une disposition substantielle d’ordre public.',
-    '**Art. 802** : pas de nullité sans **grief** porté aux intérêts de la partie qui l’invoque, même pour une nullité textuelle.',
+    '**Art. 802** : pas de nullité sans **grief** porté aux intérêts de la partie qui l’invoque, même pour une nullité textuelle — **sauf nullités d’ordre public**, exclues de cette exigence.',
   ], 'Nullités'),
   proc('fc-proc-mission-pj', 14, 'Mission de la police judiciaire ?', 'Art. 14 C.P.P.', [
     'Constater les infractions à la loi pénale, en rassembler les preuves et en rechercher les auteurs, tant qu’une information n’est pas ouverte.',

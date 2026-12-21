@@ -41,6 +41,18 @@ function forbiddenModules(): Set<string> {
     join(SRC, 'features/entrainement/token.ts'),
     join(SRC, 'features/entrainement/hardcore-match.ts'),
     join(SRC, 'features/onboarding/diagnostic-questions.ts'),
+    join(SRC, 'features/fondamentaux-autotest/banque-serveur.ts'),
+    join(SRC, 'features/fondamentaux-autotest/banque-serveur-parties-4-6.ts'),
+    join(SRC, 'features/fondamentaux-autotest/server.ts'),
+    // P1-C : banque du parcours Cadres d'enquête (mini-QCM) et sujets /
+    // modèles Premium des ateliers PV / rapport — même règle : jamais
+    // d'import valeur depuis un fichier atteignable côté client.
+    join(SRC, 'features/parcours/cadres-quiz-bank.ts'),
+    join(SRC, 'features/parcours/cadres-quiz-server.ts'),
+    join(dataDir, 'sujets-redaction-pv.ts'),
+    join(dataDir, 'sujets-atelier-lot4.ts'),
+    join(dataDir, 'sujets-rapport-synthese.ts'),
+    join(dataDir, 'modeles-pv/index.ts'),
   ]);
 }
 

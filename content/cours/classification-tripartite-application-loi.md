@@ -57,6 +57,13 @@ schemaMemo:
       CRIMES: OBLIGATOIRE
       DÉLITS: Facultative
       CONTRAVENTIONS: Exceptionnelle
+essentiel:
+  etiquettes: ["Quoi", "Application", "Tentative", "Prescription", "Piège"]
+  quoi: "Crimes, délits et contraventions distingués par leur gravité (art. 111-1) : compétence, prescription et tentative en dépendent."
+  quand: "Loi applicable dans le temps et l'espace : territorialité, double incrimination pour les délits commis à l'étranger."
+  pouvoirs: "Tentative toujours punissable pour les crimes, si le texte le prévoit pour les délits, jamais pour les contraventions."
+  delai: "Prescription : 20, 6 et 1 an ; 30 ans pour certaines infractions, imprescriptibilité des crimes contre l'humanité."
+  piege: "Faire courir la prescription d'une infraction continue dès son début : elle court à la cessation de l'état délictueux."
 blocs:
   definition: >-
     La classification tripartite des infractions (art. 111-1 CP) distingue crimes, délits et
@@ -90,8 +97,6 @@ plan:
     duree: 1 min 30
 ---
 
-![p. 37](/fondamentaux/classification-tripartite-application-loi-tableau-p37.jpg)
-![p. 38](/fondamentaux/classification-tripartite-application-loi-tableau-p38.jpg)
 
 # La classification tripartite et application de la loi
 

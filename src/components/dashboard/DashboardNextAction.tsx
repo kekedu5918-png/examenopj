@@ -5,16 +5,22 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import type { LoginResumeData } from '@/features/onboarding/controllers/get-login-resume';
+import type { HabitNextAction } from '@/lib/daily-habit';
 import { cn } from '@/utils/cn';
 
 /** Aligné sur `Awaited<ReturnType<typeof getLoginResumeData>>` (type exporté `LoginResumeData`). */
 export interface DashboardNextActionProps {
   loginResume: LoginResumeData | null;
-  streak: number;
   todayReviews: number;
   userName: string | null;
   /** Prochaine étape du parcours OPJ (`learning_path`), prioritaire sur les autres suggestions. */
   nextLesson?: { title: string; href: string; kind: 'needs_review' | 'continue' } | null;
+  /**
+   * Action unique issue de la mission du jour (première quête non terminée,
+   * ou rendez-vous de demain). Quand elle est présente, elle prime sur
+   * toutes les autres suggestions : un seul prochain pas, jamais deux.
+   */
+  habitAction?: HabitNextAction | null;
 }
 
 /**
@@ -31,19 +37,25 @@ function findParcoursContinue(resume: LoginResumeData | null): { title: string; 
 
 export function DashboardNextAction({
   loginResume,
-  streak,
   todayReviews,
   userName,
   nextLesson,
+  habitAction,
 }: DashboardNextActionProps) {
   const reduceMotion = useReducedMotion();
   const parcours = findParcoursContinue(loginResume);
 
   let actionLine: string;
+  let actionDetail: string | null = null;
   let actionHref: string;
   let actionLabel: string;
 
-  if (nextLesson) {
+  if (habitAction) {
+    actionLine = habitAction.label;
+    actionDetail = habitAction.detail;
+    actionHref = habitAction.href;
+    actionLabel = habitAction.ctaLabel;
+  } else if (nextLesson) {
     actionLine =
       nextLesson.kind === 'needs_review'
         ? `Réviser (parcours) : ${nextLesson.title}`
@@ -71,32 +83,19 @@ export function DashboardNextAction({
       animate={{ opacity: 1, y: 0 }}
       transition={reduceMotion ? { duration: 0 } : { duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div
-        className={cn(
-          'h-card relative z-[1] overflow-hidden p-5 sm:p-6',
-          '   ',
-        )}
-      >
-        <div className='relative z-[1] space-y-4'>
-          <header>
-            <h2 className='font-ij-serif text-xl font-bold tracking-tight text-ij-text'>
-              {userName ? `Bonjour ${userName}` : 'Bonjour'}
-            </h2>
-            {streak > 0 ? (
-              <p className='mt-1 text-sm font-medium text-ij-warning '>
-                Série de {streak} jour{streak > 1 ? 's' : ''} — un jour de repos ne la casse pas
-              </p>
-            ) : null}
-          </header>
-
-          <div>
-            <p className='text-xs font-semibold uppercase tracking-wide text-muted-foreground'>Prochaine action</p>
-            <p className='mt-1 text-base font-medium text-foreground'>{actionLine}</p>
-          </div>
+      <div className={cn('h-card p-4 sm:p-6')}>
+        <div className='space-y-3'>
+          <p className='text-xs font-semibold uppercase tracking-wide text-ij-accent'>
+            {userName ? `Bonjour ${userName} — votre prochain pas` : 'Votre prochain pas'}
+          </p>
+          <h2 className='text-[17px] font-semibold leading-snug text-ij-text'>{actionLine}</h2>
+          {actionDetail ? (
+            <p className='text-[15px] leading-relaxed text-ij-text-muted'>{actionDetail}</p>
+          ) : null}
 
           <Button
             asChild
-            className='bg-ij-accent text-ij-bg hover:bg-ij-accent'
+            className='min-h-12 bg-ij-accent px-6 text-base text-ij-bg hover:bg-ij-accent'
           >
             <Link href={actionHref}>{actionLabel}</Link>
           </Button>

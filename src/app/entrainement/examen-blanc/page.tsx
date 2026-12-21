@@ -7,13 +7,13 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { OFFRE_ESSAI_LABEL } from '@/constants/offre';
-import { EXAMEN_BLANC_SUJETS } from '@/data/examen-blanc';
+import { EXAMEN_BLANC_JEUX, EXAMEN_BLANC_SUJETS, toPublicSujet } from '@/data/examen-blanc';
 import { getContentAccess } from '@/features/access/get-content-access';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Examen blanc chronométré — Examen OPJ';
 const description =
-  'Trois sujets fictifs d’entraînement au format des épreuves OPJ : écrit droit pénal 3 h, écrit procédure 4 h, oral compte rendu au magistrat, avec minuteur, grille et corrigé type.';
+  'Deux jeux complets de sujets fictifs d’entraînement au format des épreuves OPJ : écrit droit pénal 3 h, écrit procédure 4 h, oral en simulation jury, avec minuteur, rédaction sauvegardée et corrigé révélé après soumission.';
 
 export const metadata: Metadata = {
   title,
@@ -28,7 +28,7 @@ export const dynamic = 'force-dynamic';
 function ExamenBlancHeader() {
   return (
     <>
-      <nav className='mb-6 text-sm text-[#5f5f64]'>
+      <nav className='mb-3 text-sm text-[#5f5f64]'>
         <Link href='/entrainement' className='text-[#1b4d3e] hover:opacity-90'>
           Entraînement
         </Link>
@@ -39,11 +39,11 @@ function ExamenBlancHeader() {
         badge='PREMIUM'
         badgeClassName='bg-[#e8efe9] text-[#1b4d3e]'
         title='Examen blanc chronométré'
-        subtitle='Sujets fictifs d’entraînement, au format des trois épreuves : minuteur, grille de correction sur 20, corrigé type et auto-évaluation. Ce ne sont ni des sujets officiels ni des annales.'
-        size='display'
+        subtitle='Deux jeux complets de sujets fictifs d’entraînement, au format des trois épreuves : minuteur, rédaction sauvegardée, grille sur 20 et corrigé type révélés après soumission. Ce ne sont ni des sujets officiels ni des annales.'
+        size='default'
         titleGradient
         titleAs='h1'
-        className='mb-8'
+        className='mb-4 space-y-2 [&>p]:text-[15px] [&>p]:leading-snug'
       />
     </>
   );
@@ -55,31 +55,56 @@ function ExamenBlancHeader() {
  * moindre sujet, grille ou corrigé dans le HTML / payload RSC.
  */
 function ExamenBlancPremiumTeaser() {
+  const formats = [
+    { label: 'Écrit droit pénal', detail: '3 h · coefficient 2' },
+    { label: 'Écrit procédure', detail: '4 h · coefficient 3' },
+    { label: 'Oral jury simulé', detail: 'Questions et relances · coefficient 1' },
+  ];
   return (
-    <GlassCard padding='p-6' className='border-[#e6e6e1]'>
+    <GlassCard padding='p-5 sm:p-6' className='border-[#e6e6e1]'>
       <p className='text-xs font-semibold uppercase tracking-widest text-[#1b4d3e]'>Premium</p>
-      <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>Examen blanc — réservé au Premium</h2>
-      <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
-        Les trois sujets chronométrés, leurs grilles et corrigés types sont débloqués avec l’offre Premium (abonnement
-        ou Pass annuel). Les fondamentaux, les infractions et le mode Par cœur restent en accès libre.
+      <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>
+        Aperçu : deux jeux complets, comme le jour J
+      </h2>
+      <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
+        Les sujets, grilles et corrigés types sont débloqués avec l’offre Premium (abonnement ou
+        Pass annuel). Les fondamentaux, les infractions et le mode Par cœur restent en accès libre.
       </p>
-      <ul className='mt-4 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
-        <li>Écrit droit pénal, 3 h, coefficient 2 : sujet fictif, minuteur, grille sur 20, corrigé type</li>
-        <li>Écrit procédure, 4 h, coefficient 3 : sujet fictif, minuteur, grille sur 20, corrigé type</li>
-        <li>Oral compte rendu au magistrat : préparation chronométrée, grille et corrigé type</li>
-        <li>Auto-évaluation guidée après chaque épreuve</li>
+      <ul className='mt-4 grid gap-2.5 sm:grid-cols-3' aria-label='Format des épreuves de l’examen blanc'>
+        {formats.map((f) => (
+          <li key={f.label} className='rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-3'>
+            <p className='font-ij-serif text-base font-bold leading-snug text-[#111113]'>{f.label}</p>
+            <p className='mt-1 text-sm tabular-nums text-[#5f5f64]'>{f.detail}</p>
+          </li>
+        ))}
       </ul>
+      <div className='mt-4 grid gap-4 sm:grid-cols-2'>
+        <div>
+          <h3 className='text-sm font-bold text-[#111113]'>Pendant l’épreuve</h3>
+          <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
+            <li>Minuteur par épreuve, rédaction sauvegardée sur ton compte et ton appareil</li>
+            <li>Oral en simulation jury : questions du magistrat et du commissaire, relances</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className='text-sm font-bold text-[#111113]'>Après soumission de ta copie</h3>
+          <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
+            <li>Grille de notation sur 20, critère par critère</li>
+            <li>Corrigé type et auto-évaluation pour situer ta copie</li>
+          </ul>
+        </div>
+      </div>
       <p className='mt-4 text-sm text-[#5f5f64]'>{OFFRE_ESSAI_LABEL}.</p>
-      <div className='mt-6 flex flex-wrap gap-3'>
+      <div className='mt-5 flex flex-wrap gap-3'>
         <Link
           href='/pricing'
-          className='inline-flex items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95'
+          className='inline-flex min-h-11 items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
         >
           Voir les offres et l&apos;essai gratuit
         </Link>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
+          className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
         >
           Ouvrir l’enquête Alpha gratuite
         </Link>
@@ -93,14 +118,16 @@ export default async function ExamenBlancPage() {
   const locked = access.tier === 'freemium';
 
   return (
-    <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
+    <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='tight'>
       <ExamenBlancHeader />
       {locked ? (
         <ExamenBlancPremiumTeaser />
       ) : (
         // Accès autorisé (abonnement, Pass ou essai 7 jours) : sujets
-        // transmis en props depuis le serveur, jamais importés côté client.
-        <ExamenBlancClient sujets={EXAMEN_BLANC_SUJETS} />
+        // transmis en props depuis le serveur, jamais importés côté client,
+        // et sans grille ni corrigé : ceux-ci ne sont livrés par l'API
+        // Premium qu'après soumission de la copie.
+        <ExamenBlancClient jeux={[...EXAMEN_BLANC_JEUX]} sujets={EXAMEN_BLANC_SUJETS.map(toPublicSujet)} />
       )}
     </InteriorPageShell>
   );

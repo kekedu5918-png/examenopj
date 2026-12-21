@@ -165,7 +165,7 @@ export const flashcardsF01P1: Flashcard[] = [
     'Agressions sexuelles',
     'Le viol',
     "**Acte de pénétration sexuelle ou acte bucco-génital par violence, contrainte, menace ou surprise.**",
-    "*Art. 222-23 C.P.* (définition) — *222-23-1 C.P.* (répression : 15 ans) — loi n° 2025-1057 du 06/11/2025.",
+    "*Art. 222-23 C.P.* (définit et réprime : 15 ans) — loi n° 2025-1057 du 06/11/2025.",
     `**ÉLÉMENT MATÉRIEL :** pénétration ou acte bucco-génital / violence, contrainte, menace ou surprise.
 
 **ÉLÉMENT MORAL :** conscience de l'absence de consentement + volonté d'imposer l'acte.`,

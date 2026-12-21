@@ -46,6 +46,7 @@ function seededRng(seed = 42) {
 class MemoryQuotaStore implements QuotaStore {
   slots = new Map<string, Set<number>>();
   legacy = new Map<string, number>();
+  legacyReservedMap = new Map<string, number>();
 
   private key(userId: string, kind: QuotaKind, day: string) {
     return `${userId}:${kind}:${day}`;
@@ -66,6 +67,10 @@ class MemoryQuotaStore implements QuotaStore {
 
   async legacyUsed(userId: string, kind: QuotaKind, day: string) {
     return this.legacy.get(this.key(userId, kind, day)) ?? 0;
+  }
+
+  async legacyReserved(userId: string, kind: QuotaKind, day: string) {
+    return this.legacyReservedMap.get(this.key(userId, kind, day)) ?? 0;
   }
 }
 
@@ -191,6 +196,22 @@ describe('quota serveur quiz + flashcards (5 + 5, jour Europe/Paris)', () => {
     expect(snapshot.quiz).toEqual({ used: 3, limit: 5, remaining: 2 });
     const session = await createQuizSession(actor, quizInput, deps(store));
     expect(session.questions).toHaveLength(2);
+  });
+
+  it('transition P0-2 : réservations anciennes (journal quota:) amorcent le quota dédié', async () => {
+    const store = new MemoryQuotaStore();
+    // 5 questions réservées ce matin dans l'ancien emplacement, aucune
+    // réponse : le quota du jour reste épuisé après bascule.
+    store.legacyReservedMap.set(`user-1:quiz:${DAY}`, 5);
+    store.legacyReservedMap.set(`user-1:flashcards:${DAY}`, 3);
+    const actor = freeUser();
+    const snapshot = await readQuota(actor, deps(store));
+    expect(snapshot.quiz).toEqual({ used: 5, limit: 5, remaining: 0 });
+    expect(snapshot.flashcards).toEqual({ used: 3, limit: 5, remaining: 2 });
+    await expect(createQuizSession(actor, quizInput, deps(store))).rejects.toMatchObject({
+      code: 'quota_exhausted',
+      status: 429,
+    });
   });
 
   it('connexion après usage visiteur : transfert dans le quota du compte', async () => {
@@ -404,7 +425,7 @@ describe('rééquilibrage des thèmes', () => {
     for (let theme = 1; theme <= 15; theme += 1) {
       expect(counts.get(theme) ?? 0, `thème ${theme}`).toBeGreaterThan(0);
     }
-    expect(flashcardsData).toHaveLength(418);
+    expect(flashcardsData).toHaveLength(425);
     const ids = flashcardsData.map((c: Flashcard) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
   });

@@ -87,6 +87,7 @@ export const NATURE_BY_ARTICLE: Record<string, InfractionNatureValue> = {
   '314-1': 'delit',
   '321-1': 'delit',
   '321-6': 'delit',
+  '324-1': 'delit',
   '322-1': 'delit',
   '322-11-1': 'delit',
   '322-12': 'delit',
@@ -121,7 +122,9 @@ export const NATURE_BY_ARTICLE: Record<string, InfractionNatureValue> = {
   'L.233-1': 'delit',
   'L.233-2': 'delit',
   'L.234-1': 'delit',
+  'L.234-8': 'delit',
   'L.235-1': 'delit',
+  'L.235-3': 'delit',
   'L.236-1': 'delit',
   'L.236-2': 'delit',
   'L.317-2': 'delit',
@@ -182,8 +185,9 @@ export const NATURE_BY_ID: Record<string, InfractionNatureValue> = {
  * - f01-p1-r9 : administration de substances, peine selon le résultat (renvoi violences).
  * - f01-p1-r39 : enregistrement d'images de violences, « CRIME ou DÉLIT » selon
  *   l'infraction principale (tableau F01).
- * - f04-etat-r6 (433-2) et f04-etat-r10 (433-3-1) : peine absente des
- *   sources du repo, nature non déduite plutôt que devinée.
+ * - f04-etat-r6 (trafic d'influence actif, art. 433-1 depuis la correction
+ *   d'exactitude du 21/12/2026) et f04-etat-r10 (433-3-1) : nature non
+ *   déduite automatiquement, affichée « Nature variable ».
  */
 export const NATURE_MIXTE_IDS: ReadonlySet<string> = new Set([
   'f01-p1-r7',

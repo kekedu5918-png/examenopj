@@ -45,11 +45,18 @@ schemaMemo:
       Date: 06/11/2025
       Thème: Viol
       Impact principal: Consentement + actes bucco-anaux dans définition du viol
+essentiel:
+  etiquettes: ["Quoi", "Nouveautés", "Effets", "Dates", "Piège"]
+  quoi: "4 lois de 2025 à intégrer : stupéfiants, sécurité routière, protection des soignants, violences sexuelles."
+  quand: "Passeur in corpore, homicide routier autonome, vol aggravé en établissement de santé, consentement dans le viol."
+  pouvoirs: "Nouvelles infractions et peines absorbant d'anciennes circonstances aggravantes, notamment pour la conduite de véhicule."
+  delai: "Dates repères : 13 juin, 9 juillet et 6 novembre 2025 ; dernier mémoire récapitulatif depuis le 30 septembre 2025."
+  piege: "Évoquer la contrainte sexuelle par tiers, en attente de précisions : règle incertaine à ne pas utiliser à l'examen."
 blocs:
   definition: >-
     Les nouveautés législatives 2025 constituent des évolutions majeures du droit pénal et de la
     procédure pénale, toutes susceptibles d'être testées à l'examen OPJ de juin 2026, intégrées dans
-    les supports officiels/DOCPRO mis à jour au 1er décembre 2025.
+    les supports officiels mis à jour au 1er décembre 2025.
   piege: >-
     Fiche suspendue : la "contrainte exercée sur une personne en vue de lui faire subir une atteinte
     sexuelle de la part d'un tiers" est en attente de précisions législatives ou réglementaires — ne
@@ -82,12 +89,10 @@ plan:
     duree: 1 min
 ---
 
-![p. 67](/fondamentaux/actualisation-lois-2025-tableau-p67.jpg)
-![p. 68](/fondamentaux/actualisation-lois-2025-tableau-p68.jpg)
 
 # Actualisation législative 2025
 
-> ATTENTION Ce chapitre récapitule les évolutions législatives majeures de 2025, TOUTES susceptibles d'être testées à l'examen OPJ de juin 2026. Le cahier de mise à jour officiel/DOCPRO (juillet-décembre 2025) a été intégré dans l'ensemble de cette synthèse.
+> ATTENTION Ce chapitre récapitule les évolutions législatives majeures de 2025, TOUTES susceptibles d'être testées à l'examen OPJ de juin 2026. Le cahier de mise à jour officiel (juillet-décembre 2025) a été intégré dans l'ensemble de cette synthèse.
 
 ## 44.1 Loi n° 2025-622 du 09/07/2025 — Sécurité routière
 
@@ -97,7 +102,7 @@ Cette loi majeure réforme en profondeur le régime pénal des infractions routi
 
 Modification Domaine Détail Rétablissement art. 706-88-2 CPP Régime du 'passeur in corpore' Prolongation supplémentaire exceptionnelle de garde à vue (hyper-prolongation)
 
-Modification Domaine Détail Nouveau modèle PV placement GAV Cas du passeur in corpore Création du modèle — p. 188 Nouveau modèle PV prolongation Cas du passeur in corpore Création du modèle — p. 200 Nouveau modèle PV examen médical Cas du passeur in corpore Examen médical d'office en vue de l'hyper-prolongation — p. 246
+Modification Domaine Détail Nouveau modèle PV placement GAV Cas du passeur in corpore Création du modèle Nouveau modèle PV prolongation Cas du passeur in corpore Création du modèle Nouveau modèle PV examen médical Cas du passeur in corpore Examen médical d'office en vue de l'hyper-prolongation
 
 ## 44.3 Loi n° 2025-1057 du 06/11/2025 — Violences sexuelles
 

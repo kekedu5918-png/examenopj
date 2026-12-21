@@ -27,10 +27,10 @@ const buttonVariants = cva(
           'rounded-lg border border-ij-border bg-ij-surface font-semibold text-ij-text hover:border-ij-border-strong',
       },
       size: {
-        default: 'h-10 px-4',
-        sm: 'h-8 rounded-lg px-3 text-xs',
-        lg: 'h-11 rounded-lg px-6',
-        icon: 'h-9 w-9',
+        default: 'min-h-11 px-4',
+        sm: 'min-h-11 rounded-lg px-3 text-[13px]',
+        lg: 'min-h-11 rounded-lg px-6',
+        icon: 'h-11 w-11',
       },
     },
     defaultVariants: {

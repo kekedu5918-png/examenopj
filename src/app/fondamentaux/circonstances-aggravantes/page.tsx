@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { AggravantesGrille } from '@/components/fondamentaux/synthese/AggravantesGrille';
 import { SyntheseThemePage } from '@/components/fondamentaux/synthese/SyntheseThemePage';
 import { AGGRAVANTES_27, CIRCONSTANCES_AGGRAVANTES } from '@/data/synthese-circonstances-aggravantes';
+import { exemplesFichesPourAggravante } from '@/utils/aggravantes-fiches';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export const metadata: Metadata = {
@@ -19,7 +20,9 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <SyntheseThemePage theme={CIRCONSTANCES_AGGRAVANTES} badge='Sanction'>
-      <AggravantesGrille items={AGGRAVANTES_27} />
+      <AggravantesGrille
+        items={AGGRAVANTES_27.map((a) => ({ ...a, exemples: exemplesFichesPourAggravante(a.nom) }))}
+      />
     </SyntheseThemePage>
   );
 }

@@ -48,7 +48,7 @@ schemaMemo:
     - Infraction: Blanchiment aggravé
       Art.: 324-2
       Peine simple: 10 ans + 750 k€
-      Particularité: Habituel, BO, vulnérable
+      Particularité: Habituel / facilités activité pro, ou bande organisée
     - Infraction: Destruction sans danger
       Art.: 322-1
       Peine simple: 2 ans + 30 k€
@@ -61,6 +61,13 @@ schemaMemo:
       Art.: 322-10
       Peine simple: Perpétuité
       Particularité: Résultat mort
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Prescription", "Piège"]
+  quoi: "Recel, blanchiment, destructions et dégradations : infractions de conséquence ou d'atteinte directe aux biens d'autrui."
+  quand: "Recel : dissimuler, détenir ou transmettre une chose sachant qu'elle provient d'un crime ou d'un délit (art. 321-1)."
+  pouvoirs: "5 ans et 375 000 € pour recel ou blanchiment simples, 10 ans en forme habituelle ou en bande organisée."
+  delai: "Recel, infraction continue : prescription dès la cessation de la détention, non dès l'acquisition de la chose."
+  piege: "Confondre recel, qui porte sur des choses, et blanchiment, qui porte sur des fonds ou revenus à justifier mensongèrement."
 blocs:
   definition: >-
     Le recel (art. 321-1 CP) est le fait de dissimuler, détenir, transmettre une chose ou d'en faire
@@ -90,7 +97,6 @@ plan:
     duree: 1 min
 ---
 
-![p. 58](/fondamentaux/stupefiants-trafic-tableau-p58.jpg)
 
 # Atteintes aux biens, recel, destructions
 
@@ -100,7 +106,7 @@ plan:
 
 ## 33.2 Le blanchiment (art. 324-1 et suiv. CP)
 
-Qualification Article Peine Précisions Blanchiment simple 324-1 CP 5 ans + 375 000 € Faciliter justification mensongère origine des biens/revenus OU concours à placement/dissimulation/conversion du produit d'un crime/délit Blanchiment aggravé 324-2 CP 10 ans + 750 000 € Habituel, bande organisée, vulnérable, auteur d'infraction d'origine
+Qualification Article Peine Précisions Blanchiment simple 324-1 CP 5 ans + 375 000 € Faciliter justification mensongère origine des biens/revenus OU concours à placement/dissimulation/conversion du produit d'un crime/délit Blanchiment aggravé 324-2 CP 10 ans + 750 000 € Deux cas seulement : 1° commis de façon habituelle ou en utilisant les facilités que procure l'exercice d'une activité professionnelle ; 2° commis en bande organisée
 
 ## 33.3 Destructions, dégradations, détériorations (art. 322-1 et
 

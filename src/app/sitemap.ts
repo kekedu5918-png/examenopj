@@ -10,6 +10,7 @@ function priorityForPath(path: string): number {
   if (path === '') return 1;
   if (path === '/fondamentaux' || path === '/infractions' || path === '/enquetes' || path === '/entrainement') return 0.9;
   if (path === '/pricing' || path.startsWith('/epreuves')) return 0.8;
+  if (path === '/methodologie' || path.startsWith('/methodologie/')) return 0.85;
   if (path.startsWith('/entrainement')) return 0.65;
   if (path.startsWith('/fondamentaux/')) return 0.75;
   if (path.startsWith('/infractions/')) return 0.72;
@@ -47,6 +48,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const epreuvesPages = ['/epreuves', '/epreuves/epreuve-1', '/epreuves/epreuve-2', '/epreuves/epreuve-3'];
 
+  /** Rubrique méthodologie (lots 1-2) : lecture gratuite et indexable, comme les pages épreuves. */
+  const methodologiePages = [
+    '/methodologie',
+    '/methodologie/parcours',
+    '/methodologie/diagnostic',
+    '/methodologie/epreuve-1',
+    '/methodologie/epreuve-2',
+    '/methodologie/epreuve-3',
+    '/methodologie/erreurs',
+    '/methodologie/grilles',
+    '/methodologie/jour-j',
+    '/methodologie/exercices',
+    '/methodologie/copies-annotees',
+    '/methodologie/plan-hebdomadaire',
+  ];
+
   /**
    * Atterrissage entraînement indexable : le hub `/entrainement` surcharge
    * `robots: { index: true, follow: true }` malgré le layout noindex hérité
@@ -57,7 +74,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const infractionsPages = ['/infractions'];
 
-  const allStaticPaths = [...mainPages, ...pillarPages, ...epreuvesPages, ...entrainementPages, ...infractionsPages];
+  const allStaticPaths = [
+    ...mainPages,
+    ...pillarPages,
+    ...epreuvesPages,
+    ...methodologiePages,
+    ...entrainementPages,
+    ...infractionsPages,
+  ];
 
   // Pas de date de modification fiable pour les pages statiques : on omet
   // `lastModified` plutôt que d'annoncer la date du jour.

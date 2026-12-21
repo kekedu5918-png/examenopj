@@ -28,6 +28,13 @@ schemaMemo:
     - { lettre: "V", mot: "Victime ou auteur", desc: "Acte sur la personne de la victime ou de l'auteur." }
     - { lettre: "A", mot: "Absent de consentement", desc: "Violence, contrainte, menace ou surprise." }
     - { lettre: "M", mot: "Moral", desc: "Conscience de l'absence de consentement et volonté d'imposer l'acte." }
+essentiel:
+  etiquettes: ["Quoi", "Éléments", "Peine", "Agression", "Piège"]
+  quoi: "Viol et agressions sexuelles redéfinis en novembre 2025 autour de l'absence de consentement."
+  quand: "Viol : pénétration ou acte bucco-génital ou bucco-anal sans consentement, avec conscience et volonté de l'auteur."
+  pouvoirs: "15 ans de réclusion pour le viol simple, 20 ans pour le viol d'un mineur de 15 ans par un majeur."
+  delai: "Agression sexuelle autre que le viol : 5 ans ; régimes spéciaux pour le viol incestueux et les mineurs."
+  piege: "Attribuer la réforme du consentement à la loi sur les stupéfiants : c'est la loi 2025-1057, texte distinct."
 blocs:
   definition: "Le viol (222-23, modifié par la loi 2025-1057) est tout acte de pénétration ou bucco-génital/bucco-anal sur la victime ou l'auteur, sans consentement, avec conscience et volonté (élément moral bicéphale)."
   piege: "Ne pas attribuer la réforme consentement/bucco-anal à la loi 2025-532 (passeur / stupéfiants) : texte distinct."

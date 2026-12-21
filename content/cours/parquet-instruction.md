@@ -45,6 +45,13 @@ schemaMemo:
       Indices requis: Victime
       Avocat: Via avocat
       DP / CJ possible: N/A
+essentiel:
+  etiquettes: ["Quoi", "Direction", "Pouvoirs", "Clôture", "Piège"]
+  quoi: "Le procureur dirige la police judiciaire dans son ressort ; le juge d'instruction, indépendant, instruit à charge et à décharge."
+  quand: "Enquête sous direction du procureur ; dès l'ouverture d'une information, l'officier n'agit plus que sur commission rogatoire."
+  pouvoirs: "Avis obligatoires au procureur, instructions écrites versées au dossier, réquisitions aux fins d'informer, décision d'orientation des poursuites."
+  delai: "Instruction obligatoire en matière criminelle ; clôture avec 1 mois ou 3 mois pour soulever les nullités."
+  piege: "Confondre les directions : rendre compte au procureur pendant l'enquête, exécuter pour le juge pendant l'instruction."
 blocs:
   definition: >-
     L'instruction préparatoire est la phase d'information judiciaire menée par un juge indépendant,
@@ -91,12 +98,21 @@ timeline:
     detail: Ordonnance de MISE EN ACCUSATION (crime → CA/CCD)
 ---
 
-![p. 25](/fondamentaux/parquet-instruction-tableau-p25.jpg)
-![p. 26](/fondamentaux/parquet-instruction-tableau-p26.jpg)
 
 # Parquet, instruction : cadre général
 
 > Art. 79 à 190 CPP
+
+## 11.0 Le parquet, directeur de la police judiciaire
+
+Le procureur de la République **dirige** la police judiciaire dans son ressort (art. 12 C.P.P.), sous le contrôle de la chambre de l'instruction (art. 13). Concrètement pour l'OPJ :
+
+- **Avis obligatoires** : dès le placement en garde à vue (art. 63), pour les actes de contrainte et les découvertes importantes ; le procureur peut se transporter sur place et diriger lui-même les opérations.
+- **Instructions** : générales ou particulières, écrites et versées au dossier lorsqu'elles prescrivent des actes d'enquête (art. 39-3) ; le procureur peut requérir l'ouverture d'une enquête, fixer un délai en préliminaire (art. 75-1) et autoriser les actes qui l'exigent.
+- **Réquisitions aux fins d'informer** : lorsqu'il estime l'instruction nécessaire (obligatoire en matière criminelle, art. 79), le procureur saisit le juge d'instruction ; la direction de l'enquête lui échappe alors au profit du juge, et l'OPJ n'agit plus que sur commission rogatoire.
+- **Décision sur les poursuites** : à l'issue de l'enquête, le procureur décide seul de l'orientation (art. 40-1) : poursuites, alternative, classement.
+
+> **À retenir.** Enquête = direction du procureur ; instruction = indépendance du juge d'instruction. L'OPJ rend compte au premier, exécute pour le second.
 
 ## 11.1 Caractère et ouverture
 
@@ -121,3 +137,21 @@ Statut Article Conditions Régime Témoin Art. 101 CPP Obligation de comparaîtr
 ## 11.5 Clôture de l'instruction (art. 175 et suiv.)
 
 Décision Effet Ordonnance de renvoi Si charges suffisantes en matière délictuelle. Saisit le tribunal correctionnel Ordonnance de mise en accusation Art. 181 CPP — Matière criminelle. Saisit la cour d'assises ou la CCD. Couvre les vices de procédure (sauf cas limités) Ordonnance de non-lieu Art. 177 CPP — Absence de charges suffisantes ou causes d'irresponsabilité pénale Délais 1 mois si MCI détenu, 3 mois sinon pour soulever nullités post-175 CPP
+
+## Rédiger en épreuve 2 — rendre compte au magistrat qui dirige ou qui saisit
+
+**Articulation.** Selon la phase, votre interlocuteur change, la rigueur du compte rendu non :
+
+1. **En enquête** : avis au procureur dès les actes de contrainte, instructions reçues consignées avec heure et identité du magistrat.
+2. **Demandes d'autorisation** : réquisitions, prolongations, perquisitions sans assentiment — la demande écrite expose les faits et le fondement, elle ne se fait pas « au téléphone » sans trace.
+3. **En instruction** : exécution de la commission rogatoire dans son périmètre, retour au juge dans le délai.
+4. **Découvertes incidentes** : consignées et signalées au magistrat compétent, jamais instruites d'initiative hors cadre.
+5. **Transmission finale** : rapport de synthèse, pièces numérotées, scellés inventoriés.
+
+**Mentions qui protègent l’acte.**
+
+- Les instructions écrites du procureur jointes au dossier (art. 39-3) ; les instructions orales rapportées fidèlement avec leur heure.
+- L'identité du magistrat avisé à chaque étape : « le parquet avisé » sans nom ni heure ne prouve pas l'avis.
+- La distinction des phases : ce qui relève de la direction du procureur ne se rédige pas comme l'exécution d'une commission rogatoire.
+
+**Piège de rédaction.** Agir sur une autorisation orale non tracée puis la mentionner après coup dans le PV : l'autorisation doit précéder l'acte, et votre articulation doit le montrer.

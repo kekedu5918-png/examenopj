@@ -97,6 +97,36 @@ export type ActivityJournalEntry = {
 };
 
 /**
+ * Réservation de quota historiquement écrite dans le journal (avant la
+ * table dédiée `quota_reservations`) : ouvrir une session réservait des
+ * unités sous les kinds `quiz_session` / `flashcard_review`, avec
+ * `source_ref` et clé d'idempotence préfixés `quota:`. Une réservation
+ * n'est PAS une activité réalisée : elle ne valide ni la série, ni une
+ * quête, ni la semaine d'activité. Tous les lecteurs du journal doivent
+ * exclure ces lignes (rétroactivement, pour les jours déjà pollués).
+ */
+export function isQuotaReservationJournalRow(row: {
+  source_ref?: string | null;
+  idempotency_key?: string | null;
+}): boolean {
+  return (
+    (row.source_ref?.startsWith('quota:') ?? false) ||
+    (row.idempotency_key?.startsWith('quota:') ?? false)
+  );
+}
+
+/** Jours d'activité RÉELLE du journal, réservations de quota exclues. */
+export function realActivityDays(
+  rows: readonly {
+    paris_day: string;
+    source_ref?: string | null;
+    idempotency_key?: string | null;
+  }[],
+): ParisDayId[] {
+  return rows.filter((r) => !isQuotaReservationJournalRow(r)).map((r) => r.paris_day);
+}
+
+/**
  * Clé d'idempotence du journal. Les activités répétables dans la journée
  * (flashcards) sont dédupliquées par jour ; les activités « une fois »
  * (définition maîtrisée) le sont à vie.

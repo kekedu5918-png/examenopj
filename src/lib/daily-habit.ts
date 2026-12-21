@@ -1,5 +1,12 @@
 import { themeShortLabel } from '@/data/fascicules-list';
-import { computeStreak, parisDayId, type StreakState } from '@/lib/habit';
+import {
+  addDaysToDayId,
+  computeStreak,
+  isQuotaReservationJournalRow,
+  parisDayId,
+  realActivityDays,
+  type StreakState,
+} from '@/lib/habit';
 import { buildDailyMission, type DailyMission } from '@/lib/mission';
 import {
   computeReadinessIndex,
@@ -14,15 +21,69 @@ import {
  * (jour Europe/Paris, repos protégé). Aucune probabilité de réussite.
  */
 
+/** Échéances réelles de demain (jour Europe/Paris), par file de révision. */
+export type TomorrowDue = {
+  /** Jour Paris de demain (`YYYY-MM-DD`). */
+  parisDay: string;
+  /** Flashcards dont l'échéance tombe demain. */
+  flashcardsDueTomorrow: number;
+  /** Flashcards déjà dues aujourd'hui ou avant (elles resteront dues demain). */
+  flashcardsAlreadyDue: number;
+  /** Définitions Par cœur dont l'échéance tombe demain. */
+  parCoeurDueTomorrow: number;
+  /** Définitions Par cœur déjà dues aujourd'hui ou avant. */
+  parCoeurAlreadyDue: number;
+};
+
+/** Thème déjà tenté au record le plus faible, avec son historique réel. */
+export type WeakestTheme = {
+  numero: number;
+  titre: string;
+  /** Meilleur score obtenu sur ce thème (0–100). */
+  bestPercent: number;
+  /** Nombre de sessions de quiz enregistrées sur ce thème. */
+  attempts: number;
+  href: string;
+};
+
+/**
+ * L'unique action suivante évidente : la première quête non terminée de la
+ * mission, ou le rendez-vous de demain quand la mission est complète.
+ * Le dashboard n'affiche qu'un seul CTA primaire, aligné sur cette action.
+ */
+export type HabitNextAction = {
+  label: string;
+  detail: string;
+  href: string;
+  ctaLabel: string;
+  kind: 'mission_quest' | 'tomorrow';
+};
+
+export type ActivityWeekDay = {
+  parisDay: string;
+  active: boolean;
+  isToday: boolean;
+};
+
 export type DailyHabit = {
   parisDay: string;
   streak: StreakState;
   mission: DailyMission;
   readiness: ReadinessIndex;
   xpTotal: number | null;
+  tomorrow: TomorrowDue;
+  weakestTheme: WeakestTheme | null;
+  nextAction: HabitNextAction;
+  /** 7 derniers jours Paris (aujourd'hui inclus), activité réelle du journal. */
+  activityWeek: ActivityWeekDay[];
 };
 
-export type JournalRow = { kind: string; paris_day: string; source_ref: string };
+export type JournalRow = {
+  kind: string;
+  paris_day: string;
+  source_ref: string;
+  idempotency_key?: string | null;
+};
 export type QuizRow = {
   fascicule_num: number | null;
   percent: number;
@@ -46,6 +107,13 @@ export type DailyHabitRows = {
   mastery: MasteryRow[];
   lessonProgress: LessonRow[];
   xpTotal: number | null;
+  /**
+   * Unités de quota réservées aujourd'hui (table quota_reservations),
+   * distinctes de l'activité réalisée : ouvrir/abandonner réserve sans
+   * progresser. Plafonne les cibles de quête au quota réellement
+   * restant, sans jamais valider une quête.
+   */
+  reservedToday?: { quizQuestions: number; flashcards: number };
 };
 
 function parisDayOf(iso: string | null): string | null {
@@ -53,6 +121,43 @@ function parisDayOf(iso: string | null): string | null {
   const date = new Date(iso);
   return Number.isFinite(date.getTime()) ? parisDayId(date) : null;
 }
+
+/**
+ * Échéances d'une file de révision, dédupliquées par carte (une même carte
+ * peut exister en plusieurs scopes : on retient son échéance la plus
+ * ancienne). Aucune projection : seules les dates SM-2 déjà planifiées.
+ */
+function dueCounts(
+  rows: readonly CardRow[],
+  parisDay: string,
+  tomorrowDay: string,
+): { dueTomorrow: number; alreadyDue: number } {
+  const earliestByCard = new Map<string, string>();
+  for (const row of rows) {
+    const cardId = row.card_id?.trim();
+    const dueDay = parisDayOf(row.next_review_at);
+    if (!cardId || !dueDay) continue;
+    const existing = earliestByCard.get(cardId);
+    if (!existing || dueDay < existing) earliestByCard.set(cardId, dueDay);
+  }
+  let dueTomorrow = 0;
+  let alreadyDue = 0;
+  for (const dueDay of earliestByCard.values()) {
+    if (dueDay === tomorrowDay) dueTomorrow += 1;
+    else if (dueDay <= parisDay) alreadyDue += 1;
+  }
+  return { dueTomorrow, alreadyDue };
+}
+
+const QUEST_CTA_LABELS: Record<string, string> = {
+  due_cards: 'Réviser →',
+  quiz_mistakes: 'Retravailler →',
+  quiz_weak_theme: 'Lancer le quiz →',
+  quiz_global: 'Lancer le quiz →',
+  definitions: 'Travailler le Par cœur →',
+  lesson: 'Continuer →',
+  reading: 'Lire la fiche →',
+};
 
 /** Assemblage pur (testable) : lignes réelles -> série, mission, indice. */
 export function assembleDailyHabit(input: {
@@ -63,19 +168,32 @@ export function assembleDailyHabit(input: {
   now?: Date;
 }): DailyHabit {
   const { rows, parisDay } = input;
-  const streak = computeStreak(
-    rows.journal.map((r) => r.paris_day),
-    parisDay,
-  );
+  // Activité réelle uniquement : les anciennes lignes de réservation
+  // quota: du journal (ouverture de session sans réponse) ne valident
+  // ni la série, ni une quête, ni la semaine d'activité.
+  const realJournal = rows.journal.filter((r) => !isQuotaReservationJournalRow(r));
+  const streak = computeStreak(realActivityDays(rows.journal), parisDay);
 
-  const journalToday = rows.journal.filter((r) => r.paris_day === parisDay);
+  const journalToday = realJournal.filter((r) => r.paris_day === parisDay);
+  // Réservations du jour : table dédiée si fournie, sinon anciennes
+  // lignes quota: du journal (transition). Max, pas somme : l'amorçage
+  // recopie les anciennes réservations dans la table dédiée.
+  const legacyReservedToday = (kind: string) =>
+    rows.journal.filter(
+      (r) => r.paris_day === parisDay && r.kind === kind && isQuotaReservationJournalRow(r),
+    ).length;
+  const reservedQuiz = Math.max(rows.reservedToday?.quizQuestions ?? 0, legacyReservedToday('quiz_session'));
+  const reservedFlashcards = Math.max(
+    rows.reservedToday?.flashcards ?? 0,
+    legacyReservedToday('flashcard_review'),
+  );
   const distinctToday = (kind: string) =>
     new Set(journalToday.filter((r) => r.kind === kind).map((r) => r.source_ref)).size;
 
   // Les lignes « Par cœur » (scope `par-coeur`, fiches infractions) vivent
   // dans la même table que les flashcards : elles ne doivent ni gonfler
-  // les cartes dues/ancrées (dénominateur 418) ni consommer le quota
-  // flashcards. Les définitions ont leur propre composante (164).
+  // les cartes dues/ancrées (dénominateur 425) ni consommer le quota
+  // flashcards. Les définitions ont leur propre composante (168).
   const flashcardRows = rows.flashcardReviews.filter((c) => c.scope !== 'par-coeur');
 
   const quizToday = rows.quizAttempts.filter((a) => parisDayOf(a.created_at) === parisDay);
@@ -100,14 +218,30 @@ export function assembleDailyHabit(input: {
       ? lessonsFromJournal
       : rows.lessonProgress.filter((l) => parisDayOf(l.completed_at) === parisDay).length;
 
-  // Thème le plus faible parmi ceux déjà tentés (meilleur score par thème).
+  // Thème le plus faible parmi ceux déjà tentés (meilleur score par thème),
+  // avec le nombre réel de sessions sur ce thème : un record issu d'une
+  // seule session ne se présente pas comme un diagnostic définitif.
   const bestByTheme = quizThemeBestScores(
     rows.quizAttempts.map((a) => ({ fasciculeNum: a.fascicule_num, percent: a.percent })),
   );
-  let weakestTheme: { numero: number; titre: string; bestPercent: number } | null = null;
+  const attemptsByTheme = new Map<number, number>();
+  for (const attempt of rows.quizAttempts) {
+    if (attempt.fascicule_num === null || !bestByTheme.has(attempt.fascicule_num)) continue;
+    attemptsByTheme.set(
+      attempt.fascicule_num,
+      (attemptsByTheme.get(attempt.fascicule_num) ?? 0) + 1,
+    );
+  }
+  let weakestTheme: WeakestTheme | null = null;
   for (const [numero, bestPercent] of bestByTheme) {
     if (!weakestTheme || bestPercent < weakestTheme.bestPercent) {
-      weakestTheme = { numero, titre: themeShortLabel(numero), bestPercent };
+      weakestTheme = {
+        numero,
+        titre: themeShortLabel(numero),
+        bestPercent,
+        attempts: attemptsByTheme.get(numero) ?? 0,
+        href: `/entrainement/quiz?mode=module&f=${numero}`,
+      };
     }
   }
 
@@ -122,6 +256,22 @@ export function assembleDailyHabit(input: {
       intervalDays: c.interval_days ?? 0,
       scope: c.scope ?? undefined,
     })),
+    // Définitions Par cœur dues : file SM-2 propre (scope `par-coeur`),
+    // jamais mélangée aux flashcards dues ci-dessus. Progression du
+    // jour = lignes Par cœur réellement mises à jour aujourd'hui.
+    parCoeurDueCards: rows.flashcardReviews
+      .filter((c) => c.scope === 'par-coeur')
+      .map((c) => ({
+        cardId: c.card_id,
+        nextReviewAt: c.next_review_at,
+        intervalDays: c.interval_days ?? 0,
+        scope: c.scope ?? undefined,
+      })),
+    parCoeurReviewedToday: new Set(
+      rows.flashcardReviews
+        .filter((c) => c.scope === 'par-coeur' && parisDayOf(c.updated_at) === parisDay)
+        .map((c) => c.card_id),
+    ).size,
     now: input.now,
     // La file d'erreurs quiz vit en localStorage : côté serveur on ne
     // l'invente pas, la quête quiz vise le thème faible réel.
@@ -130,7 +280,9 @@ export function assembleDailyHabit(input: {
     masteredDefinitions: new Set(masteredIds).size,
     totalDefinitions: READINESS_TOTALS.definitions,
     nextLesson: input.nextLesson,
-    usedToday: { quizQuestions: quizQuestionsToday, flashcards: flashcardsToday },
+    // usedToday = réservé (quota consommé, réalisé ou non) ;
+    // doneToday = réalisé (réponses / notations). Ne jamais confondre.
+    usedToday: { quizQuestions: reservedQuiz, flashcards: reservedFlashcards },
     doneToday: {
       flashcardsReviewed: flashcardsToday,
       quizQuestions: quizQuestionsToday,
@@ -152,6 +304,65 @@ export function assembleDailyHabit(input: {
     lessonProgress: rows.lessonProgress.map((l) => ({ lessonId: l.lesson_id, score: l.score })),
   });
 
-  return { parisDay, streak, mission, readiness, xpTotal: rows.xpTotal };
+  // Bloc « demain » : échéances SM-2 réelles de demain, flashcards et
+  // Par cœur séparés (même table, scopes distincts). Ce qui est déjà dû
+  // aujourd'hui ou avant est compté à part : il restera dû demain, sans
+  // être présenté comme une échéance de demain.
+  const tomorrowDay = addDaysToDayId(parisDay, 1);
+  const flashcardsDue = dueCounts(flashcardRows, parisDay, tomorrowDay);
+  const parCoeurDue = dueCounts(
+    rows.flashcardReviews.filter((c) => c.scope === 'par-coeur'),
+    parisDay,
+    tomorrowDay,
+  );
+  const tomorrow: TomorrowDue = {
+    parisDay: tomorrowDay,
+    flashcardsDueTomorrow: flashcardsDue.dueTomorrow,
+    flashcardsAlreadyDue: flashcardsDue.alreadyDue,
+    parCoeurDueTomorrow: parCoeurDue.dueTomorrow,
+    parCoeurAlreadyDue: parCoeurDue.alreadyDue,
+  };
+
+  // Une seule action suivante évidente : première quête non terminée.
+  // Mission complète : le rendez-vous de demain, sans pousser de session
+  // supplémentaire ni culpabiliser.
+  const firstTodo = mission.quests.find((q) => q.status === 'todo') ?? null;
+  const tomorrowTotal = tomorrow.flashcardsDueTomorrow + tomorrow.parCoeurDueTomorrow;
+  const nextAction: HabitNextAction = firstTodo
+    ? {
+        label: firstTodo.label,
+        detail: `${firstTodo.detail} · ${firstTodo.progress}/${firstTodo.target} ${firstTodo.unit}`,
+        href: firstTodo.href,
+        ctaLabel: QUEST_CTA_LABELS[firstTodo.kind] ?? 'Commencer →',
+        kind: 'mission_quest',
+      }
+    : {
+        label: 'Mission du jour terminée',
+        detail:
+          tomorrowTotal > 0
+            ? `Demain, ${tomorrowTotal} révision${tomorrowTotal > 1 ? 's' : ''} arriver${tomorrowTotal > 1 ? 'ont' : 'a'} à échéance. Le repos est protégé : votre série tiendra.`
+            : 'Aucune échéance de révision demain. Le repos est protégé : votre série tiendra, la mission se recomposera à votre retour.',
+        href: '#dashboard-demain',
+        ctaLabel: 'Voir demain →',
+        kind: 'tomorrow',
+      };
+
+  const activeDays = new Set(realActivityDays(rows.journal));
+  const activityWeek: ActivityWeekDay[] = Array.from({ length: 7 }, (_, i) => {
+    const day = addDaysToDayId(parisDay, i - 6);
+    return { parisDay: day, active: activeDays.has(day), isToday: day === parisDay };
+  });
+
+  return {
+    parisDay,
+    streak,
+    mission,
+    readiness,
+    xpTotal: rows.xpTotal,
+    tomorrow,
+    weakestTheme,
+    nextAction,
+    activityWeek,
+  };
 }
 
