@@ -477,8 +477,8 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
             ) : null}
             <button type='button' disabled={playableCount === 0 || flashRemainingToday === 0 || launching || !preview} onClick={handleStart}
               className={dueCounts.due > 0
-                ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 px-6 py-2.5 text-sm font-bold text-[#1b4d3e] disabled:opacity-40'
-                : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95 disabled:opacity-40'}>
+                ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 px-6 py-2.5 text-sm font-bold text-[#1b4d3e] disabled:cursor-not-allowed disabled:border-[#e6e6e1] disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+                : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'}>
               <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : previewLoading ? 'Préparation de ta session…' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
             </button>
             {launchError ? (
@@ -653,7 +653,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
                     type='button'
                     disabled={flashRemainingToday === 0 || launching}
                     onClick={handleStart}
-                    className='w-full rounded-2xl bg-[#1b4d3e] px-8 py-4 text-center text-base font-bold text-[#f7f7f5] shadow-ij-card transition-all duration-200 hover:shadow-ij-card hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
+                    className='w-full rounded-2xl bg-[#1b4d3e] px-8 py-4 text-center text-base font-bold text-[#f7f7f5] shadow-ij-card transition-all duration-200 hover:shadow-ij-card enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
                   >
                     <span className='relative z-10'>Lancer la session →</span>
                     

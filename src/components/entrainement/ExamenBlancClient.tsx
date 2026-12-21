@@ -68,7 +68,7 @@ function SujetTimer({ dureeMinutes }: { dureeMinutes: number }) {
           type='button'
           onClick={() => setRunning((r) => !r)}
           disabled={done}
-          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#1b4d3e] px-3 py-2 text-sm font-semibold text-[#f7f7f5] disabled:opacity-40'
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#1b4d3e] px-3 py-2 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
         >
           {running ? <Pause className='size-4' aria-hidden /> : <Play className='size-4' aria-hidden />}
           {running ? 'Pause' : remaining === total ? 'Démarrer' : 'Reprendre'}
@@ -482,7 +482,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                 type='button'
                 onClick={handleSubmit}
                 disabled={submitting}
-                className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] disabled:opacity-40'
+                className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
               >
                 <Send className='size-4' aria-hidden />
                 {submitting ? 'Soumission…' : 'Oui, soumettre'}

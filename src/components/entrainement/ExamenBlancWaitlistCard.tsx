@@ -61,7 +61,7 @@ export function ExamenBlancWaitlistCard() {
         <button
           type='submit'
           disabled={status === 'loading'}
-          className='rounded-lg bg-[#1b4d3e] px-6 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:bg-[#1b4d3e] disabled:opacity-60'
+          className='rounded-lg bg-[#1b4d3e] px-6 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:bg-[#1b4d3e] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
         >
           {status === 'loading' ? 'Envoi…' : 'Me prévenir'}
         </button>

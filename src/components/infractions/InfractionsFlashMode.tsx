@@ -439,7 +439,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
             }}
             disabled={index <= 0}
             aria-label='Infraction précédente'
-            className='inline-flex items-center gap-1 rounded-xl border border-[#e6e6e1] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#111113] disabled:opacity-35'
+            className='inline-flex items-center gap-1 rounded-xl border border-[#e6e6e1] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#111113] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
           >
             <ChevronLeft className='h-4 w-4' />
             Précédent

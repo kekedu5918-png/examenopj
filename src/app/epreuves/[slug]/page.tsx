@@ -50,8 +50,8 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
       return (
         <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.epreuve1} pad='compact'>
           <ContentPremiumOverlay
-            title='Méthodologie Épreuve 1 — réservée au Premium'
-            description='La méthode détaillée DPG/DPS (plans types, exemples) est incluse dans l’offre Premium. Passez par la page Tarifs pour débloquer l’accès.'
+            title='Épreuve 1 — la profondeur, en Premium'
+            description='La méthode de base DPG/DPS (squelette du devoir, ordre matériel – moral – légal, PRQC, phrases imposées) est gratuite sur la page Méthodologie épreuve 1. Ici, le Premium débloque la profondeur : plans types détaillés, phrases types complètes et exemples annotés.'
           >
             <div className='min-h-[80vh] bg-ds-bg-primary ' />
           </ContentPremiumOverlay>
@@ -74,8 +74,8 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
             </Link>
           </div>
           <ContentPremiumOverlay
-            title='Méthodologie Épreuve 2 — réservée au Premium'
-            description='Les phrases types, structures de PV et rapports de synthèse détaillés sont débloqués avec le Premium. Les modèles de PV (aperçu) restent listés sur la page dédiée après souscription.'
+            title='Épreuve 2 — la profondeur, en Premium'
+            description='La méthode de base de l’articulation (définition, forme du tableau, règle des qualifications Q, barème) est gratuite sur la page Méthodologie épreuve 2. Ici, le Premium débloque la profondeur : catalogue complet des cartouches modèles, exemples et corrigés complets, rapport de synthèse détaillé.'
           >
             <div className='min-h-[80vh] bg-ds-bg-primary ' />
           </ContentPremiumOverlay>

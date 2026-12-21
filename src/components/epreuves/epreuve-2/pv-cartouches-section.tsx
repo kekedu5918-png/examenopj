@@ -9,6 +9,7 @@ import {
   PVDroitsGroup,
   PVItalicBullet,
   PVLine,
+  PVNote,
   PVRecueilDemandes,
 } from './pv-card';
 import {
@@ -405,6 +406,14 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
                   i='Présentation magistrat ou remise en liberté (selon le thème)'
                 />
               </div>
+              <PVDivider />
+              <PVNote>
+                Art. D. 15-5-3 du C.P.P. : pour un majeur ne faisant pas l’objet d’une mesure de protection
+                juridique, l’ensemble des diligences de mise en œuvre des droits (art. 63-2 à 63-3-1 : avis à un
+                tiers, à l’employeur, aux autorités consulaires, au médecin et à l’avocat) peut figurer dans ce
+                procès-verbal récapitulatif de fin de garde à vue, en précisant la date et l’heure de chaque
+                diligence — inutile de rédiger un procès-verbal séparé pour chaque avis.
+              </PVNote>
             </PVCard>
           </AccBlock>
 
@@ -413,7 +422,7 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
               <div className='space-y-2'>
                 <PVLine
                   m='Déroulement :'
-                  i='reprendre les créneaux comme pour le majeur (MAFSA), mais en précisant chaque contact avec le représentant légal, l’école ou le service social si le thème l’exige'
+                  i='reprendre la chronologie de la mesure, en précisant chaque contact avec le représentant légal, l’école ou le service social si le thème l’exige — sans regrouper ici les diligences, qui restent tracées dans leurs procès-verbaux distincts (voir note)'
                 />
                 <PVLine
                   m='Ordre des avis (identique au majeur, avec mentions spécifiques) :'
@@ -423,6 +432,13 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
                 <PVLine m='État du mineur à la levée :' i='fatigue, besoin de soin, restitution des effets personnels' />
                 <PVLine m='Suite donnée :' i='PV de clôture joints ; information du procureur / magistrat désigné' />
               </div>
+              <PVDivider />
+              <PVNote>
+                Exception mineurs : le regroupement de l’art. D. 15-5-3 du C.P.P. ne s’applique pas. Pour un
+                mineur placé en garde à vue, les avis et diligences (représentant légal, avocat, médecin…)
+                continuent de faire l’objet de procès-verbaux distincts, conformément aux instructions de la
+                DACG — ne pas imiter sur ce point le procès-verbal de fin de garde à vue du majeur.
+              </PVNote>
             </PVCard>
           </AccBlock>
         </Accordion>

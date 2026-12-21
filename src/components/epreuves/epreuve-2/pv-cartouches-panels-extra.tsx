@@ -336,6 +336,10 @@ export function PanelAuditionsConfrontations() {
           <div className='space-y-2'>
             <PVLine m={"Informations utiles, éléments de l'enquête."} />
             <PVLine m='Présentation des scellés.' />
+            <PVLine
+              m='Si confrontation ou séance d’identification envisagée à ce stade :'
+              i='avis de son droit à assistance avocat pour confrontation / séance d’identification (peut aussi faire l’objet d’un PV séparé)'
+            />
           </div>
         </PVCard>
       </AccBlock>
@@ -357,6 +361,10 @@ export function PanelAuditionsConfrontations() {
               i='qualification (Q1, Q2) commis le (date) à (lieu)'
             />
             <PVLine m='Information des droits à victime et mise en œuvre.' />
+            <PVLine
+              m='Si confrontation ou séance d’identification envisagée à ce stade :'
+              i='avis de son droit à assistance avocat pour confrontation / séance d’identification (peut aussi faire l’objet d’un PV séparé)'
+            />
             <PVLine
               m='Documents remis :'
               i='récépissé de déclarations, copie PV, copie certificat médical'
@@ -383,14 +391,18 @@ export function PanelAuditionsConfrontations() {
           <div className='space-y-2 text-sm text-ij-text'>
             <p>
               <span className='font-bold text-ij-text'>1 — </span>
-              Si assistance avocat lors de l&apos;audition ou de la confrontation du MEC : PV séparé pour avis
-              avocat.
+              Si l&apos;avocat assiste à l&apos;audition ou à la confrontation du mis en cause, cela peut être
+              mentionné dans le procès-verbal lui-même (annexe : observations écrites de l&apos;avocat ; avis de
+              prochaine audition à date et heure) ou faire l&apos;objet d&apos;un procès-verbal séparé pour
+              l&apos;avis à avocat.
             </p>
             <p>
               <span className='font-bold text-ij-text'>2 — </span>
               Lors de la plainte ou de l&apos;audition de la victime, si à ce stade de l&apos;enquête une
-              identification est prévue, mentionner l&apos;invitation au droit à assistance avocat pour
-              confrontation / séance d&apos;identification.
+              confrontation ou une séance d&apos;identification est prévue, mentionner l&apos;avis de son droit à
+              assistance avocat pour confrontation / séance d&apos;identification (voir les cartouches plainte et
+              audition de victime). Rappel : l&apos;avocat peut consulter les procès-verbaux d&apos;audition de la
+              victime qu&apos;il assiste.
             </p>
           </div>
         </PVCard>

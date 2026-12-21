@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 
+import { ArticulationDefinitionForme } from '@/components/epreuves/epreuve-2/articulation-definition-forme';
+import { ArticulationTableExample } from '@/components/epreuves/epreuve-2/articulation-table-example';
+import { QualificationFaitsBlock } from '@/components/epreuves/epreuve-2/qualification-faits-block';
 import { MethodoRappel } from '@/components/methodo/MethodoRappel';
 import { DecoupageTemps, MethodoPage, Triptyque } from '@/components/methodologie/MethodoUi';
 import { GlassCard } from '@/components/ui/GlassCard';
@@ -35,8 +38,9 @@ export default function MethodoEpreuve2Page() {
             </p>
             <p>
               <strong className='text-ij-text'>Articulation :</strong> une cartouche = numéro, date, heure, qualité (OPJ/APJ), titre
-              en capitales, tirets télégraphiques. Qualifications Q1, Q2… posées dès la première cartouche et réutilisées partout.
-              Chronologie stricte, chaque avis horodaté, chaque personne avec son statut.
+              en capitales, tirets télégraphiques. Qualifications Q1, Q2… posées en toutes lettres dès la première cartouche et
+              réutilisées partout ; toute évolution reçoit un nouveau numéro (règle complète ci-dessous). Chronologie stricte,
+              chaque avis horodaté, chaque personne avec son statut.
             </p>
             <p>
               <strong className='text-ij-text'>Rapport de synthèse :</strong> forme fixe à mémoriser (en-tête, objet, affaire,
@@ -47,10 +51,49 @@ export default function MethodoEpreuve2Page() {
         }
         exempleFautif='Cartouche 7 — « Dans l’après-midi, nous avons continué l’enquête et l’homme a été mis en garde à vue, le parquet a été prévenu et ses droits lui ont été donnés. »'
         annotation='Ni date, ni heure, ni qualité du rédacteur ; du récit au lieu de télégraphique ; avis au parquet et droits affirmés sans horodatage. Deux actes majeurs, et presque rien de noté.'
-        exercice='Refais la mini-articulation du diagnostic (5 cartouches, 15 min), puis l’exercice d’articulation complet. Note-toi avec la grille épreuve 2 : l’articulation y pèse 6 points sur 20.'
+        exercice='Refais la mini-articulation du diagnostic (5 cartouches, 15 min), puis l’exercice d’articulation complet. Note-toi avec la grille épreuve 2 : l’articulation y pèse 12 points sur 20 (convention du site, la même partout : articulation 12, PV rédigés 4, rapport 4).'
         exerciceHref='/methodologie/diagnostic'
         exerciceCta='Faire la mini-articulation du diagnostic'
       />
+
+      <section className='mt-10'>
+        <h2 className='font-display text-xl font-bold text-ij-text'>L’articulation de procédure — définition et forme</h2>
+        <p className='mt-2 max-w-3xl text-sm leading-relaxed text-ij-text-muted'>
+          La forme exacte exigée le jour J, gratuitement : c’est la méthode de base. La profondeur — le catalogue
+          complet des cartouches modèles, les exemples et corrigés complets — est dans le Premium, sur la page
+          Épreuve 2.
+        </p>
+        <div className='mt-4'>
+          <ArticulationDefinitionForme exemple={<ArticulationTableExample />} />
+        </div>
+      </section>
+
+      <section className='mt-10'>
+        <h2 className='font-display text-xl font-bold text-ij-text'>La qualification des faits — la règle des numéros Q</h2>
+        <div className='mt-4'>
+          <QualificationFaitsBlock />
+        </div>
+      </section>
+
+      <GlassCard className='mt-10 p-5 md:p-6' padding='p-0'>
+        <h2 className='font-display text-xl font-bold text-ij-text'>Deux règles de forme à ne pas rater</h2>
+        <ul className='mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ij-text-muted'>
+          <li>
+            <strong className='text-ij-text'>Diligences de fin de garde à vue (art. D. 15-5-3 du code de procédure pénale) :</strong>{' '}
+            pour un majeur non protégé, les diligences de mise en œuvre des droits (avis à un tiers, à l’employeur, aux
+            autorités consulaires, au médecin et à l’avocat — art. 63-2 à 63-3-1) peuvent toutes figurer dans le
+            procès-verbal récapitulatif de fin de garde à vue, avec la date et l’heure de chacune. Pour un{' '}
+            <strong className='text-ij-text'>mineur</strong>, au contraire, avis et diligences continuent de faire l’objet de
+            procès-verbaux distincts.
+          </li>
+          <li>
+            <strong className='text-ij-text'>Avis avocat pour la victime :</strong> lors de la plainte ou de l’audition de la
+            victime, si une confrontation ou une séance d’identification est envisagée à ce stade, mentionne l’avis de son
+            droit à assistance avocat pour confrontation / séance d’identification (dans le procès-verbal, ou par
+            procès-verbal séparé).
+          </li>
+        </ul>
+      </GlassCard>
 
       <DecoupageTemps segments={DECOUPAGE_E2} titre='Découpage des 4 heures, minute par minute' />
 

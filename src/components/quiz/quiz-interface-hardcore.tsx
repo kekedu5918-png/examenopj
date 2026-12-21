@@ -199,7 +199,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                   className={cn(
                     'rounded-xl px-5 py-2.5 text-sm font-semibold transition-opacity',
-                    'bg-[#1b4d3e] text-white hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-35'
+                    'bg-[#1b4d3e] text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
                   )}
                 >
                   Valider

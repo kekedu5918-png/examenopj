@@ -1,7 +1,9 @@
 import Link from 'next/link';
 
+import { ArticulationDefinitionForme } from '@/components/epreuves/epreuve-2/articulation-definition-forme';
 import { ArticulationTableExample } from '@/components/epreuves/epreuve-2/articulation-table-example';
 import { PVCartouchesSection, type PVTabValue } from '@/components/epreuves/epreuve-2/pv-cartouches-section';
+import { QualificationFaitsBlock } from '@/components/epreuves/epreuve-2/qualification-faits-block';
 import { RapportSyntheseSchema } from '@/components/epreuves/epreuve-2/rapport-synthese-blocks';
 import { MotionSection } from '@/components/epreuves/epreuve-interactive';
 import { LANDING_EASE } from '@/components/home/motion';
@@ -53,85 +55,7 @@ export function Epreuve2Sections() {
     badge: '/10',
     badgeColor: 'blue',
     defaultOpen: true,
-    content: (
-      <div className='space-y-6'>
-        <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Définition</h3>
-          <GlassCard padding='p-6' className='space-y-4'>
-            <p className='leading-relaxed text-ij-text'>
-              L&apos;articulation de procédure correspond à une liste chronologique des divers procès-verbaux pouvant
-              être établis lors du déroulement d&apos;une enquête. Elle permet de visualiser tous les actes
-              d&apos;investigation devant être réalisés à partir d&apos;un thème donné.
-            </p>
-            <p className='leading-relaxed text-ij-text'>
-              Par cet exercice, le candidat doit montrer qu&apos;il a compris le cheminement d&apos;une procédure. Il
-              doit également présenter une logique d&apos;enquête en lien avec le thème en identifiant les éléments
-              importants.
-            </p>
-          </GlassCard>
-        </div>
-
-        <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Forme</h3>
-          <GlassCard padding='p-6' className='space-y-4'>
-            <p className='leading-relaxed text-ij-text'>
-              Elle se présente sous la forme d&apos;un tableau à deux colonnes. Un procès-verbal correspond aux
-              éléments contenus dans les deux colonnes. Il est séparé du prochain PV par un trait horizontal.
-            </p>
-            <p className='leading-relaxed text-ij-text'>
-              L&apos;articulation de procédure débute au premier procès-verbal et se termine au dernier.
-            </p>
-            <div className='rounded-xl border border-ij-warning/20 bg-ij-warning/5 p-4'>
-              <p className='text-sm font-semibold text-ij-warning'>
-                Tous les procès-verbaux importants doivent être répertoriés.
-              </p>
-            </div>
-          </GlassCard>
-        </div>
-
-        <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Exemple visuel</h3>
-          <ArticulationTableExample />
-        </div>
-
-        <div>
-          <h3 className='mb-3 text-sm font-semibold uppercase tracking-wider text-ij-text-muted'>Organisation</h3>
-          <div className='grid gap-4 md:grid-cols-3'>
-            <GlassCard padding='p-5'>
-              <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text'>En gras</p>
-              <p className='text-sm text-ij-text-muted'>Les mentions devant apparaître en l&apos;état dans les cartouches.</p>
-            </GlassCard>
-            <GlassCard padding='p-5'>
-              <p className='mb-2 text-xs font-bold uppercase italic text-ij-accent'>En italique</p>
-              <p className='text-sm text-ij-text-muted'>Les éléments devant apparaître en lien avec le thème.</p>
-            </GlassCard>
-            <GlassCard padding='p-5'>
-              <p className='mb-2 text-xs font-bold uppercase tracking-wide text-ij-text'>Mode télégraphique</p>
-              <p className='text-sm text-ij-text-muted'>Le mode télégraphique est accepté.</p>
-            </GlassCard>
-          </div>
-          <div className='mt-6 space-y-3'>
-            <GlassCard className='border-ij-warning/20 bg-ij-warning/5' padding='p-4'>
-              <p className='text-sm text-ij-text'>
-                Lorsque la rédaction du PV est demandée, la mention « PV rédigé intégralement » sera inscrite.
-              </p>
-            </GlassCard>
-            <GlassCard className='border-ij-warning/20 bg-ij-warning/5' padding='p-4'>
-              <p className='text-sm text-ij-text'>
-                Dans le cas d&apos;une extension de compétence, le numéro de l&apos;article de référence devra être
-                visé pour tous les actes (ex. : art. 18 alinéa 3).
-              </p>
-            </GlassCard>
-            <GlassCard className='border-ij-warning/20 bg-ij-warning/5' padding='p-4'>
-              <p className='text-sm text-ij-text'>
-                Si un changement de cadre juridique intervient dans le thème, le faire apparaître au moment le plus
-                approprié.
-              </p>
-            </GlassCard>
-          </div>
-        </div>
-      </div>
-    ),
+    content: <ArticulationDefinitionForme exemple={<ArticulationTableExample />} />,
   };
 
   const articulationExemple: SectionAccordionItem = {
@@ -143,9 +67,9 @@ export function Epreuve2Sections() {
     content: (
       <div className='space-y-4'>
         <p className='text-sm text-ij-text-muted'>
-          Chaque bloc correspond à un procès-verbal : colonne de gauche (côte, numéro, date, OPJ) et contenu du PV à
-          droite. Les cinq premières lignes illustrent un enchaînement type (saisine, GAV, audition, perquisition…) ;
-          la dernière ligne laisse place à la suite de la procédure.
+          Chaque bloc correspond à un procès-verbal : colonne de gauche (côte, date et heure de début, qualité du
+          rédacteur) et contenu du PV à droite. Les trois cartouches ci-dessous sont complets — objet, identité,
+          lieu et mentions de légalité — pour montrer la densité réelle attendue, de la saisine à la perquisition.
         </p>
         <ArticulationTableExample />
         <div className='grid gap-4 md:grid-cols-2'>
@@ -166,6 +90,14 @@ export function Epreuve2Sections() {
         </div>
       </div>
     ),
+  };
+
+  const qualificationFaits: SectionAccordionItem = {
+    id: 'qualification-faits',
+    trigger: 'La qualification des faits — la règle des numéros Q',
+    badge: 'Méthode',
+    badgeColor: 'blue',
+    content: <QualificationFaitsBlock />,
   };
 
   const cartItems: SectionAccordionItem[] = cartoucheSections.map((c) => ({
@@ -194,7 +126,7 @@ export function Epreuve2Sections() {
     ),
   };
 
-  const items: SectionAccordionItem[] = [articulationDef, articulationExemple, ...cartItems, rapportItem];
+  const items: SectionAccordionItem[] = [articulationDef, qualificationFaits, articulationExemple, ...cartItems, rapportItem];
 
   return (
     <div className='mx-auto max-w-4xl space-y-16 px-6 pb-24'>

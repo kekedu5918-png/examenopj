@@ -100,11 +100,14 @@ export function QuizSetupView(props: QuizSetupViewProps) {
                 <div className='h-3 w-2/3 animate-pulse rounded bg-[#e6e6e1]' />
               </div>
             ) : null}
+            {/* État désactivé : jamais d'opacité sur le bouton plein (le texte
+                blanc sur vert délavé tombait à 2,08:1) — fond gris-vert clair
+                et texte #3f4a45, lisibles (~7,5:1) et clairement inactifs. */}
             <button
               type='button'
               onClick={onLaunch}
               disabled={poolLoading || poolPreviewLength === 0}
-              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40'
+              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white transition enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
             >
               <Play className='h-5 w-5' aria-hidden /> {poolLoading ? 'Préparation de ta session…' : `Lancer · ~${minutes} min`}
             </button>
@@ -185,7 +188,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
                     const want = n === 'all' ? 999 : n;
                     const disabled = quizRemainingToday != null && (want > quizRemainingToday || quizRemainingToday === 0);
                     return (
-                      <button key={String(n)} type='button' disabled={disabled} aria-pressed={limit === n} onClick={() => setLimit(n)} className={cn(chip(limit === n), disabled && 'cursor-not-allowed opacity-35')}>
+                      <button key={String(n)} type='button' disabled={disabled} aria-pressed={limit === n} onClick={() => setLimit(n)} className={cn(chip(limit === n), disabled && (limit === n ? 'cursor-not-allowed border-[#4a6a5f] bg-[#4a6a5f]' : 'cursor-not-allowed bg-[#e9ebe7] text-[#3f4a45]'))}>
                         {n === 'all' ? 'Toutes' : n}
                       </button>
                     );

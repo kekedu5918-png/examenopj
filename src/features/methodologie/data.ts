@@ -407,16 +407,24 @@ export const GRILLES: readonly Grille[] = [
     titre: 'Épreuve 2 — Procédure pénale',
     duree: '4 h · coefficient 3',
     criteres: [
-      { label: 'Articulation : chronologie et exhaustivité des actes', max: 6, aide: 'Tous les actes, dans l’ordre, numérotés, qualités indiquées.' },
-      { label: 'Cadre cohérent et justifié', max: 3, aide: 'Un cadre, justifié au départ, tenu jusqu’au dernier acte.' },
-      { label: 'Avis horodatés et droits notifiés', max: 2, aide: 'Parquet, avocat, médecin, famille : heure et résultat.' },
-      { label: 'PV rédigés : forme et régularité', max: 4, aide: 'Cartouches complètes, actes réguliers, aucun statut faux.' },
-      { label: 'Rapport : forme fixe, synthèse, qualifications', max: 3, aide: 'Il synthétise et qualifie ; il ne récite pas l’articulation.' },
-      { label: 'Cohérence d’ensemble', max: 1, aide: 'Articulation, PV et rapport racontent la même procédure.' },
-      { label: 'Copie terminée dans le temps', max: 1, aide: 'Rapport présent et relecture faite.' },
+      {
+        label: 'Articulation de la procédure (au sens large)',
+        max: 12,
+        aide: 'Tous les actes, dans l’ordre, numérotés, qualités indiquées ; cadre justifié au départ et tenu jusqu’au dernier acte ; avis horodatés (parquet, avocat, médecin, famille : heure et résultat) ; qualifications Q1, Q2… posées en toutes lettres à la saisine, réutilisées partout, nouveau numéro à chaque évolution. Repères internes indicatifs : chronologie et exhaustivité ≈ 6, cadre ≈ 3, avis et droits ≈ 2, cohérence interne de l’articulation ≈ 1.',
+      },
+      {
+        label: 'PV rédigés intégralement : forme et régularité',
+        max: 4,
+        aide: 'Dans les examens blancs du site : 2 points par PV rédigé. Cartouches complètes, actes réguliers, aucun statut faux.',
+      },
+      {
+        label: 'Rapport de synthèse : forme fixe, synthèse, qualifications',
+        max: 4,
+        aide: 'Il synthétise et qualifie ; il ne récite pas l’articulation. Articulation, PV et rapport racontent la même procédure.',
+      },
     ],
     plafond:
-      'Plafond de reconstruction : si le cadre est faux dès le départ ou si le rapport est absent, plafonne ta note à 9/20. Dans les exercices de formation, l’articulation pèse le plus lourd des trois rédactions : la grille reflète cet ordre de grandeur.',
+      'Convention du site (reconstruction, pas le barème du jury, qui n’est pas publié) : articulation 12, PV rédigés 4, rapport 4 — la même pour cette grille, les copies de calibration et les examens blancs. Plafond de reconstruction : si le cadre est faux dès le départ, si le rapport est absent ou si la copie est inachevée, plafonne ta note à 9/20. Dans les exercices de formation, l’articulation pèse le plus lourd des trois rédactions : la grille reflète cet ordre de grandeur.',
   },
   {
     id: 'oral',

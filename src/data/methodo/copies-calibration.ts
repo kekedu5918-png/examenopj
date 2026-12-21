@@ -182,11 +182,16 @@ export const COPIES_CALIBRATION_E1: CopieCalibration[] = [
   },
 ];
 
+/**
+ * Convention de notation épreuve 2 du site (reconstruction) : articulation
+ * 12, PV rédigés 4, rapport 4 — la même que la grille d’auto-évaluation et
+ * les examens blancs. La cohérence d’ensemble est comptée dans
+ * l’articulation au sens large.
+ */
 const NOTATION_E2_COMMUNE = {
-  articulation: 'Articulation : chronologie, exhaustivité, qualités, avis horodatés, cadre cohérent',
+  articulation: 'Articulation (au sens large, cohérence comprise) : chronologie, exhaustivité, qualités, avis horodatés, cadre cohérent',
   pv: 'PV rédigé : forme, cartouches, régularité des droits et délais',
   rapport: 'Rapport : forme fixe, synthèse, qualifications, suites proposées',
-  coherence: 'Cohérence d’ensemble et copie terminée dans le temps',
 };
 
 export const COPIES_CALIBRATION_E2: CopieCalibration[] = [
@@ -197,10 +202,9 @@ export const COPIES_CALIBRATION_E2: CopieCalibration[] = [
     niveau: 'faible',
     noteIndicative: 7,
     notation: [
-      { critere: NOTATION_E2_COMMUNE.articulation, points: 3, attendu: 'Sur 9 : récit continu au lieu de cartouches ; l’avis au parquet et l’identification de M. C. absents ; cadre jamais nommé.' },
-      { critere: NOTATION_E2_COMMUNE.pv, points: 2, attendu: 'Sur 5 : notification des droits en un paragraphe, demandes (avocat, médecin) oubliées, point de départ faux (arrivée au service).' },
+      { critere: NOTATION_E2_COMMUNE.articulation, points: 3.5, attendu: 'Sur 12 : récit continu au lieu de cartouches ; l’avis au parquet et l’identification de M. C. absents ; cadre jamais nommé ; heures contradictoires entre articulation et PV, copie inachevée (rapport tronqué).' },
+      { critere: NOTATION_E2_COMMUNE.pv, points: 2, attendu: 'Sur 4 : notification des droits en un paragraphe, demandes (avocat, médecin) oubliées, point de départ faux (arrivée au service).' },
       { critere: NOTATION_E2_COMMUNE.rapport, points: 1.5, attendu: 'Sur 4 : pas d’en-tête ni d’objet ; rapport qui répète l’articulation ; aucune qualification.' },
-      { critere: NOTATION_E2_COMMUNE.coherence, points: 0.5, attendu: 'Sur 2 : heures contradictoires entre articulation et PV ; copie inachevée (rapport tronqué).' },
     ],
     annotations: [
       {
@@ -236,10 +240,9 @@ export const COPIES_CALIBRATION_E2: CopieCalibration[] = [
     niveau: 'moyenne',
     noteIndicative: 11,
     notation: [
-      { critere: NOTATION_E2_COMMUNE.articulation, points: 5, attendu: 'Sur 9 : cartouches présentes et chronologiques ; cadre de flagrance posé ; avis au parquet présent mais non horodaté ; cartouche « scellés » fusionnée avec la saisie.' },
-      { critere: NOTATION_E2_COMMUNE.pv, points: 3, attendu: 'Sur 5 : forme correcte, droits détaillés ; motifs de placement récités sans application aux faits ; examen médical demandé mais diligence non tracée.' },
+      { critere: NOTATION_E2_COMMUNE.articulation, points: 6, attendu: 'Sur 12 : cartouches présentes et chronologiques ; cadre de flagrance posé ; avis au parquet présent mais non horodaté ; cartouche « scellés » fusionnée avec la saisie ; copie terminée mais une incohérence d’heure entre l’articulation (2 h 50) et le PV (2 h 55).' },
+      { critere: NOTATION_E2_COMMUNE.pv, points: 3, attendu: 'Sur 4 : forme correcte, droits détaillés ; motifs de placement récités sans application aux faits ; examen médical demandé mais diligence non tracée.' },
       { critere: NOTATION_E2_COMMUNE.rapport, points: 2, attendu: 'Sur 4 : en-tête et objet présents, synthèse lisible ; qualifications reprises sans les articles ; suites trop affirmatives (« devra être déféré »).' },
-      { critere: NOTATION_E2_COMMUNE.coherence, points: 1, attendu: 'Sur 2 : copie terminée ; une incohérence d’heure entre l’articulation (2 h 50) et le PV (2 h 55).' },
     ],
     annotations: [
       {
@@ -275,10 +278,9 @@ export const COPIES_CALIBRATION_E2: CopieCalibration[] = [
     niveau: 'bonne',
     noteIndicative: 14.5,
     notation: [
-      { critere: NOTATION_E2_COMMUNE.articulation, points: 7, attendu: 'Sur 9 : 16 cartouches, chronologie stricte, Q1/Q2 posées aux constatations et réutilisées, tous avis horodatés, compétence et scellés traités. Une cartouche de fin de mesure perfectible.' },
-      { critere: NOTATION_E2_COMMUNE.pv, points: 3.5, attendu: 'Sur 5 : forme par cœur, motifs appliqués, demandes tracées avec heures d’appel à l’avocat et au médecin.' },
+      { critere: NOTATION_E2_COMMUNE.articulation, points: 8.5, attendu: 'Sur 12 : 16 cartouches, chronologie stricte, Q1/Q2 posées aux constatations et réutilisées, tous avis horodatés, compétence et scellés traités ; heures et scellés identiques dans les trois écrits, copie terminée avec relecture visible (renvois vérifiés). Une cartouche de fin de mesure perfectible.' },
+      { critere: NOTATION_E2_COMMUNE.pv, points: 3.5, attendu: 'Sur 4 : forme par cœur, motifs appliqués, demandes tracées avec heures d’appel à l’avocat et au médecin.' },
       { critere: NOTATION_E2_COMMUNE.rapport, points: 2.5, attendu: 'Sur 4 : forme fixe complète, synthèse réelle, qualifications avec articles, suites proposées sans décider. Préjudice chiffré de façon incomplète.' },
-      { critere: NOTATION_E2_COMMUNE.coherence, points: 1.5, attendu: 'Sur 2 : heures et scellés identiques dans les trois écrits ; copie terminée avec relecture visible (renvois vérifiés).' },
     ],
     annotations: [
       {
@@ -379,9 +381,8 @@ export const COPIE_COMPLETE_E2: CopieCompleteE2 = {
     },
   ],
   notation: [
-    { critere: NOTATION_E2_COMMUNE.articulation, points: 7, attendu: 'Sur 9 : voir copie « bonne » de la calibration, même sujet.' },
-    { critere: NOTATION_E2_COMMUNE.pv, points: 3.5, attendu: 'Sur 5 : notification complète, motifs appliqués, demandes et heures tracées.' },
+    { critere: NOTATION_E2_COMMUNE.articulation, points: 8.5, attendu: 'Sur 12 : voir copie « bonne » de la calibration, même sujet ; heures et scellés cohérents entre les trois écrits.' },
+    { critere: NOTATION_E2_COMMUNE.pv, points: 3.5, attendu: 'Sur 4 : notification complète, motifs appliqués, demandes et heures tracées.' },
     { critere: NOTATION_E2_COMMUNE.rapport, points: 2.5, attendu: 'Sur 4 : forme fixe et synthèse ; préjudice seulement estimé.' },
-    { critere: NOTATION_E2_COMMUNE.coherence, points: 1.5, attendu: 'Sur 2 : heures et scellés cohérents entre les trois écrits.' },
   ],
 };
