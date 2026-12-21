@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight, Check, Search } from 'lucide-react';
 
+import { HomeCounter } from '@/components/home/home-counter';
+import { HomeHeroSessionMark } from '@/components/home/home-hero-session';
+import { HomeScrollReveal } from '@/components/home/home-scroll-reveal';
 import {
   OFFRE_ESSAI_LABEL,
   OFFRE_GRATUIT_FEATURES,
@@ -15,6 +18,14 @@ import {
  * 3. prix + confiance. Le reste vit sur les pages dédiées, ou replié
  * dans des <details> crawlables (index SEO, FAQ, liens du site).
  * Aucun chiffre personnel inventé : seuls les compteurs réels du catalogue.
+ *
+ * Refonte « Terminal » (2026-12-21, prévisualisations validées par Kevin) :
+ * hero serif massif — 85svh avec aperçu de la section suivante pour le
+ * visiteur anonyme, compact pour le connecté —, révélation ligne par
+ * ligne une seule fois par session (cookie lu côté serveur, sinon
+ * statique), gestes de la méthode en étapes numérotées 01/02/03,
+ * compteurs animés à l'apparition, apparition douce au scroll en
+ * amélioration progressive. Contenus et textes inchangés.
  */
 
 export type InfractionPreviewItem = {
@@ -43,6 +54,8 @@ export type HomePageClientProps = {
   quizTotal: number;
   infractionPreview: InfractionPreviewItem[];
   resume?: HomeResume | null;
+  /** Cookie de session `opj-hero-played` présent : le hero est rendu statique. */
+  heroIntroPlayed?: boolean;
 };
 
 const focusRing =
@@ -57,7 +70,13 @@ function cleanInfractionLabel(label: string): string {
   return label.replace(/\*\*/g, '').trim();
 }
 
-export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, resume = null }: HomePageClientProps) {
+export function HomePageClient({
+  catalogTotal,
+  quizTotal,
+  infractionPreview,
+  resume = null,
+  heroIntroPlayed = false,
+}: HomePageClientProps) {
   const proofs = [
     {
       eyebrow: 'Essentiel en 5 lignes',
@@ -115,20 +134,43 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
     },
   ];
 
+  const countersBand = (
+    <div className='mx-auto max-w-6xl px-4 sm:px-6'>
+      <dl
+        className='flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-ij-border py-2 sm:gap-x-6 sm:py-3'
+        aria-label='Le programme en chiffres'
+      >
+        {[
+          { value: catalogTotal as number | null, label: 'infractions' },
+          { value: 46 as number | null, label: 'fiches' },
+          { value: quizTotal as number | null, label: 'questions' },
+          { value: null, label: 'épreuves' },
+        ].map((counter) => (
+          <div key={counter.label} className='flex items-baseline gap-1.5'>
+            <dd className='font-ij-serif text-xl font-bold tabular-nums tracking-tight sm:text-2xl'>
+              {counter.value !== null ? <HomeCounter value={counter.value} /> : '3'}
+            </dd>
+            <dt className='text-[13px] leading-snug text-ij-text-muted'>{counter.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+
   const preuveSection = (
     <>
 {/* ——— Écran 2 · Preuve de ce qu’on révise ——— */}
       <section aria-labelledby='home-preuve-title' className='mx-auto max-w-6xl px-4 py-1.5 sm:px-6 md:py-6'>
         <p className={`${monoLabel} text-ij-accent`}>Ce que tu révises</p>
-        <h2 id='home-preuve-title' className='mt-1 text-[1.45rem] font-bold tracking-tight sm:mt-1.5 sm:text-3xl'>
+        <h2 id='home-preuve-title' className='mt-1 font-ij-serif text-[1.65rem] font-semibold tracking-tight sm:mt-1.5 sm:text-4xl'>
           L’essentiel d’abord, le détail ensuite
         </h2>
         <ul className='mt-3 grid gap-2 sm:mt-4 sm:gap-3 md:grid-cols-3'>
           {proofs.map((proof) => (
-            <li key={proof.title}>
+            <li key={proof.title} data-home-reveal>
               <Link
                 href={proof.href}
-                className={`group flex h-full min-h-11 items-start gap-3 rounded-xl border border-ij-border bg-ij-surface p-3 motion-safe:transition-colors hover:border-ij-border-strong sm:p-5 ${focusRing}`}
+                className={`group flex h-full min-h-11 items-start gap-3 rounded-xl border border-ij-border bg-ij-surface p-3 motion-safe:transition motion-safe:hover:-translate-y-0.5 hover:border-ij-border-strong hover:shadow-ij-elevated sm:p-5 ${focusRing}`}
               >
                 <span className='min-w-0 flex-1'>
                   <span className={`${monoLabel} block text-ij-accent`}>{proof.eyebrow}</span>
@@ -170,7 +212,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
         <div className='flex flex-wrap items-end justify-between gap-2'>
           <div>
             <p className={`${monoLabel} text-ij-accent`}>Tarifs</p>
-            <h2 id='home-tarifs-title' className='mt-1 text-[1.45rem] font-bold tracking-tight sm:mt-1.5 sm:text-3xl'>
+            <h2 id='home-tarifs-title' className='mt-1 font-ij-serif text-[1.65rem] font-semibold tracking-tight sm:mt-1.5 sm:text-4xl'>
               Gratuit d’abord, Premium ensuite
             </h2>
           </div>
@@ -187,7 +229,8 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
           {plans.map((plan) => (
             <article
               key={plan.name}
-              className={`rounded-xl border bg-ij-surface p-3.5 sm:p-5 ${
+              data-home-reveal
+              className={`rounded-xl border bg-ij-surface p-3.5 motion-safe:transition motion-safe:hover:-translate-y-0.5 hover:shadow-ij-elevated sm:p-5 ${
                 plan.highlighted ? 'border-2 border-ij-accent' : 'border-ij-border'
               }`}
             >
@@ -229,7 +272,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
           ))}
         </div>
 
-        <div className='h-card mt-2.5 px-4 py-3 sm:mt-4 sm:px-6 sm:py-5'>
+        <div data-home-reveal className='h-card mt-2.5 px-4 py-3 sm:mt-4 sm:px-6 sm:py-5'>
           <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
             <p className='max-w-2xl text-sm leading-relaxed text-ij-text-muted sm:text-base'>
               <strong className='text-ij-text'>Plateforme indépendante</strong>, conçue par un gardien de la paix
@@ -251,6 +294,104 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
 
   return (
     <div data-home-light className='bg-ij-bg font-ij-sans text-ij-text'>
+      <HomeHeroSessionMark />
+      <HomeScrollReveal />
+
+      {/* ——— Écran 1 · Hero ———
+          Anonyme : hero massif ~85svh, la section suivante dépasse en bas
+          de l’écran (peek). Connecté : hero compact, le bloc « Reprendre »
+          suit immédiatement. La révélation ligne par ligne ne joue qu’une
+          fois par session (classe home-hero-static si cookie présent). */}
+      <section
+        aria-labelledby='home-hero-title'
+        className={`mx-auto max-w-6xl px-4 sm:px-6 ${heroIntroPlayed ? 'home-hero-static' : ''} ${
+          resume ? 'pt-3 sm:pt-6' : 'flex min-h-[85svh] flex-col justify-center pb-4 pt-3 sm:pt-8'
+        }`}
+      >
+        <p className='home-hero-fade flex flex-wrap items-center gap-2'>
+          <span className='stat-badge bg-ij-accent-soft text-ij-accent'>Session 2027</span>
+          <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>
+            Examens 8 janvier et juin 2027
+          </span>
+        </p>
+
+        <h1
+          id='home-hero-title'
+          aria-label='L’examen OPJ, révisé dans l’ordre.'
+          className={`font-ij-serif font-semibold ${
+            resume
+              ? 'mt-4 max-w-[16ch] text-[clamp(2.3rem,6.6vw,3.875rem)] leading-[1.07] tracking-[-0.012em] sm:mt-5'
+              : 'mt-6 max-w-[13ch] text-[clamp(2.6rem,10.6vw,6.75rem)] leading-[1.03] tracking-[-0.015em] sm:mt-8'
+          }`}
+        >
+          <span className='home-hero-line' aria-hidden='true'>
+            <span>L’examen OPJ,</span>
+          </span>
+          <span className='home-hero-line home-hero-line--2' aria-hidden='true'>
+            <span>révisé</span>
+          </span>
+          <span className='home-hero-line home-hero-line--3' aria-hidden='true'>
+            <span className='italic text-ij-accent'>dans l’ordre.</span>
+          </span>
+        </h1>
+
+        <p
+          className={`home-hero-fade max-w-xl text-[15px] leading-relaxed text-ij-text-muted sm:text-lg ${
+            resume ? 'mt-4' : 'mt-6 sm:mt-7'
+          }`}
+        >
+          Quoi réviser, dans quel ordre, et comment le rendre le jour J — en sessions de
+          12 minutes, entre deux vacations. <strong className='text-ij-text'>La méthode enseignée en
+          formation</strong> est là aussi, pas seulement les fiches.
+        </p>
+        {!resume ? (
+          <p className='home-hero-fade mt-2 text-sm leading-relaxed text-ij-text-muted'>
+            <Link href='/methodologie' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>Voir la méthodologie</Link>
+            {' · '}
+            <Link href='/a-propos' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>Qui crée ce contenu ?</Link>
+          </p>
+        ) : null}
+        <div className={`home-hero-fade home-hero-fade--late flex items-stretch gap-2 sm:items-center sm:gap-3 ${resume ? 'mt-3.5 sm:mt-6' : 'mt-6 sm:mt-9'}`}>
+          <Link
+            href={resume ? '/dashboard' : '/inscription'}
+            className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-ij-primary px-3 py-3 text-[15px] font-semibold text-white sm:flex-none sm:px-7 sm:text-base motion-safe:transition-opacity hover:opacity-90 ${focusRing}`}
+          >
+            {resume ? 'Ouvrir mon tableau de bord' : 'Commencer gratuitement'}
+            <ArrowRight className='size-4' aria-hidden />
+          </Link>
+          <Link
+            href='/fondamentaux/perquisition'
+            className={`inline-flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-ij-border bg-ij-surface px-3 py-3 text-[15px] font-semibold text-ij-text sm:px-5 sm:text-base motion-safe:transition-colors hover:border-ij-border-strong ${focusRing}`}
+          >
+            Voir une fiche
+          </Link>
+        </div>
+        <p className='home-hero-fade home-hero-fade--late mt-2.5 text-sm leading-relaxed text-ij-text-muted'>
+          {OFFRE_ESSAI_LABEL} · puis gratuit, ou Premium 4,99 €/mois / Pass 30 €
+        </p>
+        <form action='/recherche' method='get' role='search' className='home-hero-fade home-hero-fade--late mt-3 max-w-xl sm:mt-5'>
+          <label htmlFor='home-search' className='sr-only'>
+            Rechercher une infraction ou une fiche fondamentaux
+          </label>
+          <div className='flex items-center gap-2 rounded-xl border border-ij-border bg-ij-surface p-1.5 shadow-ij-soft focus-within:border-ij-accent'>
+            <Search className='ml-2 size-5 shrink-0 text-ij-text-subtle' aria-hidden />
+            <input
+              id='home-search'
+              name='q'
+              type='search'
+              placeholder='Rechercher…'
+              className='min-h-11 min-w-0 flex-1 bg-transparent text-base text-ij-text outline-none placeholder:text-ij-text-subtle'
+            />
+            <button
+              type='submit'
+              className={`inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-white motion-safe:transition-opacity hover:opacity-90 ${focusRing}`}
+            >
+              Rechercher
+            </button>
+          </div>
+        </form>
+      </section>
+
       {/* ——— Connecté · Reprendre en un tap ——— */}
       {resume ? (
         <section aria-labelledby='home-reprendre-title' className='mx-auto max-w-6xl px-4 pt-3 sm:px-6 sm:pt-6'>
@@ -290,84 +431,15 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
         </section>
       ) : null}
 
-      {/* ——— Écran 1 · Promesse + une action ——— */}
-      <section aria-labelledby='home-hero-title' className='mx-auto max-w-6xl px-4 pb-1.5 pt-3 sm:px-6 sm:pt-8 md:pb-8'>
-        <p className='flex flex-wrap items-center gap-2'>
-          <span className='stat-badge bg-ij-accent-soft text-ij-accent'>Session 2027</span>
-          <span className='stat-badge border border-ij-border bg-ij-surface text-ij-text-muted'>
-            Examens 8 janvier et juin 2027
-          </span>
-        </p>
-
-        <div className='mt-3 grid items-start gap-4 sm:mt-6 lg:grid-cols-12 lg:gap-10'>
-          <div className={resume ? 'lg:col-span-12' : 'lg:col-span-7'}>
-            <h1
-              id='home-hero-title'
-              className='text-[2rem] font-bold leading-[1.05] tracking-tight sm:text-5xl sm:leading-[1.08] lg:text-[3.4rem]'
-            >
-              L’examen OPJ,
-              <span className='block'>révisé dans l’ordre.</span>
-            </h1>
-            <p className='mt-3 max-w-xl text-[15px] leading-relaxed text-ij-text-muted sm:mt-4 sm:text-lg'>
-              Quoi réviser, dans quel ordre, et comment le rendre le jour J — en sessions de
-              12 minutes, entre deux vacations. <strong className='text-ij-text'>La méthode enseignée en
-              formation</strong> est là aussi, pas seulement les fiches.
-            </p>
-            {!resume ? (
-              <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>
-                <Link href='/methodologie' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>Voir la méthodologie</Link>
-                {' · '}
-                <Link href='/a-propos' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>Qui crée ce contenu ?</Link>
-              </p>
-            ) : null}
-            <div className='mt-3.5 flex items-stretch gap-2 sm:mt-6 sm:items-center sm:gap-3'>
-              <Link
-                href={resume ? '/dashboard' : '/inscription'}
-                className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-ij-primary px-3 py-3 text-[15px] font-semibold text-white sm:px-7 sm:text-base motion-safe:transition-opacity hover:opacity-90 sm:flex-none sm:px-7 ${focusRing}`}
-              >
-                {resume ? 'Ouvrir mon tableau de bord' : 'Commencer gratuitement'}
-                <ArrowRight className='size-4' aria-hidden />
-              </Link>
-              <Link
-                href='/fondamentaux/perquisition'
-                className={`inline-flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-ij-border bg-ij-surface px-3 py-3 text-[15px] font-semibold sm:px-5 sm:text-base text-ij-text motion-safe:transition-colors hover:border-ij-border-strong sm:px-5 ${focusRing}`}
-              >
-                Voir une fiche
-              </Link>
-            </div>
-            <p className='mt-2.5 text-sm leading-relaxed text-ij-text-muted'>
-              {OFFRE_ESSAI_LABEL} · puis gratuit, ou Premium 4,99 €/mois / Pass 30 €
-            </p>
-            <form action='/recherche' method='get' role='search' className='mt-3 max-w-xl sm:mt-5'>
-              <label htmlFor='home-search' className='sr-only'>
-                Rechercher une infraction ou une fiche fondamentaux
-              </label>
-              <div className='flex items-center gap-2 rounded-xl border border-ij-border bg-ij-surface p-1.5 shadow-ij-soft focus-within:border-ij-accent'>
-                <Search className='ml-2 size-5 shrink-0 text-ij-text-subtle' aria-hidden />
-                <input
-                  id='home-search'
-                  name='q'
-                  type='search'
-                  placeholder='Rechercher…'
-                  className='min-h-11 min-w-0 flex-1 bg-transparent text-base text-ij-text outline-none placeholder:text-ij-text-subtle'
-                />
-                <button
-                  type='submit'
-                  className={`inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-white motion-safe:transition-opacity hover:opacity-90 ${focusRing}`}
-                >
-                  Rechercher
-                </button>
-              </div>
-            </form>
-          </div>
-
-          {/* Aperçu d’une session type pour visiteur anonyme : libellé
-              comme un aperçu, aucun état personnel affiché (pas de cartes
-              « dues » ni de progression pour quelqu’un sans compte).
-              Masqué pour un visiteur connecté : le bloc « Reprendre »
-              ci-dessus porte déjà sa session réelle. */}
-          {!resume ? (
-          <section className='h-card p-3.5 sm:p-5 lg:col-span-5' aria-labelledby='home-mission-title'>
+      {/* ——— Anonyme · Aperçu d’une session type ———
+          Présentée comme un aperçu, aucun état personnel affiché (pas de
+          cartes « dues » ni de progression pour quelqu’un sans compte).
+          C’est la section qui dépasse en bas du hero 85svh (peek).
+          Masquée pour un visiteur connecté : le bloc « Reprendre »
+          ci-dessus porte déjà sa session réelle. */}
+      {!resume ? (
+        <div className='mx-auto max-w-6xl px-4 pb-1.5 sm:px-6 md:pb-6'>
+          <section data-home-reveal className='h-card p-3.5 sm:p-5' aria-labelledby='home-mission-title'>
             <p className='h-eyebrow'>Aperçu · Voici une session type · environ 12 min</p>
             <h2 id='home-mission-title' className='mt-1 text-lg font-bold tracking-tight sm:mt-1.5 sm:text-xl'>
               Trois gestes, puis c’est terminé
@@ -402,45 +474,39 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
               Essaie-la sans compte. Avec un compte, elle devient ta mission du jour, calée sur tes révisions dues.
             </p>
           </section>
-          ) : null}
         </div>
+      ) : null}
 
-        <dl className='mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-ij-border py-2 sm:mt-5 sm:gap-x-6' aria-label='Le programme en chiffres'>
-          {[
-            { value: formatCount(catalogTotal), label: 'infractions' },
-            { value: '46', label: 'fiches' },
-            { value: formatCount(quizTotal), label: 'questions' },
-            { value: '3', label: 'épreuves' },
-          ].map((counter) => (
-            <div key={counter.label} className='flex items-baseline gap-1.5'>
-              <dd className='font-ij-serif text-xl font-bold tabular-nums tracking-tight sm:text-2xl'>{counter.value}</dd>
-              <dt className='text-[13px] leading-snug text-ij-text-muted'>{counter.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {countersBand}
 
-      {/* ——— Nouveau · Pour qui, la méthode en 3 gestes ——— */}
+      {/* ——— Nouveau · Pour qui, la méthode en 3 gestes numérotés ——— */}
       {!resume ? (
         <section aria-labelledby='home-methode-title' className='mx-auto max-w-6xl px-4 py-1.5 sm:px-6 md:py-5'>
           <p className={`${monoLabel} text-ij-accent`}>Pour qui · la méthode</p>
-          <h2 id='home-methode-title' className='mt-1 text-[1.45rem] font-bold tracking-tight sm:mt-1.5 sm:text-3xl'>
+          <h2 id='home-methode-title' className='mt-1 font-ij-serif text-[1.65rem] font-semibold tracking-tight sm:mt-1.5 sm:text-4xl'>
             La méthode de la formation, pour tous les candidats
           </h2>
           <p className='mt-1.5 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
             Pour tous les gardiens de la paix qui préparent l’OPJ — en présentiel, en distanciel ou en autonomie. Trois gestes, dans l’ordre :
           </p>
-          <ol className='mt-2 divide-y divide-ij-border rounded-xl border border-ij-border bg-ij-surface px-3.5 sm:mt-3 sm:grid sm:divide-y-0 sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0 md:grid-cols-3'>
+          <ol className='mt-3 border-t border-ij-border sm:mt-5'>
             {[
-              { titre: '1 · Comprendre', detail: 'Essentiel 5 lignes, tête de fiche.' },
-              { titre: '2 · Retenir', detail: 'Par cœur, répétition espacée.' },
-              { titre: '3 · Rendre', detail: 'Méthodologie, entraînement corrigé.' },
-            ].map((geste) => (
-              <li key={geste.titre} className='py-1.5 sm:rounded-xl sm:border sm:border-ij-border sm:bg-ij-surface sm:p-5'>
-                <p className='text-[15px] leading-snug sm:text-base'>
-                  <strong className='font-bold'>{geste.titre}</strong>
-                  <span className='text-ij-text-muted'> — {geste.detail}</span>
-                </p>
+              { titre: 'Comprendre', detail: 'Essentiel 5 lignes, tête de fiche.' },
+              { titre: 'Retenir', detail: 'Par cœur, répétition espacée.' },
+              { titre: 'Rendre', detail: 'Méthodologie, entraînement corrigé.' },
+            ].map((geste, i) => (
+              <li
+                key={geste.titre}
+                data-home-reveal
+                className='grid grid-cols-[3.25rem_1fr] items-baseline gap-x-3 border-b border-ij-border px-1.5 py-4 motion-safe:transition-colors hover:bg-ij-surface/60 sm:grid-cols-[6.875rem_1fr_1.2fr] sm:gap-x-7 sm:px-2.5 sm:py-7'
+              >
+                <span aria-hidden='true' className='font-ij-serif text-2xl font-semibold leading-none text-ij-accent sm:text-[1.9rem]'>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className='font-ij-serif text-xl font-semibold leading-tight sm:text-[1.7rem]'>{geste.titre}</span>
+                <span className='col-start-2 mt-1 text-[15px] leading-relaxed text-ij-text-muted sm:col-start-auto sm:mt-0 sm:text-base'>
+                  <strong className='font-semibold text-ij-text'>{geste.detail}</strong>
+                </span>
               </li>
             ))}
           </ol>
@@ -456,7 +522,7 @@ export function HomePageClient({ catalogTotal, quizTotal, infractionPreview, res
         </section>
       ) : null}
 
-            {resume ? (
+      {resume ? (
         <details className='group mx-auto max-w-6xl px-4 sm:px-6'>
           <summary className='inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 py-2 text-sm font-semibold text-ij-accent [&::-webkit-details-marker]:hidden'>
             <span className='group-open:hidden'>Découvrir le programme et les tarifs</span>

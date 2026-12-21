@@ -71,11 +71,44 @@ describe('accueil allégé : trois blocs, pas d’empilement', () => {
     render(<HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />);
     expect(screen.getByText(/La méthode enseignée en/)).toBeTruthy();
     expect(screen.getByRole('heading', { name: /La méthode de la formation, pour tous les candidats/ })).toBeTruthy();
-    expect(screen.getByText(/1 · Comprendre/)).toBeTruthy();
-    expect(screen.getByText(/2 · Retenir/)).toBeTruthy();
-    expect(screen.getByText(/3 · Rendre/)).toBeTruthy();
     expect(screen.getAllByRole('link', { name: /Qui crée ce contenu/ }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole('link', { name: /Voir la méthodologie|Découvrir la méthodologie/ }).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('refonte Terminal : étapes numérotées 01/02/03 et compteurs à valeur finale dans le HTML', () => {
+    const { container } = render(
+      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />,
+    );
+    // Étapes numérotées façon prévisualisation validée : numéral serif
+    // décoratif + titre + détail, dans l’ordre Comprendre/Retenir/Rendre.
+    expect(screen.getByText('01')).toBeTruthy();
+    expect(screen.getByText('02')).toBeTruthy();
+    expect(screen.getByText('03')).toBeTruthy();
+    expect(screen.getByText('Comprendre')).toBeTruthy();
+    expect(screen.getByText('Retenir')).toBeTruthy();
+    expect(screen.getByText('Rendre')).toBeTruthy();
+    expect(screen.getByText(/Essentiel 5 lignes, tête de fiche/)).toBeTruthy();
+    // Compteurs : la valeur finale est rendue d’emblée (aucun masquage
+    // avant hydratation), l’animation n’est qu’une amélioration.
+    const chiffres = container.querySelector('[aria-label="Le programme en chiffres"]');
+    expect(chiffres?.textContent).toContain('168');
+    expect(chiffres?.textContent).toContain('46');
+    expect(chiffres?.textContent).toContain('253');
+    // Première visite de session : pas de classe statique, l’animation CSS joue.
+    expect(container.querySelector('section[aria-labelledby="home-hero-title"]')?.className).not.toContain(
+      'home-hero-static',
+    );
+  });
+
+  it('refonte Terminal : hero statique si l’animation a déjà joué dans la session', () => {
+    const { container } = render(
+      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} heroIntroPlayed />,
+    );
+    expect(container.querySelector('section[aria-labelledby="home-hero-title"]')?.className).toContain(
+      'home-hero-static',
+    );
+    // Le titre reste intégralement présent dans le DOM dans les deux cas.
+    expect(screen.getByRole('heading', { level: 1, name: /L’examen OPJ, révisé dans l’ordre/ })).toBeTruthy();
   });
 
   it('connecté : reprendre en première section, présentation repliée, un tap vers la session', () => {

@@ -212,19 +212,20 @@ export const quizQuestionsRenfort: QuizQuestion[] = [
   },
   {
     id: 'renfort-armes-03',
-    question: 'L’acquisition ou la détention non autorisée d’une arme de catégorie A ou B est sanctionnée par…',
+    question:
+      'Un individu détient chez lui, sans aucune autorisation, un pistolet de catégorie B. Cette acquisition ou détention non autorisée d’une arme de catégorie A ou B est sanctionnée par…',
     options: [
-      'Une contravention de 5e classe',
-      'Le code pénal, avec des peines d’emprisonnement de plusieurs années',
-      'Le seul code de la sécurité intérieure, sans peine d’emprisonnement',
-      'Une simple mesure de saisie administrative',
+      'Une contravention de 5e classe, punie d’une amende, sans aucune peine d’emprisonnement encourue pour ces faits',
+      'Un délit puni de 5 à 7 ans d’emprisonnement et de 75 000 à 100 000 € d’amende, selon les cas prévus par la loi',
+      'Un délit puni de 2 ans d’emprisonnement et de 30 000 € d’amende, comme le port sans motif d’une arme de catégorie C',
+      'Un délit puni de 7 ans d’emprisonnement et de 100 000 € d’amende, comme le port sans motif d’une arme de catégorie B',
     ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
     article: 'Art. 222-52 C. pén.',
     explication:
-      'Art. 222-52 C. pén. : l’acquisition ou la détention non autorisée de matériels de guerre, armes, munitions ou éléments essentiels de catégorie A ou B est un délit puni de plusieurs années d’emprisonnement (5 à 7 ans selon les cas) et d’une lourde amende.',
+      'Tu retiens l’art. 222-52 C.P. : l’acquisition ou la détention non autorisée d’une arme de catégorie A ou B est un délit puni de 5 à 7 ans d’emprisonnement et de 75 000 à 100 000 € d’amende, selon les cas. Le piège principal est la dernière option : 7 ans et 100 000 €, c’est la peine du port ou du transport sans motif légitime d’une arme de catégorie A ou B (art. 222-54 C.P.), pas celle de la simple détention non autorisée.',
   },
   // ── Circulation routière (8 → 10) ─────────────────────────────────────
   {

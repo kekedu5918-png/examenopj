@@ -121,12 +121,17 @@ export const quizQuestionsF04: QuizQuestion[] = [
   {
     id: 'f04-q12',
     question: 'Le faux dans une écriture publique ou authentique constitue :',
-    options: ['Un délit toujours', 'Un crime (441-4 C.P.)', 'Une contravention', 'Une faute civile seulement'],
+    options: [
+      'Un délit, comme le faux simple dans un écrit privé',
+      'Un crime, puni de réclusion criminelle (441-4 C.P.)',
+      'Un délit, comme la délivrance indue de document administratif',
+      'Une contravention, comme le faux certificat de complaisance',
+    ],
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
     explication:
-      "Le faux dans une écriture publique ou authentique (acte notarié, acte d'état civil…) est un crime : art. 441-4 C.P. La confiance attachée à l'acte authentique explique ce saut de gravité.",
+      'Le faux dans une écriture publique ou authentique (acte notarié, acte d’état civil…) relève de l’art. 441-4 C.P., présenté dans tes fiches comme un crime : la confiance attachée à l’acte authentique explique ce saut de gravité. Le piège principal est le faux simple de l’art. 441-1 : il vise les écrits privés et reste un délit, alors que le support public ou authentique fait basculer la qualification.',
   },
   {
     id: 'f04-q13',

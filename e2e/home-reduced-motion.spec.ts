@@ -10,6 +10,13 @@ import { expect, test } from './fixtures';
  * tarifs. L'ancienne version du spec visait l'accueil d'avant l'hybride
  * (H1 « Préparer l'examen OPJ… », sections indice/révisions/chemin),
  * d'où la CI rouge sur main depuis le push du 2026-12-21.
+ *
+ * Refonte « Terminal » (2026-12-21) : les contrôles reduced-motion
+ * ci-dessous couvrent aussi le nouveau comportement — révélation du
+ * hero neutralisée (animation: none), compteurs à valeur finale,
+ * apparition au scroll désarmée. Le second describe couvre le
+ * comportement animé : révélation ligne par ligne jouée une seule
+ * fois par session (cookie serveur), statique ensuite.
  */
 test.describe('Accueil DA H — prefers-reduced-motion', () => {
   test.beforeEach(async ({ page }) => {
@@ -46,5 +53,78 @@ test.describe('Accueil DA H — prefers-reduced-motion', () => {
       const opacity = await section.evaluate((el) => getComputedStyle(el).opacity);
       expect(opacity, `${id} ne doit pas rester masquée en reduced-motion`).toBe('1');
     }
+  });
+
+  test('refonte Terminal : révélation du hero neutralisée, compteurs à valeur finale', async ({ page }) => {
+    const line = page.locator('.home-hero-line > span').first();
+    await expect(line).toBeVisible();
+    const animationName = await line.evaluate((el) => getComputedStyle(el).animationName);
+    expect(animationName, 'aucune animation de révélation en reduced-motion').toBe('none');
+    const chiffres = page.locator('[aria-label="Le programme en chiffres"]');
+    await expect(chiffres).toContainText('168');
+    await expect(chiffres).toContainText('253');
+  });
+});
+
+test.describe('Accueil refonte Terminal — animation une fois par session', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  });
+
+  test('première visite : révélation ligne par ligne, puis cookie de session posé', async ({ page }) => {
+    await page.goto('/');
+    const line = page.locator('.home-hero-line > span').first();
+    const animationName = await line.evaluate((el) => getComputedStyle(el).animationName);
+    expect(animationName).toBe('home-hero-rise');
+    // Animation terminée (~0,9 s) : le titre est pleinement visible.
+    await expect(
+      page.getByRole('heading', { level: 1, name: /L’examen OPJ, révisé dans l’ordre/ }),
+    ).toBeVisible();
+    await page.waitForTimeout(1200);
+    const opacity = await line.evaluate((el) => getComputedStyle(el).opacity);
+    expect(opacity).toBe('1');
+    const cookies = await page.context().cookies();
+    expect(cookies.some((c) => c.name === 'opj-hero-played' && c.value === '1')).toBe(true);
+  });
+
+  test('seconde visite de session : hero statique rendu côté serveur, aucun rejeu', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(300);
+    await page.reload();
+    const hero = page.locator('section[aria-labelledby="home-hero-title"]');
+    await expect(hero).toHaveClass(/home-hero-static/);
+    const line = page.locator('.home-hero-line > span').first();
+    const styles = await line.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { animationName: cs.animationName, opacity: cs.opacity };
+    });
+    expect(styles.animationName).toBe('none');
+    expect(styles.opacity).toBe('1');
+  });
+
+  test('peek : le haut de la section suivante est visible dès l’ouverture (mobile)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const mission = page.locator('section[aria-labelledby="home-mission-title"]');
+    const box = await mission.boundingBox();
+    expect(box, 'la carte mission doit être rendue').not.toBeNull();
+    expect(box!.y, 'la section suivante doit dépasser dans le premier écran').toBeLessThan(844);
+  });
+
+  test('compteurs et apparition au scroll : valeurs finales atteintes', async ({ page }) => {
+    await page.goto('/');
+    const chiffres = page.locator('[aria-label="Le programme en chiffres"]');
+    await chiffres.scrollIntoViewIfNeeded();
+    await expect(chiffres).toContainText('168');
+    await expect(chiffres).toContainText('46');
+    await expect(chiffres).toContainText('253');
+
+    const tarifCard = page.locator('section[aria-labelledby="home-tarifs-title"] article').first();
+    await tarifCard.scrollIntoViewIfNeeded();
+    await expect(tarifCard).toHaveClass(/home-reveal-in/);
+    // La transition d’apparition dure 0,7 s : attendre sa fin réelle.
+    await expect
+      .poll(() => tarifCard.evaluate((el) => getComputedStyle(el).opacity), { timeout: 3000 })
+      .toBe('1');
   });
 });

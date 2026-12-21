@@ -319,6 +319,48 @@
   @media (prefers-reduced-motion: reduce) {
     .fiche-panel-enter { animation: none; }
   }
+
+  /* Accueil « Terminal » (2026-12-21) — révélation du hero ligne par ligne.
+     Le texte est rendu visible côté serveur ; seuls transform/opacity
+     animent (~0,9 s, délais enchaînés). Deux neutralisations :
+     - classe .home-hero-static (cookie de session lu côté serveur) quand
+       l'animation a déjà joué dans la session → aucun rejeu, aucun flash ;
+     - prefers-reduced-motion → statique immédiat. */
+  @keyframes home-hero-rise {
+    from { opacity: 0; transform: translateY(106%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes home-hero-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .home-hero-line { display: block; overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
+  .home-hero-line > span {
+    display: block;
+    animation: home-hero-rise 0.6s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+  .home-hero-line--2 > span { animation-delay: 0.13s; }
+  .home-hero-line--3 > span { animation-delay: 0.26s; }
+  .home-hero-fade { animation: home-hero-fade 0.65s ease 0.5s both; }
+  .home-hero-fade--late { animation-delay: 0.74s; }
+  .home-hero-static .home-hero-line > span,
+  .home-hero-static .home-hero-fade { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero-line > span, .home-hero-fade { animation: none; }
+  }
+
+  /* Apparition douce au scroll de l'accueil : l'état masqué n'est posé
+     que par le JS après hydratation (classe .home-reveal-pending ajoutée
+     aux seuls éléments hors écran). Sans JS, avant hydratation et en
+     reduced-motion, tout est visible. */
+  .home-reveal-pending {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .home-reveal-pending.home-reveal-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .home-reveal-pending { opacity: 1; transform: none; transition: none; }
+  }
   .h-eyebrow {
     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
     text-transform: uppercase; color: rgb(var(--ij-accent));

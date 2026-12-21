@@ -117,33 +117,34 @@ export const quizQuestionsF05: QuizQuestion[] = [
   },
   {
     id: 'f05-q12',
-    question: 'La direction ou l’organisation d’un trafic de stupéfiants constitue :',
+    question:
+      'Un individu dirige et organise un groupement structuré qui se livre à un trafic de stupéfiants. Quelle peine encourt-il pour ce seul rôle (art. 222-34 C.P.) ?',
     options: [
-      'Un délit d’usage simple',
-      'Un crime (222-34 C.P.)',
-      'Une contravention de 1re classe',
-      'Une infraction purement administrative',
+      '10 ans d’emprisonnement et 7 500 000 € d’amende',
+      'La réclusion criminelle à perpétuité',
+      '30 ans de réclusion criminelle',
+      '20 ans de réclusion criminelle',
     ],
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
     explication:
-      "Diriger ou organiser un trafic de stupéfiants est un crime : art. 222-34 C.P. C'est le sommet de l'échelle du trafic, très loin du simple usage.",
+      'Diriger ou organiser un groupement ayant pour objet le trafic de stupéfiants est un crime (art. 222-34 C.P.), puni de la réclusion criminelle à perpétuité : c’est le sommet de l’échelle du trafic. Le piège des 10 ans et 7 500 000 € est faux : c’est la peine du trafic lui-même (art. 222-37 C.P.), pas celle de sa direction ou de son organisation.',
   },
   {
     id: 'f05-q13',
-    question: '222-39 vise plutôt :',
+    question: 'L’article 222-39 C.P. vise principalement :',
     options: [
-      'Le trafic international uniquement',
-      'Les petites cessions pour conso personnelle du destinataire',
-      '222-34 suppose le trafic déjà commis par le groupement',
-      'Le code de la santé publique, avec une amende forfaitaire possible',
+      'La direction d’un groupement formé en vue du trafic de stupéfiants',
+      'Les cessions ou offres à une personne en vue de sa consommation personnelle',
+      'Le trafic de stupéfiants : transport, détention, offre ou cession illicites',
+      'L’usage simple de stupéfiants, réprimé par le code de la santé publique',
     ],
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
     explication:
-      "L'art. 222-39 C.P. vise les petites cessions et offres de stupéfiants en vue de la consommation personnelle du destinataire — le deal de proximité, pas le trafic international.",
+      'L’art. 222-39 al. 1 C.P. vise l’offre ou la cession de stupéfiants à une personne déterminée en vue de sa consommation personnelle — le deal de proximité, puni de 5 ans d’emprisonnement et 75 000 € d’amende. Le piège principal est le trafic général de l’art. 222-37 (transport, détention, offre, cession illicites) : ce qui distingue le 222-39, c’est la destination du produit, la consommation personnelle du destinataire ; la direction d’un groupement relève, elle, de l’art. 222-34, et l’usage simple du code de la santé publique.',
   },
   {
     id: 'f05-q14',
@@ -177,12 +178,17 @@ export const quizQuestionsF05: QuizQuestion[] = [
   {
     id: 'f05-q17',
     question: 'La direction ou l’organisation d’un trafic de stupéfiants est un :',
-    options: ['Délit (5 ans)', 'Crime (222-34 C.P.)', 'Contravention', 'Délit du seul usage (C.S.P.)'],
+    options: [
+      'Un délit : le transport, la détention, l’offre ou la cession illicites de stupéfiants',
+      'Un crime (art. 222-34 C.P.)',
+      'Un délit : la cession ou l’offre en vue d’une consommation personnelle',
+      'Un délit : l’usage illicite de stupéfiants',
+    ],
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
     explication:
-      'Art. 222-34 C.P. : réclusion criminelle à perpétuité et amende en principe ; qualification criminelle.',
+      'Art. 222-34 C.P. : diriger ou organiser un groupement ayant pour objet un trafic de stupéfiants est un crime, puni de la réclusion criminelle à perpétuité et d’une amende. Le piège principal est l’art. 222-37 : il réprime le transport, la détention, l’offre ou la cession illicites, qui restent des délits — c’est la direction ou l’organisation du groupement qui fait basculer dans le criminel.',
   },
   {
     id: 'f05-q18',

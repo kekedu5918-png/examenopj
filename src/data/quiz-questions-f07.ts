@@ -70,17 +70,18 @@ export const quizQuestionsF07: QuizQuestion[] = [
   },
   {
     id: 'f07-q08',
-    question: '222-54 distingue notamment :',
+    question: 'Pour l’article 222-54 C.P., quelle distinction retient-on entre le port et le transport d’une arme ?',
     options: [
-      'Matériels de guerre et armes interdites à l’acquisition ou la détention',
-      'Port (arme utilisable) et transport (déplacée, inutilisable immédiatement)',
-      'Peut constituer un transport illicite si hors domicile sans autorisation / motif',
-      'Délit et crime uniquement sur la victime',
+      'Le port suppose une arme démontée, le transport une arme prête à l’emploi immédiat',
+      'Le port vise l’arme portée utilisable, le transport l’arme déplacée non utilisable immédiatement',
+      'Le port concerne les armes de catégorie A, le transport celles de catégorie B uniquement',
+      'Le port se commet au domicile, le transport uniquement hors du domicile de son auteur',
     ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
-    explication: 'Voir définitions légales des catégories d’armes.',
+    explication:
+      'Le port, c’est l’arme portée sur soi et utilisable immédiatement ; le transport, c’est l’arme déplacée dans des conditions qui la rendent non utilisable immédiatement. L’art. 222-54 punit de 7 ans d’emprisonnement et 100 000 € d’amende le port ou le transport, hors domicile et sans autorisation ni motif légitime, d’armes de catégories A ou B. Le piège principal est l’inversion des deux notions : confondre port et transport, c’est risquer une mauvaise qualification dans le procès-verbal.',
   },
   {
     id: 'f07-q09',
@@ -130,18 +131,19 @@ export const quizQuestionsF07: QuizQuestion[] = [
   },
   {
     id: 'f07-q13',
-    question: 'Circonstance aggravée du transport d’armes par plusieurs personnes (222-54) :',
+    question:
+      'Deux individus sont interpellés alors qu’ils transportent ensemble, dans un même véhicule, des armes relevant de l’article 222-54 du code pénal. Quelle conséquence le code pénal attache-t-il à cette circonstance ?',
     options: [
-      "Relevée par l'article 450-1 C. pén.",
-      'Prévue à l’al.3 du même article',
-      'Prévue à l’al.2 du même article',
-      'Est une contravention',
+      'Aucune : le nombre de personnes transportant les armes est sans effet sur la répression',
+      'Elle constitue une circonstance aggravante du transport d’armes prévu à cet article',
+      'Elle transforme les faits en association de malfaiteurs au sens de l’article 450-1',
+      'Elle relève les faits de la bande organisée, circonstance prévue à l’article 132-71',
     ],
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
     explication:
-      "Oui, elle existe : l'art. 222-54 al. 3 C.P. aggrave le transport d'armes effectué par au moins deux personnes, ou lorsque deux personnes au moins sont trouvées ensemble porteuses d'armes.",
+      'L’article 222-54, alinéa 3, du code pénal aggrave le transport d’armes effectué par au moins deux personnes, ou lorsque deux personnes au moins sont trouvées ensemble porteuses d’armes. Le piège de la bande organisée (art. 132-71) est faux ici : le texte spécial prévoit sa propre aggravation, sans qu’il soit besoin de recourir à cette circonstance générale ni à l’association de malfaiteurs, qui suppose un groupement préparant des infractions.',
   },
   {
     id: 'f07-q14',

@@ -11,16 +11,16 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Face à une ingérence de l’autorité publique dans une liberté fondamentale, quel test le juge européen retient-il en substance pour valider la mesure ?',
     options: [
-      "Elle doit être décidée par l'autorité administrative seule, sans contrôle du juge",
+      'Elle doit être prévue par la loi et nécessaire et proportionnée, même si elle ne poursuit aucun but légitime',
       'Elle doit être prévue par la loi, poursuivre un but légitime et être nécessaire et proportionnée',
-      'Elle n’est jamais justiciable devant un juge si le ministre l’a signée',
-      'Elle doit être prévue par la loi et poursuivre un but légitime, sans contrôle de proportionnalité',
+      'Elle doit être prévue par la loi et poursuivre un but légitime, la proportionnalité n’étant pas contrôlée',
+      'Elle doit poursuivre un but légitime et être proportionnée, même si aucun texte ne la prévoit',
     ],
     correctIndex: 1,
     theme: 8,
     domaine: 'DPS',
     explication:
-      "Toute ingérence dans une liberté conventionnelle doit passer un triple test : prévue par la loi accessible et prévisible, poursuivant un but légitime, et nécessaire dans une société démocratique, c'est-à-dire proportionnée au but visé.",
+      'Toute ingérence dans une liberté conventionnelle doit passer un triple test cumulatif : être prévue par une loi accessible et prévisible, poursuivre un but légitime, et être nécessaire dans une société démocratique, c’est-à-dire proportionnée au but visé. Le piège principal est la version sans proportionnalité : une mesure légale et poursuivant un but légitime échoue quand même au test si elle va au-delà de ce qu’exige ce but — chaque critère manquant fait tomber la mesure.',
   },
   {
     id: 'f08-q-002',
@@ -28,15 +28,15 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
       'Le principe « nul ne peut être soumis qu’à la peine prévue… avant la commission de l’infraction » relève surtout de quel ensemble de garanties ?',
     options: [
       'De la légalité des délits et des peines (DDHC et jurisprudence CEDH / Conseil constitutionnel)',
-      'Des seules règles du code de la route applicables aux contraventions de police',
-      'De la proportionnalité des ingérences de l’État dans l’exercice des libertés individuelles (DDHC et jurisprudence CEDH)',
-      'Des seules contraventions de police',
+      'De la présomption d’innocence des personnes mises en cause (DDHC et jurisprudence CEDH / Conseil constitutionnel)',
+      'Des droits de la défense des personnes poursuivies (DDHC et jurisprudence CEDH / Conseil constitutionnel)',
+      'De la proportionnalité des peines prononcées par le juge (DDHC et jurisprudence CEDH / Conseil constitutionnel)',
     ],
     correctIndex: 0,
     theme: 8,
     domaine: 'DPS',
     explication:
-      "C'est le principe de légalité des délits et des peines : art. 8 de la Déclaration de 1789, art. 7 de la Convention européenne des droits de l'homme et art. 111-3 du Code pénal. Nul ne peut être puni d'une peine non prévue par la loi avant les faits.",
+      'C’est le principe de légalité des délits et des peines : art. 8 de la Déclaration de 1789, art. 7 de la Convention européenne des droits de l’homme et art. 111-3 du Code pénal. Nul ne peut être puni d’une peine non prévue par la loi avant les faits. Le piège principal est la proportionnalité : elle contrôle l’adéquation de la peine aux faits, mais elle ne dit pas que la peine doit avoir été prévue avant la commission de l’infraction — c’est la légalité, avec sa dimension de non-rétroactivité.',
   },
   {
     id: 'f08-q-003',
@@ -89,34 +89,34 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f08-q-006',
     question:
-      'Quel est le rôle institutionnel majeur du Contrôleur général des lieux de privation de liberté (C.G.L.P.L.) évoqué dans l’esprit des supports officiels sur les libertés ?',
+      'Quel est le rôle institutionnel majeur du Contrôleur général des lieux de privation de liberté (C.G.L.P.L.) ?',
     options: [
-      'Diriger les enquêtes de police judiciaire et contrôler directement les gardes à vue en lieu et place du procureur de la République et du juge',
-      'Visiter, souvent de façon inopinée, les lieux de privation de liberté et rendre compte des conditions de détention (protection contre les traitements inhumains ou dégradants)',
-      'Visiter, souvent de façon inopinée, les établissements pénitentiaires pour y contrôler leur gestion administrative et prononcer les sanctions disciplinaires applicables aux personnes détenues',
-      'Remplacer le procureur de la République lors des GAV',
+      'Contrôler la gestion administrative des établissements pénitentiaires et prononcer les sanctions disciplinaires des détenus',
+      'Visiter, souvent de façon inopinée, les lieux de privation de liberté et rendre compte des conditions de détention',
+      'Superviser les gardes à vue en cours et contrôler directement les actes d’enquête menés par les services de police',
+      'Recevoir les recours des personnes détenues et statuer, en lieu et place du juge, sur les demandes de mise en liberté',
     ],
     correctIndex: 1,
     theme: 8,
     domaine: 'DPS',
     explication:
-      'Le Contrôleur général visite les lieux de privation de liberté, souvent de façon inopinée, pour prévenir les traitements inhumains ou dégradants et formuler des recommandations.',
+      'Le Contrôleur général visite les lieux de privation de liberté, souvent de façon inopinée, pour prévenir les traitements inhumains ou dégradants et formuler des recommandations. Le piège de la gestion administrative pénitentiaire est faux : il rend compte des conditions de détention, il ne gère pas les établissements et ne sanctionne pas les détenus.',
   },
   {
     id: 'f08-q-007',
     question:
-      'Pourquoi le principe de laïcité et la liberté de manifester sont-ils souvent croisés dans une copie sur les libertés publiques ?',
+      'Un maire interdit par arrêté toute manifestation sur la voie publique comportant une procession religieuse, au seul motif de la laïcité. Cette interdiction est-elle régulière ?',
     options: [
-      'Parce que la loi de 1905 interdit par principe toute manifestation sur la voie publique',
-      'Parce qu’il faut concilier libertés, ordre public et proportionnalité des mesures de dispersion ou d’interdiction',
-      'Parce que seuls les préfets peuvent en décider sans texte',
-      'Parce que la laïcité impose d’interdire toute manifestation comportant une expression religieuse sur la voie publique',
+      'Oui : la laïcité interdit par principe toute expression religieuse sur la voie publique',
+      'Non : il faut un risque réel de trouble à l’ordre public et une mesure nécessaire et proportionnée',
+      'Oui : le maire peut interdire toute manifestation religieuse sans avoir à motiver sa décision',
+      'Non : une manifestation ne peut jamais être interdite, même en cas de risque de trouble à l’ordre public',
     ],
     correctIndex: 1,
     theme: 8,
     domaine: 'DPS',
     explication:
-      "Liberté de manifestation et laïcité ne sont pas absolues : l'autorité de police peut encadrer, voire interdire, mais seulement par des mesures nécessaires et proportionnées à un risque réel de trouble à l'ordre public, sous contrôle du juge.",
+      'Non : la liberté de manifestation et la liberté religieuse ne peuvent être limitées que par des mesures nécessaires et proportionnées à un risque réel de trouble à l’ordre public, sous le contrôle du juge ; la laïcité, à elle seule, ne justifie pas une interdiction générale. Le piège principal est l’idée que la laïcité interdirait toute expression religieuse dans l’espace public : la loi de 1905 garantit au contraire le libre exercice des cultes, et c’est l’ordre public, pas la laïcité, qui fonde les pouvoirs de police du maire.',
   },
   {
     id: 'f08-q-008',
@@ -170,18 +170,19 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   },
   {
     id: 'f09-q-012',
-    question: 'Pour un délit, dans quelle hypothèse la tentative devient-elle en principe punissable ?',
+    question:
+      'Un individu commence l’exécution d’un délit, mais le texte qui incrimine ce délit ne dit rien de la tentative. Cette tentative est-elle punissable ?',
     options: [
-      'Dans tous les délits, systématiquement, sans condition de texte particulier',
-      'Uniquement si le texte incriminant la tentative l’exprès prévoit',
-      'Dans tous les cas où le délit est puni d’au moins cinq ans d’emprisonnement',
-      'Seulement si la victime est un magistrat',
+      'Oui : pour un délit, la tentative est punissable dès qu’il y a commencement d’exécution des faits',
+      'Non : pour un délit, la tentative n’est punissable que si le texte d’incrimination le prévoit expressément',
+      'Oui : pour un délit, la tentative est punissable dès qu’il est puni d’au moins cinq ans d’emprisonnement',
+      'Non : pour un délit, la tentative n’est jamais punissable, même lorsqu’un texte spécial le prévoit',
     ],
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
     explication:
-      "Pour les délits, l'art. 121-4 al. 2 C.P. exige que la tentative soit expressément prévue par le texte d'incrimination ; à défaut, elle n'est pas punissable.",
+      'Pour les délits, l’art. 121-4 du code pénal exige que la tentative soit expressément prévue par le texte d’incrimination ; à défaut, elle n’est pas punissable, même avec un commencement d’exécution. Le piège principal transpose la règle des crimes, où la tentative est toujours punissable : ce qui vaut pour les crimes ne vaut pas pour les délits.',
   },
   {
     id: 'f09-q-013',
@@ -233,18 +234,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f09-q-016',
     question:
-      'En cas de trouble psychique ayant aboli le discernement au moment des faits, quelle logique retient classiquement le code pénal ?',
+      'Un expert psychiatre conclut que, au moment des faits, le trouble psychique de l’auteur a aboli son discernement. Quelle est la conséquence prévue par le code pénal ?',
     options: [
-      "La peine est automatiquement doublée en raison du danger que présente l'auteur",
-      'L’irresponsabilité pénale peut être retenue et conduire à une mesure de sûreté ou un suivi adapté selon les cas',
-      'La responsabilité pénale de l’auteur reste entière, le trouble mental ne pouvant qu’atténuer la peine finalement prononcée',
-      'Seul le prévenu peut invoquer la légitime défense',
+      'Il reste responsable, mais sa peine de prison est réduite d’un tiers',
+      'Il n’est pas pénalement responsable des faits qu’il a commis',
+      'Il est irresponsable pour les crimes, mais reste responsable pour les délits',
+      'Il reste responsable, le trouble ne jouant qu’à l’exécution de la peine',
     ],
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
     explication:
-      "L'art. 122-1 al. 1 C.P. prévoit l'irresponsabilité pénale lorsque le trouble psychique a aboli le discernement ou le contrôle des actes ; la juridiction peut alors prononcer des mesures de sûreté (art. 706-135 C.P.P.), comme l'hospitalisation complète ou des interdictions.",
+      'L’article 122-1, alinéa 1, du code pénal prévoit l’irresponsabilité pénale quand le trouble psychique a aboli le discernement ou le contrôle des actes au moment des faits. Le piège principal correspond à l’alinéa 2 : quand le discernement est seulement altéré, la personne reste responsable et sa peine privative de liberté est réduite d’un tiers. Ici, l’expert conclut à une abolition, pas à une simple altération.',
   },
   {
     id: 'f09-q-017',
@@ -266,18 +267,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f10-q-020',
     question:
-      'Avant de parler de « récidive légale », quel élément temporel et juridique impose-t-on en général par rapport à une condamnation antérieure ?',
+      'Un homme a été condamné pour un délit il y a trois ans, mais l’appel qu’il avait formé n’a jamais été jugé : la condamnation n’est donc pas définitive. Peut-on déjà parler de récidive légale pour la nouvelle infraction qu’il vient de commettre ?',
     options: [
-      'Une plainte de la victime ou un procès-verbal antérieur, même sans condamnation définitive déjà prononcée',
-      'Une condamnation définitive antérieure respectant le délai légal entre les deux infractions, selon les cas (crime / délit)',
-      'Une plainte de la victime suffit',
-      'Une condamnation antérieure même non définitive, dès lors que la nouvelle infraction survient dans le délai légal',
+      'Oui : une condamnation antérieure suffit, même si elle n’est pas encore devenue définitive',
+      'Non : il faut une condamnation définitive antérieure, puis une nouvelle infraction dans le délai légal',
+      'Oui : un procès-verbal antérieur suffit, dès lors que la nouvelle infraction survient dans le délai légal',
+      'Non : il faut en plus que la victime de la première infraction ait déposé une plainte contre lui',
     ],
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
     explication:
-      'La récidive légale (art. 132-8 à 132-11 C.P.) suppose une première condamnation définitive, puis une nouvelle infraction dans le délai légal (10 ans ou 5 ans selon les cas) et, pour la récidive spéciale, de même nature ou assimilée.',
+      'La récidive légale (art. 132-8 à 132-11 du code pénal) suppose une première condamnation définitive, puis une nouvelle infraction commise dans le délai légal — dix ans ou cinq ans selon les cas. Le piège principal se contente d’une condamnation non définitive : tant qu’une voie de recours reste ouverte, le premier terme de la récidive n’est pas acquis.',
   },
   {
     id: 'f10-q-021',
@@ -332,18 +333,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-030',
     question:
-      'Un OPJ veut contrôler un piéton uniquairement parce qu’il est « visiblement étranger » sans autre motif : que risque juridiquement cette pratique au vu de la jurisprudence et des supports officiels ?',
+      'Un OPJ veut contrôler un piéton uniquement parce qu’il lui paraît « visiblement étranger », sans aucun autre élément. Ce contrôle est-il régulier ?',
     options: [
-      "Elle est licite dès lors qu'elle intervient dans une zone frontalière ou de contrôle renforcé",
-      'Elle est illicite : le contrôle sur la « seule apparence » ou le profilage ethnique viole les garanties fondamentales',
-      'Elle est licite si l’OPJ mentionne ce seul motif d’apparence dans le procès-verbal de contrôle',
-      'Elle est automatiquement couverte par la zone frontalière',
+      'Oui, si le contrôle a lieu dans une zone où les contrôles sont renforcés',
+      'Non, un contrôle ne peut pas reposer sur la seule apparence de la personne contrôlée',
+      'Oui, si l’OPJ décrit cette apparence de façon détaillée dans son procès-verbal',
+      'Non, car tout contrôle d’identité suppose l’accord préalable du procureur',
     ],
     correctIndex: 1,
     theme: 11,
     domaine: 'Procédure pénale',
     explication:
-      "Un contrôle d'identité fondé sur la seule apparence ou l'origine supposée est discriminatoire et illégal : l'art. 78-2 C.P.P. exige des motifs objectifs, comme des raisons plausibles de soupçonner une infraction ou un comportement en lien avec l'ordre public.",
+      'Un contrôle d’identité fondé sur la seule apparence ou l’origine supposée est discriminatoire et illégal : l’article 78-2 du code de procédure pénale exige des motifs objectifs, comme des raisons plausibles de soupçonner une infraction. Le piège de l’accord préalable du procureur est faux : ce n’est pas son absence qui rend ce contrôle irrégulier, mais l’absence de tout motif objectif, et détailler l’apparence au procès-verbal n’y change rien.',
   },
   {
     id: 'f11-q-031',
@@ -459,18 +460,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f11-q-038',
     question:
-      'Dans quel cadre l’officier de police judiciaire doit-il en principe solliciter une autorisation écrite du procureur avant certaines réquisitions en préliminaire ?',
+      'En enquête préliminaire, tu veux obtenir des données de connexion auprès d’un opérateur. Dans quel cas dois-tu d’abord solliciter une autorisation du procureur, voire du juge des libertés et de la détention ?',
     options: [
-      "Jamais : l'OPJ dispose de pouvoirs propres illimités en enquête préliminaire",
-      'Lorsque l’acte dépasse ses pouvoirs propres et que le texte exige l’accord préalable du parquet',
-      'Uniquement pour les contraventions de stationnement',
-      'Uniquement lorsque l’OPJ agit en dehors de son ressort territorial habituel d’exercice et de compétence',
+      'Jamais : en préliminaire, tu disposes de pouvoirs propres qui couvrent toutes les réquisitions utiles',
+      'Lorsque l’acte dépasse tes pouvoirs propres et que le texte exige l’accord préalable du parquet ou du juge',
+      'Uniquement lorsque tu agis en dehors du ressort territorial habituel de ta compétence d’officier',
+      'Uniquement pour les contraventions, les délits relevant toujours de tes seuls pouvoirs propres d’enquête',
     ],
     correctIndex: 1,
     theme: 11,
     domaine: 'Procédure pénale',
     explication:
-      "Certains actes d'enquête préliminaire dépassent les pouvoirs propres de l'officier et exigent l'autorisation préalable du procureur, voire du juge des libertés et de la détention selon l'acte et sa durée (réquisitions de données, géolocalisation) ; à défaut, l'acte est exposé à la nullité.",
+      'Certains actes d’enquête préliminaire dépassent tes pouvoirs propres et exigent l’autorisation préalable du procureur, voire du juge des libertés et de la détention selon l’acte et sa durée — réquisitions de données ou géolocalisation, par exemple ; à défaut, l’acte est exposé à la nullité. Le piège principal affirme des pouvoirs illimités en préliminaire : c’est le cadre le plus encadré, contrairement à la flagrance.',
   },
   {
     id: 'f11-q-039',
@@ -537,30 +538,31 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question: 'Qui peut décerner un mandat de recherche (art. 122 al. 2 C.P.P.) ?',
     options: [
       'Le juge d’instruction dans l’information, et le procureur de la République en flagrance (art. 70) ou en préliminaire (art. 77-4) pour un crime ou délit puni d’au moins trois ans',
-      'Le procureur de la République uniquement, jamais le juge d’instruction',
-      'L’OPJ, dès qu’une personne est introuvable',
-      'Le préfet, par mesure administrative',
+      'Le procureur de la République dans l’information, et le juge d’instruction en flagrance (art. 70) ou en préliminaire (art. 77-4) pour un crime ou délit puni d’au moins trois ans',
+      'Le juge des libertés et de la détention dans l’information, et le procureur de la République en flagrance ou en préliminaire pour un crime ou délit puni d’au moins trois ans',
+      'Le président de la chambre de l’instruction dans l’information, et le juge d’instruction en flagrance ou en préliminaire pour un crime ou délit puni d’au moins trois ans',
     ],
     correctIndex: 0,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      "Le mandat de recherche (art. 122 al. 2 C.P.P.) est décerné par le juge d'instruction dans l'information, et par le procureur en flagrance (art. 70) ou en préliminaire (art. 77-4) pour un crime ou un délit puni d'au moins 3 ans d'emprisonnement.",
+      'Tu retiens l’art. 122 al. 2 C.P.P. : le mandat de recherche est décerné par le juge d’instruction dans l’information, et par le procureur de la République en flagrance (art. 70) ou en préliminaire (art. 77-4), pour un crime ou un délit puni d’au moins 3 ans d’emprisonnement. Le piège principal est l’inversion des deux magistrats : en flagrance et en préliminaire, c’est le procureur qui décerne, pas le juge d’instruction.',
   },
   {
     id: 'f12-q-053',
     question:
-      'Le contrôle judiciaire peut-il imposer à une personne physique toute obligation imaginable que le juge estimerait utile ?',
+      'Un juge d’instruction envisage d’imposer à une personne mise en examen une obligation qui ne figure dans aucun texte, mais qu’il estime très utile. Le contrôle judiciaire le lui permet-il ?',
     options: [
-      "Oui, sans limite : le juge peut créer toute obligation qu'il estime utile",
-      'Non, la liste des obligations est limitative aux textes (art. 138 C.P.P. et prolongements)',
-      'Non, les obligations ne peuvent être imposées qu’aux seules personnes morales (art. 138 C.P.P.)',
-      'Uniquement pour les personnes morales',
+      'Oui : le juge peut ajouter toute obligation qu’il estime utile à celles que prévoient les textes',
+      'Non : la liste des obligations du contrôle judiciaire est limitative et fixée par les textes',
+      'Oui : le juge peut créer une obligation nouvelle si elle ressemble à l’une de celles des textes',
+      'Non : les obligations du contrôle judiciaire ne peuvent viser que les seules personnes morales',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
-    explication: 'Les 17 obligations du contrôle judiciaire pour les personnes physiques : liste limitative.',
+    explication:
+      'Les obligations du contrôle judiciaire des personnes physiques forment une liste limitative, fixée par l’art. 138 du code de procédure pénale et ses prolongements : le juge choisit dans la liste, il ne peut pas en inventer. Le piège principal admet une obligation « ressemblante » : la ressemblance ne suffit pas, seule compte la présence dans le texte.',
   },
   {
     id: 'f12-q-054',
@@ -611,18 +613,19 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   },
   {
     id: 'f12-q-057',
-    question: 'Que se passe-t-il pour les nullités à l’approche de la clôture de l’information ?',
+    question:
+      'L’information touche à sa fin et le juge d’instruction adresse aux parties l’avis de fin d’information. Que peuvent encore faire les parties au sujet des nullités ?',
     options: [
-      'À classer le dossier sans jamais informer les parties',
-      'L’avis de fin d’information ouvre un délai pour les soulever devant la chambre de l’instruction ; passé ce délai, elles sont purgées',
-      "Elles doivent être transmises au tribunal administratif, seul compétent pour statuer sur les nullités de l'information",
-      'L’avis de fin d’information ouvre un délai précis pour les soulever devant le tribunal correctionnel ; passé ce délai, elles sont définitivement purgées',
+      'Les soulever devant le tribunal correctionnel, qui statuera avant tout jugement au fond',
+      'Les soulever devant la chambre de l’instruction dans le délai ouvert par cet avis',
+      'Les soulever devant la chambre de l’instruction, sans délai, jusqu’au jugement définitif',
+      'Les soulever devant le juge d’instruction, qui peut annuler lui-même ses propres actes',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      "Art. 175 C.P.P. : l'avis de fin d'information ouvre le délai pour soulever les nullités devant la chambre de l'instruction ; ensuite, elles sont purgées.",
+      'L’article 175 du code de procédure pénale ouvre, à compter de l’avis de fin d’information, un délai pour soulever les nullités devant la chambre de l’instruction : un mois si la personne mise en examen est détenue, trois mois dans les autres cas. Passé ce délai, les nullités sont purgées. Le piège de l’absence de délai est donc faux : sans saisine dans les temps, la partie est forclose.',
   },
   {
     id: 'f12-q-058',
@@ -678,15 +681,16 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Un justiciable veut contester un jugement pénal contradictoire en temps utile : quel réflexe de droit commun retient-on en procédure pénale ?',
     options: [
-      'L’opposition devant le même juge, dans les dix jours du prononcé si jugement par défaut non applicable ici',
-      'L’appel dans le délai légal à compter du prononcé (sauf cas spéciaux)',
-      'Le recours gracieux au préfet',
-      'La saisine du juge aux affaires familiales',
+      'L’opposition devant la même juridiction, dans les dix jours de la signification du jugement',
+      'L’appel dans le délai légal de dix jours à compter du prononcé (sauf cas spéciaux)',
+      'Le pourvoi en cassation, qui fait rejuger les faits par la Cour de cassation',
+      'La révision, ouverte dès le prononcé du jugement contradictoire rendu contre lui',
     ],
     correctIndex: 1,
     theme: 13,
     domaine: 'Procédure pénale',
-    explication: 'Appel : art. 498 C.P.P. (10 jours en règle générale au prononcé).',
+    explication:
+      'Contre un jugement contradictoire, la voie de droit commun est l’appel, interjeté dans le délai de dix jours à compter du prononcé (art. 498 C.P.P.) ; il fait rejuger l’affaire au fond par la cour d’appel. Le piège principal est l’opposition : elle existe bien et son délai est aussi de dix jours, mais elle ne vise que le jugement rendu par défaut, contre une personne absente (art. 489 C.P.P.) — elle est donc fermée contre un jugement contradictoire. Le pourvoi, lui, ne fait pas rejuger les faits : la Cour de cassation ne contrôle que le droit.',
   },
   {
     id: 'f13-q-072',
@@ -706,19 +710,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   },
   {
     id: 'f13-q-073',
-    question:
-      'Les crimes relèvent-ils en principe de la cour d’assises pour leur jugement au fond (hors cas spéciaux type C.C.D.) ?',
+    question: 'Quelle juridiction juge en principe les crimes au fond ?',
     options: [
-      'Non, le tribunal de police juge toujours les crimes',
-      'Oui, en principe la cour d’assises est compétente pour les crimes devant un jury (sauf dévolution légale)',
-      'Non, le tribunal correctionnel juge tous les crimes depuis la réforme de la procédure',
-      'Non, la cour d’assises ne juge que les crimes punis de plus de vingt ans de réclusion criminelle, les autres en correctionnelle',
+      'Le tribunal correctionnel, qui juge les crimes comme les délits les plus graves',
+      'La cour d’assises, sauf les cas où la loi les attribue à une autre juridiction',
+      'La cour criminelle départementale, pour tous les crimes quelle que soit la peine encourue',
+      'Le tribunal correctionnel, après correctionnalisation décidée par le procureur',
     ],
     correctIndex: 1,
     theme: 13,
     domaine: 'Procédure pénale',
     explication:
-      "La cour d'assises est en principe compétente pour juger les crimes (art. 231 C.P.P.), la cour criminelle départementale connaissant certains crimes punis de 15 ou 20 ans de réclusion commis par des majeurs.",
+      'En principe, la cour d’assises est compétente pour juger les crimes (art. 231 du code de procédure pénale). Le piège principal est la cour criminelle départementale : elle ne connaît que certains crimes punis de 15 ou 20 ans de réclusion, commis par des majeurs hors récidive légale, et non de tous les crimes. La correctionnalisation, elle, ne change pas la compétence de principe.',
   },
   {
     id: 'f13-q-074',
@@ -741,18 +744,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f14-q-080',
     question:
-      'Un riverain découvre un cambriolage et souhaite obtenir réparation de son préjudice devant le tribunal répressif : quel couple d’actions doit-il distinguer dans sa stratégie ?',
+      'Un riverain découvre un cambriolage chez lui et veut à la fois la punition de l’auteur et le remboursement de ce qui lui a été volé. Quelles sont les deux actions à distinguer ?',
     options: [
-      "L'action publique seulement : la réparation du préjudice relève d'une médiation obligatoire",
-      'L’action publique (répression) poussée par le parquet et éventuellement l’action civile (indemnisation)',
-      'L’action civile (indemnisation) et l’action disciplinaire contre l’auteur devant son employeur, hors action publique',
-      'Uniquement un recours devant le tribunal des prud’hommes',
+      'L’action publique, exercée par la victime pour la répression, et l’action civile, exercée par le parquet',
+      'L’action publique, exercée par le parquet pour la répression, et l’action civile, pour son indemnisation',
+      'L’action civile, exercée par le parquet pour l’indemnisation, et l’action publique, exercée par la victime',
+      'L’action publique, qui s’éteint dès que la victime est indemnisée, et l’action civile, qui la remplace',
     ],
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
     explication:
-      "L'action publique, exercée au nom de la société pour la répression (art. 1er C.P.P.), se distingue de l'action civile, qui vise la réparation du dommage subi par la victime (art. 2) et peut être portée devant la juridiction répressive.",
+      'L’action publique, exercée au nom de la société pour la répression (art. 1er du code de procédure pénale), se distingue de l’action civile, qui vise la réparation du dommage subi par la victime (art. 2) et peut être portée devant la juridiction répressive. Le piège principal inverse les rôles : c’est le parquet qui pousse la répression, et la victime qui demande réparation.',
   },
   {
     id: 'f14-q-081',
@@ -775,80 +778,80 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     question:
       'Que recouvre l’article 14 C.P.P. lorsqu’on décrit la mission de la police judiciaire à un jury d’examens ?',
     options: [
-      'Le maintien exclusif de l’ordre public lors des matchs',
+      'Le maintien de l’ordre public et la prévention des troubles lors des manifestations',
       'La constatation des infractions, la recherche des preuves et des auteurs, et la transmission à la justice',
-      'Offrir une vision structurée des faits, des investigations et des pièces pour le parquet / la juridiction',
-      'Transmettre sans retard les éléments utiles au procureur de la République pour apprécier la suite à donner',
+      'La direction de l’action publique et la décision d’engager ou de classer les poursuites',
+      'Le jugement des infractions et le prononcé des peines à l’encontre de leurs auteurs',
     ],
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
     explication:
-      "L'art. 14 C.P.P. charge la police judiciaire de constater les infractions, d'en rassembler les preuves et d'en rechercher les auteurs, tant qu'une information n'est pas ouverte, puis d'exécuter les délégations du juge d'instruction.",
+      'L’art. 14 C.P.P. charge la police judiciaire de constater les infractions, d’en rassembler les preuves et d’en rechercher les auteurs, tant qu’une information n’est pas ouverte, puis d’exécuter les délégations du juge d’instruction. Le piège principal est la direction de l’action publique : décider de poursuivre, d’ordonner une alternative ou de classer appartient au ministère public (art. 40-1 C.P.P.), pas à la police judiciaire — de même que le maintien de l’ordre relève de la police administrative et le jugement des juridictions répressives.',
   },
   {
     id: 'f14-q-083',
     question:
       'Quelle autorité « surveille » l’activité des officiers de police judiciaire au sens large du contrôle prévu par le code et les supports officiels ?',
     options: [
-      "Le maire de la commune où l'officier exerce habituellement ses fonctions",
+      'Le procureur de la République, qui dirige leur activité d’enquête au quotidien',
       'Le procureur général, sans exclure les contrôles disciplinaires (chambre de l’instruction, etc.)',
-      'L’inspection générale des finances uniquement',
-      'Le procureur de la République, sans aucun contrôle hiérarchique ni disciplinaire prévu par le code',
+      'La chambre de l’instruction, qui exercerait seule l’ensemble de ce contrôle',
+      'Le premier président de la cour d’appel, dans le ressort de laquelle ils exercent',
     ],
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
     explication:
-      "Le procureur général surveille l'activité des officiers et agents de police judiciaire dans le ressort de la cour d'appel (art. 13 C.P.P.), la chambre de l'instruction exerçant en outre un contrôle disciplinaire (art. 224 et suivants).",
+      'Le procureur général surveille l’activité des officiers et agents de police judiciaire dans le ressort de la cour d’appel (art. 13 C.P.P.), la chambre de l’instruction exerçant en outre un contrôle disciplinaire (art. 224 et suivants). Le piège principal est le procureur de la République : il dirige l’enquête et l’activité des OPJ au quotidien, mais la surveillance au sens de l’art. 13 appartient au procureur général.',
   },
   {
     id: 'f14-q-084',
     question:
-      'Pourquoi l’officier de police judiciaire doit-il justifier d’une habilitation pour accomplir certains actes coercitifs ?',
+      'Un OPJ accomplit des actes de police judiciaire alors qu’il n’a pas reçu l’habilitation du procureur général. Que risquent ces actes ?',
     options: [
-      "Parce que l'habilitation remplace le Code de procédure pénale pour tous les actes accomplis par l'officier",
-      'Parce que l’habilitation du procureur général conditionne l’exercice des attributions d’OPJ ; sans elle, les actes sont exposés à la nullité',
-      'Parce que l’habilitation remplace le code pénal',
-      'Parce que l’habilitation du procureur de la République conditionne l’exercice des attributions d’OPJ ; sans elle, les actes sont simplement régularisables',
+      'Rien : l’habilitation n’est exigée que pour les actes accomplis en flagrance',
+      'La nullité, car l’habilitation conditionne l’exercice des attributions d’OPJ',
+      'Une simple régularisation, le procureur de la République pouvant habiliter après coup',
+      'L’annulation de la seule garde à vue, les autres actes restant pleinement valables',
     ],
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
     explication:
-      "Art. 16-1 C.P.P. : l'OPJ ne peut exercer ses attributions que s'il est habilité par le procureur général ; à défaut, ses actes sont exposés à la nullité.",
+      'L’article 16-1 du code de procédure pénale subordonne l’exercice des attributions d’OPJ à l’habilitation délivrée par le procureur général : sans elle, les actes sont exposés à la nullité. Le piège principal est faux sur deux points : l’habilitation ne vient pas du procureur de la République, mais du procureur général, et elle ne se régularise pas après coup.',
   },
   {
     id: 'f14-q-085',
     question:
-      'Une victime veut participer au procès pénal pour obtenir des dommages-intérêts : quel mécanisme retient-on au support officiel sur l’action civile ?',
+      'Une victime de cambriolage veut obtenir des dommages-intérêts à l’occasion du procès pénal de l’auteur : quel mécanisme retient-on pour l’action civile ?',
     options: [
-      'Un simple courriel au parquet sans autre formalité',
-      'La constitution de partie civile dans les formes prévues par le C.P.P.',
-      "Une simple déclaration sur l'honneur adressée au maire de son domicile",
-      'La plainte simple au parquet, qui vaut automatiquement demande de dommages-intérêts',
+      'Déposer une plainte simple au parquet, qui vaut automatiquement demande de dommages-intérêts au procès',
+      'La constitution de partie civile, dans les formes prévues par le C.P.P., devant la juridiction répressive',
+      'Saisir le juge d’instruction par une action civile séparée, sans aucun lien avec le procès pénal en cours',
+      'Adresser une demande à un fonds d’indemnisation, qui la représente automatiquement au procès pénal',
     ],
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
     explication:
-      "La victime se constitue partie civile devant la juridiction répressive (art. 85 C.P.P. devant le juge d'instruction, art. 418 devant le tribunal) pour demander réparation de son préjudice dans le procès pénal.",
+      'Tu retiens la constitution de partie civile : c’est elle qui permet à la victime de demander réparation de son préjudice devant la juridiction répressive (art. 85 C.P.P. devant le juge d’instruction, art. 418 devant le tribunal). Le piège principal est la plainte simple : elle signale les faits au parquet et peut déclencher les poursuites, mais elle ne vaut pas demande de dommages-intérêts.',
   },
   {
     id: 'f14-q-086',
     question:
-      'Le parquet peut-il proposer une médiation pénale ou une composition pénale sans que le texte encadre la procédure ?',
+      'Le procureur envisage une médiation pénale pour un petit délit, puis une composition pénale pour un autre dossier. Ces deux voies sont-elles libres de tout cadre textuel ?',
     options: [
-      'Oui, de façon entièrement discrétionnaire sans texte',
-      'Non, ces voies sont régies par des articles précis du C.P.P. (alternatives aux poursuites)',
-      "Oui, dès lors que le parquet et l'auteur des faits sont d'accord entre eux",
-      'Oui, mais uniquement pour la composition pénale, la médiation restant libre de tout cadre textuel',
+      'Oui : le parquet les met en œuvre librement, dès lors que l’auteur des faits donne son accord',
+      'Non : médiation et composition pénales sont encadrées par des articles précis du code de procédure pénale',
+      'Non pour la composition, mais oui pour la médiation, qui reste libre de tout cadre textuel légal',
+      'Oui pour la médiation comme pour la composition, sauf lorsque la victime s’oppose à la mesure proposée',
     ],
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
     explication:
-      'Médiation et composition pénales sont des alternatives aux poursuites strictement encadrées par les art. 41-1 et 41-2 C.P.P., la composition devant en outre être validée par un juge.',
+      'Médiation et composition pénales sont des alternatives aux poursuites strictement encadrées par les art. 41-1 et 41-2 du code de procédure pénale, la composition devant en outre être validée par un juge. Le piège principal libère la médiation de tout texte : elle figure elle aussi dans l’art. 41-1, avec ses conditions.',
   },
   {
     id: 'f14-q-087',
@@ -935,18 +938,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f10-q-094',
     question:
-      'Que risque un candidat qui confond « circonstances atténuantes » et « cause d’irresponsabilité » dans une copie sur la sanction ?',
+      'Dans une copie, un candidat écrit qu’un prévenu au discernement aboli « bénéficiera de circonstances atténuantes ». Quelle erreur commet-il ?',
     options: [
-      'Aucun risque, ce sont des synonymes absolus',
-      'Une confusion méthodologique lourde : l’une atténue la peine si elle est retenue, l’autre peut exclure l’imputabilité',
-      'Aucun risque réel : les deux notions produisent exactement les mêmes effets sur la peine prononcée',
-      'Un simple écart de vocabulaire : l’une et l’autre supposent que la responsabilité pénale est déjà établie avant l’examen de l’imputabilité',
+      'Aucune : l’abolition du discernement fait partie des circonstances atténuantes',
+      'Il confond atténuation de la peine et irresponsabilité, qui exclut l’imputabilité',
+      'Il inverse les notions : c’est l’atténuation qui exclut toute condamnation pénale',
+      'Il confond la peine encourue et la peine prononcée par la juridiction de jugement',
     ],
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
     explication:
-      "L'irresponsabilité (art. 122-1 C.P.) exclut l'imputabilité et donc la peine, tandis que les circonstances favorables au prévenu relèvent aujourd'hui de la personnalisation de la peine (art. 132-1 C.P.) et ne font que l'atténuer.",
+      'L’irresponsabilité (art. 122-1 du code pénal) exclut l’imputabilité et donc la peine, tandis que ce qui atténue relève de la personnalisation de la peine (art. 132-1) et suppose une responsabilité déjà établie. Le piège de l’inversion est faux : ce n’est pas l’atténuation qui exclut la condamnation, c’est l’irresponsabilité qui empêche même de prononcer une peine.',
   },
   {
     id: 'f11-q-095',
@@ -1057,18 +1060,18 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f13-q-102',
     question:
-      'Que peut demander une juridiction de jugement si elle estime utile de prolonger une mesure d’instruction pendant qu’elle statue au fond ?',
+      'En plein procès correctionnel, la juridiction de jugement estime qu’un point essentiel du dossier n’a pas été éclairci pendant l’enquête. Que peut-elle ordonner ?',
     options: [
-      "L'annulation systématique des procès-verbaux d'enquête et la reprise complète de l'instruction préparatoire",
-      'Certaines mesures d’enquête ou de coopération dans les limites prévues par le code (à ne pas confondre avec l’instruction préparatoire)',
-      'Une commission rogatoire internationale seule sans juge',
-      'Un supplément d’information confié au procureur de la République, chargé de reprendre l’enquête à son origine',
+      'L’annulation des procès-verbaux d’enquête et la reprise complète de l’instruction préparatoire du dossier',
+      'Un supplément d’information, confié à l’un de ses membres ou à un juge d’instruction désigné à cette fin',
+      'Le renvoi du dossier au procureur, chargé de reprendre l’enquête depuis son tout premier acte accompli',
+      'Une commission rogatoire internationale, seule mesure encore possible une fois l’audience de jugement ouverte',
     ],
     correctIndex: 1,
     theme: 13,
     domaine: 'Procédure pénale',
     explication:
-      "La juridiction de jugement peut ordonner un supplément d'information (art. 463 C.P.P. pour le tribunal correctionnel), confié à l'un de ses membres ou à un juge d'instruction, sans rouvrir une instruction préparatoire complète.",
+      'La juridiction de jugement peut ordonner un supplément d’information (art. 463 du code de procédure pénale pour le tribunal correctionnel), confié à l’un de ses membres ou à un juge d’instruction, sans rouvrir une instruction préparatoire complète. Le piège principal renvoie tout au procureur : le supplément d’information est une mesure de la juridiction de jugement elle-même, pas une nouvelle enquête de police.',
   },
   {
     id: 'f14-q-103',
@@ -1147,34 +1150,34 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
   {
     id: 'f10-q-108',
     question:
-      'En matière de concours réel de plusieurs infractions, que fait le juge lorsque les peines privatives de liberté sont de même nature ?',
+      'Un prévenu est reconnu coupable de trois délits commis en concours réel, tous punis d’emprisonnement. Comment le juge fixe-t-il la peine privative de liberté ?',
     options: [
-      'Il additionne toujours les peines, sans plafond ni maximum légal à respecter',
-      'Il applique la peine la plus forte sauf textes spéciaux de cumul (art. 132-3 et s. C.P.)',
-      'Il prononce une peine unique égale à la moyenne des peines encourues pour chaque infraction en concours',
-      'Il renvoie le dossier au tribunal administratif',
+      'Il additionne les trois peines encourues, le total pouvant dépasser le maximum légal le plus élevé',
+      'Il reste plafonné au maximum légal le plus élevé, sauf textes spéciaux prévoyant un cumul des peines',
+      'Il prononce une peine unique égale à la moyenne des trois peines encourues pour les infractions',
+      'Il additionne les trois peines, le cumul intégral s’imposant dès que les faits sont de dates différentes',
     ],
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
     explication:
-      'En concours réel, les peines de même nature ne se cumulent pas au-delà du maximum légal le plus élevé (art. 132-3 C.P.) ; seules les peines de nature différente peuvent se cumuler dans les limites légales.',
+      'En concours réel, les peines privatives de liberté de même nature ne se cumulent pas au-delà du maximum légal le plus élevé (art. 132-3 du code pénal) ; seules les peines de nature différente peuvent se cumuler dans les limites légales. Le piège principal additionne tout : le plafond du maximum le plus élevé est précisément la règle du concours réel.',
   },
   {
     id: 'f12-q-109',
     question:
       'Le cours instruction préparatoire et mandats rappelle que le JLD intervient aussi pendant l’enquête : pour autoriser quoi, entre autres, sur demande motivée ?',
     options: [
-      'Les seules amendes administratives prononcées par les autorités préfectorales',
+      'L’ouverture d’une information judiciaire, à la demande du procureur de la République ou de l’OPJ',
       'Des perquisitions ou mesures coercitives lorsque la loi exige un contrôle judiciaire préalable',
-      'L’ouverture d’une information judiciaire à la place du procureur de la République, sur simple demande de l’OPJ',
-      'La dissolution du syndicat des avocats',
+      'La prolongation de la garde à vue au-delà de vingt-quatre heures, dans le cadre de droit commun',
+      'La mise en examen d’une personne, lorsque les indices recueillis la désignent comme auteur des faits',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      "Pendant l'enquête, le juge des libertés et de la détention autorise notamment les perquisitions sans assentiment en préliminaire (art. 76 C.P.P.), les prolongations dérogatoires de garde à vue et certaines mesures de géolocalisation.",
+      'Pendant l’enquête, le juge des libertés et de la détention autorise notamment les perquisitions sans assentiment en préliminaire (art. 76 C.P.P.), les prolongations dérogatoires de garde à vue et certaines mesures de géolocalisation. Le piège de la prolongation de garde à vue de droit commun est faux : en droit commun, c’est le procureur de la République qui la décide, pas le JLD.',
   },
   {
     id: 'f14-q-110',
@@ -1283,32 +1286,32 @@ export const quizQuestionsFasciculesTheorie: QuizQuestion[] = [
     id: 'f10-q-117',
     question: 'Qu’appelle-t-on « mesure de sûreté » par opposition à une peine classique ?',
     options: [
-      'La réitération suppose une condamnation définitive antérieure, mais hors des conditions de délai et de nature exigées pour la récidive légale',
+      'Une mesure qui sanctionne la faute commise par l’auteur, en proportion de la gravité des faits et de sa culpabilité',
       'Une mesure visant la dangerosité ou la réinsertion sans être une peine au sens strict (ex. suivi socio-judiciaire, rétention de sûreté selon textes)',
-      'Réalise plusieurs infractions mais n’en constitue juridiquement qu’une seule pour l’application des peines (cumul juridique avec maximum légal le plus élevé)',
-      'Une mesure réservée au droit commercial',
+      'Une mesure qui répare le préjudice subi par la victime, par le versement d’une indemnisation à la hauteur du dommage',
+      'Une mesure qui éteint l’action publique par l’écoulement d’un délai fixé par la loi, sans examen de la dangerosité',
     ],
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
     explication:
-      'La mesure de sûreté vise à prévenir la récidive en neutralisant, surveillant ou traitant une personne dangereuse, sans être une peine rétributive : suivi socio-judiciaire (art. 131-36-1 C.P.) ou, dans les cas les plus graves, rétention de sûreté (art. 706-53-13 C.P.P.).',
+      'La mesure de sûreté vise à prévenir la récidive en neutralisant, surveillant ou traitant une personne dangereuse, sans être une peine rétributive : suivi socio-judiciaire (art. 131-36-1 C.P.) ou, dans les cas les plus graves, rétention de sûreté (art. 706-53-13 C.P.P.). Le piège principal est la sanction proportionnée à la faute : c’est la logique de la peine, tournée vers le passé, alors que la mesure de sûreté est tournée vers l’avenir et la dangerosité.',
   },
   {
     id: 'f14-q-118',
     question:
-      'Les agents de police judiciaire adjoints peuvent-ils accomplir tous les actes d’un officier de police judiciaire ?',
+      'Au cours d’une enquête, un agent de police judiciaire adjoint peut-il, à lui seul, placer une personne en garde à vue ?',
     options: [
-      "Oui, sans aucune différence avec les pouvoirs d'un officier de police judiciaire",
-      'Non, leur catalogue d’actes est limité par la loi (art. 21 C.P.P. et doctrine)',
-      'Oui, dès qu’ils portent un brassard',
-      'Oui, dès lors qu’ils agissent sous le contrôle d’un officier de police judiciaire présent',
+      'Oui, dès lors qu’il agit sous le contrôle d’un officier de police judiciaire',
+      'Non, la garde à vue fait partie des actes réservés aux officiers de police judiciaire',
+      'Oui, dès lors qu’il a reçu une délégation écrite du procureur de la République',
+      'Non, car un adjoint ne peut accomplir aucun acte, même sous le contrôle d’un officier',
     ],
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
     explication:
-      'Les agents de police judiciaire adjoints (art. 21 C.P.P.) secondent les officiers et agents de police judiciaire dans leurs missions ; ils ne peuvent ni placer en garde à vue ni accomplir seuls les actes réservés aux officiers.',
+      'Les agents de police judiciaire adjoints (art. 21 du code de procédure pénale) secondent les officiers et agents de police judiciaire : leur catalogue d’actes est limité et ils ne peuvent pas placer en garde à vue. Le piège de la délégation du procureur est faux : une délégation ne confère pas la qualité d’officier de police judiciaire, à laquelle la garde à vue est réservée.',
   },
   {
     id: 'f11-q-119',

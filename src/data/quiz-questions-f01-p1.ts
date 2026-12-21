@@ -29,33 +29,33 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   },
   {
     id: 'f01p1-03',
-    question: 'Le meurtre avec préméditation (art. 221-3 C.P.) est en droit pénal français :',
+    question: 'Le meurtre commis avec préméditation (art. 221-3 C.P.) constitue :',
     options: [
-      'Une infraction totalement distincte du meurtre (221-1), sans lien',
-      'La qualification du meurtre aggravé par la préméditation',
-      'Une contravention aggravée',
-      'Un délit de provocation uniquement',
+      'Un meurtre simple (art. 221-1) dont la peine est seulement majorée par la préméditation',
+      'La qualification du meurtre aggravé par la préméditation, punie de la réclusion à perpétuité',
+      'Un meurtre aggravé (art. 221-4) au même titre que le meurtre commis sur un mineur de quinze ans',
+      'Une tentative de meurtre dès lors que le dessein de tuer a été formé avant le passage à l’acte',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      'Art. 221-3 : réclusion criminelle à perpétuité ; qualification distincte du meurtre simple avec circonstances de préméditation.',
+      'L’art. 221-3 fait du meurtre avec préméditation une qualification distincte, l’assassinat, punie de la réclusion criminelle à perpétuité, alors que le meurtre simple (art. 221-1) est puni de 30 ans. Le piège principal est l’art. 221-4 : il aggrave lui aussi le meurtre, mais pour d’autres circonstances (victime mineure de quinze ans, personne vulnérable, dépositaire de l’autorité publique…), pas pour la préméditation, qui relève du seul art. 221-3 (la préméditation elle-même est définie à l’art. 132-72).',
   },
   {
     id: 'f01p1-04',
-    question: "L'empoisonnement (art. 221-5 C.P.) est une infraction :",
+    question: 'L’empoisonnement (art. 221-5 C.P.) est une infraction :',
     options: [
-      'Matérielle (mort nécessaire)',
-      'Formelle (consommée dès administration de la substance mortelle)',
-      'Une contravention de 5ᵉ classe (R.625-1) ou un délit (222-13 avec CA)',
-      'La nature de la substance (nuisible vs de nature à entraîner la mort)',
+      'Matérielle (la mort de la victime est nécessaire)',
+      'Formelle (consommée dès l’administration de la substance mortelle)',
+      'D’habitude (une répétition des administrations est nécessaire)',
+      'Continue (elle se prolonge tant que la substance continue d’agir)',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      'Élément moral : connaissance de la nature mortelle ET intention de donner la mort (Cass. crim. 18 juin 2003).',
+      'Tu dois retenir que l’empoisonnement est une infraction formelle : elle est consommée dès l’administration d’une substance de nature à entraîner la mort, avec l’intention de tuer, même si la victime survit. Le piège principal est l’infraction matérielle : pour un meurtre, la mort est nécessaire, mais pas pour l’empoisonnement, où le résultat n’a pas à se produire.',
   },
   {
     id: 'f01p1-05',
@@ -133,28 +133,35 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   },
   {
     id: 'f01p1-11',
-    question: "L'exhibition sexuelle (222-32) exige notamment :",
+    question:
+      'Un individu expose ses parties sexuelles devant des passants dans un parc, sans aucun contact avec eux. L’exhibition sexuelle (art. 222-32 C.P.) est constituée parce que :',
     options: [
-      'Un contact physique ou une pénétration sexuelle imposée à la victime',
-      "L'exposition de parties sexuelles imposée à la vue d'autrui, lieu accessible au public",
-      'Une relation de travail',
-      'L’exposition de parties sexuelles consentie entre adultes, dans un lieu privé fermé',
+      'L’exposition de parties sexuelles est consentie par les personnes présentes, dans un lieu accessible au public',
+      'L’exposition de parties sexuelles est imposée à la vue d’autrui, dans un lieu accessible au public',
+      'L’exposition de parties sexuelles est imposée à la vue d’autrui, dans un lieu privé fermé à tout regard',
+      'Un contact sexuel est imposé à la victime, sans exposition de parties sexuelles au regard d’autrui',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      "Art. 222-32 C.P. : exposer ses parties sexuelles en l'imposant à la vue d'autrui, dans un lieu accessible aux regards du public. Aucun contact ni pénétration requis : c'est le regard forcé qui consomme l'infraction.",
+      'Art. 222-32 C.P. : exposer ses parties sexuelles en l’imposant à la vue d’autrui, dans un lieu accessible aux regards du public. Aucun contact n’est requis. Le piège de l’exposition imposée dans un lieu privé fermé est faux : sans lieu accessible aux regards du public, l’infraction n’est pas constituée.',
   },
   {
     id: 'f01p1-12',
-    question: 'La tentative est-elle punissable pour le viol ?',
-    options: ['Non', 'Oui (art. 121-5 C.P.)', 'Uniquement avec circonstances aggravantes', 'Jamais en droit pénal'],
+    question:
+      'Interpellé alors qu’il tentait, par violence, d’imposer une pénétration sexuelle à sa victime, un individu est interrompu par des passants avant toute pénétration. Que peut-on retenir contre lui ?',
+    options: [
+      'Aucune infraction sexuelle : sans pénétration, le viol n’est ni commis ni tenté',
+      'Une tentative de viol : la tentative de crime est punissable dès le commencement d’exécution',
+      'Une agression sexuelle simple, la tentative de viol n’étant pas prévue par la loi',
+      'Une tentative de viol seulement si des circonstances aggravantes sont établies',
+    ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      "Oui : le viol est un crime, et la tentative de crime est toujours punissable dès le commencement d'exécution (art. 121-5 C.P.). Pas besoin d'attendre la pénétration pour poursuivre.",
+      'Le viol est un crime, et la tentative de crime est toujours punissable dès le commencement d’exécution (art. 121-5 C.P.) : ici, l’acte tendait directement à la pénétration et n’a été interrompu que par l’intervention des passants. Le piège principal est l’agression sexuelle : elle suppose un acte sexuel sans pénétration ; quand l’acte entrepris vise la pénétration elle-même, c’est la tentative de viol qui est caractérisée, sans qu’il soit besoin d’attendre la consommation ni de circonstances aggravantes.',
   },
   {
     id: 'f01p1-13',
@@ -188,18 +195,18 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   },
   {
     id: 'f01p1-16',
-    question: "L'administration de substances nuisibles (222-15) se distingue de l'empoisonnement par :",
+    question: 'L’administration de substances nuisibles (222-15) se distingue de l’empoisonnement par :',
     options: [
-      "L'absence d'intention",
+      'La gravité du résultat atteint (mort pour l’une, atteinte à la santé pour l’autre)',
       'La nature de la substance (nuisible vs de nature à entraîner la mort)',
-      "Le lieu de commission : domicile pour l'une, voie publique pour l'autre",
-      'La quantité administrée : massive pour l’empoisonnement, faible pour l’autre',
+      'La voie d’administration utilisée (ingestion pour l’une, injection pour l’autre)',
+      'La quantité de substance administrée (forte pour l’une, réduite pour l’autre)',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      "Tout se joue sur la substance : nuisible pour la santé = art. 222-15 C.P. ; de nature à entraîner la mort, administrée avec l'intention de tuer = empoisonnement (art. 221-5 C.P.).",
+      'Tout se joue sur la substance : nuisible pour la santé, c’est l’art. 222-15 C.P. ; de nature à entraîner la mort et administrée avec l’intention de tuer, c’est l’empoisonnement (art. 221-5 C.P.). Le piège principal est le résultat : l’administration de substances nuisibles peut elle aussi entraîner une ITT, une mutilation, voire la mort, avec des peines qui suivent le résultat — ce n’est donc pas le critère qui distingue les deux infractions.',
   },
   {
     id: 'f01p1-17',
@@ -238,18 +245,19 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   },
   {
     id: 'f01p1-20',
-    question: 'Le harcèlement sexuel (222-33) peut résulter notamment de :',
+    question:
+      'Un salarié multiplie, depuis plusieurs semaines, les remarques à connotation sexuelle envers une collègue, qui s’en dit humiliée. Ces faits peuvent constituer un harcèlement sexuel (art. 222-33 C.P.) parce qu’il s’agit de :',
     options: [
-      'Un coup porté à la victime ou une violence physique exercée directement sur sa personne',
-      'Des propos ou comportements à connotation sexuelle répétés, ou une pression grave',
-      'Des propos à connotation sexuelle tenus une seule fois, sans pression grave',
-      'Un défaut de permis de conduire',
+      'Des propos répétés, sans connotation sexuelle, qui dégradent les conditions de travail de la victime',
+      'Des propos ou comportements à connotation sexuelle répétés, ou d’une pression grave pour obtenir un acte sexuel',
+      'Un acte sexuel imposé par surprise à la victime, sans propos ni comportement préalable répété',
+      'L’exhibition d’une partie sexuelle du corps, imposée à la vue de la victime dans un lieu public',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      'Art. 222-33 C.P. : propos ou comportements à connotation sexuelle répétés qui portent atteinte à la dignité ou créent une situation intimidante, hostile ou offensante — ou, même en un acte unique, une pression grave pour obtenir un acte de nature sexuelle.',
+      'Tu retiens le harcèlement sexuel de l’art. 222-33 C.P. : des propos ou comportements à connotation sexuelle répétés qui portent atteinte à la dignité ou créent une situation intimidante, hostile ou offensante — ou, même en un acte unique, une pression grave pour obtenir un acte de nature sexuelle. Le piège principal est la première option : des propos répétés sans connotation sexuelle qui dégradent les conditions de travail relèvent du harcèlement moral, pas du harcèlement sexuel.',
   },
   {
     id: 'f01p1-21',
@@ -302,18 +310,19 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   },
   {
     id: 'f01p1-26',
-    question: "L'embuscade (222-15-1) est constituée :",
+    question:
+      'Un homme est interpellé de nuit près d’un commissariat : caché, armé, il guettait un policier désigné qu’il voulait agresser, mais aucune violence n’a encore été commise. L’embuscade (art. 222-15-1 C. pén.) est-elle constituée ?',
     options: [
-      'Uniquement si les violences projetées sont effectivement commises ensuite par leur auteur',
-      "Même si les violences ne sont pas ensuite commises (infraction d'obstacle)",
-      'Uniquement contre un particulier, à l’exclusion des forces de l’ordre',
-      'Uniquement avec ITT supérieure à 8 jours',
+      'Non : elle suppose que les violences projetées soient ensuite effectivement commises par leur auteur',
+      'Oui : attendre une victime désignée dans le but caractérisé de commettre des violences avec arme suffit',
+      'Non : elle suppose en plus que les violences commises aient entraîné une ITT supérieure à huit jours',
+      'Non : elle ne vise que les particuliers, à l’exclusion des policiers, gendarmes et sapeurs-pompiers',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      "L'embuscade (art. 222-15-1 C.P.) est une infraction d'obstacle : attendre une victime désignée (policier, gendarme, pompier…) dans le but caractérisé de commettre des violences avec arme suffit, même si les violences n'ont pas lieu.",
+      'L’embuscade est une infraction d’obstacle : l’attente d’une victime désignée, dans le but caractérisé de commettre des violences avec arme, suffit, même si les violences n’ont jamais lieu. Le piège principal affirme l’inverse : exiger des violences effectives, c’est confondre l’embuscade avec l’infraction de violences qu’elle vise précisément à prévenir.',
   },
   {
     id: 'f01p1-27',
@@ -409,16 +418,17 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
   {
     id: 'f01p1-35',
     question:
-      'Sans atteinte physique, le délit de violences peut exister par acte impressionnant vivement la victime (choc émotif) :',
+      'Sans aucun contact physique, un individu braque une arme factice sur une passante qui, vivement impressionnée, s’évanouit et se voit prescrire une incapacité totale de travail. Des violences peuvent-elles être retenues ?',
     options: [
-      'Non, jamais sans atteinte physique prouvée',
-      'Oui (violences physiques ou psychiques)',
-      'Uniquement si ITT > 8 jours',
-      'Oui, seulement si l’ITT dépasse 8 jours',
+      'Non : sans atteinte physique portée à la victime, aucune violence ne peut être retenue',
+      'Oui : un acte qui impressionne vivement la victime peut constituer des violences, même sans atteinte physique',
+      'Oui, mais seulement si l’incapacité totale de travail constatée est supérieure à huit jours',
+      'Oui, mais seulement si l’arme utilisée contre la victime est une arme réelle et chargée',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
-    explication: 'Cass. crim., 18 mars 2008.',
+    explication:
+      'Oui : la Cour de cassation admet que des violences peuvent résulter d’un acte de nature à impressionner vivement la victime et à lui causer un choc émotif, sans atteinte physique (Cass. crim., 18 mars 2008). Le piège principal est le seuil de huit jours d’ITT : il module la qualification et la peine des violences, il ne conditionne pas leur existence — des violences sans ITT ou avec une ITT inférieure ou égale à huit jours restent punissables.',
   },
 ];

@@ -112,18 +112,19 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
   },
   {
     id: 'opj-s-009',
-    question: 'Le recel est le fait de :',
+    question:
+      'Un homme achète, pour un prix dérisoire, un téléphone qu’il sait provenir d’un cambriolage commis la veille. Son comportement constitue un recel, c’est-à-dire le fait de :',
     options: [
-      'Un détournement de biens ou fonds remis à titre de confiance',
-      'Recevoir ou donner tout ou partie du prix d’un crime ou d’un délit',
-      'Détruire un objet sans vol préalable',
-      'Des infractions contre les biens du code pénal (selon les circonstances)',
+      'Détourner un bien qui lui a été remis à charge de le rendre ou d’en faire un usage déterminé',
+      'Dissimuler, détenir ou transmettre une chose en sachant qu’elle provient d’un crime ou d’un délit',
+      'Faciliter la justification mensongère de l’origine de biens provenant d’un crime ou d’un délit',
+      'Soustraire frauduleusement une chose appartenant à autrui pour se l’approprier contre son gré',
     ],
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
     explication:
-      "Le recel (art. 321-1 C. pén.) consiste à dissimuler, détenir ou transmettre une chose provenant d'un crime ou d'un délit, ou à bénéficier sciemment de son produit, en connaissance de son origine frauduleuse.",
+      'Tu retiens le recel de l’art. 321-1 C.P. : dissimuler, détenir ou transmettre une chose en sachant qu’elle provient d’un crime ou d’un délit — ou bénéficier, en connaissance de cause, du produit de cette infraction. Le piège principal est le blanchiment : lui vise la justification mensongère de l’origine des biens, alors que le receleur, lui, détient la chose d’origine frauduleuse en le sachant.',
   },
   {
     id: 'opj-s-010',
@@ -143,18 +144,19 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
   },
   {
     id: 'opj-s-011',
-    question: 'La non-assistance à personne en péril (art. 223-6 al. 2 C.P.) suppose notamment :',
+    question:
+      'Un passant voit une personne en train de se noyer. Il peut alerter les secours sans aucun danger pour lui, mais il s’éloigne sans rien faire. La non-assistance à personne en péril (art. 223-6 al. 2 C.P.) est constituée, car il s’agit :',
     options: [
-      "Une relation contractuelle préalable entre l'auteur et la victime en péril",
-      'Une abstention alors qu’il y avait possibilité d’agir sans risque disproportionné',
-      'Une relation contractuelle avec la victime',
-      'Une abstention alors même que l’action présentait un risque grave pour soi ou pour les tiers',
+      'D’une abstention alors même que l’action présentait un risque grave pour soi ou pour les tiers',
+      'D’une abstention alors qu’il y avait possibilité d’agir sans risque disproportionné',
+      'D’une abstention alors qu’il existait un contrat préalable entre l’auteur et la victime en péril',
+      'D’une abstention alors que l’auteur avait lui-même provoqué le péril auquel la victime était exposée',
     ],
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
     explication:
-      "L'article 223-6 al. 2 C. pén. punit l'abstention volontaire de porter assistance à une personne en péril alors qu'on pouvait agir, personnellement ou en provoquant un secours, sans risque pour soi ou pour les tiers.",
+      'L’article 223-6 al. 2 C.P. punit l’abstention volontaire de porter assistance à une personne en péril alors que tu pouvais agir, personnellement ou en provoquant un secours, sans risque pour toi ou pour les tiers. Le piège de l’abstention malgré un risque grave est l’inverse du texte : s’il y avait un risque grave pour toi, l’infraction n’est pas constituée.',
   },
   {
     id: 'opj-s-012',
@@ -203,77 +205,81 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
   },
   {
     id: 'opj-s-015',
-    question: 'Le trafic de stupéfiants sanctionne en général :',
+    question:
+      'Un individu est interpellé alors qu’il transporte, pour le compte d’un réseau de revente, une importante quantité de résine de cannabis. Le trafic de stupéfiants sanctionne en général :',
     options: [
-      'La simple consommation personnelle',
-      'L’import, l’export, le transport, la production, etc., de substances classées',
-      'Le code de la santé publique, avec une amende forfaitaire possible',
-      'L’existence d’un comportement de cession, de transport ou de détention manifestement autre qu’exclusivement personnel',
+      'La simple consommation personnelle de substances classées comme stupéfiants par la loi en vigueur',
+      'L’importation, l’exportation, le transport, la production ou la cession de substances classées',
+      'La détention d’une faible quantité destinée exclusivement à la consommation personnelle de l’usager',
+      'La prescription, par un médecin, de substances classées délivrées dans un cadre strictement thérapeutique',
     ],
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
     explication:
-      "Le trafic regroupe la production, la fabrication, l'importation, l'exportation, le transport, la détention, l'offre et la cession de stupéfiants (art. 222-34 à 222-39 C. pén.), par opposition à la simple consommation personnelle.",
+      'Tu retiens le trafic de stupéfiants (art. 222-34 à 222-39 C.P.) : production, fabrication, importation, exportation, transport, détention, offre et cession de substances classées. Le piège principal est la détention d’une faible quantité pour un usage exclusivement personnel : elle relève de l’usage, pas du trafic, qui suppose une logique de circulation ou de revente.',
   },
   {
     id: 'opj-s-016',
-    question: 'Le délit de fuite après accident peut tenir à :',
+    question:
+      'Au volant, un conducteur accroche un cycliste, constate les dégâts, puis repart aussitôt sans s’arrêter pour ne pas être identifié. Le délit de fuite est-il constitué ?',
     options: [
-      'Uniquement les accidents mortels ou corporels graves, jamais les simples dégâts matériels constatés',
-      'Tout accident lorsque le conducteur refuse de s’immobiliser en faisant preuve d’intention d’échapper à ses responsabilités',
-      'Uniquement les dommages matériels légers',
-      'Le seul refus de présenter ses papiers lors d’un contrôle routier, sans qu’aucun accident soit survenu',
+      'Non : il suppose un accident ayant causé des blessures graves ou la mort de la victime',
+      'Oui : tout accident suffit, dès lors qu’il a cherché à échapper à sa responsabilité en ne s’arrêtant pas',
+      'Non : il suppose uniquement des dommages matériels, à l’exclusion de tout accident corporel',
+      'Non : il suppose un refus de présenter ses papiers lors d’un contrôle routier après l’accident',
     ],
     correctIndex: 1,
     theme: 3,
     domaine: 'DPS',
     explication:
-      "Le délit de fuite (art. L. 231-1 C. route) suppose un accident, quel qu'il soit, et la volonté du conducteur de ne pas s'arrêter pour tenter d'échapper à sa responsabilité pénale ou civile.",
+      'Le délit de fuite (art. L. 231-1 du code de la route) suppose un accident, quelle que soit sa gravité, et la volonté de ne pas s’arrêter pour échapper à sa responsabilité pénale ou civile : les dégâts, même légers, suffisent donc ici. Le piège principal limite le délit aux accidents graves : aucun seuil de gravité n’est exigé par le texte.',
   },
   {
     id: 'opj-s-017',
     question: 'La conduite sous l’empire d’un état alcoolique (seuil délictuel courant) repose sur :',
     options: [
-      'L’exposition d’autrui à un risque de mort ou de blessures, avec une peine aggravée',
+      'Un taux d’alcoolémie dans le sang ≥ 0,50 g/L (repère du seuil contraventionnel du code de la route)',
       'Un taux d’alcoolémie dans le sang ≥ 0,80 g/L (repère classique du code de la route)',
-      'Un taux quelconque dès qu’on conduit',
-      'L’appréciation par signes extérieurs, sans seuil chiffré obligatoire',
+      'Un taux d’alcoolémie dans le sang ≥ 1,20 g/L, seuil à partir duquel l’ivresse est dite manifeste',
+      'Une alcoolémie positive quelconque, dès lors qu’elle s’accompagne de signes extérieurs d’ivresse',
     ],
     correctIndex: 1,
     theme: 3,
     domaine: 'DPS',
-    explication: 'Vérifier le texte en vigueur et les seuils exacts (air expiré / sang).',
+    explication:
+      'Le seuil délictuel est de 0,80 g/L dans le sang (0,40 mg/L dans l’air expiré, art. L. 234-1 du code de la route). Le piège du 0,50 g/L est faux : c’est le seuil de l’infraction contraventionnelle, pas celui du délit.',
   },
   {
     id: 'opj-s-018',
-    question: 'Une perquisition en enquête préliminaire sur personne non mise en examen requiert généralement :',
+    question:
+      'En enquête préliminaire, une perquisition au domicile d’une personne non mise en examen suppose en principe :',
     options: [
-      "L'accord du maire de la commune où la perquisition doit avoir lieu",
-      'L’assentiment de la personne ou une autorisation judiciaire selon les cas',
-      'La seule autorisation du procureur de la République, sans assentiment de la personne',
-      'Une simple notification par écrit au préfet',
+      'La seule autorisation du procureur de la République, sans assentiment de l’occupant des lieux',
+      'L’assentiment exprès de l’occupant ou, à défaut, l’autorisation du juge des libertés et de la détention',
+      'L’autorisation du juge d’instruction, seul compétent pour ordonner une perquisition domiciliaire',
+      'L’assentiment du maire de la commune, en sa qualité d’officier de police judiciaire du lieu',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      "En enquête préliminaire, la perquisition au domicile requiert l'assentiment exprès de l'occupant ; à défaut, elle ne peut avoir lieu que sur autorisation écrite et motivée du juge des libertés et de la détention dans les cas prévus par l'article 76 al. 4 C.P.P.",
+      'En enquête préliminaire, la perquisition au domicile requiert l’assentiment exprès de l’occupant ; à défaut, elle ne peut avoir lieu que sur autorisation écrite et motivée du juge des libertés et de la détention, dans les cas prévus par l’art. 76 al. 4 C.P.P. Le piège principal est l’autorisation du seul procureur : elle ne suffit pas en préliminaire — c’est en flagrance que la perquisition peut se passer d’assentiment, et le juge d’instruction n’intervient, lui, que dans le cadre d’une information judiciaire.',
   },
   {
     id: 'opj-s-019',
     question: 'Les nullités d’intérêt privé en instruction doivent souvent être soulevées :',
     options: [
-      "Jamais : les nullités ne peuvent être soulevées qu'après le jugement définitif",
+      'À tout moment jusqu’au jugement définitif, sans aucune condition de délai',
       'Dans le délai fixé par le code (forclusion possible pour certaines nullités)',
-      'Uniquement en appel de la décision définitive',
-      'À tout moment, même après l’expiration du délai de forclusion prévu par le code',
+      'Uniquement avant l’ouverture de l’information, dès la première comparution',
+      'Seulement après l’ordonnance de renvoi, devant la juridiction de jugement',
     ],
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
     explication:
-      "En instruction, les requêtes en nullité d'intérêt privé sont enfermées dans des délais de forclusion (art. 173-1 C.P.P.) : passé ce délai, la partie ne peut plus invoquer l'irrégularité des actes antérieurs.",
+      'En instruction, les requêtes en nullité d’intérêt privé sont enfermées dans des délais de forclusion (art. 173-1 C.P.P.) : passé ce délai, tu ne peux plus invoquer l’irrégularité des actes antérieurs. Le piège principal est l’absence de délai : croire que la nullité peut être soulevée à tout moment jusqu’au jugement, alors que la forclusion éteint justement cette possibilité.',
   },
   {
     id: 'opj-s-020',
@@ -327,33 +333,35 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
   },
   {
     id: 'opj-s-024',
-    question: 'L’OPJ peut (cadre général) placer en garde à vue :',
+    question:
+      'Tu disposes de raisons plausibles de soupçonner qu’un homme a commis un vol puni d’emprisonnement, et son audition sous contrainte est l’unique moyen de faire avancer l’enquête. Peux-tu le placer en garde à vue ?',
     options: [
-      'Tout justiciable, même sans raison plausible de soupçonner une infraction',
-      'Lorsque les conditions légales sont réunies et qu’il est habilité',
-      'Uniquement avec avis du juge d’instruction',
-      'Uniquement sur autorisation préalable du juge des libertés et de la détention',
+      'Non : le placement en garde à vue exige toujours l’autorisation préalable du juge des libertés et de la détention',
+      'Oui : en tant qu’OPJ habilité, tu peux décider le placement, sous le contrôle du procureur de la République',
+      'Non : le placement en garde à vue ne peut être décidé que par le juge d’instruction saisi des faits',
+      'Oui, mais seulement après l’accord écrit préalable du procureur de la République sur le placement',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      "L'OPJ habilité peut placer en garde à vue une personne contre laquelle il existe des raisons plausibles de soupçonner une infraction punie d'emprisonnement, si la mesure est l'unique moyen d'atteindre un des objectifs de l'article 62-2 C.P.P., sous le contrôle du procureur.",
+      'L’OPJ habilité peut placer en garde à vue une personne contre laquelle il existe des raisons plausibles de soupçonner une infraction punie d’emprisonnement, si la mesure est l’unique moyen d’atteindre l’un des objectifs de l’art. 62-2 C.P.P. ; le procureur contrôle la mesure mais n’a pas à l’autoriser au préalable. Le piège principal est l’autorisation préalable du JLD : le JLD n’intervient que pour certaines prolongations dérogatoires, pas pour le placement initial, qui relève de l’OPJ (art. 63 C.P.P.).',
   },
   {
     id: 'opj-s-025',
-    question: 'Le faux et l’usage de faux (schéma) suppose :',
+    question:
+      'Un individu modifie délibérément la date d’un certificat pour obtenir un avantage indu. Le faux et l’usage de faux supposent :',
     options: [
       'Une simple erreur matérielle commise de bonne foi dans un document',
       'Altérer frauduleusement la vérité dans un écrit ou support et éventuellement l’utiliser',
-      'Altérer involontairement la vérité dans un écrit, sans intention frauduleuse ni préjudice',
-      'Uniquement des documents délivrés par l’Étranger',
+      'Altérer la vérité dans un écrit, sans intention frauduleuse mais avec un préjudice',
+      'Modifier un écrit officiel, le seul support pouvant faire l’objet d’un faux',
     ],
     correctIndex: 1,
     theme: 6,
     domaine: 'DPS',
     explication:
-      "Le faux (art. 441-1 C. pén.) est l'altération frauduleuse de la vérité dans un écrit ou tout autre support d'expression de la pensée, de nature à causer un préjudice ; son usage est réprimé par l'article 441-2.",
+      'Le faux (art. 441-1 C. pén.) est l’altération frauduleuse de la vérité dans un écrit ou tout autre support d’expression de la pensée, de nature à causer un préjudice ; son usage est réprimé par l’article 441-2. Le piège principal est l’altération sans intention frauduleuse : sans l’intention de nuire ou de favoriser quelqu’un, il n’y a pas de faux, même si le document est inexact et cause un préjudice.',
   },
   {
     id: 'opj-s-026',
@@ -397,18 +405,19 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
   },
   {
     id: 'opj-s-029',
-    question: 'Une mesure de soins sans consentement du mineur en danger engage souvent :',
+    question:
+      'Un mineur en danger doit recevoir des soins auxquels il s’oppose. Qui est en principe associé à la décision ?',
     options: [
-      'Uniquement le chef d’établissement scolaire',
+      'Le représentant légal seul, sans qu’aucune autorité puisse intervenir en cas de danger pour le mineur',
       'Le représentant légal et, selon les cas, l’autorité judiciaire ou administrative compétente',
-      "Le mineur seul, dès lors qu'il a atteint l'âge de seize ans révolus",
-      'Le directeur de l’établissement de santé seul, sans le représentant légal ni autorité compétente',
+      'L’autorité judiciaire ou administrative compétente seule, à l’exclusion de tout rôle du représentant légal',
+      'Le chef de l’établissement scolaire du mineur, avec l’accord du directeur de l’établissement de santé',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      "Pour un mineur, l'hospitalisation et les soins relèvent en principe des titulaires de l'autorité parentale ; en cas de danger ou de désaccord, l'autorité judiciaire compétente, notamment le juge des enfants, peut être saisie pour décider des mesures de protection.",
+      'Pour un mineur, l’hospitalisation et les soins relèvent en principe des titulaires de l’autorité parentale ; en cas de danger ou de désaccord, l’autorité judiciaire compétente, notamment le juge des enfants, peut être saisie pour décider des mesures de protection. Le piège du représentant légal seul est faux : en cas de danger, une autorité peut intervenir.',
   },
   {
     id: 'opj-s-030',
@@ -427,77 +436,81 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
   },
   {
     id: 'opj-s-031',
-    question: 'La destruction, dégradation ou détérioration volontaire d’un bien d’autrui relève typiquement :',
+    question:
+      'Un individu casse volontairement la vitrine d’un commerce, sans rien emporter. Ces faits relèvent typiquement :',
     options: [
-      'Recevoir ou donner tout ou partie du prix d’un crime ou d’un délit',
+      'D’un vol aggravé par effraction, la vitrine ayant été brisée pour pénétrer',
       'Des infractions contre les biens du code pénal (selon les circonstances)',
-      'Un détournement de biens ou fonds remis à titre de confiance',
-      'Du défaut de permis',
+      'D’un abus de confiance, le bien ayant été détérioré après sa remise volontaire',
+      'D’une escroquerie, le commerçant ayant été trompé sur l’état de son bien',
     ],
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
     explication:
-      "La destruction, la dégradation ou la détérioration volontaire d'un bien appartenant à autrui est réprimée par l'article 322-1 C. pén., la gravité variant selon le dommage et les circonstances.",
+      'La destruction, la dégradation ou la détérioration volontaire d’un bien appartenant à autrui est réprimée par l’article 322-1 C. pén., la gravité variant selon le dommage et les circonstances. Le piège principal est le vol avec effraction : il suppose une soustraction frauduleuse ; ici, rien n’a été emporté, tu restes donc sur la dégradation volontaire.',
   },
   {
     id: 'opj-s-032',
-    question: 'Une contrainte à des éléments de preuve par menaces ou violences sur une partie peut constituer :',
+    question:
+      'Un individu promet de l’argent à un témoin pour qu’il déclare ne rien avoir vu lors de son audition. Quelle qualification ces faits peuvent-ils recevoir ?',
     options: [
-      'Une simple erreur de procédure, sans conséquence sur le déroulement des débats',
-      'Une infraction d’atteinte à la liberté des débats selon les cas',
-      'Un outrage à magistrat commis dans l’exercice de ses fonctions',
-      'Une mesure d’enquête autorisée',
+      'Le faux témoignage, car l’auteur a lui-même déposé de façon mensongère sous serment',
+      'La subornation de témoin, car il a déterminé un témoin à s’abstenir de déposer',
+      'L’entrave à l’exercice de la justice, car il a fait obstacle au déroulement de l’enquête',
+      'La non-dénonciation de crime, car il s’est abstenu de révéler les faits à la justice',
     ],
     correctIndex: 1,
     theme: 6,
     domaine: 'DPS',
     explication:
-      "User de menaces ou de pressions pour déterminer une partie, une victime ou un témoin à faire une fausse déposition ou à s'abstenir de déposer constitue la subornation de témoin (art. 434-15 C. pén.).",
+      'C’est la subornation de témoin (art. 434-15 du code pénal) : user de promesses ou de pressions pour déterminer un témoin à faire une fausse déposition ou à s’abstenir de déposer. Le piège principal, le faux témoignage, suppose que l’auteur ait lui-même déposé mensongèrement sous serment : ici, il ne dépose pas, il pousse un autre à se taire.',
   },
   {
     id: 'opj-s-033',
     question: 'Le principe du contradictoire en matière pénale impose que les parties puissent :',
     options: [
-      "Délibérer avec le juge et renoncer par avance à l'assistance d'un avocat",
-      'Prendre connaissance des moyens et pièces essentielles selon les garanties du procès équitable',
-      'Ignorer les auditions adverse',
       'Prendre connaissance des pièces du dossier seulement après le prononcé de la décision définitive',
+      'Prendre connaissance des moyens et pièces essentielles selon les garanties du procès équitable',
+      'Discuter les pièces de l’adversaire seulement par écrit, sans jamais pouvoir les contester à l’audience',
+      'Renoncer à l’assistance d’un avocat en échange d’un accès complet et anticipé au dossier d’enquête',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      "Le principe du contradictoire, composante du procès équitable (article préliminaire C.P.P.), garantit à chaque partie la connaissance des pièces et moyens de l'autre et la possibilité de les discuter.",
+      'Tu retiens le principe du contradictoire, composante du procès équitable (article préliminaire C.P.P.) : chaque partie doit connaître les pièces et les moyens de l’autre et pouvoir les discuter avant la décision. Le piège principal est la première option : un accès seulement après la décision définitive rendrait toute discussion inutile, c’est exactement l’inverse du contradictoire.',
   },
   {
     id: 'opj-s-034',
-    question: 'En matière de stupéfiants, la qualification de trafic se distingue de l’usage notamment par :',
+    question:
+      'Lors d’une interpellation, un individu détient des sachets de stupéfiants conditionnés pour la revente, une balance de précision et une somme en espèces. Qu’est-ce qui fait basculer les faits de l’usage vers le trafic ?',
     options: [
-      'La seule quantité consommée sur place',
+      'La quantité importante de produit détenue, à elle seule, sans aucun autre indice de revente',
       'L’existence d’un comportement de cession, de transport ou de détention manifestement autre qu’exclusivement personnel',
-      'La présence d’un éthylotest positif',
-      'Le défaut de permis B',
+      'La consommation du produit en présence de tiers, même sans cession ni revente à leur profit',
+      'La détention du produit en vue d’une consommation personnelle étalée sur une longue période',
     ],
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
     explication:
-      "L'usage vise la consommation personnelle (art. L. 3421-1 C. santé pub.) ; dès qu'il y a cession, offre, transport ou détention en vue d'un trafic, on bascule dans les infractions de trafic des articles 222-37 et suivants C. pén.",
+      'L’usage vise la consommation personnelle (art. L. 3421-1 du code de la santé publique) ; dès qu’il y a cession, offre, transport ou détention en vue d’un trafic, tu bascules dans les infractions des art. 222-37 et suivants du code pénal. Le piège principal est la quantité seule : elle est un indice parmi d’autres, mais ce sont les éléments de revente — conditionnement, balance, espèces — qui caractérisent ici le trafic.',
   },
   {
     id: 'opj-s-035',
-    question: 'La confrontation (principe) permet :',
+    question:
+      'Le mis en cause et le témoin donnent deux versions contradictoires des faits. L’enquêteur organise une confrontation (principe) pour :',
     options: [
-      'De remplacer une expertise médicale',
-      'De mettre face à face des personnes dont les dépositions doivent être comparées',
-      "Remplacer systématiquement l'expertise médicale ordonnée par le magistrat",
-      'De recueillir séparément les dépositions de personnes qui ne seront jamais entendues ensemble',
+      'Recueillir séparément leurs dépositions, sans jamais les entendre en présence l’un de l’autre',
+      'Mettre face à face des personnes dont les dépositions doivent être comparées',
+      'Comparer les déclarations recueillies avec les conclusions de l’expertise ordonnée par le magistrat',
+      'Présenter au seul témoin les pièces saisies, afin qu’il confirme les déclarations du mis en cause',
     ],
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
     explication:
-      'La confrontation met face à face des personnes dont les déclarations divergent ou doivent être comparées, afin de faire préciser ou contester leurs dépositions ; elle est relatée par procès-verbal.',
+      'La confrontation met face à face des personnes dont les déclarations divergent ou doivent être comparées, afin de faire préciser ou contester leurs dépositions ; elle est relatée par procès-verbal. Le piège de la comparaison avec l’expertise est faux : confronter des personnes entre elles n’a rien à voir avec une expertise, qui est l’avis d’un technicien sur une question technique.',
   },
 ];

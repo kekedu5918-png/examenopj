@@ -117,23 +117,35 @@ export const quizQuestionsF03: QuizQuestion[] = [
   },
   {
     id: 'f03-q11',
-    question: 'La tentative est-elle punissable pour la CEA (taux délictuel) ?',
-    options: ['Oui, toujours', 'Oui, si récidive', 'Non', 'Uniquement pour les accompagnateurs'],
+    question:
+      'Un conducteur, interpellé avant de prendre le volant, reconnaît qu’il s’apprêtait à conduire avec un taux d’alcool délictuel. La tentative de conduite sous l’empire d’un état alcoolique est-elle punissable ?',
+    options: [
+      'Oui, car la tentative d’un délit est toujours punissable comme le délit lui-même',
+      'Oui, mais seulement lorsque le conducteur se trouve en état de récidive légale',
+      'Non, car aucun texte ne prévoit la tentative pour cette infraction routière',
+      'Non, car les infractions routières ne peuvent jamais faire l’objet d’une tentative',
+    ],
     correctIndex: 2,
     theme: 3,
     domaine: 'DPS',
     explication:
-      "Non : la conduite sous l'empire d'un état alcoolique est un délit dont la tentative n'est pas prévue par un texte spécial, elle n'est donc pas punissable. Soit on conduit avec le taux délictuel, soit l'infraction n'est pas constituée.",
+      'La tentative d’un délit n’est punissable que si un texte spécial le prévoit. Pour la conduite sous l’empire d’un état alcoolique, aucun texte ne la prévoit : soit le conducteur conduit avec le taux délictuel et l’infraction est constituée, soit elle ne l’est pas. Le piège de la dernière option est son motif : ce n’est pas une immunité générale des infractions routières, mais l’absence de texte prévoyant la tentative pour celle-ci.',
   },
   {
     id: 'f03-q12',
-    question: 'La complicité est-elle punissable pour le délit de fuite ?',
-    options: ['Non', 'Oui', 'Seulement si accident mortel', 'Seulement pour personne morale'],
+    question:
+      'Après un accident, le passager incite le conducteur à quitter immédiatement les lieux et lui indique comment éviter les contrôles. La complicité est-elle punissable pour le délit de fuite ?',
+    options: [
+      'Non, car une aide apportée au conducteur ne peut jamais constituer une complicité punissable du délit',
+      'Oui, car la provocation ou les instructions données sciemment au conducteur peuvent constituer une complicité',
+      'Non, car la complicité n’est punissable que pour les crimes, jamais pour un délit comme le délit de fuite',
+      'Oui, mais uniquement si l’accident a causé la mort d’une personne ou des blessures très graves à autrui',
+    ],
     correctIndex: 1,
     theme: 3,
     domaine: 'DPS',
     explication:
-      'Oui : le délit de fuite est un délit, la complicité par aide ou assistance, provocation ou instructions (art. 121-6 et 121-7 C.P.) y est punissable — par exemple aider sciemment le conducteur à échapper à sa responsabilité.',
+      'Tu réponds oui : le délit de fuite est un délit, et la complicité par aide ou assistance, provocation ou instructions (art. 121-6 et 121-7 C.P.) y est punissable — ici, inciter le conducteur à partir et lui donner des instructions pour échapper à sa responsabilité. Le piège principal est l’idée que la complicité ne viserait que les crimes : elle est punissable pour les délits, c’est pour les contraventions qu’elle est en principe exclue.',
   },
   {
     id: 'f03-q13',

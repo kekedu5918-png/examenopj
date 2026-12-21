@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 
+import { HERO_PLAYED_COOKIE } from '@/components/home/hero-intro';
 import { HomeFaqSection } from '@/components/home/home-faq-section';
 import { HomeInfractionsSeoIndex } from '@/components/home/home-infractions-seo-index';
 import { HomePageClient, type HomeResume } from '@/components/home/home-page-client';
@@ -31,6 +33,11 @@ export const metadata: Metadata = {
  * Tout échec de lecture retombe sur la vitrine anonyme, jamais d’erreur.
  */
 export default async function HomePage() {
+  // Animation d'ouverture du hero : une seule fois par session. Le cookie
+  // de session est posé côté client après le premier affichage
+  // (HomeHeroSessionMark) ; s'il est présent, le hero est rendu statique
+  // côté serveur — aucun rejeu, aucun flash avant hydratation.
+  const heroIntroPlayed = cookies().get(HERO_PLAYED_COOKIE)?.value === '1';
   const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
   const infractionPreview = catalog.slice(0, 12).map((i) => {
     const fam = i.family;
@@ -85,6 +92,7 @@ export default async function HomePage() {
         quizTotal={quizQuestions.length}
         infractionPreview={infractionPreview}
         resume={resume}
+        heroIntroPlayed={heroIntroPlayed}
       />
       <HomeInfractionsSeoIndex catalog={catalog} />
       <HomeFaqSection />
