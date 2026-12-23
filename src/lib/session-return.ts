@@ -1,4 +1,5 @@
 import { addDaysToDayId, diffDayIds, parisDayId } from './habit';
+import type { RetestOutcome, RetestSource } from './retest';
 
 /**
  * Boucle retour de fin de session (lot A) : ce qui vient d'être sécurisé,
@@ -31,6 +32,33 @@ export type SessionReturnSummary = {
   tomorrow: SessionReturnLine;
   /** Point faible de la session, ou `null` si les données ne permettent pas de trancher. */
   weakPoint: SessionReturnLine | null;
+  /**
+   * CHAQUE erreur de la session, nommée individuellement (lot « plan
+   * sincère », chantier 1) : item concerné, point, référence quand elle
+   * existe. Étiquette unique à chaud : « à re-tester » — jamais
+   * « corrigée » dans la session où l'erreur vient d'être commise.
+   */
+  namedErrors: NamedSessionError[];
+  /**
+   * Résultats item par item de la session, pour le registre de re-test
+   * (`retest.ts`) appliqué par le panneau. Vide quand la source n'a pas
+   * d'items suivis (examen blanc).
+   */
+  retestOutcomes: RetestOutcome[];
+  /** Identifiant stable de la session (idempotence du registre). */
+  sessionId?: string;
+};
+
+/** Une erreur de session nommée, telle qu'affichée dans le bilan. */
+export type NamedSessionError = {
+  itemKey: string;
+  /** Question, nom de carte ou infraction concernée. */
+  label: string;
+  themeLabel: string;
+  /** Point stable auquel rattacher l'erreur (thème, famille…). */
+  pointLabel: string;
+  /** Article / cadre légal quand la donnée existe. */
+  reference?: string;
 };
 
 export type DueTomorrowCount = {
@@ -66,7 +94,58 @@ export function countDueByTomorrow(
   return { dueByTomorrow: overdueOrToday + dueTomorrow, overdueOrToday, dueTomorrow };
 }
 
-export type ThemeOutcome = { themeLabel: string; ok: boolean };
+export type ThemeOutcome = {
+  themeLabel: string;
+  ok: boolean;
+  /** Item concerné (question, carte, définition) — requis pour nommer l'erreur. */
+  itemKey?: string;
+  /** Libellé humain de l'item, affiché tel quel dans le bilan. */
+  itemLabel?: string;
+  /** Article / cadre légal de l'item, quand la donnée existe. */
+  reference?: string;
+  /** Point stable de rattachement (clé + libellé), pour le re-test et le chantier 2. */
+  pointKey?: string;
+  pointLabel?: string;
+};
+
+/**
+ * Dérive, depuis les résultats item par item : les erreurs nommées du
+ * bilan et les entrées du registre de re-test. Un résultat sans
+ * identifiant d'item ne peut pas être nommé ni suivi : il reste compté
+ * dans les agrégats (point faible) mais n'invente ni nom ni suivi.
+ */
+function deriveItemTracking(
+  outcomes: readonly ThemeOutcome[],
+  source: RetestSource,
+): { namedErrors: NamedSessionError[]; retestOutcomes: RetestOutcome[] } {
+  const namedErrors: NamedSessionError[] = [];
+  const retestOutcomes: RetestOutcome[] = [];
+  for (const outcome of outcomes) {
+    if (!outcome.itemKey || !outcome.itemLabel) continue;
+    const pointKey = outcome.pointKey ?? `theme:${outcome.themeLabel}`;
+    const pointLabel = outcome.pointLabel ?? outcome.themeLabel;
+    retestOutcomes.push({
+      itemKey: outcome.itemKey,
+      source,
+      pointKey,
+      pointLabel,
+      label: outcome.itemLabel,
+      themeLabel: outcome.themeLabel,
+      ...(outcome.reference ? { reference: outcome.reference } : {}),
+      ok: outcome.ok,
+    });
+    if (!outcome.ok) {
+      namedErrors.push({
+        itemKey: outcome.itemKey,
+        label: outcome.itemLabel,
+        themeLabel: outcome.themeLabel,
+        pointLabel,
+        ...(outcome.reference ? { reference: outcome.reference } : {}),
+      });
+    }
+  }
+  return { namedErrors, retestOutcomes };
+}
 
 /**
  * Point faible de session : thème au taux de réussite le plus bas parmi
@@ -156,10 +235,13 @@ export function buildQuizReturn(input: {
   /** Taille réelle de la file d'erreurs après la session. */
   mistakeQueueCount: number;
   outcomes: readonly ThemeOutcome[];
+  sessionId?: string;
 }): SessionReturnSummary {
   const { correct, total, mistakeQueueCount } = input;
   return {
     kind: 'quiz',
+    ...deriveItemTracking(input.outcomes, 'quiz'),
+    ...(input.sessionId ? { sessionId: input.sessionId } : {}),
     secured: {
       value: `${correct}/${total}`,
       detail:
@@ -191,11 +273,14 @@ export function buildFlashcardsReturn(input: {
   scheduleNextReviewAts: readonly (string | null | undefined)[];
   outcomes: readonly ThemeOutcome[];
   now?: Date;
+  sessionId?: string;
 }): SessionReturnSummary {
   const dues = countDueByTomorrow(input.scheduleNextReviewAts, input.now);
   const toRework = input.review + input.dontKnow;
   return {
     kind: 'flashcards',
+    ...deriveItemTracking(input.outcomes, 'flashcards'),
+    ...(input.sessionId ? { sessionId: input.sessionId } : {}),
     secured: {
       value: `${input.know} carte${input.know > 1 ? 's' : ''}`,
       detail:
@@ -223,10 +308,13 @@ export function buildParCoeurReturn(input: {
   scheduleNextReviewAts: readonly (string | null | undefined)[];
   outcomes: readonly ThemeOutcome[];
   now?: Date;
+  sessionId?: string;
 }): SessionReturnSummary {
   const dues = countDueByTomorrow(input.scheduleNextReviewAts, input.now);
   return {
     kind: 'par-coeur',
+    ...deriveItemTracking(input.outcomes, 'par-coeur'),
+    ...(input.sessionId ? { sessionId: input.sessionId } : {}),
     secured: {
       value: `${input.knowInPack}/${input.gradedInPack} définitions`,
       detail: `Récitées mot pour mot dans ce paquet · ${input.masteredTotal}/${input.selectionTotal} maîtrisées dans la sélection affichée.`,
@@ -256,6 +344,10 @@ export function buildExamenBlancReturn(input: {
   const unchecked = Math.max(0, input.autoEvalTotal - input.autoEvalChecked);
   return {
     kind: 'examen-blanc',
+    // Pas d'items suivis pour un examen blanc : aucune erreur nommée ni
+    // re-test inventés — le « demain » reste l'auto-évaluation.
+    namedErrors: [],
+    retestOutcomes: [],
     secured: {
       value: 'Copie soumise',
       detail: `${input.wordCount} mot${input.wordCount > 1 ? 's' : ''} rédigés, corrigé et grille de ${input.totalPoints} points débloqués. Auto-évaluation : ${input.autoEvalChecked}/${input.autoEvalTotal} points validés par vous-même.`,

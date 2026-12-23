@@ -25,6 +25,7 @@ import {
   syncParCoeurScheduleAction,
 } from '@/features/infractions/actions/par-coeur-schedule-actions';
 import { useSessionFocus } from '@/hooks/use-session-focus';
+import { parisDayId } from '@/lib/habit';
 import { buildParCoeurReturn } from '@/lib/session-return';
 import { cn } from '@/utils/cn';
 import { stripMdBold } from '@/utils/infraction-display-derive';
@@ -282,9 +283,18 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
         masteredTotal: masteredHere,
         selectionTotal: rows.length,
         scheduleNextReviewAts: rows.map((r) => schedule[r.id]?.nextReviewAt),
+        sessionId: `pc:${parisDayId()}:${packGradeable.map((r) => r.id).join(',')}`,
         outcomes: packGraded.map((r) => ({
           themeLabel: familyLabel(r),
           ok: graded.get(r.id) === 'know',
+          // Erreurs nommées + registre de re-test (chantier 1) :
+          // l'infraction nomme l'erreur, son cadre légal la référence.
+          // Le re-test réel reste la file SM-2 Par cœur de ces fiches.
+          itemKey: r.id,
+          itemLabel: stripMdBold(r.infraction),
+          reference: shortLegalRef(r.legal) || undefined,
+          pointKey: `par-coeur:${r.family}`,
+          pointLabel: familyLabel(r),
         })),
       })
     : null;

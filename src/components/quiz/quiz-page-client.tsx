@@ -325,9 +325,18 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
         correct,
         total,
         mistakeQueueCount: readMistakeQueue().length,
+        sessionId: sessionToken || undefined,
         outcomes: sessionQuestions.map((q) => ({
           themeLabel: themeShortLabel(q.theme),
           ok: !wrongIds.includes(q.id),
+          // Erreurs nommées + registre de re-test (chantier 1) : la
+          // question elle-même est le libellé ; l'article n'est connu
+          // que réponse par réponse, il n'est donc pas affiché ici.
+          itemKey: q.id,
+          itemLabel: q.question,
+          pointKey: `quiz-theme:${q.theme}`,
+          pointLabel:
+            publicThemes.find((t) => t.numero === q.theme)?.titre ?? themeShortLabel(q.theme),
         })),
       }),
     );

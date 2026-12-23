@@ -1,13 +1,26 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 
+import { AnalyticsEvents, track } from '@/lib/analytics/events';
 import type { DailyHabit } from '@/lib/daily-habit';
+import { applyTargetedSessionToMission, type DailyMission } from '@/lib/mission';
+import { readRetestLedger, writeRetestLedger } from '@/lib/retest';
+import { countPointOutcomesOnDay } from '@/lib/tomorrow-session';
 
 /**
  * Mission du jour réelle (3 quêtes composées côté serveur depuis les
  * données du compte) et série à repos protégé, sans culpabilisation :
  * un jour de repos ne casse rien, et une série terminée se recommence
  * simplement à la prochaine session.
+ *
+ * Session ciblée acceptée la veille (chantier 2) : le registre local des
+ * erreurs est lu sur l'appareil où l'acceptation a eu lieu, et la quête
+ * ciblée REMPLACE un bloc de la mission serveur (budget fermé, dues SM-2
+ * intouchables) via `applyTargetedSessionToMission` — la mission
+ * affichée reste plafonnée à 3 quêtes.
  */
 const WEEKDAY_SHORT = new Intl.DateTimeFormat('fr-FR', {
   weekday: 'narrow',
@@ -21,7 +34,28 @@ const DAY_LONG = new Intl.DateTimeFormat('fr-FR', {
 });
 
 export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
-  const { mission, streak } = habit;
+  const { streak } = habit;
+  const [mission, setMission] = useState<DailyMission>(habit.mission);
+
+  // Insertion de la session ciblée acceptée pour aujourd'hui, si elle
+  // existe dans le registre de cet appareil. Progression relue depuis
+  // les résultats réels du jour sur le point ciblé.
+  useEffect(() => {
+    const ledger = readRetestLedger();
+    const accepted = ledger.accepted;
+    if (!accepted || accepted.targetDay !== habit.mission.parisDay) return;
+    const progress = countPointOutcomesOnDay(ledger.records, accepted.pointKey, accepted.targetDay);
+    const withTargeted = applyTargetedSessionToMission(habit.mission, accepted, progress);
+    setMission(withTargeted);
+    const targetedQuest = withTargeted.quests.find((q) => q.kind === 'targeted_session');
+    if (targetedQuest?.status === 'done' && !accepted.completionTracked) {
+      track(AnalyticsEvents.tomorrowSessionCompleted, { pointKey: accepted.pointKey });
+      writeRetestLedger({
+        ...ledger,
+        accepted: { ...accepted, completionTracked: true },
+      });
+    }
+  }, [habit.mission]);
   const nextQuestId = mission.quests.find((q) => q.status === 'todo')?.id ?? null;
 
   const streakLine =

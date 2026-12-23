@@ -418,6 +418,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
           review,
           dontKnow,
           scheduleNextReviewAts: Object.values(schedule).map((entry) => entry.nextReviewAt),
+          sessionId: sessionToken || undefined,
           outcomes: deck
             .filter(
               (p) =>
@@ -428,6 +429,16 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
             .map((p) => ({
               themeLabel: themeShortLabel(p.card.theme),
               ok: sessionKnowIds.includes(p.card.id),
+              // Erreurs nommées + registre de re-test (chantier 1) : le
+              // recto nomme la carte, son cadre légal sert de référence.
+              // Le re-test réel reste le planning SM-2 de ces cartes.
+              itemKey: p.card.id,
+              itemLabel: p.card.nom,
+              reference: p.card.legal || undefined,
+              pointKey: `card-theme:${p.card.theme}`,
+              pointLabel:
+                publicThemes.find((t) => t.numero === p.card.theme)?.titre ??
+                themeShortLabel(p.card.theme),
             })),
         })
       : null;

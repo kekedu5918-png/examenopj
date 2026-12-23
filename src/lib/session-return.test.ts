@@ -190,3 +190,73 @@ describe('buildExamenBlancReturn', () => {
     expect(retour.weakPoint).toBeNull();
   });
 });
+
+describe('erreurs nommées (chantier 1) — chaque erreur, individuellement', () => {
+  it('nomme chaque erreur avec son point et sa référence, à côté du point faible agrégé', () => {
+    const retour = buildQuizReturn({
+      correct: 1,
+      total: 3,
+      mistakeQueueCount: 2,
+      outcomes: [
+        {
+          themeLabel: 'Garde à vue',
+          ok: false,
+          itemKey: 'q1',
+          itemLabel: 'Quelle est la durée maximale de prolongation ?',
+          reference: 'Art. 63 CPP',
+          pointKey: 'quiz-theme:7',
+          pointLabel: 'les délais de prolongation de la GAV',
+        },
+        {
+          themeLabel: 'Garde à vue',
+          ok: false,
+          itemKey: 'q2',
+          itemLabel: 'Qui autorise la prolongation ?',
+          pointKey: 'quiz-theme:7',
+          pointLabel: 'les délais de prolongation de la GAV',
+        },
+        { themeLabel: 'Garde à vue', ok: true, itemKey: 'q3', itemLabel: 'Question réussie' },
+      ],
+    });
+    expect(retour.namedErrors).toHaveLength(2);
+    expect(retour.namedErrors[0]).toMatchObject({
+      itemKey: 'q1',
+      label: 'Quelle est la durée maximale de prolongation ?',
+      reference: 'Art. 63 CPP',
+      pointLabel: 'les délais de prolongation de la GAV',
+    });
+    expect(retour.namedErrors[1].reference).toBeUndefined();
+    // Le point faible agrégé existant est conservé.
+    expect(retour.weakPoint?.value).toBe('Garde à vue');
+    // Le registre de re-test reçoit tous les items suivis, réussis ou non.
+    expect(retour.retestOutcomes).toHaveLength(3);
+    expect(retour.retestOutcomes.find((o) => o.itemKey === 'q3')?.ok).toBe(true);
+  });
+
+  it('sans identifiant d’item : rien n’est nommé ni suivi (pas d’invention)', () => {
+    const retour = buildQuizReturn({
+      correct: 0,
+      total: 2,
+      mistakeQueueCount: 2,
+      outcomes: [
+        { themeLabel: 'Procédure', ok: false },
+        { themeLabel: 'Procédure', ok: false },
+      ],
+    });
+    expect(retour.namedErrors).toEqual([]);
+    expect(retour.retestOutcomes).toEqual([]);
+    expect(retour.weakPoint?.value).toBe('Procédure');
+  });
+
+  it('examen blanc : aucune erreur nommée, aucun re-test inventé', () => {
+    const retour = buildExamenBlancReturn({
+      wordCount: 100,
+      totalPoints: 20,
+      autoEvalChecked: 0,
+      autoEvalTotal: 5,
+      firstUncheckedAutoEval: 'Point X',
+    });
+    expect(retour.namedErrors).toEqual([]);
+    expect(retour.retestOutcomes).toEqual([]);
+  });
+});

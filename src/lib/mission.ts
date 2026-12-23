@@ -68,7 +68,8 @@ export type MissionQuestKind =
   | 'quiz_global'
   | 'definitions'
   | 'lesson'
-  | 'reading';
+  | 'reading'
+  | 'targeted_session';
 
 export type MissionQuest = {
   /** Stable pour le jour : `<parisDay>:<kind>` (idempotence XP/journal). */
@@ -324,6 +325,7 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
   // Dernier repli hors quota : garantit 3 quêtes même quota gratuit épuisé.
   if (quests.length < 3) push(readingQuest());
 
+
   const completedCount = quests.filter((q) => q.status === 'done').length;
   return {
     parisDay,
@@ -331,6 +333,67 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
     completedCount,
     totalXpReward: quests.reduce((sum, q) => sum + q.xpReward, 0),
     completionBonusXp: XP_RULES.missionComplete.bonus,
+    isComplete: quests.length > 0 && completedCount === quests.length,
+  };
+}
+
+/**
+ * Session ciblée acceptée la veille (chantier 2 du lot « plan sincère »),
+ * insérée dans la mission du jour À BUDGET FERMÉ :
+ * - elle ne vaut que le jour cible (`targetDay` = jour de la mission) ;
+ * - elle REMPLACE la dernière quête qui n'est pas les cartes dues SM-2 —
+ *   la mission garde son plafond de 3 quêtes, rien ne s'additionne, et
+ *   le bloc remplacé est nommé dans le détail de la quête ;
+ * - VETO SM-2 : la quête `due_cards` n'est jamais remplacée ni déplacée ;
+ *   si la mission ne contenait que des dues (impossible par construction,
+ *   une seule quête de dues existe), la mission reste inchangée.
+ * La progression vient des résultats réels enregistrés sur le point le
+ * jour même (registre des erreurs), fournis par l'appelant.
+ */
+export function applyTargetedSessionToMission(
+  mission: DailyMission,
+  accepted: {
+    pointKey: string;
+    pointLabel: string;
+    href: string;
+    justification: string;
+    errorCount: number;
+    targetDay: ParisDayId;
+  } | null,
+  progressToday: number,
+): DailyMission {
+  if (!accepted || accepted.targetDay !== mission.parisDay) return mission;
+  // Dernier bloc remplaçable : tout sauf les cartes dues SM-2.
+  let replaceIndex = -1;
+  for (let i = mission.quests.length - 1; i >= 0; i -= 1) {
+    if (mission.quests[i].kind !== 'due_cards') {
+      replaceIndex = i;
+      break;
+    }
+  }
+  if (replaceIndex < 0) return mission;
+  const replaced = mission.quests[replaceIndex];
+  const target = Math.max(1, Math.min(accepted.errorCount, MISSION_PREMIUM_CAPS.quizQuestions));
+  const progress = Math.min(target, Math.max(0, progressToday));
+  const targeted: MissionQuest = {
+    id: `${mission.parisDay}:targeted_session`,
+    kind: 'targeted_session',
+    label: `Session ciblée : ${accepted.pointLabel}`,
+    detail: `${accepted.justification} · acceptée hier : elle remplace « ${replaced.label} » dans la mission du jour. Tes cartes dues gardent la priorité.`,
+    href: accepted.href,
+    target,
+    progress,
+    unit: 'questions',
+    xpReward: XP_RULES.missionQuest.perQuest,
+    status: progress >= target ? 'done' : 'todo',
+  };
+  const quests = mission.quests.map((q, i) => (i === replaceIndex ? targeted : q));
+  const completedCount = quests.filter((q) => q.status === 'done').length;
+  return {
+    ...mission,
+    quests,
+    completedCount,
+    totalXpReward: quests.reduce((sum, q) => sum + q.xpReward, 0),
     isComplete: quests.length > 0 && completedCount === quests.length,
   };
 }

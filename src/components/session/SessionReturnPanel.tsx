@@ -1,14 +1,37 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CalendarClock, CheckCircle2, Crosshair, TrendingUp } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarClock,
+  CheckCircle2,
+  Crosshair,
+  ListChecks,
+  Sparkles,
+  TrendingUp,
+} from 'lucide-react';
 
 import {
   getSessionReturnProgressAction,
   type SessionReturnProgress,
 } from '@/features/habit/get-session-return-progress';
+import { AnalyticsEvents, track } from '@/lib/analytics/events';
+import { parisDayId } from '@/lib/habit';
+import {
+  applySessionOutcomes,
+  readRetestLedger,
+  type RetestRecord,
+  writeRetestLedger,
+} from '@/lib/retest';
 import type { SessionReturnSummary } from '@/lib/session-return';
+import {
+  acceptTomorrowSession,
+  findTomorrowCandidate,
+  recordTomorrowProposal,
+  refuseTomorrowSession,
+  type TomorrowCandidate,
+} from '@/lib/tomorrow-session';
 import { cn } from '@/utils/cn';
 
 /**
@@ -90,7 +113,72 @@ function progressionLine(progress: SessionReturnProgress, kind: SessionReturnSum
   };
 }
 
+type RetestPanelState = {
+  /** Erreurs passées « corrigée » par un re-test éligible dans cette session. */
+  resolved: RetestRecord[];
+  candidate: TomorrowCandidate | null;
+  decided: 'accepted' | 'refused' | null;
+};
+
 export function SessionReturnPanel({ summary, nextAction, className }: Props) {
+  const [retest, setRetest] = useState<RetestPanelState>({
+    resolved: [],
+    candidate: null,
+    decided: null,
+  });
+  const retestAppliedRef = useRef<string | null>(null);
+
+  // Registre de re-test (chantier 1) et proposition de demain (chantier
+  // 2) : appliqués une seule fois par session, de façon idempotente —
+  // le registre ignore toute session déjà traitée.
+  useEffect(() => {
+    if (!summary.sessionId || summary.retestOutcomes.length === 0) return;
+    if (retestAppliedRef.current === summary.sessionId) return;
+    retestAppliedRef.current = summary.sessionId;
+    const today = parisDayId();
+    const applied = applySessionOutcomes(readRetestLedger(), {
+      sessionId: summary.sessionId,
+      day: today,
+      outcomes: summary.retestOutcomes,
+    });
+    let ledger = applied.ledger;
+    if (applied.marked.length > 0) {
+      track(AnalyticsEvents.retestMarked, { count: applied.marked.length, kind: summary.kind });
+    }
+    if (applied.resolved.length > 0) {
+      track(AnalyticsEvents.retestCorrected, {
+        count: applied.resolved.length,
+        kind: summary.kind,
+      });
+    }
+    const candidate = findTomorrowCandidate(ledger.records, ledger.refusals, today);
+    if (candidate) {
+      ledger = recordTomorrowProposal(ledger, candidate.pointKey, today);
+      track(AnalyticsEvents.tomorrowSessionProposed, {
+        pointKey: candidate.pointKey,
+        errorCount: candidate.errorCount,
+        sessionCount: candidate.sessionCount,
+      });
+    }
+    writeRetestLedger(ledger);
+    setRetest({ resolved: applied.resolved, candidate, decided: null });
+  }, [summary.sessionId, summary.retestOutcomes, summary.kind]);
+
+  const decideTomorrow = (accept: boolean) => {
+    const candidate = retest.candidate;
+    if (!candidate) return;
+    const today = parisDayId();
+    const ledger = accept
+      ? acceptTomorrowSession(readRetestLedger(), candidate, today)
+      : refuseTomorrowSession(readRetestLedger(), candidate.pointKey, today);
+    writeRetestLedger(ledger);
+    track(
+      accept ? AnalyticsEvents.tomorrowSessionAccepted : AnalyticsEvents.tomorrowSessionRefused,
+      { pointKey: candidate.pointKey },
+    );
+    setRetest((prev) => ({ ...prev, decided: accept ? 'accepted' : 'refused' }));
+  };
+
   const [progress, setProgress] = useState<SessionReturnProgress | null>(null);
   const [progressState, setProgressState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
 
@@ -174,6 +262,92 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
           detail={progression.detail}
         />
       </div>
+      {summary.namedErrors.length > 0 ? (
+        <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
+          <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
+            <ListChecks className='size-4 text-[#1b4d3e]' aria-hidden />
+            Erreurs de cette session, une par une
+          </p>
+          <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+            Chacune est marquée « à re-tester » : elle ne passera « corrigée » qu’après un re-test
+            réussi un autre jour, à froid.
+          </p>
+          <ul className='mt-3 space-y-2.5'>
+            {summary.namedErrors.map((error) => (
+              <li key={error.itemKey} className='rounded-xl bg-[#f7f7f5] px-3.5 py-3'>
+                <p className='text-sm font-medium leading-snug text-[#111113]'>{error.label}</p>
+                <p className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#5f5f64]'>
+                  <span>{error.pointLabel}</span>
+                  {error.reference ? <span>· {error.reference}</span> : null}
+                  <span className='rounded-full bg-white px-2 py-0.5 font-semibold text-[#1b4d3e] ring-1 ring-[#1b4d3e]/25'>
+                    À re-tester
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {retest.resolved.length > 0 ? (
+        <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
+          <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
+            <CheckCircle2 className='size-4 text-[#1b4d3e]' aria-hidden />
+            Corrigées à froid
+          </p>
+          <ul className='mt-2 space-y-1.5'>
+            {retest.resolved.map((record) => (
+              <li key={record.itemKey} className='text-sm leading-relaxed text-[#111113]'>
+                {record.label}{' '}
+                <span className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-semibold text-[#1b4d3e]'>
+                  Corrigée
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className='mt-1.5 text-sm text-[#5f5f64]'>
+            Re-testées aujourd’hui après un échec d’un jour précédent, et réussies sans aide.
+          </p>
+        </div>
+      ) : null}
+      {retest.candidate && !retest.decided ? (
+        <div className='mt-4 rounded-xl border border-[#1b4d3e]/30 bg-[#f7f7f5] px-4 py-4'>
+          <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
+            <Sparkles className='size-4 text-[#1b4d3e]' aria-hidden />
+            Une session ciblée demain ?
+          </p>
+          <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+            {retest.candidate.justification}.
+          </p>
+          <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+            Si tu acceptes, elle prend la place d’un bloc de ta mission de demain — rien ne
+            s’ajoute, et tes cartes dues gardent la priorité. Aucune heure imposée : elle
+            t’attendra au tableau de bord.
+          </p>
+          <div className='mt-3 flex flex-wrap gap-2'>
+            <button
+              type='button'
+              onClick={() => decideTomorrow(true)}
+              className='min-h-11 rounded-xl bg-[#1b4d3e] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            >
+              Oui, demain
+            </button>
+            <button
+              type='button'
+              onClick={() => decideTomorrow(false)}
+              className='min-h-11 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#111113] ring-1 ring-[#e6e6e1] transition hover:bg-[#f7f7f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            >
+              Non merci
+            </button>
+          </div>
+        </div>
+      ) : null}
+      {retest.decided ? (
+        <p className='mt-4 rounded-xl bg-[#e8efe9] px-4 py-3 text-sm leading-relaxed text-[#111113]'>
+          {retest.decided === 'accepted'
+            ? 'C’est noté : la session ciblée sera dans ta mission de demain, à la place d’un bloc. Tes cartes dues gardent la priorité.'
+            : 'C’est noté, sans pénalité : ce point ne te sera pas reproposé pendant 7 jours.'}
+        </p>
+      ) : null}
       {nextAction.href ? (
         <Link href={nextAction.href} className={actionClass}>
           {nextAction.label}
