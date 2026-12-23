@@ -1,10 +1,14 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, Lock, RotateCcw, ShieldCheck, X } from 'lucide-react';
 
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
+import {
+  type CorrectionPreviewData,
+  PremiumCorrectionPreview,
+} from '@/components/pricing/PremiumCorrectionPreview';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { formatFrDate } from '@/features/account/account-plan-status';
 import type { CreateCheckoutResult } from '@/features/pricing/actions/create-checkout-action';
@@ -28,6 +32,8 @@ export type PricingThreeColumnPageProps = {
       Pilote l’honnêteté du CTA : pas de promesse de paiement immédiat
       quand le paiement en ligne n’est pas ouvert. */
   checkoutOpen?: boolean;
+  /** Extrait gratuit d'une copie annotée réelle, résolu côté serveur. */
+  correctionPreview?: CorrectionPreviewData | null;
   createCheckoutAction: CreateCheckoutFn;
 };
 
@@ -65,25 +71,85 @@ export function PricingThreeColumnPage({
   subscriptionActive = false,
   checkoutCancelled = false,
   checkoutOpen = false,
+  correctionPreview = null,
   createCheckoutAction,
 }: PricingThreeColumnPageProps) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [billing, setBilling] = useState<'monthly' | 'session'>(
-    initialOffer === 'pass' ? 'session' : 'monthly',
-  );
-  const groupId = useId();
   const autoCheckoutDone = useRef(false);
 
   // Prix affichés : source de vérité OFFERS (4,99 € / 30 €), indépendante de
   // l'état de la synchronisation Stripe -> Supabase.
   const monthlyLabel = OFFERS.mensuel.priceLabel;
   const examLabel = OFFERS.pass.priceLabel;
-  const selectedOffer: OfferId = billing === 'monthly' ? 'mensuel' : 'pass';
-  const purchaseVerdict = canPurchaseOffer(selectedOffer, {
-    passActive: !!passActiveUntil,
-    subscriptionActive,
-  });
+
+  function renderPaidCta(offer: OfferId) {
+    const verdict = canPurchaseOffer(offer, {
+      passActive: !!passActiveUntil,
+      subscriptionActive,
+    });
+    if (!verdict.allowed) {
+      return (
+        <Link
+          href='/account'
+          className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-ij-accent/50 bg-ij-accent-soft py-3.5 text-sm font-bold text-ij-accent transition-colors hover:border-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+        >
+          {verdict.reason === 'pass_actif' && passActiveUntil
+            ? `Pass annuel actif jusqu’au ${formatFrDate(passActiveUntil)}`
+            : 'Abonnement mensuel déjà actif — voir mon compte'}
+        </Link>
+      );
+    }
+    if (!checkoutOpen && isLoggedIn) {
+      return (
+        <>
+          <Link
+            href='/dashboard'
+            className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          >
+            Aller à mon espace
+            <ArrowRight className='h-4 w-4' aria-hidden />
+          </Link>
+          <p className='mt-3 text-center text-xs text-ij-text-muted'>
+            Le paiement en ligne n’est pas encore ouvert : aucun achat n’est possible pour le
+            moment. L’essai de 7 jours et l’accès gratuit restent disponibles sans carte.
+          </p>
+        </>
+      );
+    }
+    return (
+      <>
+        <button
+          type='button'
+          disabled={pending}
+          onClick={() => checkout(offer)}
+          className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 disabled:cursor-not-allowed disabled:opacity-60'
+        >
+          {pending
+            ? 'Redirection…'
+            : !checkoutOpen
+              ? offer === 'mensuel'
+                ? `Commencer l’essai gratuit — puis ${monthlyLabel}/mois`
+                : `Commencer l’essai gratuit — puis le Pass à ${examLabel}`
+              : isLoggedIn
+                ? offer === 'mensuel'
+                  ? `S’abonner — ${monthlyLabel}/mois`
+                  : `Prendre le Pass annuel — ${examLabel}`
+                : offer === 'mensuel'
+                  ? `Créer un compte et s’abonner — ${monthlyLabel}/mois`
+                  : `Créer un compte et prendre le Pass — ${examLabel}`}
+          {!pending ? <ArrowRight className='h-4 w-4' aria-hidden /> : null}
+        </button>
+        <p className='mt-3 text-center text-xs text-ij-text-muted'>
+          {!checkoutOpen
+            ? 'Essai 7 jours sans carte · Le paiement en ligne ouvrira prochainement'
+            : offer === 'mensuel'
+              ? 'Sans engagement · Résiliable à tout moment'
+              : 'Paiement unique · Pass annuel, 12 mois d’accès'}
+        </p>
+      </>
+    );
+  }
 
   async function checkout(offer: OfferId) {
     setError(null);
@@ -168,42 +234,6 @@ export function PricingThreeColumnPage({
         </p>
       ) : null}
 
-      <div
-        className='mx-auto mb-10 grid w-full max-w-xl grid-cols-2 items-stretch gap-1 rounded-3xl border border-ij-border bg-ij-surface p-1.5 shadow-ij-soft sm:rounded-full'
-        role='group'
-        aria-labelledby={`${groupId}-label`}
-      >
-        <span id={`${groupId}-label`} className='sr-only'>
-          Mode de facturation Premium
-        </span>
-        <button
-          type='button'
-          aria-pressed={billing === 'monthly'}
-          onClick={() => setBilling('monthly')}
-          className={cn(
-            'min-h-11 rounded-full px-3 py-2.5 text-center text-sm font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:px-5 sm:text-sm',
-            billing === 'monthly'
-              ? 'bg-ij-accent text-white'
-              : 'text-ij-text-muted hover:text-ij-text',
-          )}
-        >
-          Mensuel · {monthlyLabel}/mois
-        </button>
-        <button
-          type='button'
-          aria-pressed={billing === 'session'}
-          onClick={() => setBilling('session')}
-          className={cn(
-            'min-h-11 rounded-full px-3 py-2.5 text-center text-sm font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:px-5 sm:text-sm',
-            billing === 'session'
-              ? 'bg-ij-accent text-white'
-              : 'text-ij-text-muted hover:text-ij-text',
-          )}
-        >
-          Pass annuel · 30 €
-        </button>
-      </div>
-
       <section className='h-card mx-auto mb-10 mt-0 max-w-3xl px-6 py-6' aria-label='Confiance et paiement'>
         <ul className='grid gap-4 text-[15px] leading-relaxed text-ij-text-muted sm:grid-cols-3'>
           <li className='flex gap-2.5'>
@@ -234,123 +264,72 @@ export function PricingThreeColumnPage({
         </p>
       </section>
 
-      <div className='relative grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-10'>
-        <section
-          className={cn(
-'relative flex flex-col rounded-2xl border-2 border-ij-accent bg-ij-surface p-6 shadow-ij-card md:p-8 lg:order-2',
-          )}
-        >
-          <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Premium</p>
-          {billing === 'monthly' ? (
-            <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text md:text-4xl'>
-              {monthlyLabel}
-              <span className='text-lg font-medium text-ij-text-muted'> / mois</span>
-            </p>
-          ) : (
-            <>
-              <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text md:text-4xl'>{examLabel}</p>
-              <p className='mt-1 text-sm text-ij-text-muted'>Pass annuel · 12 mois d’accès, paiement unique</p>
-            </>
-          )}
-          <ul className='mt-6 flex-1 space-y-2.5'>
-            <RowOk>Tout le contenu gratuit, et en plus :</RowOk>
-            <RowOk>9 enquêtes Premium pour t’entraîner : Bravo, avec les documents corrigés, et 8 scénarios guidés acte par acte (PV attendus, pièges, corrigé), plus l’examen blanc chronométré</RowOk>
-            <RowOk>Quiz illimité + stats de progression</RowOk>
-            <RowOk>Flashcards illimitées avec répétition espacée</RowOk>
-            <RowOk>Méthodologies détaillées des épreuves 1, 2 et 3</RowOk>
-            <RowOk>Exercices de méthodologie corrigés et suivi de progression</RowOk>
-            <RowOk>Modèles de PV alignés sur le programme officiel</RowOk>
-            <RowOk>Articulation : modèles corrigés Bravo et enquête incidente</RowOk>
-            <RowOk>Sujets d’entraînement PV et rapport avec correction</RowOk>
-            <RowOk>Rapport de synthèse type examen</RowOk>
-            <RowOk>Contenu aligné sur le programme officiel en vigueur</RowOk>
-          </ul>
-          {!purchaseVerdict.allowed ? (
-            <Link
-              href='/account'
-              className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-ij-accent/50 bg-ij-accent-soft py-3.5 text-sm font-bold text-ij-accent transition-colors hover:border-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
-            >
-              {purchaseVerdict.reason === 'pass_actif' && passActiveUntil
-                ? `Pass annuel actif jusqu’au ${formatFrDate(passActiveUntil)}`
-                : 'Abonnement mensuel déjà actif — voir mon compte'}
-            </Link>
-          ) : !checkoutOpen && isLoggedIn ? (
-            <>
-              <Link
-                href='/dashboard'
-                className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
-              >
-                Aller à mon espace
-                <ArrowRight className='h-4 w-4' aria-hidden />
-              </Link>
-              <p className='mt-3 text-center text-xs text-ij-text-muted'>
-                Le paiement en ligne n’est pas encore ouvert : aucun achat n’est possible pour le
-                moment. L’essai de 7 jours et l’accès gratuit restent disponibles sans carte.
-              </p>
-            </>
-          ) : (
-            <>
-              <button
-                type='button'
-                disabled={pending}
-                onClick={() => checkout(selectedOffer)}
-                className={cn(
-'mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 disabled:cursor-not-allowed disabled:opacity-60',
-                )}
-              >
-                {pending
-                  ? 'Redirection…'
-                  : !checkoutOpen
-                    ? billing === 'monthly'
-                      ? `Commencer l’essai gratuit — puis ${monthlyLabel}/mois`
-                      : `Commencer l’essai gratuit — puis le Pass à ${examLabel}`
-                    : isLoggedIn
-                      ? billing === 'monthly'
-                        ? `S’abonner — ${monthlyLabel}/mois`
-                        : `Prendre le Pass annuel — ${examLabel}`
-                      : billing === 'monthly'
-                        ? `Créer un compte et s’abonner — ${monthlyLabel}/mois`
-                        : `Créer un compte et prendre le Pass — ${examLabel}`}
-                {!pending ? <ArrowRight className='h-4 w-4' aria-hidden /> : null}
-              </button>
-              <p className='mt-3 text-center text-xs text-ij-text-muted'>
-                {!checkoutOpen
-                  ? 'Essai 7 jours sans carte · Le paiement en ligne ouvrira prochainement'
-                  : billing === 'monthly'
-                    ? 'Sans engagement · Résiliable à tout moment'
-                    : 'Paiement unique · Pass annuel, 12 mois d’accès'}
-              </p>
-            </>
-          )}
-        </section>
-        <section className='h-card flex flex-col p-6 md:p-8 lg:order-1'>
+      <div className='relative grid gap-8 lg:grid-cols-3 lg:items-start lg:gap-6'>
+        <section className='h-card flex flex-col p-6 md:p-8'>
           <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Gratuit</p>
           <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text'>0 €</p>
-          <p className='mt-1 text-sm text-ij-text-muted'>Pour commencer tes révisions</p>
+          <p className='mt-1 text-sm text-ij-text-muted'>Pour découvrir la méthode</p>
           <ul className='mt-6 flex-1 space-y-2.5'>
-            <RowOk>46 fiches fondamentaux en accès libre</RowOk>
-            <RowOk>168 infractions, mode Par cœur mot pour mot inclus</RowOk>
+            <RowOk>Méthode de base des 3 épreuves</RowOk>
+            <RowOk>168 fiches : essentiel et éléments</RowOk>
+            <RowOk>Diagnostic de départ</RowOk>
             <RowOk>Enquête Alpha en exemple gratuit</RowOk>
-            <RowOk>5 questions de quiz et 5 flashcards par jour</RowOk>
-            <RowOk>Parcours cadres d’enquête en 7 leçons (compte gratuit)</RowOk>
-            <RowOk>Articulation : exercice libre, corrigé Alpha inclus</RowOk>
-            <RowNo>Les 9 enquêtes d’entraînement Premium (Bravo corrigée et 8 scénarios guidés)</RowNo>
-            <RowNo>Les ateliers PV et rapport de synthèse, avec correction</RowNo>
-            <RowNo>Quiz et flashcards en illimité</RowNo>
-            <RowOk>Méthodologie en lecture libre : parcours, plans, découpages, grilles, diagnostic</RowOk>
-            <RowNo>Les méthodologies détaillées des épreuves 1, 2 et 3</RowNo>
-            <RowNo>Les exercices de méthodologie corrigés et le suivi de progression</RowNo>
-            <RowNo>Les modèles de PV et d’articulation Bravo / enquête incidente</RowNo>
+            <RowNo>Corrigés complets et copies annotées</RowNo>
+            <RowNo>Atelier avec correction</RowNo>
           </ul>
           <Link
             href='/inscription'
             className='mt-8 flex min-h-12 w-full items-center justify-center rounded-xl border border-ij-border bg-ij-surface py-3.5 text-sm font-semibold text-ij-text transition-colors hover:border-ij-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
-            Créer mon compte gratuit
+            Commencer gratuitement
           </Link>
         </section>
 
+        <section className='h-card flex flex-col p-6 md:p-8'>
+          <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Premium mensuel</p>
+          <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text md:text-4xl'>
+            {monthlyLabel}
+            <span className='text-lg font-medium text-ij-text-muted'> / mois</span>
+          </p>
+          <p className='mt-1 text-sm text-ij-text-muted'>Essai gratuit 7 jours, sans carte</p>
+          <ul className='mt-6 flex-1 space-y-2.5'>
+            <RowOk>Tout le contenu gratuit, et en plus :</RowOk>
+            <RowOk>Catalogue complet des cartouches</RowOk>
+            <RowOk>Examens blancs corrigés</RowOk>
+            <RowOk>Atelier PV et rapport avec correction</RowOk>
+            <RowOk>Modèle de copie complet</RowOk>
+            <RowOk>Quiz et flashcards en illimité</RowOk>
+          </ul>
+          {renderPaidCta('mensuel')}
+        </section>
+
+        <section className='relative flex flex-col rounded-2xl border-2 border-ij-accent bg-ij-surface p-6 shadow-ij-card md:p-8'>
+          <span className='mb-3 self-start rounded-full bg-ij-accent px-3 py-1 text-xs font-bold text-white'>
+            Couvre les deux sessions 2027
+          </span>
+          <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Pass annuel</p>
+          <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text md:text-4xl'>
+            {examLabel}
+            <span className='text-lg font-medium text-ij-text-muted'> / 12 mois</span>
+          </p>
+          <p className='mt-1 text-sm text-ij-text-muted'>Un seul paiement — soit 2,50 €/mois</p>
+          <ul className='mt-6 flex-1 space-y-2.5'>
+            <RowOk>Tout le Premium mensuel</RowOk>
+            <RowOk>Écrits de janvier ET de juin 2027 couverts</RowOk>
+            <RowOk>Pas de renouvellement surprise : un paiement unique</RowOk>
+            <RowOk>Satisfait ou remboursé 14 jours, dès l’ouverture des souscriptions</RowOk>
+          </ul>
+          {renderPaidCta('pass')}
+        </section>
       </div>
+
+      {!checkoutOpen ? (
+        <p className='mt-6 text-center text-sm text-ij-text-muted'>
+          Souscription en ligne bientôt ouverte — ces garanties s’appliqueront dès l’ouverture.
+        </p>
+      ) : null}
+
+      {correctionPreview ? <PremiumCorrectionPreview preview={correctionPreview} /> : null}
 
       <PricingFaq />
     </InteriorPageShell>

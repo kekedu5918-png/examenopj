@@ -75,7 +75,7 @@ export function getMotPourMot(item: Pick<PublicInfractionItem, 'motPourMot'>): M
   };
 }
 
-export function motPourMotCoverage(items: PublicInfractionItem[]): {
+export function motPourMotCoverage(items: Pick<PublicInfractionItem, 'motPourMot'>[]): {
   total: number;
   complete: number;
   partial: number;

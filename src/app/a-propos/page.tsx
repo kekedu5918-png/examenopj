@@ -6,6 +6,11 @@ import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
+
+// Contenu public identique pour tous les visiteurs (aucune lecture de
+// session ni de droit d'accès côté serveur sur cette page ; le chrome
+// personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
+export const revalidate = 3600;
 const title = "À propos d'ExamenOPJ";
 const description = `${APP_NAME} — conçu par un gardien de la paix qui a suivi la formation OPJ en présentiel et réussi l'examen en juin 2026.`;
 

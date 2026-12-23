@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { PublicInfractionItem } from '@/data/infractions-public';
+import type { PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { InfractionsMotPourMot } from './InfractionsMotPourMot';
@@ -16,16 +16,15 @@ vi.mock('@/features/infractions/actions/par-coeur-schedule-actions', () => ({
   recordParCoeurReviewAction: (...args: unknown[]) => recordMock(...args),
 }));
 
-function item(id: string, priorite: PublicInfractionItem['priorite']): PublicInfractionItem {
+function item(id: string, priorite: PublicInfractionSummaryItem['priorite']): PublicInfractionSummaryItem {
   return {
     id,
+    slug: `infraction-${id}`,
     family: 'biens',
     themeOrder: 2,
     groupTitle: 'Thème',
     infraction: `Infraction ${id}`,
     legal: 'Art. 311-1 CP',
-    materiel: '',
-    moral: '',
     priorite,
     recapParam: 'biens',
     motPourMot: {

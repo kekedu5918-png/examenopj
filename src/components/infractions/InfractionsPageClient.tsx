@@ -22,15 +22,13 @@ import {
 } from '@/data/infractions-family-filter';
 import {
   type InfractionFamilyId,
-  peinesSearchText,
   PRIORITE_ORDER,
-  type PublicInfractionItem,
+  type PublicInfractionSummaryItem,
   type RecapPriorite,
 } from '@/data/infractions-public';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
-import { buildInfractionSlugMap, resolveInfractionSlug } from '@/utils/infraction-slug';
 import {
   countByNature,
   countByPriorite,
@@ -50,7 +48,7 @@ export const INFRACTIONS_PAGE_SIZE = 30;
 type InfractionsPageClientProps = {
   initialQuery?: string;
   /** Catalogue enrichi (SSR) pour HTML initial indexable et éviter divergence client/serveur. */
-  catalog: PublicInfractionItem[];
+  catalog: PublicInfractionSummaryItem[];
 };
 
 export function InfractionsPageClient({ initialQuery = '', catalog }: InfractionsPageClientProps) {
@@ -71,7 +69,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     const v = searchParams.get('nature');
     return v === 'crime' || v === 'delit' || v === 'contravention' || v === 'a-verifier' ? v : 'all';
   });
-  const [selected, setSelected] = useState<PublicInfractionItem | null>(null);
+  const [selected, setSelected] = useState<PublicInfractionSummaryItem | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const panelTriggerRef = useRef<HTMLElement | null>(null);
   /** Filtres chances/nature repliés (mobile + desktop) : le contenu d'abord.
@@ -88,11 +86,15 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const maitrise = useInfractionMaitrise();
 
   const vue = useMemo(() => parseInfractionsVue(searchParams.get('vue')) ?? 'liste', [searchParams]);
-  // URL publique : slug lisible (?inf=meurtre) ; les anciens identifiants codés restent acceptés en lecture.
-  const slugMap = useMemo(() => buildInfractionSlugMap(catalog), [catalog]);
+  // URL publique : slug lisible (?inf=meurtre), précalculé côté serveur dans
+  // la carte résumée ; les anciens identifiants codés restent acceptés.
+  const slugMap = useMemo(() => new Map(catalog.map((i) => [i.id, i.slug])), [catalog]);
   const focusParam = searchParams.get('focus');
   const focusId = useMemo(
-    () => (focusParam ? (resolveInfractionSlug(catalog, focusParam)?.item.id ?? null) : null),
+    () =>
+      focusParam
+        ? (catalog.find((i) => i.slug === focusParam || i.id === focusParam)?.id ?? null)
+        : null,
     [catalog, focusParam],
   );
 
@@ -135,9 +137,9 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     if (typeof window === 'undefined' || catalog.length === 0) return;
     const infParam = new URLSearchParams(window.location.search).get('inf');
     if (infParam) {
-      const resolved = resolveInfractionSlug(catalog, infParam);
+      const resolved = catalog.find((i) => i.slug === infParam || i.id === infParam);
       if (resolved) {
-        setSelected(resolved.item);
+        setSelected(resolved);
         setPanelOpen(true);
       }
     }
@@ -162,10 +164,14 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       if (prioriteTier !== 'all' && (item.priorite ?? 'secours') !== prioriteTier) return false;
       if (natureFilter !== 'all' && getInfractionNature(item) !== natureFilter) return false;
       if (!q) return true;
-      const hay = `${stripForSearch(item.infraction)} ${stripForSearch(item.legal)} ${stripForSearch(item.groupTitle)} ${stripForSearch(item.materiel)} ${stripForSearch(item.moral)} ${stripForSearch(peinesSearchText(item.peines))}`;
+      // Recherche sur les champs de la carte résumée : nom, article,
+      // classification, segments « mot pour mot » affichés sur les cartes,
+      // repère examen et peine simple. Le texte de détail complet n'est
+      // pas embarqué dans cette page (il est sur la fiche).
+      const hay = `${stripForSearch(item.infraction)} ${stripForSearch(item.legal)} ${stripForSearch(item.groupTitle)} ${stripForSearch(item.motPourMot.materiel.join(' '))} ${stripForSearch(item.motPourMot.moral.join(' '))} ${stripForSearch(item.noteExamen ?? '')} ${stripForSearch(item.peineSimple ?? '')} ${stripForSearch(item.materielExtrait ?? '')} ${stripForSearch(item.moralExtrait ?? '')}`;
       return hay.includes(q);
     });
-    const byCatalogOrder = (a: PublicInfractionItem, b: PublicInfractionItem) =>
+    const byCatalogOrder = (a: PublicInfractionSummaryItem, b: PublicInfractionSummaryItem) =>
       (catalogIndex.get(a.id) ?? 0) - (catalogIndex.get(b.id) ?? 0);
     if (prioriteTier === 'all') {
       return list.sort(byCatalogOrder);
@@ -230,7 +236,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     router.replace(`${pathname}?${p.toString()}`, { scroll: false });
   };
 
-  const openItem = useCallback((item: PublicInfractionItem, trigger: HTMLButtonElement) => {
+  const openItem = useCallback((item: PublicInfractionSummaryItem, trigger: HTMLButtonElement) => {
     panelTriggerRef.current = trigger;
     setSelected(item);
     setPanelOpen(true);
@@ -532,11 +538,11 @@ function InfractionsListView({
   hasMaitrise,
   toggleMaitrise,
 }: {
-  filtered: PublicInfractionItem[];
+  filtered: PublicInfractionSummaryItem[];
   focusId: string | null;
   listRef: RefObject<HTMLDivElement>;
-  selected: PublicInfractionItem | null;
-  openItem: (item: PublicInfractionItem, trigger: HTMLButtonElement) => void;
+  selected: PublicInfractionSummaryItem | null;
+  openItem: (item: PublicInfractionSummaryItem, trigger: HTMLButtonElement) => void;
   slugMap: Map<string, string>;
   shouldReduceMotion: boolean;
   maitriseReady: boolean;
@@ -598,14 +604,14 @@ function InfractionsViewBody({
   toggleMaitrise,
 }: {
   vue: InfractionsViewMode;
-  filtered: PublicInfractionItem[];
-  catalog: PublicInfractionItem[];
+  filtered: PublicInfractionSummaryItem[];
+  catalog: PublicInfractionSummaryItem[];
   catalogIndex: Map<string, number>;
   focusId: string | null;
   listRef: RefObject<HTMLDivElement>;
   openInListe: (id: string) => void;
-  selected: PublicInfractionItem | null;
-  openItem: (item: PublicInfractionItem, trigger: HTMLButtonElement) => void;
+  selected: PublicInfractionSummaryItem | null;
+  openItem: (item: PublicInfractionSummaryItem, trigger: HTMLButtonElement) => void;
   slugMap: Map<string, string>;
   shouldReduceMotion: boolean;
   maitriseReady: boolean;

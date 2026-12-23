@@ -19,7 +19,7 @@ import {
 } from '@/components/infractions/par-coeur-queue';
 import { SessionReturnPanel } from '@/components/session/SessionReturnPanel';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
-import type { PublicInfractionItem } from '@/data/infractions-public';
+import type { PublicInfractionSummaryItem } from '@/data/infractions-public';
 import {
   recordParCoeurReviewAction,
   syncParCoeurScheduleAction,
@@ -32,8 +32,8 @@ import { shortLegalRef } from '@/utils/infractions-table';
 import { getMotPourMot, motPourMotCoverage } from '@/utils/mot-pour-mot';
 
 type Props = {
-  rows: PublicInfractionItem[];
-  coverageRows: PublicInfractionItem[];
+  rows: PublicInfractionSummaryItem[];
+  coverageRows: PublicInfractionSummaryItem[];
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
   toggleMaitrise: (id: string) => void;
@@ -43,14 +43,14 @@ type SyncMode = 'pending' | 'visitor' | 'account' | 'unavailable';
 
 const PACK = 10;
 
-function familyLabel(item: PublicInfractionItem): string {
+function familyLabel(item: PublicInfractionSummaryItem): string {
   const family = item.family;
   return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === family)?.label ?? 'Thème du programme';
 }
 
 type FlatSegment = { section: 'Élément matériel' | 'Élément moral'; text: string };
 
-function flatSegments(item: PublicInfractionItem): FlatSegment[] {
+function flatSegments(item: PublicInfractionSummaryItem): FlatSegment[] {
   const m = getMotPourMot(item);
   return [
     ...m.materiel.map((text) => ({ section: 'Élément matériel' as const, text })),
@@ -219,7 +219,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
     const byId = new Map(rows.map((r) => [r.id, r]));
     const ordered = orderedIds
       .map((id) => byId.get(id))
-      .filter((r): r is PublicInfractionItem => Boolean(r));
+      .filter((r): r is PublicInfractionSummaryItem => Boolean(r));
     // Fiches apparues entre deux calculs (filtre) : à la fin, jamais perdues.
     const seen = new Set(ordered.map((r) => r.id));
     return [...ordered, ...rows.filter((r) => !seen.has(r.id))];
@@ -237,7 +237,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
   const freshCount = rows.filter((r) => !schedule[r.id]).length;
 
   const grade = useCallback(
-    (item: PublicInfractionItem, value: ParCoeurGrade) => {
+    (item: PublicInfractionSummaryItem, value: ParCoeurGrade) => {
       const total = flatSegments(item).length;
       const revealed = revealedCounts.get(item.id) ?? 0;
       if (!canGradeParCoeur({ totalSegments: total, revealedSegments: revealed, autoTest })) return;

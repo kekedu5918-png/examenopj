@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { OralEntrainementClient } from '@/components/methodo/OralEntrainementClient';
 import { OralRecorder } from '@/components/methodo/OralRecorder';
+import { COPIE_MODELE_E1, ETIQUETTE_COPIE_MODELE_E1 } from '@/data/methodo/copie-modele-e1';
 import { COPIE_COMPLETE_E2, COPIES_CALIBRATION_E1, COPIES_CALIBRATION_E2, ETIQUETTE_COPIES, SUJET_CALIBRATION_E1, SUJET_CALIBRATION_E2 } from '@/data/methodo/copies-calibration';
 import { TOUS_MICRO } from '@/data/methodo/exercices-micro';
 import { EXERCICES_PARTIELS } from '@/data/methodo/exercices-partiels';
@@ -232,6 +233,74 @@ export function CopiesCalibrationSection({ fullAccess = false }: { fullAccess?: 
           </VerrouPremium>
         </div>
       )}
+    </section>
+  );
+}
+
+export function CopieModeleE1Section({ fullAccess = false }: { fullAccess?: boolean }) {
+  const apercu = COPIE_MODELE_E1.sections.filter((s) => s.apercuGratuit);
+  const suite = COPIE_MODELE_E1.sections.filter((s) => !s.apercuGratuit);
+  const renderSection = (s: (typeof COPIE_MODELE_E1.sections)[number]) => (
+    <div key={s.id} className='mt-5'>
+      <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>{s.titre}</h4>
+      {s.paragraphes.map((p, i) => (
+        <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
+      ))}
+      <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
+        <strong className='text-[#1b4d3e]'>Annotation — {s.bareme} :</strong> {s.annotation}
+      </p>
+    </div>
+  );
+  return (
+    <section aria-label='Modèle de copie épreuve 1 complet' className='mb-12'>
+      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Modèle de copie épreuve 1 complet, annoté sur le barème</h2>
+      <p className='mt-1 text-sm italic text-[#5f5f64]'>{ETIQUETTE_COPIE_MODELE_E1}</p>
+      <p className='mt-2 text-sm text-[#5f5f64]'>
+        Une copie entière, du premier mot à la conclusion : ouverture imposée, démonstration infraction par infraction
+        (matériel → moral → légal, phrase PRQC), conclusion par personne puis concours. L’ouverture et la première
+        démonstration se lisent gratuitement ; la suite est en Premium.
+      </p>
+      <div className='mt-4 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+        <h3 className={`${SERIF} text-xl font-bold text-[#111113]`}>{COPIE_MODELE_E1.sujetTitre}</h3>
+        {COPIE_MODELE_E1.sujet.map((p, i) => (
+          <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
+        ))}
+        <h3 className={`${SERIF} mt-6 text-xl font-bold text-[#111113]`}>La copie</h3>
+        <p className='mt-2 text-sm font-semibold leading-relaxed text-[#111113]'>{COPIE_MODELE_E1.ouverture}</p>
+        <ul className='mt-1.5 space-y-1'>
+          {COPIE_MODELE_E1.introductionListe.map((l) => (
+            <li key={l} className='text-sm leading-relaxed text-[#111113]'>{l}</li>
+          ))}
+        </ul>
+        <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
+          <strong className='text-[#1b4d3e]'>Annotation — Introduction (1 pt) et présentation (2 pts) :</strong> la phrase
+          d’ouverture est reproduite exactement, la liste est numérotée et contextualisée, et chaque développement
+          reprend cet ordre — c’est ce qui rend la copie lisible et notée comme « terminée ».
+        </p>
+        {apercu.map(renderSection)}
+        {fullAccess ? (
+          <>
+            {suite.map(renderSection)}
+            <h4 className={`${SERIF} mt-6 text-lg font-bold text-[#111113]`}>La copie relue sur le barème de formation (15 / 1 / 2 / 2)</h4>
+            <ul className='mt-2 space-y-1.5'>
+              {COPIE_MODELE_E1.notation.map((n) => (
+                <li key={n.critere} className='text-sm text-[#111113]'>
+                  <strong>{n.points} pts — {n.critere}.</strong>{' '}
+                  <span className='text-[#5f5f64]'>{n.attendu}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div className='mt-5'>
+            <VerrouPremium>
+              La suite de la copie — abus de confiance, rôle de Yassine (faux, complicité, recel), tentative
+              d’escroquerie, conclusion par personne et concours d’infractions, avec les annotations sur le barème —
+              est incluse dans le Premium. L’ouverture et la première démonstration restent en lecture libre.
+            </VerrouPremium>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

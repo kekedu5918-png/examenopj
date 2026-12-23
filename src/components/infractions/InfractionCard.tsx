@@ -6,7 +6,7 @@ import { ArrowUpRight, Check, Gavel, TriangleAlert } from 'lucide-react';
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { PriorityBadge } from '@/components/infractions/InfractionsTable';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
-import type { PublicInfractionItem } from '@/data/infractions-public';
+import type { PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 import { derivePeineFromLegal, PEINE_NON_RENSEIGNEE_LABEL,peineTierTextClass } from '@/utils/infraction-display-derive';
 import { plainInfractionName } from '@/utils/infraction-slug';
@@ -18,7 +18,7 @@ function essentiel(segments: string[], fallback: string, max: number): string {
 }
 
 type Props = {
-  item: PublicInfractionItem;
+  item: PublicInfractionSummaryItem;
   /** Lien réel vers la fiche complète indexable (/infractions/[slug]). */
   ficheHref: string;
   expanded: boolean;
@@ -26,7 +26,7 @@ type Props = {
   reducedMotion: boolean;
   mastered: boolean;
   maitriseReady: boolean;
-  onOpen: (item: PublicInfractionItem, trigger: HTMLButtonElement) => void;
+  onOpen: (item: PublicInfractionSummaryItem, trigger: HTMLButtonElement) => void;
   onToggleMaitrise: (id: string) => void;
 };
 
@@ -98,7 +98,7 @@ export function InfractionCard({
               )}
             >
               <Gavel className='h-3 w-3' aria-hidden />
-              {item.peines?.peineSimple ?? peine.label}
+              {item.peineSimple ?? peine.label}
             </span>
           ) : null}
         </p>
@@ -106,13 +106,13 @@ export function InfractionCard({
           <div>
             <dt className='inline font-bold text-[#1b4d3e]'>Matériel · </dt>
             <dd className='inline text-[#111113]'>
-              {essentiel(item.motPourMot.materiel, item.materiel, 3)}
+              {essentiel(item.motPourMot.materiel, item.materielExtrait ?? '', 3)}
             </dd>
           </div>
           <div>
             <dt className='inline font-bold text-[#1b4d3e]'>Moral · </dt>
             <dd className='inline text-[#111113]'>
-              {essentiel(item.motPourMot.moral, item.moral, 2)}
+              {essentiel(item.motPourMot.moral, item.moralExtrait ?? '', 2)}
             </dd>
           </div>
         </dl>

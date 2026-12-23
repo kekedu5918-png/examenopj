@@ -15,6 +15,7 @@ import {
   fetchEntrainementQuota,
   startQuizSession,
 } from '@/features/entrainement/client';
+import type { QuizExemple } from '@/features/entrainement/exemple';
 import type {
   EntrainementQuotaSnapshot,
   QuizDomaine,
@@ -65,9 +66,11 @@ type LaunchConfig = {
 type QuizPageClientProps = {
   /** Défini par la page serveur (Premium, essai 7 j, ou freemium). */
   initialAccess?: ContentAccessSnapshot;
+  /** Première question de la banque, en exemple lecture seule (SSR). */
+  exempleQuestion?: QuizExemple | null;
 };
 
-export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
+export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClientProps) {
   const searchParams = useSearchParams();
   const { toast } = useToast();
 
@@ -505,6 +508,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
         answerMode={answerMode}
         setAnswerMode={setAnswerMode}
         poolPreviewLength={poolPreviewLength}
+        exemple={exempleQuestion ?? null}
         poolLoading={!quotaSnapshot}
         launching={launching || !quotaSnapshot}
         launchError={launchError}

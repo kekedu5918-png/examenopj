@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
-import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
+import { buildInfractionSlugMap } from '@/utils/infraction-slug';
+import {
+  toPublicInfractionsCatalog,
+  toPublicInfractionSummaryCatalog,
+} from '@/utils/public-infractions-catalog';
 
 /**
  * Verrouillage payload public : la forme sérialisée envoyée au navigateur
@@ -23,5 +27,57 @@ describe('payload public infractions', () => {
       expect(item.recapParam).not.toMatch(/^f\d{2}/i);
       expect(item.peines && 'source' in item.peines).toBeFalsy();
     }
+  });
+});
+
+/**
+ * Carte résumée de la page liste `/infractions` (axe perf) : seuls les
+ * champs utilisés par la liste, la recherche, les filtres et les cartes.
+ * Le détail complet reste sur `/infractions/[slug]`.
+ */
+describe('catalogue résumé infractions (page liste)', () => {
+  const raw = getInfractionsCatalog();
+  const enriched = enrichInfractionCatalog(raw);
+  const full = toPublicInfractionsCatalog(enriched, raw);
+  const summary = toPublicInfractionSummaryCatalog(enriched, raw);
+
+  it('couvre les 168 fiches, avec les mêmes slugs publics que la fiche', () => {
+    expect(summary).toHaveLength(168);
+    const slugMap = buildInfractionSlugMap(full);
+    for (const item of summary) {
+      expect(item.slug).toBe(slugMap.get(item.id));
+      expect(item.slug).not.toMatch(/^[a-z]\d{2}/);
+    }
+  });
+
+  it('ne contient aucun texte de détail (ni prose complète, ni aggravantes)', () => {
+    const serialized = JSON.stringify(summary);
+    // Clés de détail absentes (le mot peut exister dans un libellé candidat).
+    expect(serialized).not.toMatch(/"(aggravantes|elementsValides|flashcardsCat)":/);
+    for (const item of summary) {
+      expect(item).not.toHaveProperty('materiel');
+      expect(item).not.toHaveProperty('moral');
+      expect(item).not.toHaveProperty('peines');
+      expect(item).not.toHaveProperty('tentative');
+      expect(item).not.toHaveProperty('complicite');
+    }
+  });
+
+  it('conserve les champs affichés : segments mot pour mot, peine simple, repère', () => {
+    for (const [i, item] of summary.entries()) {
+      expect(item.motPourMot).toEqual(full[i]!.motPourMot);
+      expect(item.peineSimple).toBe(full[i]!.peines?.peineSimple);
+      expect(item.noteExamen).toBe(full[i]!.noteExamen);
+      expect(item.infraction).toBe(full[i]!.infraction);
+      expect(item.legal).toBe(full[i]!.legal);
+      // Repli d'affichage présent seulement quand les segments manquent.
+      if (item.motPourMot.materiel.length > 0) expect(item.materielExtrait).toBeUndefined();
+      if (item.motPourMot.moral.length > 0) expect(item.moralExtrait).toBeUndefined();
+    }
+  });
+
+  it('pèse moins de la moitié du catalogue complet sérialisé', () => {
+    const ratio = JSON.stringify(summary).length / JSON.stringify(full).length;
+    expect(ratio).toBeLessThan(0.5);
   });
 });

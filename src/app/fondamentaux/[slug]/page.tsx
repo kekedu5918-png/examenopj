@@ -20,6 +20,11 @@ import { loadCourseFicheV3 } from '@/lib/fondamentaux/load-course-fiche-v3';
 import { fitSeoDescription } from '@/utils/seo-description';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
+
+// Contenu public identique pour tous les visiteurs (aucune lecture de
+// session ni de droit d'accès côté serveur sur cette page ; le chrome
+// personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
+export const revalidate = 3600;
 export async function generateStaticParams() {
   const basenames = await listMarkdownBasenames('cours');
   return basenames.map((b) => ({ slug: slugFromBasename(b) }));

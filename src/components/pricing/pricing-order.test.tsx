@@ -36,10 +36,17 @@ vi.mock('next/link', () => ({
 describe('tarifs — défaut mensuel, étiquette unique, confiance d’abord, CTA honnête', () => {
   afterEach(() => cleanup());
 
-  it('défaut mensuel présélectionné, Pass seulement via le segmenté', () => {
-    render(<PricingThreeColumnPage isLoggedIn={false} createCheckoutAction={vi.fn()} />);
-    expect(screen.getByRole('button', { name: /Mensuel/ })).toHaveProperty('ariaPressed', 'true');
-    expect(screen.getByRole('button', { name: /Pass annuel/ })).toHaveProperty('ariaPressed', 'false');
+  it('trois cartes affichées d’emblée : Gratuit, Premium mensuel et Pass annuel (plus de segmenté)', () => {
+    const { container } = render(
+      <PricingThreeColumnPage isLoggedIn={false} createCheckoutAction={vi.fn()} />,
+    );
+    const texte = container.textContent ?? '';
+    // Axe 4 (2026-12-23) : le Pass n'est plus caché derrière un segmenté,
+    // les trois offres sont visibles en même temps, comme la prévisualisation validée.
+    expect(screen.queryByRole('button', { name: /Mensuel ·/ })).toBeNull();
+    expect(texte).toContain('Premium mensuel');
+    expect(texte).toContain('Pass annuel');
+    expect(texte).toContain('Gratuit');
   });
 
   it('une seule étiquette Premium, prix 4,99 / Pass 30 présents', () => {

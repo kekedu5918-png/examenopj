@@ -212,6 +212,23 @@ export const DECOUPAGE_ORAL_PREP: readonly SegmentTemps[] = [
   },
 ] as const;
 
+/** Les 5 blocs de l’exposé oral, toujours dans le même ordre (méthode de base, gratuit). */
+export const ORAL_BLOCS_EXPOSE: readonly { titre: string; detail: string }[] = [
+  { titre: 'Chapeau', detail: 'Qui je suis, mon service, l’affaire — environ 20 secondes.' },
+  { titre: 'Faits chronologiques', detail: 'Les faits, dans l’ordre, heures à l’appui, sans digression.' },
+  { titre: 'Qualifications avec articles', detail: 'Chaque qualification nommée et sourcée par son article.' },
+  { titre: 'Actes accomplis et état de l’enquête', detail: 'Ce qui est fait, ce qui est en cours, ce qui reste à faire.' },
+  { titre: 'Demandes et suites proposées', detail: 'Demandes précises (prolongation, présentation, actes à accomplir) : tu proposes, le magistrat décide.' },
+] as const;
+
+/** Conduite pendant les questions du jury / du magistrat (méthode de base, gratuit). */
+export const ORAL_CONDUITE_QUESTIONS: readonly string[] = [
+  'Répondre court : une question, une réponse, puis s’arrêter.',
+  'Justifier par le texte : citer l’article qui fonde la réponse.',
+  'Savoir dire « je vérifie dans le code » plutôt que bluffer sur un point incertain.',
+  'Reconnaître un point faible plutôt que l’inventer : ce qui n’est pas dans le dossier se dit comme tel.',
+] as const;
+
 export type FamilleErreur = {
   id: string;
   titre: string;

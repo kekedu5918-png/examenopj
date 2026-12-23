@@ -13,6 +13,14 @@ describe('sitemap', () => {
     expect(urls).not.toContain('/entrainement/examen-blanc');
   });
 
+  it('inclut les pages légales, dont la politique de confidentialité', async () => {
+    const entries = await sitemap();
+    const urls = entries.map((e) => new URL(e.url).pathname);
+    expect(urls).toContain('/mentions-legales');
+    expect(urls).toContain('/cgv');
+    expect(urls).toContain('/politique-de-confidentialite');
+  });
+
   it('lastModified réel : jamais la date du jour, fiches datées par leur frontmatter', async () => {
     const entries = await sitemap();
     const today = new Date().toISOString().slice(0, 10);

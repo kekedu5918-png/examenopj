@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
 
   /** `/premium` est volontairement omis (redirection 301 vers `/pricing`). */
-  const mainPages = ['', '/pricing', '/a-propos', '/contact', '/cgv', '/mentions-legales'];
+  const mainPages = ['', '/pricing', '/a-propos', '/contact', '/cgv', '/mentions-legales', '/politique-de-confidentialite'];
 
   const pillarPages = [
     '/fondamentaux',

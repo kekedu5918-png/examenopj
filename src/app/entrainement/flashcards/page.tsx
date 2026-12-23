@@ -6,6 +6,7 @@ import { FlashcardsPageClient } from '@/components/flashcards/FlashcardsPageClie
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { getContentAccess } from '@/features/access/get-content-access';
+import { getFlashcardExemple } from '@/features/entrainement/exemple';
 import { AnalyticsEvents } from '@/lib/analytics/events';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 
 export default async function EntrainementFlashcardsPage() {
   const access = await getContentAccess();
+  const exemple = getFlashcardExemple();
 
   return (
     <Suspense
@@ -33,7 +35,7 @@ export default async function EntrainementFlashcardsPage() {
       }
     >
       <TrackOnMount event={AnalyticsEvents.flashcardSessionStart} />
-      <FlashcardsPageClient initialAccess={access} />
+      <FlashcardsPageClient initialAccess={access} exempleCarte={exemple} />
     </Suspense>
   );
 }

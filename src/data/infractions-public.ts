@@ -71,6 +71,49 @@ export type PublicInfractionItem = {
   motPourMot: { materiel: string[]; moral: string[] };
 };
 
+/**
+ * Carte résumée d'une infraction : la seule forme envoyée à la page liste
+ * `/infractions` (axe perf). Ne contient que ce que la liste, la recherche,
+ * les filtres et les cartes affichent réellement :
+ * - identité et classement (slug public, nom, article, famille, thème,
+ *   priorité examen) pour l'affichage, les filtres et les tris ;
+ * - les segments « mot pour mot » (affichés sur les cartes et dans le mode
+ *   Par cœur) et la peine simple (badge des cartes et du tableau) ;
+ * - le repère examen (piège affiché sur les cartes).
+ * Le détail complet (éléments matériel/moral en prose, peines et
+ * circonstances aggravantes, tentative/complicité) reste sur la fiche
+ * `/infractions/[slug]`, qui sert la forme complète `PublicInfractionItem`.
+ * La recherche de la liste porte sur les champs ci-dessous (nom, article,
+ * classification, segments par cœur, repère, peine simple), calculée côté
+ * client à partir de cette carte — aucun texte de détail n'est embarqué.
+ */
+export type PublicInfractionSummaryItem = {
+  id: string;
+  /** Slug public lisible de la fiche, calculé côté serveur. */
+  slug: string;
+  family: InfractionFamilyId;
+  themeOrder: number;
+  partLabel?: string;
+  groupTitle: string;
+  infraction: string;
+  legal: string;
+  priorite?: RecapPriorite;
+  alsoFamilies?: InfractionFamilyId[];
+  noteExamen?: string;
+  /** Peine simple seule (badge carte/tableau) ; `null` si non renseignée. */
+  peineSimple?: string | null;
+  /** Paramètre public lisible du tableau récapitulatif. */
+  recapParam: string;
+  motPourMot: { materiel: string[]; moral: string[] };
+  /**
+   * Extrait tronqué de l'élément matériel, présent uniquement quand aucun
+   * segment mot pour mot n'existe (repli d'affichage des cartes).
+   */
+  materielExtrait?: string;
+  /** Même repli pour l'élément moral. */
+  moralExtrait?: string;
+};
+
 /** Texte cherchable des peines publiques (recherche sans accents). */
 export function peinesSearchText(p: PublicInfractionPeines | undefined): string {
   if (!p) return '';

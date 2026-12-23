@@ -58,6 +58,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/a-propos', label: 'À propos' },
       { href: '/contact', label: 'Contact' },
       { href: '/mentions-legales', label: 'Mentions légales' },
+      { href: '/politique-de-confidentialite', label: 'Confidentialité' },
       { href: '/cgv', label: 'CGV' },
     ],
   },

@@ -24,6 +24,10 @@ import { EXAM_SHORT_LABEL, type ExamNumber } from '@/data/exam-competency-map';
 import { cn } from '@/utils/cn';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
+// Contenu public identique pour tous les visiteurs (aucune lecture de
+// session ni de droit d'accès côté serveur sur cette page ; le chrome
+// personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
+export const revalidate = 3600;
 type CardExamFocus = ExamNumber | 'transversal';
 
 const entTitle = 'Entraînement — Examen OPJ';

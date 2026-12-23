@@ -1,4 +1,8 @@
-import type { InfractionFamilyId, PublicInfractionItem } from '@/data/infractions-public';
+import type {
+  InfractionFamilyId,
+  PublicInfractionItem,
+  PublicInfractionSummaryItem,
+} from '@/data/infractions-public';
 import {
   type InfractionCatalogItem,
   infractionToRecapFilter,
@@ -72,6 +76,55 @@ export function toPublicInfractionsCatalog(
 ): PublicInfractionItem[] {
   const rawById = new Map((rawItems ?? []).map((i) => [i.id, i]));
   return items.map((item) => toPublicInfractionItem(item, rawById.get(item.id)));
+}
+
+import { buildInfractionSlugMap } from '@/utils/infraction-slug';
+
+/** Extrait d'affichage des cartes quand aucun segment mot pour mot n'existe :
+ * texte plein (markdown retiré), tronqué comme le repli historique des cartes. */
+function extraitCarte(text: string): string {
+  const plain = text.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  return plain.length > 160 ? `${plain.slice(0, 157)}…` : plain;
+}
+
+/**
+ * Carte résumée pour la page liste `/infractions` : dérivée de la forme
+ * publique complète (mêmes valeurs pour les champs conservés), sans les
+ * textes de détail — ils vivent sur `/infractions/[slug]`.
+ */
+export function toPublicInfractionSummary(
+  full: PublicInfractionItem,
+  slug: string,
+): PublicInfractionSummaryItem {
+  return {
+    id: full.id,
+    slug,
+    family: full.family,
+    themeOrder: full.themeOrder,
+    partLabel: full.partLabel,
+    groupTitle: full.groupTitle,
+    infraction: full.infraction,
+    legal: full.legal,
+    priorite: full.priorite,
+    alsoFamilies: full.alsoFamilies,
+    noteExamen: full.noteExamen,
+    peineSimple: full.peines ? full.peines.peineSimple : undefined,
+    recapParam: full.recapParam,
+    motPourMot: full.motPourMot,
+    ...(full.motPourMot.materiel.length === 0
+      ? { materielExtrait: extraitCarte(full.materiel) }
+      : {}),
+    ...(full.motPourMot.moral.length === 0 ? { moralExtrait: extraitCarte(full.moral) } : {}),
+  };
+}
+
+export function toPublicInfractionSummaryCatalog(
+  items: InfractionCatalogItem[],
+  rawItems?: InfractionCatalogItem[],
+): PublicInfractionSummaryItem[] {
+  const full = toPublicInfractionsCatalog(items, rawItems);
+  const slugMap = buildInfractionSlugMap(full);
+  return full.map((item) => toPublicInfractionSummary(item, slugMap.get(item.id) ?? item.id));
 }
 
 import { themeShortLabel } from '@/data/fascicules-list';

@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 
 import { AnalyticsProviders } from '@/components/analytics/AnalyticsProviders';
@@ -117,7 +117,16 @@ export default async function RootLayout({ children }: PropsWithChildren) {
               Aller au contenu principal
             </a>
             <div className='flex min-h-screen flex-col'>
-              <Header />
+              {/* Chrome personnalisé (session, Premium, série, XP) isolé
+                  derrière Suspense : il est rendu par requête et diffusé en
+                  flux, sans forcer le rendu dynamique — ni la mise en cache
+                  interdite — des pages publiques dont le contenu est
+                  identique pour tous les visiteurs. Le chrome est en
+                  position fixe : aucun décalage de mise en page pendant
+                  le chargement. */}
+              <Suspense fallback={null}>
+                <Header />
+              </Suspense>
               <PageTransition>{children}</PageTransition>
               <FloatingQuickFlashcards />
               <Footer />

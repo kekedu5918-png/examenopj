@@ -9,6 +9,11 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
+
+// Contenu public identique pour tous les visiteurs (aucune lecture de
+// session ni de droit d'accès côté serveur sur cette page ; le chrome
+// personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
+export const revalidate = 3600;
 const epTitle = 'Les 3 épreuves — Vue d’ensemble | Examen OPJ';
 const epDescription =
   'Les trois épreuves de l’examen OPJ, une par une : durées, ce qui est noté, ce qui fait perdre des points. Qualification, procédure rédigée, oral.';

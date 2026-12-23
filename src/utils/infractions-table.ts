@@ -69,9 +69,14 @@ function compareText(a: string, b: string): number {
   return stripMdBold(a).localeCompare(stripMdBold(b), 'fr', { numeric: true, sensitivity: 'base' });
 }
 
+export type InfractionSortableItem = Pick<
+  PublicInfractionItem,
+  'id' | 'legal' | 'infraction' | 'groupTitle' | 'themeOrder' | 'priorite'
+>;
+
 export function compareInfractions(
-  a: PublicInfractionItem,
-  b: PublicInfractionItem,
+  a: InfractionSortableItem,
+  b: InfractionSortableItem,
   sortKey: InfractionSortKey,
   direction: SortDirection = 'asc',
 ): number {
@@ -102,15 +107,15 @@ export function compareInfractions(
   return cmp * dir;
 }
 
-export function sortInfractions(
-  items: PublicInfractionItem[],
+export function sortInfractions<T extends InfractionSortableItem>(
+  items: T[],
   sortKey: InfractionSortKey,
   direction: SortDirection = 'asc',
-): PublicInfractionItem[] {
+): T[] {
   return [...items].sort((a, b) => compareInfractions(a, b, sortKey, direction));
 }
 
-export function countByPriorite(items: PublicInfractionItem[]): Record<RecapPriorite, number> {
+export function countByPriorite(items: Pick<PublicInfractionItem, 'priorite'>[]): Record<RecapPriorite, number> {
   return items.reduce<Record<RecapPriorite, number>>(
     (acc, item) => {
       acc[getPriorite(item)] += 1;
@@ -120,7 +125,7 @@ export function countByPriorite(items: PublicInfractionItem[]): Record<RecapPrio
   );
 }
 
-export function countByNature(items: PublicInfractionItem[]): Record<InfractionNature, number> {
+export function countByNature(items: Array<Pick<PublicInfractionItem, 'legal'> & Partial<Pick<PublicInfractionItem, 'id'>>>): Record<InfractionNature, number> {
   return items.reduce<Record<InfractionNature, number>>(
     (acc, item) => {
       acc[getInfractionNature(item)] += 1;

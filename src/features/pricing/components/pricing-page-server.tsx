@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 
 import { PricingCheckoutCancelledAnalytics } from '@/components/analytics/CheckoutReturnAnalytics';
 import { TrackOnMount } from '@/components/analytics/TrackOnMount';
+import { getCopieAnnotee } from '@/components/epreuves/copies-annotees-data';
+import type { CorrectionPreviewData } from '@/components/pricing/PremiumCorrectionPreview';
 import { PricingThreeColumnPage } from '@/components/pricing/PricingThreeColumnPage';
 import { getPremiumPass } from '@/features/account/controllers/get-premium-pass';
 import { getSession } from '@/features/account/controllers/get-session';
@@ -40,6 +42,17 @@ export async function PricingPageServer({ searchParams = {} }: { searchParams?: 
     redirect(signupPathForOffer(offer));
   }
 
+  // Extrait gratuit de la vraie copie annotée épreuve 1 : deux extraits
+  // lisibles avec annotations, le troisième sert de suite masquée.
+  const copieE1 = getCopieAnnotee('epreuve-1');
+  const correctionPreview: CorrectionPreviewData = {
+    titre: copieE1.titre,
+    contexte: copieE1.contexte,
+    noteIndicative: copieE1.noteIndicative,
+    extraitsVisibles: copieE1.extraits.slice(0, 2),
+    suiteMasquee: copieE1.extraits[2]?.texte ?? '',
+  };
+
   const [pass, subscription] = session
     ? await Promise.all([
         getPremiumPass().catch(() => null),
@@ -60,6 +73,7 @@ export async function PricingPageServer({ searchParams = {} }: { searchParams?: 
         passActiveUntil={pass?.access_until ?? null}
         subscriptionActive={!!subscription}
         checkoutOpen={evaluateCheckoutGuard().allowed}
+        correctionPreview={correctionPreview}
         checkoutCancelled={searchParams.checkout === 'cancelled'}
         createCheckoutAction={createCheckoutAction}
       />

@@ -7,6 +7,11 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { PARCOURS_ETAPES } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
+
+// Contenu public identique pour tous les visiteurs (aucune lecture de
+// session ni de droit d'accès côté serveur sur cette page ; le chrome
+// personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
+export const revalidate = 3600;
 const title = 'Méthodologie OPJ — la méthode enseignée en formation, pas à pas | Examen OPJ';
 const description =
   'La méthode enseignée en formation, expliquée pas à pas : parcours en 5 étapes, découpages des 3 h et des 4 h, erreurs qui coûtent des points, grilles /20, diagnostic d’entrée.';

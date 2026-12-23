@@ -4,22 +4,21 @@ import { useRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { InfractionFamily } from '@/data/infractions-family-filter';
-import type { PublicInfractionItem } from '@/data/infractions-public';
+import type { PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
 import { InfractionCard } from './InfractionCard';
 import { InfractionDetailSheet } from './InfractionDetailSheet';
 import { InfractionsFamilyHub } from './InfractionsFamilyHub';
 
-const item: PublicInfractionItem = {
+const item: PublicInfractionSummaryItem = {
   id: 'test-vol',
+  slug: 'vol',
   family: 'biens',
   themeOrder: 2,
   groupTitle: 'Atteintes aux biens',
   infraction: 'Le vol',
   legal: 'Art. 311-1 CP',
-  materiel: '**LA SOUSTRACTION** / **LA CHOSE** / **D’AUTRUI**',
-  moral: '**CONSCIENCE DE SOUSTRAIRE** la chose d’autrui',
   priorite: 'core',
   noteExamen: 'Piège : la soustraction suppose un déplacement, pas un simple usage.',
   recapParam: 'biens',
@@ -27,13 +26,7 @@ const item: PublicInfractionItem = {
     materiel: ['LA SOUSTRACTION', 'LA CHOSE', 'D’AUTRUI'],
     moral: ['CONSCIENCE DE SOUSTRAIRE'],
   },
-  peines: {
-    peineSimple: '3 ans / 45 000 €',
-    aggravantes: [],
-    tentative: true,
-    complicite: null,
-    immunite: null,
-  },
+  peineSimple: '3 ans / 45 000 €',
 };
 
 afterEach(() => cleanup());

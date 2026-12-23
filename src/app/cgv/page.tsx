@@ -97,14 +97,35 @@ export default function CgvPage() {
 
         <LegalSection title='6. Rétractation et remboursement'>
           <p>
-            <strong>Garantie satisfait ou remboursé :</strong> pendant <strong>14 jours après l&apos;achat</strong>,
-            l&apos;utilisateur peut demander le remboursement intégral de son abonnement mensuel ou de son Pass annuel,
-            sans justification, par simple e-mail via la page{' '}
+            Deux mécanismes distincts, qui s&apos;appliqueront dès l&apos;ouverture des souscriptions, permettent
+            d&apos;obtenir un remboursement pendant les 14 premiers jours : la garantie commerciale de
+            l&apos;Éditeur (a) et le droit de rétractation légal (b).
+          </p>
+          <p>
+            <strong>(a) Garantie commerciale « satisfait ou remboursé » :</strong> pendant{' '}
+            <strong>14 jours après l&apos;achat</strong>, l&apos;utilisateur peut demander le remboursement intégral
+            de son abonnement mensuel ou de son Pass annuel, sans justification, par simple e-mail via la page{' '}
             <Link href='/contact' className='text-ij-accent underline-offset-2 hover:underline'>
               Contact
             </Link>{' '}
-            en indiquant l&apos;adresse e-mail du compte et la date d&apos;achat. Cette garantie couvre le droit de
-            rétractation légal de 14 jours applicable aux contrats conclus à distance.
+            en indiquant l&apos;adresse e-mail du compte et la date d&apos;achat. Cette garantie est un engagement
+            volontaire de l&apos;Éditeur ; elle s&apos;applique indépendamment du droit de rétractation ci-dessous,
+            y compris si celui-ci a été perdu dans les conditions du (b).
+          </p>
+          <p>
+            <strong>(b) Droit de rétractation légal :</strong> conformément aux articles L. 221-18 et suivants du
+            Code de la consommation, le consommateur dispose d&apos;un délai de 14 jours à compter de la conclusion
+            du contrat pour exercer son droit de rétractation, sans avoir à motiver sa décision. Il peut l&apos;exercer
+            via la page Contact ou au moyen du formulaire type reproduit en annexe des présentes conditions.
+          </p>
+          <p>
+            <strong>Exception propre au contenu numérique :</strong> le Service est un contenu numérique fourni sur
+            un support immatériel, auquel l&apos;accès est activé immédiatement après le paiement. Conformément à
+            l&apos;article L. 221-28, 13° du Code de la consommation, si l&apos;utilisateur demande expressément
+            l&apos;accès immédiat au Service avant la fin du délai de rétractation et reconnaît qu&apos;il perd
+            alors son droit de rétractation, ce droit ne peut plus être exercé une fois l&apos;accès fourni avec cet
+            accord exprès. Cette renonciation ne fait pas obstacle à la garantie commerciale « satisfait ou
+            remboursé » du (a), qui continue de s&apos;appliquer pendant les 14 jours suivant l&apos;achat.
           </p>
           <p>
             Le remboursement est effectué sur le moyen de paiement utilisé lors de l&apos;achat, dans un délai maximum
@@ -135,9 +156,9 @@ export default function CgvPage() {
 
         <LegalSection title='9. Données personnelles'>
           <p>
-            Le traitement des données personnelles est décrit dans les{' '}
-            <Link href='/mentions-legales' className='text-ij-accent underline-offset-2 hover:underline'>
-              mentions légales
+            Le traitement des données personnelles est décrit dans la{' '}
+            <Link href='/politique-de-confidentialite' className='text-ij-accent underline-offset-2 hover:underline'>
+              politique de confidentialité
             </Link>
             . Conformément au RGPD, l&apos;utilisateur dispose de droits d&apos;accès, de rectification,
             d&apos;effacement et d&apos;opposition, exerçables via la page Contact.
@@ -158,7 +179,27 @@ export default function CgvPage() {
           </p>
         </LegalSection>
 
-        <p className='text-xs text-ij-text-muted'>Dernière mise à jour : 21 décembre 2026.</p>
+        <LegalSection title='Annexe — Formulaire type de rétractation'>
+          <p>
+            Modèle prévu par l&apos;annexe à l&apos;article R. 221-1 du Code de la consommation. À compléter et à
+            adresser à l&apos;Éditeur (via la page Contact) uniquement si vous souhaitez vous rétracter du contrat,
+            dans le délai et les conditions du §6 (b) :
+          </p>
+          <div className='space-y-2 rounded-xl border border-ij-border bg-ij-surface px-5 py-4'>
+            <p>À l&apos;attention de l&apos;Éditeur du service ExamenOPJ (identité et adresse : voir les mentions légales) :</p>
+            <p>
+              Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien / la fourniture
+              du service ci-dessous :
+            </p>
+            <p>Commandé le / reçu le : …</p>
+            <p>Nom du consommateur : …</p>
+            <p>Adresse du consommateur : …</p>
+            <p>Signature du consommateur (uniquement en cas de notification sur papier) : …</p>
+            <p>Date : …</p>
+          </div>
+        </LegalSection>
+
+        <p className='text-xs text-ij-text-muted'>Dernière mise à jour : 23 décembre 2026.</p>
       </LegalProse>
     </InteriorPageShell>
   );

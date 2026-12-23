@@ -9,6 +9,7 @@ import { Epreuve3Layout } from '@/components/epreuves/epreuve-3/epreuve-3-layout
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { getContentAccess } from '@/features/access/get-content-access';
+import { DECOUPAGE_ORAL_PREP, ORAL_BLOCS_EXPOSE, ORAL_CONDUITE_QUESTIONS } from '@/features/methodologie/data';
 import { readMarkdownFile } from '@/lib/content/markdown';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
@@ -92,7 +93,9 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
           Épreuve 3 — L&apos;oral de mise en situation
         </h1>
         <div className='mt-4 flex flex-wrap gap-4 text-sm text-ij-text-muted'>
-          <span>⏱ 40 min de préparation</span>
+          <span>⏱ 40 min de préparation + 20 min d’épreuve</span>
+          <span>🎓 Coefficient 1</span>
+          <span>⚠️ Note de 5/20 ou moins : éliminatoire</span>
           <span>👥 Jury : magistrat + commissaire</span>
           <span>📋 Dossier remis le jour J</span>
         </div>
@@ -150,12 +153,56 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
             l&apos;aise face au jury.
           </p>
         </div>
+
+        <h2 className='mt-10 font-sans text-xl font-bold text-ij-text'>La méthode de base, en gratuit</h2>
+        <p className='mt-3 text-sm leading-relaxed text-ij-text'>
+          Comme pour les épreuves 1 et 2, la méthode de base est gratuite ; les sujets complets, leurs attendus détaillés
+          et la simulation restent en Premium. La même méthode, détaillée, est sur{' '}
+          <Link href='/methodologie/epreuve-3' className='font-semibold text-ij-accent underline underline-offset-4'>
+            la page Méthodologie épreuve 3
+          </Link>
+          .
+        </p>
+
+        <h3 className='mt-6 font-sans text-base font-bold text-ij-text'>L’exposé en 5 blocs, toujours dans le même ordre</h3>
+        <ol className='mt-3 space-y-2 text-sm text-ij-text'>
+          {ORAL_BLOCS_EXPOSE.map((b, i) => (
+            <li key={b.titre} className='flex gap-2'>
+              <span className='font-bold text-ij-accent'>{i + 1}.</span>
+              <span>
+                <strong className='text-ij-text'>{b.titre}</strong> — {b.detail}
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <h3 className='mt-6 font-sans text-base font-bold text-ij-text'>Les 40 minutes de préparation, découpées</h3>
+        <ul className='mt-3 space-y-2 text-sm text-ij-text'>
+          {DECOUPAGE_ORAL_PREP.map((s) => (
+            <li key={s.plage} className='flex gap-2'>
+              <span className='shrink-0 font-semibold text-ij-accent'>{s.plage}</span>
+              <span>
+                <strong className='text-ij-text'>{s.tache}</strong> — {s.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className='mt-6 font-sans text-base font-bold text-ij-text'>Pendant les questions</h3>
+        <ul className='mt-3 space-y-2 text-sm text-ij-text'>
+          {ORAL_CONDUITE_QUESTIONS.map((c) => (
+            <li key={c} className='flex gap-2'>
+              <span className='mt-0.5 text-ij-success'>✓</span>
+              {c}
+            </li>
+          ))}
+        </ul>
       </section>
 
       {access.tier === 'freemium' ? (
         <ContentPremiumOverlay
-          title='Méthodologie Épreuve 3 — réservée au Premium'
-          description='Le détail de la préparation à l’oral (CR Parquet, structure, exemples) est inclus dans l’offre Premium.'
+          title='Épreuve 3 — la profondeur, en Premium'
+          description='La méthode de base de l’oral (forme de l’épreuve, exposé en 5 blocs, découpage des 40 minutes de préparation, conduite pendant les questions) est gratuite ci-dessus et sur la page Méthodologie épreuve 3. Ici, le Premium débloque la profondeur : sujets complets, attendus détaillés et simulation d’entraînement.'
         >
           <div className='min-h-[80vh] bg-ds-bg-primary ' />
         </ContentPremiumOverlay>

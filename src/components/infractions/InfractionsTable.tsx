@@ -5,9 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, ChevronRight, Download, X } from 'lucide-react';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
-import { InfractionDetailContent } from '@/components/infractions/InfractionDetailContent';
+import { InfractionSummaryPeek } from '@/components/infractions/InfractionSummaryPeek';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
-import { PRIORITE_EXAMEN_BADGE, type PublicInfractionItem } from '@/data/infractions-public';
+import { PRIORITE_EXAMEN_BADGE, type PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 import { condenseMaterielKeys, derivePeineFromLegal, stripMdBold } from '@/utils/infraction-display-derive';
 import {
@@ -30,19 +30,19 @@ const SORT_OPTIONS: { key: InfractionSortKey; label: string; hint: string }[] = 
 ];
 
 type Props = {
-  rows: PublicInfractionItem[];
+  rows: PublicInfractionSummaryItem[];
   onOpenInListe: (id: string) => void;
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
   toggleMaitrise: (id: string) => void;
 };
 
-function familyLabel(item: PublicInfractionItem): string {
+function familyLabel(item: PublicInfractionSummaryItem): string {
   const family = item.family;
   return INFRACTION_FAMILY_OPTIONS.find((o) => o.id === family)?.label ?? 'Thème du programme';
 }
 
-export function PriorityDots({ item, className }: { item: PublicInfractionItem; className?: string }) {
+export function PriorityDots({ item, className }: { item: Pick<PublicInfractionSummaryItem, 'priorite'>; className?: string }) {
   const meta = PRIORITE_META[getPriorite(item)];
   return (
     <span className={cn('inline-flex items-center gap-1', className)} role='img' aria-label={`Priorité : ${meta.label}`}>
@@ -66,7 +66,7 @@ export function PriorityDots({ item, className }: { item: PublicInfractionItem; 
   );
 }
 
-export function PriorityBadge({ item, compact = false }: { item: PublicInfractionItem; compact?: boolean }) {
+export function PriorityBadge({ item, compact = false }: { item: Pick<PublicInfractionSummaryItem, 'priorite'>; compact?: boolean }) {
   const tier = getPriorite(item);
   const badge = PRIORITE_EXAMEN_BADGE[tier];
   return (
@@ -91,7 +91,7 @@ export function PriorityBadge({ item, compact = false }: { item: PublicInfractio
 export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitrise, toggleMaitrise }: Props) {
   const [sortKey, setSortKey] = useState<InfractionSortKey>('priorite');
   const [sortDir, setSortDir] = useState<SortDirection>('asc');
-  const [drawerItem, setDrawerItem] = useState<PublicInfractionItem | null>(null);
+  const [drawerItem, setDrawerItem] = useState<PublicInfractionSummaryItem | null>(null);
   const reduceMotion = useReducedMotion();
 
   const toggleSort = (key: InfractionSortKey) => {
@@ -115,9 +115,9 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
         esc(r.legal),
         esc(NATURE_META[getInfractionNature(r)].label),
         esc(PRIORITE_META[getPriorite(r)].label),
-        esc(condenseMaterielKeys(r.materiel)),
-        esc(stripMdBold(r.moral)),
-        esc(r.peines?.peineSimple ?? derivePeineFromLegal(r.legal).label),
+        esc(condenseMaterielKeys(r.motPourMot.materiel.join(' · ') || r.materielExtrait || '')),
+        esc(stripMdBold(r.motPourMot.moral.join(' · ') || r.moralExtrait || '')),
+        esc(r.peineSimple ?? derivePeineFromLegal(r.legal).label),
       ].join(';');
     });
     const blob = new Blob(['\ufeff' + header.join(';') + '\n' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
@@ -271,7 +271,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     <td className='px-4 py-3 align-middle font-ij-mono text-[13px] font-semibold leading-snug text-[#1b4d3e]'>{item.legal}</td>
                     <td className='px-4 py-3 align-middle'>
                       <span className='block text-sm font-bold text-[#111113]'>{getInfractionNature(item) === 'a-verifier' ? '—' : NATURE_META[getInfractionNature(item)].label}</span>
-                      <span className='mt-0.5 block font-ij-mono text-xs text-[#5f5f64]'>{item.peines?.peineSimple ?? peine.label}</span>
+                      <span className='mt-0.5 block font-ij-mono text-xs text-[#5f5f64]'>{item.peineSimple ?? peine.label}</span>
                     </td>
                     <td className='px-3 py-3 text-center align-middle'>
                       <button
@@ -342,7 +342,11 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                 </button>
               </div>
               <div className='flex-1 overflow-y-auto px-4 py-4'>
-                <InfractionDetailContent item={drawerItem} />
+                <InfractionSummaryPeek
+                  item={drawerItem}
+                  ficheHref={`/infractions/${encodeURIComponent(drawerItem.slug)}`}
+                  onOpenInListe={(id) => { setDrawerItem(null); onOpenInListe(id); }}
+                />
               </div>
             </motion.aside>
           </>

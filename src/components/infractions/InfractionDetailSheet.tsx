@@ -5,11 +5,10 @@ import Link from 'next/link';
 import { ArrowUpRight, BookOpen, ChevronDown, ChevronUp, Gavel, Scale, TriangleAlert, X } from 'lucide-react';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
-import { InfractionDetailContent } from '@/components/infractions/InfractionDetailContent';
 import { PriorityBadge } from '@/components/infractions/InfractionsTable';
 import { RecapBulletCell } from '@/components/recapitulatif/RecapBulletCell';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
-import type { PublicInfractionItem } from '@/data/infractions-public';
+import type { PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
 import { derivePeineFromLegal, PEINE_NON_RENSEIGNEE_LABEL,peineTierTextClass } from '@/utils/infraction-display-derive';
 import { plainInfractionName } from '@/utils/infraction-slug';
@@ -21,7 +20,7 @@ export const SHEET_ANIMATION_MS = 240;
 type Detent = 'medium' | 'large';
 
 type Props = {
-  item: PublicInfractionItem | null;
+  item: PublicInfractionSummaryItem | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** Lien réel vers la fiche complète indexable (/infractions/[slug]). */
@@ -305,7 +304,7 @@ export function InfractionDetailSheet({
                       )}
                     >
                       <Gavel className='h-3.5 w-3.5' aria-hidden />
-                      {item.peines?.peineSimple ?? peine.label}
+                      {item.peineSimple ?? peine.label}
                     </span>
                   ) : null}
                 </p>
@@ -327,12 +326,12 @@ export function InfractionDetailSheet({
               <MotPourMotSection
                 title='Élément matériel'
                 segments={item.motPourMot.materiel}
-                fallback={item.materiel}
+                fallback={item.materielExtrait ?? ''}
               />
               <MotPourMotSection
                 title='Élément moral'
                 segments={item.motPourMot.moral}
-                fallback={item.moral}
+                fallback={item.moralExtrait ?? ''}
               />
             </div>
 
@@ -349,7 +348,10 @@ export function InfractionDetailSheet({
               </section>
             ) : null}
 
-            <InfractionDetailContent item={item} hideHeader hideNote hideActions hideElements />
+            <p className='rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-3 text-sm leading-relaxed text-[#5f5f64]'>
+              Le détail complet — éléments en prose, peines et circonstances aggravantes,
+              tentative et complicité — est sur la fiche complète (bouton ci-dessous).
+            </p>
           </div>
 
           <div className='flex shrink-0 flex-row gap-2 border-t border-[#e6e6e1] bg-[#ffffff]/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6'>

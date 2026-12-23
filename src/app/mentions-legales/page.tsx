@@ -114,9 +114,17 @@ export default function MentionsLegalesPage() {
             . Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr). Les cookies de mesure
             d&apos;audience ne sont déposés qu&apos;après votre consentement, révocable à tout moment.
           </p>
+          <p>
+            Le détail des traitements (données collectées, finalités, durées de conservation, sous-traitants et
+            exercice de vos droits) figure dans la{' '}
+            <Link href='/politique-de-confidentialite' className='text-ij-accent underline-offset-2 hover:underline'>
+              politique de confidentialité
+            </Link>
+            .
+          </p>
         </LegalSection>
 
-        <p className='text-xs text-ij-text-muted'>Dernière mise à jour : 21 décembre 2026.</p>
+        <p className='text-xs text-ij-text-muted'>Dernière mise à jour : 23 décembre 2026.</p>
       </LegalProse>
     </InteriorPageShell>
   );

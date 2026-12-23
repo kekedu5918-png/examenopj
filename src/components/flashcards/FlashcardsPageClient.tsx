@@ -9,6 +9,7 @@ import {
   FreemiumDailyQuotaProgress,
   FreemiumFlashcardsDailyLimitWall,
 } from '@/components/access/freemium-daily-quota';
+import { FlashcardExempleApercu } from '@/components/entrainement/ExempleApercu';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
@@ -21,6 +22,7 @@ import {
   previewFlashcardsSession,
   startFlashcardsSession,
 } from '@/features/entrainement/client';
+import type { FlashcardExemple } from '@/features/entrainement/exemple';
 import type {
   EntrainementQuotaSnapshot,
   FlashcardsPreviewResponse,
@@ -61,9 +63,11 @@ const CAT_QUERY: Record<string, CategoryFilter> = {
 
 type FlashcardsPageClientProps = {
   initialAccess?: ContentAccessSnapshot;
+  /** Première carte de la banque, recto en exemple lecture seule (SSR). */
+  exempleCarte?: FlashcardExemple | null;
 };
 
-export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProps) {
+export function FlashcardsPageClient({ initialAccess, exempleCarte }: FlashcardsPageClientProps) {
   const searchParams = useSearchParams();
 
   const access: ContentAccessSnapshot = initialAccess ?? {
@@ -479,7 +483,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
               className={dueCounts.due > 0
                 ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 px-6 py-2.5 text-sm font-bold text-[#1b4d3e] disabled:cursor-not-allowed disabled:border-[#e6e6e1] disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
                 : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'}>
-              <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : previewLoading ? 'Préparation de ta session…' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
+              <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : previewLoading ? 'Lancer la session' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
             </button>
             {launchError ? (
               <p role='alert' className='mt-3 text-sm font-medium text-[#c0392b]'>{launchError}</p>
@@ -490,6 +494,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
               </p>
             ) : null}
           </section>
+          {exempleCarte ? <FlashcardExempleApercu exemple={exempleCarte} /> : null}
           <button type='button' aria-expanded={customOpen} onClick={() => setCustomOpen((v) => !v)}
             className='mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-[#111113]'>
             <span className='inline-flex items-center gap-2'><Settings2 className='h-4 w-4 text-[#1b4d3e]' aria-hidden /> Personnaliser</span>

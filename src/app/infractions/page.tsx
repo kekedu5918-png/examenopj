@@ -7,7 +7,7 @@ import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
-import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
+import { toPublicInfractionSummaryCatalog } from '@/utils/public-infractions-catalog';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,10 +22,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Page statique (cache CDN) : la recherche initiale ?q= est lue côté client.
+// Page publique au contenu identique pour tous les visiteurs (le chrome
+// personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
+// La recherche initiale ?q= est lue côté client.
+export const revalidate = 3600;
+
 export default function InfractionsPage() {
   const raw = getInfractionsCatalog();
-  const catalog = toPublicInfractionsCatalog(enrichInfractionCatalog(raw), raw);
+  const catalog = toPublicInfractionSummaryCatalog(enrichInfractionCatalog(raw), raw);
 
   return (
     <Suspense
