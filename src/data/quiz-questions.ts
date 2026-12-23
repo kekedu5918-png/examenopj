@@ -15,6 +15,7 @@ import { quizQuestionsF07 } from '@/data/quiz-questions-f07';
 import { quizQuestionsFasciculesTheorie } from '@/data/quiz-questions-fascicules-theorie';
 import { quizQuestionsOpjSupplement } from '@/data/quiz-questions-opj-supplement';
 import { quizQuestionsRenfort } from '@/data/quiz-questions-renfort';
+import { SYNTHESE_APPEL_OPPOSITION, SYNTHESE_MANDATS, SYNTHESE_PERQUISITIONS, SYNTHESE_PRESCRIPTIONS, SYNTHESE_TENTATIVE } from '@/data/quiz-syntheses';
 import { type QuizQuestion } from '@/data/types';
 
 import 'server-only';
@@ -53,6 +54,8 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
+    synthese: SYNTHESE_TENTATIVE,
+    article: 'Art. 121-5 C. pén.',
     explication:
       "Art. 121-5 CP : constituée par un commencement d'exécution, suspendue ou manquant son effet par des circonstances indépendantes de la volonté de l'auteur.",
   },
@@ -74,7 +77,8 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 2,
     theme: 9,
     domaine: 'DPG',
-    explication: 'Crimes : toujours. Délits : si le texte le prévoit. Contraventions : jamais.',
+    synthese: SYNTHESE_TENTATIVE,
+    explication: 'La tentative (art. 121-5 du code pénal) suppose un commencement d’exécution et l’absence de désistement volontaire. Elle est toujours punissable en matière de crime ; pour les délits, seulement si un texte spécial le prévoit ; pour les contraventions, jamais. Piège : croire que la tentative de délit est punissable de façon générale — sans texte spécial, elle ne l’est pas.',
   },
   {
     id: 'f09-05',
@@ -105,6 +109,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 2,
     theme: 9,
     domaine: 'DPG',
+    synthese: SYNTHESE_PRESCRIPTIONS,
     article: 'Art. 7 C.P.P.',
     explication:
       "Art. 7 C.P.P. — 20 ans en principe ; 30 ans pour les crimes contre l'humanité, certains crimes de guerre, le trafic de stupéfiants en bande organisée ; imprescriptibilité pour les crimes contre l'humanité (art. 7 al. 2).",
@@ -116,6 +121,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 2,
     theme: 9,
     domaine: 'DPG',
+    synthese: SYNTHESE_PRESCRIPTIONS,
     article: 'Art. 8 C.P.P.',
     explication:
       "L'action publique se prescrit par six années révolues en matière de délit (art. 8 C.P.P.), à compter du jour où l'infraction a été commise, sous réserve des actes interruptifs.",
@@ -127,6 +133,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
+    synthese: SYNTHESE_PRESCRIPTIONS,
     article: 'Art. 9 C.P.P.',
     explication: "L'action publique se prescrit par une année révolue en matière de contravention (art. 9 C.P.P.).",
   },
@@ -148,6 +155,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 0,
     theme: 10,
     domaine: 'DPG',
+    article: 'Art. 132-71 C. pén.',
     explication:
       "La bande organisée est définie par l'article 132-71 C. pén. comme tout groupement formé ou toute entente établie en vue de la préparation, caractérisée par un ou plusieurs faits matériels, d'une ou plusieurs infractions.",
   },
@@ -158,6 +166,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
+    article: 'Art. 132-72 C. pén.',
     explication:
       "La préméditation est définie par l'article 132-72 C. pén. comme le dessein formé avant l'action de commettre un crime ou un délit déterminé.",
   },
@@ -168,6 +177,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
+    article: 'Art. 132-73 C. pén.',
     explication:
       "L'effraction est définie par l'article 132-73 C. pén. : le forcement, la dégradation ou la destruction de tout dispositif de fermeture, ou le passage par une ouverture non destinée à l'entrée.",
   },
@@ -178,6 +188,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
+    article: 'Art. 132-71-1 C. pén.',
     explication:
       "Le guet-apens est défini par l'article 132-71-1 C. pén. comme le fait d'attendre, pendant un temps plus ou moins long, dans un ou plusieurs lieux, un individu pour exercer contre lui des violences ou commettre un crime ou un délit.",
   },
@@ -188,7 +199,8 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
-    explication: 'Art. 132-2 CP, avec application des art. 132-3 et 132-4 CP.',
+    article: 'Art. 132-2 C. pén.',
+    explication: 'Le concours réel d’infractions (art. 132-2 du code pénal) suppose plusieurs faits distincts, commis avant toute condamnation définitive, chacun constituant une infraction ; les peines s’appliquent alors selon les art. 132-3 et 132-4 du code pénal. Piège : ne pas confondre avec le concours idéal, où un même fait unique reçoit plusieurs qualifications.',
   },
   {
     id: 'f12-01',
@@ -197,6 +209,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 2,
     theme: 12,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_MANDATS,
     article: 'Art. 122 et s. C.P.P.',
     explication: '5 mandats : recherche, comparution, amener, arrêt, dépôt (art. 122 à 136 C.P.P.).',
   },
@@ -222,6 +235,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
+    article: 'Art. 63 C.P.P.',
     explication:
       "La garde à vue d'un majeur dure au maximum vingt-quatre heures à titre initial (art. 63 C.P.P.), prolongeable de vingt-quatre heures par le procureur si les conditions légales sont réunies.",
   },
@@ -252,6 +266,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 2,
     theme: 12,
     domaine: 'Procédure pénale',
+    article: 'Art. 11 C.P.P.',
     explication:
       "L'instruction préparatoire présente classiquement trois caractères : elle est écrite, secrète (art. 11 C.P.P.) et non contradictoire, même si les droits des parties y ont été progressivement renforcés.",
   },
@@ -282,6 +297,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
+    article: 'Art. 40-1 C.P.P.',
     explication:
       "Le principe de l'opportunité des poursuites appartient au procureur de la République (art. 40-1 C.P.P.), qui décide de poursuivre, de mettre en œuvre une alternative ou de classer sans suite.",
   },
@@ -356,6 +372,8 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 11,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_PERQUISITIONS,
+    article: 'Art. 76 C.P.P.',
     explication:
       'Sans assentiment de l’occupant, la perquisition en enquête préliminaire suppose une décision écrite et motivée du JLD, limitée aux crimes, aux délits punis d’au moins trois ans d’emprisonnement et à la recherche de biens confiscables (art. 76 al. 4 C.P.P.). Le piège principal est le seuil d’1 an : il est trop bas ; retiens le seuil de 3 ans, et que l’autorisation du JLD est toujours écrite et motivée, jamais orale.',
   },
@@ -371,6 +389,8 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 11,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_MANDATS,
+    article: 'Art. 122 C.P.P.',
     explication:
       "Le mandat de recherche (art. 122 C.P.P.) est l'ordre donné à la force publique de rechercher la personne et de la placer en garde à vue dès qu'elle est trouvée, en vue de sa présentation au juge d'instruction.",
   },
@@ -381,6 +401,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 13,
     domaine: 'Procédure pénale',
+    article: 'Art. 521 C.P.P.',
     explication:
       'Les contraventions sont jugées par le tribunal de police (art. 521 C.P.P.), juridiction de droit commun en matière contraventionnelle.',
   },
@@ -396,6 +417,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 13,
     domaine: 'Procédure pénale',
+    article: 'Art. 381 C.P.P.',
     explication:
       "Les délits sont jugés par le tribunal correctionnel (art. 381 C.P.P.), sauf compétence spéciale d'une autre juridiction.",
   },
@@ -421,6 +443,8 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 13,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_APPEL_OPPOSITION,
+    article: 'Art. 498 C.P.P.',
     explication: 'Art. 498 C.P.P. : dix jours à compter du prononcé (sauf dispositions spéciales).',
   },
   {
@@ -450,6 +474,8 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 13,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_APPEL_OPPOSITION,
+    article: 'Art. 489 C.P.P.',
     explication:
       'Art. 489 C.P.P. : opposition au jugement par défaut, dans le délai (dix jours à la signification en droit commun).',
   },
@@ -481,6 +507,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 313-1 C. pén.',
     explication:
       'Art. 313-1 C. pén. : escroquerie par tromperie ou manoeuvre frauduleuse ayant ainsi amené une personne à remettre des fonds ou un bien.',
   },
@@ -496,6 +523,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 314-1 C. pén.',
     explication:
       'Art. 314-1 C. pén. : abus de confiance ; bien distinct de l’escroquerie (absence typique de la même chaîne causale).',
   },
@@ -511,6 +539,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 321-1 C. pén.',
     explication:
       "Le recel (art. 321-1 C. pén.) exige la connaissance de l'origine frauduleuse de la chose, provenant d'un crime ou d'un délit, et un comportement de dissimulation, détention, transmission ou bénéfice du produit.",
   },
@@ -573,6 +602,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 8,
     domaine: 'DPS',
+    article: 'Art. 78-2 C.P.P.',
     explication:
       "Le contrôle d'identité d'initiative (art. 78-2 C.P.P.) suppose des raisons plausibles de soupçonner que la personne a commis ou tenté de commettre une infraction, s'y prépare, ou peut fournir des renseignements utiles à l'enquête.",
   },
@@ -588,6 +618,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 8,
     domaine: 'DPS',
+    article: 'Art. 78-3 C.P.P.',
     explication:
       "La rétention pour vérification d'identité (art. 78-3 C.P.P.) ne peut excéder quatre heures, le temps strictement nécessaire à l'établissement de l'identité.",
   },
@@ -633,6 +664,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
+    article: 'Art. 131-10 C. pén.',
     explication:
       'Les peines complémentaires (art. 131-10 du code pénal) s’ajoutent à la peine principale lorsque la loi le prévoit : interdiction d’exercer une activité professionnelle ou sociale, fermeture d’établissement, confiscation, stage… Le piège de la mesure de sûreté est faux : l’interdiction prononcée par la juridiction de jugement, en plus de l’emprisonnement et parce qu’un texte la prévoit pour ce délit, est une peine complémentaire.',
   },
@@ -666,6 +698,7 @@ const quizQuestionsRaw: QuizQuestion[] = [
     correctIndex: 1,
     theme: 10,
     domaine: 'DPG',
+    article: 'Art. 132-24 C. pén.',
     explication:
       'La personnalisation permet au juge d’adapter la peine à la personnalité de l’auteur et aux circonstances de l’infraction, mais toujours dans les limites fixées par la loi (art. 132-24 du code pénal). Le piège principal l’autorise à dépasser le maximum légal : la personnalisation joue à l’intérieur des peines encourues, jamais au-delà.',
   },
@@ -701,6 +734,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 2,
     theme: 11,
     domaine: 'Procédure pénale',
+    article: 'Art. 62-2 C.P.P.',
     explication:
       "La garde à vue est une mesure d'enquête, non une sanction : elle permet les auditions, confrontations et vérifications nécessaires à la manifestation de la vérité, dans le respect des droits de la personne (art. 62-2 C.P.P.).",
   },
@@ -716,6 +750,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     theme: 11,
     domaine: 'Procédure pénale',
+    article: 'Art. 76 C.P.P.',
     explication:
       "Hors flagrance et hors assentiment exprès de l'occupant, la perquisition au domicile nécessite une autorisation judiciaire, en principe celle du juge des libertés et de la détention en enquête préliminaire (art. 76 C.P.P.).",
   },
@@ -731,6 +766,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     theme: 14,
     domaine: 'Procédure pénale',
+    article: 'Art. 2 et 3 C.P.P.',
     explication:
       'L’action civile en réparation du dommage causé par l’infraction peut être exercée devant la juridiction répressive saisie de l’action publique ou séparément devant le juge civil (art. 2 et 3 du code de procédure pénale). Le piège de la condamnation définitive préalable est faux : la victime n’a pas à attendre une condamnation pour agir, elle choisit sa voie.',
   },
@@ -776,6 +812,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 2,
     theme: 9,
     domaine: 'DPG',
+    article: 'Art. 121-5 C. pén.',
     explication:
       "La tentative punissable (art. 121-5 C. pén.) suppose un commencement d'exécution, suspendu ou ayant manqué son effet en raison de circonstances indépendantes de la volonté de l'auteur, dans les cas où la loi la réprime.",
   },
@@ -791,6 +828,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     theme: 15,
     domaine: 'Procédure pénale',
+    article: 'Art. 802 C.P.P.',
     explication:
       "Une nullité substantielle sanctionne la violation d'une formalité essentielle, notamment lorsqu'elle porte atteinte aux droits de la défense ; hors nullités textuelles, le prononcé suppose en principe un grief (art. 802 C.P.P.).",
   },
@@ -821,6 +859,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 0,
     theme: 14,
     domaine: 'Procédure pénale',
+    article: 'Art. 2 C.P.P.',
     explication:
       'En se constituant partie civile, la victime devient partie au procès pénal et peut demander réparation du préjudice résultant directement de l’infraction devant la juridiction répressive (art. 2 du code de procédure pénale). Le piège de la substitution au ministère public est faux : l’action publique reste exercée par le parquet, la partie civile défend son indemnisation.',
   },
@@ -836,6 +875,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
+    article: 'Art. 121-7 C. pén.',
     explication:
       "La provocation punissable vise les actes d'incitation à commettre une infraction : comme mode de complicité, par dons, promesses, menaces, abus d'autorité ou instructions (art. 121-7 C. pén.), ou comme infraction autonome lorsque la loi le prévoit.",
   },
@@ -852,6 +892,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     theme: 11,
     domaine: 'Procédure pénale',
+    article: 'Art. 63-1 et 63-4-1 C.P.P.',
     explication:
       'L’audition du gardé à vue recueille ses déclarations après notification de ses droits, notamment le droit de se taire et l’assistance d’un avocat (art. 63-1 et 63-4-1 du code de procédure pénale) : demander un avocat ou garder le silence ne supprime pas l’audition, il l’encadre. Le piège principal s’en passe dès l’information des droits donnée : l’assistance de l’avocat est un droit effectif, pas une simple information.',
   },
@@ -944,6 +985,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     theme: 11,
     domaine: 'Procédure pénale',
+    article: 'Art. 60-1 C.P.P.',
     explication:
       'La réquisition à un tiers (art. 60-1, 77-1-1 ou 99-3 du code de procédure pénale selon le cadre) est écrite, précise les documents ou informations demandés et reste circonscrite aux nécessités de l’enquête. Le piège principal vise tous les documents sans lien avec les faits : une réquisition trop large dépasse son objet et expose l’acte à la nullité.',
   },
@@ -1036,6 +1078,7 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
     correctIndex: 1,
     theme: 15,
     domaine: 'Procédure pénale',
+    article: 'Art. 802 C.P.P.',
     explication:
       'Un acte d’enquête irrégulier peut entraîner la nullité de l’acte et des actes subséquents, selon la nature de l’irrégularité et l’existence d’un grief pour les droits de la défense (art. 802 du code de procédure pénale). Le piège principal rend la nullité automatique : hors nullités d’ordre public, pas de nullité sans grief démontré.',
   },

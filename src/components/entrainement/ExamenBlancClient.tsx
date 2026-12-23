@@ -530,6 +530,11 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
             <h3 id={`grille-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-[#111113]'>
               Grille de correction, {totalPoints} points
             </h3>
+            {correction.grilleTitre ? (
+              <p className='mt-2 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 text-sm font-semibold text-[#1b4d3e]'>
+                {correction.grilleTitre}
+              </p>
+            ) : null}
             <ul className='mt-4 space-y-2'>
               {correction.grille.map((g) => (
                 <li key={g.critere}>
@@ -560,6 +565,36 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                       <p key={p.slice(0, 48)}>{p}</p>
                     ))}
                   </div>
+                  {bloc.tableau ? (
+                    <div className='mt-3 overflow-x-auto rounded-lg border border-[#e6e6e1] bg-white'>
+                      <table className='w-full border-collapse text-left text-[13px] leading-snug text-[#111113]'>
+                        <thead>
+                          <tr>
+                            {bloc.tableau.colonnes.map((c) => (
+                              <th
+                                key={c}
+                                scope='col'
+                                className='border-b border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 align-top font-bold text-[#1b4d3e]'
+                              >
+                                {c}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {bloc.tableau.lignes.map((ligne) => (
+                            <tr key={ligne[0]} className='border-b border-[#e6e6e1] last:border-b-0'>
+                              {ligne.map((cellule, i) => (
+                                <td key={i} className={i === 0 ? 'px-3 py-2 align-top font-semibold' : 'px-3 py-2 align-top'}>
+                                  {cellule}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>
@@ -584,6 +619,21 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                 </li>
               ))}
             </ul>
+            {sujet.id.endsWith('ecrit-1') ? (
+              <div className='mt-4 rounded-xl border border-[#e6e6e1] bg-white px-4 py-3'>
+                <p className='text-sm font-bold text-[#111113]'>Caler ton niveau sur des copies annotées</p>
+                <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+                  Le même sujet d’épreuve 1 rédigé à trois niveaux (copie faible, copie moyenne, bonne copie), avec
+                  annotations : compare ta copie ligne à ligne avant de retenter un sujet.
+                </p>
+                <a
+                  href='/methodologie/copies-annotees'
+                  className='mt-2 inline-flex min-h-11 items-center rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5]'
+                >
+                  Voir les copies de calibration annotées
+                </a>
+              </div>
+            ) : null}
           </section>
         </>
       ) : null}

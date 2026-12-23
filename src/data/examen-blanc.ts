@@ -74,26 +74,29 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
         ],
       },
     ],
+    grilleTitre:
+      'Barème de formation — Épreuve 1 : démonstration 15 points, introduction 1 point, présentation 2 points, conclusion 2 points (total 20 ; −5 points par mauvaise infraction identifiée).',
     grille: [
-      { critere: 'Méthode et plan', points: 2, attendu: 'Ouverture par la phrase type et la liste numérotée, faits découpés dans l’ordre chronologique, une partie par fait démontrée dans l’ordre (matériel, moral, légal PRQC), conclusion par personne. Barème de formation : −5 points par mauvaise infraction identifiée.' },
-      { critere: 'Fait 1 — Vol et dégradation du véhicule', points: 5, attendu: 'Vol (art. 311-1 du code pénal) : soustraction frauduleuse de la chose d’autrui ; discussion de l’effraction / dégradation comme circonstance aggravante du vol (art. 311-4) et, à titre subsidiaire, dégradation du bien d’autrui (art. 322-1) avec le problème du cumul avec la circonstance aggravante.' },
-      { critere: 'Fait 2 — Violences sur M. Petit', points: 5, attendu: 'Violences ayant entraîné une ITT supérieure à 8 jours (art. 222-11) ; discussion de la circonstance aggravante liée à la qualité ou à la vulnérabilité de la victime (art. 222-12) sans l’affirmer si la vulnérabilité n’est pas établie ; élément moral : intention de porter atteinte à l’intégrité, sans exiger l’intention du résultat exact.' },
-      { critere: 'Défenses de Nadia', points: 3, attendu: 'Légitime défense (art. 122-5) écartée avec motivation : riposte à une interpellation légitime d’un tiers, absence d’agression injustifiée, disproportion ; ivresse volontaire sans effet exonératoire ; trouble psychique (art. 122-1) subordonné à une expertise établissant l’abolition ou l’altération du discernement au moment des faits.' },
-      { critere: 'Rôle de Sofiane', points: 3, attendu: 'Complicité par aide ou assistance (art. 121-7) : guet convenu à l’avance, connaissance du projet, partage annoncé ; écarter la coaction faute d’acte matériel de soustraction ; discussion de l’extension aux violences commises pendant la fuite.' },
-      { critere: 'Conclusion et concours', points: 2, attendu: 'Concours réel d’infractions (art. 132-2) pour Nadia, responsabilités distinguées, peines seulement si connues avec certitude.' },
+      { critere: 'Introduction', points: 1, attendu: 'Ouverture par la phrase type de la formation (« Dans le thème proposé, il est possible de relever les faits suivants : ») suivie de la liste numérotée des infractions simples contextualisées.' },
+      { critere: 'Présentation et plan', points: 2, attendu: 'Faits découpés dans l’ordre chronologique, une partie par fait, annonce du plan ; chaque démonstration suit l’ordre : élément matériel, élément moral, élément légal (phrase PRQC).' },
+      { critere: 'Démonstration — Fait 1 — Vol et dégradation du véhicule', points: 5, attendu: 'Vol (art. 311-1 du code pénal) : soustraction frauduleuse de la chose d’autrui ; discussion de l’effraction / dégradation comme circonstance aggravante du vol (art. 311-4) et, à titre subsidiaire, dégradation du bien d’autrui (art. 322-1) avec le problème du cumul avec la circonstance aggravante.' },
+      { critere: 'Démonstration — Fait 2 — Violences sur M. Petit', points: 5, attendu: 'Violences ayant entraîné une ITT supérieure à 8 jours (art. 222-11) ; discussion de la circonstance aggravante liée à la qualité ou à la vulnérabilité de la victime (art. 222-12) sans l’affirmer si la vulnérabilité n’est pas établie ; élément moral : intention de porter atteinte à l’intégrité, sans exiger l’intention du résultat exact.' },
+      { critere: 'Démonstration — Défenses de Nadia', points: 3, attendu: 'Légitime défense (art. 122-5) écartée avec motivation : riposte à une interpellation légitime d’un tiers, absence d’agression injustifiée, disproportion ; ivresse volontaire sans effet exonératoire ; trouble psychique (art. 122-1) subordonné à une expertise établissant l’abolition ou l’altération du discernement au moment des faits.' },
+      { critere: 'Démonstration — Rôle de Sofiane', points: 2, attendu: 'Complicité par aide ou assistance (art. 121-7) : guet convenu à l’avance, connaissance du projet, partage annoncé ; écarter la coaction faute d’acte matériel de soustraction ; discussion de l’extension aux violences commises pendant la fuite.' },
+      { critere: 'Conclusion et concours', points: 2, attendu: 'Conclusion par personne ; concours réel d’infractions (art. 132-2) pour Nadia, responsabilités distinguées, peines seulement si connues avec certitude.' },
     ],
     corrige: [
       {
         titre: 'Corrigé type — Méthode',
         paragraphes: [
-          'Corrigé d’entraînement fictif : il propose une qualification motivée, pas une réponse officielle. La copie s’ouvre par la phrase de la formation : « Dans le thème proposé, il est possible de relever les faits suivants : » suivie de la liste numérotée des infractions simples contextualisées : 1) le vol du sac de M. Petit ; 2) les violences volontaires ayant entraîné une incapacité totale de travail supérieure à huit jours commises sur M. Petit. Chaque infraction se démontre ensuite dans l’ordre : élément matériel contextualisé, élément moral contextualisé, puis la phrase légale PRQC (prévu, réprimé, qualification, classification). On découpe les faits en trois temps : l’atteinte au véhicule et la soustraction du sac, les violences sur M. Petit, puis les défenses et le rôle de Sofiane.',
+          'Corrigé d’entraînement fictif : il propose une qualification motivée, pas une réponse officielle. La copie s’ouvre par la phrase de la formation : « Dans le thème proposé, il est possible de relever les faits suivants : » suivie de la liste numérotée des infractions simples contextualisées : 1) le vol du sac de M. Petit ; 2) les violences volontaires ayant entraîné une incapacité totale de travail supérieure à huit jours commises sur M. Petit. L’atteinte au véhicule n’est pas une troisième infraction de la liste : elle est discutée à titre subsidiaire dans le fait 1 (dégradation du bien d’autrui, art. 322-1, et piste de circonstance aggravante du vol laissée en suspens, voir le point de vigilance du fait 1). Chaque infraction se démontre ensuite dans l’ordre : élément matériel contextualisé, élément moral contextualisé, puis la phrase légale PRQC (prévu, réprimé, qualification, classification). On découpe les faits en trois temps : l’atteinte au véhicule et la soustraction du sac, les violences sur M. Petit, puis les défenses et le rôle de Sofiane.',
         ],
       },
       {
         titre: 'Fait 1 — Bris de vitre et soustraction du sac',
         paragraphes: [
           'Qualification principale : vol. Élément matériel : Nadia s’empare du sac, chose mobilière appartenant à M. Petit, sans son consentement, après avoir brisé la vitre pour y accéder. Élément moral : intention de soustraire et de s’approprier, établie par ses propos (« je prends le sac, on partage ») et par la fuite avec le butin. Élément légal : ces faits, prévus par l’article 311-1 du code pénal (« la soustraction frauduleuse de la chose d’autrui ») et réprimés par l’article 311-3 du même code, constituent un vol, qui est un délit.',
-          'Discussion : le bris de vitre constitue une effraction au sens de la circonstance aggravante du vol prévue à l’article 311-4 du code pénal (vol commis en pénétrant dans les lieux par effraction, selon la rédaction applicable au véhicule, à vérifier dans le texte en vigueur) ; à défaut, on retiendra le vol simple aggravé par la dégradation. La dégradation du bien d’autrui (art. 322-1) est matériellement constituée (destruction partielle de la vitre, bien d’autrui, intention de dégrader), mais si l’effraction est retenue comme circonstance aggravante du vol, la même dégradation ne doit pas être comptée deux fois : le candidat doit poser le problème du cumul et choisir en le motivant.',
+          'Discussion — ce qui est tranché : le bris de vitre est bien une effraction au sens de l’article 132-73 du code pénal, qui définit l’effraction comme le forcement, la dégradation ou la destruction de tout dispositif de fermeture : la vitre détruite pour accéder à l’intérieur du véhicule entre dans cette définition (définition rappelée dans le quiz du site, question sur l’article 132-73). Point de vigilance documenté : l’application de la circonstance aggravante de l’article 311-4 du code pénal au vol commis dans un véhicule ne peut pas être tranchée avec les seules sources du site — la fiche « Vol » (rubrique Infractions, section « Circonstances aggravantes (art. 311-4 et s.) ») rattache l’effraction de l’article 311-4 à la pénétration dans des lieux, et un véhicule n’y est pas assimilé expressément. Conduite à tenir dans la copie : retenir à titre principal le vol simple (art. 311-1 et 311-3) et la dégradation du bien d’autrui (art. 322-1) en concours, signaler la piste de l’article 311-4 comme en suspens jusqu’à vérification du texte en vigueur, et ne jamais compter deux fois la même dégradation (comme circonstance aggravante du vol et comme infraction autonome).',
         ],
       },
       {
@@ -118,6 +121,19 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
           'Conclusion : Nadia répond, en concours réel d’infractions (art. 132-2 du code pénal), du vol (aggravé selon la discussion menée) et des violences ayant entraîné une ITT supérieure à 8 jours ; Sofiane répond de la complicité de vol. Aucune cause d’irresponsabilité ou de justification n’est établie en l’état du dossier.',
         ],
       },
+      {
+        titre: 'Récapitulatif des qualifications',
+        paragraphes: [],
+        tableau: {
+          colonnes: ['Infraction', 'Auteur / complice', 'Article', 'Classification', 'Circonstance aggravante — statut'],
+          lignes: [
+          ['Vol', 'Nadia — auteur', 'Art. 311-1, réprimé par art. 311-3 C. pén.', 'Délit', 'Effraction (art. 311-4) : en suspens — point de vigilance, voir la discussion du fait 1'],
+          ['Dégradation du bien d’autrui', 'Nadia — auteur', 'Art. 322-1 C. pén.', 'Délit', 'Retenue à titre subsidiaire ; non-cumul avec la circonstance aggravante du vol si celle-ci était retenue'],
+          ['Violences volontaires ayant entraîné une ITT supérieure à 8 jours', 'Nadia — auteur', 'Art. 222-11 C. pén.', 'Délit', 'Vulnérabilité (art. 222-12) : écartée en l’état — l’âge seul ne suffit pas'],
+          ['Complicité de vol par aide ou assistance', 'Sofiane — complice', 'Art. 121-7 C. pén.', 'Délit (comme l’infraction principale)', 'Extension aux violences : discutée, non automatique'],
+          ],
+        },
+      },
     ],
     autoEvaluation: [
       'Ai-je démontré chaque infraction dans l’ordre — matériel, moral, puis phrase légale PRQC avec l’article exact ?',
@@ -139,7 +155,7 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
     coefficient: 3,
     consignes: [
       'Sujet d’entraînement fourni en formation, adapté ici en étapes consultables sur mobile : ce n’est ni un sujet officiel d’examen ni une annale.',
-      'Durée : 4 heures. Coefficient 3. Répartition conseillée, calquée sur la correction de formation : articulation de la procédure environ 2 heures, les deux procès-verbaux rédigés intégralement environ 1 heure, rapport de synthèse environ 1 heure.',
+      'Durée : 4 heures. Coefficient 3. Répartition conseillée par le site : articulation de la procédure environ 2 heures, les deux procès-verbaux rédigés intégralement environ 1 heure, rapport de synthèse environ 1 heure.',
       'Vous êtes le brigadier-chef de police Éric VERNIER, officier de police judiciaire de permanence à la brigade de sûreté urbaine de Villeurbanne (69). La procédure porte le numéro 2023/9886.',
       '1° Établissez l’articulation de la procédure : énumérez tous les procès-verbaux, avec pour chacun la date, l’heure, la qualité du rédacteur et l’objet ; précisez brièvement les éléments qu’il apporte à l’enquête.',
       '2° Rédigez intégralement : le procès-verbal de fouille du véhicule Toyota Yaris immatriculé AD-479-CZ, et le procès-verbal de notification des droits dans le cadre de l’audition libre de Mme Nina DARCY.',
@@ -185,6 +201,8 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
         ],
       },
     ],
+    grilleTitre:
+      'Convention du site (reconstruction pédagogique, pas un barème officiel ni celui de la formation) — Épreuve 2 : articulation de la procédure 12 points, procès-verbaux rédigés intégralement 4 points (2 + 2), rapport de synthèse 4 points (total 20).',
     grille: [
       { critere: 'Articulation de la procédure', points: 12, attendu: 'Enchaînement chronologique complet et logique : saisine, constatations, plaintes, recherches, avis aux parquets de Lyon et de Vienne, extension de compétence (art. 18 alinéa 3 du code de procédure pénale), interpellation, garde à vue et droits, perquisition, fouille du véhicule, auditions, audition libre, compte rendu au magistrat, fin de garde à vue et COPJ. Date, heure, qualité du rédacteur et objet pour chaque procès-verbal.' },
       { critere: 'Procès-verbal de fouille du véhicule rédigé intégralement', points: 2, attendu: 'En-tête, numéro de procédure, cadre de flagrance (art. 53 et suivants), extension de compétence, présence constante et effective du gardé à vue, description des découvertes, saisies et scellés numérotés, déclarations de l’intéressé, lecture et signatures.' },
@@ -195,38 +213,64 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
       {
         titre: 'Corrigé structuré — Cadre et qualifications de départ',
         paragraphes: [
-          'Proposition de corrigé d’entraînement, calquée sur la correction fournie en formation : d’autres choix stratégiques sont possibles s’ils respectent le formalisme et la logique d’enquête. L’enquête est menée en flagrant délit (art. 53 et suivants du code de procédure pénale) : l’infraction vient de se commettre, l’auteur est désigné par la clameur du témoin et le véhicule est identifié.',
-          'Deux qualifications structurent la procédure dès la saisine : le vol commis dans un local d’habitation en pénétrant dans les lieux par effraction, par une personne dissimulant volontairement son visage (art. 311-4 et 311-5 du code pénal), et les menaces de mort avec ordre de remplir une condition (art. 222-18 du code pénal), la condition étant ici de laisser partir l’auteur (« Dégage papy, sinon… »).',
+          'Proposition de corrigé d’entraînement du site (reconstruction pédagogique, pas une correction de formation) : d’autres choix stratégiques sont possibles s’ils respectent le formalisme et la logique d’enquête. L’enquête est menée en flagrant délit (art. 53 et suivants du code de procédure pénale) : l’infraction vient de se commettre, l’auteur est désigné par la clameur du témoin et le véhicule est identifié.',
+          'Deux qualifications structurent la procédure dès la saisine : le vol commis dans un local d’habitation en pénétrant dans les lieux par effraction, par une personne dissimulant volontairement son visage (art. 311-4 et 311-5 du code pénal), et les menaces de mort avec ordre de remplir une condition (art. 222-18 du code pénal), la condition étant ici de laisser partir l’auteur (« Dégage papy, sinon je te fracasse la tête ! »).',
+          'Discussion attendue sur les menaces (ne pas les affirmer sans la mener) : la condition est caractérisée — « Dégage » est un ordre de remplir une condition, s’écarter et laisser partir l’auteur ; c’est elle qui fait basculer de l’article 222-17 (menace sans condition) vers l’article 222-18 (menace avec ordre de remplir une condition), comme le rappelle la fiche « menaces » du site (données essentielles des infractions : sans l’ordre, ce n’est pas l’article 222-18 mais l’article 222-17). Point de vigilance documenté : le second alinéa de l’article 222-18 vise la menace de mort ; « je te fracasse la tête » menace une atteinte grave à l’intégrité dont le caractère mortel peut se discuter. La qualification retenue à titre principal est donc l’article 222-18 alinéa 2 (menace de mort avec condition), avec repli explicite sur l’alinéa 1 du même article si le magistrat ne retient pas la menace de mort — dans les deux cas, l’article 222-18 est le bon texte, pas l’article 222-17.',
         ],
       },
       {
         titre: 'Articulation attendue — Première soirée (6 novembre)',
-        paragraphes: [
-          'PV 01, 21 h 40, agent de police judiciaire de la brigade anti-criminalité : saisine et transport au 42 rue Anatole France à Villeurbanne ; appel de M. FELDMAN, description de l’auteur cagoulé et ganté, menaces, porte fracturée, recherches sur le véhicule AD-479-CZ (non signalé volé, au nom de Mme DARCY), diffusion du véhicule, avis à l’officier de police judiciaire.',
-          'PV 02, 21 h 55, officier de police judiciaire : transport et constatations au domicile de Mme LEROY ; préservation des traces et indices, assistance de l’identité judiciaire, traces de pesée sur le chambranle au niveau de la serrure, avis au parquet et à la hiérarchie, annexes (plan des lieux, album photographique). PV 03, 22 h 15 : enquête de voisinage, négative, pas de vidéoprotection.',
-          'PV 04, 22 h 45, officier de police judiciaire : audition et plainte de M. FELDMAN contre X pour les menaces ; auteur non reconnaissable car cagoulé ; information des droits de la victime, remise du récépissé de déclaration et de la copie du procès-verbal. PV 05, 22 h 50 : recherches sur Mme DARCY, inconnue des services, mise en observation du véhicule au fichier des véhicules signalés.',
-          'PV 06, 23 h 20, officier de police judiciaire : contact téléphonique avec Mme LEROY ; lien entre Mme DARCY et son ex-concubin Arsène LEBLUY, séparation conflictuelle, machine à café Riviera & Bar réclamée, nouvelle adresse à Vienne, plainte annoncée le lendemain. PV 07, 23 h 30 : recherches sur M. LEBLUY, inconnu des services, vérification d’adresse auprès du service territorialement compétent.',
-          'PV 08, 23 h 40 : compte rendu au magistrat du parquet de Lyon et poursuite des investigations en extension de compétence au domicile de M. LEBLUY. PV 09, 23 h 45 : avis au parquet de Vienne, demande d’assistance de l’officier de police judiciaire territorialement compétent (art. 18 alinéa 3 du code de procédure pénale). Piège classique : oublier l’un des deux parquets alors que les faits et le domicile du suspect relèvent de ressorts différents.',
-        ],
+        paragraphes: [],
+        tableau: {
+          colonnes: ['N°', 'Heure', 'Rédacteur (qualité)', 'Objet', 'Apport / piège'],
+          lignes: [
+          ['PV 01', '21 h 40', 'Agent de police judiciaire de la brigade anti-criminalité', 'saisine et transport au 42 rue Anatole France à Villeurbanne', 'appel de M. FELDMAN, description de l’auteur cagoulé et ganté, menaces, porte fracturée, recherches sur le véhicule AD-479-CZ (non signalé volé, au nom de Mme DARCY), diffusion du véhicule, avis à l’officier de police judiciaire.'],
+          ['PV 02', '21 h 55', 'Officier de police judiciaire', 'transport et constatations au domicile de Mme LEROY', 'préservation des traces et indices, assistance de l’identité judiciaire, traces de pesée sur le chambranle au niveau de la serrure, avis au parquet et à la hiérarchie, annexes (plan des lieux, album photographique).'],
+          ['PV 03', '22 h 15', 'Non précisé dans le corrigé', 'enquête de voisinage, négative, pas de vidéoprotection.', '—'],
+          ['PV 04', '22 h 45', 'Officier de police judiciaire', 'audition et plainte de M. FELDMAN contre X pour les menaces', 'auteur non reconnaissable car cagoulé ; information des droits de la victime, remise du récépissé de déclaration et de la copie du procès-verbal.'],
+          ['PV 05', '22 h 50', 'Non précisé dans le corrigé', 'recherches sur Mme DARCY, inconnue des services, mise en observation du véhicule au fichier des véhicules signalés.', '—'],
+          ['PV 06', '23 h 20', 'Officier de police judiciaire', 'contact téléphonique avec Mme LEROY', 'lien entre Mme DARCY et son ex-concubin Arsène LEBLUY, séparation conflictuelle, machine à café Riviera & Bar réclamée, nouvelle adresse à Vienne, plainte annoncée le lendemain.'],
+          ['PV 07', '23 h 30', 'Non précisé dans le corrigé', 'recherches sur M. LEBLUY, inconnu des services, vérification d’adresse auprès du service territorialement compétent.', '—'],
+          ['PV 08', '23 h 40', 'Non précisé dans le corrigé', 'compte rendu au magistrat du parquet de Lyon et poursuite des investigations en extension de compétence au domicile de M. LEBLUY.', '—'],
+          ['PV 09', '23 h 45', 'Non précisé dans le corrigé', 'avis au parquet de Vienne, demande d’assistance de l’officier de police judiciaire territorialement compétent (art. 18 alinéa 3 du code de procédure pénale). Piège classique : oublier l’un des deux parquets alors que les faits et le domicile du suspect relèvent de ressorts différents.', '—'],
+          ],
+        },
       },
       {
         titre: 'Articulation attendue — Interpellation et garde à vue (7 novembre au matin)',
-        paragraphes: [
-          'PV 10, 6 h 15, officier de police judiciaire : transport et interpellation de M. LEBLUY à son domicile de Vienne, en extension de compétence, avec avis préalables aux parquets et assistance de l’officier territorialement compétent ; véhicule stationné devant le domicile ; à 7 h 00, palpation négative et information verbale du placement en garde à vue.',
-          'PV 11, 7 h 05 : notification du placement en garde à vue à compter de 7 h 00, pour les deux qualifications, avec les motifs de l’article 62-2 du code de procédure pénale (notamment permettre l’exécution des investigations, garantir la présentation devant le procureur et faire cesser ou prévenir le renouvellement de l’infraction), la durée maximale de 24 heures renouvelable une fois, et la notification complète des droits de l’article 63-1 : silence, interprète, avis d’un proche, de l’employeur ou des autorités consulaires, avocat, médecin, communication avec un tiers, consultation de certaines pièces et observations au magistrat ; remise du formulaire de déclaration des droits ; demande d’avocat commis d’office actée.',
-          'PV 12, 7 h 20 : avis au parquet de Lyon du placement en garde à vue (art. 63 du code de procédure pénale), à charge pour lui d’aviser le parquet de Vienne. Pièges de nullité : point de départ de la mesure à l’interpellation et non à l’arrivée au service, notification des droits sans délai, avis au procureur dès le placement.',
-          'PV 13, 7 h 30 : perquisition au domicile de M. LEBLUY, en sa présence constante et effective, avec assistance de l’officier territorialement compétent ; découverte dans la cuisine de la machine à café Riviera & Bar, saisie et placée sous scellé numéro UN. PV 14, 8 h 00 : fouille du véhicule Toyota Yaris, procès-verbal rédigé intégralement (voir ci-dessous). PV 15, 8 h 15 : convocation de Mme DARCY pour audition libre. PV 16, 8 h 20 : compte rendu aux parquets de Vienne (fin des opérations sur son ressort) et de Lyon (investigations réalisées).',
-          'PV 17, 9 h 00 : entretien de M. LEBLUY avec son avocat, mise à disposition des pièces consultables, entretien de 30 minutes. PV 18, 10 h 00 : première audition du gardé à vue, assisté de son avocat ; il confirme être l’ex-compagnon de Mme LEROY mais refuse de s’exprimer sur les faits ; avis de la prochaine audition. PV 19, 11 h 00 : plainte de Mme LEROY contre M. LEBLUY pour le vol ; présentation du scellé numéro UN, qu’elle reconnaît et dont elle demande la restitution ; droits de la victime, récépissé, facture annexée. PV 20, 12 h 00 : signalisation génétique du mis en cause, demande d’analyse et d’enregistrement annexée.',
-        ],
+        paragraphes: [],
+        tableau: {
+          colonnes: ['N°', 'Heure', 'Rédacteur (qualité)', 'Objet', 'Apport / piège'],
+          lignes: [
+          ['PV 10', '6 h 15', 'Officier de police judiciaire', 'transport et interpellation de M. LEBLUY à son domicile de Vienne, en extension de compétence, avec avis préalables aux parquets et assistance de l’officier territorialement compétent', 'véhicule stationné devant le domicile ; à 7 h 00, palpation négative et information verbale du placement en garde à vue.'],
+          ['PV 11', '7 h 05', 'Non précisé dans le corrigé', 'notification du placement en garde à vue à compter de 7 h 00, pour les deux qualifications, avec les motifs de l’article 62-2 du code de procédure pénale (notamment permettre l’exécution des investigations, garantir la présentation devant le procureur et faire cesser ou prévenir le renouvellement de l’infraction), la durée maximale de 24 heures renouvelable une fois, et la notification complète des droits de l’article 63-1 : silence, interprète, avis d’un proche, de l’employeur ou des autorités consulaires, avocat, médecin, communication avec un tiers, consultation de certaines pièces et observations au magistrat', 'remise du formulaire de déclaration des droits ; demande d’avocat commis d’office actée.'],
+          ['PV 12', '7 h 20', 'Non précisé dans le corrigé', 'avis au parquet de Lyon du placement en garde à vue (art. 63 du code de procédure pénale), à charge pour lui d’aviser le parquet de Vienne. Pièges de nullité : point de départ de la mesure à l’interpellation et non à l’arrivée au service, notification des droits sans délai, avis au procureur dès le placement.', '—'],
+          ['PV 13', '7 h 30', 'Non précisé dans le corrigé', 'perquisition au domicile de M. LEBLUY, en sa présence constante et effective, avec assistance de l’officier territorialement compétent', 'découverte dans la cuisine de la machine à café Riviera & Bar, saisie et placée sous scellé numéro UN.'],
+          ['PV 14', '8 h 00', 'Non précisé dans le corrigé', 'fouille du véhicule Toyota Yaris, procès-verbal rédigé intégralement (voir ci-dessous).', '—'],
+          ['PV 15', '8 h 15', 'Non précisé dans le corrigé', 'convocation de Mme DARCY pour audition libre.', '—'],
+          ['PV 16', '8 h 20', 'Non précisé dans le corrigé', 'compte rendu aux parquets de Vienne (fin des opérations sur son ressort) et de Lyon (investigations réalisées).', '—'],
+          ['PV 17', '9 h 00', 'Non précisé dans le corrigé', 'entretien de M. LEBLUY avec son avocat, mise à disposition des pièces consultables, entretien de 30 minutes.', '—'],
+          ['PV 18', '10 h 00', 'Non précisé dans le corrigé', 'première audition du gardé à vue, assisté de son avocat', 'il confirme être l’ex-compagnon de Mme LEROY mais refuse de s’exprimer sur les faits ; avis de la prochaine audition.'],
+          ['PV 19', '11 h 00', 'Non précisé dans le corrigé', 'plainte de Mme LEROY contre M. LEBLUY pour le vol', 'présentation du scellé numéro UN, qu’elle reconnaît et dont elle demande la restitution ; droits de la victime, récépissé, facture annexée.'],
+          ['PV 20', '12 h 00', 'Non précisé dans le corrigé', 'signalisation génétique du mis en cause, demande d’analyse et d’enregistrement annexée.', '—'],
+          ],
+        },
       },
       {
         titre: 'Articulation attendue — Audition libre, aveux et fin de garde à vue (7 novembre après-midi)',
-        paragraphes: [
-          'PV 21, 14 h 00 : notification des droits dans le cadre de l’audition libre de Mme DARCY, procès-verbal rédigé intégralement (voir ci-dessous). PV 22, 14 h 15 : audition libre de Mme DARCY ; prêt du véhicule en toute ignorance du projet de vol, présentation des scellés (aucun ne lui appartient), restitution de la clé de son véhicule. Son régime est celui du suspect entendu librement (art. 61-1), pas celui du simple témoin, car une complicité de vol est envisageable à ce stade.',
-          'PV 23, 15 h 00 : deuxième audition de M. LEBLUY, assisté de son avocat ; aveux circonstanciés, présentation des scellés UN à QUATRE, usage du pied-de-biche, gants et cagoule pour éviter l’identification, mensonge à Mme DARCY qui ignorait tout, menaces reconnues, accord pour la restitution de la machine à café.',
-          'PV 24, 16 h 30 : compte rendu au magistrat ; autorisation de restitution du scellé numéro UN à Mme LEROY, levée de la garde à vue à 18 h 00 avec remise d’une COPJ pour le 5 février 2024, classement sans suite envisagé pour Mme DARCY. PV 25, 17 h 00 : audition de Mme LEROY, bris du scellé numéro UN en sa présence, restitution de la machine à café, mise sous scellé numéro CINQ du bris de scellé. PV 26, 17 h 30 : plainte de M. FELDMAN contre M. LEBLUY désormais identifié, droits de la victime, prise de connaissance de la décision du magistrat.',
-          'PV 27, 17 h 45 : notification du déroulement et de la fin de la garde à vue ; rappel des diligences (avis à l’avocat, entretien, auditions) et fin de la mesure à 18 h 00 avec remise en liberté et COPJ. Au total, la procédure compte 27 procès-verbaux, transmis avec leur copie et les scellés.',
-        ],
+        paragraphes: [],
+        tableau: {
+          colonnes: ['N°', 'Heure', 'Rédacteur (qualité)', 'Objet', 'Apport / piège'],
+          lignes: [
+          ['PV 21', '14 h 00', 'Non précisé dans le corrigé', 'notification des droits dans le cadre de l’audition libre de Mme DARCY, procès-verbal rédigé intégralement (voir ci-dessous).', '—'],
+          ['PV 22', '14 h 15', 'Non précisé dans le corrigé', 'audition libre de Mme DARCY', 'prêt du véhicule en toute ignorance du projet de vol, présentation des scellés (aucun ne lui appartient), restitution de la clé de son véhicule. Son régime est celui du suspect entendu librement (art. 61-1), pas celui du simple témoin, car une complicité de vol est envisageable à ce stade.'],
+          ['PV 23', '15 h 00', 'Non précisé dans le corrigé', 'deuxième audition de M. LEBLUY, assisté de son avocat', 'aveux circonstanciés, présentation des scellés UN à QUATRE, usage du pied-de-biche, gants et cagoule pour éviter l’identification, mensonge à Mme DARCY qui ignorait tout, menaces reconnues, accord pour la restitution de la machine à café.'],
+          ['PV 24', '16 h 30', 'Non précisé dans le corrigé', 'compte rendu au magistrat', 'autorisation de restitution du scellé numéro UN à Mme LEROY, levée de la garde à vue à 18 h 00 avec remise d’une COPJ pour le 5 février 2024, classement sans suite envisagé pour Mme DARCY.'],
+          ['PV 25', '17 h 00', 'Non précisé dans le corrigé', 'audition de Mme LEROY, bris du scellé numéro UN en sa présence, restitution de la machine à café, mise sous scellé numéro CINQ du bris de scellé.', '—'],
+          ['PV 26', '17 h 30', 'Non précisé dans le corrigé', 'plainte de M. FELDMAN contre M. LEBLUY désormais identifié, droits de la victime, prise de connaissance de la décision du magistrat.', '—'],
+          ['PV 27', '17 h 45', 'Non précisé dans le corrigé', 'notification du déroulement et de la fin de la garde à vue', 'rappel des diligences (avis à l’avocat, entretien, auditions) et fin de la mesure à 18 h 00 avec remise en liberté et COPJ. Au total, la procédure compte 27 procès-verbaux, transmis avec leur copie et les scellés.'],
+          ],
+        },
       },
       {
         titre: 'Procès-verbal attendu n° 1 — Fouille du véhicule Toyota Yaris AD-479-CZ',
@@ -309,7 +353,7 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
     ],
     grille: [
       { critere: 'Présentation et clarté de l’appel', points: 3, attendu: 'Présentation (identité, service, qualité), objet de l’appel annoncé, plan suivi, propos concis et ordonné, vocabulaire professionnel.' },
-      { critere: 'Faits et qualification provisoire', points: 5, attendu: 'Faits rapportés fidèlement, sans ajout ; qualification discutée : vol avec violences et avec usage ou menace d’une arme (art. 311-4 et suivants du code pénal, à articuler selon le texte en vigueur), ITT de 6 jours rapportée, caractère provisoire de la qualification assumé.' },
+      { critere: 'Faits et qualification provisoire', points: 5, attendu: 'Faits rapportés fidèlement, sans ajout ; qualification discutée : vol avec violences et avec usage ou menace d’une arme (art. 311-4 et suivants du code pénal — point de vigilance : l’articulation exacte des circonstances aggravantes est présentée comme en suspens, avec renvoi à la fiche « Vol » du site, voir le corrigé), ITT de 6 jours rapportée, caractère provisoire de la qualification assumé.' },
       { critere: 'Mesures prises, éléments à charge et à décharge', points: 4, attendu: 'Interpellation, garde à vue et droits, saisies, vidéo, reconnaissance partielle ; dénégations du suspect rapportées honnêtement ; limites de l’identification dites sans les minimiser ni les gonfler.' },
       { critere: 'Décisions proposées', points: 4, attendu: 'Propositions motivées et hiérarchisées : investigations restantes, recherche du complice, prolongation de garde à vue si nécessaire, suites (présentation au parquet, convocation) ; demandes d’instructions formulées clairement.' },
       { critere: 'Réponses aux questions du magistrat', points: 3, attendu: 'Réponses exactes sur les délais, les droits, les scellés et la victime ; « je ne sais pas encore, je vérifie » plutôt qu’une invention.' },
@@ -326,7 +370,7 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
       {
         titre: 'Qualification provisoire et état de l’enquête',
         paragraphes: [
-          'Qualification provisoire : vol commis avec violences et avec usage ou menace d’une arme, les circonstances aggravantes des articles 311-4 et suivants du code pénal étant à articuler précisément dans la procédure ; les violences ayant entraîné une ITT de 6 jours sont absorbées dans la discussion du vol aggravé, sans double qualification hâtive. Préciser que la qualification reste provisoire et dépendra de l’identification du complice et des résultats vidéo.',
+          'Qualification provisoire : vol commis avec violences et avec usage ou menace d’une arme. Point de vigilance documenté : les sources du site ne permettent pas de trancher l’articulation exacte des circonstances aggravantes des articles 311-4 et suivants pour ce cumul (violences avec ITT de 6 jours et menace d’une arme) — la fiche « Vol » (rubrique Infractions, section « Circonstances aggravantes (art. 311-4 et s.) ») donne le vol avec violences ayant entraîné une ITT supérieure à 8 jours (art. 311-5) et le vol avec arme (art. 311-8), sans couvrir expressément ce cumul à ITT de 6 jours. À l’oral, on présente donc la qualification comme provisoire et en suspens sur ce point, on dit ce qui la fera évoluer (identification du complice, exploitation vidéo, évolution médicale), et on ne double pas hâtivement les qualifications : les violences sont discutées dans le cadre du vol aggravé.',
           'Mesures prises : garde à vue notifiée avec droits, avocat demandé et présent à la première audition, couteau et numéraire saisis et placés sous scellés, plainte de Mme Diallo recueillie avec notification de ses droits, vidéo saisie pour exploitation, diffusion du signalement du complice. Éléments à charge : proximité temporelle et géographique, couteau et somme correspondant à une partie du butin, reconnaissance de voix et de silhouette. Éléments à décharge et limites : dénégations constantes, explication de la trouvaille invérifiée, pas de reconnaissance faciale, empreintes et ADN en attente.',
         ],
       },
@@ -365,7 +409,7 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
           'Les violences sont-elles absorbées dans le vol aggravé, ou retenez-vous deux qualifications ?',
           'Qu’est-ce qui ferait basculer votre qualification ?',
         ],
-        attendu: 'La qualification est présentée comme provisoire et motivée par les circonstances : soustraction, violences pour s’emparer du butin et fuir, menace d’une arme ; l’ITT de 6 jours est rapportée sans en faire le pivot de la qualification. Le candidat discute l’articulation des circonstances aggravantes des articles 311-4 et suivants du code pénal sans double qualification hâtive, et dit ce qui la ferait évoluer (identification du complice, exploitation vidéo, évolution médicale).',
+        attendu: 'La qualification est présentée comme provisoire et motivée par les circonstances : soustraction, violences pour s’emparer du butin et fuir, menace d’une arme ; l’ITT de 6 jours est rapportée sans en faire le pivot de la qualification. Le candidat présente l’articulation des circonstances aggravantes des articles 311-4 et suivants du code pénal comme un point de vigilance en suspens (renvoi à la fiche « Vol » du site, qui ne couvre pas expressément ce cumul violences ITT de 6 jours / menace d’une arme), sans double qualification hâtive, et dit ce qui la ferait évoluer (identification du complice, exploitation vidéo, évolution médicale).',
       },
       {
         id: 'j1o-q2',
@@ -438,7 +482,7 @@ export function getExamenBlancSujet(id: string): ExamenBlancSujet | undefined {
  * l'API Premium, après soumission de la copie.
  */
 export function toPublicSujet(sujet: ExamenBlancSujet): ExamenBlancSujetPublic {
-  const { grille: _grille, corrige: _corrige, autoEvaluation: _autoEvaluation, jury, ...publicSujet } = sujet;
+  const { grille: _grille, grilleTitre: _grilleTitre, corrige: _corrige, autoEvaluation: _autoEvaluation, jury, ...publicSujet } = sujet;
   return {
     ...publicSujet,
     ...(jury
@@ -450,6 +494,7 @@ export function toPublicSujet(sujet: ExamenBlancSujet): ExamenBlancSujetPublic {
 export function toCorrection(sujet: ExamenBlancSujet): ExamenBlancCorrection {
   return {
     grille: sujet.grille,
+    grilleTitre: sujet.grilleTitre,
     corrige: sujet.corrige,
     autoEvaluation: sujet.autoEvaluation,
     juryAttendus: (sujet.jury ?? []).map((q) => ({ id: q.id, attendu: q.attendu })),

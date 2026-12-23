@@ -30,6 +30,26 @@ describe('gav-comparateur — données du comparateur (direction C)', () => {
     }
   });
 
+  it('entraînement : les 13 critères du comparatif sont tous testés, une question chacun', () => {
+    expect(GAV_ENTRAINEMENT).toHaveLength(GAV_CRITERES.length);
+    expect(new Set(GAV_ENTRAINEMENT.map((q) => q.critere))).toEqual(
+      new Set(GAV_CRITERES.map((c) => c.nom)),
+    );
+  });
+
+  it('entraînement : chaque feedback est sourcé par un article, cité aussi dans le pourquoi', () => {
+    for (const q of GAV_ENTRAINEMENT) {
+      expect(q.article).toMatch(/Art\.|CJPM/);
+      expect(q.pourquoi).toMatch(/art\.|Art\./);
+    }
+  });
+
+  it('entraînement : équilibre garde à vue / audition libre non devinable par majorité', () => {
+    const gav = GAV_ENTRAINEMENT.filter((q) => q.reponse === 0).length;
+    const al = GAV_ENTRAINEMENT.filter((q) => q.reponse === 1).length;
+    expect(Math.abs(gav - al)).toBeLessThanOrEqual(1);
+  });
+
   it('frise : plafonds convertis depuis la fiche, échelle linéaire vraie', () => {
     expect(GAV_REGIMES_FRISE).toHaveLength(GAV_DUREES.length);
     const plafonds = Object.fromEntries(GAV_REGIMES_FRISE.map((r) => [r.nom, r.plafondHeures]));
@@ -47,6 +67,12 @@ describe('gav-comparateur — données du comparateur (direction C)', () => {
       expect(r.plafondHeures).toBeLessThanOrEqual(GAV_FRISE_MAX_HEURES);
       expect(r.autorite.length).toBeGreaterThan(0);
       expect(r.condition.length).toBeGreaterThan(0);
+    }
+    // Durée initiale verrouillée : 24 h pour tous les régimes de garde à
+    // vue, dérogatoires compris — le reste n'est que prolongations. Seule
+    // la retenue du mineur de 10–13 ans (pas une GAV) part de 12 h.
+    for (const r of GAV_REGIMES_FRISE) {
+      expect(r.baseHeures).toBe(r.nom.startsWith('Retenue') ? 12 : 24);
     }
     // Linéarité : la largeur est exactement la proportion des heures.
     expect(frisePourcent(0)).toBe(0);

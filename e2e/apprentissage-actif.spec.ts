@@ -53,7 +53,8 @@ test.describe('apprentissage actif — comparateur GAV / audition libre (directi
     await comparateur.getByRole('button', { name: 'S’entraîner' }).click();
     await expect(comparateur.getByText(/peut quitter les locaux à tout moment/)).toBeVisible();
     await comparateur.getByRole('button', { name: 'Audition libre', exact: true }).click();
-    await expect(comparateur.getByText(/Aucune contrainte en audition libre/)).toBeVisible();
+    await expect(comparateur.getByText(/aucune contrainte en audition libre/)).toBeVisible();
+    await expect(comparateur.getByText(/Art\. 61-1 CPP/)).toBeVisible();
   });
 
   test('frise des délais : changer de régime met à jour le plafond affiché', async ({ page }) => {

@@ -7,6 +7,7 @@ import { ChevronDown, Eye, EyeOff, HelpCircle, ListOrdered, Maximize2, Minimize2
 
 import { CorrigeAnnotePanel } from '@/components/atelier/CorrigeAnnotePanel';
 import { ModelePVOfficielLayout } from '@/components/modeles-pv/ModelePVOfficielLayout';
+import { ElementsObligatoiresChecklist } from '@/components/redaction-pv/ElementsObligatoiresChecklist';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useToast } from '@/components/ui/use-toast';
@@ -905,6 +906,12 @@ function RedactionPVAtelierInner({
                 ))}
               </ul>
             </div>
+
+            <ElementsObligatoiresChecklist
+              key={`${sujet.id}-${result.elements.length}`}
+              elementsObligatoires={sujet.elementsObligatoires}
+              elementsCorrection={result.elements}
+            />
 
             <div className='grid gap-4 md:grid-cols-2'>
               <div className='rounded-lg bg-white p-4'>

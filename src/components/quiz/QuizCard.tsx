@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CheckCircle, XCircle } from 'lucide-react';
 
+import { QuizSyntheseTable } from '@/components/quiz/QuizSyntheseTable';
 import { Button } from '@/components/ui/button';
 import type { QuizAnswerResponse } from '@/features/entrainement/types';
 import { cn } from '@/utils/cn';
@@ -195,6 +196,7 @@ export function QuizCard({
                   {article}
                 </span>
               ) : null}
+              {feedback?.synthese ? <QuizSyntheseTable synthese={feedback.synthese} /> : null}
               <Button type="button" className="min-h-[52px] w-full" onClick={handleContinue}>
                 Continuer →
               </Button>

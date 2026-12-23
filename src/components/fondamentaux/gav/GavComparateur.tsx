@@ -171,6 +171,28 @@ export function GavComparateur({ criteres, questions, sm2CardIds }: GavComparate
               <p className='font-ij-display text-xl font-semibold text-ij-text'>
                 Résultat : {bonnes} / {questions.length}
               </p>
+              <div className='mt-4 overflow-x-auto'>
+                <table className='w-full border-collapse text-left text-sm'>
+                  <thead>
+                    <tr className='border-b border-ij-border text-xs uppercase tracking-[0.06em] text-ij-text-muted'>
+                      <th scope='col' className='py-2 pr-3 font-bold'>Fait</th>
+                      <th scope='col' className='py-2 pr-3 font-bold'>Statut correct</th>
+                      <th scope='col' className='py-2 font-bold'>Article</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {questions.map((q) => (
+                      <tr key={q.critere} className='border-b border-ij-border/40 align-top'>
+                        <td className='py-2 pr-3 leading-relaxed text-ij-text'>{q.fait}</td>
+                        <td className='py-2 pr-3 font-semibold text-ij-text'>
+                          {q.reponse === 0 ? 'Garde à vue' : 'Audition libre'}
+                        </td>
+                        <td className='py-2 whitespace-nowrap text-ij-text-muted'>{q.article}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               {erreurs.length > 0 ? (
                 <div className='mt-3 rounded-xl border border-dashed border-ij-accent/60 bg-ij-accent-soft/50 p-4 text-sm leading-relaxed text-ij-text'>
                   <p className='font-semibold'>À revoir en Par cœur :</p>
@@ -201,10 +223,10 @@ export function GavComparateur({ criteres, questions, sm2CardIds }: GavComparate
             </div>
           ) : question ? (
             <div>
-              <p className='text-xs font-bold uppercase tracking-[0.08em] text-ij-accent'>
-                Critère : {question.critere}
-              </p>
-              <p className='mt-2 font-ij-display text-lg font-semibold leading-snug text-ij-text'>
+              {/* Le critère n'est pas affiché avant la réponse : le nommer
+                  transformerait l'identification du statut en lecture. Il
+                  n'apparaît qu'avec le feedback, ci-dessous. */}
+              <p className='font-ij-display text-lg font-semibold leading-snug text-ij-text'>
                 « {question.fait} »
               </p>
               <p className='mt-1 text-sm text-ij-text-muted'>De quel statut s’agit-il ?</p>
@@ -242,7 +264,10 @@ export function GavComparateur({ criteres, questions, sm2CardIds }: GavComparate
                       : 'bg-ij-danger/10 text-ij-text'
                   }`}
                 >
-                  <p>
+                  <p className='text-xs font-bold uppercase tracking-[0.08em] text-ij-accent'>
+                    Critère : {question.critere}
+                  </p>
+                  <p className='mt-1'>
                     <strong>{choix === question.reponse ? 'Exact. ' : 'Non — c’était l’autre statut. '}</strong>
                     {question.pourquoi}
                   </p>

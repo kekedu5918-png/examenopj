@@ -27,9 +27,23 @@ class MemoryStore implements QuotaReservationStore {
   }
 }
 
+const structuredCorrection = JSON.stringify({
+  note: 12,
+  elements: [
+    {
+      intitule: 'Éléments à décharge',
+      statut: 'absent',
+      commentaire: 'Pièce n° 4 (audition du mis en cause) non exploitée : la légitime défense invoquée est omise.',
+    },
+  ],
+  pointsForts: ['Chronologie claire'],
+  pointsAmeliorer: ['Rapporter les éléments à décharge'],
+  commentaireGeneral: 'Rapport structuré, décharge à compléter.',
+});
+
 const okFetch = (async () =>
   new Response(
-    JSON.stringify({ choices: [{ message: { content: 'Note : 12/20. …' } }] }),
+    JSON.stringify({ choices: [{ message: { content: structuredCorrection } }] }),
     { status: 200, headers: { 'Content-Type': 'application/json' } },
   )) as typeof fetch;
 
@@ -69,6 +83,98 @@ describe('correction rapport IA — Premium, quota, contexte borné, erreurs hon
     expect(res.body.correction).toContain('12/20');
     expect(res.body.usage).toEqual({ today: 1, limit: 5, remaining: 4 });
     expect(store.slots.size).toBe(1);
+  });
+
+  it('sortie structurée alignée sur l’atelier PV : result.elements Rubrique | Statut | Pièce citée', async () => {
+    const res = await handleCorrectionRapport(req(validBody), deps());
+    expect(res.status).toBe(200);
+    const result = res.body.result as {
+      note: number;
+      elements: { intitule: string; statut: string; commentaire: string }[];
+    };
+    expect(result.note).toBe(12);
+    expect(result.elements).toHaveLength(1);
+    expect(result.elements[0]?.statut).toBe('absent');
+    expect(result.elements[0]?.commentaire).toContain('Pièce n° 4');
+  });
+
+  it('sujet d’atelier : le prompt reçoit les pièces du dossier et le corrigé annoté, correction persistée', async () => {
+    const store = new MemoryStore();
+    let prompt = '';
+    const fetchFn = (async (_url: unknown, init?: { body?: string }) => {
+      prompt = String(init?.body ?? '');
+      return new Response(
+        JSON.stringify({ choices: [{ message: { content: structuredCorrection } }] }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+    }) as unknown as typeof fetch;
+    const persisted: unknown[] = [];
+    const res = await handleCorrectionRapport(
+      req({ ...validBody, sujetId: 'sujet-test' }),
+      deps({
+        store,
+        fetchFn,
+        getSujetRapport: async () => ({
+          id: 'sujet-test',
+          titre: 'Affaire TEST',
+          contexte: 'Contexte du dossier test.',
+          structureAttendue: ['Faits', 'Éléments à décharge'],
+          pieces: [
+            {
+              numero: 'Pièce n° 4',
+              type: "PV d'audition du mis en cause",
+              contenu: 'CONTENU-PIECE-UNIQUE : le mis en cause invoque la légitime défense.',
+            },
+          ],
+          corrigeAnnote: {
+            plan: ['Faits puis décharge'],
+            mentionsCles: ['MENTION-CLE-UNIQUE : ne pas omettre la légitime défense invoquée.'],
+            pieges: ['Écarter la version du mis en cause'],
+            articulation: ['Rapport de synthèse'],
+          },
+        }),
+        persistCorrection: async (entry) => {
+          persisted.push(entry);
+        },
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect(prompt).toContain('CONTENU-PIECE-UNIQUE');
+    expect(prompt).toContain('MENTION-CLE-UNIQUE');
+    expect(prompt).toContain('Pièces du dossier');
+    expect(prompt).toContain('Corrigé annoté du dossier');
+    expect(persisted).toHaveLength(1);
+    expect(persisted[0]).toMatchObject({ sujetId: 'sujet-test', note: 12 });
+  });
+
+  it('sujet inconnu : 404 avant réservation, aucun appel IA', async () => {
+    const store = new MemoryStore();
+    let fetchCalls = 0;
+    const fetchFn = (async () => {
+      fetchCalls += 1;
+      return new Response('{}', { status: 200 });
+    }) as typeof fetch;
+    const res = await handleCorrectionRapport(
+      req({ ...validBody, sujetId: 'inconnu' }),
+      deps({ store, fetchFn, getSujetRapport: async () => undefined }),
+    );
+    expect(res.status).toBe(404);
+    expect(res.body.code).toBe('sujet_not_found');
+    expect(fetchCalls).toBe(0);
+    expect(store.slots.size).toBe(0);
+  });
+
+  it('réponse IA non structurée pour un rapport : 503 et slot libéré, aucune fausse correction', async () => {
+    const store = new MemoryStore();
+    const fetchFn = (async () =>
+      new Response(
+        JSON.stringify({ choices: [{ message: { content: 'Note : 12/20 en texte libre.' } }] }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      )) as typeof fetch;
+    const res = await handleCorrectionRapport(req(validBody), deps({ store, fetchFn }));
+    expect(res.status).toBe(503);
+    expect(res.body.result).toBeUndefined();
+    expect(store.slots.size).toBe(0);
   });
 
   it('non connecté 401, non Premium 403, aucun appel IA ni réservation', async () => {

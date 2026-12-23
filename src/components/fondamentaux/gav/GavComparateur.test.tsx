@@ -61,6 +61,31 @@ describe('GavComparateur — direction C', () => {
     });
   });
 
+  it('entraînement : critère masqué avant la réponse, écran final en tableau sourcé', () => {
+    render(
+      <GavComparateur criteres={GAV_CRITERES} questions={GAV_ENTRAINEMENT} sm2CardIds={SM2_IDS} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'S’entraîner' }));
+    // Le nom du critère ne doit pas transformer l'identification en lecture.
+    expect(screen.queryByText(/Critère :/)).toBeNull();
+    for (const q of GAV_ENTRAINEMENT) {
+      fireEvent.click(
+        screen.getByRole('button', { name: q.reponse === 0 ? 'Garde à vue' : 'Audition libre' }),
+      );
+      expect(screen.getByText(`Critère : ${q.critere}`)).toBeTruthy();
+      fireEvent.click(
+        screen.getByRole('button', {
+          name: /Question suivante|Voir mon résultat/,
+        }),
+      );
+    }
+    expect(screen.getByText(`Résultat : ${GAV_ENTRAINEMENT.length} / ${GAV_ENTRAINEMENT.length}`)).toBeTruthy();
+    // Tableau final Fait | Statut correct | Article.
+    expect(screen.getByText('Statut correct')).toBeTruthy();
+    expect(screen.getByText('Art. 61-1, 5° CPP')).toBeTruthy();
+    expect(screen.getByText('Art. 62 CPP')).toBeTruthy();
+  });
+
   it('entraînement : une bonne réponse ne note rien', () => {
     render(
       <GavComparateur criteres={GAV_CRITERES} questions={GAV_ENTRAINEMENT} sm2CardIds={SM2_IDS} />,
@@ -75,10 +100,17 @@ describe('GavComparateur — direction C', () => {
 describe('GavFriseDelais — échelle vraie', () => {
   afterEach(() => cleanup());
 
+  it('affiche les 7 régimes simultanément sur la même échelle', () => {
+    render(<GavFriseDelais regimes={GAV_REGIMES_FRISE} />);
+    for (const r of GAV_REGIMES_FRISE) {
+      expect(screen.getByRole('button', { name: new RegExp(r.nom.replace(/[()«»]/g, '.')) })).toBeTruthy();
+    }
+  });
+
   it('affiche le plafond du régime sélectionné et ses autorité/condition', () => {
     render(<GavFriseDelais regimes={GAV_REGIMES_FRISE} />);
     expect(screen.getByText(/plafond 48 h/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Terrorisme (706-73 11°)' }));
+    fireEvent.click(screen.getByRole('button', { name: /Terrorisme \(706-73 11°\)/ }));
     expect(screen.getByText(/plafond 144 h/)).toBeTruthy();
     expect(screen.getByText(/JLD, présentation obligatoire/)).toBeTruthy();
   });

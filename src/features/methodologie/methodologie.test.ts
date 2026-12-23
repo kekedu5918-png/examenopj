@@ -12,6 +12,7 @@ import {
   etapeRecommandee,
   GRILLES,
   PARCOURS_ETAPES,
+  recommandationsDiagnostic,
 } from './data';
 import { gradeMethodeAnswer, methodeQuestionDTOs } from './diagnostic-questions';
 
@@ -155,5 +156,34 @@ describe('diagnostic — QCM méthode côté serveur', () => {
     expect(etapeRecommandee({ connaissances: 0.2, methode: 0.9, temps: 0.9 }).numero).toBe(1);
     expect(etapeRecommandee({ connaissances: 0.9, methode: 0.5, temps: 0.9 }).numero).toBe(2);
     expect(etapeRecommandee({ connaissances: 0.9, methode: 0.9, temps: 0.9 }).numero).toBe(3);
+  });
+
+  it('recommandations par axe : tableau actionnable, QCM et délais séparés', () => {
+    const rows = recommandationsDiagnostic(
+      { connaissances: 0.2, methode: 0.5, temps: 0.5 },
+      { scoreQcm: 0.5, finiATemps: false },
+    );
+    expect(rows.map((r) => r.axe)).toEqual([
+      'Connaissances (mini-sujet épreuve 1)',
+      'Méthode (mini-articulation)',
+      'Réflexes méthode (QCM)',
+      'Délais des rédactions',
+    ]);
+    for (const r of rows) {
+      expect(r.action.length).toBeGreaterThan(20);
+      expect(r.href.startsWith('/')).toBe(true);
+      expect(r.cta.length).toBeGreaterThan(5);
+    }
+    // Scores QCM purs, jamais mélangés aux délais.
+    expect(rows[2]!.score).toBe('50 %');
+    // Délais : booléen honnête, pas un pourcentage fabriqué.
+    expect(rows[3]!.score).toBe('Non tenus');
+    const aTemps = recommandationsDiagnostic(
+      { connaissances: 0.9, methode: 0.9, temps: 0.9 },
+      { scoreQcm: 1, finiATemps: true },
+    );
+    expect(aTemps[3]!.score).toBe('Tenus');
+    // L’action s’adapte au score de l’axe.
+    expect(aTemps[0]!.href).not.toBe(rows[0]!.href);
   });
 });

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import { OralEntrainementClient } from '@/components/methodo/OralEntrainementClient';
 import { OralRecorder } from '@/components/methodo/OralRecorder';
 import { COPIE_COMPLETE_E2, COPIES_CALIBRATION_E1, COPIES_CALIBRATION_E2, ETIQUETTE_COPIES, SUJET_CALIBRATION_E1, SUJET_CALIBRATION_E2 } from '@/data/methodo/copies-calibration';
 import { TOUS_MICRO } from '@/data/methodo/exercices-micro';
@@ -342,7 +343,6 @@ export function PlanJournalierSection({
 }
 
 export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): ReactNode {
-  const sujet = SUJETS_ORAL[0];
   return (
     <section aria-label='Entraînement oral'>
       <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Oral : s’entraîner seul, comme en salle</h2>
@@ -352,30 +352,12 @@ export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): R
       <div className='mt-4'>
         <OralRecorder preparationMinutes={40} fallbackText={PROTOCOLE_ENREGISTREMENT[1]} />
       </div>
-      <div className='mt-4 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-        <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>Sujet tiré (exemple) : {sujet.titre}</h3>
-        {sujet.enonce.map((p, i) => (
-          <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
-        ))}
-        <p className='mt-2 text-sm font-semibold text-[#111113]'>Tous les sujets :</p>
-        <ul className='mt-1 list-disc pl-5 text-sm text-[#5f5f64]'>
-          {SUJETS_ORAL.map((s) => (
-            <li key={s.id}>{s.titre}</li>
-          ))}
-        </ul>
+      <div className='mt-4'>
+        <OralEntrainementClient sujets={SUJETS_ORAL} grille={GRILLE_ORAL} fullAccess={fullAccess} />
       </div>
       <div className='mt-4 grid gap-3 lg:grid-cols-2'>
         <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-          <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>Grille d’écoute /20 (reconstruction pédagogique)</h3>
-          <ul className='mt-2 space-y-1.5'>
-            {GRILLE_ORAL.map((g) => (
-              <li key={g.critere} className='text-sm text-[#111113]'>
-                <strong>{g.points} — {g.critere}.</strong>{' '}
-                {fullAccess ? <span className='text-[#5f5f64]'>{g.attendu}</span> : null}
-              </li>
-            ))}
-          </ul>
-          <h3 className={`${SERIF} mt-5 text-lg font-bold text-[#111113]`}>S’enregistrer</h3>
+          <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>S’enregistrer</h3>
           {PROTOCOLE_ENREGISTREMENT.map((p, i) => (
             <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
           ))}

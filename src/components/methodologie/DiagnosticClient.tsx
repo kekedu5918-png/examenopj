@@ -10,6 +10,7 @@ import {
   DIAGNOSTIC_MINI_SUJET_E1,
   etapeRecommandee,
   type ProfilDiagnostic,
+  recommandationsDiagnostic,
 } from '@/features/methodologie/data';
 import {
   appendDiagnosticEntry,
@@ -443,11 +444,53 @@ export function DiagnosticClient() {
           <div className='mt-5 space-y-4'>
             <BarreProfil label='Connaissances (mini-sujet épreuve 1)' part={profil.connaissances} />
             <BarreProfil label='Méthode (mini-articulation)' part={profil.methode} />
-            <BarreProfil label='Temps et réflexes (QCM méthode, délais tenus)' part={profil.temps} />
+            <BarreProfil label='Réflexes méthode (QCM)' part={scoreQcm} />
+            <div>
+              <div className='flex items-baseline justify-between'>
+                <span className='text-sm font-semibold text-ij-text'>Délais des rédactions</span>
+                <span className='font-ij-mono text-sm font-bold text-ij-accent'>{finiATemps ? 'Tenus' : 'Non tenus'}</span>
+              </div>
+              <p className='mt-1 text-sm text-ij-text-muted'>
+                {finiATemps
+                  ? 'Les deux rédactions ont été terminées dans le temps imparti.'
+                  : 'Au moins une rédaction a dépassé le temps imparti.'}
+              </p>
+            </div>
           </div>
+          <p className='mt-3 text-xs leading-relaxed text-ij-text-muted'>
+            QCM et délais sont affichés séparément : le QCM mesure les réflexes de méthode, les délais disent seulement si tu as
+            fini à temps. L’axe « Temps » conservé dans l’historique ci-dessous combine les deux (score du QCM, plafonné à 50 % si
+            un délai n’a pas été tenu).
+          </p>
           <p className='mt-5 rounded-xl bg-ij-accent-soft px-4 py-3 text-sm leading-relaxed text-ij-text'>
             <strong>Étape d’entrée recommandée : {recommandation.numero}.</strong> {recommandation.message}
           </p>
+          <div className='mt-5 overflow-x-auto'>
+            <table className='w-full border-collapse text-left text-sm'>
+              <caption className='pb-2 text-left font-display text-base font-bold text-ij-text'>Quoi faire, axe par axe</caption>
+              <thead>
+                <tr className='border-b border-ij-border text-ij-text-muted'>
+                  <th scope='col' className='py-2 pr-3 font-semibold'>Axe</th>
+                  <th scope='col' className='py-2 pr-3 font-semibold'>Score</th>
+                  <th scope='col' className='py-2 font-semibold'>Action concrète</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recommandationsDiagnostic(profil, { scoreQcm, finiATemps }).map((r) => (
+                  <tr key={r.axe} className='border-b border-ij-border/60 align-top'>
+                    <th scope='row' className='py-2 pr-3 font-semibold text-ij-text'>{r.axe}</th>
+                    <td className='py-2 pr-3 font-ij-mono font-bold text-ij-accent'>{r.score}</td>
+                    <td className='py-2 text-ij-text'>
+                      {r.action}{' '}
+                      <Link href={r.href} className='font-semibold text-ij-accent underline underline-offset-4'>
+                        {r.cta}
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div className='mt-5 flex flex-wrap gap-3'>
             <Link
               href='/methodologie/parcours'

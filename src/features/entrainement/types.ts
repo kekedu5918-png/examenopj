@@ -68,9 +68,17 @@ export type QuizAnswerResponse = {
   expectedAnswer: string;
   explanation: string;
   article: string | null;
+  /** Tableau de synthèse du cluster comparatif, le cas échéant (révélé après réponse). */
+  synthese: import('@/data/types').QuizSynthese | null;
 };
 
-export type FlashcardFacet = 'materiel' | 'moral' | 'materielMoral';
+/**
+ * Facettes d'une carte. `legal` (lot corrections entraînements,
+ * 2026-12-23) : définition et cadre légal de l'infraction — la facette
+ * des cartes `-legal`, qui n'ont ni élément matériel ni élément moral
+ * propres et n'étaient jouables dans aucun mode avant ce lot.
+ */
+export type FlashcardFacet = 'materiel' | 'moral' | 'materielMoral' | 'legal';
 export type ContentStudyMode = 'materiel' | 'moral' | 'mixed';
 
 export type FlashcardRectoDTO = {

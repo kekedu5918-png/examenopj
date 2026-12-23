@@ -518,3 +518,74 @@ export function etapeRecommandee(profil: ProfilDiagnostic): { numero: number; me
     message: 'Bases et méthode sont là : entre à l’étape 3 (sujets partiels chronométrés) et passe vite aux sujets entiers en conditions réelles.',
   };
 }
+
+export type RecommandationAxeDiagnostic = {
+  axe: string;
+  /** Score affiché tel quel : pourcentage, ou « Tenus » / « Non tenus » pour les délais. */
+  score: string;
+  action: string;
+  href: string;
+  cta: string;
+};
+
+const pct = (part: number) => `${Math.round(part * 100)} %`;
+
+/**
+ * Actions concrètes par axe, construites uniquement depuis les scores déjà
+ * calculés par le diagnostic (aucune donnée nouvelle). L'ancien axe unique
+ * « temps » est séparé en deux indicateurs honnêtes : le score du QCM
+ * méthode (`scoreQcm`, pur) et le respect des délais des deux rédactions
+ * (`finiATemps`, booléen — jamais converti en pourcentage fabriqué).
+ * `profil.temps` reste calculé comme avant pour l'étape recommandée et
+ * l'historique local : c'est le QCM plafonné à 50 % si un délai a sauté.
+ */
+export function recommandationsDiagnostic(
+  profil: ProfilDiagnostic,
+  details: { scoreQcm: number; finiATemps: boolean },
+): RecommandationAxeDiagnostic[] {
+  return [
+    {
+      axe: 'Connaissances (mini-sujet épreuve 1)',
+      score: pct(profil.connaissances),
+      action:
+        profil.connaissances < 0.4
+          ? 'Reprends les qualifications dans les fiches fondamentaux, puis refais un mini-sujet.'
+          : profil.connaissances < 0.7
+            ? 'Travaille la démonstration dans l’ordre de la copie (matériel, moral, phrase légale) avec la méthode de l’épreuve 1.'
+            : 'Entretiens par des sujets partiels chronométrés, notés avec les grilles /20.',
+      href: profil.connaissances < 0.4 ? '/fondamentaux' : profil.connaissances < 0.7 ? '/methodologie/epreuve-1' : '/methodologie/grilles',
+      cta: profil.connaissances < 0.4 ? 'Ouvrir les fiches fondamentaux' : profil.connaissances < 0.7 ? 'Voir la méthode épreuve 1' : 'Ouvrir les grilles /20',
+    },
+    {
+      axe: 'Méthode (mini-articulation)',
+      score: pct(profil.methode),
+      action:
+        profil.methode < 0.4
+          ? 'Reprends les formes par cœur : cartouches, en-têtes et plan type (étape 1 du parcours).'
+          : profil.methode < 0.7
+            ? 'Enchaîne les gestes un par un en ciblant tes familles d’erreurs dans le catalogue.'
+            : 'Teste l’articulation en exercice chronométré, cartouches dans l’ordre.',
+      href: profil.methode < 0.4 ? '/methodologie/epreuve-1' : profil.methode < 0.7 ? '/methodologie/erreurs' : '/entrainement/articulation',
+      cta: profil.methode < 0.4 ? 'Voir les formes par cœur (épreuve 1)' : profil.methode < 0.7 ? 'Travailler mes familles d’erreurs' : 'Faire l’exercice d’articulation',
+    },
+    {
+      axe: 'Réflexes méthode (QCM)',
+      score: pct(details.scoreQcm),
+      action:
+        details.scoreQcm < 0.7
+          ? 'Relis les découpages de temps et la règle de repli de l’épreuve 2, puis refais un diagnostic pour retester ces réflexes.'
+          : 'Réflexes en place : maintiens-les en conditions réelles, minuteur visible.',
+      href: details.scoreQcm < 0.7 ? '/methodologie/epreuve-2' : '/methodologie/jour-j',
+      cta: details.scoreQcm < 0.7 ? 'Voir la méthode épreuve 2' : 'Préparer les conditions réelles',
+    },
+    {
+      axe: 'Délais des rédactions',
+      score: details.finiATemps ? 'Tenus' : 'Non tenus',
+      action: details.finiATemps
+        ? 'Les deux rédactions ont été finies dans le temps : conserve ce rythme sur un sujet entier.'
+        : 'Au moins une rédaction a dépassé son délai : refais une partie chronométrée en t’arrêtant au minuteur, notée avec les grilles.',
+      href: details.finiATemps ? '/methodologie/jour-j' : '/methodologie/grilles',
+      cta: details.finiATemps ? 'Préparer un sujet entier' : 'Ouvrir les grilles /20',
+    },
+  ];
+}

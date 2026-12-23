@@ -277,6 +277,17 @@ function QuizItemWithFiche({
 
   return (
     <li className='rounded-xl border border-[#e3e6e2] bg-white p-4'>
+      {item.distinction ? (
+        <p className='mb-2'>
+          <span className='inline-flex rounded-full bg-[#e8efe9] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+            Question de distinction
+          </span>
+          <span className='mt-1 block text-xs leading-relaxed text-[#5f5f64]'>
+            Elle confronte cette fiche à une infraction voisine : c’est la distinction qu’elle
+            teste.
+          </span>
+        </p>
+      ) : null}
       <p className='[font-family:Georgia,serif] text-base font-semibold leading-snug text-[#111113]'>
         {item.question}
       </p>

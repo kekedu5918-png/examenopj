@@ -35,6 +35,7 @@ const ITEMS: RestitutionItem[] = [
     id: 'pubq1',
     question: 'Quel article définit le vol ?',
     options: ['Art. 311-1 C.P.', 'Art. 313-1 C.P.', 'Art. 314-1 C.P.', 'Art. 321-1 C.P.'],
+    distinction: false,
   },
   { kind: 'piege', etiquette: 'Piège', reveal: 'La soustraction doit être frauduleuse.' },
 ];
@@ -85,6 +86,23 @@ describe('FicheRestitution — Vérifie que tu sais', () => {
     await waitFor(() => expect(screen.getByText(/Bonne réponse/)).toBeTruthy());
     expect(recordParCoeur).not.toHaveBeenCalled();
     expect(localStorage.getItem(PAR_COEUR_STORAGE_KEY)).toBeNull();
+  });
+
+  it('question de distinction : étiquette visible, absente sur une question directe', () => {
+    const avecDistinction: RestitutionItem[] = [
+      {
+        kind: 'quiz',
+        id: 'pubq2',
+        question: 'Le meurtre commis avec préméditation (art. 221-3 C.P.) constitue :',
+        options: ['Un assassinat', 'Un meurtre simple', 'Un homicide involontaire', 'Un empoisonnement'],
+        distinction: true,
+      },
+    ];
+    render(<FicheRestitution infractionId='f01-p1-r0' items={avecDistinction} />);
+    expect(screen.getByText('Question de distinction')).toBeTruthy();
+    cleanup();
+    render(<FicheRestitution infractionId='f02-p1-r0' items={ITEMS} />);
+    expect(screen.queryByText('Question de distinction')).toBeNull();
   });
 
   it('piège : révélation puis « Je ne savais pas » note la fiche une seule fois', async () => {

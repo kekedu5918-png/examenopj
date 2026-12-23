@@ -81,6 +81,31 @@ describe('Auto-test fondamentaux — couverture parties 1 à 6', () => {
   });
 });
 
+describe('Auto-test fondamentaux — prescription de l’action publique (références corrigées)', () => {
+  it('aucune question ne cite plus « Art. 133-2 C.P.P. » (article du Code pénal, prescription des peines)', () => {
+    for (const questions of AUTOTEST_BANQUE.values()) {
+      for (const q of questions) {
+        expect(q.article).not.toContain('133-2');
+      }
+    }
+  });
+
+  it('classification : délais de droit commun 20/6/1 ans = art. 7 à 9 C.P.P. ; recel (délit continu) = art. 8 C.P.P.', () => {
+    const questions = AUTOTEST_BANQUE.get('classification-tripartite-application-loi')!;
+    const droitCommun = questions.find((q) => q.question.includes('Prescription de l’action publique de droit commun'))!;
+    expect(droitCommun.article).toBe('Art. 7 à 9 C.P.P.');
+    const recel = questions.find((q) => q.question.includes('infraction continue comme le recel'))!;
+    expect(recel.article).toBe('Art. 8 C.P.P.');
+  });
+
+  it('prescription-extinction : imprescriptibilité, mineurs et infraction occulte portent leurs articles C.P.P. propres', () => {
+    const questions = AUTOTEST_BANQUE.get('prescription-extinction')!;
+    expect(questions.find((q) => q.question.includes('imprescriptibles'))!.article).toBe('Art. 7 C.P.P.');
+    expect(questions.find((q) => q.question.includes('commise sur un mineur'))!.article).toBe('Art. 7 et 8 C.P.P.');
+    expect(questions.find((q) => q.question.includes('Abus de confiance'))!.article).toBe('Art. 8 et 9-1 C.P.P.');
+  });
+});
+
 describe('Auto-test fondamentaux procédure — distribution serveur', () => {
   it('la session ne contient ni bonne réponse, ni explication, ni article', () => {
     const session = createAutotestSession('garde-a-vue', deps);

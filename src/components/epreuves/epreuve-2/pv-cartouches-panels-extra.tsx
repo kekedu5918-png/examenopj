@@ -280,8 +280,7 @@ export function PanelFouillesPerquisitions() {
           </div>
           <PVDivider />
           <PVNote>
-            Hors heures légales → autorisation du JLD (art. 59 al. 1 CPP). En flagrance : heures de début à
-            perquisition débutée en dehors des heures.
+            Début entre 6 h et 21 h dans les trois cadres (art. 59 CPP) : mentionne l&apos;heure de début au PV. Hors heures légales, il faut une exception prévue par la loi (59-1, 706-89/90/91…) — la flagrance seule ne suffit pas.
           </PVNote>
         </PVCard>
       </AccBlock>

@@ -1,3 +1,4 @@
+import { SYNTHESE_MANDATS, SYNTHESE_PERQUISITIONS, SYNTHESE_PRESCRIPTIONS, SYNTHESE_TENTATIVE } from '@/data/quiz-syntheses';
 import { type QuizQuestion } from '@/data/types';
 
 /**
@@ -27,6 +28,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 0,
     theme: 12,
     domaine: 'Procédure pénale',
+    article: 'Art. 67 C.P.P.',
     explication:
       "Art. 67 C.P.P. : la prolongation de 8 jours de la flagrance est décidée par le procureur de la République, pour un crime ou un délit puni d'au moins 5 ans d'emprisonnement.",
   },
@@ -37,6 +39,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
+    article: 'Art. 63-1 C.P.P.',
     explication:
       "Dès le placement en garde à vue, la personne est immédiatement informée de ses droits (art. 63-1 C.P.P.) : faire prévenir un proche ou l'employeur (63-2), examen médical (63-3) et assistance d'un avocat (63-3-1).",
   },
@@ -52,6 +55,8 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 0,
     theme: 12,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_PERQUISITIONS,
+    article: 'Art. 59 C.P.P.',
     explication:
       'Art. 59 C.P.P. : les perquisitions au domicile ont lieu entre 6 h et 21 h, y compris en flagrance, sauf exceptions prévues par la loi ou autorisation du JLD dans les cas dérogatoires.',
   },
@@ -62,6 +67,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
+    article: 'Art. 78 C.P.P.',
     explication:
       "En enquête préliminaire, l'audition des témoins et des personnes susceptibles de fournir des renseignements repose sur l'article 78 C.P.P. L'article 62 vise, lui, l'enquête de flagrance.",
   },
@@ -77,6 +83,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 311-1 C. pén.',
     explication:
       "L'article 311-1 C. pén. définit le vol comme la soustraction frauduleuse de la chose d'autrui : ni violence ni menace ne sont requises, contrairement au vol aggravé ou à l'extorsion.",
   },
@@ -92,6 +99,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 313-1 C. pén.',
     explication:
       "L'escroquerie (art. 313-1 C. pén.) suppose une tromperie — fausse qualité, abus de qualité vraie ou manœuvres frauduleuses — qui détermine la victime à remettre un bien, des fonds ou un avantage.",
   },
@@ -107,6 +115,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 314-1 C. pén.',
     explication:
       "L'abus de confiance (art. 314-1 C. pén.) est le détournement de fonds ou de biens remis à charge de les rendre, de les représenter ou d'en faire un usage déterminé.",
   },
@@ -123,6 +132,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 321-1 C. pén.',
     explication:
       'Tu retiens le recel de l’art. 321-1 C.P. : dissimuler, détenir ou transmettre une chose en sachant qu’elle provient d’un crime ou d’un délit — ou bénéficier, en connaissance de cause, du produit de cette infraction. Le piège principal est le blanchiment : lui vise la justification mensongère de l’origine des biens, alors que le receleur, lui, détient la chose d’origine frauduleuse en le sachant.',
   },
@@ -139,6 +149,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 222-11 C. pén.',
     explication:
       "Des violences volontaires ayant entraîné une ITT supérieure à huit jours constituent un délit (art. 222-11 C. pén.) ; en deçà de ce seuil, sans circonstance aggravante, il s'agit d'une contravention.",
   },
@@ -155,6 +166,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 223-6 C. pén.',
     explication:
       'L’article 223-6 al. 2 C.P. punit l’abstention volontaire de porter assistance à une personne en péril alors que tu pouvais agir, personnellement ou en provoquant un secours, sans risque pour toi ou pour les tiers. Le piège de l’abstention malgré un risque grave est l’inverse du texte : s’il y avait un risque grave pour toi, l’infraction n’est pas constituée.',
   },
@@ -170,6 +182,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 6,
     domaine: 'DPS',
+    article: 'Art. 433-5 C. pén.',
     explication:
       "L'outrage (art. 433-5 C. pén.) vise les paroles, gestes, menaces, écrits ou images non rendus publics, adressés à une personne dépositaire de l'autorité publique dans l'exercice ou à l'occasion de ses fonctions et de nature à porter atteinte à sa dignité ou au respect dû à sa fonction.",
   },
@@ -185,6 +198,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 6,
     domaine: 'DPS',
+    article: 'Art. 433-6 C. pén.',
     explication:
       "La rébellion (art. 433-6 C. pén.) est le fait d'opposer une résistance violente à une personne dépositaire de l'autorité publique agissant pour l'exécution des lois, des ordres de l'autorité publique ou des décisions de justice.",
   },
@@ -216,6 +230,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
+    article: 'Art. 222-34 à 222-39 C. pén.',
     explication:
       'Tu retiens le trafic de stupéfiants (art. 222-34 à 222-39 C.P.) : production, fabrication, importation, exportation, transport, détention, offre et cession de substances classées. Le piège principal est la détention d’une faible quantité pour un usage exclusivement personnel : elle relève de l’usage, pas du trafic, qui suppose une logique de circulation ou de revente.',
   },
@@ -263,6 +278,8 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_PERQUISITIONS,
+    article: 'Art. 76 C.P.P.',
     explication:
       'En enquête préliminaire, la perquisition au domicile requiert l’assentiment exprès de l’occupant ; à défaut, elle ne peut avoir lieu que sur autorisation écrite et motivée du juge des libertés et de la détention, dans les cas prévus par l’art. 76 al. 4 C.P.P. Le piège principal est l’autorisation du seul procureur : elle ne suffit pas en préliminaire — c’est en flagrance que la perquisition peut se passer d’assentiment, et le juge d’instruction n’intervient, lui, que dans le cadre d’une information judiciaire.',
   },
@@ -278,6 +295,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
+    article: 'Art. 173-1 C.P.P.',
     explication:
       'En instruction, les requêtes en nullité d’intérêt privé sont enfermées dans des délais de forclusion (art. 173-1 C.P.P.) : passé ce délai, tu ne peux plus invoquer l’irrégularité des actes antérieurs. Le piège principal est l’absence de délai : croire que la nullité peut être soulevée à tout moment jusqu’au jugement, alors que la forclusion éteint justement cette possibilité.',
   },
@@ -288,6 +306,8 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 2,
     theme: 9,
     domaine: 'DPG',
+    synthese: SYNTHESE_PRESCRIPTIONS,
+    article: 'Art. 8 C.P.P.',
     explication:
       "L'action publique se prescrit par six années révolues en matière de délit (art. 8 C.P.P.), contre vingt ans pour les crimes et un an pour les contraventions.",
   },
@@ -298,6 +318,8 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
+    synthese: SYNTHESE_TENTATIVE,
+    article: 'Art. 121-5 C. pén.',
     explication:
       "Selon l'article 121-5 C. pén., la tentative est toujours punissable pour les crimes, punissable pour les délits seulement si la loi le prévoit expressément, et jamais pour les contraventions.",
   },
@@ -344,6 +366,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
+    article: 'Art. 62-2 C.P.P.',
     explication:
       'L’OPJ habilité peut placer en garde à vue une personne contre laquelle il existe des raisons plausibles de soupçonner une infraction punie d’emprisonnement, si la mesure est l’unique moyen d’atteindre l’un des objectifs de l’art. 62-2 C.P.P. ; le procureur contrôle la mesure mais n’a pas à l’autoriser au préalable. Le piège principal est l’autorisation préalable du JLD : le JLD n’intervient que pour certaines prolongations dérogatoires, pas pour le placement initial, qui relève de l’OPJ (art. 63 C.P.P.).',
   },
@@ -360,6 +383,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 6,
     domaine: 'DPS',
+    article: 'Art. 441-1 C. pén.',
     explication:
       'Le faux (art. 441-1 C. pén.) est l’altération frauduleuse de la vérité dans un écrit ou tout autre support d’expression de la pensée, de nature à causer un préjudice ; son usage est réprimé par l’article 441-2. Le piège principal est l’altération sans intention frauduleuse : sans l’intention de nuire ou de favoriser quelqu’un, il n’y a pas de faux, même si le document est inexact et cause un préjudice.',
   },
@@ -370,6 +394,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 2,
     theme: 6,
     domaine: 'DPS',
+    article: 'Art. 450-1 C. pén.',
     explication:
       "L'association de malfaiteurs (art. 450-1 C. pén.) est le groupement formé ou l'entente établie en vue de préparer un ou plusieurs crimes ou délits punis d'au moins cinq ans d'emprisonnement.",
   },
@@ -385,6 +410,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 12,
     domaine: 'Procédure pénale',
+    synthese: SYNTHESE_MANDATS,
     explication:
       'Art. 122 al. 8 et 135 C.P.P. : le mandat de dépôt est l’ordre du JLD au chef d’établissement pénitentiaire ; le JI demande le placement, il ne décerne pas le mandat.',
   },
@@ -400,6 +426,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 9,
     domaine: 'DPG',
+    article: 'Art. 122-5 C. pén.',
     explication:
       "La légitime défense (art. 122-5 C. pén.) suppose une agression injustifiée, actuelle ou imminente, et une riposte simultanée, nécessaire et proportionnée à la gravité de l'atteinte.",
   },
@@ -447,6 +474,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 2,
     domaine: 'DPS',
+    article: 'Art. 322-1 C. pén.',
     explication:
       'La destruction, la dégradation ou la détérioration volontaire d’un bien appartenant à autrui est réprimée par l’article 322-1 C. pén., la gravité variant selon le dommage et les circonstances. Le piège principal est le vol avec effraction : il suppose une soustraction frauduleuse ; ici, rien n’a été emporté, tu restes donc sur la dégradation volontaire.',
   },
@@ -463,6 +491,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 6,
     domaine: 'DPS',
+    article: 'Art. 434-15 C. pén.',
     explication:
       'C’est la subornation de témoin (art. 434-15 du code pénal) : user de promesses ou de pressions pour déterminer un témoin à faire une fausse déposition ou à s’abstenir de déposer. Le piège principal, le faux témoignage, suppose que l’auteur ait lui-même déposé mensongèrement sous serment : ici, il ne dépose pas, il pousse un autre à se taire.',
   },
@@ -494,6 +523,7 @@ export const quizQuestionsOpjSupplement: QuizQuestion[] = [
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
+    article: 'Art. 222-37 C. pén.',
     explication:
       'L’usage vise la consommation personnelle (art. L. 3421-1 du code de la santé publique) ; dès qu’il y a cession, offre, transport ou détention en vue d’un trafic, tu bascules dans les infractions des art. 222-37 et suivants du code pénal. Le piège principal est la quantité seule : elle est un indice parmi d’autres, mais ce sont les éléments de revente — conditionnement, balance, espèces — qui caractérisent ici le trafic.',
   },

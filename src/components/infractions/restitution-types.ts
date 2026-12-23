@@ -13,6 +13,14 @@ export type RestitutionQuizItem = {
   question: string;
   /** Propositions mélangées côté serveur, ordre stable par fiche. */
   options: string[];
+  /**
+   * Vrai quand la question n'est rattachée que par une proposition
+   * (distracteur) citant l'article de la fiche, sans le citer dans
+   * l'énoncé : elle confronte la fiche à une infraction voisine et doit
+   * être présentée comme « Question de distinction » (lot corrections
+   * entraînements, 2026-12-23).
+   */
+  distinction: boolean;
 };
 
 export type RestitutionFlashcardItem = {

@@ -26,6 +26,7 @@ const facetLabel: Record<FlashcardFacet, string> = {
   materiel: 'Élément matériel',
   moral: 'Élément moral',
   materielMoral: 'Éléments matériel et moral',
+  legal: 'Définition et cadre légal',
 };
 
 const facetBadge: Record<FlashcardFacet, { text: string; className: string }> = {
@@ -41,12 +42,17 @@ const facetBadge: Record<FlashcardFacet, { text: string; className: string }> = 
     text: 'MATÉRIEL + MORAL',
     className: 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/35',
   },
+  legal: {
+    text: 'DÉFINITION + CADRE LÉGAL',
+    className: 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/35',
+  },
 };
 
 const facetFrontChallenge: Record<FlashcardFacet, string> = {
   materiel: "Tu te souviens de l'élément matériel ?",
   moral: "Tu te souviens de l'élément moral ?",
   materielMoral: "Tu te souviens des éléments matériel et moral ?",
+  legal: "Tu te souviens de la définition et du cadre légal ?",
 };
 
 type FlashcardInterfaceProps = {

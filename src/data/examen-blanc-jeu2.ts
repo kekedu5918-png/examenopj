@@ -47,13 +47,16 @@ export const EXAMEN_BLANC_JEU2_SUJETS: ExamenBlancSujet[] = [
         ],
       },
     ],
+    grilleTitre:
+      'Barème de formation — Épreuve 1 : démonstration 15 points, introduction 1 point, présentation 2 points, conclusion 2 points (total 20 ; −5 points par mauvaise infraction identifiée).',
     grille: [
-      { critere: 'Méthode et plan', points: 2, attendu: 'Ouverture par la phrase type et la liste numérotée, faits découpés par victime et par auteur, une partie par fait démontrée dans l’ordre (matériel, moral, légal PRQC), conclusion par personne. Barème de formation : −5 points par mauvaise infraction identifiée.' },
-      { critere: 'Fait 1 — Escroquerie au préjudice de Mme L.', points: 6, attendu: 'Escroquerie (art. 313-1 du code pénal) : tromperie par usage d’une fausse qualité et manœuvres frauduleuses (tenue, faux documents, urgence mise en scène) déterminant la remise des fonds, au préjudice de la victime ; élément moral : conscience d’utiliser des moyens frauduleux pour obtenir la remise. Le simple mensonge ne suffit pas : montrer ce qui, ici, dépasse le mensonge.' },
-      { critere: 'Fait 2 — Abus de confiance au préjudice de M. D.', points: 4, attendu: 'Abus de confiance (art. 314-1) : remise préalable précaire de la perceuse et des fonds à charge de les affecter à un usage déterminé et de restituer, détournement au préjudice d’autrui, conscience de la précarité de la détention. Distinction avec le vol (pas de soustraction) et avec l’escroquerie (remise non obtenue par tromperie).' },
-      { critere: 'Rôle de Yassine — Faux, complicité, recel', points: 4, attendu: 'Faux (art. 441-1) pour la fabrication des documents altérant la vérité dans un écrit, de nature à causer un préjudice ; complicité d’escroquerie par fourniture de moyens en connaissance de cause (art. 121-7) ; recel (art. 321-1) pour la réception en connaissance de cause du produit de l’abus de confiance. Distinguer les trois rôles sans les confondre.' },
-      { critere: 'Démarche auprès de M. P. — Tentative', points: 2, attendu: 'Tentative d’escroquerie punissable (art. 313-3) : commencement d’exécution caractérisé par la présentation des faux documents et la demande d’acompte, échec indépendant de la volonté de l’auteur (refus de la victime).' },
-      { critere: 'Aggravantes, concours et conclusion', points: 2, attendu: 'Discussion prudente de la circonstance aggravante liée à la particulière vulnérabilité de la victime (art. 313-2) sans l’affirmer sur le seul âge ; concours réel d’infractions (art. 132-2) pour Karim, responsabilités distinguées, peines seulement si connues avec certitude.' },
+      { critere: 'Introduction', points: 1, attendu: 'Ouverture par la phrase type de la formation (« Dans le thème proposé, il est possible de relever les faits suivants : ») suivie de la liste numérotée des infractions simples contextualisées.' },
+      { critere: 'Présentation et plan', points: 2, attendu: 'Faits découpés par victime et par auteur, une partie par fait ; chaque démonstration suit l’ordre : élément matériel, élément moral, élément légal (phrase PRQC), conclusion par personne.' },
+      { critere: 'Démonstration — Fait 1 — Escroquerie au préjudice de Mme L.', points: 6, attendu: 'Escroquerie (art. 313-1 du code pénal) : tromperie par usage d’une fausse qualité et manœuvres frauduleuses (tenue, faux documents, urgence mise en scène) déterminant la remise des fonds, au préjudice de la victime ; élément moral : conscience d’utiliser des moyens frauduleux pour obtenir la remise. Le simple mensonge ne suffit pas : montrer ce qui, ici, dépasse le mensonge.' },
+      { critere: 'Démonstration — Fait 2 — Abus de confiance au préjudice de M. D.', points: 4, attendu: 'Abus de confiance (art. 314-1) : remise préalable précaire de la perceuse et des fonds à charge de les affecter à un usage déterminé et de restituer, détournement au préjudice d’autrui, conscience de la précarité de la détention. Distinction avec le vol (pas de soustraction) et avec l’escroquerie (remise non obtenue par tromperie).' },
+      { critere: 'Démonstration — Rôle de Yassine — Faux, complicité, recel', points: 3, attendu: 'Faux (art. 441-1) pour la fabrication des documents altérant la vérité dans un écrit, de nature à causer un préjudice ; complicité d’escroquerie par fourniture de moyens en connaissance de cause (art. 121-7) ; recel (art. 321-1) pour la réception en connaissance de cause du produit de l’abus de confiance. Distinguer les trois rôles sans les confondre.' },
+      { critere: 'Démonstration — Démarche auprès de M. P. — Tentative', points: 2, attendu: 'Tentative d’escroquerie punissable (art. 313-3) : commencement d’exécution caractérisé par la présentation des faux documents et la demande d’acompte, échec indépendant de la volonté de l’auteur (refus de la victime).' },
+      { critere: 'Conclusion — Aggravantes et concours', points: 2, attendu: 'Discussion prudente de la circonstance aggravante liée à la particulière vulnérabilité de la victime (art. 313-2) sans l’affirmer sur le seul âge ; concours réel d’infractions (art. 132-2) pour Karim, responsabilités distinguées, peines seulement si connues avec certitude.' },
     ],
     corrige: [
       {
@@ -93,6 +96,22 @@ export const EXAMEN_BLANC_JEU2_SUJETS: ExamenBlancSujet[] = [
           'Aucune remise n’a eu lieu, mais la tentative d’escroquerie est punissable en vertu de l’article 313-3 du code pénal. Il faut un commencement d’exécution : Karim ne s’est pas borné à préparer, il s’est présenté chez M. P. avec la tenue et les faux documents et a demandé l’acompte, actes qui tendent directement à la tromperie et à la remise. L’échec tient au refus de M. P. et à l’appel à la police, circonstances indépendantes de la volonté de Karim : pas de désistement volontaire. La tentative est donc caractérisée ; à l’inverse, la seule fabrication des documents, sans démarche auprès d’une victime, serait restée un acte préparatoire pour l’escroquerie (tout en constituant déjà le faux).',
           'Conclusion, par personne : Karim pourrait être poursuivi comme auteur de l’escroquerie au préjudice de Mme L. (aggravation discutée), de l’abus de confiance au préjudice de M. D., de l’usage de faux et de la tentative d’escroquerie au préjudice de M. P. Yassine pourrait être poursuivi comme auteur du faux, complice de l’escroquerie et auteur du recel. Il y a concours d’infractions au sens de l’article 132-2 du code pénal, ce qui entraîne l’application des articles 132-3 et 132-4 du code pénal. L’argument de la remise « volontaire » est écarté dans les deux cas, pour des raisons opposées que la copie doit expliciter.',
         ],
+      },
+      {
+        titre: 'Récapitulatif des qualifications',
+        paragraphes: [],
+        tableau: {
+          colonnes: ['Infraction', 'Auteur / complice', 'Article', 'Classification', 'Circonstance aggravante — statut'],
+          lignes: [
+          ['Escroquerie', 'Karim — auteur', 'Art. 313-1 C. pén.', 'Délit', 'Vulnérabilité de la victime (art. 313-2) : en suspens — l’âge seul ne suffit pas'],
+          ['Abus de confiance', 'Karim — auteur', 'Art. 314-1 C. pén.', 'Délit', '—'],
+          ['Usage de faux', 'Karim — auteur', 'Art. 441-1 C. pén.', 'Délit', '—'],
+          ['Tentative d’escroquerie', 'Karim — auteur', 'Art. 313-3 et 121-5 C. pén.', 'Délit', '—'],
+          ['Faux', 'Yassine — auteur', 'Art. 441-1 C. pén.', 'Délit', '—'],
+          ['Complicité d’escroquerie par aide ou assistance', 'Yassine — complice', 'Art. 121-7 C. pén.', 'Délit (comme l’infraction principale)', '—'],
+          ['Recel', 'Yassine — auteur', 'Art. 321-1 C. pén.', 'Délit', '—'],
+          ],
+        },
       },
     ],
     autoEvaluation: [
@@ -159,6 +178,8 @@ export const EXAMEN_BLANC_JEU2_SUJETS: ExamenBlancSujet[] = [
         ],
       },
     ],
+    grilleTitre:
+      'Convention du site (reconstruction pédagogique, pas un barème officiel ni celui de la formation) — Épreuve 2 : articulation de la procédure 12 points, procès-verbaux rédigés intégralement 4 points (2 + 2), rapport de synthèse 4 points (total 20).',
     grille: [
       { critere: 'Articulation de la procédure', points: 12, attendu: 'Cadre d’enquête préliminaire justifié dès la saisine (faits anciens de trois semaines, pas de flagrance) et tenu jusqu’au bout ; enchaînement chronologique complet : plaintes, vérifications, réquisitions, avis au procureur, audition libre, bascule en garde à vue, refus d’assentiment, autorisation du juge des libertés et de la détention, perquisition, auditions, audition libre du frère, compte rendu au magistrat, fin de garde à vue et COPJ. Date, heure, qualité du rédacteur et objet pour chaque procès-verbal.' },
       { critere: 'Procès-verbal de perquisition sans assentiment rédigé intégralement', points: 2, attendu: 'En-tête, numéro de procédure, cadre d’enquête préliminaire (art. 75 et 76 du code de procédure pénale), refus d’assentiment acté, autorisation du juge des libertés et de la détention visée, heures légales respectées, présence de l’occupant, description des découvertes, saisies et scellés numérotés, déclarations de l’intéressé, lecture et signatures.' },
@@ -175,27 +196,52 @@ export const EXAMEN_BLANC_JEU2_SUJETS: ExamenBlancSujet[] = [
       },
       {
         titre: 'Articulation attendue — Saisine et vérifications (2 au 10 mars)',
-        paragraphes: [
-          'PV 01, 2 mars 10 h 00, officier de police judiciaire : audition et plainte de Mme L. contre X pour escroquerie et usage de faux ; récit circonstancié, description de l’auteur et du véhicule, remise des copies du devis, de l’attestation et du relevé bancaire annexés ; information des droits de la victime, récépissé et copie du procès-verbal remis. PV 02, 2 mars 11 h 30 : procès-verbal de saisine et de cadre d’enquête — enquête préliminaire (art. 75), flagrance écartée avec motivation (faits vieux de trois semaines) ; avis au procureur de la République.',
-          'PV 03, 3 mars : recherches et vérifications — entreprise contactée, qui dénie tout lien avec l’auteur et les documents ; recherches sur le véhicule de location. PV 04, 4 mars : réquisition à l’établissement bancaire (art. 77-1-1 du code de procédure pénale) aux fins d’identification du titulaire du compte d’encaissement ; réponse annexée : Karim T. PV 05, 5 mars : recherches sur Karim T., ancien artisan radié, adresse vérifiée ; compte rendu au procureur de la République, qui demande la poursuite des investigations et un compte rendu avant toute mesure de contrainte.',
-          'PV 06, 6 mars : audition et plainte de M. D. contre Karim T. pour abus de confiance ; remise de la perceuse et des fonds à charge d’affectation et de restitution, revente et dépense alléguées ; droits de la victime, récépissé et copie. PV 07, 10 mars : convocation de Karim T. pour audition libre le 12 mars à 9 h 00 ; préparation des actes à venir et compte rendu au magistrat.',
-        ],
+        paragraphes: [],
+        tableau: {
+          colonnes: ['N°', 'Heure', 'Rédacteur (qualité)', 'Objet', 'Apport / piège'],
+          lignes: [
+          ['PV 01', '2 mars 10 h 00', 'Officier de police judiciaire', 'audition et plainte de Mme L. contre X pour escroquerie et usage de faux', 'récit circonstancié, description de l’auteur et du véhicule, remise des copies du devis, de l’attestation et du relevé bancaire annexés ; information des droits de la victime, récépissé et copie du procès-verbal remis.'],
+          ['PV 02', '2 mars 11 h 30', 'Non précisé dans le corrigé', 'procès-verbal de saisine et de cadre d’enquête — enquête préliminaire (art. 75), flagrance écartée avec motivation (faits vieux de trois semaines)', 'avis au procureur de la République.'],
+          ['PV 03', '3 mars', 'Non précisé dans le corrigé', 'recherches et vérifications — entreprise contactée, qui dénie tout lien avec l’auteur et les documents', 'recherches sur le véhicule de location.'],
+          ['PV 04', '4 mars', 'Non précisé dans le corrigé', 'réquisition à l’établissement bancaire (art. 77-1-1 du code de procédure pénale) aux fins d’identification du titulaire du compte d’encaissement', 'réponse annexée : Karim T.'],
+          ['PV 05', '5 mars', 'Non précisé dans le corrigé', 'recherches sur Karim T., ancien artisan radié, adresse vérifiée', 'compte rendu au procureur de la République, qui demande la poursuite des investigations et un compte rendu avant toute mesure de contrainte.'],
+          ['PV 06', '6 mars', 'Non précisé dans le corrigé', 'audition et plainte de M. D. contre Karim T. pour abus de confiance', 'remise de la perceuse et des fonds à charge d’affectation et de restitution, revente et dépense alléguées ; droits de la victime, récépissé et copie.'],
+          ['PV 07', '10 mars', 'Non précisé dans le corrigé', 'convocation de Karim T. pour audition libre le 12 mars à 9 h 00', 'préparation des actes à venir et compte rendu au magistrat.'],
+          ],
+        },
       },
       {
         titre: 'Articulation attendue — Audition libre, garde à vue, perquisition (12 mars)',
-        paragraphes: [
-          'PV 08, 12 mars 9 h 00 : notification des droits dans le cadre de l’audition libre de Karim T. (art. 61-1 du code de procédure pénale) — il est suspect, pas simple témoin : qualification soupçonnée, droit de quitter les lieux, droit au silence, avocat dès le début, consultation des procès-verbaux de ses auditions, choix exprimé et signatures. PV 09, 9 h 15 : audition libre ; il reconnaît sa présence chez Mme L. mais invoque un simple retard, en contradiction avec le démenti de l’entreprise et l’encaissement du chèque.',
-          'PV 10, 10 h 30 : notification du placement en garde à vue, procès-verbal rédigé intégralement (voir ci-dessous). Point de vigilance majeur : la garde à vue prolonge immédiatement l’audition libre, le décompte du délai commence donc à courir à partir du début de l’audition libre, soit 9 h 00, et non à 10 h 30. PV 11, 10 h 40 : avis au procureur de la République du placement en garde à vue (art. 63 du code de procédure pénale), avec heure de début de la mesure, motifs et qualifications ; avis à l’avocat demandé.',
-          'PV 12, 11 h 30 : demande d’assentiment à perquisition au domicile de Karim T. et refus exprès de l’intéressé, acté par procès-verbal. PV 13, 12 h 00 : compte rendu au procureur de la République et demande d’autorisation de perquisition sans assentiment ; saisine du juge des libertés et de la détention, ordonnance d’autorisation annexée à la procédure (art. 76 du code de procédure pénale, l’enquête portant sur des délits punis d’une peine d’emprisonnement égale ou supérieure à trois ans). PV 14, 15 h 00 : perquisition au domicile, procès-verbal rédigé intégralement (voir ci-dessous) ; découvertes et scellés.',
-          'PV 15, 17 h 00 : entretien de Karim T. avec son avocat, mise à disposition des pièces consultables, entretien de 30 minutes. PV 16, 18 h 00 : audition du gardé à vue assisté de son avocat ; aveux circonstanciés sur les deux victimes, désignation de son frère comme fabricant des documents, présentation des scellés. PV 17, 19 h 30 : compte rendu au magistrat ; convocation de Yassine T. pour audition libre le lendemain.',
-        ],
+        paragraphes: [],
+        tableau: {
+          colonnes: ['N°', 'Heure', 'Rédacteur (qualité)', 'Objet', 'Apport / piège'],
+          lignes: [
+          ['PV 08', '12 mars 9 h 00', 'Non précisé dans le corrigé', 'notification des droits dans le cadre de l’audition libre de Karim T. (art. 61-1 du code de procédure pénale)', 'il est suspect, pas simple témoin : qualification soupçonnée, droit de quitter les lieux, droit au silence, avocat dès le début, consultation des procès-verbaux de ses auditions, choix exprimé et signatures.'],
+          ['PV 09', '9 h 15', 'Non précisé dans le corrigé', 'audition libre', 'il reconnaît sa présence chez Mme L. mais invoque un simple retard, en contradiction avec le démenti de l’entreprise et l’encaissement du chèque.'],
+          ['PV 10', '10 h 30', 'Non précisé dans le corrigé', 'notification du placement en garde à vue, procès-verbal rédigé intégralement (voir ci-dessous). Point de vigilance majeur : la garde à vue prolonge immédiatement l’audition libre, le décompte du délai commence donc à courir à partir du début de l’audition libre, soit 9 h 00, et non à 10 h 30.', '—'],
+          ['PV 11', '10 h 40', 'Non précisé dans le corrigé', 'avis au procureur de la République du placement en garde à vue (art. 63 du code de procédure pénale), avec heure de début de la mesure, motifs et qualifications', 'avis à l’avocat demandé.'],
+          ['PV 12', '11 h 30', 'Non précisé dans le corrigé', 'demande d’assentiment à perquisition au domicile de Karim T. et refus exprès de l’intéressé, acté par procès-verbal.', '—'],
+          ['PV 13', '12 h 00', 'Non précisé dans le corrigé', 'compte rendu au procureur de la République et demande d’autorisation de perquisition sans assentiment', 'saisine du juge des libertés et de la détention, ordonnance d’autorisation annexée à la procédure (art. 76 du code de procédure pénale, l’enquête portant sur des délits punis d’une peine d’emprisonnement égale ou supérieure à trois ans).'],
+          ['PV 14', '15 h 00', 'Non précisé dans le corrigé', 'perquisition au domicile, procès-verbal rédigé intégralement (voir ci-dessous)', 'découvertes et scellés.'],
+          ['PV 15', '17 h 00', 'Non précisé dans le corrigé', 'entretien de Karim T. avec son avocat, mise à disposition des pièces consultables, entretien de 30 minutes.', '—'],
+          ['PV 16', '18 h 00', 'Non précisé dans le corrigé', 'audition du gardé à vue assisté de son avocat', 'aveux circonstanciés sur les deux victimes, désignation de son frère comme fabricant des documents, présentation des scellés.'],
+          ['PV 17', '19 h 30', 'Non précisé dans le corrigé', 'compte rendu au magistrat', 'convocation de Yassine T. pour audition libre le lendemain.'],
+          ],
+        },
       },
       {
         titre: 'Articulation attendue — Frère, fin de garde à vue et transmission (13 mars)',
-        paragraphes: [
-          'PV 18, 13 mars 8 h 30 : notification des droits en audition libre de Yassine T. (art. 61-1), suspect de faux et de complicité d’escroquerie. PV 19, 8 h 45 : audition libre ; il admet la fabrication des documents en connaissance de leur destination. PV 20, 9 h 30 : compte rendu au procureur de la République ; décision : fin de garde à vue de Karim T. à 10 h 00 avec COPJ, COPJ pour Yassine T., transmission de la procédure.',
-          'PV 21, 13 mars 9 h 45 : notification du déroulement et de la fin de la garde à vue de Karim T. (art. 64 du code de procédure pénale) — motifs du placement, jour et heure de début en tenant compte de l’audition libre, durée des auditions et des repos, heures d’alimentation, demandes présentées et suite donnée, fin de la mesure le 13 mars à 10 h 00, soit dans le délai initial de 24 heures décompté depuis le 12 mars à 9 h 00. PV 22, 10 h 00 : notification des COPJ aux deux mis en cause, avec rappel des faits reprochés et de la date de convocation. La procédure, ses copies et les scellés sont transmis au parquet avec le rapport de synthèse.',
-        ],
+        paragraphes: [],
+        tableau: {
+          colonnes: ['N°', 'Heure', 'Rédacteur (qualité)', 'Objet', 'Apport / piège'],
+          lignes: [
+          ['PV 18', '13 mars 8 h 30', 'Non précisé dans le corrigé', 'notification des droits en audition libre de Yassine T. (art. 61-1), suspect de faux et de complicité d’escroquerie.', '—'],
+          ['PV 19', '8 h 45', 'Non précisé dans le corrigé', 'audition libre', 'il admet la fabrication des documents en connaissance de leur destination.'],
+          ['PV 20', '9 h 30', 'Non précisé dans le corrigé', 'compte rendu au procureur de la République', 'décision : fin de garde à vue de Karim T. à 10 h 00 avec COPJ, COPJ pour Yassine T., transmission de la procédure.'],
+          ['PV 21', '13 mars 9 h 45', 'Non précisé dans le corrigé', 'notification du déroulement et de la fin de la garde à vue de Karim T. (art. 64 du code de procédure pénale)', 'motifs du placement, jour et heure de début en tenant compte de l’audition libre, durée des auditions et des repos, heures d’alimentation, demandes présentées et suite donnée, fin de la mesure le 13 mars à 10 h 00, soit dans le délai initial de 24 heures décompté depuis le 12 mars à 9 h 00.'],
+          ['PV 22', '10 h 00', 'Non précisé dans le corrigé', 'notification des COPJ aux deux mis en cause, avec rappel des faits reprochés et de la date de convocation. La procédure, ses copies et les scellés sont transmis au parquet avec le rapport de synthèse.', '—'],
+          ],
+        },
       },
       {
         titre: 'Procès-verbal attendu n° 1 — Perquisition sans assentiment au domicile de Karim T.',

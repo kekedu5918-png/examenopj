@@ -295,11 +295,11 @@ export function AlphaCadresFlagranceFiche() {
 
         <FormationH5>3.3.4 — Les perquisitions</FormationH5>
         <FormationP>
-          Principe : En FD, les perquisitions sont possibles de plein droit, sans consentement de la personne, dans tout lieu où des éléments de preuve peuvent être trouvés. Réservées à l&apos;OPJ. Réalisables à toute heure du jour et de la nuit en flagrant délit (dérogation importante au principe général). Le consentement de l&apos;occupant n&apos;est pas requis en FD. Les perquisitions s&apos;étendent à tout local susceptible de receler des pièces ou objets en lien avec l&apos;infraction.
+          Principe : En FD, les perquisitions sont possibles de plein droit, sans consentement de la personne, dans tout lieu où des éléments de preuve peuvent être trouvés. Réservées à l&apos;OPJ. Le consentement de l&apos;occupant n&apos;est pas requis en FD — mais les heures légales s&apos;imposent aussi en flagrance : tu ne peux pas commencer une perquisition avant 6 h ni après 21 h (art. 59 C.P.P., à peine de nullité). La flagrance seule n&apos;ouvre pas la nuit. Exceptions : réclamation faite de l&apos;intérieur de la maison, proxénétisme dans les lieux ouverts au public (art. 706-35), stupéfiants hors locaux d&apos;habitation (art. 706-28), terrorisme (art. 706-24), criminalité organisée sur ordonnance du JLD (art. 706-89) et crime flagrant contre les personnes sur ordonnance spécialement motivée du JLD (art. 59-1). Commencée dans les heures légales, la perquisition peut se poursuivre après 21 h si les opérations continuent sans discontinuer. Les perquisitions s&apos;étendent à tout local susceptible de receler des pièces ou objets en lien avec l&apos;infraction.
         </FormationP>
         <div className='mt-3'>
           <FormationExamTrap>
-            <p>En FD, les perquisitions sont possibles de nuit — ce n&apos;est pas le cas en enquête préliminaire (sauf exceptions).</p>
+            <p>Piège classique : la flagrance supprime l&apos;assentiment, pas les heures légales. De nuit, il te faut une exception prévue par la loi — en FD comme en préliminaire.</p>
           </FormationExamTrap>
         </div>
 
@@ -406,7 +406,7 @@ export function AlphaCadresFlagranceFiche() {
           rows={[
             ['Fondement', 'Art. 53-73 C.P.P.', 'Art. 75-78 C.P.P.'],
             ['Durée', '8j + 8j (max 16j)', '2 ans + 1 an + 1 an renouvelable une fois, exceptionnel (max 5 ans, art. 75-3) ; CO/PNAT 3 ans + 2 ans'],
-            ['Perquisitions de nuit', 'Oui', 'Non (sauf exceptions)'],
+            ['Perquisitions de nuit', 'Non, sauf exceptions légales (59-1, 706-89…)', 'Non, sauf exceptions légales (706-90…)'],
             ['Consentement perquisition', 'Non requis', 'Requis (sauf autorisation JL)'],
             ['Coercition', 'Possible de plein droit', 'Limitée'],
             ['Réquisitions', 'Art. 60 C.P.P.', 'Art. 77-1 C.P.P.'],

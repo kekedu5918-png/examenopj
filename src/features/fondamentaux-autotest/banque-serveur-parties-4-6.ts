@@ -49,7 +49,7 @@ export const AUTOTEST_BANQUE_PARTIES_4_6: ReadonlyArray<[string, AutotestQuestio
       ['10 ans, 3 ans, 1 an', '20 ans, 6 ans, 1 an', '30 ans, 10 ans, 3 ans', '20 ans, 10 ans, 1 an'],
       1,
       'Crimes vingt ans, délits six ans, contraventions un an, avec des prescriptions dérogatoires plus longues pour certaines infractions et l’imprescriptibilité des crimes contre l’humanité.',
-      'Art. 133-2 C.P.P.',
+      'Art. 7 à 9 C.P.P.',
     ],
     [
       'Une loi pénale nouvelle plus douce s’applique aux faits antérieurs…',
@@ -73,7 +73,7 @@ export const AUTOTEST_BANQUE_PARTIES_4_6: ReadonlyArray<[string, AutotestQuestio
       ],
       1,
       'Tant que la détention de la chose se poursuit, l’infraction continue se commet : le délai ne commence qu’à la cessation de l’état délictueux.',
-      'Art. 133-2 C.P.P.',
+      'Art. 8 C.P.P.',
     ],
   ]),
   fiche('responsabilite-penale-personnes-physiques', [
@@ -407,14 +407,14 @@ export const AUTOTEST_BANQUE_PARTIES_4_6: ReadonlyArray<[string, AutotestQuestio
       ],
       1,
       'Seuls les crimes contre l’humanité échappent à toute prescription ; d’autres infractions bénéficient de délais allongés, comme trente ans.',
-      'Art. 133-2 C.P.P.',
+      'Art. 7 C.P.P.',
     ],
     [
       'Infraction commise sur un mineur : la prescription court en principe…',
       ['Du jour des faits', 'À compter de la majorité de la victime', 'Du jour de la plainte', 'Elle ne court jamais'],
       1,
       'Le point de départ est reporté à la majorité de la victime pour les infractions visées commises sur mineurs.',
-      'Art. 133-2 C.P.P.',
+      'Art. 7 et 8 C.P.P.',
     ],
     [
       'Abus de confiance : la prescription court…',
@@ -426,7 +426,7 @@ export const AUTOTEST_BANQUE_PARTIES_4_6: ReadonlyArray<[string, AutotestQuestio
       ],
       1,
       'Infraction occulte par nature : le délai ne part que lorsque le détournement a pu être constaté par la victime.',
-      'Art. 133-2 C.P.P.',
+      'Art. 8 et 9-1 C.P.P.',
     ],
     [
       'Une loi de procédure nouvelle s’applique…',

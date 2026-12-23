@@ -144,6 +144,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     correctIndex: 1,
     theme: 3,
     domaine: 'DPS',
+    article: 'Art. 121-6 et 121-7 C. pén.',
     explication:
       'Tu réponds oui : le délit de fuite est un délit, et la complicité par aide ou assistance, provocation ou instructions (art. 121-6 et 121-7 C.P.) y est punissable — ici, inciter le conducteur à partir et lui donner des instructions pour échapper à sa responsabilité. Le piège principal est l’idée que la complicité ne viserait que les crimes : elle est punissable pour les délits, c’est pour les contraventions qu’elle est en principe exclue.',
   },

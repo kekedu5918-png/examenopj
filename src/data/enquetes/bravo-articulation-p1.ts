@@ -122,6 +122,8 @@ export const BRAVO_ARTICULATION_P1: CartouchePV[] = [
     titre: 'AUDITION TÉMOIN ROGER GARCIA',
     contenu: [
       'Changement de cadre juridique : enquête préliminaire',
+      'Pourquoi : la flagrance est éteinte. Les faits remontent au 11/12 et aucun acte d\'enquête ne s\'est déroulé dans le temps très voisin de l\'action (art. 53 CPP) : l\'enquête se poursuit donc en enquête préliminaire.',
+      'Conséquence : en préliminaire, une perquisition ne peut être faite sans l\'assentiment exprès et manuscrit de la personne chez qui elle a lieu (art. 76 CPP) — c\'est l\'assentiment de Paul VERT qui sera recueilli avant la perquisition du 23/12 (voir cote 22).',
       'Identification d\'un suspect : Raoul VERT demeurant 6 ou 8 allée des sapins à BEAUMONT.',
       'Présentation scellé n° UN : Ne reconnaît pas l\' écharpe portée par l\'agresseur.',
     ],

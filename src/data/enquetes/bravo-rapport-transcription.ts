@@ -35,7 +35,7 @@ REFERENCE :
 - Initiative du service.
 - Vos instructions téléphoniques.
 
-P. JOINTES : Une procédure n°20AA/2222 comprenant 35 procès verbaux et leurs annexes, sa copie, et 3 scellés transmis au Greffe.
+P. JOINTES : Une procédure n°20AA/2222 comprenant 36 procès verbaux et leurs annexes, sa copie, et 3 scellés transmis au Greffe.
 
 J'ai l'honneur de vous rendre compte des résultats de l'enquête diligentée en flagrant délit puis en préliminaire, conformément aux instructions citées en référence, assisté des gardiens de la paix du service et pour laquelle vous avez été tenu régulièrement informé.`,
   },
@@ -61,7 +61,7 @@ Le témoin M. Roger GARCIA étant absent de son domicile jusqu'au 21 décembre, 
 
 L'enquête était alors poursuivie sous la forme préliminaire.
 
-Entendu le 22 décembre, M. Roger GARCIA relatait que le 12 décembre vers 18h00 environ, alors qu'il sortait les poubelles, il avait été heurté par un jeune homme qu'il désignait comme étant Raoul VERT, résidant au 8 allée des sapins à Beaumont (63).
+Entendu le 22 décembre, M. Roger GARCIA relatait que le 11 décembre vers 18h00 environ, alors qu'il sortait les poubelles, il avait été heurté par un jeune homme qu'il désignait comme étant Raoul VERT, résidant au 8 allée des sapins à Beaumont (63).
 
 Des recherches effectuées sur les différents fichiers et la main courante informatisée, il apparaissait que le nommé Raoul VERT était inconnu des services de police. De la liste des élèves de M. VILLA, remise par le proviseur du collège en réponse à notre réquisition, il ressortait que le nom de famille VERT y figurait bien, mais avec le prénom Nicolas.
 

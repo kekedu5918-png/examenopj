@@ -8,7 +8,7 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 2,
     theme: 7,
     domaine: 'DPS',
-    explication: 'Catégories A, B, C, D.',
+    explication: 'Depuis la loi n° 2012-304 du 6 mars 2012, les armes sont réparties en quatre catégories : A (interdites), B (soumises à autorisation), C (soumises à déclaration) et D (enregistrement ou détention libre selon le type). Piège : l’ancien classement en huit catégories (1re à 8e) a disparu — toute réponse qui le conserve est périmée.',
   },
   {
     id: 'f07-q02',
@@ -95,6 +95,7 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
+    article: 'Art. 222-54 C. pén.',
     explication:
       "Être détenteur régulier d'une arme de catégorie B n'autorise pas à la transporter librement : hors du domicile, sans autorisation de port ni motif légitime de transport, le transport en voiture peut constituer l'infraction de l'art. 222-54 C.P.",
   },
@@ -142,6 +143,7 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
+    article: 'Art. 222-54 C. pén.',
     explication:
       'L’article 222-54, alinéa 3, du code pénal aggrave le transport d’armes effectué par au moins deux personnes, ou lorsque deux personnes au moins sont trouvées ensemble porteuses d’armes. Le piège de la bande organisée (art. 132-71) est faux ici : le texte spécial prévoit sa propre aggravation, sans qu’il soit besoin de recourir à cette circonstance générale ni à l’association de malfaiteurs, qui suppose un groupement préparant des infractions.',
   },
@@ -187,6 +189,7 @@ export const quizQuestionsF07: QuizQuestion[] = [
     correctIndex: 1,
     theme: 7,
     domaine: 'DPS',
+    article: 'Art. 222-54 C. pén.',
     explication:
       "Pour l'art. 222-54 C.P., le domicile ne se limite pas au lieu d'habitation : la jurisprudence l'étend aux lieux clos qui en constituent le prolongement, dans l'enceinte ou à proximité immédiate de la maison, et qui ne sont pas librement accessibles.",
   },

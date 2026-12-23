@@ -25,7 +25,18 @@ export type ExamenBlancSujet = {
   consignes: string[];
   sujet: { titre: string; paragraphes: string[] }[];
   grille: { critere: string; points: number; attendu: string }[];
-  corrige: { titre: string; paragraphes: string[] }[];
+  /**
+   * En-tête explicite du barème affiché avec la grille : provenance du
+   * barème (formation pour l’épreuve 1, convention reconstruite du site
+   * pour l’épreuve 2). Absent pour l’oral.
+   */
+  grilleTitre?: string;
+  corrige: {
+    titre: string;
+    paragraphes: string[];
+    /** Bloc tableau structuré (articulation E2, récapitulatif des qualifications E1). */
+    tableau?: { colonnes: string[]; lignes: string[][] };
+  }[];
   autoEvaluation: string[];
   /** Simulation jury de l'oral : questions, relances, attendus. */
   jury?: JuryQuestion[];
@@ -34,12 +45,12 @@ export type ExamenBlancSujet = {
 /** Sujet tel que transmis au candidat Premium avant soumission. */
 export type ExamenBlancSujetPublic = Omit<
   ExamenBlancSujet,
-  'grille' | 'corrige' | 'autoEvaluation' | 'jury'
+  'grille' | 'grilleTitre' | 'corrige' | 'autoEvaluation' | 'jury'
 > & {
   juryQuestions?: Omit<JuryQuestion, 'attendu'>[];
 };
 
 /** Ce qui n'est livré qu'après soumission de la copie. */
-export type ExamenBlancCorrection = Pick<ExamenBlancSujet, 'grille' | 'corrige' | 'autoEvaluation'> & {
+export type ExamenBlancCorrection = Pick<ExamenBlancSujet, 'grille' | 'grilleTitre' | 'corrige' | 'autoEvaluation'> & {
   juryAttendus: { id: string; attendu: string }[];
 };

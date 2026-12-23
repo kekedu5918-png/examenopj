@@ -480,6 +480,7 @@ export function gradeQuizAnswer(
     expectedAnswer,
     explanation: question.explication ?? '',
     article: question.article ?? null,
+    synthese: question.synthese ?? null,
   };
 }
 
@@ -487,30 +488,115 @@ export function gradeQuizAnswer(
 // Flashcards
 // ---------------------------------------------------------------------------
 
+/**
+ * Vrai si la valeur est une non-réponse (« N/A », « N/A (mesure
+ * d'enquête) », « N/A (mission institutionnelle) »…) : le filtre ne
+ * rejetait avant le lot du 2026-12-23 que la chaîne exacte 'N/A', et
+ * ces variantes étaient servies comme réponses (fc-f12-01, fc-f14-01).
+ */
+export function isNoAnswer(value: string | undefined | null): boolean {
+  return /^n\/a\b/i.test((value ?? '').trim());
+}
+
+function hasRealMoral(card: Flashcard): boolean {
+  return !!card.moral?.trim() && !isNoAnswer(card.moral);
+}
+
+const MM_MATERIEL_HEADER = /\*\*(?:ÉLÉMENT\s+)?MATÉRIEL\s*:\s*\*\*/;
+const MM_MORAL_HEADER = /\*\*(?:ÉLÉMENT\s+)?MORAL\s*:\s*\*\*/;
+
+/**
+ * Scinde le verso fusionné `materielMoralComplet` en ses deux parties,
+ * quand les deux en-têtes existent (formats « **ÉLÉMENT MATÉRIEL :** »
+ * et « **MATÉRIEL :** »). Retourne `null` si la carte n'est pas
+ * scindable proprement : elle reste alors jouable en mode mixte
+ * uniquement, avec la facette fusionnée (lot 2026-12-23, P1-7).
+ */
+export function splitMaterielMoral(
+  card: Flashcard,
+): { materiel: string; moral: string } | null {
+  const text = card.materielMoralComplet?.trim();
+  if (!text) return null;
+  const moralMatch = MM_MORAL_HEADER.exec(text);
+  if (!moralMatch) return null;
+  const materielPart = text.slice(0, moralMatch.index).trim();
+  const moralPart = text.slice(moralMatch.index).trim();
+  if (!MM_MATERIEL_HEADER.test(materielPart)) return null;
+  // Chaque partie doit porter un contenu réel au-delà de son en-tête.
+  if (materielPart.replace(MM_MATERIEL_HEADER, '').trim().length < 10) return null;
+  if (moralPart.replace(MM_MORAL_HEADER, '').trim().length < 10) return null;
+  return { materiel: materielPart, moral: moralPart };
+}
+
+/**
+ * Verso structuré de la facette `legal`, assemblé uniquement à partir
+ * des champs existants de la carte (définition courte, cadre légal,
+ * peine, tentative, complicité) — aucun contenu nouveau.
+ */
+export function legalVerso(card: Flashcard): string | null {
+  const sections: string[] = [];
+  if (card.definitionCourte?.trim()) {
+    sections.push(`**DÉFINITION :**\n${card.definitionCourte.trim()}`);
+  }
+  if (card.legal?.trim()) sections.push(`**CADRE LÉGAL :**\n${card.legal.trim()}`);
+  if (card.peines?.trim() && !isNoAnswer(card.peines)) {
+    sections.push(`**PEINE :**\n${card.peines.trim()}`);
+  }
+  if (card.tentative?.trim() && !isNoAnswer(card.tentative)) {
+    sections.push(`**TENTATIVE :** ${card.tentative.trim()}`);
+  }
+  if (card.complicite?.trim() && !isNoAnswer(card.complicite)) {
+    sections.push(`**COMPLICITÉ :** ${card.complicite.trim()}`);
+  }
+  return sections.length > 0 ? sections.join('\n\n') : null;
+}
+
 function cardHasPlayableFacet(card: Flashcard, mode: ContentStudyMode): boolean {
   if (card.domaine === 'Procédure pénale') return (card.materiel?.length ?? 0) > 0;
   const hasMM = !!card.materielMoralComplet?.trim();
+  const splittable = hasMM && splitMaterielMoral(card) !== null;
   const hasM = (card.materiel?.length ?? 0) > 0;
-  const hasMo = !!card.moral?.trim() && card.moral.trim() !== 'N/A';
-  if (mode === 'materiel') return hasMM || hasM;
-  if (mode === 'moral') return hasMM || hasMo;
-  return hasMM || hasM || hasMo;
+  const hasMo = hasRealMoral(card);
+  // Facette « legal » : notion autonome (définition + cadre légal),
+  // servie telle quelle quel que soit le mode — c'est elle qui rend
+  // jouables les 153 cartes `-legal`, sans élément matériel ni moral.
+  // Réservée aux cartes sans verso fusionné : une carte `-mm` non
+  // scindable reste une carte de mode mixte, pas une carte « legal ».
+  const hasLegal = !hasMM && legalVerso(card) !== null;
+  if (mode === 'materiel') return hasM || splittable || hasLegal;
+  if (mode === 'moral') return hasMo || splittable || hasLegal;
+  return hasMM || hasM || hasMo || hasLegal;
 }
 
 function pickFacet(card: Flashcard, mode: ContentStudyMode, rng: Rng): FlashcardFacet {
   if (card.domaine === 'Procédure pénale') return 'materiel';
   const hasMM = !!card.materielMoralComplet?.trim();
+  const splittable = hasMM && splitMaterielMoral(card) !== null;
   const hasM = (card.materiel?.length ?? 0) > 0;
-  const hasMo = !!card.moral?.trim() && card.moral.trim() !== 'N/A';
-  if (mode === 'materiel') return hasMM ? 'materielMoral' : 'materiel';
-  if (mode === 'moral') return hasMM ? 'materielMoral' : 'moral';
+  const hasMo = hasRealMoral(card);
+  const hasLegal = !hasMM && legalVerso(card) !== null;
+  // Mode matériel/moral : la facette demandée seule. Un verso fusionné
+  // n'est servi dans ces modes que s'il est scindable (la révélation ne
+  // livre alors que la partie demandée) ; sinon la carte n'est pas
+  // sélectionnée dans ce mode (voir cardHasPlayableFacet).
+  if (mode === 'materiel') {
+    if (hasM) return 'materiel';
+    if (splittable) return 'materiel';
+    return 'legal';
+  }
+  if (mode === 'moral') {
+    if (hasMo) return 'moral';
+    if (splittable) return 'moral';
+    return 'legal';
+  }
   const opts: FlashcardFacet[] = [];
   if (hasMM) opts.push('materielMoral');
   else {
     if (hasM) opts.push('materiel');
     if (hasMo) opts.push('moral');
+    if (!hasM && !hasMo && hasLegal) opts.push('legal');
   }
-  if (opts.length === 0) return 'materiel';
+  if (opts.length === 0) return 'legal';
   return opts[Math.floor(rng() * opts.length)]!;
 }
 
@@ -769,28 +855,39 @@ export function revealFlashcard(
     throw new EntrainementError('invalid_session', 403, 'Carte introuvable.');
   }
   const facet = (item.f as FlashcardFacet | undefined) ?? 'materiel';
+  const footer = card.versoFooter?.trim() ? card.versoFooter : null;
+  if (facet === 'legal') {
+    return { facet, lines: [], richText: legalVerso(card), versoFooter: footer };
+  }
   if (facet === 'materielMoral' && card.materielMoralComplet?.trim()) {
     return {
       facet,
       lines: [],
       richText: card.materielMoralComplet,
-      versoFooter: card.versoFooter?.trim() ? card.versoFooter : null,
+      versoFooter: footer,
     };
   }
   if (facet === 'moral') {
-    const moral = card.moral?.trim() && card.moral.trim() !== 'N/A' ? card.moral : '';
-    return {
-      facet,
-      lines: moral ? [moral] : [],
-      richText: null,
-      versoFooter: card.versoFooter?.trim() ? card.versoFooter : null,
-    };
+    if (hasRealMoral(card)) {
+      return { facet, lines: [card.moral], richText: null, versoFooter: footer };
+    }
+    // Verso fusionné scindable : seule la partie morale est servie.
+    const split = splitMaterielMoral(card);
+    if (split) return { facet, lines: [], richText: split.moral, versoFooter: footer };
+    return { facet, lines: [], richText: null, versoFooter: footer };
+  }
+  if ((card.materiel?.length ?? 0) === 0) {
+    // Verso fusionné scindable : seule la partie matérielle est servie.
+    const split = splitMaterielMoral(card);
+    if (split) {
+      return { facet: 'materiel', lines: [], richText: split.materiel, versoFooter: footer };
+    }
   }
   return {
     facet: 'materiel',
     lines: card.materiel ?? [],
     richText: null,
-    versoFooter: card.versoFooter?.trim() ? card.versoFooter : null,
+    versoFooter: footer,
   };
 }
 

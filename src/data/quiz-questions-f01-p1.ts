@@ -24,6 +24,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 221-6 C. pén.',
     explication:
       "Le meurtre suppose l'animus necandi : la volonté de donner la mort. Sans intention homicide, on bascule dans l'homicide involontaire (art. 221-6 C.P.), même si les coups étaient graves.",
   },
@@ -69,6 +70,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 221-6 C. pén.',
     explication:
       "Art. 221-6 C.P. : une faute d'imprudence ou de négligence, un décès et un lien de causalité certain, le tout sans intention de tuer. Pas de faute, pas d'infraction : le simple accident ne suffit pas.",
   },
@@ -104,6 +106,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 222-13 et 222-14 C. pén.',
     explication:
       "Hors circonstances aggravantes (art. 222-13 et 222-14 C.P.) : sans ITT, contravention de 4e classe (art. R.624-1 C.P.) ; avec une ITT de 8 jours au plus, contravention de 5e classe (art. R.625-1 C.P.). C'est la circonstance aggravante de l'art. 222-13 qui fait basculer ces violences en délit (3 ans / 45 000 €).",
   },
@@ -119,7 +122,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
-    explication: 'Arts. 222-23 et 222-23-1 — la loi de 2025 précise le rôle du consentement.',
+    explication: 'Le viol (art. 222-23 du code pénal) suppose un acte de pénétration sexuelle ou un acte bucco-génital commis sur autrui par violence, contrainte, menace ou surprise. Piège : sans pénétration ni acte bucco-génital, on bascule vers l’agression sexuelle (art. 222-22 du code pénal), et la loi de 2025 a précisé le rôle du consentement dans la définition.',
   },
   {
     id: 'f01p1-10',
@@ -144,6 +147,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 222-32 C. pén.',
     explication:
       'Art. 222-32 C.P. : exposer ses parties sexuelles en l’imposant à la vue d’autrui, dans un lieu accessible aux regards du public. Aucun contact n’est requis. Le piège de l’exposition imposée dans un lieu privé fermé est faux : sans lieu accessible aux regards du public, l’infraction n’est pas constituée.',
   },
@@ -160,6 +164,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 121-5 C. pén.',
     explication:
       'Le viol est un crime, et la tentative de crime est toujours punissable dès le commencement d’exécution (art. 121-5 C.P.) : ici, l’acte tendait directement à la pénétration et n’a été interrompu que par l’intervention des passants. Le piège principal est l’agression sexuelle : elle suppose un acte sexuel sans pénétration ; quand l’acte entrepris vise la pénétration elle-même, c’est la tentative de viol qui est caractérisée, sans qu’il soit besoin d’attendre la consommation ni de circonstances aggravantes.',
   },
@@ -205,6 +210,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 222-15 C. pén.',
     explication:
       'Tout se joue sur la substance : nuisible pour la santé, c’est l’art. 222-15 C.P. ; de nature à entraîner la mort et administrée avec l’intention de tuer, c’est l’empoisonnement (art. 221-5 C.P.). Le piège principal est le résultat : l’administration de substances nuisibles peut elle aussi entraîner une ITT, une mutilation, voire la mort, avec des peines qui suivent le résultat — ce n’est donc pas le critère qui distingue les deux infractions.',
   },
@@ -256,6 +262,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 222-33 C. pén.',
     explication:
       'Tu retiens le harcèlement sexuel de l’art. 222-33 C.P. : des propos ou comportements à connotation sexuelle répétés qui portent atteinte à la dignité ou créent une situation intimidante, hostile ou offensante — ou, même en un acte unique, une pression grave pour obtenir un acte de nature sexuelle. Le piège principal est la première option : des propos répétés sans connotation sexuelle qui dégradent les conditions de travail relèvent du harcèlement moral, pas du harcèlement sexuel.',
   },
@@ -412,6 +419,7 @@ export const quizQuestionsF01P1: QuizQuestion[] = [
     correctIndex: 1,
     theme: 1,
     domaine: 'DPS',
+    article: 'Art. 222-33-3 C. pén.',
     explication:
       "Filmer et diffuser, ce sont deux infractions distinctes : l'enregistrement relève de l'art. 222-33-3 al. 1 C.P., la diffusion de l'al. 2. Celui qui partage la vidéo engage sa propre responsabilité, même s'il n'a pas filmé.",
   },

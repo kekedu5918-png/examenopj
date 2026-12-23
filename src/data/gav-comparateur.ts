@@ -68,13 +68,19 @@ export type GavEntrainementQuestion = {
   reponse: 0 | 1;
   /** Règle en une phrase, affichée après la réponse. */
   pourquoi: string;
+  /** Article qui source le feedback, repris de la fiche. */
+  article: string;
 };
 
 /**
  * Questions d'identification de statut, rédigées à partir des valeurs de
  * la fiche (mêmes faits que la prévisualisation C validée par l'évaluation
- * du 2026-12-22). Chaque question vise le critère du comparatif du même
+ * du 2026-12-22, étendus le 2026-12-23 pour couvrir les 13 critères du
+ * comparatif). Chaque question vise le critère du comparatif du même
  * nom : une erreur note la flashcard du critère dans le Par cœur SM-2.
+ * Chaque feedback est sourcé par l'article porté par la fiche pour ce
+ * critère (voir `ARTICLES` ci-dessus) ; équilibre 7 garde à vue /
+ * 6 audition libre pour ne pas permettre de deviner par majorité.
  */
 export const GAV_ENTRAINEMENT: GavEntrainementQuestion[] = [
   {
@@ -82,7 +88,24 @@ export const GAV_ENTRAINEMENT: GavEntrainementQuestion[] = [
     critere: 'Contrainte',
     reponse: 1,
     pourquoi:
-      'Aucune contrainte en audition libre : la personne reste de son plein gré. Sous contrainte, seule la garde à vue peut la retenir.',
+      'Art. 61-1 CPP : aucune contrainte en audition libre, la personne reste de son plein gré. Sous contrainte, seule la garde à vue peut la retenir.',
+    article: 'Art. 61-1 CPP',
+  },
+  {
+    fait: 'La personne est entendue pour une contravention : ce statut est le seul des deux qui soit possible.',
+    critere: 'Infractions',
+    reponse: 1,
+    pourquoi:
+      'Art. 61-1 CPP : l’audition libre couvre contravention, délit ou crime. La garde à vue (art. 62-2) exige un crime ou un délit puni d’emprisonnement — jamais une contravention.',
+    article: 'Art. 61-1 et 62-2 CPP',
+  },
+  {
+    fait: 'La mesure est limitée à 24 h, prolongeable selon le régime et la peine encourue.',
+    critere: 'Durée',
+    reponse: 0,
+    pourquoi:
+      'Art. 63 CPP : la garde à vue dure 24 h, prolongations selon régime. En audition libre, la durée est illimitée puisque la personne peut partir à tout moment.',
+    article: 'Art. 63 CPP',
   },
   {
     fait: 'Avis à l’avocat sans délai, avec un délai de carence de 2 h avant la première audition.',
@@ -90,6 +113,7 @@ export const GAV_ENTRAINEMENT: GavEntrainementQuestion[] = [
     reponse: 0,
     pourquoi:
       'La carence de 2 h est propre à la garde à vue (art. 63-3-1). En audition libre, aucun délai de carence légal.',
+    article: 'Art. 63-3-1 CPP',
   },
   {
     fait: 'Diligences sous 3 h pour prévenir un proche et faire examiner la personne par un médecin.',
@@ -97,13 +121,23 @@ export const GAV_ENTRAINEMENT: GavEntrainementQuestion[] = [
     reponse: 0,
     pourquoi:
       'Art. 63-2 et 63-3 : ces diligences sont des droits du gardé à vue. En audition libre, pas d’avis tiers (sauf représentant légal du mineur).',
+    article: 'Art. 63-2 et 63-3 CPP',
   },
   {
-    fait: 'Audition possible même avant 13 ans, représentants légaux informés.',
-    critere: 'Mineurs',
+    fait: 'Le droit de se taire est notifié avant l’audition, en même temps que le droit de quitter les locaux.',
+    critere: 'Silence',
     reponse: 1,
     pourquoi:
-      'L’audition libre est possible à tout âge. Avant 13 ans, pas de garde à vue : seulement une retenue exceptionnelle de 12 h + 12 h pour crime/délit ≥ 5 ans.',
+      'Art. 61-1 CPP : en audition libre, le silence est notifié avant l’audition. En garde à vue, il est notifié au placement (art. 63-1).',
+    article: 'Art. 61-1 CPP',
+  },
+  {
+    fait: 'La mesure est décidée par l’OPJ et le procureur en est avisé dès le début.',
+    critere: 'Décision et autorité',
+    reponse: 0,
+    pourquoi:
+      'Art. 62-2 et 62-3 CPP : placement décidé par l’OPJ, d’office ou sur instruction du magistrat, avis au procureur dès le début et contrôle pendant toute la mesure. En audition libre, il n’y a pas de placement.',
+    article: 'Art. 62-2 et 62-3 CPP',
   },
   {
     fait: 'Le délai de la mesure court dès la privation de liberté pour les mêmes faits.',
@@ -111,13 +145,47 @@ export const GAV_ENTRAINEMENT: GavEntrainementQuestion[] = [
     reponse: 0,
     pourquoi:
       'Art. 63 : en garde à vue, le compteur démarre à l’appréhension ou au début de la contrainte — retenue douanière, vérification d’identité, etc. s’imputent.',
+    article: 'Art. 63 CPP',
+  },
+  {
+    fait: 'La personne peut consulter ses procès-verbaux d’audition antérieurs et bénéficier de conseils juridiques gratuits.',
+    critere: 'Droits notifiés',
+    reponse: 1,
+    pourquoi:
+      'Art. 61-1 CPP : ces droits sont notifiés en audition libre, dans le cas d’un crime ou d’un délit puni d’emprisonnement. En garde à vue, la déclaration écrite des droits remise est plus large (art. 63-1).',
+    article: 'Art. 61-1 CPP',
+  },
+  {
+    fait: 'En matière criminelle, les interrogatoires sont obligatoirement enregistrés en audiovisuel.',
+    critere: 'Enregistrement audiovisuel',
+    reponse: 0,
+    pourquoi:
+      'Art. 64-1 CPP : enregistrement obligatoire des interrogatoires de garde à vue en matière criminelle. En audition libre, aucun enregistrement obligatoire n’est attaché au statut de l’art. 61-1.',
+    article: 'Art. 64-1 CPP',
+  },
+  {
+    fait: 'Audition possible même avant 13 ans, représentants légaux informés.',
+    critere: 'Mineurs',
+    reponse: 1,
+    pourquoi:
+      'Art. 61-1 CPP : l’audition libre est possible à tout âge, même avant 13 ans. Avant 13 ans, pas de garde à vue : seulement une retenue exceptionnelle de 12 h + 12 h pour crime/délit ≥ 5 ans.',
+    article: 'Art. 61-1 CPP',
   },
   {
     fait: 'Un témoin retenu sous contrainte devient suspect : il faut changer de statut.',
     critere: 'Bascule',
     reponse: 0,
     pourquoi:
-      'Témoin retenu sous contrainte devenu suspect : garde à vue uniquement. Le délai se décompte dès le début de la contrainte.',
+      'Art. 62 CPP : le témoin ne peut être retenu sous contrainte que le temps strictement nécessaire, 4 h maximum ; devenu suspect, seule la garde à vue peut le retenir, délai décompté dès le début de la contrainte.',
+    article: 'Art. 62 CPP',
+  },
+  {
+    fait: 'Si l’avocat obligatoire n’a pas assisté la personne, l’audition est nulle.',
+    critere: 'Nullité et sanctions',
+    reponse: 1,
+    pourquoi:
+      'Art. 61-1, 5° CPP : en audition libre, l’assistance de l’avocat est obligatoire à peine de nullité de l’audition quand elle est prévue. Toute contrainte fait par ailleurs sortir du statut.',
+    article: 'Art. 61-1, 5° CPP',
   },
 ];
 
@@ -152,10 +220,14 @@ export type GavRegimeFrise = {
  * (largeur = heures / 144). Aucune barre sur les pouvoirs ou les droits.
  */
 const HEURES: Record<string, { base: number; prolongation: number; note?: string }> = {
+  // Durée initiale : 24 h pour tous les régimes de garde à vue, y compris
+  // dérogatoires — au-delà, ce ne sont que des prolongations (audit du
+  // 2026-12-23, P1-14). Seule la retenue du mineur de 10–13 ans, qui n'est
+  // pas une garde à vue, part de 12 h. Les plafonds restent ceux de la fiche.
   'Droit commun majeur': { base: 24, prolongation: 24 },
-  'Criminalité organisée (706-73 sauf 21°)': { base: 48, prolongation: 48 },
-  'Passeur stupéfiants « in corpore »': { base: 96, prolongation: 24 },
-  'Terrorisme (706-73 11°)': { base: 96, prolongation: 48 },
+  'Criminalité organisée (706-73 sauf 21°)': { base: 24, prolongation: 72 },
+  'Passeur stupéfiants « in corpore »': { base: 24, prolongation: 96 },
+  'Terrorisme (706-73 11°)': { base: 24, prolongation: 120 },
   'Retenue mineur 10–13 ans': { base: 12, prolongation: 12 },
   'GAV mineur 13–16 ans': { base: 24, prolongation: 24 },
   'GAV mineur 16–18 ans': {

@@ -8,7 +8,8 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 1,
     theme: 6,
     domaine: 'DPS',
-    explication: 'Art. 227-3 C.P.',
+    article: 'Art. 227-3 C. pén.',
+    explication: 'L’abandon de famille (art. 227-3 du code pénal) suppose le défaut de paiement, pendant plus de deux mois, d’une pension, contribution ou prestation due en vertu d’une décision de justice ou d’une convention homologuée. Piège : le délai court au-delà de deux mois sans paiement intégral, et l’auteur doit avoir connaissance de son obligation — ce n’est pas un simple retard de quelques semaines.',
   },
   {
     id: 'f06-q02',
@@ -190,6 +191,7 @@ export const quizQuestionsF06: QuizQuestion[] = [
     correctIndex: 2,
     theme: 6,
     domaine: 'DPS',
+    article: 'Art. 227-18 C. pén.',
     explication:
       'L’art. 227-18 du code pénal exige une provocation directe d’un mineur à l’usage illicite de stupéfiants ; l’art. L. 3421-4 du code de la santé publique vise, lui, la provocation en général et la présentation sous un jour favorable. Le piège principal reprend ce régime général : la cible mineure et le caractère direct de la provocation font toute la différence entre les deux textes.',
   },

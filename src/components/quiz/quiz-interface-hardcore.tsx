@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Keyboard, X } from 'lucide-react';
 
+import { QuizSyntheseTable } from '@/components/quiz/QuizSyntheseTable';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { themeShortLabel } from '@/data/themes-public';
 import { submitQuizAnswer } from '@/features/entrainement/client';
@@ -245,6 +246,11 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                   <p className='mt-4 border-t border-[#e6e6e1] pt-4 text-sm leading-relaxed text-[#5f5f64]'>
                     {feedback.explanation}
                   </p>
+                ) : null}
+                {feedback?.synthese ? (
+                  <div className='mt-4'>
+                    <QuizSyntheseTable synthese={feedback.synthese} />
+                  </div>
                 ) : null}
               </motion.div>
             ) : null}

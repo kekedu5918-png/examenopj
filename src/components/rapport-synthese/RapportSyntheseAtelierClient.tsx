@@ -21,6 +21,21 @@ import type { ModelePVServi } from '@/types/pv';
 /** Sujet servi par l'API Premium, pièces déjà converties en modèles côté serveur. */
 type SujetRapportAvecPieces = SujetRapportSynthese & { piecesModeles: ModelePVServi[] };
 
+/** Même contrat structuré que la correction de l'atelier PV. */
+type CorrectionRapportResult = {
+  note: number;
+  elements: { intitule: string; statut: 'present' | 'absent' | 'incomplet'; commentaire: string }[];
+  pointsForts: string[];
+  pointsAmeliorer: string[];
+  commentaireGeneral: string;
+};
+
+const STATUT_LABEL: Record<CorrectionRapportResult['elements'][number]['statut'], string> = {
+  present: 'Présent',
+  absent: 'Absent',
+  incomplet: 'Incomplet',
+};
+
 const colClass =
   'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-[#111113] placeholder:text-[#6b6b70] focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
 
@@ -106,6 +121,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
   const [hydrated, setHydrated] = useState(false);
   const [tab, setTab] = useState('dossier');
   const [correction, setCorrection] = useState<string | null>(null);
+  const [correctionResult, setCorrectionResult] = useState<CorrectionRapportResult | null>(null);
   const [corrLoading, setCorrLoading] = useState(false);
 
   const storageKey = `examenopj:rapport-synthese:v1:${sujet.id}`;
@@ -114,6 +130,11 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
     const t = window.setInterval(() => setChrono((c) => c + 1), 1000);
     return () => window.clearInterval(t);
   }, []);
+
+  // Chrono réinitialisé à chaque changement de sujet.
+  useEffect(() => {
+    setChrono(0);
+  }, [sujetId]);
 
   useEffect(() => {
     try {
@@ -162,6 +183,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
   const runCorrection = useCallback(async () => {
     setCorrLoading(true);
     setCorrection(null);
+    setCorrectionResult(null);
     try {
       const r = await fetch('/api/correction-rapport', {
         method: 'POST',
@@ -169,11 +191,15 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
         body: JSON.stringify({
           kind: 'rapport-synthese',
           texte: fullRapport,
+          // Le serveur résout le sujet : pièces du dossier et corrigé
+          // annoté sont injectés dans le prompt côté serveur.
+          sujetId: sujet.id,
           contexte: `${sujet.titre}\n\n${sujet.contexte}\n\nStructure attendue :\n${sujet.structureAttendue.join('\n')}`,
         }),
       });
       const j = (await r.json()) as {
         correction?: string;
+        result?: CorrectionRapportResult;
         error?: string;
         usage?: { today: number; limit: number; remaining: number };
       };
@@ -182,6 +208,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
         return;
       }
       setCorrection(j.correction ?? '');
+      setCorrectionResult(j.result ?? null);
       setTab('correction');
       if (j.usage) {
         toast({
@@ -194,7 +221,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
     } finally {
       setCorrLoading(false);
     }
-  }, [fullRapport, sujet.contexte, sujet.structureAttendue, sujet.titre, toast]);
+  }, [fullRapport, sujet.contexte, sujet.id, sujet.structureAttendue, sujet.titre, toast]);
 
   return (
     <div className='grid gap-6 xl:grid-cols-[280px_1fr]'>
@@ -213,6 +240,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
             onChange={(e) => {
               setSujetId(e.target.value);
               setCorrection(null);
+              setCorrectionResult(null);
             }}
             className='mt-2 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-sm text-[#111113]'
           >
@@ -327,10 +355,53 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
           </TabsContent>
           <TabsContent value='correction' className='mt-0'>
             <div className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4'>
-              {!correction ? (
+              {!correction && !correctionResult ? (
                 <p className='text-sm text-[#5f5f64]'>
                   Lancez une correction depuis l’onglet « Rédiger » ou recliquez ci-dessous.
                 </p>
+              ) : correctionResult ? (
+                <div className='space-y-4'>
+                  <p className='text-sm text-[#111113]'>
+                    <strong>Note indicative : {String(correctionResult.note).replace('.', ',')} / 20</strong>
+                  </p>
+                  <div className='overflow-x-auto'>
+                    <table className='w-full border-collapse text-left text-sm'>
+                      <thead>
+                        <tr>
+                          <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>Rubrique</th>
+                          <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>Statut</th>
+                          <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>Pièce citée / ce qui manque</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {correctionResult.elements.map((el, i) => (
+                          <tr key={`${el.intitule}-${i}`}>
+                            <th scope='row' className='border border-[#e6e6e1] px-3 py-2 align-top font-semibold text-[#111113]'>{el.intitule}</th>
+                            <td className='border border-[#e6e6e1] px-3 py-2 align-top text-[#111113]'>{STATUT_LABEL[el.statut]}</td>
+                            <td className='border border-[#e6e6e1] px-3 py-2 align-top leading-relaxed text-[#111113]'>{el.commentaire}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {correctionResult.pointsForts.length > 0 ? (
+                    <div>
+                      <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>Points forts</p>
+                      <ul className='mt-1 list-disc space-y-1 pl-5 text-sm text-[#111113]'>
+                        {correctionResult.pointsForts.map((p, i) => (<li key={i}>{p}</li>))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  {correctionResult.pointsAmeliorer.length > 0 ? (
+                    <div>
+                      <p className='text-xs font-bold uppercase tracking-wide text-[#111113]'>Points à améliorer</p>
+                      <ul className='mt-1 list-disc space-y-1 pl-5 text-sm text-[#111113]'>
+                        {correctionResult.pointsAmeliorer.map((p, i) => (<li key={i}>{p}</li>))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  <p className='whitespace-pre-wrap text-sm leading-relaxed text-[#111113]'>{correctionResult.commentaireGeneral}</p>
+                </div>
               ) : (
                 <div className='whitespace-pre-wrap text-sm leading-relaxed text-[#111113]'>{correction}</div>
               )}

@@ -43,6 +43,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
+    article: 'Art. 432-10 C. pén.',
     explication: 'Art. 432-10 C.P. : perception indue (al. 1) et exonération ou franchise indue (al. 2).',
   },
   {
@@ -77,7 +78,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: 'Art. 433-5 C.P. — par opposition aux injures publiques (loi 1881).',
+    article: 'Art. 433-5 C. pén.',
+    explication: 'L’outrage (art. 433-5 du code pénal) suppose des paroles, gestes, menaces, écrits ou images non publics, adressés à une personne dépositaire de l’autorité publique ou chargée d’une mission de service public dans l’exercice de ses fonctions. Piège : si les propos sont publics, ce n’est plus l’outrage mais l’injure publique, régie par la loi du 29 juillet 1881.',
   },
   {
     id: 'f04-q08',
@@ -86,7 +88,8 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: 'Art. 433-6 C.P.',
+    article: 'Art. 433-6 C. pén.',
+    explication: 'La rébellion (art. 433-6 du code pénal) est une opposition violente à une personne dépositaire de l’autorité publique ou chargée d’une mission de service public, agissant dans l’exercice de ses fonctions pour l’exécution des lois ou des ordres de l’autorité. Piège : les paroles injurieuses seules relèvent de l’outrage (art. 433-5), et la simple désobéissance sans violence ni voie de fait ne suffit pas.',
   },
   {
     id: 'f04-q09',
@@ -130,6 +133,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
+    article: 'Art. 441-4 C. pén.',
     explication:
       'Le faux dans une écriture publique ou authentique (acte notarié, acte d’état civil…) relève de l’art. 441-4 C.P., présenté dans tes fiches comme un crime : la confiance attachée à l’acte authentique explique ce saut de gravité. Le piège principal est le faux simple de l’art. 441-1 : il vise les écrits privés et reste un délit, alors que le support public ou authentique fait basculer la qualification.',
   },
@@ -150,6 +154,7 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 2,
     theme: 4,
     domaine: 'DPS',
+    article: 'Art. 450-1 C. pén.',
     explication: 'Art. 450-1 C.P. — qualification crime si préparation de crimes punis d’au moins 10 ans.',
   },
   {
@@ -174,6 +179,6 @@ export const quizQuestionsF04: QuizQuestion[] = [
     correctIndex: 1,
     theme: 4,
     domaine: 'DPS',
-    explication: 'Usage de faux : infraction distincte, même peine en principe.',
+    explication: 'L’usage de faux est une infraction autonome (art. 441-1 du code pénal) : utiliser un document falsifié constitue un délit distinct de sa fabrication, puni en principe des mêmes peines que le faux. Piège : l’utilisateur n’a pas besoin d’être l’auteur du faux — un tiers qui se sert du document en connaissance de cause commet l’usage de faux.',
   },
 ];

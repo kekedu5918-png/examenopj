@@ -1,5 +1,5 @@
 import { ALPHA_ARTICULATION_CARTOUCHES } from '@/data/enquetes/alpha-articulation-transcription';
-import { ALPHA_PV_CORPS } from '@/data/enquetes/alpha-pv-transcription';
+import { ALPHA_PV_CORPS, ALPHA_PV_SECTIONS } from '@/data/enquetes/alpha-pv-transcription';
 import { ALPHA_RAPPORT_SECTIONS } from '@/data/enquetes/alpha-rapport-transcription';
 import { ALPHA_SUJET_PARAGRAPHES } from '@/data/enquetes/alpha-sujet-transcription';
 import type { EnqueteDocRender } from '@/data/enquetes-types';
@@ -30,6 +30,7 @@ export const ALPHA_DOC: Record<string, EnqueteDocRender> = {
     pageUrls: [`${R}/alpha-pv-plainte-p1.png`, `${R}/alpha-pv-plainte-p2.png`],
     hideFacSimile: true,
     corpsPvTexte: ALPHA_PV_CORPS,
+    sectionsPv: ALPHA_PV_SECTIONS,
   },
   'alpha-rapport': {
     pdfUrl: '/enquetes/alpha-rapport.pdf',

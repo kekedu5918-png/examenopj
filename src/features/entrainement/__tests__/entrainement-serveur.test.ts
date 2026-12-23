@@ -4,6 +4,7 @@ import { flashcardsData } from '@/data/flashcards-data';
 import type { Flashcard } from '@/data/flashcards-types';
 import { quizQuestions } from '@/data/quiz-questions';
 import type { QuizQuestion } from '@/data/types';
+import { READINESS_TOTALS } from '@/lib/readiness';
 
 import { balancedByTheme, countByTheme } from '../selection';
 import {
@@ -13,10 +14,13 @@ import {
   type EntrainementDeps,
   EntrainementError,
   gradeQuizAnswer,
+  isNoAnswer,
+  legalVerso,
   previewFlashcardsSession,
   type QuotaStore,
   readQuota,
   revealFlashcard,
+  splitMaterielMoral,
 } from '../server';
 import {
   decodeSessionToken,
@@ -417,7 +421,7 @@ describe('rééquilibrage des thèmes', () => {
     for (const { numero, count } of counts) {
       expect(count, `thème ${numero}`).toBeGreaterThanOrEqual(10);
     }
-    expect(quizQuestions).toHaveLength(253);
+    expect(quizQuestions).toHaveLength(252);
   });
 
   it('flashcards : aucun thème du programme sans carte', () => {
@@ -428,6 +432,9 @@ describe('rééquilibrage des thèmes', () => {
     expect(flashcardsData).toHaveLength(425);
     const ids = flashcardsData.map((c: Flashcard) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
+    // Compteur public aligné sur la banque réelle : 425 cartes, pas 418.
+    expect(READINESS_TOTALS.flashcards).toBe(425);
+    expect(READINESS_TOTALS.flashcards).toBe(flashcardsData.length);
   });
 
   it('sélection globale stratifiée : 10 questions, 10 thèmes distincts', async () => {
@@ -453,5 +460,127 @@ describe('rééquilibrage des thèmes', () => {
     expect(publicItemId('quiz', 'f15-01')).toMatch(/^[0-9a-f]{16}$/);
     expect(publicItemId('quiz', 'f15-01')).toBe(publicItemId('quiz', 'f15-01'));
     expect(publicItemId('quiz', 'f15-01')).not.toBe(publicItemId('flashcard', 'f15-01'));
+  });
+});
+
+describe('corrections flashcards 2026-12-23 (cartes -legal, facettes, N/A)', () => {
+  it('compteur de cartes jouables : les 425 cartes, dans les trois modes', async () => {
+    const actor = premiumUser();
+    for (const contentMode of ['mixed', 'materiel', 'moral'] as const) {
+      const preview = await previewFlashcardsSession(
+        actor,
+        { category: 'all', theme: 'all', contentMode },
+        deps(null),
+      );
+      expect(preview.sourceCount, contentMode).toBe(425);
+      // Avant ce lot : 272 jouables en mixte/matériel, 266 en moral —
+      // les 153 cartes `-legal` échouaient au filtre dans tous les modes.
+      expect(preview.playableCount, contentMode).toBe(425);
+    }
+  });
+
+  it('fc-f12-01 : la GAV de droit commun cite l’art. 63 CPP, pas le régime dérogatoire', () => {
+    const card = flashcardsData.find((c) => c.id === 'fc-f12-01')!;
+    expect(card.legal).toContain('art. 63 CPP');
+    expect(card.legal).not.toContain('706-88');
+  });
+
+  it('non-réponses « N/A (…) » : rejetées comme la chaîne exacte', () => {
+    expect(isNoAnswer('N/A')).toBe(true);
+    expect(isNoAnswer('N/A (mesure d’enquête)')).toBe(true);
+    expect(isNoAnswer('N/A (mission institutionnelle)')).toBe(true);
+    expect(isNoAnswer('Intention homicide (animus necandi)')).toBe(false);
+    expect(isNoAnswer('')).toBe(false);
+  });
+
+  it('une carte dont le seul moral est « N/A (…) » n’est pas jouable en mode moral', async () => {
+    const bank: Flashcard[] = [
+      {
+        id: 'fc-test-na',
+        theme: 12,
+        domaine: 'DPS',
+        nom: 'Carte test N/A',
+        materiel: [],
+        moral: 'N/A (mesure d’enquête)',
+        legal: '',
+      },
+    ];
+    const actor = premiumUser();
+    const preview = await previewFlashcardsSession(
+      actor,
+      { category: 'all', theme: 'all', contentMode: 'moral' },
+      deps(null, { flashcardBank: bank }),
+    );
+    expect(preview.playableCount).toBe(0);
+  });
+
+  it('carte -legal : facette legal, verso structuré depuis les champs existants', async () => {
+    const actor = premiumUser();
+    const d = deps(null);
+    const deck = await createFlashcardsSession(
+      actor,
+      { ...flashcardsInput, cardIds: ['fc-f02-vol-legal'] },
+      d,
+    );
+    expect(deck.cards).toHaveLength(1);
+    expect(deck.cards[0]!.facet).toBe('legal');
+    const verso = revealFlashcard(actor, { sessionToken: deck.sessionToken, cardId: deck.cards[0]!.id }, d);
+    expect(verso.facet).toBe('legal');
+    expect(verso.richText).toContain('DÉFINITION');
+    expect(verso.richText).toContain('CADRE LÉGAL');
+    expect(verso.richText).toContain('311-1');
+    const card = flashcardsData.find((c) => c.id === 'fc-f02-vol-legal')!;
+    expect(legalVerso(card)).toContain(card.definitionCourte!);
+  });
+
+  it('scission matériel/moral : chaque mode ne sert que sa partie', async () => {
+    const card = flashcardsData.find((c) => c.id === 'fc-f02-vol-mm')!;
+    const split = splitMaterielMoral(card);
+    expect(split).not.toBeNull();
+    expect(split!.materiel).toContain('ÉLÉMENT MATÉRIEL');
+    expect(split!.materiel).not.toContain('ÉLÉMENT MORAL');
+    expect(split!.moral).toContain('ÉLÉMENT MORAL');
+    expect(split!.moral).not.toContain('LA SOUSTRACTION');
+
+    const actor = premiumUser();
+    for (const [contentMode, attendu, absent] of [
+      ['materiel', 'LA SOUSTRACTION', 'ÉLÉMENT MORAL'],
+      ['moral', 'ÉLÉMENT MORAL', 'LA SOUSTRACTION'],
+    ] as const) {
+      const d = deps(null);
+      const deck = await createFlashcardsSession(
+        actor,
+        { category: 'all', theme: 'all', contentMode, cardIds: ['fc-f02-vol-mm'] },
+        d,
+      );
+      expect(deck.cards).toHaveLength(1);
+      expect(deck.cards[0]!.facet).toBe(contentMode);
+      const verso = revealFlashcard(
+        actor,
+        { sessionToken: deck.sessionToken, cardId: deck.cards[0]!.id },
+        d,
+      );
+      expect(verso.richText).toContain(attendu);
+      expect(verso.richText).not.toContain(absent);
+    }
+    // Mode mixte : le verso fusionné complet reste servi.
+    const d = deps(null);
+    const deck = await createFlashcardsSession(
+      actor,
+      { ...flashcardsInput, cardIds: ['fc-f02-vol-mm'] },
+      d,
+    );
+    expect(deck.cards[0]!.facet).toBe('materielMoral');
+    const verso = revealFlashcard(actor, { sessionToken: deck.sessionToken, cardId: deck.cards[0]!.id }, d);
+    expect(verso.richText).toContain('ÉLÉMENT MATÉRIEL');
+    expect(verso.richText).toContain('ÉLÉMENT MORAL');
+  });
+
+  it('toutes les cartes -mm de la banque sont scindables proprement', () => {
+    const mm = flashcardsData.filter((c) => c.materielMoralComplet?.trim());
+    expect(mm.length).toBe(153);
+    for (const card of mm) {
+      expect(splitMaterielMoral(card), card.id).not.toBeNull();
+    }
   });
 });

@@ -102,6 +102,7 @@ export const quizQuestionsF05: QuizQuestion[] = [
     correctIndex: 2,
     theme: 5,
     domaine: 'DPS',
+    article: 'Art. 222-40 C. pén.',
     explication:
       "Oui : un texte spécial, l'art. 222-40 C.P., rend la tentative punissable pour les délits de trafic, dont l'art. 222-37 al. 1. Sans ce texte, la tentative de délit ne serait pas punissable.",
   },
@@ -128,6 +129,7 @@ export const quizQuestionsF05: QuizQuestion[] = [
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
+    article: 'Art. 222-34 C. pén.',
     explication:
       'Diriger ou organiser un groupement ayant pour objet le trafic de stupéfiants est un crime (art. 222-34 C.P.), puni de la réclusion criminelle à perpétuité : c’est le sommet de l’échelle du trafic. Le piège des 10 ans et 7 500 000 € est faux : c’est la peine du trafic lui-même (art. 222-37 C.P.), pas celle de sa direction ou de son organisation.',
   },
@@ -143,6 +145,7 @@ export const quizQuestionsF05: QuizQuestion[] = [
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
+    article: 'Art. 222-39 C. pén.',
     explication:
       'L’art. 222-39 al. 1 C.P. vise l’offre ou la cession de stupéfiants à une personne déterminée en vue de sa consommation personnelle — le deal de proximité, puni de 5 ans d’emprisonnement et 75 000 € d’amende. Le piège principal est le trafic général de l’art. 222-37 (transport, détention, offre, cession illicites) : ce qui distingue le 222-39, c’est la destination du produit, la consommation personnelle du destinataire ; la direction d’un groupement relève, elle, de l’art. 222-34, et l’usage simple du code de la santé publique.',
   },
@@ -187,6 +190,7 @@ export const quizQuestionsF05: QuizQuestion[] = [
     correctIndex: 1,
     theme: 5,
     domaine: 'DPS',
+    article: 'Art. 222-34 C. pén.',
     explication:
       'Art. 222-34 C.P. : diriger ou organiser un groupement ayant pour objet un trafic de stupéfiants est un crime, puni de la réclusion criminelle à perpétuité et d’une amende. Le piège principal est l’art. 222-37 : il réprime le transport, la détention, l’offre ou la cession illicites, qui restent des délits — c’est la direction ou l’organisation du groupement qui fait basculer dans le criminel.',
   },

@@ -1,3 +1,5 @@
+import type { PVSection } from '@/data/enquetes-types';
+
 /** PV plainte — transcription intégrale (CRI + procès-verbal). */
 export const ALPHA_PV_CORPS = `
 REPUBLIQUE FRANCAISE
@@ -121,3 +123,51 @@ AVIS HIERARCHIQUE
 ---Dont procès-verbal.---
                                                                                   Le Brigadier Chef de police
 `.trim();
+
+/**
+ * Découpage structurel du PV en sections repérables (conversion n° 4 de
+ * l'audit du 2026-12-23) : aucun mot du corps n'est changé, les sections
+ * sont des tranches exactes de `ALPHA_PV_CORPS` délimitées par ses
+ * marqueurs d'origine — un test verrouille que leur jonction redonne le
+ * texte intégral, séparateurs compris.
+ */
+function tranche(debut: string, fin?: string): string {
+  const start = ALPHA_PV_CORPS.indexOf(debut);
+  if (start < 0) throw new Error(`Marqueur de section PV introuvable : ${debut}`);
+  const end = fin === undefined ? ALPHA_PV_CORPS.length : ALPHA_PV_CORPS.indexOf(fin, start);
+  if (end < 0) throw new Error(`Marqueur de fin de section PV introuvable : ${fin}`);
+  return ALPHA_PV_CORPS.slice(start, end).trim();
+}
+
+export const ALPHA_PV_SECTIONS: PVSection[] = [
+  {
+    type: 'header',
+    label: 'Compte rendu d’infraction initial',
+    content: tranche('', 'PROCÈS-VERBAL'),
+  },
+  {
+    type: 'body',
+    label: 'Procès-verbal — audition de la victime',
+    content: tranche('PROCÈS-VERBAL', '---QUESTION : Pouvez-vous détailler'),
+  },
+  {
+    type: 'question-reponse',
+    label: 'Questions / réponses',
+    content: tranche('---QUESTION : Pouvez-vous détailler', 'ANNEXE'),
+  },
+  {
+    type: 'annexe',
+    label: 'Annexe',
+    content: tranche('ANNEXE', 'MENTION'),
+  },
+  {
+    type: 'mention',
+    label: 'Mention',
+    content: tranche('MENTION', 'AVIS PARQUET'),
+  },
+  {
+    type: 'avis',
+    label: 'Avis parquet et hiérarchie',
+    content: tranche('AVIS PARQUET'),
+  },
+];

@@ -161,7 +161,7 @@ Il ne peut pas y avoir vol à s'approprier :
       'Dans les conditions légales (motifs art. 62-2 CPP, notification des droits…)',
     ],
     moral: 'N/A (mesure d’enquête)',
-    legal: 'Durée maximale initiale : 24 heures — prolongation possible (jusqu’à 24 h supplémentaires selon cas) — art. 706-88 et s. CPP',
+    legal: 'Durée maximale initiale : 24 heures — prolongation possible (jusqu’à 24 h supplémentaires selon cas) — art. 63 CPP',
   },
   {
     id: 'fc-f12-02',

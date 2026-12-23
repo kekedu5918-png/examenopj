@@ -61,6 +61,13 @@ export type QuizEnqueteCode =
   | 'accident'
   | 'patrimoniale';
 
+/** Tableau de synthèse compact affiché en feedback, sur les clusters comparatifs du quiz. */
+export type QuizSynthese = {
+  titre: string;
+  colonnes: string[];
+  lignes: string[][];
+};
+
 export type QuizQuestion = {
   id: string;
   question: string;
@@ -74,6 +81,8 @@ export type QuizQuestion = {
    * Format libre, ex. « Art. 62-2 CPP », « Art. 311-1 CP », « 78-2 et s. CPP ».
    */
   article?: string;
+  /** Tableau de synthèse de cluster, révélé uniquement après réponse (comme l’explication). */
+  synthese?: QuizSynthese;
   /**
    * Mode réponse libre : formulations alternatives acceptées après normalisation
    * (synonymes, « art. » vs « article », abréviations courantes).
