@@ -1,8 +1,35 @@
 /**
- * Génère public/icons/icon-{192,512}.png.
- * Si présent : public/icons/logo-source.png OU scripts/logo-source.png (priorité aux deux dans cet ordre).
- * Sinon : placeholder SVG (« E ») — à remplacer par un PNG carré.
- * Usage : npm run pwa:icons
+ * Régénère toutes les icônes servies par le site depuis les sources maîtres
+ * de la marque « C v2 » (« e » serif blanc cassé #f7f7f5 sur fond vert
+ * bouteille #1b4d3e, coche de validation dans l'œil) :
+ *
+ *   - scripts/icon-source/favicon.svg       → maître (grands formats)
+ *   - scripts/icon-source/favicon-small.svg → variante optique petit format
+ *                                             (glyphe agrandi, sans coche,
+ *                                             utilisée pour 16 et 32 px)
+ *
+ * Sorties (toutes générées, aucune n'est versionnée — voir .gitignore) :
+ *   - public/icons/icon-192x192.png      (192, maître)
+ *   - public/icons/icon-512x512.png      (512, maître)
+ *   - public/icons/icon-512-maskable.png (512, maître réduit à ~80 % centré
+ *                                         sur fond #1b4d3e plein)
+ *   - public/apple-touch-icon.png        (180, maître)
+ *   - public/icons/icon-32.png           (32, variante optique)
+ *   - public/icons/icon-16.png           (16, variante optique)
+ *   - public/favicon.ico                 (conteneur ICO : rendus PNG
+ *                                         16/32 px variante optique +
+ *                                         48 px maître, embarqués)
+ *
+ * Le favicon est servi depuis `public/` (référencé explicitement dans
+ * `src/app/layout.tsx`) plutôt que via la convention `src/app/favicon.ico` :
+ * un fichier généré pendant le build ne peut pas être ramassé par la
+ * convention de fichiers de Next, qui est résolue avant le `prebuild`.
+ *
+ * Ce script est branché en `prebuild` npm : `npm run build` (local et
+ * Vercel) régénère donc systématiquement les icônes avant `next build`,
+ * à temps pour le précache du service worker.
+ *
+ * Usage manuel : npm run pwa:icons
  */
 import fs from 'fs';
 import path from 'path';
@@ -12,44 +39,88 @@ import sharp from 'sharp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
-const outDir = path.join(root, 'public', 'icons');
-const bgRgb = { r: 15, g: 17, b: 23, alpha: 1 };
 
-function findLogoSource() {
-  const paths = [
-    path.join(root, 'public', 'icons', 'logo-source.png'),
-    path.join(root, 'scripts', 'logo-source.png'),
-  ];
-  return paths.find((p) => fs.existsSync(p));
+const masterSvg = path.join(__dirname, 'icon-source', 'favicon.svg');
+const smallSvg = path.join(__dirname, 'icon-source', 'favicon-small.svg');
+
+const BG = '#1b4d3e';
+const bgRgb = { r: 0x1b, g: 0x4d, b: 0x3e, alpha: 1 };
+
+for (const src of [masterSvg, smallSvg]) {
+  if (!fs.existsSync(src)) {
+    throw new Error(`Source d'icône introuvable : ${src}`);
+  }
 }
 
-await fs.promises.mkdir(outDir, { recursive: true });
+const masterBuf = await fs.promises.readFile(masterSvg);
+const smallBuf = await fs.promises.readFile(smallSvg);
 
-const logoPath = findLogoSource();
+await fs.promises.mkdir(path.join(root, 'public', 'icons'), { recursive: true });
 
-if (logoPath) {
-  const buf = await fs.promises.readFile(logoPath);
-  for (const size of [512, 192]) {
-    await sharp(buf)
-      .resize(size, size, {
-        fit: 'contain',
-        position: 'center',
-        background: bgRgb,
-      })
-      .png()
-      .toFile(path.join(outDir, `icon-${size}x${size}.png`));
-  }
-  console.log(`Icônes PWA générées depuis ${logoPath}`);
-} else {
-  const svg = `
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="112" fill="#0F1117"/>
-  <text x="256" y="312" font-family="system-ui,sans-serif" font-size="160" font-weight="700"
-    fill="#E8EDF8" text-anchor="middle">E</text>
-</svg>`;
-  const svgBuf = Buffer.from(svg.trim());
-  for (const size of [512, 192]) {
-    await sharp(svgBuf).resize(size, size).png().toFile(path.join(outDir, `icon-${size}x${size}.png`));
-  }
-  console.log('Icônes PWA placeholder (sans logo-source.png) → public/icons/');
+async function render(svgBuf, size, outPath) {
+  await sharp(svgBuf, { density: 384 }).resize(size, size).png().toFile(outPath);
+  console.log(`✓ ${path.relative(root, outPath)} (${size}×${size})`);
 }
+
+async function renderIcoBuffer(svgBuf, size) {
+  // Entrées ICO aplaties sur le fond vert bouteille (pas de canal alpha,
+  // comme le favicon.ico d'origine) : le glyphe couvre tout le canevas.
+  return sharp(svgBuf, { density: 384 })
+    .resize(size, size)
+    .flatten({ background: BG })
+    .png()
+    .toBuffer();
+}
+
+// Grands formats depuis le maître.
+await render(masterBuf, 192, path.join(root, 'public', 'icons', 'icon-192x192.png'));
+await render(masterBuf, 512, path.join(root, 'public', 'icons', 'icon-512x512.png'));
+await render(masterBuf, 180, path.join(root, 'public', 'apple-touch-icon.png'));
+
+// Petits formats depuis la variante optique.
+await render(smallBuf, 32, path.join(root, 'public', 'icons', 'icon-32.png'));
+await render(smallBuf, 16, path.join(root, 'public', 'icons', 'icon-16.png'));
+
+// Maskable : le dessin du maître réduit à ~80 % (410/512), centré sur un
+// canevas 512 au fond vert bouteille plein, pour rester dans la zone de
+// sécurité des masques adaptatifs.
+const inner = await sharp(masterBuf, { density: 384 }).resize(410, 410).png().toBuffer();
+await sharp({
+  create: { width: 512, height: 512, channels: 4, background: bgRgb },
+})
+  .composite([{ input: inner, left: 51, top: 51 }])
+  .png()
+  .toFile(path.join(root, 'public', 'icons', 'icon-512-maskable.png'));
+console.log(`✓ public/icons/icon-512-maskable.png (512×512, glyphe à 80 % sur fond ${BG})`);
+
+// favicon.ico : conteneur ICO classique (en-tête ICONDIR + une entrée
+// ICONDIRENTRY par taille), chaque entrée embarquant un rendu PNG complet
+// (format accepté depuis Windows Vista et par tous les navigateurs).
+const icoEntries = [
+  { size: 16, png: await renderIcoBuffer(smallBuf, 16) },
+  { size: 32, png: await renderIcoBuffer(smallBuf, 32) },
+  { size: 48, png: await renderIcoBuffer(masterBuf, 48) },
+];
+const header = Buffer.alloc(6);
+header.writeUInt16LE(0, 0); // réservé
+header.writeUInt16LE(1, 2); // type 1 = icône
+header.writeUInt16LE(icoEntries.length, 4);
+let offset = 6 + icoEntries.length * 16;
+const entryHeaders = icoEntries.map(({ size, png }) => {
+  const entry = Buffer.alloc(16);
+  entry.writeUInt8(size >= 256 ? 0 : size, 0); // largeur (0 = 256)
+  entry.writeUInt8(size >= 256 ? 0 : size, 1); // hauteur
+  entry.writeUInt8(0, 2); // pas de palette
+  entry.writeUInt8(0, 3); // réservé
+  entry.writeUInt16LE(1, 4); // plans de couleur
+  entry.writeUInt16LE(32, 6); // bits par pixel
+  entry.writeUInt32LE(png.length, 8); // taille des données
+  entry.writeUInt32LE(offset, 12); // décalage des données
+  offset += png.length;
+  return entry;
+});
+const icoBuf = Buffer.concat([header, ...entryHeaders, ...icoEntries.map((e) => e.png)]);
+await fs.promises.writeFile(path.join(root, 'public', 'favicon.ico'), icoBuf);
+console.log(`✓ public/favicon.ico (ICO ${icoEntries.map((e) => e.size).join('/')}, ${icoBuf.length} octets)`);
+
+console.log('Icônes C v2 régénérées depuis scripts/icon-source/.');

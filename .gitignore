@@ -8,6 +8,16 @@
 **/public/worker-*.js
 **/public/worker-*.js.map
 
+# Icônes C v2 — générées au build par `prebuild`
+# (scripts/generate-pwa-icons.mjs depuis scripts/icon-source/), non versionnées
+/public/favicon.ico
+/public/apple-touch-icon.png
+/public/icons/icon-16.png
+/public/icons/icon-32.png
+/public/icons/icon-192x192.png
+/public/icons/icon-512x512.png
+/public/icons/icon-512-maskable.png
+
 # dependencies
 /node_modules
 /.pnp
