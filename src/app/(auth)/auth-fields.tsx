@@ -29,7 +29,7 @@ export function EmailField({
         id={id}
         name='email'
         type='email'
-        placeholder='vous@exemple.fr'
+        placeholder='ton@exemple.fr'
         required
         autoComplete='email'
         inputMode='email'
@@ -126,7 +126,7 @@ export function ResendConfirmation({ email, nextPath }: { email: string; nextPat
       }
       setState('sent');
     } catch {
-      setErrorText('Renvoi impossible. Vérifiez votre connexion puis réessayez.');
+      setErrorText('Renvoi impossible. Vérifie ta connexion puis réessaie.');
       setState('error');
     }
   }
@@ -135,7 +135,7 @@ export function ResendConfirmation({ email, nextPath }: { email: string; nextPat
     return (
       <p role='status' className='text-sm text-[#1a7f4b]'>
         Si un compte en attente de confirmation existe avec cette adresse, un nouveau lien vient
-        d’être envoyé. Pensez à vérifier vos courriers indésirables.
+        d’être envoyé. Pense à vérifier tes courriers indésirables.
       </p>
     );
   }

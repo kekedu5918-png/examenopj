@@ -16,18 +16,19 @@ async function gotoInfractions(page: import('@playwright/test').Page) {
   await expect(page.getByRole('searchbox', { name: /Rechercher une infraction/i })).toBeVisible({ timeout: 30_000 });
 }
 
-test.describe('/infractions — hub familles + cartes + panneau', () => {
+test.describe('/infractions — contrôles uniques + cartes sommaires', () => {
   test.describe.configure({ mode: 'serial' });
 
-  test('entrée : 7 bulles familles seulement, cartes essentiel visible sans clic', async ({ page }) => {
+  test('entrée : puces familles dans la zone de contrôles, cartes sommaires sans contenu d’apprentissage', async ({ page }) => {
     await gotoInfractions(page);
-    await expect(page.getByTestId('infraction-family-bubble')).toHaveCount(7);
+    await expect(page.getByTestId('infraction-family-chip')).toHaveCount(8);
     const firstCard = page.getByTestId('infraction-card').first();
     await expect(firstCard).toBeVisible({ timeout: 30_000 });
-    await expect(firstCard.getByText(/Matériel ·/)).toBeVisible();
-    await expect(firstCard.getByText(/Moral ·/)).toBeVisible();
-    const fiche = firstCard.getByTestId('infraction-fiche-link');
-    await expect(fiche).toHaveAttribute('href', /^\/infractions\/[a-z0-9-]+$/);
+    // Sommaire 2 lignes : aucun élément constitutif, piège ou peine visible.
+    await expect(firstCard.getByText(/Matériel ·/)).toHaveCount(0);
+    await expect(firstCard.getByText(/Moral ·/)).toHaveCount(0);
+    // La carte entière est le lien vers la fiche.
+    await expect(firstCard).toHaveAttribute('href', /^\/infractions\/[a-z0-9-]+$/);
   });
 
   test('axe : pas de violation serious/critical', async ({ page }) => {
@@ -44,28 +45,14 @@ test.describe('/infractions — hub familles + cartes + panneau', () => {
     });
   });
 
-  test('panneau : ouverture carte, aria dialog/expanded, Échap, retour focus exact', async ({ page }) => {
+  test('carte : un clic ouvre directement la fiche complète', async ({ page }) => {
     test.setTimeout(60_000);
     await gotoInfractions(page);
-    const opener = page.getByTestId('infraction-card-open').first();
-    await opener.scrollIntoViewIfNeeded();
-    await opener.focus();
-    await expect(opener).toHaveAttribute('aria-expanded', 'false');
-    await opener.click();
-    const panel = page.getByTestId('infraction-detail-panel');
-    await expect(panel).toBeVisible({ timeout: 15_000 });
-    await expect(panel).toHaveAttribute('role', 'dialog');
-    await expect(panel).toHaveAttribute('aria-modal', 'true');
-    await expect(opener).toHaveAttribute('aria-expanded', 'true');
-    await expect(panel.getByText(/mot pour mot/).first()).toBeVisible();
-    await expect(panel.getByTestId('infraction-sheet-fiche-link')).toHaveAttribute(
-      'href',
-      /^\/infractions\/[a-z0-9-]+$/,
-    );
-    await page.keyboard.press('Escape');
-    await expect(panel).toBeHidden({ timeout: 15_000 });
-    await expect(opener).toBeFocused();
-    await expect(opener).toHaveAttribute('aria-expanded', 'false');
+    const card = page.getByTestId('infraction-card').first();
+    await card.scrollIntoViewIfNeeded();
+    const href = await card.getAttribute('href');
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`), { timeout: 15_000 });
   });
 
   test('recherche : la liste cherchable couvre le catalogue (vol)', async ({ page }) => {

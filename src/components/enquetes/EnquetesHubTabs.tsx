@@ -38,10 +38,10 @@ const PARCOURS_STYLE: Record<
     step: 'text-[#1b4d3e]',
   },
   charlie: {
-    bubble: 'bg-white border-[#9a6b12]/35 text-[#9a6b12]',
+    bubble: 'bg-white border-[#9a6b12]/35 text-ij-warning',
     ring: 'ring-[#9a6b12]/30',
-    label: 'bg-white text-[#9a6b12] border-[#9a6b12]/30',
-    step: 'text-[#9a6b12]',
+    label: 'bg-white text-ij-warning border-[#9a6b12]/30',
+    step: 'text-ij-warning',
   },
 };
 
@@ -148,7 +148,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <td className='px-4 py-3 text-[#111113]'>{e.cadre}</td>
                   <td className='px-4 py-3'>
                     {e.premium ? (
-                      <span className='rounded-full border border-[#9a6b12]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-[#9a6b12]'>
+                      <span className='rounded-full border border-[#9a6b12]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
                         Premium
                       </span>
                     ) : (
@@ -221,7 +221,7 @@ function MemosPanel() {
     {
       title: 'Tableau récap entraînement',
       color: 'border-[#9a6b12]/35 bg-white',
-      accent: 'text-[#9a6b12]',
+      accent: 'text-ij-warning',
       body: 'Filtre par thème du programme et révise en mode flash.',
       href: '/entrainement/recapitulatif',
       cta: 'Ouvrir',

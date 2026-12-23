@@ -40,4 +40,43 @@ describe('sitemap', () => {
     const homicide = entries.filter((e) => e.url.includes('homicide-routier'));
     expect(homicide).toHaveLength(1);
   });
+
+  it('lastmod réels uniquement : la date fictive de masse 2025-12-01 n’apparaît plus jamais', async () => {
+    const entries = await sitemap();
+    for (const e of entries) {
+      if (e.lastModified) {
+        expect(new Date(e.lastModified).toISOString().slice(0, 10)).not.toBe('2025-12-01');
+      }
+    }
+  });
+
+  it('lastmod présent quand une date réelle existe (mises à jour documentées du 2026-12-20)', async () => {
+    const entries = await sitemap();
+    const byPath = new Map(entries.map((e) => [new URL(e.url).pathname, e]));
+    for (const p of [
+      '/fondamentaux/stupefiants-usage',
+      '/fondamentaux/delits-circulation-routiere',
+      '/infractions/homicide-routier',
+      '/infractions/grand-exces-de-vitesse',
+    ]) {
+      const entry = byPath.get(p);
+      expect(entry, p).toBeDefined();
+      expect(new Date(entry!.lastModified!).toISOString().slice(0, 10)).toBe('2026-12-20');
+    }
+  });
+
+  it('lastmod omis quand les données ne portent aucune date réelle propre au contenu', async () => {
+    const entries = await sitemap();
+    const byPath = new Map(entries.map((e) => [new URL(e.url).pathname, e]));
+    // Fiche fondamentaux dont le frontmatter porte la date de masse 2025-12-01.
+    expect(byPath.get('/fondamentaux/garde-a-vue')!.lastModified).toBeUndefined();
+    // Fiche infraction sans mise à jour documentée : le catalogue n’a pas de date par fiche.
+    const infractions = entries.filter((e) => /^\/infractions\/.+/.test(new URL(e.url).pathname));
+    const sansDate = infractions.filter((e) => !e.url.includes('homicide-routier') && !e.url.includes('grand-exces-de-vitesse'));
+    expect(sansDate.length).toBeGreaterThan(100);
+    for (const e of sansDate) expect(e.lastModified).toBeUndefined();
+    // Pages statiques et enquêtes : pas de date fiable, lastmod omis.
+    expect(byPath.get('/')!.lastModified).toBeUndefined();
+    expect(byPath.get('/pricing')!.lastModified).toBeUndefined();
+  });
 });

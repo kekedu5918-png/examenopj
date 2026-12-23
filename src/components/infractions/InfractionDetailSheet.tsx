@@ -340,7 +340,7 @@ export function InfractionDetailSheet({
                 aria-label={piegeLabel}
                 className='rounded-2xl border border-[#9a6b12]/45 bg-[#f7f7f5] p-4'
               >
-                <h3 className='flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#9a6b12]'>
+                <h3 className='flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-ij-warning'>
                   <TriangleAlert className='h-4 w-4' aria-hidden />
                   {piegeLabel}
                 </h3>

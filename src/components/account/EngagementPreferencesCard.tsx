@@ -71,7 +71,7 @@ export function EngagementPreferencesCard() {
 
   if (loadError) {
     return (
-      <p className='text-sm text-[#9a6b12] ' role='alert'>
+      <p className='text-sm text-ij-warning ' role='alert'>
         Préférences indisponibles pour le moment. Réessayez plus tard ou vérifiez votre connexion.
       </p>
     );

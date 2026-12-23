@@ -19,10 +19,10 @@ type LoginPageProps = {
 function loginQueryBanner(error: string | undefined): string | null {
   if (!error) return null;
   if (error === 'auth_callback') {
-    return 'Connexion interrompue après le lien e-mail ou OAuth. Réessayez depuis la page de connexion ou demandez un nouveau lien.';
+    return 'Connexion interrompue après le lien e-mail ou OAuth. Réessaie depuis la page de connexion ou demande un nouveau lien.';
   }
   if (error === '1') {
-    return 'La précédente tentative a échoué. Réessayez ci-dessous.';
+    return 'La précédente tentative a échoué. Réessaie ci-dessous.';
   }
   return null;
 }
@@ -62,8 +62,8 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
         <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>Connexion</h1>
         {offer ? (
           <p className='text-sm text-[#5f5f64]'>
-            Vous avez choisi : {OFFERS[offer].name} ({OFFERS[offer].priceLabel} {OFFERS[offer].periodLabel}).
-            Connectez-vous, le paiement sécurisé Stripe suivra immédiatement.
+            Tu as choisi : {OFFERS[offer].name} ({OFFERS[offer].priceLabel} {OFFERS[offer].periodLabel}).
+            Connecte-toi, le paiement sécurisé Stripe suivra immédiatement.
           </p>
         ) : null}
         {banner ? (

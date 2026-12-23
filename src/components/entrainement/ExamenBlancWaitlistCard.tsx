@@ -30,7 +30,7 @@ export function ExamenBlancWaitlistCard() {
       }
       setStatus('ok');
       setEmail('');
-      setMessage('Vous serez notifié à l’ouverture.');
+      setMessage('Tu seras prévenu à l’ouverture des sessions de juin 2027.');
     } catch {
       setStatus('err');
       setMessage('Erreur réseau. Réessayez.');
@@ -41,7 +41,8 @@ export function ExamenBlancWaitlistCard() {
     <div className='rounded-[12px] border border-dashed border-[#e6e6e1] bg-[#ffffff] p-6 md:p-8'>
       <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>Examen blanc — Mode chronométré</h2>
       <p className='mt-2 text-sm leading-relaxed text-[#5f5f64] md:text-base'>
-        3 heures en conditions réelles. Soyez notifié à l&apos;ouverture.
+        De nouvelles sessions arrivent pour l’examen de juin 2027. Laisse ton e-mail : tu seras
+        prévenu à leur ouverture.
       </p>
       <form onSubmit={onSubmit} className='mt-6 flex flex-col gap-3 sm:flex-row sm:items-stretch'>
         <label htmlFor='waitlist-email' className='sr-only'>
@@ -55,8 +56,8 @@ export function ExamenBlancWaitlistCard() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder='votre@email.fr'
-          className='min-h-11 flex-1 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-2.5 text-sm text-[#111113] placeholder:text-[#5f5f64]/70 focus:border-[#1b4d3e]/40 focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]/25'
+          placeholder='ton@email.fr'
+          className='min-h-11 flex-1 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-2.5 text-sm text-[#111113] placeholder:text-[#5f5f64] focus:border-[#1b4d3e]/40 focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]/25'
         />
         <button
           type='submit'
@@ -75,7 +76,7 @@ export function ExamenBlancWaitlistCard() {
         </p>
       ) : null}
       <p className='mt-4 text-xs text-[#5f5f64]'>
-        Liste d’intérêt pour les sessions blanches — pas de chiffre public affiché.
+        Un seul e-mail, à l’ouverture des sessions de juin 2027. Rien d’autre.
       </p>
     </div>
   );

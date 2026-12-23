@@ -100,7 +100,7 @@ export function InfractionSummaryPeek({
 
       {piege ? (
         <p className='flex gap-1.5 rounded-xl border border-[#9a6b12]/35 bg-[#f7f7f5] px-3 py-2.5 text-sm leading-snug text-[#111113]'>
-          <TriangleAlert className='mt-0.5 h-4 w-4 shrink-0 text-[#9a6b12]' aria-hidden />
+          <TriangleAlert className='mt-0.5 h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
           <span>
             <strong>{piegeLabel} · </strong>
             {piege}

@@ -1,11 +1,10 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUp, ArrowUpDown, Check, ChevronRight, Download, X } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, ChevronRight, Download } from 'lucide-react';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
-import { InfractionSummaryPeek } from '@/components/infractions/InfractionSummaryPeek';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { PRIORITE_EXAMEN_BADGE, type PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
@@ -91,9 +90,6 @@ export function PriorityBadge({ item, compact = false }: { item: Pick<PublicInfr
 export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitrise, toggleMaitrise }: Props) {
   const [sortKey, setSortKey] = useState<InfractionSortKey>('priorite');
   const [sortDir, setSortDir] = useState<SortDirection>('asc');
-  const [drawerItem, setDrawerItem] = useState<PublicInfractionSummaryItem | null>(null);
-  const reduceMotion = useReducedMotion();
-
   const toggleSort = (key: InfractionSortKey) => {
     if (sortKey === key) setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
     else {
@@ -183,9 +179,9 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
               <li key={item.id} className={cn('relative transition-colors', mastered && 'bg-[#f7f7f5]')}>
                 <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', tier === 'core' ? 'bg-[#c0392b]' : tier === 'freq' ? 'bg-[#9a6b12]' : 'bg-[#e6e6e1]')} />
                 <div className='flex items-center gap-1 py-1 pl-3 pr-2'>
-                  <button
-                    type='button'
-                    onClick={() => setDrawerItem(item)}
+                  <Link
+                    href={`/infractions/${encodeURIComponent(item.slug)}`}
+                    aria-label={`Fiche complète : ${stripMdBold(item.infraction)}`}
                     className='min-h-11 min-w-0 flex-1 rounded-xl px-1 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
                   >
                     <span className='[font-family:Georgia,serif] block text-[16px] font-bold leading-snug text-[#111113] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden'>
@@ -193,12 +189,12 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     </span>
                     <span className='mt-1 flex min-w-0 items-center gap-1.5 text-xs'>
                       <PriorityDots item={item} className='shrink-0' />
-                      <span className={cn('shrink-0 font-bold', tier === 'core' ? 'text-[#c0392b]' : tier === 'freq' ? 'text-[#9a6b12]' : 'text-[#5f5f64]')}>{meta.label}</span>
+                      <span className={cn('shrink-0 font-bold', tier === 'core' ? 'text-[#c0392b]' : tier === 'freq' ? 'text-ij-warning' : 'text-[#5f5f64]')}>{meta.label}</span>
                       <span aria-hidden className='text-[#e6e6e1]'>·</span>
                       <span className='truncate font-ij-mono font-semibold text-[#1b4d3e]'>{shortLegalRef(item.legal)}</span>
                     </span>
                     <span className='mt-0.5 block truncate text-xs text-[#5f5f64]'>{familyLabel(item)}</span>
-                  </button>
+                  </Link>
                   <button
                     type='button'
                     disabled={!maitriseReady}
@@ -239,7 +235,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                   <button type='button' onClick={() => toggleSort('article')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Article <SortIcon k='article' /></button>
                 </th>
                 <th scope='col' className='w-[150px] px-4 py-3'>
-                  <button type='button' onClick={() => toggleSort('nature')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Nature · peine <SortIcon k='nature' /></button>
+                  <button type='button' onClick={() => toggleSort('nature')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Nature <SortIcon k='nature' /></button>
                 </th>
                 <th scope='col' className='w-[92px] px-3 py-3 text-center'>Maîtrise</th>
                 <th scope='col' className='w-[52px] px-2 py-3'><span className='sr-only'>Ouvrir la fiche</span></th>
@@ -248,21 +244,24 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
             <tbody className='divide-y divide-[#e6e6e1]/70'>
               {sorted.map((item, index) => {
                 const mastered = hasMaitrise(item.id);
-                const peine = derivePeineFromLegal(item.legal);
                 return (
                   <tr
                     key={item.id}
-                    onClick={() => setDrawerItem(item)}
                     className={cn(
-                      'cursor-pointer transition-colors hover:bg-[#f7f7f5]',
+                      'transition-colors hover:bg-[#f7f7f5]',
                       index % 2 === 1 && 'bg-[#fcfcfb]',
                       mastered && 'bg-[#f7f7f5]',
                     )}
                   >
                     <td className='px-4 py-3 align-middle'><PriorityBadge item={item} compact /></td>
                     <td className='px-4 py-3 align-middle'>
-                      <span className='[font-family:Georgia,serif] text-[15px] font-bold leading-snug text-[#111113]'><FlashcardRichText text={item.infraction} inline /></span>
-                      {item.noteExamen ? <span className='mt-1 block text-xs text-[#5f5f64]'>{item.noteExamen}</span> : null}
+                      <Link
+                        href={`/infractions/${encodeURIComponent(item.slug)}`}
+                        aria-label={`Fiche complète : ${stripMdBold(item.infraction)}`}
+                        className='[font-family:Georgia,serif] text-[15px] font-bold leading-snug text-[#111113] underline-offset-2 hover:text-[#1b4d3e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                      >
+                        <FlashcardRichText text={item.infraction} inline />
+                      </Link>
                     </td>
                     <td className='px-4 py-3 align-middle'>
                       <span className='block text-sm font-semibold text-[#111113]'>{familyLabel(item)}</span>
@@ -271,7 +270,6 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     <td className='px-4 py-3 align-middle font-ij-mono text-[13px] font-semibold leading-snug text-[#1b4d3e]'>{item.legal}</td>
                     <td className='px-4 py-3 align-middle'>
                       <span className='block text-sm font-bold text-[#111113]'>{getInfractionNature(item) === 'a-verifier' ? '—' : NATURE_META[getInfractionNature(item)].label}</span>
-                      <span className='mt-0.5 block font-ij-mono text-xs text-[#5f5f64]'>{item.peineSimple ?? peine.label}</span>
                     </td>
                     <td className='px-3 py-3 text-center align-middle'>
                       <button
@@ -307,51 +305,6 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
         </div>
       </div>
 
-      <AnimatePresence>
-        {drawerItem ? (
-          <>
-            <motion.button
-              type='button'
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.55 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.18 }}
-              className='fixed inset-0 z-[1200] bg-[#111113]'
-              aria-label='Fermer'
-              onClick={() => setDrawerItem(null)}
-            />
-            <motion.aside
-              role='dialog'
-              aria-modal='true'
-              aria-labelledby='infraction-drawer-title'
-              initial={reduceMotion ? { opacity: 0 } : { x: '100%' }}
-              animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
-              transition={{ duration: reduceMotion ? 0 : 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className='fixed inset-y-0 right-0 z-[1210] flex w-full max-w-[min(100vw,560px)] flex-col border-l border-[#e6e6e1] bg-[#ffffff] shadow-ij-card'
-            >
-              <div className='flex items-center justify-between border-b border-[#e6e6e1] px-4 py-3'>
-                <h2 id='infraction-drawer-title' className='[font-family:Georgia,serif] text-sm font-bold uppercase tracking-wide text-[#6b6b70]'>Fiche infraction</h2>
-                <button
-                  type='button'
-                  onClick={() => setDrawerItem(null)}
-                  className='inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#5f5f64] hover:bg-[#f7f7f5] hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
-                  aria-label='Fermer le panneau'
-                >
-                  <X className='h-5 w-5' />
-                </button>
-              </div>
-              <div className='flex-1 overflow-y-auto px-4 py-4'>
-                <InfractionSummaryPeek
-                  item={drawerItem}
-                  ficheHref={`/infractions/${encodeURIComponent(drawerItem.slug)}`}
-                  onOpenInListe={(id) => { setDrawerItem(null); onOpenInListe(id); }}
-                />
-              </div>
-            </motion.aside>
-          </>
-        ) : null}
-      </AnimatePresence>
     </div>
   );
 }

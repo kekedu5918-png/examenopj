@@ -265,7 +265,7 @@
     body { padding-left: 15rem; padding-top: 3.5rem; }
   }
   @media (max-width: 1023.98px) {
-    body { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+    body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     /* Ancres et focus clavier : jamais sous l'en-tête sticky ni la nav basse. */
     html { scroll-padding-top: 4.5rem; scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
   }
@@ -274,7 +274,7 @@
   }
   body[data-session-focus='1'] { padding: 0 !important; }
   /* Mini-barre cookies visible : réserve sa hauteur pour ne recouvrir aucun texte.
-     Mobile : nav basse (5,75rem) + mini-barre (~3,6rem) + marge. */
+     Mobile : nav basse (5,5rem) + mini-barre (~3,6rem) + marge. */
   @media (max-width: 1023.98px) {
     body[data-cookie-banner-open='1'] { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
   }

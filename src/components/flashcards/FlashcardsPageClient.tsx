@@ -627,12 +627,12 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
               )}
               {/* ── Messages d'état ── */}
               {preview != null && sourceCount === 0 ? (
-                <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-[#9a6b12]'>
+                <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
                   Aucune flashcard pour ce module pour le moment.
                 </p>
               ) : null}
               {preview != null && sourceCount > 0 && playableCount === 0 ? (
-                <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-[#9a6b12]'>
+                <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
                   Aucune carte pour ce mode — essayez &laquo;&nbsp;Tout mélangé&nbsp;&raquo;.
                 </p>
               ) : null}
@@ -653,7 +653,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                       )}
                     </span>
                     <div className='flex items-center gap-2'>
-                      <span className='font-bold tabular-nums text-[#9a6b12]'>{sessionSize} carte{sessionSize > 1 ? 's' : ''}</span>
+                      <span className='font-bold tabular-nums text-ij-warning'>{sessionSize} carte{sessionSize > 1 ? 's' : ''}</span>
                       <span className='text-[#5f5f64]'>·</span>
                       <span className='text-[#5f5f64]'>~{Math.max(1, Math.ceil(sessionSize * 0.25))} min</span>
                     </div>

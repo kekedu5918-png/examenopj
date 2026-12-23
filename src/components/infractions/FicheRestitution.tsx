@@ -138,7 +138,7 @@ export function FicheRestitution({
   const itemDone = () => setDoneCount((n) => n + 1);
 
   return (
-    <section id='verifie-que-tu-sais' aria-labelledby='verifie-que-tu-sais-titre' className='scroll-mt-24'>
+    <section id='verifie-que-tu-sais' aria-labelledby='verifie-que-tu-sais-titre' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
       <GlassCard padding='p-6' className='mt-5 space-y-4'>
         <div>
           <h2

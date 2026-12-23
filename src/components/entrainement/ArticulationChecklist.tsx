@@ -32,7 +32,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
         {ordreRespecte ? (
           <span className='ml-2 text-[#1a7f4b]'>— L’ordre chronologique est cohérent.</span>
         ) : (
-          <span className='ml-2 text-[#9a6b12]'>— Pense à vérifier l’ordre chronologique de tes cartouches.</span>
+          <span className='ml-2 text-ij-warning'>— Pense à vérifier l’ordre chronologique de tes cartouches.</span>
         )}
       </p>
       <ul className='mt-4 max-h-64 space-y-1.5 overflow-y-auto text-sm md:max-h-80'>

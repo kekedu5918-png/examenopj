@@ -34,7 +34,7 @@ export function InterpellationLessonBlocks() {
   return (
     <section aria-label='Repères visuels — interpellation' className='space-y-6'>
       <div className='flex flex-wrap items-center gap-2'>
-        <span className='text-[10px] font-bold uppercase tracking-[0.22em] text-ij-warning/90'>
+        <span className='text-[10px] font-bold uppercase tracking-[0.22em] text-ij-warning'>
           Repères visuels
         </span>
         <span className='rounded-md border border-ij-border bg-ij-surface px-2 py-0.5 text-[10px] text-ij-text-muted'>

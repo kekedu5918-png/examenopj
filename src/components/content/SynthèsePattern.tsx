@@ -15,8 +15,8 @@ export function RetenirCard({
         className,
       )}
     >
-      <p className='mb-2 text-xs font-bold uppercase tracking-wider text-ij-warning/90'>{title}</p>
-      <div className='space-y-2 leading-relaxed text-ij-warning/95'>{children}</div>
+      <p className='mb-2 text-xs font-bold uppercase tracking-wider text-ij-warning'>{title}</p>
+      <div className='space-y-2 leading-relaxed text-ij-warning'>{children}</div>
     </aside>
   );
 }

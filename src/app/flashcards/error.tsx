@@ -12,7 +12,7 @@ export default function FlashcardsError({ error, reset }: { error: Error & { dig
 
   return (
     <ErrorFallbackLayout>
-      <p className='text-sm font-semibold uppercase tracking-wide text-[#9a6b12] '>Erreur</p>
+      <p className='text-sm font-semibold uppercase tracking-wide text-ij-warning '>Erreur</p>
       <h2 className='[font-family:Georgia,serif] mt-3 text-xl font-bold text-[#111113]'>Les flashcards ne se sont pas chargées</h2>
       <p className='mt-2 max-w-sm text-sm text-[#5f5f64]'>
         Une erreur inattendue s&apos;est produite. Ta progression locale est préservée.

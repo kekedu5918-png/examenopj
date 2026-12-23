@@ -7,6 +7,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import { MarkdownArticle } from '@/components/content/MarkdownArticle';
 import type { FicheClientData } from '@/lib/fondamentaux/fiche-client-data';
+import type { SyntheseFiche } from '@/lib/fondamentaux/synthese-noeuds';
 
 import { fadeUpVariants } from './fiche-motion';
 import { FicheAccordion, type FicheAccordionItem } from './FicheAccordion';
@@ -16,6 +17,7 @@ import { FicheEssentiel } from './FicheEssentiel';
 import { FicheFooterCTA } from './FicheFooterCTA';
 import { FicheHero } from './FicheHero';
 import { FicheSchemaMemo } from './FicheSchemaMemo';
+import { FicheSynthese } from './FicheSynthese';
 import { FICHE_ONGLETS, type FicheOngletId, FicheTabs, ongletPourAncre } from './FicheTabs';
 import { FicheTimeline } from './FicheTimeline';
 
@@ -60,6 +62,12 @@ export type FichePremiumProps = {
   comparatifCadres?: ReactNode;
   /** Comparatif perquisition horaires/nuit (fiche perquisition), rendu après le schéma mémo. */
   comparatifPerquisition?: ReactNode;
+  /**
+   * Greffe C (chantier 5) : synthèse en un écran dérivée côté serveur.
+   * Quand elle est fournie, elle REMPLACE l'essentiel en tête de fiche
+   * (jamais les deux). Absente/null → repli sur l'ancien essentiel.
+   */
+  synthese?: SyntheseFiche | null;
 };
 
 /** Décalage sous l'en-tête sticky + barre de bulles sticky (mobile 61px, desktop 56px). */
@@ -96,6 +104,7 @@ export function FichePremium({
   accordionMarkdownSections,
   comparatifCadres,
   comparatifPerquisition,
+  synthese,
 }: FichePremiumProps) {
   const mediaReducedMotion = useSyncExternalStore(
     subscribePrefersReducedMotion,
@@ -269,7 +278,11 @@ export function FichePremium({
 
           <div {...panelProps('essentiel')}>
             <motion.div variants={fadeUpVariants} initial='hidden' animate='visible'>
-              <FicheEssentiel essentiel={data.essentiel} />
+              {synthese ? (
+                <FicheSynthese synthese={synthese} />
+              ) : (
+                <FicheEssentiel essentiel={data.essentiel} />
+              )}
             </motion.div>
 
             <motion.div

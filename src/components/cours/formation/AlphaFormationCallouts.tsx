@@ -20,8 +20,8 @@ export function FormationExamTrap({ children, className }: BaseProps) {
         <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ij-warning/20 text-ij-warning'>
           <AlertTriangle className='h-4 w-4' aria-hidden />
         </span>
-        <div className='min-w-0 text-sm leading-relaxed text-ij-warning/95 [&_strong]:text-ij-warning'>
-          <p className='mb-1.5 text-[11px] font-bold uppercase tracking-wider text-ij-warning/90'>Piège examen</p>
+        <div className='min-w-0 text-sm leading-relaxed text-ij-warning [&_strong]:text-ij-warning'>
+          <p className='mb-1.5 text-[11px] font-bold uppercase tracking-wider text-ij-warning'>Piège examen</p>
           {children}
         </div>
       </div>

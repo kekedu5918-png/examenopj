@@ -47,7 +47,7 @@ function OAuthButton({ provider, className, nextPath }: OAuthButtonProps) {
     startTransition(async () => {
       const res = await signInWithOAuth(provider, nextPath);
       if (res?.error) {
-        setError("Connexion " + providerLabels[provider] + " indisponible. Réessayez ou utilisez l'e-mail.");
+        setError("Connexion " + providerLabels[provider] + " indisponible. Réessaie ou utilise l'e-mail.");
       }
     });
   }

@@ -72,7 +72,7 @@ export function EnqueteCompletePanel({ enquete, complete }: Props) {
                   <span className='font-semibold text-[#111113]'>Document à rédiger : </span>
                   {acte.pvAttendu}
                 </p>
-                <p className='mt-1 flex gap-1.5 text-sm leading-relaxed text-[#9a6b12]'>
+                <p className='mt-1 flex gap-1.5 text-sm leading-relaxed text-ij-warning'>
                   <AlertTriangle className='mt-0.5 size-4 shrink-0' aria-hidden />
                   <span>{acte.piege}</span>
                 </p>
@@ -113,7 +113,7 @@ export function EnqueteCompletePanel({ enquete, complete }: Props) {
         <ul className='mt-3 space-y-2'>
           {complete.piegesNullites.map((p) => (
             <li key={p.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-[#111113]'>
-              <AlertTriangle className='mt-0.5 size-4 shrink-0 text-[#9a6b12]' aria-hidden />
+              <AlertTriangle className='mt-0.5 size-4 shrink-0 text-ij-warning' aria-hidden />
               <span>{p}</span>
             </li>
           ))}

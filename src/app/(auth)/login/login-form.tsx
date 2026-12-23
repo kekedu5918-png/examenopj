@@ -45,7 +45,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
       const postLogin = `/post-login?next=${encodeURIComponent(dest)}`;
       window.location.assign(postLogin);
     } catch {
-      setErrorText('Connexion impossible. Réessayez ou vérifiez votre connexion.');
+      setErrorText('Connexion impossible. Réessaie ou vérifie ta connexion.');
       setPending(false);
     }
   }

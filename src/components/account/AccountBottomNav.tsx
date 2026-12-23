@@ -8,7 +8,7 @@ import { cn } from '@/utils/cn';
 
 const links = [
   { href: '/dashboard/parcours', label: 'Parcours', Icon: LayoutDashboard },
-  { href: '/fondamentaux', label: 'Fondamentaux', shortLabel: 'Fiches', Icon: BookOpen },
+  { href: '/fondamentaux', label: 'Fondamentaux', Icon: BookOpen },
   { href: '/dashboard/recherche', label: 'Rechercher', Icon: Search },
   { href: '/dashboard/progression', label: 'Progrès', Icon: LineChart },
   { href: '/account', label: 'Compte', Icon: UserRound },
@@ -32,7 +32,6 @@ export function AccountBottomNav() {
       <ul className='mx-auto flex max-w-lg items-stretch justify-around gap-1 px-2 py-2'>
         {links.map((link) => {
           const { href, label, Icon } = link;
-          const shortLabel = 'shortLabel' in link ? link.shortLabel : label;
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <li key={href} className='flex min-w-0 flex-1'>
@@ -46,7 +45,7 @@ export function AccountBottomNav() {
                 )}
               >
                 <Icon className='h-5 w-5 shrink-0' aria-hidden />
-                <span aria-hidden className='whitespace-nowrap leading-none'>{shortLabel}</span>
+                <span aria-hidden className='whitespace-nowrap leading-none'>{label}</span>
               </Link>
             </li>
           );

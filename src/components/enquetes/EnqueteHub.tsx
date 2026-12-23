@@ -102,7 +102,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <div className='flex flex-wrap items-center gap-2'>
                     <CadreBadge cadre={e.cadre} />
                     {e.premium ? (
-                      <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>
+                      <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                         <Lock className='size-3' aria-hidden />
                         Premium
                       </span>

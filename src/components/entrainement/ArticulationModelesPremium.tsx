@@ -14,7 +14,7 @@ export function ArticulationModeleBravo() {
             <p className='mt-1 text-xs text-[#5f5f64]'>Structure type d&apos;articulation en flagrance — formation OPJ</p>
           </div>
           <div className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] p-4 font-mono text-[11px] text-[#111113]'>
-            <p className='mb-3 font-sans text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>Règles de forme</p>
+            <p className='mb-3 font-sans text-[10px] font-bold uppercase tracking-wide text-ij-warning'>Règles de forme</p>
             <ul className='space-y-1.5 text-[#5f5f64]'>
               <li>• Numérotation continue : <strong className='text-[#111113]'>01, 02, 03…</strong> (jamais de saut)</li>
               <li>• Dates en format <strong className='text-[#111113]'>JJ/MM/AA</strong> — heures en <strong className='text-[#111113]'>HHhMM</strong></li>

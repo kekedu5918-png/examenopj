@@ -37,14 +37,14 @@ export default async function InscriptionPage({
     <div className='w-full max-w-md'>
       <div className='w-full space-y-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
         <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>
-          {alreadyConnectedNoPremium ? 'Votre compte' : 'Créer un compte'}
+          {alreadyConnectedNoPremium ? 'Ton compte' : 'Créer un compte'}
         </h1>
         <p className='text-sm text-[#5f5f64]'>
           {alreadyConnectedNoPremium
-            ? 'Poursuivez avec le contenu gratuit ou passez au Premium.'
+            ? 'Poursuis avec le contenu gratuit ou passe au Premium.'
             : offer
-              ? `Vous avez choisi : ${OFFERS[offer].name} (${OFFERS[offer].priceLabel} ${OFFERS[offer].periodLabel}). Créez votre compte : vous commencerez par 7 jours d’accès complet sans carte, le temps de décider.`
-              : "Après confirmation de votre e-mail : 7 jours d’accès complet automatique (identique au Premium), puis gratuit ou abonnement. Aucune carte bancaire pour s’inscrire."}
+              ? `Tu as choisi : ${OFFERS[offer].name} (${OFFERS[offer].priceLabel} ${OFFERS[offer].periodLabel}). Crée ton compte : tu commenceras par 7 jours d’accès complet sans carte, le temps de décider.`
+              : "Après confirmation de ton e-mail : 7 jours d’accès complet automatique (identique au Premium), puis gratuit ou abonnement. Aucune carte bancaire pour s’inscrire."}
         </p>
 
         {alreadyConnectedNoPremium ? (
@@ -65,7 +65,7 @@ export default async function InscriptionPage({
           </p>
         ) : null}
         <p className='text-center text-xs text-[#5f5f64]'>
-          En vous inscrivant, vous acceptez nos{' '}
+          En t’inscrivant, tu acceptes nos{' '}
           <Link href='/cgv' className='text-[#1b4d3e] underline underline-offset-2'>
             CGV
           </Link>{' '}

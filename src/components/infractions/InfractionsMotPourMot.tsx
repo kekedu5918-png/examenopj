@@ -593,7 +593,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                         <button
                           type='button'
                           onClick={() => grade(item, 'review')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#9a6b12]/50 bg-white px-4 py-2 text-sm font-bold text-[#9a6b12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b12]/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#9a6b12]/50 bg-white px-4 py-2 text-sm font-bold text-ij-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b12]/60 sm:flex-none'
                         >
                           <RotateCcw className='h-4 w-4' aria-hidden /> Hésitant
                         </button>

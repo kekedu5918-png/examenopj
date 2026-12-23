@@ -41,7 +41,7 @@ export function AccountMenu({ signOut }: { signOut: () => Promise<ActionResponse
         <button
           type='button'
           aria-label='Menu compte'
-          className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ij-text/90 outline-none ring-offset-2 ring-offset-ij-bg transition hover:bg-ij-surface-2 hover:text-ij-text focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+          className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ij-text/90 outline-none ring-offset-2 ring-offset-ij-bg transition hover:bg-ij-surface-2 hover:text-ij-text focus-visible:ring-2 focus-visible:ring-ij-accent/50'
         >
           <UserRound className='h-6 w-6' strokeWidth={1.75} aria-hidden />
         </button>

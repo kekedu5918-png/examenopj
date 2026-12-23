@@ -62,7 +62,7 @@ function renderDoc(
   const data = docRenders[doc.id] ?? null;
   if (!data) {
     return (
-      <p className='rounded-lg border border-[#9a6b12]/30 bg-white p-4 text-sm text-[#9a6b12]'>
+      <p className='rounded-lg border border-[#9a6b12]/30 bg-white p-4 text-sm text-ij-warning'>
         Ce document n’est pas encore en ligne. Il arrivera au fil de la formation.
       </p>
     );
@@ -154,7 +154,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             <div className='mt-4 flex flex-wrap items-center gap-2'>
               <CadrePill cadre={enquete.cadre} />
               {enquete.premium ? (
-                <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>
+                <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                   <Lock className='size-3' aria-hidden />
                   Premium
                 </span>
@@ -199,7 +199,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
           <div className='mt-4 flex flex-wrap items-center gap-2'>
             <CadrePill cadre={enquete.cadre} />
             {enquete.premium ? (
-              <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>
+              <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                 <Lock className='size-3' aria-hidden />
                 Premium
               </span>

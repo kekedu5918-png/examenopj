@@ -102,11 +102,11 @@ export default async function ProgressionPage() {
                 </li>
                 <li className='rounded-lg bg-ij-warning/10 py-2 text-ij-warning '>
                   <span className='block text-lg font-bold'>{flashSummary.review}</span>
-                  <span className='text-xs text-ij-warning/90 '>À revoir</span>
+                  <span className='text-xs text-ij-warning '>À revoir</span>
                 </li>
                 <li className='rounded-lg bg-ij-danger/10 py-2 text-ij-danger '>
                   <span className='block text-lg font-bold'>{flashSummary.dontKnow}</span>
-                  <span className='text-xs text-ij-danger/90 '>Je ne sais pas</span>
+                  <span className='text-xs text-ij-danger '>Je ne sais pas</span>
                 </li>
               </ul>
               {flashSummary.lastUpdated ? (

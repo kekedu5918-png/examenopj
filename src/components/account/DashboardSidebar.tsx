@@ -114,10 +114,10 @@ function NavLink({ item, pathname }: { item: Item; pathname: string }) {
       />
       <div className='min-w-0 flex-1'>
         <p className='font-medium leading-tight'>{item.label}</p>
-        <p className='mt-0.5 text-[11px] leading-tight text-[#5f5f64]/80'>{item.description}</p>
+        <p className='mt-0.5 text-[11px] leading-tight text-[#5f5f64]'>{item.description}</p>
       </div>
       {item.external ? (
-        <span className='mt-1 text-[10px] uppercase tracking-wider text-[#5f5f64]/70'>↗</span>
+        <span className='mt-1 text-[10px] uppercase tracking-wider text-[#5f5f64]'>↗</span>
       ) : null}
     </Link>
   );

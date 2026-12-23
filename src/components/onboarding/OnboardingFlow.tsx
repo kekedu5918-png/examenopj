@@ -473,7 +473,7 @@ function Stage3Diagnostic({
         <div
           className={cn(
             'mt-4 rounded-lg p-3 text-sm',
-            isCorrect ? 'bg-white text-[#1a7f4b]' : 'bg-white text-[#9a6b12]',
+            isCorrect ? 'bg-white text-[#1a7f4b]' : 'bg-white text-ij-warning',
           )}
         >
           {isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
@@ -511,7 +511,7 @@ const LEVEL_META: Record<string, { color: string; message: string }> = {
      message: 'Vous avez les fondamentaux. Consolidez, puis entraînez-vous sur les enquêtes.',
   },
   Débutant: {
-    color: 'text-[#9a6b12]',
+    color: 'text-ij-warning',
      message: 'Le programme vous guide pas à pas, en commençant par les bases.',
   },
   Novice: {
@@ -538,9 +538,9 @@ function Stage4Results({
     <OnboardingScreenShell>
       <div className='w-full max-w-lg space-y-5'>
         {saveWarning ? (
-          <div className='rounded-xl border border-[#9a6b12]/40 bg-white px-4 py-3 text-sm text-[#9a6b12]'>
-            <p className='font-medium text-[#9a6b12]'>Enregistrement à finaliser</p>
-            <p className='mt-1 text-[#9a6b12]'>{saveWarning}</p>
+          <div className='rounded-xl border border-[#9a6b12]/40 bg-white px-4 py-3 text-sm text-ij-warning'>
+            <p className='font-medium text-ij-warning'>Enregistrement à finaliser</p>
+            <p className='mt-1 text-ij-warning'>{saveWarning}</p>
             {onRetrySave ? (
               <Button
                 type='button'
@@ -588,10 +588,10 @@ function Stage4Results({
 
           {result.weaknesses_feedback.length > 0 && (
             <div className='mt-3'>
-              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#9a6b12]'>À améliorer</p>
+              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-ij-warning'>À améliorer</p>
               <ul className='space-y-1'>
                 {result.weaknesses_feedback.map((w, i) => (
-                  <li key={i} className='text-sm text-[#9a6b12]'>– {w}</li>
+                  <li key={i} className='text-sm text-ij-warning'>– {w}</li>
                 ))}
               </ul>
             </div>

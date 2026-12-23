@@ -151,7 +151,7 @@ export function CadresParcoursHub({ progress }: Props) {
                 <h2 className='[font-family:Georgia,serif] relative mt-4 text-lg font-bold text-[#111113]'>{step.shortTitle}</h2>
                 <p className='relative mt-1 text-sm text-[#111113]/90'>{step.subtitle}</p>
                 {step.kind === 'synthese' && (
-                  <p className='relative mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#9a6b12]'>
+                  <p className='relative mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-ij-warning'>
                     <Sparkles className='h-3.5 w-3.5' />
                     Récompense finale
                   </p>

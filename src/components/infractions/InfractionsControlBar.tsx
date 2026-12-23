@@ -1,0 +1,236 @@
+'use client';
+
+import { RotateCcw, Search, X } from 'lucide-react';
+import type { ReactNode } from 'react';
+
+import {
+  INFRACTION_FAMILY_OPTIONS,
+  type InfractionFamily,
+} from '@/data/infractions-family-filter';
+import type { RecapPriorite } from '@/data/infractions-public';
+import { cn } from '@/utils/cn';
+import {
+  type InfractionNature,
+  NATURE_META,
+  PRIORITE_META,
+} from '@/utils/infractions-table';
+
+type Props = {
+  query: string;
+  onQueryChange: (value: string) => void;
+  familyFilter: InfractionFamily;
+  onSelectFamily: (family: InfractionFamily) => void;
+  familyCounts: Map<InfractionFamily, number>;
+  total: number;
+  prioriteTier: RecapPriorite | 'all';
+  onPrioriteChange: (tier: RecapPriorite | 'all') => void;
+  prioriteCounts: Record<RecapPriorite, number>;
+  natureFilter: InfractionNature | 'all';
+  onNatureChange: (nature: InfractionNature | 'all') => void;
+  natureCounts: Record<InfractionNature, number>;
+  /** Le mode Par cœur / Tableau / Cartes, rendu dans la même zone. */
+  viewToggle?: ReactNode;
+  /** Compteur unique de la liste : fiches visibles / fiches filtrées. */
+  visibleCount: number;
+  filteredCount: number;
+  hasActiveFilters: boolean;
+  onReset: () => void;
+};
+
+/** Libellés courts des puces familles (les libellés longs restent au hub). */
+const FAMILY_CHIP_LABELS: Record<InfractionFamily, string> = {
+  all: 'Toutes',
+  personnes: 'Personnes',
+  biens: 'Biens',
+  circulation: 'Circulation',
+  'ordre-public': 'Ordre public',
+  stupefiants: 'Stupéfiants',
+  'mineurs-famille': 'Mineurs & famille',
+  armes: 'Armes',
+};
+
+const chipBase =
+  'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none';
+const chipIdle = 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64] hover:text-[#111113]';
+const chipActive = 'border-[#1b4d3e] bg-[#1b4d3e] text-white';
+
+/**
+ * Zone de contrôles UNIQUE de /infractions (revue générale, chantier 1 — R3) :
+ * recherche, familles, l'unique système de priorité (points + libellé,
+ * PRIORITE_META), la nature, le choix de vue (Cartes / Tableau / Par cœur)
+ * et le seul compteur de la page, le tout épinglé en tête de liste.
+ * Le second système de priorité (boutons « ●●● 15 incontournables » /
+ * « ●●○ 69 forte chance ») a été supprimé : ces puces-ci sont les seules.
+ */
+export function InfractionsControlBar({
+  query,
+  onQueryChange,
+  familyFilter,
+  onSelectFamily,
+  familyCounts,
+  total,
+  prioriteTier,
+  onPrioriteChange,
+  prioriteCounts,
+  natureFilter,
+  onNatureChange,
+  natureCounts,
+  viewToggle,
+  visibleCount,
+  filteredCount,
+  hasActiveFilters,
+  onReset,
+}: Props) {
+  const showNature = natureCounts['a-verifier'] < total / 2;
+
+  return (
+    <div
+      data-testid='infractions-control-bar'
+      className='sticky top-[65px] z-30 mb-3 space-y-2 rounded-3xl border border-[#e6e6e1] bg-[#ffffff]/95 p-2.5 shadow-ij-card backdrop-blur'
+    >
+      <div className='relative'>
+        <label htmlFor='inf-search' className='sr-only'>
+          Rechercher une infraction, un article ou un thème
+        </label>
+        <Search
+          className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6b6b70]'
+          aria-hidden
+        />
+        <input
+          id='inf-search'
+          data-testid='infractions-search'
+          type='search'
+          inputMode='search'
+          autoComplete='off'
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          placeholder='Rechercher : vol, 223-1…'
+          className='min-h-11 w-full rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] py-2.5 pl-12 pr-12 text-base text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#1b4d3e] focus:ring-2 focus:ring-[#1b4d3e]/25 [&::-webkit-search-cancel-button]:hidden'
+        />
+        {query ? (
+          <button
+            type='button'
+            onClick={() => onQueryChange('')}
+            aria-label='Effacer la recherche'
+            className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-2xl text-[#5f5f64] transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1b4d3e]/60'
+          >
+            <X className='h-5 w-5' aria-hidden />
+          </button>
+        ) : null}
+      </div>
+
+      <div
+        className='flex gap-1.5 overflow-x-auto pb-0.5 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+        role='group'
+        aria-label='Filtrer par famille'
+      >
+        {INFRACTION_FAMILY_OPTIONS.map((opt) => {
+          const active = familyFilter === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type='button'
+              data-testid='infraction-family-chip'
+              data-family={opt.id}
+              aria-pressed={active}
+              onClick={() => onSelectFamily(opt.id)}
+              className={cn(chipBase, active ? chipActive : chipIdle)}
+            >
+              {FAMILY_CHIP_LABELS[opt.id]}
+              <span className='tabular-nums opacity-75'>{familyCounts.get(opt.id) ?? 0}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className='flex items-center gap-3 overflow-x-auto pb-0.5 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+        <div
+          className='flex items-center gap-1.5'
+          role='group'
+          aria-label='Filtrer par priorité de révision'
+        >
+          <button
+            type='button'
+            aria-pressed={prioriteTier === 'all'}
+            onClick={() => onPrioriteChange('all')}
+            className={cn(chipBase, prioriteTier === 'all' ? chipActive : chipIdle)}
+          >
+            Toutes · {total}
+          </button>
+          {(['core', 'freq', 'secours'] as RecapPriorite[]).map((tier) => {
+            const meta = PRIORITE_META[tier];
+            const active = prioriteTier === tier;
+            return (
+              <button
+                key={tier}
+                type='button'
+                aria-pressed={active}
+                title={meta.description}
+                onClick={() => onPrioriteChange(tier)}
+                className={cn(chipBase, active ? chipActive : chipIdle)}
+              >
+                <span aria-hidden className='tracking-[0.18em]'>
+                  {'●'.repeat(meta.dots)}
+                  {'○'.repeat(3 - meta.dots)}
+                </span>
+                {meta.label} · {prioriteCounts[tier]}
+              </button>
+            );
+          })}
+        </div>
+        {showNature ? (
+          <div
+            className='flex items-center gap-1.5'
+            role='group'
+            aria-label='Filtrer par nature'
+          >
+            <button
+              type='button'
+              aria-pressed={natureFilter === 'all'}
+              onClick={() => onNatureChange('all')}
+              className={cn(chipBase, natureFilter === 'all' ? chipActive : chipIdle)}
+            >
+              Toute nature
+            </button>
+            {(['crime', 'delit', 'contravention', 'a-verifier'] as InfractionNature[])
+              .filter((n) => natureCounts[n] > 0)
+              .map((nature) => (
+                <button
+                  key={nature}
+                  type='button'
+                  aria-pressed={natureFilter === nature}
+                  onClick={() => onNatureChange(nature)}
+                  className={cn(chipBase, natureFilter === nature ? chipActive : chipIdle)}
+                >
+                  {NATURE_META[nature].label} · {natureCounts[nature]}
+                </button>
+              ))}
+          </div>
+        ) : null}
+      </div>
+
+      <div className='flex flex-wrap items-center gap-2 border-t border-[#e6e6e1] pt-2'>
+        {viewToggle}
+        <p className='ml-auto flex items-center gap-2 text-sm font-semibold text-[#111113]' aria-live='polite'>
+          <span className='tabular-nums'>
+            {visibleCount < filteredCount
+              ? `${visibleCount}/${filteredCount} affichées`
+              : `${filteredCount} affichée${filteredCount > 1 ? 's' : ''}`}
+          </span>
+          {query.trim() ? (
+            <span className='font-medium text-[#5f5f64]'>pour « {query.trim()} »</span>
+          ) : null}
+        </p>
+        {hasActiveFilters ? (
+          <button
+            type='button'
+            onClick={onReset}
+            className='inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          >
+            <RotateCcw className='h-3.5 w-3.5' aria-hidden /> Réinitialiser
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}

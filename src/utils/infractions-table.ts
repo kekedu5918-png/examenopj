@@ -135,10 +135,8 @@ export function countByNature(items: Array<Pick<PublicInfractionItem, 'legal'> &
   );
 }
 
-/** Référence courte pour les lignes mobiles : sans parenthèses ni glose. */
+/** Référence courte pour les lignes sommaires : l’article seul, sans parenthèses ni glose. */
 export function shortLegalRef(legal: string): string {
-  const sansParenthese = legal.split(' (')[0].trim();
-  if (sansParenthese.length <= 36) return sansParenthese;
-  return sansParenthese.split(' — ')[0].trim();
+  return legal.split(' — ')[0].split(' (')[0].trim();
 }
 

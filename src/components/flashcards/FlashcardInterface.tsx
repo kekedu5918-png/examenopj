@@ -36,7 +36,7 @@ const facetBadge: Record<FlashcardFacet, { text: string; className: string }> = 
   },
   moral: {
     text: 'ÉLÉMENT MORAL',
-    className: 'bg-white text-[#9a6b12] border-[#9a6b12]/35',
+    className: 'bg-white text-ij-warning border-[#9a6b12]/35',
   },
   materielMoral: {
     text: 'MATÉRIEL + MORAL',
@@ -209,7 +209,7 @@ export function FlashcardInterface({
               <Check className='size-3' strokeWidth={2.5} aria-hidden />
               {counts.know}
             </span>
-            <span className='flex items-center gap-1 rounded-full border border-[#9a6b12]/20 bg-white px-2.5 py-1 text-[#9a6b12]'>
+            <span className='flex items-center gap-1 rounded-full border border-[#9a6b12]/20 bg-white px-2.5 py-1 text-ij-warning'>
               ~ {counts.review}
             </span>
             <span className='flex items-center gap-1 rounded-full border border-[#c0392b]/20 bg-white px-2.5 py-1 text-[#c0392b]'>
@@ -341,9 +341,9 @@ export function FlashcardInterface({
             onClick={() => onAnswer('review')}
             className='group flex flex-col items-center gap-2 rounded-2xl border border-[#9a6b12]/20 bg-white py-3.5 text-center transition hover:border-[#9a6b12]/40 hover:bg-white motion-safe:active:scale-[0.98]'
           >
-            <RotateCw className='h-5 w-5 text-[#9a6b12] transition-transform' aria-hidden />
-            <span className='text-xs font-semibold text-[#9a6b12]'>À revoir</span>
-            <kbd className='hidden rounded border border-[#9a6b12]/20 px-1.5 font-mono text-[9px] text-[#9a6b12] sm:block'>2</kbd>
+            <RotateCw className='h-5 w-5 text-ij-warning transition-transform' aria-hidden />
+            <span className='text-xs font-semibold text-ij-warning'>À revoir</span>
+            <kbd className='hidden rounded border border-[#9a6b12]/20 px-1.5 font-mono text-[9px] text-ij-warning sm:block'>2</kbd>
           </button>
           <button
             type='button'

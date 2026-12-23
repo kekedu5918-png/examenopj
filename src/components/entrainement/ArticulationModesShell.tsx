@@ -67,7 +67,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre, ref
 function PremiumTeaser({ label }: { label: string }) {
   return (
     <div className='rounded-2xl border border-[#9a6b12]/35 bg-[#ffffff] p-8 text-center'>
-      <p className='text-xs font-semibold uppercase tracking-widest text-[#9a6b12]'>Premium</p>
+      <p className='text-xs font-semibold uppercase tracking-widest text-ij-warning'>Premium</p>
       <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
         {label} est réservé à l’offre Premium. L’exercice d’articulation reste en accès libre.
       </p>

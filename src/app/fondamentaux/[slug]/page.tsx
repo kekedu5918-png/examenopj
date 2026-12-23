@@ -17,6 +17,7 @@ import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib
 import { isComparatifCadresSlug } from '@/lib/fondamentaux/comparatif-cadres';
 import { toFicheClientData } from '@/lib/fondamentaux/fiche-client-data';
 import { loadCourseFicheV3 } from '@/lib/fondamentaux/load-course-fiche-v3';
+import { deriveSynthese } from '@/lib/fondamentaux/synthese-noeuds';
 import { fitSeoDescription } from '@/utils/seo-description';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
@@ -74,6 +75,7 @@ export default async function FondamentauxFichePage({ params }: { params: { slug
             <div className='min-w-0'>
           <FichePremium
             data={toFicheClientData(ficheV3.data)}
+            synthese={deriveSynthese(ficheV3.data, ficheV3.accordionSections)}
             slug={slug}
             breadcrumbItems={[
               { href: '/fondamentaux', label: 'Fondamentaux' },

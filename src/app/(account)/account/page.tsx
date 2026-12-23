@@ -150,7 +150,7 @@ export default async function AccountPage({
                 <p>
                   Vous êtes sur le plan gratuit : ni Pass annuel, ni abonnement mensuel, ni essai en cours.
                 </p>
-                <p className='text-[#5f5f64]/90 '>
+                <p className='text-[#5f5f64] '>
                   Premium : 4,99&nbsp;€/mois sans engagement, ou Pass annuel 30&nbsp;€ en paiement unique pour
                   12 mois d’accès. Détail sur la page{' '}
                   <Link className='font-medium text-[#1b4d3e] underline underline-offset-2 hover:text-[#1b4d3e] ' href='/pricing'>

@@ -43,7 +43,7 @@ const DIFF_LABEL: Record<SujetRedactionPV['difficulte'], string> = {
 
 const DIFF_BADGE: Record<SujetRedactionPV['difficulte'], string> = {
   debutant: 'border-[#1a7f4b]/40 bg-white text-[#1a7f4b]',
-  intermediaire: 'border-[#9a6b12]/40 bg-white text-[#9a6b12]',
+  intermediaire: 'border-[#9a6b12]/40 bg-white text-ij-warning',
   avance: 'border-[#c0392b]/40 bg-white text-[#c0392b]',
 };
 
@@ -751,7 +751,7 @@ function RedactionPVAtelierInner({
                   fontFamily: 'var(--font-jetbrains-mono), ui-monospace, monospace',
                 }}
               />
-              <span className='pointer-events-none absolute bottom-3 right-4 text-[11px] text-[#111113]/45'>
+              <span className='pointer-events-none absolute bottom-3 right-4 text-[11px] text-[#5f5f64]'>
                 {mots} {mots <= 1 ? 'mot' : 'mots'}
               </span>
             </div>
@@ -923,7 +923,7 @@ function RedactionPVAtelierInner({
                 </ul>
               </div>
               <div className='rounded-lg bg-white p-4'>
-                <p className='text-xs font-bold uppercase tracking-wide text-[#9a6b12]'>Points à améliorer</p>
+                <p className='text-xs font-bold uppercase tracking-wide text-ij-warning'>Points à améliorer</p>
                 <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-[#111113]'>
                   {result.pointsAmeliorer.map((p, i) => (
                     <li key={i}>{p}</li>

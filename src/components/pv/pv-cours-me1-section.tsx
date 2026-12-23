@@ -38,7 +38,7 @@ export function PVCoursMe1Section() {
       <PVExamModeBar onActiveChange={setExamMode} />
 
       {examMode ? (
-        <p className='mb-4 rounded-lg border border-ij-danger/20 bg-ij-danger/10 px-3 py-2 text-xs text-ij-danger/95'>
+        <p className='mb-4 rounded-lg border border-ij-danger/20 bg-ij-danger/10 px-3 py-2 text-xs text-ij-danger'>
           <strong className='text-ij-danger'>Mode examen actif</strong> — les modèles « aide » sont atténués ; concentrez-vous sur le{' '}
           <strong>PV blanc</strong> (et, au besoin, le corrigé type plainte).
         </p>

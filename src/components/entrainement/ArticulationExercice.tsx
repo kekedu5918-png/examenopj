@@ -284,7 +284,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
         </p>
         <div className='mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]'>
           <div>
-            <label htmlFor='numero-procedure' className='text-xs font-semibold uppercase tracking-wide text-[#9a6b12]'>
+            <label htmlFor='numero-procedure' className='text-xs font-semibold uppercase tracking-wide text-ij-warning'>
               Numéro de procédure
             </label>
             <input
@@ -308,8 +308,8 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
             />
           </div>
         </div>
-        <p className='mt-4 flex items-start gap-2 text-sm text-[#9a6b12]'>
-          <Lightbulb className='mt-0.5 size-4 shrink-0 text-[#9a6b12]' aria-hidden />
+        <p className='mt-4 flex items-start gap-2 text-sm text-ij-warning'>
+          <Lightbulb className='mt-0.5 size-4 shrink-0 text-ij-warning' aria-hidden />
           <span>
             Conseil : commence par la saisine (plainte ou constatations), puis enchaîne tes actes dans l&apos;ordre
             chronologique, exactement comme ils se sont déroulés.

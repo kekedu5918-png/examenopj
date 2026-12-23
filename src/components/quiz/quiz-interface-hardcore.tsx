@@ -118,10 +118,10 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
   return (
     <div className='mx-auto w-full max-w-2xl px-4 pb-16 pt-4'>
-      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#9a6b12]/25 bg-white px-3 py-2 text-center text-xs text-[#9a6b12] sm:text-sm'>
-        <Keyboard className='h-4 w-4 shrink-0 text-[#9a6b12]' aria-hidden />
+      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#9a6b12]/25 bg-white px-3 py-2 text-center text-xs text-ij-warning sm:text-sm'>
+        <Keyboard className='h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
         <span>
-          <strong className='text-[#9a6b12]'>Mode hardcore</strong> — pas de QCM : saisissez la réponse puis validez (Ctrl+Entrée ou bouton).
+          <strong className='text-ij-warning'>Mode hardcore</strong> — pas de QCM : saisissez la réponse puis validez (Ctrl+Entrée ou bouton).
         </span>
       </div>
 

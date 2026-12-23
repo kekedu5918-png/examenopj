@@ -12,7 +12,7 @@ export default function QuizError({ error, reset }: { error: Error & { digest?: 
 
   return (
     <ErrorFallbackLayout>
-      <p className='text-sm font-semibold uppercase tracking-wide text-[#9a6b12] '>Erreur</p>
+      <p className='text-sm font-semibold uppercase tracking-wide text-ij-warning '>Erreur</p>
       <h2 className='[font-family:Georgia,serif] mt-3 text-xl font-bold text-[#111113]'>Le quiz n&apos;a pas pu démarrer</h2>
       <p className='mt-2 max-w-sm text-sm text-[#5f5f64]'>
         Une erreur s&apos;est produite lors du chargement du quiz. Ta progression précédente est sauvegardée.

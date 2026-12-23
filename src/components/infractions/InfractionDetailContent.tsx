@@ -100,7 +100,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
           aria-hidden
         />
         <div className='relative flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1.5 rounded-full border border-[#9a6b12]/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#9a6b12]'>
+          <span className='inline-flex items-center gap-1.5 rounded-full border border-[#9a6b12]/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Fiche express
           </span>
@@ -164,7 +164,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
           <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-[#1b4d3e]/90 [&::-webkit-details-marker]:hidden'>
             <span className='inline-flex items-center gap-2'>
               Source
-              <span className='text-[#1b4d3e]/70 transition group-open:rotate-180'>▼</span>
+              <span aria-hidden className='text-[#1b4d3e] transition group-open:rotate-180'>▼</span>
             </span>
           </summary>
           <p className='border-t border-[#1b4d3e]/15 px-3 py-2 text-[11px] leading-relaxed text-[#1b4d3e]/85'>
@@ -249,8 +249,8 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
 
       {item.noteExamen && !hideNote ? (
         <div className='rounded-xl border border-[#9a6b12]/30 bg-[#111113] px-4 py-3'>
-          <p className='text-[11px] font-semibold uppercase tracking-wide text-[#9a6b12]'>Repère examen</p>
-          <p className='mt-1.5 text-sm leading-relaxed text-[#9a6b12]'>{item.noteExamen}</p>
+          <p className='text-[11px] font-semibold uppercase tracking-wide text-ij-warning'>Repère examen</p>
+          <p className='mt-1.5 text-sm leading-relaxed text-ij-warning'>{item.noteExamen}</p>
         </div>
       ) : null}
 

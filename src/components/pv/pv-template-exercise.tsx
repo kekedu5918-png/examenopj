@@ -202,9 +202,9 @@ export function PVTemplateExercise({ config }: Props) {
       <details className='group rounded-xl border border-ij-warning/20 bg-ij-warning/[0.06] open:bg-ij-warning/[0.08]'>
         <summary className='cursor-pointer list-none px-4 py-3 text-sm font-semibold text-ij-warning [&::-webkit-details-marker]:hidden'>
           Consignes{' '}
-          <span className='text-xs font-normal text-ij-warning/70'>(cliquer pour afficher)</span>
+          <span className='text-xs font-normal text-ij-warning'>(cliquer pour afficher)</span>
         </summary>
-        <ul className='border-t border-ij-warning/15 px-4 pb-4 pt-2 text-sm text-ij-warning/90'>
+        <ul className='border-t border-ij-warning/15 px-4 pb-4 pt-2 text-sm text-ij-warning'>
           {config.consignes.map((c) => (
             <li key={c} className='list-inside list-disc'>
               {c}

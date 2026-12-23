@@ -41,12 +41,12 @@ export function RapportSyntheseModesSection() {
               (mis en cause), les références et les pièces jointes. La formule d&apos;introduction et la conclusion sont
               imposées — voir PDF et cours garde à vue et audition libre.
             </p>
-            <p className='mt-3 text-xs text-[#9a6b12]'>
+            <p className='mt-3 text-xs text-ij-warning'>
               Formule d&apos;introduction (à recaler sur le support officiel) : « J&apos;ai l&apos;honneur de vous rendre compte
               des résultats de l&apos;enquête diligentée en [cadre], conformément aux instructions citées en référence,
               assisté des [qualité des agents] du service et pour laquelle vous avez été tenu régulièrement informé. »
             </p>
-            <p className='mt-3 text-xs text-[#9a6b12]'>
+            <p className='mt-3 text-xs text-ij-warning'>
               Formule de conclusion (schéma) : « Des éléments rassemblés au cours de cette enquête, il ressort que le nommé
               [NOM Prénom] pourrait faire l&apos;objet de poursuites pour [qualifications complètes avec circonstances
               aggravantes], faits prévus par [articles définissant] et réprimés par [articles réprimant] du code pénal. »

@@ -19,7 +19,7 @@ export function RapportModeleOfficielPanel() {
       </p>
 
       <section className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 font-mono text-[11px] text-[#111113] md:p-6 md:text-xs'>
-        <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-[#9a6b12]'>PAGE 1 — En-tête (cartouche type)</p>
+        <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-ij-warning'>PAGE 1 — En-tête (cartouche type)</p>
         <pre className='whitespace-pre-wrap break-words'>
           {`MINISTÈRE DE L'INTÉRIEUR          RÉPUBLIQUE FRANÇAISE
 

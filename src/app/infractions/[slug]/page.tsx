@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { FicheEssentiel } from '@/components/fondamentaux/fiche/FicheEssentiel';
 import { FicheRestitution } from '@/components/infractions/FicheRestitution';
+import { FicheSommaireMobile } from '@/components/infractions/FicheSommaireMobile';
 import { PeinesAggravantesList } from '@/components/infractions/PeinesAggravantesList';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { PageSommaire } from '@/components/layout/PageSommaire';
@@ -65,6 +66,20 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
   const ficheId = item.id;
   const essentiel = getInfractionEssentiel(ficheId);
   const restitution = buildRestitutionFiche(item);
+  // Sommaire unique de la fiche, partagé par la barre mobile sticky
+  // (premier écran, chantier 6) et le sommaire latéral desktop.
+  const sommaireItems = [
+    ...(essentiel ? [{ id: 'fiche-essentiel', label: 'Essentiel' }] : []),
+    { id: 'element-legal', label: 'Élément légal' },
+    { id: 'element-materiel', label: 'Élément matériel' },
+    { id: 'element-moral', label: 'Élément moral' },
+    ...(item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0)
+      ? [{ id: 'peines', label: 'Peines et circonstances aggravantes' }]
+      : []),
+    ...(restitution.length > 0
+      ? [{ id: 'verifie-que-tu-sais', label: 'Vérifie que tu sais' }]
+      : []),
+  ];
   const plainTitle = plainInfractionName(item.infraction);
   const description = infractionSeoDescription(item);
   const base = getSiteUrl();
@@ -134,14 +149,19 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         className='mb-5 [&>span]:hidden [&>h1]:text-3xl sm:[&>h1]:text-4xl'
       />
 
+      <FicheSommaireMobile
+        items={sommaireItems}
+        highlightId={restitution.length > 0 ? 'verifie-que-tu-sais' : undefined}
+      />
+
       {essentiel ? (
-        <div id='fiche-essentiel' className='scroll-mt-24 [&>section]:mt-0'>
+        <div id='fiche-essentiel' className='scroll-mt-[7.75rem] lg:scroll-mt-24 [&>section]:mt-0'>
           <FicheEssentiel essentiel={essentiel} />
         </div>
       ) : null}
 
       <GlassCard padding='p-6' className={`${essentiel ? 'mt-5 ' : ''}space-y-6 text-sm text-[#5f5f64]`}>
-        <section id='element-legal' className='scroll-mt-24'>
+        <section id='element-legal' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément légal
           </h2>
@@ -149,7 +169,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
             <FlashcardRichText text={item.legal} inline />
           </div>
         </section>
-        <section id='element-materiel' className='scroll-mt-24'>
+        <section id='element-materiel' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément matériel
           </h2>
@@ -157,7 +177,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
             <RecapBulletCell text={item.materiel} />
           </div>
         </section>
-        <section id='element-moral' className='scroll-mt-24'>
+        <section id='element-moral' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
             Élément moral
           </h2>
@@ -166,7 +186,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           </div>
         </section>
         {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
-          <section id='peines' className='scroll-mt-24'>
+          <section id='peines' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
             <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
               Peines et circonstances aggravantes
             </h2>
@@ -194,20 +214,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         </Link>
       </p>
         </div>
-        <PageSommaire
-          items={[
-            ...(essentiel ? [{ id: 'fiche-essentiel', label: 'Essentiel' }] : []),
-            { id: 'element-legal', label: 'Élément légal' },
-            { id: 'element-materiel', label: 'Élément matériel' },
-            { id: 'element-moral', label: 'Élément moral' },
-            ...(item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0)
-              ? [{ id: 'peines', label: 'Peines et circonstances aggravantes' }]
-              : []),
-            ...(restitution.length > 0
-              ? [{ id: 'verifie-que-tu-sais', label: 'Vérifie que tu sais' }]
-              : []),
-          ]}
-        />
+        <PageSommaire items={sommaireItems} />
       </div>
     </InteriorPageShell>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { ExamenBlancClient } from '@/components/entrainement/ExamenBlancClient';
+import { ExamenBlancWaitlistCard } from '@/components/entrainement/ExamenBlancWaitlistCard';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -121,7 +122,14 @@ export default async function ExamenBlancPage() {
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='tight'>
       <ExamenBlancHeader />
       {locked ? (
-        <ExamenBlancPremiumTeaser />
+        <div className='space-y-4'>
+          <ExamenBlancPremiumTeaser />
+          {/* Capture e-mail cohorte juin 2027 : formulaire branché sur
+              POST /api/waitlist (table Supabase `waitlist`, source
+              « examen-blanc »). Visible seulement sans accès Premium :
+              les abonnés ont déjà l'examen blanc ouvert. */}
+          <ExamenBlancWaitlistCard />
+        </div>
       ) : (
         // Accès autorisé (abonnement, Pass ou essai 7 jours) : sujets
         // transmis en props depuis le serveur, jamais importés côté client,

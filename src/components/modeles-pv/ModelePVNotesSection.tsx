@@ -15,7 +15,7 @@ export function ModelePVNotesSection({ notes }: { notes: string[] }) {
       <button
         type='button'
         onClick={() => setOpen((v) => !v)}
-        className='flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-ij-warning/95'
+        className='flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-ij-warning'
         aria-expanded={open}
       >
         <span className='flex items-center gap-2'>

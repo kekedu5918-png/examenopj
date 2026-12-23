@@ -2,10 +2,8 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 
 import { HERO_PLAYED_COOKIE } from '@/components/home/hero-intro';
-import { HomeFaqSection } from '@/components/home/home-faq-section';
 import { HomeInfractionsSeoIndex } from '@/components/home/home-infractions-seo-index';
 import { HomePageClient, type HomeResume } from '@/components/home/home-page-client';
-import { HomeFaqJsonLd } from '@/components/seo/home-faq-json-ld';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { quizQuestions } from '@/data/quiz-questions';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
@@ -26,11 +24,17 @@ export const metadata: Metadata = {
 };
 
 /**
- * Accueil hybride (2026-12-20) : la session est lue côté serveur.
- * Visiteur anonyme → vitrine nouveau (promesse, présentation de la méthode,
- * preuve, prix). Visiteur connecté → bloc « Reprendre » en première
- * section (mission, dues, point faible réels) et présentation repliée.
- * Tout échec de lecture retombe sur la vitrine anonyme, jamais d’erreur.
+ * Accueil hybride : la session est lue côté serveur (mécanisme en place,
+ * inchangé — aucune lecture de session ajoutée côté client ni serveur).
+ * Accueil « une question, trois portes » (revue générale 2026-12-23,
+ * chantier 2) : le premier écran demande « Tu fais quoi, là,
+ * maintenant ? ». Visiteur connecté → porte « Reprendre » en premier
+ * (mission, dues, point faible réels). Visiteur anonyme → portes
+ * « Réviser un thème » / « M'entraîner » / compte gratuit, puis le
+ * parcours « Par où commencer ». Tarifs complets sur /pricing et FAQ
+ * longue hors de l'accueil : il ne reste qu'un renvoi d'une ligne et
+ * l'index SEO replié. Tout échec de lecture retombe sur la vitrine
+ * anonyme, jamais d’erreur.
  */
 export default async function HomePage() {
   // Animation d'ouverture du hero : une seule fois par session. Le cookie
@@ -86,7 +90,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <HomeFaqJsonLd />
       <HomePageClient
         catalogTotal={catalog.length}
         quizTotal={quizQuestions.length}
@@ -95,7 +98,6 @@ export default async function HomePage() {
         heroIntroPlayed={heroIntroPlayed}
       />
       <HomeInfractionsSeoIndex catalog={catalog} />
-      <HomeFaqSection />
     </>
   );
 }

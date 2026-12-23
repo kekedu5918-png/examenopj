@@ -18,7 +18,7 @@ const item: PublicInfractionSummaryItem = {
   themeOrder: 2,
   groupTitle: 'Atteintes aux biens',
   infraction: 'Le vol',
-  legal: 'Art. 311-1 CP',
+  legal: 'Art. 311-1 CP — le vol est puni de 3 ans d’emprisonnement et de 45 000 € d’amende',
   priorite: 'core',
   noteExamen: 'Piège : la soustraction suppose un déplacement, pas un simple usage.',
   recapParam: 'biens',
@@ -57,34 +57,52 @@ describe('hub familles (entrée)', () => {
   });
 });
 
-describe('carte infraction', () => {
-  it('essentiel visible sans clic, lien fiche réel, aria-expanded/haspopup', () => {
-    const onOpen = vi.fn();
+describe('carte infraction (sommaire 2 lignes)', () => {
+  it('la carte entière est le lien vers la fiche : nom, nature, article, priorité', () => {
     render(
-      <InfractionCard
-        item={item}
-        ficheHref='/infractions/vol'
-        expanded={false}
-        focused={false}
-        reducedMotion={false}
-        mastered={false}
-        maitriseReady
-        onOpen={onOpen}
-        onToggleMaitrise={vi.fn()}
-      />,
+      <InfractionCard item={item} ficheHref='/infractions/vol' focused={false} reducedMotion={false} mastered={false} />,
     );
     const card = screen.getByTestId('infraction-card');
-    expect(within(card).getByText(/LA SOUSTRACTION/)).toBeTruthy();
-    expect(within(card).getByText(/CONSCIENCE DE SOUSTRAIRE/)).toBeTruthy();
-    expect(within(card).getByText(/la soustraction suppose un déplacement/)).toBeTruthy();
-    const fiche = within(card).getByTestId('infraction-fiche-link');
-    expect(fiche.getAttribute('href')).toBe('/infractions/vol');
-    const open = within(card).getByTestId('infraction-card-open');
-    expect(open.getAttribute('aria-haspopup')).toBe('dialog');
-    expect(open.getAttribute('aria-expanded')).toBe('false');
-    expect(open.getAttribute('aria-controls')).toBe('infraction-detail-panel');
-    fireEvent.click(open);
-    expect(onOpen).toHaveBeenCalledWith(item, open);
+    expect(card.tagName).toBe('A');
+    expect(card.getAttribute('href')).toBe('/infractions/vol');
+    expect(within(card).getByText(/Le vol/)).toBeTruthy();
+    expect(within(card).getByText('Délit')).toBeTruthy();
+    expect(within(card).getByText(/311-1/)).toBeTruthy();
+    expect(within(card).getByText('Incontournable')).toBeTruthy();
+  });
+
+  it('aucun contenu d’apprentissage sans clic : ni matériel, ni moral, ni piège, ni peine, aucune action', () => {
+    render(
+      <InfractionCard item={item} ficheHref='/infractions/vol' focused={false} reducedMotion={false} mastered={false} />,
+    );
+    const card = screen.getByTestId('infraction-card');
+    // Segments mot pour mot (matériel et moral) absents du sommaire.
+    expect(within(card).queryByText(/LA SOUSTRACTION/)).toBeNull();
+    expect(within(card).queryByText(/CONSCIENCE DE SOUSTRAIRE/)).toBeNull();
+    expect(within(card).queryByText(/Matériel/)).toBeNull();
+    expect(within(card).queryByText(/Moral/)).toBeNull();
+    // Piège / repère détaillé absent.
+    expect(within(card).queryByText(/la soustraction suppose un déplacement/)).toBeNull();
+    expect(within(card).queryByText(/Piège/)).toBeNull();
+    // Peine absente (ni la peine simple de la fiche, ni son libellé).
+    expect(within(card).queryByText(/3 ans/)).toBeNull();
+    expect(within(card).queryByText(/45 000/)).toBeNull();
+    // Aucune des 3 anciennes actions, aucun bouton dans la carte.
+    expect(within(card).queryByRole('button')).toBeNull();
+    expect(within(card).queryByText(/Ouvrir le détail/)).toBeNull();
+    expect(within(card).queryByText(/Je maîtrise/)).toBeNull();
+    expect(within(card).queryByText(/Fiche complète/)).toBeNull();
+    expect(within(card).queryByTestId('infraction-card-open')).toBeNull();
+    expect(within(card).queryByTestId('infraction-fiche-link')).toBeNull();
+  });
+
+  it('le statut maîtrisée reste un simple repère visuel, pas une action', () => {
+    render(
+      <InfractionCard item={item} ficheHref='/infractions/vol' focused={false} reducedMotion={false} mastered />,
+    );
+    const card = screen.getByTestId('infraction-card');
+    expect(within(card).getByText(/Maîtrisée/)).toBeTruthy();
+    expect(within(card).queryByRole('button')).toBeNull();
   });
 });
 

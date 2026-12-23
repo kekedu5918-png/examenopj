@@ -237,7 +237,7 @@ const PREMIUM_LINKS = [
 function PremiumTeaser({ label, description }: { label: string; description: string }) {
   return (
     <div className='flex h-full flex-col gap-2 rounded-lg border border-[#9a6b12]/50 bg-white p-4'>
-      <div className='flex items-center gap-2 text-[#9a6b12] '>
+      <div className='flex items-center gap-2 text-ij-warning '>
         <Lock className='h-4 w-4' />
         <p className='text-sm font-semibold'>{label}</p>
       </div>

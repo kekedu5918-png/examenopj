@@ -10,10 +10,10 @@ export function describeAuthError(error: AuthError): string {
   const msg = (error.message || '').toLowerCase();
 
   if (code === 'email_not_confirmed' || msg.includes('email not confirmed')) {
-    return 'Confirmez votre adresse e-mail via le lien reçu avant de vous connecter. Vous pouvez demander un nouvel envoi ci-dessous.';
+    return 'Confirme ton adresse e-mail via le lien reçu avant de te connecter. Tu peux demander un nouvel envoi ci-dessous.';
   }
   if (code === 'invalid_credentials' || msg.includes('invalid login credentials')) {
-    return 'E-mail ou mot de passe incorrect. Si vous venez de vous inscrire, ouvrez d’abord le lien de confirmation reçu par e-mail.';
+    return 'E-mail ou mot de passe incorrect. Si tu viens de t’inscrire, ouvre d’abord le lien de confirmation reçu par e-mail.';
   }
   if (
     code === 'user_already_exists' ||
@@ -22,10 +22,10 @@ export function describeAuthError(error: AuthError): string {
     msg.includes('already been registered') ||
     msg.includes('already exists')
   ) {
-    return 'Un compte existe déjà avec cet e-mail. Essayez de vous connecter, ou demandez un nouveau mot de passe si vous l’avez oublié.';
+    return 'Un compte existe déjà avec cet e-mail. Essaie de te connecter, ou demande un nouveau mot de passe si tu l’as oublié.';
   }
   if (code === 'weak_password' || (msg.includes('password') && msg.includes('least'))) {
-    return 'Mot de passe trop faible : choisissez-en un plus long (6 caractères minimum).';
+    return 'Mot de passe trop faible : choisis-en un plus long (6 caractères minimum).';
   }
   if (code === 'same_password' || msg.includes('same as the old password')) {
     return 'Le nouveau mot de passe doit être différent de l’ancien.';
@@ -37,7 +37,7 @@ export function describeAuthError(error: AuthError): string {
     msg.includes('too many requests') ||
     msg.includes('for security purposes')
   ) {
-    return 'Trop de tentatives en peu de temps. Patientez une minute puis réessayez.';
+    return 'Trop de tentatives en peu de temps. Patiente une minute puis réessaie.';
   }
   if (
     code === 'validation_failed' ||
@@ -45,22 +45,22 @@ export function describeAuthError(error: AuthError): string {
     msg.includes('invalid email') ||
     msg.includes('unable to validate email')
   ) {
-    return 'Cette adresse e-mail semble invalide. Vérifiez-la puis réessayez.';
+    return 'Cette adresse e-mail semble invalide. Vérifie-la puis réessaie.';
   }
   if (code === 'otp_expired' || msg.includes('expired') || msg.includes('invalid token')) {
-    return 'Ce lien est expiré ou déjà utilisé. Demandez-en un nouveau.';
+    return 'Ce lien est expiré ou déjà utilisé. Demande-en un nouveau.';
   }
   if (code === 'signup_disabled' || msg.includes('signups not allowed')) {
-    return 'Les inscriptions sont momentanément fermées. Réessayez un peu plus tard.';
+    return 'Les inscriptions sont momentanément fermées. Réessaie un peu plus tard.';
   }
   if (msg.includes('redirect') && msg.includes('url')) {
-    return 'Connexion interrompue par un problème de redirection. Réessayez, ou contactez-nous si cela persiste.';
+    return 'Connexion interrompue par un problème de redirection. Réessaie, ou contacte-nous si ça persiste.';
   }
   if (msg.includes('fetch') || msg.includes('network')) {
-    return 'Connexion au serveur impossible. Vérifiez votre connexion internet puis réessayez.';
+    return 'Connexion au serveur impossible. Vérifie ta connexion internet puis réessaie.';
   }
 
-  return 'Une erreur est survenue. Réessayez dans un instant ; si cela persiste, contactez-nous.';
+  return 'Une erreur est survenue. Réessaie dans un instant ; si ça persiste, contacte-nous.';
 }
 
 /** Vrai si l'erreur vient d'un e-mail non confirmé (afficher le renvoi de lien). */

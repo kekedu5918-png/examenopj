@@ -80,7 +80,7 @@ function RecapRowMobileCard({
           <FlashcardRichText text={row.infraction} />
         </div>
         {row.noteExamen ? (
-          <p className='mt-2 text-[11px] leading-snug text-[#9a6b12]'>{row.noteExamen}</p>
+          <p className='mt-2 text-[11px] leading-snug text-ij-warning'>{row.noteExamen}</p>
         ) : null}
       </div>
       <div className='space-y-3 p-4'>

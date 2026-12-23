@@ -67,7 +67,7 @@ function ExamTag({ n }: { n: CardExamFocus }) {
     );
   }
   const cls =
-    n === 1 ? 'border-[#c0392b]/35 bg-white text-[#c0392b]' : n === 2 ? 'border-[#9a6b12]/35 bg-white text-[#9a6b12]' : 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]';
+    n === 1 ? 'border-[#c0392b]/35 bg-white text-[#c0392b]' : n === 2 ? 'border-[#9a6b12]/35 bg-white text-ij-warning' : 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]';
   return (
     <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', cls)}>E{n}</span>
   );
@@ -112,7 +112,7 @@ const cardsE2: HubCard[] = [
     title: 'Articulation de procédure',
     desc: 'Tu enchaînes les cartouches d’une enquête, dans l’ordre, sans en oublier une.',
     badge: 'Cartouches',
-    badgeClass: 'bg-white text-[#9a6b12]',
+    badgeClass: 'bg-white text-ij-warning',
     exam: 2,
     duration: '≈ 15 min',
   },
@@ -175,7 +175,7 @@ const cardsTransversal: HubCard[] = [
     title: 'Examen blanc chronométré',
     desc: 'Deux jeux de sujets fictifs, au minuteur, copie sauvegardée. Corrigé seulement après soumission (Premium).',
     badge: 'Premium',
-    badgeClass: 'bg-white text-[#9a6b12]',
+    badgeClass: 'bg-white text-ij-warning',
     exam: 'transversal',
     duration: '3 h + 4 h + oral',
   },
@@ -185,7 +185,7 @@ const cardsTransversal: HubCard[] = [
     title: 'Parcours cadres d’enquête',
     desc: 'Flagrance, garde à vue, préliminaire : des leçons courtes, des QCM, et une synthèse à débloquer avec ton compte.',
     badge: 'Parcours',
-    badgeClass: 'bg-white text-[#9a6b12]',
+    badgeClass: 'bg-white text-ij-warning',
     exam: 'transversal',
     duration: '≈ 10 min par leçon',
   },

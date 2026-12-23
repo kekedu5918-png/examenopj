@@ -66,14 +66,21 @@ describe('offre affichée = accès réel', () => {
     expect(OFFRE_FAQ_DIFFERENCE).not.toContain('sous-ensemble');
   });
 
-  it('l’accueil consomme les textes partagés et annonce l’essai', () => {
+  it('l’accueil ne consomme plus les cartes d’offres : renvoi discret vers /pricing (chantier 2)', () => {
+    // Revue générale 2026-12-23, chantier 2 : les tarifs complets
+    // (3 cartes nourries des OFFRE_*_FEATURES) ont quitté l’accueil
+    // pour /pricing ; la recherche n’est plus une porte du hero.
+    // Les constantes partagées restent verrouillées ci-dessus contre
+    // les gardes d’accès réels.
     const home = readFileSync(
       join(process.cwd(), 'src/components/home/home-page-client.tsx'),
       'utf8',
     );
-    expect(home).toContain('OFFRE_GRATUIT_FEATURES');
-    expect(home).toContain('OFFRE_PREMIUM_FEATURES');
-    expect(home).toContain('OFFRE_ESSAI_LABEL');
-    expect(home).toContain("action='/recherche'");
+    expect(home).not.toContain('OFFRE_GRATUIT_FEATURES');
+    expect(home).not.toContain('OFFRE_PREMIUM_FEATURES');
+    expect(home).not.toContain('OFFRE_PASS_FEATURES');
+    expect(home).not.toContain("action='/recherche'");
+    expect(home).toContain("href='/pricing'");
+    expect(home).toContain('Voir les tarifs');
   });
 });

@@ -50,7 +50,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
       setSuccessEmail(email);
       setPending(false);
     } catch {
-      setErrorText('Inscription impossible. Réessayez ou vérifiez votre connexion.');
+      setErrorText('Inscription impossible. Réessaie ou vérifie ta connexion.');
       setPending(false);
     }
   }
@@ -64,13 +64,13 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
         <p className='font-medium'>Compte créé ! Plus qu’une étape.</p>
         <p>
           Ouvrez le lien de confirmation envoyé à <strong>{successEmail}</strong> pour activer
-          votre compte et démarrer vos 7 jours d’accès complet, puis{' '}
+          ton compte et démarrer tes 7 jours d’accès complet, puis{' '}
           <Link href={loginPathForOffer(offer)} className='underline underline-offset-2'>
-            connectez-vous
+            connecte-toi
           </Link>
-          . Pensez à vérifier vos courriers indésirables.
+          . Pense à vérifier tes courriers indésirables.
           {offer
-            ? ` Votre offre ${OFFERS[offer].name} (${OFFERS[offer].priceLabel}) sera reprise automatiquement.`
+            ? ` Ton offre ${OFFERS[offer].name} (${OFFERS[offer].priceLabel}) sera reprise automatiquement.`
             : ''}
         </p>
         <ResendConfirmation email={successEmail} nextPath={nextPath} />
@@ -92,7 +92,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
       <PasswordField
         autoComplete='new-password'
         minLength={6}
-        hint='6 caractères minimum. Vos 7 jours d’accès complet démarrent à la confirmation de votre compte, pas avant.'
+        hint='6 caractères minimum. Tes 7 jours d’accès complet démarrent à la confirmation de ton compte, pas avant.'
         disabled={pending}
       />
       <Button
@@ -107,8 +107,8 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
             : 'Créer mon compte gratuitement'}
       </Button>
       <p className='text-sm leading-relaxed text-[#5f5f64]'>
-        Après l’envoi, vous recevrez un e-mail de confirmation : cliquez sur son lien pour
-        activer votre compte. Vos 7 jours d’accès complet démarrent à cette confirmation,
+        Après l’envoi, tu recevras un e-mail de confirmation : clique sur son lien pour
+        activer ton compte. Tes 7 jours d’accès complet démarrent à cette confirmation,
         pas à l’envoi du formulaire.
       </p>
     </form>

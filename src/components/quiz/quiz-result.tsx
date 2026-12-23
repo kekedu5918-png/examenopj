@@ -55,7 +55,7 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
 
   const ResultIcon = pct >= 90 ? Medal : pct >= 70 ? Target : pct >= 50 ? ThumbsUp : BookOpen;
   const msg = pct >= 90 ? 'Excellent — niveau examen' : pct >= 70 ? 'Très bien !' : pct >= 50 ? 'Pas mal, continuez !' : 'Reprenez les fiches';
-  const scoreColor = pct >= 70 ? 'text-[#1a7f4b]' : pct >= 50 ? 'text-[#9a6b12]' : 'text-[#c0392b]';
+  const scoreColor = pct >= 70 ? 'text-[#1a7f4b]' : pct >= 50 ? 'text-ij-warning' : 'text-[#c0392b]';
   const ringColor = pct >= 70 ? ['#1a7f4b', '#111113'] : pct >= 50 ? ['#9a6b12', '#1b4d3e'] : ['#c0392b', '#9a6b12'];
   const wrong = total - correct;
   const r = 52;
@@ -163,10 +163,10 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
         {bestPercent != null && (
           <div className='flex items-center justify-between border-t border-[#e6e6e1] bg-[#ffffff] px-5 py-3.5 text-xs'>
             <span className='flex items-center gap-1.5 text-[#5f5f64]'>
-              <Star className='h-3.5 w-3.5 text-[#9a6b12]' aria-hidden />
+              <Star className='h-3.5 w-3.5 text-ij-warning' aria-hidden />
               Meilleur score (ce mode)
             </span>
-            <span className='font-semibold text-[#9a6b12]'>{bestPercent}%</span>
+            <span className='font-semibold text-ij-warning'>{bestPercent}%</span>
           </div>
         )}
       </motion.div>

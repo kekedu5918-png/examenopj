@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { NAV_FONDAMENTAUX_LINK, NAV_INFRACTIONS_LINK } from '@/app/navigation';
 import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { getSiteLastUpdatedLabel } from '@/constants/site';
 import { requestCookieConsentOpen } from '@/lib/analytics/consent';
@@ -28,8 +29,8 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: 'Apprendre',
     links: [
-      { href: '/fondamentaux', label: 'Fondamentaux' },
-      { href: '/infractions', label: 'Infractions' },
+      NAV_FONDAMENTAUX_LINK,
+      NAV_INFRACTIONS_LINK,
       { href: '/enquetes', label: 'Enquêtes' },
       { href: '/epreuves', label: 'Épreuves' },
     ],

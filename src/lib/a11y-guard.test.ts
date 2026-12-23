@@ -1,0 +1,96 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+/**
+ * Garde-fous accessibilité (revue générale 2026-12-23, chantier 8) :
+ * - les tokens texte de la DA H atteignent ≥ 4,5:1 sur les fonds clairs ;
+ * - les micro-textes ne retombent pas dans les gris dilués mesurés à
+ *   ~3,0–4,3:1 par les audits (opacités sur warning/danger/gris) ;
+ * - le bouton compte de l'en-tête garde une zone tactile ≥ 44 px ;
+ * - pas de libellé « Fermer » nu dupliqué sur les composants corrigés.
+ */
+
+function read(path: string): string {
+  return readFileSync(path, 'utf8');
+}
+
+function listSources(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) return listSources(p);
+    return /\.(ts|tsx)$/.test(entry.name) && !/\.test\.(ts|tsx)$/.test(entry.name) ? [p] : [];
+  });
+}
+
+function luminance([r, g, b]: [number, number, number]): number {
+  const f = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+
+function contrast(fg: [number, number, number], bg: [number, number, number]): number {
+  const [l1, l2] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  return (l1 + 0.05) / (l2 + 0.05);
+}
+
+function ijTokens(): Map<string, [number, number, number]> {
+  const css = read('src/styles/globals.css');
+  const tokens = new Map<string, [number, number, number]>();
+  for (const m of css.matchAll(/--(ij-[a-z0-9-]+):\s*(\d+)\s+(\d+)\s+(\d+);/g)) {
+    if (!tokens.has(m[1])) tokens.set(m[1], [Number(m[2]), Number(m[3]), Number(m[4])]);
+  }
+  return tokens;
+}
+
+describe('a11y — contrastes des tokens texte DA H', () => {
+  it('chaque token texte atteint 4,5:1 sur bg, surface et surface-2', () => {
+    const tokens = ijTokens();
+    const backgrounds = ['ij-bg', 'ij-surface', 'ij-surface-2'] as const;
+    const textTokens = ['ij-text', 'ij-text-muted', 'ij-text-subtle', 'ij-accent', 'ij-warning', 'ij-danger'] as const;
+    for (const t of textTokens) {
+      for (const b of backgrounds) {
+        const ratio = contrast(tokens.get(t)!, tokens.get(b)!);
+        expect(ratio, `${t} sur ${b}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it('aucun micro-texte dilué sous 4,5:1 ne revient (opacités interdites sur les textes porteurs)', () => {
+    const forbidden: [RegExp, string][] = [
+      [/text-ij-warning\/\d/, 'text-ij-warning/<opacité>'],
+      [/text-ij-danger\/\d/, 'text-ij-danger/<opacité>'],
+      [/text-\[#9a6b12\]/, 'text-[#9a6b12] (ambre clair, remplacé par ij-warning)'],
+      [/text-\[#111113\]\/(45|50|55)\b/, 'text-[#111113]/45–55'],
+      [/text-\[#5f5f64\]\/\d/, 'text-[#5f5f64]/<opacité>'],
+      [/text-\[#1b4d3e\]\/70\b/, 'text-[#1b4d3e]/70'],
+      [/placeholder:text-\[#5f5f64\]\/\d/, 'placeholder dilué'],
+    ];
+    for (const file of listSources('src')) {
+      const content = read(file);
+      for (const [pattern, label] of forbidden) {
+        expect(content, `${file} : ${label}`).not.toMatch(pattern);
+      }
+    }
+  });
+});
+
+describe('a11y — cibles tactiles et libellés', () => {
+  it('bouton compte de l’en-tête : zone tactile ≥ 44 px (h-11 w-11)', () => {
+    const menu = read('src/components/account-menu.tsx');
+    expect(menu).toContain('h-11 w-11');
+    expect(menu).not.toContain('h-9 w-9');
+  });
+
+  it('libellés « Fermer » distincts et explicites (pas de doublon nu)', () => {
+    const table = read('src/components/infractions/InfractionsTable.tsx');
+    // Le tiroir de détail a été retiré du tableau par le chantier 1 (liste en
+    // sommaire) : il ne doit y rester aucun libellé « Fermer » nu.
+    expect(table).not.toContain("aria-label='Fermer'");
+    const tooltip = read('src/components/ui/ArticleTooltip.tsx');
+    expect(tooltip).toContain("aria-label='Fermer la définition de l’article'");
+    expect(tooltip).not.toContain("aria-label='Fermer'");
+  });
+});

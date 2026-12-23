@@ -10,7 +10,7 @@ function authError(message: string, code?: string): AuthError {
 describe('describeAuthError — toujours en français', () => {
   it('traduit les cas connus', () => {
     expect(describeAuthError(authError('Email not confirmed', 'email_not_confirmed'))).toContain(
-      'Confirmez votre adresse e-mail',
+      'Confirme ton adresse e-mail',
     );
     expect(
       describeAuthError(authError('Invalid login credentials', 'invalid_credentials')),
@@ -20,7 +20,7 @@ describe('describeAuthError — toujours en français', () => {
       describeAuthError(
         authError('For security purposes, you can only request this after 60 seconds'),
       ),
-    ).toContain('Patientez');
+    ).toContain('Patiente');
   });
 
   it('ne renvoie jamais le message technique anglais', () => {

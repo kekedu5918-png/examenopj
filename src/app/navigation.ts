@@ -1,109 +1,51 @@
-/** Navigation principale — chemins réduits (hub par zone). */
-
-export const NAV_ACCUEIL_HREF = '/account' as const;
+/**
+ * Navigation principale — source unique des libellés (chantier 3, revue
+ * générale 2026-12-23).
+ *
+ * Vocabulaire tranché : la destination `/fondamentaux` s'appelle
+ * « Fondamentaux » partout (barre basse, sidebar, menu mobile, footer).
+ * « Fiches » est écarté pour cette destination : les infractions sont
+ * aussi des fiches (168), donc « Fiches » seul ne permettait pas de
+ * distinguer les deux rubriques. « Fondamentaux » est en plus le titre
+ * (H1) et l'URL de la page.
+ *
+ * Les anciennes listes parallèles (NAV_PREPARER_CHILDREN,
+ * NAV_REFERENCES_CHILDREN, NAV_ENTRAINER_CHILDREN, NAV_COURS_CHILDREN,
+ * NAV_EPREUVES_CHILDREN, NAV_ENTRAINEMENT_CHILDREN,
+ * SITE_HEADER_INFRACTIONS_LINKS, SITE_HEADER_COURS_LINKS…) ont été
+ * supprimées : elles n'étaient importées nulle part et portaient des
+ * libellés divergents pour les mêmes destinations (« Fiches
+ * fondamentaux », « Référentiel complet »…).
+ */
 
 export type NavDropdownItem = { readonly href: string; readonly label: string };
 
-export const NAV_PREPARER_CHILDREN: readonly NavDropdownItem[] = [
-  { href: '/epreuves/epreuve-1', label: 'Épreuve 1' },
-  { href: '/epreuves/epreuve-2', label: 'Épreuve 2' },
-  { href: '/epreuves/epreuve-3', label: 'Épreuve 3' },
-] as const;
+/** Destination fiches de cours : un seul libellé, « Fondamentaux ». */
+export const NAV_FONDAMENTAUX_LINK: NavDropdownItem = { href: '/fondamentaux', label: 'Fondamentaux' } as const;
 
-export const NAV_REFERENCES_CHILDREN: readonly NavDropdownItem[] = [
-  { href: '/fondamentaux', label: 'Fondamentaux' },
-  { href: '/infractions', label: 'Infractions' },
-] as const;
-
-export const NAV_ENTRAINER_CHILDREN: readonly NavDropdownItem[] = [
-  { href: '/entrainement/quiz', label: 'Quiz' },
-  { href: '/entrainement/flashcards', label: 'Flashcards' },
-  { href: '/entrainement/articulation', label: 'Articulation' },
-  { href: '/entrainement/redaction-pv', label: 'Atelier PV' },
-  { href: '/entrainement/examen-blanc', label: 'Examen blanc' },
-] as const;
+export const NAV_INFRACTIONS_LINK: NavDropdownItem = { href: '/infractions', label: 'Infractions' } as const;
 
 export const NAV_PRIMARY_LINKS = [
-  { href: '/fondamentaux', label: 'Fondamentaux' },
-  { href: '/infractions', label: 'Infractions' },
+  NAV_FONDAMENTAUX_LINK,
+  NAV_INFRACTIONS_LINK,
   { href: '/enquetes', label: 'Enquêtes' },
   { href: '/epreuves', label: 'Épreuves' },
   { href: '/methodologie', label: 'Méthodologie' },
   { href: '/entrainement', label: 'Entraînement' },
 ] as const;
 
-export type NavMegaChild = {
-  readonly name: string;
-  readonly href: string;
-  readonly description: string;
-  readonly badge?: 'nouveau';
-};
-
-export const NAV_COURS_CHILDREN: readonly NavMegaChild[] = [
-  {
-    name: 'Fondamentaux',
-    href: '/fondamentaux',
-    description: 'Synthèses procédure, cadres, GAV, perquisitions…',
-  },
-] as const;
-
-export const NAV_EPREUVES_CHILDREN: readonly NavMegaChild[] = [
-  {
-    name: 'Épreuve 1 — DPG / DPS',
-    href: '/epreuves/epreuve-1',
-    description: 'Qualification juridique',
-  },
-  {
-    name: 'Épreuve 2 — Procédure',
-    href: '/epreuves/epreuve-2',
-    description: 'Articulation, PV, rapport',
-  },
-  {
-    name: 'Épreuve 3 — Oral',
-    href: '/epreuves/epreuve-3',
-    description: 'Mise en situation',
-  },
-] as const;
-
-export const NAV_ENTRAINEMENT_CHILDREN: readonly NavMegaChild[] = [
-  {
-    name: 'Vue d’ensemble',
-    href: '/entrainement',
-    description: 'Hub quiz, flashcards, outils',
-  },
-  {
-    name: 'Parcours cadres d’enquête',
-    href: '/entrainement/parcours/cadres-enquetes',
-    description: 'Flagrance, GAV, EP — leçons, QCM, synthèse débloquée',
-  },
-  {
-    name: 'Atelier PV',
-    href: '/entrainement/redaction-pv',
-    description: 'Atelier procès-verbaux et correction IA',
-  },
-  {
-    name: 'Examen blanc',
-    href: '/entrainement/examen-blanc',
-    description: 'Sujets chronométrés, copie sauvegardée, corrigé après soumission',
-  },
-  {
-    name: 'Rapport de synthèse',
-    href: '/entrainement/rapport-synthese',
-    description: 'Dossier complet, correction IA',
-  },
-] as const;
-
-export const NAV_INFRACTIONS_HREF = '/infractions' as const;
-export const NAV_ENTRAINEMENT_HREF = '/entrainement' as const;
-/** `/premium` est en redirect 301 vers `/pricing` — on pointe directement sur l'URL canonique. */
-export const NAV_PREMIUM_HREF = '/pricing' as const;
-
-export const SITE_HEADER_INFRACTIONS_LINKS: readonly NavDropdownItem[] = [
-  { href: '/infractions', label: 'Référentiel complet' },
-] as const;
-
-export const SITE_HEADER_COURS_LINKS: readonly NavDropdownItem[] = [
-  { href: '/fondamentaux', label: 'Fiches fondamentaux' },
+/**
+ * Entrées principales du tiroir mobile, dans le même ordre que la
+ * sidebar desktop. Les groupes Épreuves / S'entraîner et Tarifs
+ * s'ajoutent dans le composant. Aucun doublon avec la barre basse :
+ * le Quiz n'y figure pas (il vit dans « S'entraîner »), la barre basse
+ * ne le répète plus.
+ */
+export const MOBILE_DRAWER_PRIMARY_LINKS: readonly NavDropdownItem[] = [
+  NAV_FONDAMENTAUX_LINK,
+  NAV_INFRACTIONS_LINK,
+  { href: '/enquetes', label: 'Enquêtes' },
+  { href: '/methodologie', label: 'Méthodologie' },
 ] as const;
 
 export const SITE_HEADER_EPREUVES_LINKS: readonly NavDropdownItem[] = [

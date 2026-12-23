@@ -115,7 +115,7 @@ export function FloatingQuickFlashcards() {
       <div aria-hidden className='h-16 shrink-0 lg:h-20' />
       <div
         data-floating-flashcards
-        className='fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-center lg:bottom-8 lg:right-6'
+        className='fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-center lg:bottom-8 lg:right-6'
       >
         <Link
           href='/entrainement/flashcards'

@@ -33,7 +33,7 @@ export function EnqueteSujet({ code, render }: Props) {
             <EnqueteRasterPages urls={render.pageUrls} altPrefix={`Sujet enquête ${code}`} />
           </div>
         ) : (
-          <p className='mt-6 text-center text-xs text-[#111113]/50'>Fac-similé masqué : transcription intégrale ci-dessus — PDF officiel téléchargeable.</p>
+          <p className='mt-6 text-center text-xs text-[#5f5f64]'>Fac-similé masqué : transcription intégrale ci-dessus — PDF officiel téléchargeable.</p>
         )}
       </div>
     </DocumentSheet>

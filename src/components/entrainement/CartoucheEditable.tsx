@@ -181,7 +181,7 @@ export function CartoucheEditable({
             />
           </div>
           {!canSubmit ? (
-            <p className='text-xs text-[#9a6b12]'>Remplis tous les champs pour valider cette côte.</p>
+            <p className='text-xs text-ij-warning'>Remplis tous les champs pour valider cette côte.</p>
           ) : null}
           <div className='flex flex-wrap gap-3 pt-1'>
             <button

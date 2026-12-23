@@ -263,7 +263,7 @@ export function PVRedactionPlainteExercise() {
         <summary className='cursor-pointer px-4 py-3 text-sm font-semibold text-ij-warning'>
           Consignes &amp; liste des parenthèses à traiter
         </summary>
-        <div className='border-t border-ij-warning/20 px-4 py-3 text-sm text-ij-warning/95'>
+        <div className='border-t border-ij-warning/20 px-4 py-3 text-sm text-ij-warning'>
           <ul className='list-inside list-disc space-y-1'>
             <li>
               Remplacez chaque indication <strong className='text-ij-text'>entre parenthèses</strong> sur le document, comme sur une
@@ -278,11 +278,11 @@ export function PVRedactionPlainteExercise() {
               l’OBJET avant le corps, comme sur le modèle officiel.
             </li>
           </ul>
-          <p className='mt-4 text-xs font-bold uppercase tracking-wide text-ij-warning/90'>Rappel des zones typiques</p>
-          <ul className='mt-2 space-y-1 text-xs text-ij-warning/80'>
+          <p className='mt-4 text-xs font-bold uppercase tracking-wide text-ij-warning'>Rappel des zones typiques</p>
+          <ul className='mt-2 space-y-1 text-xs text-ij-warning'>
             {parenList.map((t) => (
               <li key={t} className='flex gap-2'>
-                <span className='text-ij-warning/80' aria-hidden>
+                <span className='text-ij-warning' aria-hidden>
                   →
                 </span>
                 <span>{t}</span>

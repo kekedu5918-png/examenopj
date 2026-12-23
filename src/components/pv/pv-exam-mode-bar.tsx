@@ -112,7 +112,7 @@ export function PVExamModeBar({ onActiveChange }: Props) {
           <Crosshair className='h-5 w-5 shrink-0 text-ij-danger' aria-hidden />
           <div>
             <p className='text-sm font-semibold text-ij-danger'>Mode examen — épreuve 2</p>
-            <p className='text-xs text-ij-danger/70'>
+            <p className='text-xs text-ij-danger'>
               Décompte, atténuation des modèles de référence — entraînement type salle d’examen.
             </p>
           </div>
@@ -143,7 +143,7 @@ export function PVExamModeBar({ onActiveChange }: Props) {
                 'rounded-lg border px-3 py-1.5 text-xs font-semibold transition',
                 durationMin === m
                   ? 'border-ij-danger bg-ij-danger/30 text-ij-text'
-                  : 'border-ij-border bg-ij-surface text-ij-danger/80 hover:bg-ij-surface-2',
+                  : 'border-ij-border bg-ij-surface text-ij-danger hover:bg-ij-surface-2',
               )}
             >
               {m} min
@@ -159,7 +159,7 @@ export function PVExamModeBar({ onActiveChange }: Props) {
             <Play className='mr-2 h-4 w-4' aria-hidden />
             Démarrer
           </Button>
-          <Button type='button' variant='ghost' onClick={() => setPhase('idle')} className='text-ij-danger/80'>
+          <Button type='button' variant='ghost' onClick={() => setPhase('idle')} className='text-ij-danger'>
             Annuler
           </Button>
         </div>
@@ -189,7 +189,7 @@ export function PVExamModeBar({ onActiveChange }: Props) {
           <div className='flex items-center gap-2 text-ij-danger'>
             <Clock className='h-5 w-5 shrink-0 text-ij-danger' aria-hidden />
             <span className='font-mono text-lg font-bold tabular-nums tracking-tight'>{formatMmSs(remainingSec)}</span>
-            <span className='text-xs text-ij-danger/75'>restant</span>
+            <span className='text-xs text-ij-danger'>restant</span>
           </div>
           <p ref={liveRef} className='sr-only' aria-live='polite' />
           <Button

@@ -399,11 +399,11 @@ export function InfractionsFlashMode({ filtered }: Props) {
                       </div>
                     </div>
                     <div className='flex min-h-0 flex-col justify-center rounded-xl border border-[#9a6b12]/20 bg-white p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
-                      <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#9a6b12]'>
+                      <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-warning'>
                         <Lightbulb className='h-3 w-3' aria-hidden />
                         Repère
                       </p>
-                      <p className='mt-1 line-clamp-3 text-[10px] leading-snug text-[#9a6b12] sm:mt-0'>
+                      <p className='mt-1 line-clamp-3 text-[10px] leading-snug text-ij-warning sm:mt-0'>
                         {current.noteExamen
                           ? current.noteExamen
                           : `${stripMdBold(current.legal).slice(0, 140)}${stripMdBold(current.legal).length > 140 ? '…' : ''}`}

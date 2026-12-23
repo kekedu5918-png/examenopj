@@ -59,7 +59,7 @@ export function PVCoursPhaseAExercises() {
         {PV_ME1_PHASE_A_EXERCISES.map(renderExerciseSection)}
 
         <div className='space-y-3 border-t border-ij-border pt-12'>
-          <h3 className='text-xs font-bold uppercase tracking-wider text-ij-warning/90'>Extraits supplémentaires (programme)</h3>
+          <h3 className='text-xs font-bold uppercase tracking-wider text-ij-warning'>Extraits supplémentaires (programme)</h3>
           <p className='max-w-3xl text-xs text-ij-text-muted'>
             Squelettes calés sur les rubriques enquête de voisinage, audition de témoin, interpellation et constitution de groupe.
           </p>

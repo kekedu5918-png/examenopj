@@ -43,14 +43,14 @@ export function EnqueteRapport({ render, code }: Props) {
   return (
     <DocumentSheet pdfHref={render.pdfUrl} variant='paper'>
       <div className='font-serif text-[#111113]'>
-        <p className='mb-4 text-center text-xs text-[#111113]/55'>
+        <p className='mb-4 text-center text-xs text-[#5f5f64]'>
           Rapport de synthèse — enquête {code}
         </p>
         {sections?.length ? <RapportTranscription sections={sections} /> : null}
         {showScan ? (
           <EnqueteRasterPages urls={render.pageUrls} altPrefix={`Rapport ${code}`} />
         ) : (
-          <p className='text-center text-xs text-[#111113]/50'>Fac-similé masqué : transcription ci-dessus — PDF téléchargeable.</p>
+          <p className='text-center text-xs text-[#5f5f64]'>Fac-similé masqué : transcription ci-dessus — PDF téléchargeable.</p>
         )}
       </div>
     </DocumentSheet>

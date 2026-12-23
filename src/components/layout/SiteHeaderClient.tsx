@@ -24,7 +24,13 @@ import {
   Zap,
 } from 'lucide-react';
 
-import { SITE_HEADER_ENTRAINER_LINKS, SITE_HEADER_EPREUVES_LINKS } from '@/app/navigation';
+import {
+  MOBILE_DRAWER_PRIMARY_LINKS,
+  NAV_FONDAMENTAUX_LINK,
+  NAV_INFRACTIONS_LINK,
+  SITE_HEADER_ENTRAINER_LINKS,
+  SITE_HEADER_EPREUVES_LINKS,
+} from '@/app/navigation';
 import { AccountMenu } from '@/components/account-menu';
 import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { TrialReminderBanner } from '@/components/layout/TrialReminderBanner';
@@ -216,38 +222,33 @@ export function SiteHeaderClient({
     </>
   );
 
+  // Barre basse mobile (chantier 3) : 3 destinations + « Menu », le
+  // seul déclencheur du tiroir. Un seul vocabulaire : « Fondamentaux »
+  // pour /fondamentaux (jamais « Fiches », qui confondait avec les
+  // fiches infractions). Le Quiz n'est plus répété ici : il vit dans
+  // le groupe « S'entraîner » du menu, comme sur desktop.
   const mobileBarItems = [
     {
       href: homeHref,
       label: 'Accueil',
-      shortLabel: 'Accueil',
       icon: <Home aria-hidden />,
       active: pathname === '/' || pathname === homeHref,
     },
     {
-      href: '/fondamentaux',
-      label: 'Fondamentaux',
-      shortLabel: 'Fiches',
+      href: NAV_FONDAMENTAUX_LINK.href,
+      label: NAV_FONDAMENTAUX_LINK.label,
       icon: <BookOpen aria-hidden />,
-      active: isActivePath(pathname, '/fondamentaux'),
+      active: isActivePath(pathname, NAV_FONDAMENTAUX_LINK.href),
     },
     {
-      href: '/infractions',
-      label: 'Infractions',
-      shortLabel: 'Infractions',
+      href: NAV_INFRACTIONS_LINK.href,
+      label: NAV_INFRACTIONS_LINK.label,
       icon: <Layers aria-hidden />,
-      active: isActivePath(pathname, '/infractions'),
-    },
-    {
-      href: '/entrainement/quiz',
-      label: 'Quiz',
-      shortLabel: 'Quiz',
-      icon: <Target aria-hidden />,
-      active: isActivePath(pathname, '/entrainement/quiz') || isActivePath(pathname, '/quiz'),
+      active: isActivePath(pathname, NAV_INFRACTIONS_LINK.href),
     },
   ];
-  // Page hors barre basse (enquêtes, épreuves, entraînement hors quiz,
-  // bilan, tarifs, connexion…) : c'est « Menu » qui porte l'état actif,
+  // Page hors barre basse (enquêtes, épreuves, entraînement, bilan,
+  // tarifs, connexion…) : c'est « Menu » qui porte l'état actif,
   // jamais un onglet voisin au hasard. Bilan/Tarifs vivent dans le menu.
   const mobileMenuActive = !mobileBarItems.some((item) => item.active);
 
@@ -310,7 +311,7 @@ export function SiteHeaderClient({
         <nav className={cn('min-h-0 flex-1 overflow-y-auto py-4 xl:py-5', railOpen ? 'px-4' : 'px-2 xl:px-4')} aria-label='Menu'>
           <div className='space-y-1'>
             <SideNavLink href={homeHref} label='Accueil' icon={<Home />} active={pathname === '/' || pathname === '/account'} expanded={railOpen} />
-            <SideNavLink href='/fondamentaux' label='Fondamentaux' shortLabel='Fiches' icon={<BookOpen />} active={isActivePath(pathname, '/fondamentaux')} expanded={railOpen} />
+            <SideNavLink href={NAV_FONDAMENTAUX_LINK.href} label={NAV_FONDAMENTAUX_LINK.label} icon={<BookOpen />} active={isActivePath(pathname, '/fondamentaux')} expanded={railOpen} />
             <SideNavLink href='/infractions' label='Infractions' icon={<Layers />} active={isActivePath(pathname, '/infractions')} expanded={railOpen} />
             <SideNavLink href='/enquetes' label='Enquêtes' icon={<Search />} active={isActivePath(pathname, '/enquetes')} expanded={railOpen} />
             <SideNavLink href='/methodologie' label='Méthodologie' icon={<Route />} active={isActivePath(pathname, '/methodologie')} expanded={railOpen} />
@@ -447,7 +448,7 @@ export function SiteHeaderClient({
 
       {/* ——— Barre supérieure mobile : une seule ligne (lot B, ~60px) ——— */}
       <header className='sticky top-0 z-[60] border-b border-ij-border bg-ij-surface/95 backdrop-blur lg:hidden' aria-label='Navigation principale'>
-        <div className='flex items-center gap-2 px-3 py-2'>
+        <div className='flex items-center gap-2 px-3 py-1.5'>
           <BrandWordmark href={homeHref} compact className='shrink-0' />
           <div
             className='flex min-w-0 flex-1 items-center justify-end gap-1.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
@@ -461,16 +462,6 @@ export function SiteHeaderClient({
               Premium
             </Link>
           ) : null}
-          <button
-            type='button'
-            className={cn('inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ij-text-muted transition-colors hover:text-ij-text', focusRing)}
-            aria-expanded={mobileOpen}
-            aria-controls={mobileMenuId}
-            onClick={() => setMobileOpen(true)}
-            aria-label='Ouvrir le menu'
-          >
-            <Menu className='h-6 w-6' aria-hidden />
-          </button>
         </div>
       </header>
 
@@ -480,21 +471,21 @@ export function SiteHeaderClient({
         style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
         aria-label='Navigation rapide'
       >
-        <div className='grid grid-cols-5'>
+        <div className='grid grid-cols-4'>
           {mobileBarItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               aria-current={item.active ? 'page' : undefined}
-              aria-label={item.shortLabel !== item.label ? `${item.shortLabel} — ${item.label}` : item.label}
+              aria-label={item.label}
               className={cn(
-                'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-xs font-medium tracking-tight transition-colors [&>svg]:size-5',
+                'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-xs font-medium tracking-tight transition-colors [&>svg]:size-5',
                 item.active ? 'bg-ij-accent-soft font-semibold text-ij-accent' : 'text-ij-text-muted hover:text-ij-text',
                 focusRing,
               )}
             >
               {item.icon}
-              <span aria-hidden className='whitespace-nowrap leading-none'>{item.shortLabel}</span>
+              <span aria-hidden className='whitespace-nowrap leading-none'>{item.label}</span>
             </Link>
           ))}
           <button
@@ -504,7 +495,7 @@ export function SiteHeaderClient({
             aria-controls={mobileMenuId}
             aria-label={mobileMenuActive ? 'Menu (page actuelle dans le menu)' : 'Menu'}
             className={cn(
-              'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-xs font-medium tracking-tight transition-colors [&>svg]:size-5',
+              'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 text-xs font-medium tracking-tight transition-colors [&>svg]:size-5',
               mobileMenuActive
                 ? 'bg-ij-accent-soft font-semibold text-ij-accent'
                 : 'text-ij-text-muted hover:text-ij-text',
@@ -559,7 +550,7 @@ export function SiteHeaderClient({
                 </div>
                 <form action='/recherche' method='get' role='search' className='pb-3'>
                   <label htmlFor='menu-mobile-recherche' className='sr-only'>
-                    Rechercher une infraction ou une fiche fondamentaux
+                    Rechercher dans Fondamentaux ou Infractions
                   </label>
                   <div className='flex items-center gap-2 rounded-xl border border-ij-border bg-ij-bg p-1.5 focus-within:border-ij-accent'>
                     <Search className='ml-2 size-5 shrink-0 text-ij-text-subtle' aria-hidden />
@@ -579,9 +570,7 @@ export function SiteHeaderClient({
                   </div>
                 </form>
                 {[
-                  { href: '/fondamentaux', label: 'Fondamentaux' },
-                  { href: '/infractions', label: 'Infractions' },
-                  { href: '/enquetes', label: 'Enquêtes' },
+                  ...MOBILE_DRAWER_PRIMARY_LINKS,
                   ...(isLoggedIn
                     ? [
                         { href: '/dashboard', label: 'Bilan' },

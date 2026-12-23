@@ -258,7 +258,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 className='space-y-4 rounded-2xl border border-[#1b4d3e]/30 bg-white p-5 shadow-lg shadow-[#111113]/15'
               >
                 <p className='text-sm font-bold text-[#1b4d3e]'>Mini-QCM ({CADRES_QUIZ_PASS_PCT}% pour valider)</p>
-                {quizError && <p className='text-center text-xs text-[#9a6b12]'>{quizError}</p>}
+                {quizError && <p className='text-center text-xs text-ij-warning'>{quizError}</p>}
                 {!quiz && !quizError && <p className='text-center text-xs text-[#5f5f64]'>Chargement du QCM…</p>}
                 {quiz?.map((q, qi) => {
                   const fb = feedback?.find((f) => f.id === q.id);
@@ -316,7 +316,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 )}
                 {result && feedback && !result.passed && (
                   <>
-                    <p className='text-center text-xs text-[#9a6b12]'>
+                    <p className='text-center text-xs text-ij-warning'>
                       Score {result.scorePct}% — réessaie pour atteindre {CADRES_QUIZ_PASS_PCT}%.
                     </p>
                     <button

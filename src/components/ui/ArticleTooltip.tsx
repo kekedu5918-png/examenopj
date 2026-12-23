@@ -98,7 +98,7 @@ export function ArticleTooltip({ article, children, className }: Props) {
               type='button'
               onClick={() => setOpen(false)}
               className='text-ij-text-muted transition hover:text-ij-text'
-              aria-label='Fermer'
+              aria-label='Fermer la définition de l’article'
             >
               <X className='h-3.5 w-3.5' />
             </button>
