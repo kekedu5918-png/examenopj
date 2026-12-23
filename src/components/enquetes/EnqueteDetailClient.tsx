@@ -6,6 +6,7 @@ import { FileStack, GraduationCap, Lock } from 'lucide-react';
 
 import { EnqueteAlphaFormationProgramme } from '@/components/enquetes/EnqueteAlphaFormationProgramme';
 import { EnqueteArticulation } from '@/components/enquetes/EnqueteArticulation';
+import { EnqueteCompletePanel } from '@/components/enquetes/EnqueteCompletePanel';
 import { EnquetePedagoPanel } from '@/components/enquetes/EnquetePedagoPanel';
 import { EnquetePV } from '@/components/enquetes/EnquetePV';
 import { EnqueteRapport } from '@/components/enquetes/EnqueteRapport';
@@ -46,7 +47,7 @@ function CadrePill({ cadre }: { cadre: string }) {
         'inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
         mixed
           ? 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]'
-          : 'border-[#1a7f4b]/35 bg-white text-[#1a7f4b]',
+          : 'border-[#177245]/35 bg-white text-[#177245]',
       )}
     >
       {mixed ? 'Évolution du cadre' : 'Flagrant / saisine'}
@@ -263,6 +264,15 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
         ) : (
           docTabsBlock
         )}
+
+        {complete ? (
+          <section aria-labelledby='couche-pedagogique' className='mt-12 border-t border-[#e6e6e1] pt-10'>
+            <h2 id='couche-pedagogique' className='[font-family:Georgia,serif] mb-6 text-2xl font-bold text-[#111113]'>
+              Travailler cette enquête
+            </h2>
+            <EnqueteCompletePanel enquete={enquete} complete={complete} sujetLabel='Sujet du dossier, relu acte par acte' />
+          </section>
+        ) : null}
     </InteriorPageShell>
   );
 }

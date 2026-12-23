@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
+import { ExamenBlancWaitlistCard } from '@/components/entrainement/ExamenBlancWaitlistCard';
 import { HomeCounter } from '@/components/home/home-counter';
 import { HomeHeroSessionMark } from '@/components/home/home-hero-session';
 import { HomeScrollReveal } from '@/components/home/home-scroll-reveal';
@@ -510,6 +511,15 @@ export function HomePageClient({
       )}
 
       {tarifsEtConfiance}
+
+      {/* ——— Capture e-mail (cap-9 A-C1/1.3) : SOUS le premier écran, les
+          trois portes restent intactes. Variante compacte de la waitlist,
+          promesse janvier + juin 2027, source « accueil ». ——— */}
+      <section aria-label='Être prévenu des sessions d’examen blanc' className='mx-auto max-w-6xl px-4 pb-6 sm:px-6'>
+        <div className='max-w-2xl'>
+          <ExamenBlancWaitlistCard source='accueil' variant='compact' />
+        </div>
+      </section>
     </div>
   );
 }

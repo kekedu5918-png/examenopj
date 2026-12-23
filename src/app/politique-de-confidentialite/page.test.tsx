@@ -36,6 +36,10 @@ describe('/politique-de-confidentialite', () => {
     for (const provider of ['Supabase', 'Vercel', 'PostHog', 'Stripe']) {
       expect(screen.getAllByText(new RegExp(provider)).length).toBeGreaterThan(0);
     }
+    // Waitlist déclarée (cap-9 A-L1) : finalité, base (consentement), durée sans chiffre inventé.
+    expect(screen.getAllByText(/Liste d.attente/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/être prévenu de l.ouverture des sessions d.examen blanc/)).toBeTruthy();
+    expect(screen.getByText(/jusqu.à l.envoi de l.e-mail d.ouverture des sessions concernées/)).toBeTruthy();
     // Droits RGPD et voie d'exercice.
     expect(screen.getByText(/portabilité/)).toBeTruthy();
     expect(screen.getAllByRole('link', { name: 'page Contact' }).length).toBeGreaterThan(0);

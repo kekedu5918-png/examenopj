@@ -15,6 +15,7 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
 import { getInfractionEssentiel } from '@/data/infractions-essentiel';
+import { droitVerifieMention } from '@/data/infractions-peines';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { buildRestitutionFiche } from '@/data/restitution-fiche';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
@@ -201,6 +202,9 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
             ) : null}
           </section>
         ) : null}
+        <p className='border-t border-[#e6e6e1] pt-4 text-xs leading-relaxed text-[#5f5f64]'>
+          {droitVerifieMention(item.peines)}
+        </p>
       </GlassCard>
 
       <FicheRestitution infractionId={ficheId} items={restitution} />

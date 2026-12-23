@@ -29,6 +29,23 @@ export const LEGAL_IDENTITY = {
 
 export type LegalIdentityField = keyof typeof LEGAL_IDENTITY;
 
+/**
+ * Champs d'identité légale encore manquants (lot cap-9 A-L4).
+ * Tant que cette liste n'est pas vide, l'ouverture du checkout est
+ * techniquement impossible : voir `evaluateCheckoutGuard`.
+ */
+export function missingLegalIdentityFields(
+  identity: Record<LegalIdentityField, string | null> = LEGAL_IDENTITY,
+): LegalIdentityField[] {
+  return (Object.keys(identity) as LegalIdentityField[]).filter((field) => identity[field] === null);
+}
+
+export function isLegalIdentityComplete(
+  identity: Record<LegalIdentityField, string | null> = LEGAL_IDENTITY,
+): boolean {
+  return missingLegalIdentityFields(identity).length === 0;
+}
+
 /** Libellés des champs encore manquants, pour le suivi interne. */
 export const LEGAL_IDENTITY_LABELS: Record<LegalIdentityField, string> = {
   nom: 'nom de l’éditeur (personne physique ou dénomination sociale)',

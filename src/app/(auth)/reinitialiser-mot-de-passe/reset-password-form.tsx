@@ -50,7 +50,7 @@ export function ResetPasswordForm() {
   if (done) {
     return (
       <div className='space-y-3 text-sm text-[#111113]' role='status'>
-        <p className='rounded-md border border-[#1a7f4b]/40 bg-white px-3 py-2 text-[#1a7f4b]'>
+        <p className='rounded-md border border-[#177245]/40 bg-white px-3 py-2 text-[#177245]'>
           Mot de passe mis à jour. Vous pouvez reprendre vos révisions.
         </p>
         <Button asChild className='min-h-11 w-full bg-[#1b4d3e] hover:bg-[#1b4d3e]'>

@@ -4,12 +4,14 @@ import { GrillesClient } from '@/components/methodologie/GrillesClient';
 import { MethodoPage } from '@/components/methodologie/MethodoUi';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Grilles d’auto-évaluation OPJ /20 — épreuve 1, épreuve 2, oral | Examen OPJ';
+const title = 'Grilles d’auto-évaluation OPJ /20 — épreuve 1, épreuve 2, oral | ExamenOPJ';
 const description =
   'La grille est ton correcteur : trois grilles d’auto-évaluation /20 (épreuve 1, épreuve 2, oral), interactives et imprimables, avec plafonds et règles d’auto-notation honnête. Seuils étiquetés reconstruction.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/grilles' },
   ...openGraphForPage('/methodologie/grilles', title, description),

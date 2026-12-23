@@ -27,7 +27,7 @@ function CadreBadge({ cadre }: { cadre: string }) {
   const flag = cadre.toLowerCase().includes('flagrant');
   if (flag && !prelim) {
     return (
-      <span className='inline-flex rounded-full border border-[#1a7f4b]/35 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1a7f4b]'>
+      <span className='inline-flex rounded-full border border-[#177245]/35 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#177245]'>
         Flagrant délit
       </span>
     );

@@ -128,7 +128,7 @@ export function CopieAnnoteeExercices({ copie }: { copie: CopieAnnotee }) {
         <ul className='mt-3 space-y-1.5 text-sm leading-relaxed text-[#111113]'>
           {copie.aRetravailler.map((point) => (
             <li key={point.slice(0, 48)} className='flex gap-2'>
-              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1a7f4b]' aria-hidden />
+              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#177245]' aria-hidden />
               <span>{point}</span>
             </li>
           ))}

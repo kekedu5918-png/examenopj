@@ -70,9 +70,9 @@ export function EnquetePedagoPanel({ enquete, complete = null }: Props) {
 
       <MethodoRappel title='Préparer l’épreuve 2 ici' variant='accent' id='methodo-ep2'>
         <p>
-          Lisez la page <Link href='/epreuves/epreuve-2' className='font-semibold text-[#1a7f4b] underline'>méthode épreuve 2</Link> avant de
+          Lisez la page <Link href='/epreuves/epreuve-2' className='font-semibold text-[#177245] underline'>méthode épreuve 2</Link> avant de
           refaire une articulation sur papier ou au{' '}
-          <Link href={`/entrainement/articulation?ref=${refQ}`} className='font-semibold text-[#1a7f4b] underline'>
+          <Link href={`/entrainement/articulation?ref=${refQ}`} className='font-semibold text-[#177245] underline'>
             module interactif (modèle attendu si disponible)
           </Link>
           .

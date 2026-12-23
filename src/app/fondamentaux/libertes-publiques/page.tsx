@@ -5,7 +5,7 @@ import { LIBERTES_PUBLIQUES } from '@/data/synthese-libertes-publiques';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export const metadata: Metadata = {
-  title: `${LIBERTES_PUBLIQUES.titre} — synthèse | Fondamentaux | Examen OPJ`,
+  title: { absolute: `${LIBERTES_PUBLIQUES.titre} — synthèse | Fondamentaux | ExamenOPJ` },
   description: LIBERTES_PUBLIQUES.description,
   alternates: { canonical: '/fondamentaux/libertes-publiques' },
   ...openGraphForPage('/fondamentaux/libertes-publiques', LIBERTES_PUBLIQUES.titre, LIBERTES_PUBLIQUES.description),

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
@@ -7,10 +8,25 @@ import { getSession } from '@/features/account/controllers/get-session';
 import { hasPremiumAccess } from '@/features/account/controllers/has-premium-access';
 import { OFFERS, parseOfferParam, resumeCheckoutPath, signupPathForOffer } from '@/features/pricing/offers';
 import { safeInternalPath } from '@/utils/safe-internal-path';
+import { openGraphForPage } from '@/utils/seo-metadata';
 
 import { OAuthSection } from '../oauth-buttons';
 
 import { LoginForm } from './login-form';
+
+// Lot cap-9 SEO (A-S5) : métadonnées propres à la page (avant : description
+// générique héritée du layout, au vouvoiement et au chiffre de quiz
+// périmé, og:url pointant vers l'accueil). Le noindex vient
+// toujours du layout (auth) — ne pas le redéfinir ici.
+const loginTitle = 'Connexion';
+const loginDescription =
+  'Connecte-toi à ton compte ExamenOPJ : retrouve tes 168 fiches infractions, tes 252 questions de quiz, tes 425 flashcards et ta progression pour préparer ton examen OPJ 2027.';
+export const metadata: Metadata = {
+  title: loginTitle,
+  description: loginDescription,
+  alternates: { canonical: '/login' },
+  ...openGraphForPage('/login', 'Connexion | ExamenOPJ', loginDescription),
+};
 
 type LoginPageProps = {
   searchParams?: { next?: string; error?: string; offer?: string };

@@ -150,7 +150,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
             gravity: 0.9,
             scalar: 1.05,
             origin: { x: 0.5, y: 0.55 },
-            colors: ['#1b4d3e', '#111113', '#9a6b12', '#1a7f4b', '#e8efe9'],
+            colors: ['#1b4d3e', '#111113', '#9a6b12', '#177245', '#e8efe9'],
           });
         }
         router.refresh();
@@ -272,7 +272,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                             className={cn(
                               'flex cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-[11px] transition',
                               fb && fb.correctIndex === oi
-                                ? 'border-[#1a7f4b]/60 bg-[#e8efe9] text-[#111113]'
+                                ? 'border-[#177245]/60 bg-[#e8efe9] text-[#111113]'
                                 : answers[qi] === oi
                                 ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#111113]'
                                 : 'border-transparent hover:bg-[#f1f1ee]'
@@ -330,7 +330,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 )}
                 {result && feedback && result.passed && (
                   <>
-                    <p className='text-center text-xs text-[#1a7f4b]'>Score {result.scorePct}% — étape validée.</p>
+                    <p className='text-center text-xs text-[#177245]'>Score {result.scorePct}% — étape validée.</p>
                     <button
                       type='button'
                       onClick={() => setPhase('done')}
@@ -348,13 +348,13 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 key='done'
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className='overflow-hidden rounded-2xl border border-[#1a7f4b]/35 bg-[#1a7f4b] p-6 text-center shadow-lg shadow-[#111113]/15'
+                className='overflow-hidden rounded-2xl border border-[#177245]/35 bg-[#177245] p-6 text-center shadow-lg shadow-[#111113]/15'
               >
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                  className='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#1a7f4b]'
+                  className='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#177245]'
                 >
                   {step.kind === 'synthese' ? (
                     <PartyPopper className='h-8 w-8' />

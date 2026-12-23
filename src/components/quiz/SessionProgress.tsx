@@ -178,7 +178,7 @@ export function SessionProgress({
             <Zap className="h-3.5 w-3.5" aria-hidden />{xpGained} pts
           </span>
           {answerStreak >= 5 ? (
-            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#1a7f4b] md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
+            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#177245] md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
               <Flame className="h-3.5 w-3.5" aria-hidden />{answerStreak} d’affilée
             </span>
           ) : null}

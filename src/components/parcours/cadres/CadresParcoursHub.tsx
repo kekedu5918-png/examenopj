@@ -139,7 +139,7 @@ export function CadresParcoursHub({ progress }: Props) {
                   {!unlocked ? (
                     <Lock className='h-4 w-4 text-[#5f5f64]' aria-label='Verrouillé' />
                   ) : done ? (
-                    <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#1a7f4b]'>
+                    <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#177245]'>
                       OK
                     </span>
                   ) : (

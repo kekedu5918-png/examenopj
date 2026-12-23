@@ -4,20 +4,32 @@ import { notFound } from 'next/navigation';
 import { Lock } from 'lucide-react';
 
 import { EnqueteDetailClient } from '@/components/enquetes/EnqueteDetailClient';
+import { EnquetePremiumUnlock } from '@/components/enquetes/EnquetePremiumUnlock';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { OFFRE_ESSAI_LABEL } from '@/constants/offre';
 import { getEnqueteDocRender } from '@/data/enquete-content';
-import { getEnqueteById } from '@/data/enquetes-data';
+import { ENQUETES, getEnqueteById } from '@/data/enquetes-data';
 import { getEnqueteComplete } from '@/data/enquetes-premium';
 import type { EnqueteDocRender, EnqueteMeta } from '@/data/enquetes-types';
-import { getContentAccess } from '@/features/access/get-content-access';
 import { fitSeoDescription } from '@/utils/seo-description';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-/** Accès selon la session : ne pas figer le gate Premium au build. */
-export const dynamic = 'force-dynamic';
+/**
+ * ISR (lot cap-9-2) : `force-dynamic` retiré. Le HTML public est le
+ * même pour tous — enquête gratuite complète, ou teaser pour une
+ * enquête Premium. Le gate Premium n'est donc plus figé au build ni
+ * lu dans le rendu : les visiteurs autorisés débloquent le contenu
+ * côté client via `/api/premium/enquetes/[slug]` (accès revérifié
+ * côté serveur, réponse `private, no-store`), voir
+ * `EnquetePremiumUnlock`. Aucun contenu Premium dans le HTML cacheable.
+ */
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return ENQUETES.map((e) => ({ slug: e.id }));
+}
 
 type Props = { params: { slug: string } };
 
@@ -123,15 +135,19 @@ export default async function EnqueteDetailPage({ params }: Props) {
   const enquete = getEnqueteById(params.slug);
   if (!enquete) notFound();
 
-  const access = await getContentAccess();
-  const locked = enquete.premium && access.tier === 'freemium';
-
-  if (locked) {
-    return <EnquetePremiumTeaser enquete={enquete} />;
+  if (enquete.premium) {
+    // HTML public = teaser uniquement. Le contenu complet n'existe que
+    // derrière `/api/premium/enquetes/[slug]`, débloqué côté client
+    // pour les visiteurs autorisés (abonnement, Pass ou essai 7 jours).
+    return (
+      <EnquetePremiumUnlock enquete={enquete}>
+        <EnquetePremiumTeaser enquete={enquete} />
+      </EnquetePremiumUnlock>
+    );
   }
 
-  // Accès autorisé (Alpha gratuit, abonnement, Pass ou essai 7 jours) :
-  // les données sont calculées ici, côté serveur, et passées en props.
+  // Enquête gratuite (Alpha) : contenu public, calculé ici côté
+  // serveur et passé en props — rendu ISR complet.
   const docRenders: Record<string, EnqueteDocRender | null> = {};
   for (const doc of enquete.documents) {
     docRenders[doc.id] = getEnqueteDocRender(enquete.id, doc.id);

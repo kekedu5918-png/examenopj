@@ -30,7 +30,7 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <div className='space-y-3 text-sm text-[#111113]' role='status'>
-        <p className='rounded-md border border-[#1a7f4b]/40 bg-white px-3 py-2 text-[#1a7f4b]'>
+        <p className='rounded-md border border-[#177245]/40 bg-white px-3 py-2 text-[#177245]'>
           Si un compte existe avec cette adresse, un lien de réinitialisation vient d’être envoyé.
           Ouvrez-le pour choisir un nouveau mot de passe.
         </p>

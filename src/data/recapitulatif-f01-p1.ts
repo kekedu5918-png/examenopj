@@ -218,9 +218,10 @@ export const recapSectionF01P1 = {
     {
       infraction: '**Les tortures et actes de barbarie**',
       legal: 'Art. 222-1 C.P.',
-      materiel: '**DES ACTES DE TORTURE ET DE BARBARIE** / **SUR LA PERSONNE D\'AUTRUI**',
+      materiel:
+        '**DES ACTES DE TORTURE ET DE BARBARIE** / **UNE SOUFFRANCE PHYSIQUE OU MORALE D\'INTENSITÉ INSUPPORTABLE** / **SUR LA PERSONNE D\'AUTRUI**',
       moral:
-        '**INTENTION COUPABLE** / **VOLONTÉ DE CAUSER UNE SOUFFRANCE**',
+        '**INTENTION COUPABLE** / **VOLONTÉ DE CAUSER UNE SOUFFRANCE EXCEPTIONNELLEMENT AIGUË OU DE NIER LA DIGNITÉ DE LA VICTIME**',
       priorite: 'core',
       noteExamen: 'Piège : actes d’une gravité exceptionnelle dépassant de simples violences ; la volonté de soumettre la victime à ces actes est au centre.',
     },

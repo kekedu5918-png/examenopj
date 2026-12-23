@@ -8,12 +8,14 @@ import { genererPlanJournalier } from '@/features/methodologie/plan-journalier';
 import { diffDayIds, parisDayId } from '@/lib/habit';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Plan hebdomadaire OPJ — réviser selon ses vacations | Examen OPJ';
+const title = 'Plan hebdomadaire OPJ — réviser selon ses vacations | ExamenOPJ';
 const description =
   'Un plan de révision qui suit les vacations de brigade, pas l’inverse : cycles jour/nuit/repos, phases d’échéance et charge hebdomadaire plafonnée. Échéances en lecture libre, plan détaillé en Premium.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/plan-hebdomadaire' },
   ...openGraphForPage('/methodologie/plan-hebdomadaire', title, description),

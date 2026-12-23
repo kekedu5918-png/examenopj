@@ -8,16 +8,21 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import type { EnqueteComplete } from '@/data/enquetes-premium-a';
 import type { EnqueteMeta } from '@/data/enquetes-types';
 
-type Props = { enquete: EnqueteMeta; complete: EnqueteComplete };
+type Props = {
+  enquete: EnqueteMeta;
+  complete: EnqueteComplete;
+  /** Étiquette du bloc sujet ; les dossiers Alpha/Bravo ne sont pas des scénarios fictifs. */
+  sujetLabel?: string;
+};
 
-export function EnqueteCompletePanel({ enquete, complete }: Props) {
+export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénario fictif d’entraînement' }: Props) {
   const [corrigeVisible, setCorrigeVisible] = useState(false);
 
   return (
     <div className='space-y-8'>
       <GlassCard padding='p-6' className='border-[#1b4d3e]/20 bg-[#e8efe9]'>
         <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>
-          Scénario fictif d’entraînement
+          {sujetLabel}
         </p>
         <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>Le sujet</h2>
         <div className='mt-3 space-y-3 text-sm leading-relaxed text-[#111113]'>
@@ -42,7 +47,7 @@ export function EnqueteCompletePanel({ enquete, complete }: Props) {
         <ul className='mt-3 space-y-2'>
           {complete.faitsCles.map((f) => (
             <li key={f.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-[#111113]'>
-              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1a7f4b]' aria-hidden />
+              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#177245]' aria-hidden />
               <span>{f}</span>
             </li>
           ))}
@@ -138,7 +143,7 @@ export function EnqueteCompletePanel({ enquete, complete }: Props) {
           <ol className='mt-4 space-y-3'>
             {complete.corrige.map((etape, i) => (
               <li key={etape.slice(0, 48)} className='flex gap-3 text-sm leading-relaxed text-[#111113]'>
-                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#1a7f4b]'>
+                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#177245]'>
                   {i + 1}
                 </span>
                 <span>{etape}</span>

@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import {
+  CopieCompleteE2Unlock,
+  CopieModeleSuiteUnlock,
+  CopiesCalibrationUnlock,
+} from '@/components/methodo/CopiesAnnoteesUnlock';
 import { OralEntrainementClient } from '@/components/methodo/OralEntrainementClient';
 import { OralRecorder } from '@/components/methodo/OralRecorder';
 import { COPIE_MODELE_E1, ETIQUETTE_COPIE_MODELE_E1 } from '@/data/methodo/copie-modele-e1';
@@ -159,7 +164,18 @@ function CopieCard({ copie }: { copie: CopieCalibration }) {
   );
 }
 
-export function CopiesCalibrationSection({ fullAccess = false }: { fullAccess?: boolean }) {
+export function CopiesCalibrationSection({
+  fullAccess = false,
+  clientUnlock = false,
+}: {
+  fullAccess?: boolean;
+  /**
+   * Page en ISR (lot cap-9-2) : le rendu serveur reste verrouillé et
+   * les visiteurs autorisés débloquent côté client via
+   * `/api/premium/copies-annotees` (voir `CopiesAnnoteesUnlock`).
+   */
+  clientUnlock?: boolean;
+}) {
   return (
     <section aria-label='Copies de calibration'>
       <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Copies de calibration : le même sujet, trois niveaux</h2>
@@ -186,6 +202,16 @@ export function CopiesCalibrationSection({ fullAccess = false }: { fullAccess?: 
               <CopieCard key={c.id} copie={c} />
             ))}
           </div>
+          ) : clientUnlock ? (
+            <CopiesCalibrationUnlock epreuve={sujet.epreuve}>
+              <div className='mt-3'>
+                <VerrouPremium>
+                  Les trois copies annotées de ce sujet (faible, moyenne, bonne, avec notes indicatives et
+                  reformulations attendues) sont incluses dans le Premium. Le sujet et ses consignes restent en
+                  lecture libre.
+                </VerrouPremium>
+              </div>
+            </CopiesCalibrationUnlock>
           ) : (
             <div className='mt-3'>
               <VerrouPremium>
@@ -226,6 +252,14 @@ export function CopiesCalibrationSection({ fullAccess = false }: { fullAccess?: 
           ))}
         </div>
       </div>
+      ) : clientUnlock ? (
+        <CopieCompleteE2Unlock>
+          <div className='mt-8'>
+            <VerrouPremium>
+              La copie complète d’épreuve 2 (articulation, PV rédigé et rapport) est incluse dans le Premium.
+            </VerrouPremium>
+          </div>
+        </CopieCompleteE2Unlock>
       ) : (
         <div className='mt-8'>
           <VerrouPremium>
@@ -237,7 +271,14 @@ export function CopiesCalibrationSection({ fullAccess = false }: { fullAccess?: 
   );
 }
 
-export function CopieModeleE1Section({ fullAccess = false }: { fullAccess?: boolean }) {
+export function CopieModeleE1Section({
+  fullAccess = false,
+  clientUnlock = false,
+}: {
+  fullAccess?: boolean;
+  /** Page en ISR : déblocage client via `/api/premium/copies-annotees`. */
+  clientUnlock?: boolean;
+}) {
   const apercu = COPIE_MODELE_E1.sections.filter((s) => s.apercuGratuit);
   const suite = COPIE_MODELE_E1.sections.filter((s) => !s.apercuGratuit);
   const renderSection = (s: (typeof COPIE_MODELE_E1.sections)[number]) => (
@@ -291,6 +332,16 @@ export function CopieModeleE1Section({ fullAccess = false }: { fullAccess?: bool
               ))}
             </ul>
           </>
+        ) : clientUnlock ? (
+          <CopieModeleSuiteUnlock>
+            <div className='mt-5'>
+              <VerrouPremium>
+                La suite de la copie — abus de confiance, rôle de Yassine (faux, complicité, recel), tentative
+                d’escroquerie, conclusion par personne et concours d’infractions, avec les annotations sur le barème —
+                est incluse dans le Premium. L’ouverture et la première démonstration restent en lecture libre.
+              </VerrouPremium>
+            </div>
+          </CopieModeleSuiteUnlock>
         ) : (
           <div className='mt-5'>
             <VerrouPremium>

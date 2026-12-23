@@ -152,7 +152,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                         Premium
                       </span>
                     ) : (
-                      <span className='rounded-full border border-[#1a7f4b]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-[#1a7f4b]'>
+                      <span className='rounded-full border border-[#177245]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-[#177245]'>
                         Gratuit
                       </span>
                     )}
@@ -196,8 +196,8 @@ function MemosPanel() {
   const memos = [
     {
       title: 'Cartouche Épreuve 2',
-      color: 'border-[#1a7f4b]/35 bg-white',
-      accent: 'text-[#1a7f4b]',
+      color: 'border-[#177245]/35 bg-white',
+      accent: 'text-[#177245]',
       body: 'Dans chaque cartouche, tu écris qui agit, quand, sous quel titre et pour quoi — en faits télégraphiques.',
       href: '/epreuves/epreuve-2',
       cta: 'Voir la méthode',
@@ -269,7 +269,7 @@ function MemosPanel() {
           </p>
           <p>
             Méthode détaillée :{' '}
-            <Link href='/epreuves/epreuve-2' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#1a7f4b] underline'>
+            <Link href='/epreuves/epreuve-2' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#177245] underline'>
               page épreuve 2
             </Link>
             .

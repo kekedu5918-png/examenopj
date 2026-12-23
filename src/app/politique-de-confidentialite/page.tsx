@@ -69,6 +69,14 @@ export default function PolitiqueDeConfidentialitePage() {
               seront traités par Stripe ; l&apos;Éditeur ne collecte ni ne conserve les coordonnées bancaires
               complètes.
             </li>
+            <li>
+              <strong>Liste d&apos;attente (waitlist) :</strong> si tu laisses ton adresse e-mail dans un formulaire
+              « Me prévenir » (page d&apos;accueil, page des tarifs ou page de l&apos;examen blanc), cette adresse
+              est enregistrée dans notre base de données (Supabase) dans le seul but de te prévenir de
+              l&apos;ouverture des sessions d&apos;examen blanc et, le cas échéant, de l&apos;ouverture des
+              souscriptions. Aucun compte n&apos;est créé et aucune autre donnée n&apos;est collectée par ce
+              formulaire.
+            </li>
           </ul>
           <p>
             Aucune donnée n&apos;est vendue ni cédée à des fins publicitaires. Le service ne collecte pas de données
@@ -95,6 +103,15 @@ export default function PolitiqueDeConfidentialitePage() {
               <strong>Facturation</strong> (lorsque les souscriptions seront ouvertes) : exécution du contrat et
               obligations légales comptables et fiscales de l&apos;Éditeur.
             </li>
+            <li>
+              <strong>Liste d&apos;attente</strong> (être prévenu de l&apos;ouverture des sessions d&apos;examen
+              blanc et des souscriptions) : ton consentement, matérialisé par l&apos;envoi du formulaire « Me
+              prévenir ». Tu peux le retirer à tout moment via la{' '}
+              <Link href='/contact' className='text-ij-accent underline-offset-2 hover:underline'>
+                page Contact
+              </Link>{' '}
+              : ton adresse est alors supprimée de la liste et tu ne recevras pas l&apos;e-mail d&apos;ouverture.
+            </li>
           </ul>
         </LegalSection>
 
@@ -107,6 +124,12 @@ export default function PolitiqueDeConfidentialitePage() {
             applicables). Les données de mesure d&apos;audience sont conservées par le prestataire d&apos;analyse
             pour la durée nécessaire à l&apos;établissement de statistiques d&apos;usage, et ne sont collectées
             qu&apos;avec votre consentement.
+          </p>
+          <p>
+            Les adresses e-mail de la liste d&apos;attente sont conservées jusqu&apos;à l&apos;envoi de l&apos;e-mail
+            d&apos;ouverture des sessions concernées, ou jusqu&apos;à ta désinscription si elle intervient avant ;
+            elles sont ensuite supprimées de la liste. Elles ne sont ni cédées, ni utilisées pour une autre
+            finalité.
           </p>
         </LegalSection>
 
@@ -142,7 +165,7 @@ export default function PolitiqueDeConfidentialitePage() {
           <p>
             Vous disposez de droits d&apos;accès, de rectification, d&apos;effacement, de limitation, d&apos;opposition
             et de portabilité sur vos données, ainsi que du droit de retirer à tout moment votre consentement à la
-            mesure d&apos;audience (sans effet sur les traitements déjà effectués). Vous pouvez exercer ces droits
+            mesure d&apos;audience et à la liste d&apos;attente (sans effet sur les traitements déjà effectués). Vous pouvez exercer ces droits
             via la{' '}
             <Link href='/contact' className='text-ij-accent underline-offset-2 hover:underline'>
               page Contact

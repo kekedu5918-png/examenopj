@@ -7,7 +7,7 @@ import { exemplesFichesPourAggravante } from '@/utils/aggravantes-fiches';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export const metadata: Metadata = {
-  title: `${CIRCONSTANCES_AGGRAVANTES.titre} — synthèse | Fondamentaux | Examen OPJ`,
+  title: { absolute: `${CIRCONSTANCES_AGGRAVANTES.titre} — synthèse | Fondamentaux | ExamenOPJ` },
   description: CIRCONSTANCES_AGGRAVANTES.description,
   alternates: { canonical: '/fondamentaux/circonstances-aggravantes' },
   ...openGraphForPage(

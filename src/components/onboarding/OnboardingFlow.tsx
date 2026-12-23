@@ -229,7 +229,7 @@ function Stage2StrengthsWeaknesses({
     <OnboardingStage step={2} total={4} title='Vos forces et vos points à travailler' subtitle='Cochez tout ce qui vous correspond (plusieurs choix possibles).'>
       <div className='space-y-4'>
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#1a7f4b]'>Mes forces</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#177245]'>Mes forces</p>
           <div className='space-y-2'>
             {STRENGTHS_OPTIONS.map((o) => (
               <CheckItem
@@ -458,7 +458,7 @@ function Stage3Diagnostic({
               className={cn(
                 'w-full rounded-xl border px-4 py-3 text-left text-sm transition-all',
                 !showFeedback && 'border-[#e6e6e1] bg-[#ffffff]/60 text-[#111113] hover:border-[#c9c9c2]',
-                isRight && 'border-[#1a7f4b] bg-white text-[#1a7f4b]',
+                isRight && 'border-[#177245] bg-white text-[#177245]',
                 isWrong && 'border-[#c0392b] bg-white text-[#c0392b]',
                 showFeedback && !isRight && !isWrong && 'border-[#e6e6e1] bg-[#ffffff]/30 text-[#5f5f64]',
               )}
@@ -473,7 +473,7 @@ function Stage3Diagnostic({
         <div
           className={cn(
             'mt-4 rounded-lg p-3 text-sm',
-            isCorrect ? 'bg-white text-[#1a7f4b]' : 'bg-white text-ij-warning',
+            isCorrect ? 'bg-white text-[#177245]' : 'bg-white text-ij-warning',
           )}
         >
           {isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
@@ -503,7 +503,7 @@ function Stage3Diagnostic({
 // ─────────────────────────────────────────────────────────
 const LEVEL_META: Record<string, { color: string; message: string }> = {
   Expert: {
-    color: 'text-[#1a7f4b]',
+    color: 'text-[#177245]',
      message: 'Vous avez déjà de solides bases. Cap sur les cas pratiques avancés.',
   },
   Intermédiaire: {
@@ -577,10 +577,10 @@ function Stage4Results({
 
           {result.strengths.length > 0 && (
             <div className='mt-4'>
-              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#1a7f4b]'>Points forts</p>
+              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#177245]'>Points forts</p>
               <ul className='space-y-1'>
                 {result.strengths.map((s, i) => (
-                  <li key={i} className='text-sm text-[#1a7f4b]'>✓ {s}</li>
+                  <li key={i} className='text-sm text-[#177245]'>✓ {s}</li>
                 ))}
               </ul>
             </div>

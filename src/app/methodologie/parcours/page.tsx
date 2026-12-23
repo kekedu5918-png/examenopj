@@ -7,12 +7,14 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { PARCOURS_ETAPES } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Le parcours méthodologie en 5 étapes (+ diagnostic) | Examen OPJ';
+const title = 'Le parcours méthodologie en 5 étapes (+ diagnostic) | ExamenOPJ';
 const description =
   'Diagnostic, formes par cœur, gestes un par un, partiels chronométrés, sujets entiers en conditions réelles, affûtage : chaque étape a un critère de sortie. Pas de critère, pas d’étape suivante.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/parcours' },
   ...openGraphForPage('/methodologie/parcours', title, description),

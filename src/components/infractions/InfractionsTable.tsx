@@ -203,7 +203,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     onClick={() => toggleMaitrise(item.id)}
                     className={cn(
                       'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition active:scale-95 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-                      mastered ? 'border-[#1a7f4b] bg-[#1a7f4b] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#1a7f4b]/50 hover:text-[#1a7f4b]',
+                      mastered ? 'border-[#177245] bg-[#177245] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#177245]/50 hover:text-[#177245]',
                       !maitriseReady && 'opacity-50',
                     )}
                   >
@@ -280,7 +280,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                         onClick={(e) => { e.stopPropagation(); toggleMaitrise(item.id); }}
                         className={cn(
                           'inline-flex h-10 w-10 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-                          mastered ? 'border-[#1a7f4b] bg-[#1a7f4b] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#1a7f4b]/50 hover:text-[#1a7f4b]',
+                          mastered ? 'border-[#177245] bg-[#177245] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#177245]/50 hover:text-[#177245]',
                           !maitriseReady && 'opacity-50',
                         )}
                       >

@@ -180,10 +180,10 @@ export const INFRACTIONS_ESSENTIEL_PART1: Record<string, FicheEssentiel> = {
   'f01-p1-r22': {
     etiquettes: ['Définition', 'Éléments', 'Peine', 'Tentative', 'Piège'],
     quoi: 'Tortures et actes de barbarie commis sur la personne d’autrui (art. 222-1 C.P.).',
-    quand: 'Actes de torture et de barbarie commis sur la personne d’autrui ; intention coupable et volonté de causer une souffrance à la victime soumise à ces actes.',
+    quand: 'Actes de torture et de barbarie commis sur la personne d’autrui, causant une souffrance d’intensité insupportable ; intention coupable et volonté de causer une souffrance aiguë à la victime soumise à ces actes (C.A. Lyon, 19/01/1996).',
     pouvoirs: '15 ans de réclusion criminelle et période de sûreté ; 20 ans si une circonstance de l’art. 222-3 C.P. est retenue.',
     delai: 'Tentative punissable, comme la complicité.',
-    piege: 'Actes d’une gravité exceptionnelle dépassant de simples violences ; la volonté de soumettre la victime à ces actes est au centre.',
+    piege: 'Dépasse de simples violences : la volonté de soumettre la victime est au centre.',
   },
   'f01-p1-r23': {
     etiquettes: ['Définition', 'Éléments', 'Peine', 'Tentative', 'Piège'],

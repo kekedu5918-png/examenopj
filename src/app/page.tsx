@@ -1,14 +1,10 @@
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
 
-import { HERO_PLAYED_COOKIE } from '@/components/home/hero-intro';
 import { HomeInfractionsSeoIndex } from '@/components/home/home-infractions-seo-index';
-import { HomePageClient, type HomeResume } from '@/components/home/home-page-client';
+import { HomePagePersonalized } from '@/components/home/home-page-personalized';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { quizQuestions } from '@/data/quiz-questions';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
-import { getSession } from '@/features/account/controllers/get-session';
-import { getDailyHabit } from '@/features/habit/get-daily-habit';
 import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
@@ -24,24 +20,26 @@ export const metadata: Metadata = {
 };
 
 /**
- * Accueil hybride : la session est lue côté serveur (mécanisme en place,
- * inchangé — aucune lecture de session ajoutée côté client ni serveur).
+ * Accueil public en ISR (lot cap-9-2) : le HTML servi est la vitrine
+ * anonyme, identique pour tous les visiteurs, avec ou sans cookie de
+ * session — c'est la condition du cache partagé, prouvée par le test
+ * anti-fuite du lot.
+ *
+ * Ce qui forçait le dynamique, et où il vit désormais :
+ * - la session + l'habitude du jour (bloc « Reprendre ») : calculés par
+ *   `/api/home-state` (`private, no-store`) et appliqués côté client
+ *   par `HomePagePersonalized`, comme l'en-tête depuis le lot cache ;
+ * - le cookie `opj-hero-played` (animation du hero déjà vue) : posé et
+ *   lu côté client uniquement, il ne touche plus au rendu serveur.
+ *
  * Accueil « une question, trois portes » (revue générale 2026-12-23,
- * chantier 2) : le premier écran demande « Tu fais quoi, là,
- * maintenant ? ». Visiteur connecté → porte « Reprendre » en premier
- * (mission, dues, point faible réels). Visiteur anonyme → portes
- * « Réviser un thème » / « M'entraîner » / compte gratuit, puis le
- * parcours « Par où commencer ». Tarifs complets sur /pricing et FAQ
- * longue hors de l'accueil : il ne reste qu'un renvoi d'une ligne et
- * l'index SEO replié. Tout échec de lecture retombe sur la vitrine
- * anonyme, jamais d’erreur.
+ * chantier 2) : visiteur connecté → porte « Reprendre » en premier dès
+ * l'état personnalisé chargé ; visiteur anonyme → portes « Réviser un
+ * thème » / « M'entraîner » / compte gratuit, puis « Par où commencer ».
  */
+export const revalidate = 3600;
+
 export default async function HomePage() {
-  // Animation d'ouverture du hero : une seule fois par session. Le cookie
-  // de session est posé côté client après le premier affichage
-  // (HomeHeroSessionMark) ; s'il est présent, le hero est rendu statique
-  // côté serveur — aucun rejeu, aucun flash avant hydratation.
-  const heroIntroPlayed = cookies().get(HERO_PLAYED_COOKIE)?.value === '1';
   const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
   const infractionPreview = catalog.slice(0, 12).map((i) => {
     const fam = i.family;
@@ -53,49 +51,12 @@ export default async function HomePage() {
     };
   });
 
-  let resume: HomeResume | null = null;
-  try {
-    const session = await getSession();
-    if (session) {
-      const habit = await getDailyHabit(session.user.id, null).catch(() => null);
-      if (habit) {
-        const displayName =
-          (session.user.user_metadata as { full_name?: string } | null)?.full_name?.trim() ||
-          session.user.email?.split('@')[0] ||
-          null;
-        resume = {
-          displayName,
-          nextAction: {
-            label: habit.nextAction.label,
-            detail: habit.nextAction.detail,
-            href: habit.nextAction.href,
-            ctaLabel: habit.nextAction.ctaLabel,
-          },
-          questsDone: habit.mission.quests.filter((q) => q.status === 'done').length,
-          questsTotal: habit.mission.quests.length,
-          dueToday: habit.tomorrow.flashcardsAlreadyDue + habit.tomorrow.parCoeurAlreadyDue,
-          weakestTheme: habit.weakestTheme
-            ? {
-                titre: habit.weakestTheme.titre,
-                bestPercent: habit.weakestTheme.bestPercent,
-                href: habit.weakestTheme.href,
-              }
-            : null,
-        };
-      }
-    }
-  } catch {
-    resume = null;
-  }
-
   return (
     <>
-      <HomePageClient
+      <HomePagePersonalized
         catalogTotal={catalog.length}
         quizTotal={quizQuestions.length}
         infractionPreview={infractionPreview}
-        resume={resume}
-        heroIntroPlayed={heroIntroPlayed}
       />
       <HomeInfractionsSeoIndex catalog={catalog} />
     </>

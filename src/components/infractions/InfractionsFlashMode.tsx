@@ -366,8 +366,8 @@ export function InfractionsFlashMode({ filtered }: Props) {
               {current ? (
                 <div className='flex h-full min-h-0 flex-col font-ij-sans text-[#111113]'>
                   <div className='grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1a7f4b]/20 bg-white p-2.5 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#1a7f4b]'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#177245]/20 bg-white p-2.5 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#177245]'>
                         <Layers className='h-3 w-3 shrink-0' aria-hidden />
                         Matériel
                       </p>
@@ -451,7 +451,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               markSu();
             }}
             aria-label='Marquer comme sue'
-            className='inline-flex items-center gap-1 rounded-xl bg-[#1a7f4b] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#f7f7f5] hover:bg-[#1a7f4b]'
+            className='inline-flex items-center gap-1 rounded-xl bg-[#177245] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#f7f7f5] hover:bg-[#177245]'
           >
             <Check className='h-4 w-4' />
             Su

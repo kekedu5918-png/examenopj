@@ -21,8 +21,17 @@ export const metadata: Metadata = {
   ...openGraphForPage('/fondamentaux', title, description),
 };
 
-export default async function FondamentauxPage({ searchParams }: { searchParams: { q?: string } }) {
-  const initialQuery = typeof searchParams.q === 'string' ? searchParams.q : '';
+/**
+ * Hub public en ISR (lot cap-9-2) : le HTML est identique pour tous les
+ * visiteurs. La recherche initiale `?q=` — qui forçait à elle seule le
+ * rendu dynamique — est lue côté client après montage par
+ * `CoursFichesListClient` (`queryFromUrl`), comme la personnalisation
+ * de l'en-tête depuis le lot cache.
+ */
+export const revalidate = 3600;
+
+export default async function FondamentauxPage() {
+  const initialQuery = '';
   const summaries = await getCourseSummaries();
   const items: PublicCourseSummary[] = summaries.map(({ fasciculeTag, tags, ...rest }) => ({
     ...rest,
@@ -66,6 +75,7 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
         items={items}
         basePath='/fondamentaux'
         initialQuery={initialQuery}
+        queryFromUrl
         syntheses={[
           {
             slug: 'garde-a-vue-audition-libre',

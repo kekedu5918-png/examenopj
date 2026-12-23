@@ -45,7 +45,7 @@ P. JOINTES : Une procédure n°[XX/XXXX] comprenant [X] procès-verbaux et leurs
 
       <section>
         <h3 className='font-display text-lg font-bold text-[#111113]'>Formule d’introduction (texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-[#1a7f4b]/60 bg-white px-4 py-3 text-[#111113]'>
+        <blockquote className='mt-3 border-l-4 border-[#177245]/60 bg-white px-4 py-3 text-[#111113]'>
           J&apos;ai l&apos;honneur de vous rendre compte des résultats de l&apos;enquête diligentée en [cadre], conformément aux
           instructions citées en référence, assisté des [qualité des agents] du service et pour laquelle vous avez été tenu
           régulièrement informé.
@@ -69,7 +69,7 @@ P. JOINTES : Une procédure n°[XX/XXXX] comprenant [X] procès-verbaux et leurs
 
       <section>
         <h3 className='font-display text-lg font-bold text-[#111113]'>Section « Conclusion » — formule exacte</h3>
-        <blockquote className='mt-3 border-l-4 border-[#1a7f4b]/60 bg-white px-4 py-3 text-[#111113]'>
+        <blockquote className='mt-3 border-l-4 border-[#177245]/60 bg-white px-4 py-3 text-[#111113]'>
           Des éléments rassemblés au cours de cette enquête, il ressort que le nommé [NOM Prénom] pourrait faire l&apos;objet
           de poursuites pour [QUALIFICATIONS COMPLÈTES AVEC TOUTES CIRCONSTANCES AGGRAVANTES], faits prévus par [articles
           définissant] et réprimés par [articles réprimant] du code pénal.

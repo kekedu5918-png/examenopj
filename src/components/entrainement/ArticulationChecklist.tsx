@@ -22,7 +22,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
       </p>
       <p className='mt-2 text-sm text-[#111113]'>
         {manquantes === 0 ? (
-          <span className='text-[#1a7f4b]'>Tous les titres du modèle sont là : beau travail.</span>
+          <span className='text-[#177245]'>Tous les titres du modèle sont là : beau travail.</span>
         ) : (
           <span>
             <strong>{manquantes}</strong> titre{manquantes > 1 ? 's' : ''} du modèle absent
@@ -30,7 +30,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
           </span>
         )}
         {ordreRespecte ? (
-          <span className='ml-2 text-[#1a7f4b]'>— L’ordre chronologique est cohérent.</span>
+          <span className='ml-2 text-[#177245]'>— L’ordre chronologique est cohérent.</span>
         ) : (
           <span className='ml-2 text-ij-warning'>— Pense à vérifier l’ordre chronologique de tes cartouches.</span>
         )}
@@ -40,7 +40,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
           <li
             key={it.ordreRef}
             className={`flex gap-2 rounded-lg border px-2 py-1.5 ${
-              it.trouvee ? 'border-[#1a7f4b]/25 bg-white text-[#1a7f4b]' : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113]'
+              it.trouvee ? 'border-[#177245]/25 bg-white text-[#177245]' : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113]'
             }`}
           >
             <span className='shrink-0 font-mono text-xs opacity-70'>{it.ordreRef}.</span>

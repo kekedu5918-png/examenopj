@@ -58,7 +58,7 @@ const DESCRIPTION =
   'Synthèse : placement, durées par régime, droits avec délais et autorités, mineurs, audition libre et auto-test pour l’oral OPJ.';
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Fondamentaux | Examen OPJ`,
+  title: { absolute: `${TITLE} | Fondamentaux | ExamenOPJ` },
   description: DESCRIPTION,
   alternates: { canonical: '/fondamentaux/garde-a-vue-audition-libre' },
   ...openGraphForPage('/fondamentaux/garde-a-vue-audition-libre', TITLE, DESCRIPTION),

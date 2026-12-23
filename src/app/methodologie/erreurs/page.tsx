@@ -7,12 +7,14 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { ERREUR_FAMILLES } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Catalogue d’erreurs OPJ — 14 familles, exemples annotés, remédiation | Examen OPJ';
+const title = 'Catalogue d’erreurs OPJ — 14 familles, exemples annotés, remédiation | ExamenOPJ';
 const description =
   'Les erreurs qui coûtent des points à l’examen OPJ, classées en 14 familles : cadre, statut des personnes, délais, droits, fouilles, qualifications voisines, scellés, temps, posture orale… Chacune avec un exemple annoté et l’exercice pour la corriger.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/erreurs' },
   ...openGraphForPage('/methodologie/erreurs', title, description),

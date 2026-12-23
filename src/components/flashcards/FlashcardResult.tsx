@@ -94,7 +94,7 @@ export function FlashcardResult({
           value={know}
           total={total}
           label='cartes maîtrisées'
-          strokeClass='stroke-[#1a7f4b]'
+          strokeClass='stroke-[#177245]'
         />
         <StatCircle
           value={review}

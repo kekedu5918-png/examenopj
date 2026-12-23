@@ -63,7 +63,19 @@ export function infractionSeoDescription(item: InfractionSeoSource): string {
   return candidates.find((c) => c.length <= 160) ?? fitSeoDescription(name);
 }
 
+/**
+ * Titre SEO d'une fiche infraction (lot cap-9, A-S3) : nom, article quand
+ * il tient, et suffixe de session « ExamenOPJ 2027 » — une seule marque,
+ * jamais le gabarit du layout en plus (la page utilise `absolute`).
+ * Ex. : « Le meurtre — Art. 221-1 C.P. | ExamenOPJ 2027 ».
+ */
 export function infractionSeoTitle(item: InfractionSeoSource): string {
   const name = cleanSeoText(item.infraction);
-  return name.length <= 58 ? `${name} | Infraction | ExamenOPJ` : `${name} | ExamenOPJ`;
+  const article = legalArticleReference(item.legal);
+  const candidates = [
+    article ? `${name} — ${article} | ExamenOPJ 2027` : null,
+    `${name} | ExamenOPJ 2027`,
+    name,
+  ].filter((c): c is string => c !== null);
+  return candidates.find((c) => c.length <= 70) ?? name;
 }

@@ -42,7 +42,7 @@ const DIFF_LABEL: Record<SujetRedactionPV['difficulte'], string> = {
 };
 
 const DIFF_BADGE: Record<SujetRedactionPV['difficulte'], string> = {
-  debutant: 'border-[#1a7f4b]/40 bg-white text-[#1a7f4b]',
+  debutant: 'border-[#177245]/40 bg-white text-[#177245]',
   intermediaire: 'border-[#9a6b12]/40 bg-white text-ij-warning',
   avance: 'border-[#c0392b]/40 bg-white text-[#c0392b]',
 };
@@ -96,7 +96,7 @@ function NoteCircle({ note }: { note: number }) {
   const c = 2 * Math.PI * r;
   const pct = Math.min(20, Math.max(0, note)) / 20;
   const dash = c * pct;
-  const color = note >= 15 ? '#1a7f4b' : note >= 10 ? '#9a6b12' : '#c0392b';
+  const color = note >= 15 ? '#177245' : note >= 10 ? '#9a6b12' : '#c0392b';
   return (
     <div className='relative mx-auto h-36 w-36'>
       <svg className='-rotate-90 transform' viewBox='0 0 120 120' aria-hidden>
@@ -915,7 +915,7 @@ function RedactionPVAtelierInner({
 
             <div className='grid gap-4 md:grid-cols-2'>
               <div className='rounded-lg bg-white p-4'>
-                <p className='text-xs font-bold uppercase tracking-wide text-[#1a7f4b]'>Points forts</p>
+                <p className='text-xs font-bold uppercase tracking-wide text-[#177245]'>Points forts</p>
                 <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-[#111113]'>
                   {result.pointsForts.map((p, i) => (
                     <li key={i}>{p}</li>

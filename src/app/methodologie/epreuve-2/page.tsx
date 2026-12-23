@@ -9,12 +9,14 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { DECOUPAGE_E2, REPLI_E2 } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Méthode épreuve 2 OPJ — articulation, PV, rapport, découpage des 4 h | Examen OPJ';
+const title = 'Méthode épreuve 2 OPJ — articulation, PV, rapport, découpage des 4 h | ExamenOPJ';
 const description =
   'Épreuve 2 OPJ (procédure pénale, 4 h, coefficient 3) : ordre de travail, découpage minute par minute, règle de repli à 3:00, plans types de l’articulation, des PV et du rapport de synthèse.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/epreuve-2' },
   ...openGraphForPage('/methodologie/epreuve-2', title, description),

@@ -138,7 +138,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
         <span className='text-[#5f5f64]'>
           Question <span className='font-semibold text-[#111113]'>{index + 1}</span> / {total}
         </span>
-        <span className='inline-flex items-center gap-1.5 text-[#1a7f4b]'>
+        <span className='inline-flex items-center gap-1.5 text-[#177245]'>
           Score :
           <Check className='size-4' strokeWidth={2.5} aria-hidden />
           <span className='font-bold'>{score}</span>
@@ -219,7 +219,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                 className={cn(
                   'mt-6 rounded-xl border p-4',
                   lastCorrect
-                    ? 'border-[#1a7f4b]/35 bg-white'
+                    ? 'border-[#177245]/35 bg-white'
                     : 'border-[#c0392b]/35 bg-white'
                 )}
                 role='status'
@@ -227,12 +227,12 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
               >
                 <div className='flex items-start gap-2'>
                   {lastCorrect ? (
-                    <Check className='mt-0.5 h-5 w-5 shrink-0 text-[#1a7f4b]' strokeWidth={2.5} />
+                    <Check className='mt-0.5 h-5 w-5 shrink-0 text-[#177245]' strokeWidth={2.5} />
                   ) : (
                     <X className='mt-0.5 h-5 w-5 shrink-0 text-[#c0392b]' strokeWidth={2.5} />
                   )}
                   <div className='min-w-0'>
-                    <p className={cn('font-semibold', lastCorrect ? 'text-[#1a7f4b]' : 'text-[#c0392b]')}>
+                    <p className={cn('font-semibold', lastCorrect ? 'text-[#177245]' : 'text-[#c0392b]')}>
                       {lastCorrect ? 'Bonne réponse' : 'Réponse incorrecte'}
                     </p>
                     {!lastCorrect ? (

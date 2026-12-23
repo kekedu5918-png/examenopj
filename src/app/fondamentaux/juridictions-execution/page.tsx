@@ -5,7 +5,7 @@ import { JURIDICTIONS_EXECUTION } from '@/data/synthese-juridictions-execution';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export const metadata: Metadata = {
-  title: `${JURIDICTIONS_EXECUTION.titre} — synthèse | Fondamentaux | Examen OPJ`,
+  title: { absolute: `${JURIDICTIONS_EXECUTION.titre} — synthèse | Fondamentaux | ExamenOPJ` },
   description: JURIDICTIONS_EXECUTION.description,
   alternates: { canonical: '/fondamentaux/juridictions-execution' },
   ...openGraphForPage(

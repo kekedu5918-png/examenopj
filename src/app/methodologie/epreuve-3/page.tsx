@@ -7,12 +7,14 @@ import { getContentAccess } from '@/features/access/get-content-access';
 import { DECOUPAGE_ORAL_PREP } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Méthode oral OPJ — préparation 40 min découpée, exposé en 5 blocs | Examen OPJ';
+const title = 'Méthode oral OPJ — préparation 40 min découpée, exposé en 5 blocs | ExamenOPJ';
 const description =
   'Oral OPJ (compte rendu téléphonique à un magistrat, 40 min de préparation + 20 min, coefficient 1) : découpage de la préparation, canevas d’exposé en 5 blocs, questions à anticiper, entraînement enregistré.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/epreuve-3' },
   ...openGraphForPage('/methodologie/epreuve-3', title, description),

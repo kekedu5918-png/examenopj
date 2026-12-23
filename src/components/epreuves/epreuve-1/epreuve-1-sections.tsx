@@ -191,7 +191,8 @@ export function Epreuve1Sections() {
               <p className='flex gap-2'>
                 <AlertTriangle className='mt-0.5 size-4 shrink-0 text-ij-warning' aria-hidden />
                 <span>
-                <span className='font-semibold text-ij-warning'>Règle d&apos;ordre :</span> Si la CA de racisme
+                <span className='font-semibold text-ij-warning'>Règle d&apos;ordre — convention de la formation</span>{' '}
+                (aucun texte ne l&apos;impose) : si la CA de racisme
                 (132-76) ou d&apos;homophobie (132-77) est présente, elle doit être démontrée en{' '}
                 <span className='font-bold text-ij-warning'>DERNIÈRE</span> circonstance aggravante.
                 </span>
@@ -346,7 +347,7 @@ export function Epreuve1Sections() {
                 nécessaire.
               </div>
               <p className='mt-3 text-sm italic text-ij-warning'>
-                Note : Si CA de l&apos;homophobie (132-77) ou du racisme (132-76), à démontrer en DERNIÈRE circonstance
+                Note — convention de la formation, aucun texte ne l&apos;impose : si CA de l&apos;homophobie (132-77) ou du racisme (132-76), à démontrer en DERNIÈRE circonstance
                 aggravante.
               </p>
             </div>
@@ -425,7 +426,8 @@ export function Epreuve1Sections() {
       <p className='text-sm text-ij-text-muted'>
         Liste des onze circonstances aggravantes générales (ordre des articles 132-71 à 132-80). En rédaction, démontrer
         dans un ordre cohérent ; si les faits impliquent les infractions prévues aux articles 132-76 ou 132-77, les
-        traiter systématiquement en <span className='font-semibold text-ij-warning'>dernière</span> position.
+        traiter systématiquement en <span className='font-semibold text-ij-warning'>dernière</span> position
+        (convention de la formation, aucun texte ne l&apos;impose).
       </p>
       <div className='grid gap-3 sm:grid-cols-2'>
         {caItems.map((ca) => (
@@ -439,7 +441,8 @@ export function Epreuve1Sections() {
         <p className='flex gap-2'>
           <AlertTriangle className='mt-0.5 size-4 shrink-0 text-ij-warning' aria-hidden />
           <span>
-          <span className='font-semibold text-ij-warning'>Règle d&apos;ordre :</span> racisme / religion / ethnie
+          <span className='font-semibold text-ij-warning'>Règle d&apos;ordre — convention de la formation</span>{' '}
+          (aucun texte ne l&apos;impose) : racisme / religion / ethnie
           (132-76) et orientation sexuelle (132-77) en <span className='font-bold text-ij-warning'>DERNIER</span>.
           </span>
         </p>

@@ -5,12 +5,14 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { DECOUPAGE_E1 } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Méthode épreuve 1 OPJ — ouverture, PRQC, découpage des 3 h | Examen OPJ';
+const title = 'Méthode épreuve 1 OPJ — ouverture, PRQC, découpage des 3 h | ExamenOPJ';
 const description =
   'Épreuve 1 OPJ (droit pénal, 3 h, coefficient 2) : l’ouverture type, un développement par infraction (matériel, moral, légal), le découpage des 3 heures, un exemple annoté, un exercice.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/epreuve-1' },
   ...openGraphForPage('/methodologie/epreuve-1', title, description),
@@ -44,7 +46,8 @@ export default function MethodoEpreuve1Page() {
             </p>
             <p>
               Puis, par infraction : circonstances aggravantes (transition « Toutefois, ce(tte)… a été commis(e) dans des
-              circonstances particulières » ; la CA générale de discrimination, art. 132-76/132-77, se démontre en dernière), degré
+              circonstances particulières » ; la CA générale de discrimination, art. 132-76/132-77, se démontre en dernière
+              — convention de la formation, aucun texte ne l’impose), degré
               de participation (auteur et coauteur, art. 121-4 ; complicité, art. 121-7 et 121-6), causes d’irresponsabilité ou
               d’atténuation. Conclusion <strong className='text-ij-text'>par personne</strong> (« X pourrait être poursuivi comme :
               … »), avec le concours d’infractions (art. 132-2, 132-3 et 132-4) s’il y a lieu.

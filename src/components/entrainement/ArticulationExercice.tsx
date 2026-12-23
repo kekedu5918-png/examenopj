@@ -248,7 +248,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               <button
                 type='button'
                 onClick={reprendreBrouillon}
-                className='rounded-lg bg-[#1a7f4b] px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:bg-[#1a7f4b]'
+                className='rounded-lg bg-[#177245] px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:bg-[#177245]'
               >
                 Oui, reprendre
               </button>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { droitVerifieMention } from '@/data/infractions-peines';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
@@ -11,6 +12,21 @@ import { normalizeForSearch } from '@/utils/search-normalize';
 describe('peines et circonstances aggravantes des 168 fiches', () => {
   const catalog = getInfractionsCatalog();
   const byFam = (f: string) => catalog.filter((i) => i.fascicule === f);
+
+  it('mention « droit vérifié au… » : date réelle lue dans la source de chaque fiche (cap 9, item 3-3)', () => {
+    for (const item of catalog) {
+      const mention = droitVerifieMention(item.peines);
+      expect(mention, item.id).toMatch(/^Droit vérifié (au|le) /);
+      // La date affichée est celle que la source de la fiche porte elle-même.
+      if (item.peines?.source.includes('21/12/2026')) {
+        expect(mention, item.id).toContain('21/12/2026');
+      } else {
+        expect(item.peines?.source, item.id).toContain('01/12/2025');
+        expect(mention, item.id).toContain('01/12/2025');
+      }
+    }
+    expect(droitVerifieMention(undefined)).toContain('01/12/2025');
+  });
 
   it('chaque fiche a une entrée peines', () => {
     expect(catalog).toHaveLength(168);

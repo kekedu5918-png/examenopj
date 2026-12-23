@@ -133,7 +133,7 @@ export function ResendConfirmation({ email, nextPath }: { email: string; nextPat
 
   if (state === 'sent') {
     return (
-      <p role='status' className='text-sm text-[#1a7f4b]'>
+      <p role='status' className='text-sm text-[#177245]'>
         Si un compte en attente de confirmation existe avec cette adresse, un nouveau lien vient
         d’être envoyé. Pense à vérifier tes courriers indésirables.
       </p>

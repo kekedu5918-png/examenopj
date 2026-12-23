@@ -53,7 +53,7 @@ function SectionShell({
   children: ReactNode;
 }) {
   // Palette DA H uniquement : accent-soft / surface, texte ij-text.
-  // (Avant : fond vert vif #1a7f4b avec titre gris = contraste 1,26:1.)
+  // (Avant : fond vert vif #177245 avec titre gris = contraste 1,26:1.)
   const border =
     accent === 'emerald'
       ? 'border-ij-accent/30 bg-ij-accent-soft'

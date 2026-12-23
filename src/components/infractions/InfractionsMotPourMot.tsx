@@ -465,7 +465,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                 data-testid='mot-pour-mot-card'
                 className={cn(
                   'rounded-3xl border bg-[#ffffff] p-4 shadow-ij-card',
-                  mastered ? 'border-[#1a7f4b]/45' : 'border-[#e6e6e1]',
+                  mastered ? 'border-[#177245]/45' : 'border-[#e6e6e1]',
                 )}
               >
                 <div className='flex items-start gap-3'>
@@ -516,9 +516,9 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                     className={cn(
                       'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
                       mastered
-                        ? 'border-[#1a7f4b] bg-[#1a7f4b] text-white'
+                        ? 'border-[#177245] bg-[#177245] text-white'
                         : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70]',
-                      checkEnabled && !mastered && 'hover:border-[#1a7f4b]/50 hover:text-[#1a7f4b]',
+                      checkEnabled && !mastered && 'hover:border-[#177245]/50 hover:text-[#177245]',
                       !checkEnabled && 'cursor-not-allowed opacity-50',
                     )}
                   >
@@ -586,7 +586,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                         <button
                           type='button'
                           onClick={() => grade(item, 'know')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#1a7f4b]/50 bg-white px-4 py-2 text-sm font-bold text-[#1a7f4b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a7f4b]/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#177245]/50 bg-white px-4 py-2 text-sm font-bold text-[#177245] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#177245]/60 sm:flex-none'
                         >
                           <Check className='h-4 w-4' aria-hidden /> Je savais
                         </button>
@@ -651,7 +651,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
           <ChevronRight className='h-5 w-5' aria-hidden />
         </button>
       ) : scheduleReady && !fullList && orderedRows.length > PACK ? (
-        <p className='mt-4 rounded-2xl border border-[#1a7f4b]/40 bg-white px-4 py-3 text-center text-sm font-semibold text-[#1a7f4b]'>
+        <p className='mt-4 rounded-2xl border border-[#177245]/40 bg-white px-4 py-3 text-center text-sm font-semibold text-[#177245]'>
           File terminée : {orderedRows.length}/{orderedRows.length} fiches vues · {masteredHere}{' '}
           maîtrisées.
         </p>

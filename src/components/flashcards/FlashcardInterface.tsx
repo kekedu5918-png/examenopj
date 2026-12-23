@@ -205,7 +205,7 @@ export function FlashcardInterface({
             ) : null}
           </div>
           <div className='flex gap-2 text-xs font-semibold'>
-            <span className='flex items-center gap-1 rounded-full border border-[#1a7f4b]/20 bg-white px-2.5 py-1 text-[#1a7f4b]'>
+            <span className='flex items-center gap-1 rounded-full border border-[#177245]/20 bg-white px-2.5 py-1 text-[#177245]'>
               <Check className='size-3' strokeWidth={2.5} aria-hidden />
               {counts.know}
             </span>
@@ -348,11 +348,11 @@ export function FlashcardInterface({
           <button
             type='button'
             onClick={() => onAnswer('know')}
-            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#1a7f4b]/20 bg-white py-3.5 text-center transition hover:border-[#1a7f4b]/40 hover:bg-white motion-safe:active:scale-[0.98]'
+            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#177245]/20 bg-white py-3.5 text-center transition hover:border-[#177245]/40 hover:bg-white motion-safe:active:scale-[0.98]'
           >
-            <Check className='h-5 w-5 text-[#1a7f4b] transition-transform' aria-hidden />
-            <span className='text-xs font-semibold text-[#1a7f4b]'>Je sais !</span>
-            <kbd className='hidden rounded border border-[#1a7f4b]/20 px-1.5 font-mono text-[9px] text-[#1a7f4b] sm:block'>3</kbd>
+            <Check className='h-5 w-5 text-[#177245] transition-transform' aria-hidden />
+            <span className='text-xs font-semibold text-[#177245]'>Je sais !</span>
+            <kbd className='hidden rounded border border-[#177245]/20 px-1.5 font-mono text-[9px] text-[#177245] sm:block'>3</kbd>
           </button>
         </div>
       </motion.div>

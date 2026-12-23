@@ -72,4 +72,4 @@ export const E1_PHRASES_TYPES = {
 
 /** Règle de formation : la CA générale de discrimination se démontre en dernier. */
 export const E1_CA_GENERALE_EN_DERNIER =
-  'Si circonstance aggravante de l’homophobie ou du racisme (CA générale, art. 132-76/132-77 du code pénal) : la démontrer en dernière circonstance aggravante.';
+  'Convention de la formation (aucun texte ne l’impose) : si circonstance aggravante de l’homophobie ou du racisme (CA générale, art. 132-76/132-77 du code pénal), la démontrer en dernière circonstance aggravante.';

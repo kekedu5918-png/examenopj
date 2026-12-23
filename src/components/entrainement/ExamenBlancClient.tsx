@@ -311,7 +311,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
         <ul className='mt-4 space-y-1.5 text-[15px] leading-relaxed text-[#111113]'>
           {sujet.consignes.map((c) => (
             <li key={c.slice(0, 48)} className='flex gap-2'>
-              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1a7f4b]' aria-hidden />
+              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#177245]' aria-hidden />
               <span>{c}</span>
             </li>
           ))}
@@ -559,7 +559,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
             <div className='mt-4 space-y-6'>
               {correction.corrige.map((bloc) => (
                 <div key={bloc.titre}>
-                  <h4 className='text-sm font-bold uppercase tracking-wide text-[#1a7f4b]'>{bloc.titre}</h4>
+                  <h4 className='text-sm font-bold uppercase tracking-wide text-[#177245]'>{bloc.titre}</h4>
                   <div className='[font-family:Georgia,serif] mt-2 space-y-3 text-[15.5px] leading-[1.75] text-[#111113]'>
                     {bloc.paragraphes.map((p) => (
                       <p key={p.slice(0, 48)}>{p}</p>

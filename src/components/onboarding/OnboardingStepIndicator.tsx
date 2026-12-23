@@ -49,7 +49,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                   <div
                     className={cn(
                       'h-0.5 flex-1 rounded-full',
-                      currentStep > index ? 'bg-[#1a7f4b]' : 'bg-[#e6e6e1] ',
+                      currentStep > index ? 'bg-[#177245]' : 'bg-[#e6e6e1] ',
                       isFuture && 'opacity-50',
                     )}
                     aria-hidden
@@ -60,7 +60,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
 
                 <div className='relative flex shrink-0 items-center justify-center px-0.5'>
                   {isPast ? (
-                    <CheckCircle className='size-5 text-[#1a7f4b]' strokeWidth={2} aria-hidden />
+                    <CheckCircle className='size-5 text-[#177245]' strokeWidth={2} aria-hidden />
                   ) : isActive ? (
                     <motion.span
                       className='block size-5 rounded-full bg-[#1b4d3e] shadow-sm ring-2 ring-[#1b4d3e]/35'
@@ -85,7 +85,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                   <div
                     className={cn(
                       'h-0.5 flex-1 rounded-full',
-                      currentStep > index + 1 ? 'bg-[#1a7f4b]' : 'bg-[#e6e6e1] ',
+                      currentStep > index + 1 ? 'bg-[#177245]' : 'bg-[#e6e6e1] ',
                       isFuture && 'opacity-50',
                     )}
                     aria-hidden
@@ -99,7 +99,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                 className={cn(
                   'mt-1.5 max-w-[4.5rem] text-center text-[10px] font-medium leading-tight',
                   isActive && 'text-[#1b4d3e] ',
-                  isPast && 'text-[#1a7f4b] ',
+                  isPast && 'text-[#177245] ',
                   isFuture && 'text-muted-foreground opacity-60',
                 )}
               >

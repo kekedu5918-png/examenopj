@@ -5,7 +5,7 @@ import { CLASSIFICATIONS } from '@/data/synthese-classifications';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export const metadata: Metadata = {
-  title: `${CLASSIFICATIONS.titre} — synthèse | Fondamentaux | Examen OPJ`,
+  title: { absolute: `${CLASSIFICATIONS.titre} — synthèse | Fondamentaux | ExamenOPJ` },
   description: CLASSIFICATIONS.description,
   alternates: { canonical: '/fondamentaux/classifications-armes-stupefiants' },
   ...openGraphForPage(

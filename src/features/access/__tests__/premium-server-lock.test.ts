@@ -134,12 +134,25 @@ describe('verrouillage serveur Premium (enquêtes, examen blanc)', () => {
   });
 
   it('les pages enquêtes et examen blanc ne montent plus le contenu derrière un overlay', () => {
-    for (const page of ['src/app/enquetes/[slug]/page.tsx', 'src/app/entrainement/examen-blanc/page.tsx']) {
-      const source = readFileSync(resolve(process.cwd(), page), 'utf8');
-      expect(source, page).not.toContain('ContentPremiumOverlay');
-      expect(source, page).toContain('getContentAccess');
-      expect(source, page).toContain('/pricing');
-    }
+    // Examen blanc : le gate reste dans la page serveur.
+    const examenBlanc = readFileSync(resolve(process.cwd(), 'src/app/entrainement/examen-blanc/page.tsx'), 'utf8');
+    expect(examenBlanc).not.toContain('ContentPremiumOverlay');
+    expect(examenBlanc).toContain('getContentAccess');
+    expect(examenBlanc).toContain('/pricing');
+
+    // Enquêtes (lot cap-9-2, page en ISR) : la page ne rend plus que le
+    // teaser des enquêtes Premium ; le gate a déménagé dans la route
+    // serveur `/api/premium/enquetes/[slug]`, qui revérifie
+    // `getContentAccess` avant de calculer le moindre contenu. La
+    // propriété verrouillée est inchangée : aucun contenu Premium
+    // n'est calculé ni transmis sans contrôle d'accès côté serveur.
+    const enquetePage = readFileSync(resolve(process.cwd(), 'src/app/enquetes/[slug]/page.tsx'), 'utf8');
+    expect(enquetePage).not.toContain('ContentPremiumOverlay');
+    expect(enquetePage).toContain('/pricing');
+    const enqueteApi = readFileSync(resolve(process.cwd(), 'src/app/api/premium/enquetes/[slug]/route.ts'), 'utf8');
+    expect(enqueteApi).toContain('getContentAccess');
+    expect(enqueteApi).toContain('getEnqueteComplete');
+    expect(enqueteApi).toContain('status: 403');
   });
 
   it('le hub enquêtes ne tire aucune donnée Premium', () => {

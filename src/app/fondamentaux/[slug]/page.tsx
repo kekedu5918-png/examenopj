@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     const { title } = ficheV3.data;
     const description = fitSeoDescription(ficheV3.data.description);
     return {
-      title: `${title} | Fondamentaux | Examen OPJ`,
+      title: { absolute: `${title} | Fondamentaux | ExamenOPJ` },
       description,
       alternates: { canonical: `/fondamentaux/${params.slug}` },
       ...openGraphForPage(`/fondamentaux/${params.slug}`, title, description),
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     typeof data.description === 'string' ? data.description : `Fiche fondamentaux — ${title}`
   );
   return {
-    title: `${title} | Fondamentaux | Examen OPJ`,
+    title: { absolute: `${title} | Fondamentaux | ExamenOPJ` },
     description,
     alternates: { canonical: `/fondamentaux/${params.slug}` },
     ...openGraphForPage(`/fondamentaux/${params.slug}`, title, description),

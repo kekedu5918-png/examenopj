@@ -30,7 +30,7 @@ export interface SessionCompleteProps {
 
 function mentionForScore(score: number): { text: string; Icon: typeof Trophy; className: string } {
   if (score >= 90) return { text: 'Excellent — niveau examen', Icon: Trophy, className: 'text-[#1b4d3e]' };
-  if (score >= 70) return { text: 'Très bien', Icon: CheckCircle2, className: 'text-[#1a7f4b]' };
+  if (score >= 70) return { text: 'Très bien', Icon: CheckCircle2, className: 'text-[#177245]' };
   if (score >= 50) return { text: 'En progression', Icon: Target, className: 'text-[#1b4d3e]' };
   return { text: 'Session bouclée — les erreurs sont en file pour être retravaillées', Icon: BookOpen, className: 'text-[#5f5f64]' };
 }
@@ -72,7 +72,7 @@ export function SessionComplete({
         particleCount: targetScore >= 90 ? 110 : 55,
         spread: 65,
         origin: { x: 0.5, y: 0.6 },
-        colors: ['#1b4d3e', '#111113', '#e8efe9', '#1a7f4b'],
+        colors: ['#1b4d3e', '#111113', '#e8efe9', '#177245'],
       });
     });
     return () => { cancelled = true; };
@@ -105,7 +105,7 @@ export function SessionComplete({
           <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#5f5f64]">Vs session précédente</dt>
           <dd className="mt-1 text-lg font-black tabular-nums">
             {deltaVsPrevious == null ? '—' : (
-              <span className={cn('inline-flex items-center gap-1', deltaVsPrevious >= 0 ? 'text-[#1a7f4b]' : 'text-[#c0392b]')}>
+              <span className={cn('inline-flex items-center gap-1', deltaVsPrevious >= 0 ? 'text-[#177245]' : 'text-[#c0392b]')}>
                 {deltaVsPrevious >= 0 ? <TrendingUp className="h-4 w-4" aria-hidden /> : <TrendingDown className="h-4 w-4" aria-hidden />}
                 {deltaVsPrevious > 0 ? '+' : ''}{deltaVsPrevious} pts
               </span>

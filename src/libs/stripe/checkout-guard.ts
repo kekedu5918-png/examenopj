@@ -25,6 +25,8 @@
  * `STRIPE_CHECKOUT_ENABLED=true`, sans toucher au verrou live.
  */
 
+import { isLegalIdentityComplete, LEGAL_IDENTITY, type LegalIdentityField } from '@/constants/legal-identity';
+
 export type StripeKeyMode = 'test' | 'live' | 'unknown' | 'missing';
 
 export type CheckoutGuardVerdict =
@@ -32,7 +34,12 @@ export type CheckoutGuardVerdict =
   | {
       allowed: false;
       mode: StripeKeyMode;
-      reason: 'checkout_disabled' | 'live_not_enabled' | 'unknown_key_mode' | 'missing_key';
+      reason:
+        | 'checkout_disabled'
+        | 'live_not_enabled'
+        | 'unknown_key_mode'
+        | 'missing_key'
+        | 'legal_identity_incomplete';
     };
 
 type CheckoutGuardEnv = {
@@ -54,7 +61,10 @@ export function stripeKeyMode(secretKey: string | undefined): StripeKeyMode {
   return 'unknown';
 }
 
-export function evaluateCheckoutGuard(env: CheckoutGuardEnv = process.env): CheckoutGuardVerdict {
+export function evaluateCheckoutGuard(
+  env: CheckoutGuardEnv = process.env,
+  identity: Record<LegalIdentityField, string | null> = LEGAL_IDENTITY,
+): CheckoutGuardVerdict {
   const mode = stripeKeyMode(env.STRIPE_SECRET_KEY);
 
   if (!isExplicitlyTrue(env.STRIPE_CHECKOUT_ENABLED)) {
@@ -64,6 +74,14 @@ export function evaluateCheckoutGuard(env: CheckoutGuardEnv = process.env): Chec
   if (mode === 'unknown') return { allowed: false, mode, reason: 'unknown_key_mode' };
   if (mode === 'live' && !isExplicitlyTrue(env.STRIPE_LIVE_CHECKOUT_ENABLED)) {
     return { allowed: false, mode, reason: 'live_not_enabled' };
+  }
+  // Troisième verrou (lot cap-9, A-L4) : tant qu'un champ d'identité
+  // légale est `null` dans LEGAL_IDENTITY, aucune ouverture — même avec
+  // les deux verrous Stripe ouverts et une clé live. Vendre sans mentions
+  // légales complètes (éditeur identifiable, médiateur…) ne doit pas
+  // pouvoir arriver par inadvertance.
+  if (!isLegalIdentityComplete(identity)) {
+    return { allowed: false, mode, reason: 'legal_identity_incomplete' };
   }
   return { allowed: true, mode };
 }

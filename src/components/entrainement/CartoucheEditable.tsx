@@ -190,7 +190,7 @@ export function CartoucheEditable({
               disabled={!canSubmit}
               className={cn(
                 'rounded-lg px-4 py-2.5 text-sm font-bold text-[#111113] transition',
-                canSubmit ? 'bg-[#1a7f4b] hover:bg-[#1a7f4b]' : 'cursor-not-allowed bg-[#e6e6e1]',
+                canSubmit ? 'bg-[#177245] hover:bg-[#177245]' : 'cursor-not-allowed bg-[#e6e6e1]',
               )}
             >
               Valider cette côte

@@ -17,6 +17,12 @@ type Props = {
   basePath?: string;
   /** Recherche initiale (ex. arrivée depuis /recherche ou un lien partagé). */
   initialQuery?: string;
+  /**
+   * Lire `?q=` dans l'URL après montage plutôt qu'en prop serveur :
+   * permet à la page parente d'être rendue en ISR (HTML identique pour
+   * tous) sans perdre l'arrivée par lien de recherche partagé.
+   */
+  queryFromUrl?: boolean;
   /** Synthèses par thème : filtrées par la même recherche que les fiches. */
   syntheses?: SyntheseSummary[];
 };
@@ -33,8 +39,23 @@ const PARTIE_OPTIONS: { value: string; label: string }[] = [
 
 export const FONDAMENTAUX_PAGE_SIZE = 12;
 
-export function CoursFichesListClient({ items, basePath = '/fondamentaux', initialQuery = '', syntheses = [] }: Props) {
+export function CoursFichesListClient({ items, basePath = '/fondamentaux', initialQuery = '', queryFromUrl = false, syntheses = [] }: Props) {
   const [q, setQ] = useState(initialQuery);
+  // `?q=` lu après montage (une seule fois) quand la page est en ISR :
+  // le HTML servi reste la liste complète non filtrée, la recherche
+  // partagée s'applique dès l'hydratation, sans flash de contenu filtré
+  // différent entre visiteurs.
+  const urlQueryApplied = useRef(false);
+  useEffect(() => {
+    if (!queryFromUrl || urlQueryApplied.current) return;
+    urlQueryApplied.current = true;
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get('q');
+      if (fromUrl) setQ(fromUrl);
+    } catch {
+      /* URL illisible : la recherche manuelle reste disponible */
+    }
+  }, [queryFromUrl]);
   const [partieFilter, setPartieFilter] = useState('');
   /** Liste bornée (lot A) : 12 fiches rendues, « Afficher plus » par paliers. */
   const [visibleCount, setVisibleCount] = useState(FONDAMENTAUX_PAGE_SIZE);

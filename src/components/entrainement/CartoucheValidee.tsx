@@ -20,7 +20,7 @@ export function CartoucheValidee({ data, onEdit, flash, hideEdit }: Props) {
     <article
       className={cn(
         'relative overflow-hidden rounded-xl border border-ij-border bg-ij-surface font-ij-serif text-ij-text shadow-ij-soft transition-shadow duration-300',
-        flash && 'ring-2 ring-[#1a7f4b] ring-offset-2',
+        flash && 'ring-2 ring-[#177245] ring-offset-2',
       )}
     >
       {onEdit ? (

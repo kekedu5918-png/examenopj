@@ -1,7 +1,13 @@
 'use client';
 
-import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import {
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { RotateCcw } from 'lucide-react';
 
 import { ContentReviewStrip } from '@/components/content/ContentReviewStrip';
@@ -39,6 +45,26 @@ function stripForSearch(s: string): string {
 
 export const INFRACTIONS_PAGE_SIZE = 30;
 
+/**
+ * Effet de layout côté client, effet simple côté serveur : permet
+ * d'appliquer l'état initial (paramètres d'URL, fenêtre de pagination)
+ * AVANT le premier paint, sans jamais diverger du HTML servi pendant
+ * le rendu serveur.
+ */
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+/** Écrit un paramètre d'URL sans navigation (même mécanisme que les filtres). */
+function replaceUrlParam(key: string, value: string | null) {
+  if (typeof window === 'undefined') return;
+  const next = new URL(window.location.href);
+  if (value === null) next.searchParams.delete(key);
+  else next.searchParams.set(key, value);
+  const path = `${next.pathname}${next.search}${next.hash}`;
+  if (path !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+    window.history.replaceState(null, '', path);
+  }
+}
+
 type InfractionsPageClientProps = {
   initialQuery?: string;
   /** Catalogue enrichi (SSR) pour HTML initial indexable et éviter divergence client/serveur. */
@@ -53,43 +79,91 @@ type InfractionsPageClientProps = {
  * vers les fiches. Aucun contenu d'apprentissage sans clic.
  */
 export function InfractionsPageClient({ initialQuery = '', catalog }: InfractionsPageClientProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const [query, setQuery] = useState(() => initialQuery || searchParams.get('q') || '');
-  const [familyFilter, setFamilyFilter] = useState<InfractionFamily>(() => {
-    const f = searchParams.get('famille');
-    return INFRACTION_FAMILY_OPTIONS.some((o) => o.id === f) ? (f as InfractionFamily) : 'all';
-  });
-  const [prioriteTier, setPrioriteTier] = useState<RecapPriorite | 'all'>(() => {
-    const v = searchParams.get('priorite');
-    return v === 'core' || v === 'freq' || v === 'secours' ? v : 'all';
-  });
-  const [natureFilter, setNatureFilter] = useState<InfractionNature | 'all'>(() => {
-    const v = searchParams.get('nature');
-    return v === 'crime' || v === 'delit' || v === 'contravention' || v === 'a-verifier' ? v : 'all';
-  });
-  /** Liste bornée : 30 fiches rendues, « Afficher plus » par paliers de 30. */
-  const [visibleCount, setVisibleCount] = useState(INFRACTIONS_PAGE_SIZE);
+  // Lot cap-9 SEO/SSR (A-S1) : AUCUN `useSearchParams` dans ce composant.
+  // Ce hook suspendait le rendu serveur de toute la page (bailout CSR) :
+  // le HTML servi ne contenait que « Chargement… », 0 fiche, 0 lien, 0 Hn.
+  // L'état initial est donc celui de la vue par défaut — exactement ce que
+  // le serveur rend (catalogue complet, voir visibleCount) — puis les
+  // paramètres d'URL (?q=, ?famille=, ?priorite=, ?nature=, ?vue=,
+  // ?focus=/?inf=) sont lus depuis `window.location` dans un effet de
+  // layout, avant le premier paint. La page reste statique/ISR : le
+  // serveur ne lit pas searchParams (ce qui la rendrait dynamique).
+  const [query, setQuery] = useState(() => initialQuery);
+  const [familyFilter, setFamilyFilter] = useState<InfractionFamily>('all');
+  const [prioriteTier, setPrioriteTier] = useState<RecapPriorite | 'all'>('all');
+  const [natureFilter, setNatureFilter] = useState<InfractionNature | 'all'>('all');
+  const [vue, setVue] = useState<InfractionsViewMode>('liste');
+  const [focusSlug, setFocusSlug] = useState<string | null>(null);
+  /**
+   * Rendu initial (serveur ET première hydratation, à l'identique) :
+   * le catalogue COMPLET — le HTML servi contient les noms et les liens
+   * des 168 fiches (maillage interne + contenu indexable). Juste après
+   * le montage, avant le premier paint, la fenêtre retombe à
+   * INFRACTIONS_PAGE_SIZE (« Afficher plus » par paliers de 30) : l'UX
+   * validée est inchangée pour l'utilisateur JavaScript, et sans JS la
+   * liste complète reste lisible.
+   */
+  const [visibleCount, setVisibleCount] = useState(catalog.length);
 
   const debouncedQuery = useDebouncedValue(query, 150);
   const shouldReduceMotion = usePrefersReducedMotion();
   const maitrise = useInfractionMaitrise();
 
-  const vue = useMemo(() => parseInfractionsVue(searchParams.get('vue')) ?? 'liste', [searchParams]);
   const slugMap = useMemo(() => new Map(catalog.map((i) => [i.id, i.slug])), [catalog]);
   // Liens profonds : ?focus=<slug> (vue Tableau, recherche) et l'ancien
   // ?inf=<slug> (fiche, recherche globale) ciblent la carte sommaire,
   // surlignée et défilée dans la liste — plus de panneau de détail.
-  const focusParam = searchParams.get('focus') ?? searchParams.get('inf');
   const focusId = useMemo(
     () =>
-      focusParam
-        ? (catalog.find((i) => i.slug === focusParam || i.id === focusParam)?.id ?? null)
+      focusSlug
+        ? (catalog.find((i) => i.slug === focusSlug || i.id === focusSlug)?.id ?? null)
         : null,
-    [catalog, focusParam],
+    [catalog, focusSlug],
   );
+
+  // Initialisation depuis l'URL, une seule fois, avant le premier paint.
+  useIsomorphicLayoutEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    if (q) setQuery(q);
+    const f = params.get('famille');
+    if (f && INFRACTION_FAMILY_OPTIONS.some((o) => o.id === f)) {
+      setFamilyFilter(f as InfractionFamily);
+    }
+    const pr = params.get('priorite');
+    if (pr === 'core' || pr === 'freq' || pr === 'secours') setPrioriteTier(pr);
+    const nat = params.get('nature');
+    if (nat === 'crime' || nat === 'delit' || nat === 'contravention' || nat === 'a-verifier') {
+      setNatureFilter(nat);
+    }
+    const rawVue = params.get('vue');
+    const parsedVue = parseInfractionsVue(rawVue);
+    if (parsedVue) setVue(parsedVue);
+    // Ancienne URL ?vue=flashcard : normaliser vers liste (paramètre retiré).
+    if (rawVue === 'flashcard') replaceUrlParam('vue', null);
+    const focus = params.get('focus') ?? params.get('inf');
+    if (focus) {
+      setFocusSlug(focus);
+      const idx = catalog.findIndex((i) => i.slug === focus || i.id === focus);
+      // Fenêtre initiale : 30 par défaut, élargie d'emblée si la fiche
+      // ciblée est plus loin dans le catalogue (l'effet focus ci-dessous
+      // ré-élargit après filtrage si besoin).
+      setVisibleCount(
+        idx >= INFRACTIONS_PAGE_SIZE
+          ? Math.ceil((idx + 1) / INFRACTIONS_PAGE_SIZE) * INFRACTIONS_PAGE_SIZE
+          : INFRACTIONS_PAGE_SIZE,
+      );
+    } else {
+      setVisibleCount(INFRACTIONS_PAGE_SIZE);
+    }
+    // Une seule fois au montage : le catalogue est stable (prop serveur).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleVueChange = (next: InfractionsViewMode) => {
+    setVue(next);
+    replaceUrlParam('vue', next === 'liste' ? null : next);
+  };
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -200,10 +274,11 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   };
 
   const openInListe = (id: string) => {
-    const p = new URLSearchParams(searchParams.toString());
-    p.set('vue', 'liste');
-    p.set('focus', slugMap.get(id) ?? id);
-    router.replace(`${pathname}?${p.toString()}`, { scroll: false });
+    const slug = slugMap.get(id) ?? id;
+    setVue('liste');
+    setFocusSlug(slug);
+    replaceUrlParam('vue', null);
+    replaceUrlParam('focus', slug);
   };
 
   const listRef = useRef<HTMLDivElement>(null);
@@ -227,7 +302,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <div className='flex min-w-[11rem] flex-1 items-center gap-2 sm:max-w-xs' aria-label='Maîtrise'>
             <span className='shrink-0 text-sm font-bold text-[#111113]'>Maîtrisées</span>
             <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f1f1ee]' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
-              <div className='h-full rounded-full bg-[#1a7f4b] transition-[width] duration-500 motion-reduce:transition-none' style={{ width: `${masteredPct}%` }} />
+              <div className='h-full rounded-full bg-[#177245] transition-[width] duration-500 motion-reduce:transition-none' style={{ width: `${masteredPct}%` }} />
             </div>
             <span className='shrink-0 text-sm font-black tabular-nums text-[#111113]'>
               {masteredCount}<span className='text-[#5f5f64]'>/{catalog.length}</span> · {masteredPct}%
@@ -255,7 +330,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         natureFilter={natureFilter}
         onNatureChange={setNatureFilter}
         natureCounts={natureCounts}
-        viewToggle={<ViewToggle />}
+        viewToggle={<ViewToggle mode={vue} onChange={handleVueChange} />}
         visibleCount={visibleFiltered.length}
         filteredCount={filtered.length}
         hasActiveFilters={hasActiveFilters}

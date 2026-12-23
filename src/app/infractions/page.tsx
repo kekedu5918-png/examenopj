@@ -1,9 +1,6 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 
 import { InfractionsPageClient } from '@/components/infractions/InfractionsPageClient';
-import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
-import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
@@ -24,29 +21,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Page publique au contenu identique pour tous les visiteurs (le chrome
 // personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
-// La recherche initiale ?q= est lue côté client.
+// Lot cap-9 SEO/SSR (A-S1) : plus AUCUN Suspense ni `useSearchParams`
+// dans l'arbre de cette page — ils provoquaient un bailout CSR et le
+// HTML servi ne contenait que « Chargement… » (0 fiche, 0 lien, 0 Hn).
+// Le sommaire complet (h1 + noms et liens des fiches) est rendu côté
+// serveur ; les paramètres ?q=/?vue=/?focus=… sont lus côté client
+// après montage (voir InfractionsPageClient), ce qui préserve l'ISR :
+// le serveur ne lit pas searchParams.
 export const revalidate = 3600;
 
 export default function InfractionsPage() {
   const raw = getInfractionsCatalog();
   const catalog = toPublicInfractionSummaryCatalog(enrichInfractionCatalog(raw), raw);
 
-  return (
-    <Suspense
-      fallback={
-        <InteriorPageShell
-          maxWidth='6xl'
-          glow={SHELL_GLOW.infractions}
-          pad='default'
-          innerClassName='flex min-h-[50vh] items-center justify-center text-[#6b6b70]'
-        >
-          <p role='status' aria-busy='true' aria-label='Chargement du référentiel infractions'>
-            Chargement…
-          </p>
-        </InteriorPageShell>
-      }
-    >
-      <InfractionsPageClient catalog={catalog} />
-    </Suspense>
-  );
+  return <InfractionsPageClient catalog={catalog} />;
 }

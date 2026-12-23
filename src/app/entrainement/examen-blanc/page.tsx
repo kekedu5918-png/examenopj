@@ -124,7 +124,7 @@ export default async function ExamenBlancPage() {
       {locked ? (
         <div className='space-y-4'>
           <ExamenBlancPremiumTeaser />
-          {/* Capture e-mail cohorte juin 2027 : formulaire branché sur
+          {/* Capture e-mail cohortes janvier et juin 2027 : formulaire branché sur
               POST /api/waitlist (table Supabase `waitlist`, source
               « examen-blanc »). Visible seulement sans accès Premium :
               les abonnés ont déjà l'examen blanc ouvert. */}

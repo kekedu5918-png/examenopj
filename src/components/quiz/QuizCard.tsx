@@ -126,7 +126,7 @@ export function QuizCard({
                 !answered && 'cursor-pointer',
                 answered && !isSelected && !isCorrectOption && 'opacity-50',
                 showAsCorrect &&
-                  'border-[#1a7f4b] bg-white',
+                  'border-[#177245] bg-white',
                 showAsWrong &&
                   'border-[#c0392b] bg-white',
               )}
@@ -137,10 +137,10 @@ export function QuizCard({
                   : { duration: reduceMotion ? 0 : 0.2 }
               }
             >
-              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-[#f1f1ee] text-[13px] font-bold text-[#111113]', showAsCorrect && 'bg-[#1a7f4b] text-white', showAsWrong && 'bg-[#c0392b] text-white')}>{String.fromCharCode(65 + index)}</span>
+              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-[#f1f1ee] text-[13px] font-bold text-[#111113]', showAsCorrect && 'bg-[#177245] text-white', showAsWrong && 'bg-[#c0392b] text-white')}>{String.fromCharCode(65 + index)}</span>
               {showAsCorrect ? (
                 <CheckCircle
-                  className="h-5 w-5 shrink-0 text-[#1a7f4b] "
+                  className="h-5 w-5 shrink-0 text-[#177245] "
                   aria-hidden
                 />
               ) : null}
@@ -183,7 +183,7 @@ export function QuizCard({
               className={cn(
                 'px-4 py-3 text-sm font-semibold',
                 isCorrectChoice
-                  ? '[font-family:Georgia,serif] bg-white text-[#1a7f4b] '
+                  ? '[font-family:Georgia,serif] bg-white text-[#177245] '
                   : '[font-family:Georgia,serif] bg-white text-[#c0392b] ',
               )}
             >

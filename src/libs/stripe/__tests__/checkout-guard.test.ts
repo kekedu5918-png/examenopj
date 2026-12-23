@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { LEGAL_IDENTITY } from '@/constants/legal-identity';
 import { OFFERS } from '@/features/pricing/offers';
 import { evaluateCheckoutGuard, stripeKeyMode } from '@/libs/stripe/checkout-guard';
 
@@ -12,6 +13,21 @@ import { evaluateCheckoutGuard, stripeKeyMode } from '@/libs/stripe/checkout-gua
  * Les clés ci-dessous sont des valeurs factices de test unitaire.
  */
 const TEST_KEY = 'sk_test_dummy_for_unit_test';
+
+/** Identité légale complète FACTICE, uniquement pour tester le chemin
+ * « autorisé » du garde-fou (A-L4) : aucune de ces valeurs n'existe dans
+ * LEGAL_IDENTITY, qui reste entièrement null. */
+const COMPLETE_IDENTITY = {
+  nom: 'Test Unitaire',
+  formeJuridique: 'micro-entreprise',
+  adresse: '1 rue de Test, 75000 Paris',
+  siren: '000000000',
+  immatriculation: 'non immatriculé',
+  tva: 'TVA non applicable, art. 293 B du CGI',
+  directeurPublication: 'Test Unitaire',
+  telephone: '0600000000',
+  mediateur: 'Médiateur de test',
+} as const;
 const LIVE_KEY = 'sk_live_dummy_for_unit_test';
 
 describe('garde checkout Stripe — fermée par défaut', () => {
@@ -31,7 +47,7 @@ describe('garde checkout Stripe — fermée par défaut', () => {
 
   it('autorise le mode test uniquement avec STRIPE_CHECKOUT_ENABLED=true', () => {
     expect(
-      evaluateCheckoutGuard({ STRIPE_SECRET_KEY: TEST_KEY, STRIPE_CHECKOUT_ENABLED: 'true' }),
+      evaluateCheckoutGuard({ STRIPE_SECRET_KEY: TEST_KEY, STRIPE_CHECKOUT_ENABLED: 'true' }, COMPLETE_IDENTITY),
     ).toEqual({ allowed: true, mode: 'test' });
   });
 
@@ -50,11 +66,14 @@ describe('garde checkout Stripe — fermée par défaut', () => {
 
   it("n'autorise le live qu'avec les deux verrous explicitement ouverts", () => {
     expect(
-      evaluateCheckoutGuard({
-        STRIPE_SECRET_KEY: LIVE_KEY,
-        STRIPE_CHECKOUT_ENABLED: 'true',
-        STRIPE_LIVE_CHECKOUT_ENABLED: 'true',
-      }),
+      evaluateCheckoutGuard(
+        {
+          STRIPE_SECRET_KEY: LIVE_KEY,
+          STRIPE_CHECKOUT_ENABLED: 'true',
+          STRIPE_LIVE_CHECKOUT_ENABLED: 'true',
+        },
+        COMPLETE_IDENTITY,
+      ),
     ).toEqual({ allowed: true, mode: 'live' });
     // Le verrou live seul ne suffit pas : le kill-switch global prime.
     expect(
@@ -82,6 +101,29 @@ describe('garde checkout Stripe — fermée par défaut', () => {
     expect(stripeKeyMode('rk_live_dummy')).toBe('live');
     expect(stripeKeyMode(undefined)).toBe('missing');
     expect(stripeKeyMode('pk_live_dummy')).toBe('unknown');
+  });
+});
+
+describe('garde checkout Stripe — verrou identité légale (A-L4)', () => {
+  it("bloque l'ouverture tant qu'un champ de LEGAL_IDENTITY est null, même avec les deux verrous ouverts et une clé live", () => {
+    // LEGAL_IDENTITY réel : 9/9 champs null à ce jour.
+    expect(
+      evaluateCheckoutGuard({
+        STRIPE_SECRET_KEY: LIVE_KEY,
+        STRIPE_CHECKOUT_ENABLED: 'true',
+        STRIPE_LIVE_CHECKOUT_ENABLED: 'true',
+      }),
+    ).toEqual({ allowed: false, mode: 'live', reason: 'legal_identity_incomplete' });
+    expect(
+      evaluateCheckoutGuard(
+        { STRIPE_SECRET_KEY: TEST_KEY, STRIPE_CHECKOUT_ENABLED: 'true' },
+        { ...COMPLETE_IDENTITY, mediateur: null },
+      ),
+    ).toMatchObject({ allowed: false, reason: 'legal_identity_incomplete' });
+  });
+
+  it('LEGAL_IDENTITY reste entièrement null (aucune identité inventée)', () => {
+    for (const value of Object.values(LEGAL_IDENTITY)) expect(value).toBeNull();
   });
 });
 

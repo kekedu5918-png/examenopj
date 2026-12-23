@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
@@ -6,10 +7,25 @@ import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { getSession } from '@/features/account/controllers/get-session';
 import { hasPremiumAccess } from '@/features/account/controllers/has-premium-access';
 import { loginPathForOffer, OFFERS, parseOfferParam, resumeCheckoutPath } from '@/features/pricing/offers';
+import { openGraphForPage } from '@/utils/seo-metadata';
 
 import { OAuthSection } from '../oauth-buttons';
 import { AlreadySignedInPanel } from '../signup/already-signed-in';
 import { SignUpForm } from '../signup/signup-form';
+
+// Lot cap-9 SEO (A-S5) : métadonnées propres à la page (avant : description
+// générique héritée du layout, au vouvoiement et au chiffre de quiz
+// périmé, og:url pointant vers l'accueil). Le noindex vient
+// toujours du layout (auth) — ne pas le redéfinir ici.
+const signupTitle = 'Créer un compte';
+const signupDescription =
+  'Crée ton compte gratuit ExamenOPJ : 7 jours d’accès complet sans carte, 168 fiches infractions, 252 questions de quiz et 425 flashcards pour préparer ton examen OPJ 2027.';
+export const metadata: Metadata = {
+  title: signupTitle,
+  description: signupDescription,
+  alternates: { canonical: '/inscription' },
+  ...openGraphForPage('/inscription', 'Créer un compte | ExamenOPJ', signupDescription),
+};
 
 export default async function InscriptionPage({
   searchParams = {},

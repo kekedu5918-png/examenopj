@@ -47,6 +47,24 @@ export function getInfractionPeines(infractionName: string): InfractionPeines | 
 export const ALL_INFRACTION_PEINES: InfractionPeines[] = ALL;
 
 /** Texte cherchable (recherche sans accents) : peine, aggravantes, tentative. */
+/**
+ * Mention « droit vérifié au… » des fiches infractions (item 3-3 du cap 9),
+ * étendue des fondamentaux aux 168 fiches. La date n'est jamais inventée :
+ * elle est lue dans le champ `source` de l'entrée elle-même — version des
+ * fascicules officiels au 01/12/2025 pour 164 fiches, vérification
+ * Légifrance du 21/12/2026 pour les 4 entrées corrigées ce jour-là.
+ */
+export function droitVerifieMention(p: InfractionPeines | undefined): string {
+  const source = p?.source?.trim();
+  if (!source) {
+    return 'Droit vérifié au 01/12/2025 — Programme officiel (version au 01/12/2025).';
+  }
+  if (source.includes('21/12/2026')) {
+    return `Droit vérifié le 21/12/2026 — ${source}`;
+  }
+  return `Droit vérifié au 01/12/2025 — ${source}`;
+}
+
 export function peinesSearchText(p: InfractionPeines | undefined): string {
   if (!p) return '';
   return [

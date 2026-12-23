@@ -6,12 +6,14 @@ import { MethodoPage, OfficielReconstruit } from '@/components/methodologie/Meth
 import { GlassCard } from '@/components/ui/GlassCard';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Jour J OPJ — code vierge, conditions réelles, checklist | Examen OPJ';
+const title = 'Jour J OPJ — code vierge, conditions réelles, checklist | ExamenOPJ';
 const description =
   'Le jour de l’examen OPJ, seuls les codes sont autorisés — ni surlignés, ni soulignés, ni à onglets. Entraînement au code vierge, simulations en conditions réelles et checklist du jour J.';
 
 export const metadata: Metadata = {
-  title,
+  // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
+  // le template du layout ne doit pas l'ajouter une seconde fois.
+  title: { absolute: title },
   description,
   alternates: { canonical: '/methodologie/jour-j' },
   ...openGraphForPage('/methodologie/jour-j', title, description),
