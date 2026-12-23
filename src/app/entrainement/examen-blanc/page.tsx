@@ -13,7 +13,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Examen blanc chronométré — Examen OPJ';
 const description =
-  'Deux jeux complets de sujets fictifs d’entraînement au format des épreuves OPJ : écrit droit pénal 3 h, écrit procédure 4 h, oral en simulation jury, avec minuteur, rédaction sauvegardée et corrigé révélé après soumission.';
+  'Deux jeux complets de sujets fictifs, au format des épreuves OPJ : écrit de droit pénal en 3 h, écrit de procédure en 4 h, oral simulé devant un jury. Tu rédiges au minuteur, ta copie est sauvegardée, et tu ne vois le corrigé qu’après l’avoir rendue.';
 
 export const metadata: Metadata = {
   title,
@@ -39,7 +39,7 @@ function ExamenBlancHeader() {
         badge='PREMIUM'
         badgeClassName='bg-[#e8efe9] text-[#1b4d3e]'
         title='Examen blanc chronométré'
-        subtitle='Deux jeux complets de sujets fictifs d’entraînement, au format des trois épreuves : minuteur, rédaction sauvegardée, grille sur 20 et corrigé type révélés après soumission. Ce ne sont ni des sujets officiels ni des annales.'
+        subtitle='Deux jeux complets de sujets fictifs, au format des trois épreuves. Tu composes au minuteur, ta rédaction est sauvegardée, et la grille sur 20 comme le corrigé type ne s’affichent qu’une fois ta copie rendue. Attention : ce ne sont ni des sujets officiels, ni des annales.'
         size='default'
         titleGradient
         titleAs='h1'
@@ -67,8 +67,8 @@ function ExamenBlancPremiumTeaser() {
         Aperçu : deux jeux complets, comme le jour J
       </h2>
       <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
-        Les sujets, grilles et corrigés types sont débloqués avec l’offre Premium (abonnement ou
-        Pass annuel). Les fondamentaux, les infractions et le mode Par cœur restent en accès libre.
+        Pour ouvrir les sujets, les grilles et les corrigés types, il te faut Premium (abonnement ou
+        Pass annuel). Les fondamentaux, les infractions et le mode Par cœur restent gratuits.
       </p>
       <ul className='mt-4 grid gap-2.5 sm:grid-cols-3' aria-label='Format des épreuves de l’examen blanc'>
         {formats.map((f) => (
@@ -83,7 +83,7 @@ function ExamenBlancPremiumTeaser() {
           <h3 className='text-sm font-bold text-[#111113]'>Pendant l’épreuve</h3>
           <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
             <li>Minuteur par épreuve, rédaction sauvegardée sur ton compte et ton appareil</li>
-            <li>Oral en simulation jury : questions du magistrat et du commissaire, relances</li>
+            <li>Pour l’oral, tu passes devant un jury simulé : le magistrat et le commissaire te posent leurs questions et te relancent</li>
           </ul>
         </div>
         <div>

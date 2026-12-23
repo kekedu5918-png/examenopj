@@ -78,7 +78,7 @@ describe('Par cœur : file, segments, maîtrise', () => {
       within(first).getByRole('button', { name: /Marquer Infraction core-a comme maîtrisée/ }),
     ).toHaveProperty('disabled', true);
     expect(within(first).queryByRole('button', { name: /Je savais/ })).toBeNull();
-    expect(screen.getByText(/File gardée sur cet appareil/)).toBeTruthy();
+    expect(screen.getByText(/Ta file est gardée sur cet appareil/)).toBeTruthy();
   });
 
   it('révélation segment par segment, puis notation programme la révision et la maîtrise', async () => {

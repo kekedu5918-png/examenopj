@@ -55,7 +55,7 @@ export default function MethodoEpreuve1Page() {
           </>
         }
         exempleFautif='« L’auteur a volé la marchandise en trompant la caissière grâce à l’étiquette échangée, ce qui est très grave. »'
-        annotation='Trois fautes en une phrase : aucun article, une qualification racontée au lieu d’être démontrée, et la voisine (escroquerie : remise volontaire mais trompée) même pas discutée. Rien là-dedans ne se note.'
+        annotation='Trois fautes en une phrase : aucun article, une qualification racontée au lieu d’être démontrée, et l’infraction voisine (l’escroquerie : une remise volontaire, mais trompée) même pas discutée. Rien de tout ça ne te rapporte de point.'
         exercice='Prends le mini-sujet du diagnostic : un fait, 15 minutes, une dizaine de lignes démontrées dans l’ordre (matériel, moral, phrase PRQC). Puis note-toi avec la grille épreuve 1, au barème de formation — à froid, le lendemain.'
         exerciceHref='/methodologie/diagnostic'
         exerciceCta='Faire le mini-sujet du diagnostic'

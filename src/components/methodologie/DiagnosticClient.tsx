@@ -212,7 +212,7 @@ function PartieQcm({ onTermine }: { onTermine: (score: number) => void }) {
     <GlassCard className='p-5 md:p-6' padding='p-0'>
       <h2 className='font-display text-xl font-bold text-ij-text'>QCM méthode — les réflexes de la formation</h2>
       <p className='mt-1 text-sm text-ij-text-muted'>
-        Question {index + 1} / {questions.length} · Correction côté serveur, après chaque réponse.
+        Question {index + 1} / {questions.length} · Tu as la correction juste après chaque réponse.
       </p>
       <p className='mt-4 font-medium text-ij-text'>{question.text}</p>
       <div className='mt-4 space-y-2'>
@@ -311,7 +311,7 @@ function HistoriqueDiagnostic({ entries }: { entries: DiagnosticHistoryEntry[] }
         <p className='mt-4 rounded-xl bg-ij-accent-soft px-4 py-3 text-sm leading-relaxed text-ij-text'>
           <strong>Évolution entre ton premier et ton dernier diagnostic ({evolution.count} enregistrés) :</strong>{' '}
           connaissances {formatDelta(evolution.delta.connaissances)}, méthode {formatDelta(evolution.delta.methode)}, temps{' '}
-          {formatDelta(evolution.delta.temps)}. Comparaison de tes auto-notations : elle vaut ce que vaut leur honnêteté.
+          {formatDelta(evolution.delta.temps)}. Cette comparaison repose sur tes auto-notations : elle vaut ce que vaut ton honnêteté quand tu te notes.
         </p>
       ) : (
         <p className='mt-4 text-sm text-ij-text-muted'>
@@ -384,9 +384,7 @@ export function DiagnosticClient() {
             </li>
           </ol>
           <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>
-            Les deux rédactions sont auto-notées à partir des attendus affichés après coup : pas de correction automatique de texte
-            libre en accès gratuit — c’est la limite assumée de ce diagnostic, et la raison d’être des grilles. Prépare papier et
-            minuteur si tu veux jouer les conditions réelles.
+            Tu te notes toi-même sur les deux rédactions, à partir des attendus affichés après coup : il n’y a pas de correction automatique de texte libre en accès gratuit. C’est la limite de ce diagnostic — et c’est pour ça que les grilles existent. Prépare papier et minuteur si tu veux te mettre en conditions réelles.
           </p>
           <button
             type='button'
@@ -465,7 +463,7 @@ export function DiagnosticClient() {
             </Link>
           </div>
           <p className='mt-4 text-xs leading-relaxed text-ij-text-muted'>
-            Profil indicatif, construit sur tes auto-notations : il vaut ce que vaut ton honnêteté de notation. Ce résultat est
+            Profil indicatif, construit sur tes auto-notations : il vaut ce que vaut ton honnêteté quand tu te notes. Ce résultat est
             conservé sur cet appareil uniquement (historique ci-dessous), rien n’est envoyé à ton compte.
           </p>
         </GlassCard>

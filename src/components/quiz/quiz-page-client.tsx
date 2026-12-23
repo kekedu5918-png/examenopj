@@ -382,7 +382,7 @@ export function QuizPageClient({ initialAccess }: QuizPageClientProps) {
       if (streakMilestone) {
         toast({
           title: `Série de ${gamification.streak} jours`,
-          description: 'Continuez sur cette lancée — la régularité est ta meilleure alliée.',
+          description: 'Continue comme ça — c’est la régularité qui paie.',
         });
       }
     }

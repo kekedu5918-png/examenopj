@@ -436,7 +436,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
       {phase === 'select' ? (
         <>
           <h1 className='[font-family:Georgia,serif] text-2xl font-black tracking-tight text-[#111113] sm:text-3xl'>Flashcards</h1>
-          <p className='mt-1 text-sm text-[#5f5f64]'>Rappel actif : récite de tête, retourne, auto-évalue-toi. {maxFlashcardsPerDay != null ? `En gratuit : ${maxFlashcardsPerDay} cartes par jour.` : 'Sessions plafonnées à 20 cartes.'}</p>
+          <p className='mt-1 text-sm text-[#5f5f64]'>Le principe : tu récites ta réponse de tête, tu retournes la carte, puis tu dis honnêtement si tu savais ou non. {maxFlashcardsPerDay != null ? `En gratuit : ${maxFlashcardsPerDay} cartes par jour.` : 'Sessions plafonnées à 20 cartes.'}</p>
         </>
       ) : null}
 
@@ -462,7 +462,7 @@ export function FlashcardsPageClient({ initialAccess }: FlashcardsPageClientProp
             ) : (
               <>
                 <p className='text-sm font-semibold text-[#111113]'>
-                  {dueCounts.due > 0 ? `${dueCounts.due} carte${dueCounts.due > 1 ? 's' : ''} due${dueCounts.due > 1 ? 's' : ''} aujourd’hui` : 'Aucune carte due — place aux nouvelles'}
+                  {dueCounts.due > 0 ? `${dueCounts.due} carte${dueCounts.due > 1 ? 's' : ''} due${dueCounts.due > 1 ? 's' : ''} aujourd’hui` : 'Aucune carte à réviser aujourd’hui — passe aux nouvelles'}
                 </p>
                 <p className='mt-1 text-sm text-[#5f5f64]'>
                   {sessionSize} carte{sessionSize > 1 ? 's' : ''} dans cette session · ~{Math.max(1, Math.ceil(sessionSize * 0.4))} min · {dueCounts.fresh} nouvelles disponibles

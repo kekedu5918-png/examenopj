@@ -63,7 +63,7 @@ function renderDoc(
   if (!data) {
     return (
       <p className='rounded-lg border border-[#9a6b12]/30 bg-white p-4 text-sm text-[#9a6b12]'>
-        Ce document n’est pas encore disponible en ligne. Il sera ajouté au fil de la formation.
+        Ce document n’est pas encore en ligne. Il arrivera au fil de la formation.
       </p>
     );
   }
@@ -186,7 +186,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
 
         <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-[#1b4d3e]'>
-            {enquete.id === 'alpha' ? 'Référentiel + planches — Alpha' : 'Planches — Entraînement'}
+            {enquete.id === 'alpha' ? 'Référentiel + planches — Alpha' : 'Planches d’entraînement'}
           </p>
           <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>
             Enquête {enquete.code}

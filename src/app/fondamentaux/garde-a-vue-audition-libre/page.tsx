@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { ComparatifPleinEcran } from '@/components/content/ComparatifPleinEcran';
 import { comparatifFromRows, ComparatifTable } from '@/components/content/ComparatifTable';
 import { GavAutoTest } from '@/components/fondamentaux/gav/GavAutoTest';
+import { GavComparateur } from '@/components/fondamentaux/gav/GavComparateur';
+import { GavFriseDelais } from '@/components/fondamentaux/gav/GavFriseDelais';
 import { GavMobileSommaire } from '@/components/fondamentaux/gav/GavMobileSommaire';
 import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
@@ -30,7 +32,26 @@ import {
   GAV_STATS,
   GAV_TIMELINE,
 } from '@/data/gav-audition-libre';
+import {
+  flashcardIndexForCritere,
+  GAV_CRITERES,
+  GAV_ENTRAINEMENT,
+  GAV_REGIMES_FRISE,
+} from '@/data/gav-comparateur';
+import { flashcardPublicId } from '@/features/entrainement/server';
 import { openGraphForPage } from '@/utils/seo-metadata';
+
+/**
+ * Identifiants publics opaques des flashcards « comparatif » : une erreur
+ * d'entraînement note la carte du critère raté dans le Par cœur SM-2
+ * existant (voir GavComparateur). Calculés côté serveur, comme partout.
+ */
+const GAV_SM2_CARD_IDS: Record<string, string> = Object.fromEntries(
+  GAV_ENTRAINEMENT.map((q) => {
+    const index = flashcardIndexForCritere(q.critere);
+    return [q.critere, index ? flashcardPublicId(`fc-proc-comp-${index}`) : ''];
+  }).filter(([, id]) => id !== ''),
+);
 
 const TITLE = 'Garde à vue et audition libre — synthèse';
 const DESCRIPTION =
@@ -133,7 +154,11 @@ export default function GavAuditionLibrePage() {
             essentiel='Contrainte, durée, avocat, mineurs, bascule, nullité : tableau entier, différences en gras.'
             {...comparatifFromRows(GAV_COMPARATIF_GAV_AL)}
           />
-          <Table titre='Garde à vue contre audition libre' rows={GAV_COMPARATIF_GAV_AL} />
+          <GavComparateur
+            criteres={GAV_CRITERES}
+            questions={GAV_ENTRAINEMENT}
+            sm2CardIds={GAV_SM2_CARD_IDS}
+          />
         </Module>
 
         <Module id='placement' titre='1. Placement : les conditions qui font tout'>
@@ -181,6 +206,7 @@ export default function GavAuditionLibrePage() {
               </li>
             ))}
           </ol>
+          <GavFriseDelais regimes={GAV_REGIMES_FRISE} />
           <Table titre='Plafond, autorité, condition' rows={GAV_DUREES} />
         </Module>
 

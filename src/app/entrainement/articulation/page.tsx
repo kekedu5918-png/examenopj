@@ -11,7 +11,7 @@ import { getContentAccess } from '@/features/access/get-content-access';
 export const metadata: Metadata = {
   title: 'Exercice Articulation — Épreuve 2 OPJ',
   description:
-    "Construisez votre articulation de procédure cartouche par cartouche. Entraînement épreuve 2 examen OPJ.",
+    "Construis ton articulation de procédure cartouche par cartouche, comme le jour de l’épreuve. Entraînement épreuve 2 de l’examen OPJ.",
 };
 
 /** Accès selon la session : modèles Premium servis uniquement après vérification du droit. */

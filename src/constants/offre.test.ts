@@ -62,7 +62,7 @@ describe('offre affichée = accès réel', () => {
   it('la FAQ dit la même chose que l’accueil (source partagée)', () => {
     const difference = HOME_PAGE_FAQ_ITEMS.find((i) => i.question.includes('gratuit et Premium'));
     expect(difference?.answer).toBe(OFFRE_FAQ_DIFFERENCE);
-    expect(OFFRE_FAQ_DIFFERENCE).toContain('accès gratuit donne déjà');
+    expect(OFFRE_FAQ_DIFFERENCE).toContain('En gratuit, tu as déjà');
     expect(OFFRE_FAQ_DIFFERENCE).not.toContain('sous-ensemble');
   });
 

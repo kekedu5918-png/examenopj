@@ -47,7 +47,7 @@ export function ArticulationModeleBravo() {
             </ol>
           </div>
           <p className='text-xs text-[#5f5f64]'>
-            Vérifier les intitulés exacts sur le support officiel de votre centre de formation.
+            Vérifie les intitulés exacts sur le support officiel de ton centre de formation.
           </p>
         </GlassCard>
   );
@@ -88,7 +88,7 @@ export function ArticulationModeleIncidente() {
             </ul>
           </div>
           <p className='text-xs text-[#5f5f64]'>
-            Vérifier la structure exacte sur le support de votre centre de formation.
+            Vérifie la structure exacte sur le support de ton centre de formation.
           </p>
         </GlassCard>
   );

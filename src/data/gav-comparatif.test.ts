@@ -52,8 +52,12 @@ describe('Comparatif garde à vue / audition libre', () => {
     );
     expect(page).toContain("{ id: 'comparatif', label: 'Comparer' }");
     expect(page.indexOf("id='comparatif'")).toBeLessThan(page.indexOf("id='placement'"));
-    // import + plein écran + tableau inline, tous depuis la même donnée unique
-    expect(page.match(/GAV_COMPARATIF_GAV_AL/g)).toHaveLength(3);
+    // import + plein écran depuis la donnée unique ; le comparateur inline
+    // (direction C, lot apprentissage actif) lit GAV_CRITERES, dérivé de la
+    // même donnée et verrouillé par gav-comparateur.test.ts.
+    expect(page.match(/GAV_COMPARATIF_GAV_AL/g)).toHaveLength(2);
     expect(page).toContain('comparatif-gav-audition-libre-plein-ecran');
+    expect(page).toContain('<GavComparateur');
+    expect(page).toContain('criteres={GAV_CRITERES}');
   });
 });

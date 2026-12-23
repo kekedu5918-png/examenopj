@@ -16,12 +16,12 @@ const QuizPageClient = dynamic(() => import('@/components/quiz/quiz-page-client'
 export const metadata: Metadata = {
   title: 'Quiz — Examen OPJ',
   description:
-    'QCM et mode « hardcore » pour l’examen OPJ : thèmes, domaines et quiz global. Entraîne-toi avec correction immédiate.',
+    'Des QCM et un mode « hardcore » en réponse libre, par thème, par domaine ou en mélange complet. Tu es corrigé tout de suite, question par question.',
   alternates: { canonical: '/entrainement/quiz' },
   ...openGraphForPage(
     '/entrainement/quiz',
     'Quiz — Examen OPJ',
-    'QCM et entraînement ciblé pour l’examen OPJ : thèmes, domaines, mode réponse libre.',
+    'QCM et réponse libre pour t’entraîner sur l’examen OPJ : choisis un thème, un domaine, ou mélange tout.',
   ),
 };
 

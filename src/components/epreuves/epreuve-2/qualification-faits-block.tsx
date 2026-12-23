@@ -36,8 +36,7 @@ export function QualificationFaitsBlock() {
   return (
     <div className='space-y-6'>
       <p className='leading-relaxed text-ij-text'>
-        La numérotation des qualifications n’est pas une coquetterie de présentation : c’est un mécanisme de forme,
-        noté comme tel. Il se joue en quatre temps.
+        Numéroter tes qualifications, ce n’est pas de la présentation : c’est une règle de forme, et elle est notée. Elle se joue en quatre temps.
       </p>
 
       <div className='grid gap-4 md:grid-cols-2'>

@@ -24,7 +24,7 @@ export default function ErreursPage() {
       current='/methodologie/erreurs'
       badge='Erreurs fréquentes'
       title='Le catalogue d’erreurs : 14 familles qui coûtent des points'
-      subtitle='Les pièges sont récurrents, donc entraînables. Chaque famille : un exemple annoté, ce qu’il fallait écrire, la fiche de droit et l’exercice de remédiation.'
+      subtitle='Ces pièges reviennent tout le temps — donc tu peux t’entraîner à les éviter. Pour chaque famille : un exemple annoté, ce qu’il fallait écrire, la fiche de droit et l’exercice pour te corriger.'
     >
       <nav aria-label='Sommaire des familles' className='mb-10 flex flex-wrap gap-2'>
         {ERREUR_FAMILLES.map((f) => (

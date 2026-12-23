@@ -34,7 +34,7 @@ export default function ParcoursPage() {
       current='/methodologie/parcours'
       badge='Parcours'
       title='Le parcours, étape par étape'
-      subtitle='L’ordre de travail de la formation, du diagnostic au jour J. On ne saute pas d’étape.'
+      subtitle='C’est l’ordre de travail de la formation, du diagnostic au jour J. Ne saute pas d’étape.'
     >
       <OfficielReconstruit />
       <ol className='space-y-4'>
@@ -67,8 +67,7 @@ export default function ParcoursPage() {
       <section aria-label='Périodisation' className='mt-12'>
         <h2 className='font-display text-2xl font-bold text-ij-text'>Où en être selon l’échéance</h2>
         <p className='mt-1 max-w-3xl text-sm leading-relaxed text-ij-text-muted'>
-          Sessions 2027 : 8 janvier, puis juin (jour non communiqué). Pour juin, compte à rebours depuis « début juin » — hypothèse
-          de travail — et recale dès la convocation reçue.
+          Sessions 2027 : 8 janvier, puis juin (jour non communiqué). Pour juin, pars de « début juin » — c’est une hypothèse de travail — et recale ton plan dès que tu reçois ta convocation.
         </p>
         <ul className='mt-5 grid gap-4 md:grid-cols-2'>
           {PERIODISATION.map((p) => (
@@ -81,8 +80,7 @@ export default function ParcoursPage() {
           ))}
         </ul>
         <p className='mt-6 max-w-3xl text-sm leading-relaxed text-ij-text-muted'>
-          Le planning suit tes vacations, pas l’inverse : en service, micro-exercices de 10 à 15 minutes ; en repos, partiels et
-          sujets entiers.
+          Le planning suit tes vacations, pas l’inverse : en service, fais des micro-exercices de 10 à 15 minutes ; en repos, attaque les partiels et les sujets entiers.
         </p>
       </section>
     </MethodoPage>

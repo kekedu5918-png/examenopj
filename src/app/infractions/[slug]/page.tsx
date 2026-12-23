@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { FicheEssentiel } from '@/components/fondamentaux/fiche/FicheEssentiel';
+import { FicheRestitution } from '@/components/infractions/FicheRestitution';
 import { PeinesAggravantesList } from '@/components/infractions/PeinesAggravantesList';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { PageSommaire } from '@/components/layout/PageSommaire';
@@ -14,6 +15,7 @@ import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
 import { getInfractionEssentiel } from '@/data/infractions-essentiel';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
+import { buildRestitutionFiche } from '@/data/restitution-fiche';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
 import {
   buildInfractionSlugMap,
@@ -56,7 +58,9 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
   if (resolved.isLegacy) permanentRedirect(`/infractions/${resolved.slug}`);
 
   const { item, slug } = resolved;
-  const essentiel = getInfractionEssentiel(item.id);
+  const ficheId = item.id;
+  const essentiel = getInfractionEssentiel(ficheId);
+  const restitution = buildRestitutionFiche(item);
   const plainTitle = plainInfractionName(item.infraction);
   const description = infractionSeoDescription(item);
   const base = getSiteUrl();
@@ -175,6 +179,8 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         ) : null}
       </GlassCard>
 
+      <FicheRestitution infractionId={ficheId} items={restitution} />
+
       <p className='mt-8'>
         <Link
           href={`/infractions?inf=${encodeURIComponent(slug)}`}
@@ -192,6 +198,9 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
             { id: 'element-moral', label: 'Élément moral' },
             ...(item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0)
               ? [{ id: 'peines', label: 'Peines et circonstances aggravantes' }]
+              : []),
+            ...(restitution.length > 0
+              ? [{ id: 'verifie-que-tu-sais', label: 'Vérifie que tu sais' }]
               : []),
           ]}
         />

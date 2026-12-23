@@ -59,9 +59,7 @@ export default function MethodoEpreuve2Page() {
       <section className='mt-10'>
         <h2 className='font-display text-xl font-bold text-ij-text'>L’articulation de procédure — définition et forme</h2>
         <p className='mt-2 max-w-3xl text-sm leading-relaxed text-ij-text-muted'>
-          La forme exacte exigée le jour J, gratuitement : c’est la méthode de base. La profondeur — le catalogue
-          complet des cartouches modèles, les exemples et corrigés complets — est dans le Premium, sur la page
-          Épreuve 2.
+          Tu trouves ici, gratuitement, la forme exacte exigée le jour J : c’est la méthode de base. Pour aller plus loin — le catalogue complet des cartouches modèles, les exemples et les corrigés complets — c’est le Premium, sur la page Épreuve 2.
         </p>
         <div className='mt-4'>
           <ArticulationDefinitionForme exemple={<ArticulationTableExample />} />

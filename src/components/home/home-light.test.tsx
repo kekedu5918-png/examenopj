@@ -70,7 +70,7 @@ describe('accueil allégé : trois blocs, pas d’empilement', () => {
   it('nouveau : présentation de la méthode intégrée au premier parcours, méthode en 3 gestes', () => {
     render(<HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />);
     expect(screen.getByText(/La méthode enseignée en/)).toBeTruthy();
-    expect(screen.getByRole('heading', { name: /La méthode de la formation, pour tous les candidats/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /La méthode de la formation, où que tu la suives/ })).toBeTruthy();
     expect(screen.getAllByRole('link', { name: /Qui crée ce contenu/ }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole('link', { name: /Voir la méthodologie|Découvrir la méthodologie/ }).length).toBeGreaterThanOrEqual(1);
   });
@@ -87,7 +87,7 @@ describe('accueil allégé : trois blocs, pas d’empilement', () => {
     expect(screen.getByText('Comprendre')).toBeTruthy();
     expect(screen.getByText('Retenir')).toBeTruthy();
     expect(screen.getByText('Rendre')).toBeTruthy();
-    expect(screen.getByText(/Essentiel 5 lignes, tête de fiche/)).toBeTruthy();
+    expect(screen.getByText(/en 5 lignes, en haut de chaque fiche/)).toBeTruthy();
     // Compteurs : la valeur finale est rendue d’emblée (aucun masquage
     // avant hydratation), l’animation n’est qu’une amélioration.
     const chiffres = container.querySelector('[aria-label="Le programme en chiffres"]');
@@ -139,7 +139,7 @@ describe('accueil allégé : trois blocs, pas d’empilement', () => {
     expect(screen.getByRole('link', { name: /Lancer le quiz/ }).getAttribute('href')).toBe('/entrainement/quiz');
     // Pas d’aperçu anonyme pour un connecté.
     expect(screen.queryByText(/Voici une session type/)).toBeNull();
-    expect(screen.queryByText(/La méthode de la formation, pour tous les candidats/)).toBeNull();
+    expect(screen.queryByText(/La méthode de la formation, où que tu la suives/)).toBeNull();
     // Programme et tarifs présents mais repliés derrière un <details> fermé.
     const sommaire = screen.getByText(/Découvrir le programme et les tarifs/);
     const details = sommaire.closest('details');

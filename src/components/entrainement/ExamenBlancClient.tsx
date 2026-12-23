@@ -516,7 +516,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               correction.autoEvaluation.some((_, i) => !checked[i])
                 ? {
                     label: 'Faire l’auto-évaluation guidée',
-                    detail: 'Cochez uniquement ce que votre copie contient réellement.',
+                    detail: 'Coche uniquement ce que ta copie contient vraiment.',
                     href: `#autoeval-${sujet.id}`,
                   }
                 : {

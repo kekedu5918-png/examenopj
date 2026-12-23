@@ -13,7 +13,7 @@ import { cn } from '@/utils/cn';
 export const metadata: Metadata = {
   title: 'Rapport de synthèse — Atelier',
   description:
-    "Atelier rapport de synthèse OPJ — dossiers complets, correction IA. Préparez l'épreuve 2 avec des cas réalistes.",
+    "Atelier rapport de synthèse OPJ : tu travailles sur des dossiers complets, avec une correction IA. De quoi préparer l'épreuve 2 sur des cas proches du réel.",
   robots: { index: true, follow: true },
   alternates: { canonical: '/entrainement/rapport-synthese' },
 };
@@ -27,7 +27,7 @@ export default async function RapportSynthesePage() {
         badge='Premium'
         badgeClassName='bg-[#111113]/25 text-[#1b4d3e]'
         title='Atelier — rapport de synthèse'
-        subtitle='Dossier pièces + rédaction type parquet + correction IA. Le chrono tourne en continu pendant la session.'
+        subtitle='Tu reçois un dossier avec ses pièces, tu rédiges ton rapport comme pour le parquet, puis l’IA te corrige. Le chrono tourne pendant toute la session.'
         size='display'
         titleGradient
         titleAs='h1'
@@ -45,12 +45,12 @@ export default async function RapportSynthesePage() {
           )}
         >
           <Lock className='mx-auto h-10 w-10 text-[#111113]' aria-hidden />
-          <p className='mt-4 text-sm font-medium text-[#111113]'>Cet atelier est réservé aux abonnés Premium.</p>
+          <p className='mt-4 text-sm font-medium text-[#111113]'>Tu as besoin d’un abonnement Premium pour ouvrir cet atelier.</p>
           <Link
             href='/pricing'
             className='mt-6 inline-flex rounded-lg bg-[#1b4d3e] px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
           >
-            Passer Premium
+            Passer à Premium
           </Link>
         </div>
       ) : (

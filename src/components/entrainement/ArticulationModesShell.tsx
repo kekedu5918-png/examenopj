@@ -9,9 +9,9 @@ import type { ArticulationReferenceModel } from '@/data/articulation-reference-m
 import { cn } from '@/utils/cn';
 
 const TABS = [
-  { id: 'temps' as const, label: 'Flèche du temps', hint: 'Cartouches + timeline' },
-  { id: 'bravo' as const, label: 'Modèle BRAVO', hint: 'Structure type flagrance' },
-  { id: 'incidente' as const, label: 'Enquête incidente', hint: 'Changement de cadre' },
+  { id: 'temps' as const, label: 'Flèche du temps', hint: 'Tes cartouches, dans l’ordre chronologique' },
+  { id: 'bravo' as const, label: 'Modèle BRAVO', hint: 'La structure type d’une flagrance' },
+  { id: 'incidente' as const, label: 'Enquête incidente', hint: 'Quand le cadre change en cours d’enquête' },
 ];
 
 type Props = {

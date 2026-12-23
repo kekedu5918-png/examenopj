@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const title = 'Tarifs — Examen OPJ';
 const description =
-  'Gratuit, 4,99 €/mois ou 30 € le pass annuel, 12 mois d’accès : enquêtes, PV, articulation, fondamentaux et quiz.';
+  'Commence gratuitement, puis choisis : Premium à 4,99 €/mois, ou le Pass annuel à 30 € pour 12 mois d’accès. Enquêtes, PV, articulation, fondamentaux et quiz.';
 
 export const metadata: Metadata = {
   title,

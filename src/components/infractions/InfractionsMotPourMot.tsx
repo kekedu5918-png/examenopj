@@ -292,12 +292,12 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
 
   const syncLabel =
     syncMode === 'account'
-      ? 'File synchronisée avec votre compte.'
+      ? 'Ta file est synchronisée avec ton compte.'
       : syncMode === 'unavailable'
-        ? 'Synchronisation compte impossible : file gardée sur cet appareil.'
+        ? 'Impossible de synchroniser ton compte : ta file reste sur cet appareil.'
         : syncMode === 'visitor'
-          ? 'File gardée sur cet appareil ; connectez-vous pour la retrouver sur vos autres appareils.'
-          : 'Chargement de votre file…';
+          ? 'Ta file est gardée sur cet appareil. Connecte-toi pour la retrouver sur tes autres appareils.'
+          : 'Chargement de ta file…';
 
   return (
     <section ref={sectionRef} aria-label='Révision mot pour mot' data-testid='infractions-mot-pour-mot' className='scroll-mt-2'>
@@ -310,7 +310,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
           </h2>
           <p className='text-sm font-semibold tabular-nums text-[#111113]' aria-live='polite'>
             {!scheduleReady ? (
-              'Chargement de votre file…'
+              'Chargement de ta file…'
             ) : (
               <>
                 {dueCount > 0
@@ -386,14 +386,14 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
           </summary>
           <div className='space-y-1.5 pb-1 leading-relaxed'>
             <p>
-              Uniquement les formulations en gras des tableaux de synthèse : élément matériel et
-              élément moral, rien d’autre. {coverage.complete}/{coverage.total} fiches complètes
+              Tu ne travailles que les formulations en gras des tableaux de synthèse : l’élément matériel et
+              l’élément moral, rien d’autre. {coverage.complete}/{coverage.total} fiches complètes
               {coverage.partial > 0 ? `, ${coverage.partial} partielles signalées` : ''}.
             </p>
             <p>
               {autoTest
-                ? 'Récitez de tête, révélez segment par segment, puis notez-vous une fois tout révélé : la fiche revient à sa date de révision. Les dues passent d’abord, puis les nouvelles mélangées, incontournables et forte chance en premier.'
-                : 'Mode lecture : tout est visible, aucune notation ni maîtrise ne peut être validée ici. Revenez à l’auto-test pour vous noter.'}
+                ? 'Récite de tête, révèle segment par segment, puis note-toi une fois que tout est révélé : la fiche reviendra à sa date de révision. Les fiches dues passent d’abord, puis les nouvelles, mélangées, avec les incontournables et les « forte chance » en premier.'
+                : 'En mode lecture, tout est visible : tu ne peux ni te noter ni valider une maîtrise ici. Repasse en auto-test pour te noter.'}
             </p>
             <p>{syncLabel}</p>
           </div>

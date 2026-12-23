@@ -35,15 +35,15 @@ test.describe('Accueil DA H — prefers-reduced-motion', () => {
   test('mission du jour : les 3 gestes sont visibles et cliquables', async ({ page }) => {
     const mission = page.locator('section[aria-labelledby="home-mission-title"]');
     await mission.scrollIntoViewIfNeeded();
-    await expect(mission.getByRole('heading', { name: 'Trois gestes, puis c’est terminé' })).toBeVisible();
+    await expect(mission.getByRole('heading', { name: 'Trois étapes, et ta session est faite' })).toBeVisible();
     await expect(mission.getByRole('link', { name: /Quiz — 5 questions corrigées/ })).toBeVisible();
-    await expect(mission.getByRole('link', { name: /Cartes — réviser quelques définitions/ })).toBeVisible();
-    await expect(mission.getByRole('link', { name: /Par cœur — 1 définition/ })).toBeVisible();
+    await expect(mission.getByRole('link', { name: /Cartes — revoir quelques définitions/ })).toBeVisible();
+    await expect(mission.getByRole('link', { name: /Par cœur — une définition à apprendre mot pour mot/ })).toBeVisible();
   });
 
   test('sections sous le hero visibles (méthode, preuve, tarifs)', async ({ page }) => {
     for (const [id, heading] of [
-      ['home-methode-title', 'La méthode de la formation, pour tous les candidats'],
+      ['home-methode-title', 'La méthode de la formation, où que tu la suives'],
       ['home-preuve-title', 'L’essentiel d’abord, le détail ensuite'],
       ['home-tarifs-title', 'Gratuit d’abord, Premium ensuite'],
     ] as const) {

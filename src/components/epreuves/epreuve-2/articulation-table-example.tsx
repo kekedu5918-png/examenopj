@@ -1,8 +1,11 @@
+import { ArticulationTableau, CartouchePV } from '@/components/cartouches/CartouchePV';
+
 type Segment = { t: string; b?: boolean; i?: boolean };
 
 type CartoucheExemple = {
   cote: string;
   date: string;
+  heure: string;
   qualite: string;
   titre: Segment[];
   lignes: Segment[][];
@@ -18,7 +21,8 @@ type CartoucheExemple = {
 const cartouches: CartoucheExemple[] = [
   {
     cote: '01',
-    date: '12/03/26 à 03 h 10',
+    date: '12/03/26',
+    heure: '03 h 10',
     qualite: 'OPJ',
     titre: [{ t: 'Saisine / Plainte de ' }, { t: 'M. Karim B.', i: true }, { t: ', contre X' }],
     lignes: [
@@ -43,7 +47,8 @@ const cartouches: CartoucheExemple[] = [
   },
   {
     cote: '02',
-    date: '12/03/26 à 03 h 40',
+    date: '12/03/26',
+    heure: '03 h 40',
     qualite: 'OPJ',
     titre: [{ t: 'Notification de placement en GAV de ' }, { t: 'M. Sofiane R.', i: true }, { t: ' (Majeur)' }],
     lignes: [
@@ -68,7 +73,8 @@ const cartouches: CartoucheExemple[] = [
   },
   {
     cote: '03',
-    date: '12/03/26 à 06 h 15',
+    date: '12/03/26',
+    heure: '06 h 15',
     qualite: 'OPJ',
     titre: [{ t: 'Perquisition au domicile de ' }, { t: 'M. Sofiane R.', i: true }, { t: ', ' }, { t: '8 rue des Forges à Lyon', i: true }],
     lignes: [
@@ -101,45 +107,32 @@ function renderSegments(segments: Segment[]) {
 
 export function ArticulationTableExample() {
   return (
-    <div className='overflow-hidden rounded-xl border border-ij-border bg-ij-surface'>
-      <div className='border-b border-ij-border bg-ij-surface px-3 py-2 text-center text-xs font-bold uppercase tracking-wider text-ij-text md:px-4 md:text-sm'>
-        Procédure N°20**/***
-      </div>
-      <div className='divide-y-2 divide-ij-border'>
-        {cartouches.map((c) => (
-          <div key={c.cote} className='grid grid-cols-1 gap-0 md:grid-cols-[minmax(0,180px)_1fr]'>
-            <div className='space-y-1.5 border-ij-border bg-ij-surface p-3 text-[11px] leading-snug text-ij-text md:border-r md:text-xs'>
-              <div>
-                <span className='font-semibold uppercase tracking-wide text-ij-text-muted'>P.V. N°</span>{' '}
-                <span translate='no'>{c.cote}</span>
-              </div>
-              <div>
-                <span className='font-semibold uppercase tracking-wide text-ij-text-muted'>JJ/MM/AA à **h**</span>{' '}
-                {c.date}
-              </div>
-              <div>
-                <span className='font-semibold uppercase tracking-wide text-ij-text-muted'>Qualité</span> {c.qualite}
-              </div>
-            </div>
-            <div className='border-t border-ij-border p-3 text-sm text-ij-text md:border-t-0 md:p-4'>
-              <p className='font-bold leading-snug'>{renderSegments(c.titre)}</p>
-              <ul className='mt-2 space-y-1.5'>
-                {c.lignes.map((ligne, i) => (
-                  <li key={i} className='leading-relaxed'>
-                    <span className='text-ij-text-muted'>— </span>
-                    {renderSegments(ligne)}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className='border-t border-ij-border bg-ij-surface px-3 py-2 text-[10px] text-ij-text-muted md:text-xs'>
-        Exemple rédigé pour ce sujet — chaque bloc = un PV, séparé du suivant par un trait horizontal. Mentions
-        fixes en <strong className='text-ij-text'>gras</strong> (elles figurent en l’état dans les cartouches),
-        éléments propres au thème en <em className='italic text-ij-accent'>italique</em>.
-      </p>
-    </div>
+    <ArticulationTableau
+      numeroProcedure='Procédure N°20**/***'
+      footer={
+        <>
+          Exemple rédigé pour ce sujet — chaque ligne du tableau est un procès-verbal, séparé du suivant par un
+          trait horizontal. Mentions fixes en <strong className='text-ij-text'>gras</strong> (elles figurent en
+          l’état dans les cartouches), éléments propres au thème en{' '}
+          <em className='italic text-ij-accent'>italique</em>.
+        </>
+      }
+    >
+      {cartouches.map((c) => (
+        <CartouchePV key={c.cote} cote={c.cote} date={c.date} heure={c.heure} qualite={c.qualite}>
+          <p className='font-ij-serif text-[15px] font-bold leading-snug text-ij-text sm:text-base'>
+            {renderSegments(c.titre)}
+          </p>
+          <ul className='mt-2 space-y-1.5 text-sm text-ij-text'>
+            {c.lignes.map((ligne, i) => (
+              <li key={i} className='leading-relaxed'>
+                <span className='text-ij-text-muted'>— </span>
+                {renderSegments(ligne)}
+              </li>
+            ))}
+          </ul>
+        </CartouchePV>
+      ))}
+    </ArticulationTableau>
   );
 }

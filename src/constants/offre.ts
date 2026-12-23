@@ -34,7 +34,7 @@ import { TRIAL_DAYS } from '@/features/access/trial-window';
 
 export const OFFRE_ESSAI_JOURS = TRIAL_DAYS;
 
-export const OFFRE_ESSAI_LABEL = `Essai ${OFFRE_ESSAI_JOURS} jours d’accès complet offert à l’inscription, sans carte bancaire`;
+export const OFFRE_ESSAI_LABEL = `À l’inscription, tu as ${OFFRE_ESSAI_JOURS} jours d’accès complet offerts, sans carte bancaire`;
 
 export const OFFRE_GRATUIT_FEATURES: readonly string[] = [
   '46 fiches fondamentaux en accès libre',
@@ -65,6 +65,6 @@ export const OFFRE_PASS_FEATURES: readonly string[] = [
 
 /** Réponse FAQ « gratuit vs Premium » — même vérité que les listes ci-dessus. */
 export const OFFRE_FAQ_DIFFERENCE =
-  `L’accès gratuit donne déjà les 46 fiches fondamentaux, les 168 infractions avec le mode Par cœur mot pour mot, l’enquête Alpha en exemple, l’exercice d’articulation avec son corrigé Alpha, la méthodologie en lecture libre (parcours, plans, découpages, grilles et diagnostic), ainsi que 5 questions de quiz et 5 flashcards par jour. ` +
-  `À l’inscription, ${OFFRE_ESSAI_JOURS} jours d’accès complet sont offerts, sans carte bancaire. ` +
-  `Premium (4,99 €/mois ou Pass annuel 30 €) débloque ensuite l’atelier rédaction de PV et sa correction, le rapport de synthèse, les 9 enquêtes Premium d’entraînement (Bravo avec documents corrigés, 8 scénarios guidés acte par acte), l’examen blanc chronométré en 2 jeux complets avec copie sauvegardée et corrigé après soumission, les exercices de méthodologie corrigés, les copies annotées et le suivi de progression, les modèles d’articulation corrigés Bravo et enquête incidente, et le quiz comme les flashcards en illimité.`;
+  `En gratuit, tu as déjà les 46 fiches fondamentaux, les 168 infractions avec le mode Par cœur mot pour mot, l’enquête Alpha en exemple, l’exercice d’articulation avec son corrigé Alpha et la méthodologie en lecture libre (parcours, plans, découpages, grilles et diagnostic), plus 5 questions de quiz et 5 flashcards par jour. ` +
+  `À l’inscription, ${OFFRE_ESSAI_JOURS} jours d’accès complet te sont offerts, sans carte bancaire. ` +
+  `Premium (4,99 €/mois ou Pass annuel 30 €) débloque en plus l’atelier rédaction de PV et sa correction, le rapport de synthèse et les 9 enquêtes Premium d’entraînement (Bravo avec documents corrigés, 8 scénarios guidés acte par acte). Tu as aussi l’examen blanc chronométré (2 jeux complets, copie sauvegardée, corrigé après soumission), les exercices de méthodologie corrigés, les copies annotées et le suivi de progression, les modèles d’articulation corrigés Bravo et enquête incidente, et le quiz et les flashcards en illimité.`;

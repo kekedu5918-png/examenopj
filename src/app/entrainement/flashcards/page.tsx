@@ -12,12 +12,12 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 export const metadata: Metadata = {
   title: 'Flashcards — Examen OPJ',
   description:
-    'Cartes mémoire pour ancrer éléments constitutifs et procédure : filtrage par thème, révision active pour l’examen OPJ.',
+    'Des cartes pour retenir les éléments constitutifs et la procédure : tu choisis ton thème, tu récites ta réponse de tête, puis tu retournes la carte pour vérifier.',
   alternates: { canonical: '/entrainement/flashcards' },
   ...openGraphForPage(
     '/entrainement/flashcards',
     'Flashcards — Examen OPJ',
-    'Révision active par flashcards : thèmes OPJ, recto/verso et suivi de mémorisation.',
+    'Révise avec des flashcards : tu choisis ton thème, tu réponds de tête, tu retournes la carte — et tu suis ce que tu retiens.',
   ),
 };
 

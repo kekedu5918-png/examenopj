@@ -60,11 +60,11 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
     <div className='space-y-10'>
       {/* Bulles fil conducteur */}
       <div className='rounded-3xl border border-[#e6e6e1] bg-white p-6 md:p-8'>
-        <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-[#1b4d3e]/90'>Ordre du parcours de formation</p>
+        <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-[#1b4d3e]/90'>Parcours de formation — dans l’ordre</p>
         <p className='mx-auto mt-2 max-w-xl text-center text-sm text-[#111113]'>
-          Comme en formation : enchaîner <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
-          <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charly</strong> avant
-          d’explorer le reste du catalogue.
+          Fais-les dans l’ordre, comme en formation : <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
+          <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charly</strong>. Tu exploreras
+          le reste du catalogue après.
         </p>
 
         <div className='mt-8 flex flex-col items-center gap-6 md:flex-row md:flex-wrap md:justify-center md:gap-4'>
@@ -198,7 +198,7 @@ function MemosPanel() {
       title: 'Cartouche Épreuve 2',
       color: 'border-[#1a7f4b]/35 bg-white',
       accent: 'text-[#1a7f4b]',
-      body: 'Une cartouche = qui agit, quand, sous quel titre, pour quoi (faits télégraphiques).',
+      body: 'Dans chaque cartouche, tu écris qui agit, quand, sous quel titre et pour quoi — en faits télégraphiques.',
       href: '/epreuves/epreuve-2',
       cta: 'Voir la méthode',
     },
@@ -206,7 +206,7 @@ function MemosPanel() {
       title: 'PRQC — Épreuve 1',
       color: 'border-[#1b4d3e]/35 bg-[#e8efe9]',
       accent: 'text-[#1b4d3e]',
-      body: 'Qualifications : citez les éléments mot pour mot depuis le référentiel infractions.',
+      body: 'Pour qualifier, cite les éléments mot pour mot, depuis le référentiel infractions.',
       href: '/infractions',
       cta: 'Référentiel',
     },
@@ -214,7 +214,7 @@ function MemosPanel() {
       title: 'Articulation guidée',
       color: 'border-[#1b4d3e]/35 bg-[#e8efe9]',
       accent: 'text-[#1b4d3e]',
-      body: 'Modèles Alpha / Bravo après validation — entraînement chronométré.',
+      body: 'Les modèles d’Alpha et de Bravo, débloqués après validation — puis à toi de jouer en chronométré.',
       href: '/entrainement/articulation',
       cta: 'Lancer',
     },
@@ -222,7 +222,7 @@ function MemosPanel() {
       title: 'Tableau récap entraînement',
       color: 'border-[#9a6b12]/35 bg-white',
       accent: 'text-[#9a6b12]',
-      body: 'Filtrer par thème du programme et réviser en mode flash.',
+      body: 'Filtre par thème du programme et révise en mode flash.',
       href: '/entrainement/recapitulatif',
       cta: 'Ouvrir',
     },
@@ -350,10 +350,10 @@ export function EnquetesHubTabs({ enquetes }: { enquetes: EnqueteMeta[] }) {
         {tab === 'catalogue' ? (
           <div className='space-y-6'>
             <div>
-              <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>Catalogue & filtres</h2>
+              <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>Toutes les enquêtes</h2>
               <p className='mt-2 max-w-2xl text-sm text-[#111113]'>
-                Toutes les planches et fiches péda — utilise les pastilles pour isoler flagrance, préliminaire ou
-                changement de cadre.
+                Toutes les planches et les fiches pédagogiques. Utilise les filtres si tu veux ne travailler que la
+                flagrance, le préliminaire ou un changement de cadre.
               </p>
             </div>
             <EnqueteHub enquetes={enquetes} />

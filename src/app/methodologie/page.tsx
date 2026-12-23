@@ -29,7 +29,7 @@ const SOUS_RUBRIQUES = [
     href: '/methodologie/epreuve-2',
     icon: ClipboardList,
     titre: 'Épreuve 2 — 4 h, coefficient 3',
-    texte: 'Articulation, PV, rapport : l’ordre de travail et la règle de repli à 3:00.',
+    texte: 'Articulation, PV, rapport : l’ordre de travail à suivre et la règle de repli à 3:00.',
   },
   {
     href: '/methodologie/epreuve-3',
@@ -47,31 +47,31 @@ const SOUS_RUBRIQUES = [
     href: '/methodologie/grilles',
     icon: Landmark,
     titre: 'Grilles d’auto-évaluation /20',
-    texte: 'Trois grilles pour te noter seul, après chaque sujet. Imprimables ; seuils étiquetés « reconstruction ».',
+    texte: 'Trois grilles pour te noter seul après chaque sujet. Tu peux les imprimer ; les seuils sont indiqués comme « reconstruction ».',
   },
   {
     href: '/methodologie/jour-j',
     icon: Timer,
     titre: 'Jour J et code vierge',
-    texte: 'Seuls les codes sont autorisés, ni surlignés ni à onglets. S’entraîner en conditions réelles, checklist du matin.',
+    texte: 'Le jour J, seuls les codes sont autorisés — ni surlignés, ni à onglets. Entraîne-toi en conditions réelles et garde la checklist du matin.',
   },
   {
     href: '/methodologie/exercices',
     icon: PenLine,
     titre: 'Exercices gradués',
-    texte: 'Micro-exercices de vacation et sujets partiels. Consignes libres ; corrigés et auto-notation en Premium.',
+    texte: 'Des micro-exercices à faire pendant tes vacations et des sujets partiels. Les consignes sont libres ; les corrigés et l’auto-notation sont en Premium.',
   },
   {
     href: '/methodologie/copies-annotees',
     icon: ScrollText,
     titre: 'Copies annotées',
-    texte: 'Le même sujet à trois niveaux de note, annoté critère par critère. Copie complète d’épreuve 2 en Premium.',
+    texte: 'Le même sujet traité à trois niveaux de note, annoté critère par critère. La copie complète d’épreuve 2 est en Premium.',
   },
   {
     href: '/methodologie/plan-hebdomadaire',
     icon: CalendarRange,
     titre: 'Plan hebdomadaire',
-    texte: 'Un plan calé sur tes vacations, charge plafonnée. Détail semaine par semaine en Premium.',
+    texte: 'Un plan calé sur tes vacations, avec une charge plafonnée. Le détail semaine par semaine est en Premium.',
   },
 ] as const;
 
@@ -81,11 +81,11 @@ export default function MethodologieHubPage() {
       current='/methodologie'
       badge='Vue d’ensemble'
       title='Méthodologie : la méthode enseignée en formation, pas à pas'
-      subtitle='La méthode ne s’apprend pas en lisant : elle s’apprend en écrivant des sujets, corrigés, dans le bon ordre.'
+      subtitle='La méthode ne s’apprend pas en lisant : elle s’apprend en traitant des sujets et en te corrigeant, dans le bon ordre.'
     >
       <GlassCard className='mb-10 border-ij-accent/40 bg-ij-accent-soft p-6 md:p-8' padding='p-0'>
         <p className='font-display text-2xl font-bold leading-snug text-ij-text md:text-3xl'>
-          La méthode enseignée en formation, dans l’ordre où elle se transmet : dire, faire faire, corriger.
+          La méthode de la formation, dans l’ordre où on te la transmet : expliquer, faire pratiquer, corriger.
         </p>
         <p className='mt-3 max-w-3xl text-base leading-relaxed text-ij-text-muted'>
           Découper les 3 h et les 4 h, ordre de rédaction, fautes sanctionnées, auto-évaluation : ici, chaque règle est

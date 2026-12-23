@@ -261,8 +261,8 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
             Infractions
           </h1>
           <p className='mt-0.5 hidden max-w-2xl text-sm leading-snug text-[#5f5f64] sm:block'>
-            {catalog.length} infractions : cherchez sans accents, repérez les incontournables,
-            cochez ce que vous maîtrisez.
+            {catalog.length} infractions : cherche sans taper les accents, repère les incontournables
+            et coche celles que tu maîtrises.
           </p>
         </div>
         {/* Progression personnelle seulement si elle existe : un visiteur
@@ -286,7 +286,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       </div>
       {maitrise.syncError ? (
         <p role='status' className='mb-2 text-xs font-semibold text-[#c0392b]'>
-          Synchronisation compte impossible : progression gardée sur cet appareil.
+          Impossible de synchroniser ton compte : ta progression reste enregistrée sur cet appareil.
         </p>
       ) : null}
 
@@ -499,7 +499,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       {filtered.length === 0 ? (
         <div className='rounded-3xl border border-dashed border-[#e6e6e1] bg-[#ffffff] px-6 py-14 text-center'>
           <p className='text-lg font-bold text-[#111113]'>Rien ne correspond à ces filtres</p>
-          <p className='mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5f5f64]'>Essayez un autre mot, un numéro d’article, ou réinitialisez pour revoir les {catalog.length} infractions.</p>
+          <p className='mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5f5f64]'>Essaie un autre mot, un numéro d’article, ou réinitialise les filtres pour revoir les {catalog.length} infractions.</p>
           <button type='button' onClick={resetFilters} className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b4d3e] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>
             <RotateCcw className='h-4 w-4' aria-hidden /> Tout réafficher
           </button>

@@ -116,7 +116,7 @@ export function HomePageClient({
       name: 'Premium',
       price: '4,99 €',
       period: '/ mois',
-      detail: 'Ateliers PV et rapport, enquêtes, examen blanc, illimité.',
+      detail: 'Ateliers PV et rapport, enquêtes, examen blanc — tout en illimité.',
       features: OFFRE_PREMIUM_FEATURES,
       cta: 'Voir les tarifs',
       href: '/pricing',
@@ -126,7 +126,7 @@ export function HomePageClient({
       name: 'Pass annuel',
       price: '30 €',
       period: '12 mois',
-      detail: 'Un paiement, les examens du 8 janvier et de juin 2027 couverts.',
+      detail: 'Un seul paiement, et tu es couvert pour les examens du 8 janvier et de juin 2027.',
       features: OFFRE_PASS_FEATURES,
       cta: 'Voir les tarifs',
       href: '/pricing',
@@ -142,7 +142,7 @@ export function HomePageClient({
       >
         {[
           { value: catalogTotal as number | null, label: 'infractions' },
-          { value: 46 as number | null, label: 'fiches' },
+          { value: 46 as number | null, label: 'fiches fondamentaux' },
           { value: quizTotal as number | null, label: 'questions' },
           { value: null, label: 'épreuves' },
         ].map((counter) => (
@@ -197,7 +197,7 @@ export function HomePageClient({
                 </Link>
               </span>
             ))}
-            {' '}— légal, matériel, moral, pièges.
+            {' '}— élément légal, élément matériel, élément moral, et les pièges à éviter.
           </p>
         ) : null}
       </section>
@@ -276,7 +276,7 @@ export function HomePageClient({
           <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
             <p className='max-w-2xl text-sm leading-relaxed text-ij-text-muted sm:text-base'>
               <strong className='text-ij-text'>Plateforme indépendante</strong>, conçue par un gardien de la paix
-              qui a suivi la formation OPJ en présentiel et réussi l’examen. Non affiliée à l’administration ; ne remplace ni la formation officielle ni
+              qui a suivi la formation OPJ en présentiel et réussi l’examen. Elle n’est affiliée à aucune administration et ne remplace ni ta formation ni
               Légifrance. Paiement par carte via Stripe.
             </p>
             <Link
@@ -340,7 +340,7 @@ export function HomePageClient({
             resume ? 'mt-4' : 'mt-6 sm:mt-7'
           }`}
         >
-          Quoi réviser, dans quel ordre, et comment le rendre le jour J — en sessions de
+          Tu sais quoi réviser, dans quel ordre, et comment le rendre le jour J — en sessions de
           12 minutes, entre deux vacations. <strong className='text-ij-text'>La méthode enseignée en
           formation</strong> est là aussi, pas seulement les fiches.
         </p>
@@ -442,13 +442,13 @@ export function HomePageClient({
           <section data-home-reveal className='h-card p-3.5 sm:p-5' aria-labelledby='home-mission-title'>
             <p className='h-eyebrow'>Aperçu · Voici une session type · environ 12 min</p>
             <h2 id='home-mission-title' className='mt-1 text-lg font-bold tracking-tight sm:mt-1.5 sm:text-xl'>
-              Trois gestes, puis c’est terminé
+              Trois étapes, et ta session est faite
             </h2>
             <ol className='mt-2 divide-y divide-ij-border'>
               {[
                 { titre: 'Quiz', detail: '5 questions corrigées', href: '/entrainement/quiz' },
-                { titre: 'Cartes', detail: 'réviser quelques définitions', href: '/entrainement/flashcards' },
-                { titre: 'Par cœur', detail: '1 définition', href: '/infractions' },
+                { titre: 'Cartes', detail: 'revoir quelques définitions', href: '/entrainement/flashcards' },
+                { titre: 'Par cœur', detail: 'une définition à apprendre mot pour mot', href: '/infractions' },
               ].map((item, i) => (
                 <li key={item.titre}>
                   <Link href={item.href} className={`group flex min-h-11 items-center gap-3 rounded-lg py-1 ${focusRing}`}>
@@ -471,7 +471,7 @@ export function HomePageClient({
               ))}
             </ol>
             <p className='mt-2 text-[13px] leading-relaxed text-ij-text-muted'>
-              Essaie-la sans compte. Avec un compte, elle devient ta mission du jour, calée sur tes révisions dues.
+              Tu peux l’essayer sans compte. Avec un compte, ça devient ta mission du jour, calée sur ce que tu dois revoir.
             </p>
           </section>
         </div>
@@ -484,16 +484,16 @@ export function HomePageClient({
         <section aria-labelledby='home-methode-title' className='mx-auto max-w-6xl px-4 py-1.5 sm:px-6 md:py-5'>
           <p className={`${monoLabel} text-ij-accent`}>Pour qui · la méthode</p>
           <h2 id='home-methode-title' className='mt-1 font-ij-serif text-[1.65rem] font-semibold tracking-tight sm:mt-1.5 sm:text-4xl'>
-            La méthode de la formation, pour tous les candidats
+            La méthode de la formation, où que tu la suives
           </h2>
           <p className='mt-1.5 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
-            Pour tous les gardiens de la paix qui préparent l’OPJ — en présentiel, en distanciel ou en autonomie. Trois gestes, dans l’ordre :
+            Que tu prépares l’OPJ en présentiel, en distanciel ou tout seul, tu avances avec trois gestes, dans l’ordre :
           </p>
           <ol className='mt-3 border-t border-ij-border sm:mt-5'>
             {[
-              { titre: 'Comprendre', detail: 'Essentiel 5 lignes, tête de fiche.' },
-              { titre: 'Retenir', detail: 'Par cœur, répétition espacée.' },
-              { titre: 'Rendre', detail: 'Méthodologie, entraînement corrigé.' },
+              { titre: 'Comprendre', detail: 'Tu commences par l’essentiel en 5 lignes, en haut de chaque fiche.' },
+              { titre: 'Retenir', detail: 'Tu apprends par cœur, avec des rappels espacés.' },
+              { titre: 'Rendre', detail: 'Tu t’entraînes à rédiger, avec des corrections.' },
             ].map((geste, i) => (
               <li
                 key={geste.titre}

@@ -46,7 +46,7 @@ export default async function MethodoEpreuve3Page() {
           </>
         }
         exempleFautif='« Alors voilà, on a été appelés pour un vol dans un appartement, et le gars, on l’a chopé le lendemain, il est en garde à vue, ça se passe bien. »'
-        annotation='Aucun chapeau, aucun cadre, aucune qualification, aucun délai : le magistrat ne sait ni qui appelle, ni pourquoi la garde à vue court, ni ce qu’on lui demande. Fond juste, forme inaudible.'
+        annotation='Aucun chapeau, aucun cadre, aucune qualification, aucun délai : le magistrat ne sait ni qui appelle, ni pourquoi la garde à vue court, ni ce qu’on lui demande. Sur le fond, c’est juste — mais dit comme ça, il ne peut rien en faire.'
         exercice='Tire un sujet d’enquête, prépare 40 minutes au minuteur, puis enregistre ton exposé au téléphone. Réécoute avec la grille oral : c’est ton jury blanc.'
         exerciceHref='/methodologie/grilles'
         exerciceCta='Ouvrir la grille oral /20'
@@ -62,8 +62,7 @@ export default async function MethodoEpreuve3Page() {
             faits, qualifications, cadre, délais, demandes.
           </li>
           <li>
-            <strong className='text-ij-text'>Questions types par famille</strong> : pourquoi ce cadre, pourquoi cette mesure, quid
-            des droits, des scellés, de la victime, des suites — prépare une réponse courte et textuelle pour chacune.
+            <strong className='text-ij-text'>Questions types par famille</strong> : pourquoi ce cadre, pourquoi cette mesure, et ce qu’il faut dire sur les droits, les scellés, la victime et les suites — prépare une réponse courte pour chacune, appuyée sur le texte.
           </li>
           <li>
             <strong className='text-ij-text'>Variante binôme</strong> : un collègue joue le magistrat en 20 minutes avec la grille

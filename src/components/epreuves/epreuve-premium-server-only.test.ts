@@ -59,7 +59,7 @@ const METHODOLOGY_SENTINELS = [
   'Le modèle de PV doit être su par cœur',
   'liste chronologique des divers procès-verbaux',
   'Notification de placement en GAV — Mineur 13-16 ans',
-  'Exemple rédigé pour ce sujet — chaque bloc',
+  'Exemple rédigé pour ce sujet — chaque ligne du tableau',
   'Bloc 5 — Conclusion',
   'suis-je bien en relation avec la permanence du parquet',
   'huit points du chapeau introductif',

@@ -90,7 +90,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
       </div>
 
       {list.length === 0 ? (
-        <p className='text-sm text-[#5f5f64]'>Aucune enquête dans ce filtre.</p>
+        <p className='text-sm text-[#5f5f64]'>Aucune enquête ne correspond à ce filtre.</p>
       ) : (
         <ul className='grid gap-6 md:grid-cols-2'>
           {list.map((e) => {

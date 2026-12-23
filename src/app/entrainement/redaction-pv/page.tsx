@@ -14,7 +14,7 @@ import { cn } from '@/utils/cn';
 export const metadata: Metadata = {
   title: 'Rédaction PV — atelier IA',
   description:
-    'Entraînement rédaction PV OPJ — mise en situation, chronomètre, correction automatique par IA (note /20 et commentaires structurés).',
+    'Entraîne-toi à rédiger un PV : on te donne une mise en situation, tu écris au chronomètre, puis l’IA te corrige avec une note sur 20 et des commentaires point par point.',
   robots: { index: true, follow: true },
   alternates: { canonical: '/entrainement/redaction-pv' },
 };
@@ -34,7 +34,7 @@ export default async function RedactionPVPage({ searchParams }: Props) {
       <SectionTitle
         badge='Premium'
         title='Atelier — rédaction de procès-verbal'
-        subtitle='Mise en situation, rédaction libre, correction IA avec note sur 20 et relevé des éléments obligatoires. Chronomètre au démarrage de la session.'
+        subtitle='On te donne une situation, tu rédiges ton PV librement, puis l’IA te corrige : note sur 20 et contrôle des éléments obligatoires. Le chronomètre démarre dès que tu commences.'
         size='default'
         titleGradient
         titleAs='h1'
@@ -66,8 +66,8 @@ export default async function RedactionPVPage({ searchParams }: Props) {
           <ol className='mt-5 grid gap-2.5 sm:grid-cols-3' aria-label='Déroulé de l’atelier PV'>
             {[
               { titre: '1. Mise en situation', detail: 'Faits, cadre d’enquête et acte à rédiger, chronomètre au démarrage.' },
-              { titre: '2. Rédaction libre', detail: 'Espace de rédaction focalisé, aide-mémoire masquée à ouvrir si besoin.' },
-              { titre: '3. Correction IA', detail: 'Note sur 20, éléments vérifiés un par un, commentaires structurés.' },
+              { titre: '2. Rédaction libre', detail: 'Un espace d’écriture sans distraction, avec un aide-mémoire masqué que tu peux ouvrir si tu bloques.' },
+              { titre: '3. Correction IA', detail: 'Une note sur 20, chaque élément vérifié un par un, et des commentaires pour comprendre tes erreurs.' },
             ].map((step) => (
               <li key={step.titre} className='rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-3'>
                 <p className='font-ij-serif text-base font-bold leading-snug text-[#111113]'>{step.titre}</p>
@@ -90,7 +90,7 @@ export default async function RedactionPVPage({ searchParams }: Props) {
               <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
                 <li>Note globale sur 20</li>
                 <li>Éléments présents, manquants ou à corriger, un par un</li>
-                <li>Historique de tes rédactions pour mesurer le progrès</li>
+                <li>L’historique de tes rédactions, pour voir tes progrès</li>
               </ul>
             </div>
           </div>

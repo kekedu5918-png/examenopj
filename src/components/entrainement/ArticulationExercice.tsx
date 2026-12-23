@@ -239,7 +239,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
         >
           <div className='max-w-md rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
             <h2 id='draft-title' className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
-              Reprendre votre brouillon ?
+              Reprendre ton brouillon ?
             </h2>
             <p className='mt-2 text-sm text-[#5f5f64]'>
               Une articulation en cours a été enregistrée dans ce navigateur.
@@ -270,14 +270,14 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
         </span>
         <h1 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-[#111113]'>Exercice : Articulation de procédure</h1>
         <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
-          Construisez votre articulation cartouche par cartouche. Remplissez le titre, le contenu, la date, l&apos;heure
-          et la qualité de chaque côte PV. Le numéro s&apos;incrémente automatiquement.
+          Construis ton articulation cartouche par cartouche, comme le jour de l&apos;épreuve : pour chaque
+          procès-verbal, donne le titre, le contenu, la date, l&apos;heure et la qualité du rédacteur. La côte se
+          numérote toute seule.
           {referenceEnqueteId ? (
             <>
               {' '}
               <span className='text-[#1b4d3e]/90'>
-                Modèle attendu des titres (Alpha / Bravo) après « Terminer » si <code className='rounded bg-[#ffffff] px-1'>?ref=</code>{' '}
-                correspond.
+                À la fin, tu pourras comparer tes titres à ceux du modèle attendu pour repérer tes oublis.
               </span>
             </>
           ) : null}
@@ -291,13 +291,13 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               id='numero-procedure'
               value={numeroProcedure}
               onChange={(e) => setNumeroProcedure(e.target.value)}
-              placeholder='n°(à compléter par le candidat)'
+              placeholder='Ex. : n° 2026/123'
               className='mt-1 w-full rounded-lg border border-[#9a6b12]/30 bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#9a6b12]/70'
             />
           </div>
           <div>
             <label htmlFor='titre-art' className='text-xs font-semibold uppercase tracking-wide text-[#5f5f64]'>
-              Titre de votre articulation (optionnel)
+              Titre de ton articulation (optionnel)
             </label>
             <input
               id='titre-art'
@@ -311,8 +311,8 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
         <p className='mt-4 flex items-start gap-2 text-sm text-[#9a6b12]'>
           <Lightbulb className='mt-0.5 size-4 shrink-0 text-[#9a6b12]' aria-hidden />
           <span>
-            Conseil : commencez par la saisine (plainte ou constatation), puis suivez l&apos;ordre chronologique de vos
-            actes d&apos;enquête.
+            Conseil : commence par la saisine (plainte ou constatations), puis enchaîne tes actes dans l&apos;ordre
+            chronologique, exactement comme ils se sont déroulés.
           </span>
         </p>
       </header>

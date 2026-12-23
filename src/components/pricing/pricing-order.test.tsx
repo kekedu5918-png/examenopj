@@ -64,7 +64,7 @@ describe('tarifs — défaut mensuel, étiquette unique, confiance d’abord, CT
     const texte = container.textContent ?? '';
     expect(texte.indexOf('Satisfait ou remboursé 14 jours')).toBeGreaterThan(-1);
     expect(texte.indexOf('Satisfait ou remboursé 14 jours')).toBeLessThan(
-      texte.indexOf('TOUT le contenu gratuit'),
+      texte.indexOf('Tout le contenu gratuit'),
     );
   });
 

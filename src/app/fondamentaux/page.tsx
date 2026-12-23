@@ -12,7 +12,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 /** Titre absolu — évite d’hériter du template du layout ou d’un titre de fiche en snippet SEO. */
 const title = 'Fondamentaux OPJ — 46 fiches de procédure pénale | ExamenOPJ';
 const description =
-  "Le socle complet de l'examen OPJ : cadres d'enquête, GAV, perquisitions, nullités — 46 fiches avec repères d'examen, pièges et méthode.";
+  "Les bases à maîtriser pour l'examen OPJ : cadres d'enquête, garde à vue, perquisitions, nullités. 46 fiches, avec ce que l'examen attend de toi, les pièges classiques et la méthode.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -40,8 +40,8 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
         <p className='h-eyebrow'>Fondamentaux</p>
         <h1 className='mt-1 text-3xl font-bold leading-tight tracking-tight text-ij-text sm:text-4xl'>Fondamentaux</h1>
         <p className='mt-1 max-w-3xl text-[15px] leading-snug text-ij-text-muted'>
-          {items.length} fiches et les synthèses, rangées par matière — en accès libre, sans compte.
-          Premium ajoute les ateliers PV et rapport, les enquêtes et le quiz illimité.
+          {items.length} fiches et synthèses, rangées par matière, en accès libre et sans compte.
+          Avec Premium, tu ajoutes les ateliers PV et rapport, les enquêtes et le quiz en illimité.
         </p>
       </header>
 
@@ -57,8 +57,8 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
       >
         <strong className='tabular-nums text-ij-text'>{items.length}</strong> fiches publiées ·{' '}
         <strong className='tabular-nums text-ij-text'>{partiesCouvertes}</strong> parties du programme (I–VI) ·{' '}
-        <strong className='tabular-nums text-ij-text'>{countAvecDuree}</strong> avec repère de lecture ·{' '}
-        <strong className='tabular-nums text-ij-accent'>{countLoi2025}</strong> mention loi / réforme 2025
+        <strong className='tabular-nums text-ij-text'>{countAvecDuree}</strong> avec un temps de lecture indiqué ·{' '}
+        <strong className='tabular-nums text-ij-accent'>{countLoi2025}</strong> avec mention d’une loi ou d’une réforme de 2025
       </p>
 
       {/* Synthèses rendues par le client pour suivre la même recherche que les fiches. */}
@@ -70,7 +70,7 @@ export default async function FondamentauxPage({ searchParams }: { searchParams:
           {
             slug: 'garde-a-vue-audition-libre',
             titre: 'Garde à vue et audition libre',
-            description: 'Placement, durées, droits, mineurs et auto-test pour l’oral.',
+            description: 'Placement, durées, droits, cas des mineurs — et un auto-test pour préparer l’oral.',
           },
           ...SYNTHESES_THEMES.map((t) => ({ slug: t.slug, titre: t.titre, description: t.description })),
         ]}

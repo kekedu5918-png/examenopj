@@ -56,7 +56,7 @@ export function MethodoSousNav({ current }: { current: string }) {
         className='pointer-events-none absolute right-0 top-0 h-11 w-10 bg-gradient-to-l from-ij-bg to-transparent sm:hidden'
       />
       <p aria-hidden className='mt-0.5 text-xs text-ij-text-muted sm:hidden'>
-        Faites défiler pour voir toutes les rubriques →
+        Fais défiler pour voir toutes les rubriques →
       </p>
     </div>
   );
@@ -111,7 +111,7 @@ export function MethodoPage({
 export function OfficielReconstruit() {
   return (
     <GlassCard className='mb-10 border-ij-accent/30 bg-ij-surface p-5 md:p-6' padding='p-0'>
-      <h2 className='font-display text-lg font-bold text-ij-text'>Officiel, formation ou reconstruit : chaque contenu est étiqueté</h2>
+      <h2 className='font-display text-lg font-bold text-ij-text'>Officiel, formation ou reconstruit : tu sais d’où vient chaque contenu</h2>
       <div className='mt-3 grid gap-4 text-sm leading-relaxed md:grid-cols-3'>
         <p className='text-ij-text-muted'>
           <strong className='text-ij-text'>Officiel</strong> — CPP, art. A13 à A22 : 3 épreuves sur 20 (3 h coef. 2 ; 4 h coef. 3 ;

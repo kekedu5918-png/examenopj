@@ -2,6 +2,7 @@
 
 import { Pencil } from 'lucide-react';
 
+import { CartouchePV } from '@/components/cartouches/CartouchePV';
 import { type CartoucheData, coteLabel, formatContenuLignes } from '@/components/entrainement/articulation-types';
 import { cn } from '@/utils/cn';
 
@@ -17,33 +18,28 @@ export function CartoucheValidee({ data, onEdit, flash, hideEdit }: Props) {
 
   return (
     <article
-      className={`relative overflow-hidden rounded-sm border border-[#e6e6e1] bg-[#ffffff] font-serif text-[#111113] shadow-sm transition-[box-shadow] duration-300 ${
-        flash ? 'ring-2 ring-[#1a7f4b] ring-offset-2' : ''
-      } border-l-2 border-l-[#1a7f4b]`}
+      className={cn(
+        'relative overflow-hidden rounded-xl border border-ij-border bg-ij-surface font-ij-serif text-ij-text shadow-ij-soft transition-shadow duration-300',
+        flash && 'ring-2 ring-[#1a7f4b] ring-offset-2',
+      )}
     >
       {onEdit ? (
         <button
           type='button'
           onClick={onEdit}
-          className='absolute right-2 top-2 rounded-md p-1.5 text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] print:hidden'
+          className='absolute right-2 top-2 z-10 rounded-md p-1.5 text-ij-text-muted transition hover:bg-ij-bg hover:text-ij-text print:hidden'
           title='Modifier cette côte'
           aria-label='Modifier cette côte'
         >
           <Pencil className='size-4' />
         </button>
       ) : null}
-      <div className='grid grid-cols-1 border-b border-[#e6e6e1] md:grid-cols-[130px_1fr] md:border-b-0 print:grid-cols-[130px_1fr] print:border-b-0'>
-        <div className='flex flex-col items-center justify-center gap-2 border-[#e6e6e1] bg-[#f1f1ee] px-3 py-4 md:border-r md:border-b-0 md:py-6 print:border-r print:border-[#111113] print:bg-[#ffffff] print:px-2 print:py-3'>
-          <span className='text-xl font-bold tabular-nums'>{coteLabel(data.id)}</span>
-          <div className='flex w-full flex-col items-center gap-1 text-center text-sm'>
-            <p>{data.date}</p>
-            <p>{data.heure}</p>
-            <p className='whitespace-pre-line text-xs leading-tight'>{data.qualite}</p>
-          </div>
-        </div>
-        <div className={cn('px-4 py-4 md:py-5 print:px-2 print:py-3', onEdit && !hideEdit && 'pr-10')}>
-          <h3 className='text-base font-bold uppercase underline decoration-2 underline-offset-2'>{data.titre.trim()}</h3>
-          <ul className='mt-4 space-y-1.5 text-sm leading-relaxed print:mt-2 print:space-y-1'>
+      <CartouchePV cote={coteLabel(data.id)} date={data.date} heure={data.heure} qualite={data.qualite} accent>
+        <div className={cn(onEdit && !hideEdit && 'pr-8')}>
+          <h3 className='text-base font-bold uppercase underline decoration-2 underline-offset-2'>
+            {data.titre.trim()}
+          </h3>
+          <ul className='mt-3 space-y-1.5 text-sm leading-relaxed print:mt-2 print:space-y-1'>
             {lignes.map((line, i) => (
               <li key={i} className='pl-1'>
                 {line}
@@ -51,7 +47,7 @@ export function CartoucheValidee({ data, onEdit, flash, hideEdit }: Props) {
             ))}
           </ul>
         </div>
-      </div>
+      </CartouchePV>
     </article>
   );
 }

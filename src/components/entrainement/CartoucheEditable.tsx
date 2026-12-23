@@ -3,7 +3,13 @@
 import { useEffect, useState } from 'react';
 import type { Ref } from 'react';
 
-import { type CartoucheData, coteLabel,QUALITE_OPTIONS } from '@/components/entrainement/articulation-types';
+import { CartouchePV } from '@/components/cartouches/CartouchePV';
+import {
+  type CartoucheData,
+  coteLabel,
+  formatContenuLignes,
+  QUALITE_OPTIONS,
+} from '@/components/entrainement/articulation-types';
 import { cn } from '@/utils/cn';
 
 type Props = {
@@ -86,12 +92,12 @@ export function CartoucheEditable({
 
   return (
     <div ref={innerRef} className='rounded-sm border border-[#e6e6e1] bg-[#ffffff] font-serif text-[#111113] shadow-sm'>
-      <div className='grid grid-cols-1 md:grid-cols-[130px_1fr]'>
-        <div className='flex flex-row flex-wrap items-center justify-center gap-3 border-b border-[#e6e6e1] bg-[#f1f1ee] px-3 py-4 md:flex-col md:justify-center md:border-r md:border-b-0 md:py-6'>
+      <div className='grid grid-cols-[32%_1fr] sm:grid-cols-[190px_1fr]'>
+        <div className='flex flex-col items-center justify-start gap-3 border-r border-[#e6e6e1] bg-[#f1f1ee] px-2 py-4 sm:px-3'>
           <span className='rounded border border-[#c9c9c2] bg-[#ffffff] px-3 py-1 text-xl font-bold tabular-nums'>
             {coteLabel(numero)}
           </span>
-          <div className='flex w-full max-w-[280px] flex-col gap-2 md:w-auto md:max-w-none'>
+          <div className='flex w-full flex-col gap-2'>
             <label className='sr-only' htmlFor={`art-date-${numero}`}>
               Date
             </label>
@@ -100,7 +106,7 @@ export function CartoucheEditable({
               value={date}
               onChange={(e) => setDate(e.target.value)}
               placeholder='JJ/MM/AA'
-              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-2 py-1.5 text-center text-sm outline-none focus:border-[#1b4d3e]'
+              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
             />
             <label className='sr-only' htmlFor={`art-heure-${numero}`}>
               Heure
@@ -110,7 +116,7 @@ export function CartoucheEditable({
               value={heure}
               onChange={(e) => setHeure(e.target.value)}
               placeholder='HHhMM'
-              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-2 py-1.5 text-center text-sm outline-none focus:border-[#1b4d3e]'
+              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
             />
             <label className='sr-only' htmlFor={`art-qual-${numero}`}>
               Qualité
@@ -127,7 +133,7 @@ export function CartoucheEditable({
                   setQualiteSelect(v);
                 }
               }}
-              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-2 py-1.5 text-center text-sm outline-none focus:border-[#1b4d3e]'
+              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
             >
               {QUALITE_OPTIONS.map((q) => (
                 <option key={q} value={q}>
@@ -140,8 +146,8 @@ export function CartoucheEditable({
               <input
                 value={qualiteAutre}
                 onChange={(e) => setQualiteAutre(e.target.value)}
-                placeholder='Précisez la qualité'
-                className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-2 py-1.5 text-sm outline-none focus:border-[#1b4d3e]'
+                placeholder='Précise la qualité'
+                className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
               />
             ) : null}
           </div>
@@ -161,7 +167,7 @@ export function CartoucheEditable({
           </div>
           <div className='min-h-0 flex-1'>
             <label className='mb-1 block text-xs font-semibold uppercase tracking-wide text-[#5f5f64]' htmlFor={`art-contenu-${numero}`}>
-              Contenu (une idée par ligne ; « - » ajouté si absent)
+              Contenu (une idée par ligne ; le tiret se met tout seul)
             </label>
             <textarea
               id={`art-contenu-${numero}`}
@@ -175,7 +181,7 @@ export function CartoucheEditable({
             />
           </div>
           {!canSubmit ? (
-            <p className='text-xs text-[#9a6b12]'>Remplissez tous les champs pour valider.</p>
+            <p className='text-xs text-[#9a6b12]'>Remplis tous les champs pour valider cette côte.</p>
           ) : null}
           <div className='flex flex-wrap gap-3 pt-1'>
             <button
@@ -199,6 +205,33 @@ export function CartoucheEditable({
               </button>
             ) : null}
           </div>
+        </div>
+      </div>
+    
+      <div className='mt-4'>
+        <p className='mb-2 text-xs font-semibold uppercase tracking-wide text-[#5f5f64]'>
+          Aperçu en direct — voici ta côte telle qu’elle apparaîtra dans l’articulation
+        </p>
+        <div className='overflow-hidden rounded-xl border border-[#e6e6e1] bg-[#ffffff] shadow-sm'>
+          <CartouchePV
+            cote={coteLabel(numero)}
+            date={date.trim() || 'JJ/MM/AA'}
+            heure={heure.trim() || '**h**'}
+            qualite={qualite || 'OPJ'}
+          >
+            <h4 className='font-ij-serif text-base font-bold uppercase underline decoration-2 underline-offset-2'>
+              {titre.trim() || 'Titre du procès-verbal'}
+            </h4>
+            <ul className='mt-3 space-y-1.5 font-ij-serif text-sm leading-relaxed'>
+              {(contenu.trim() ? formatContenuLignes(contenu) : ['- Le contenu de ta côte, une idée par ligne.']).map(
+                (line, i) => (
+                  <li key={i} className='pl-1'>
+                    {line}
+                  </li>
+                ),
+              )}
+            </ul>
+          </CartouchePV>
         </div>
       </div>
     </div>

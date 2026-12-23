@@ -21,7 +21,7 @@ export default function DiagnosticPage() {
       current='/methodologie/diagnostic'
       badge='Diagnostic'
       title='Diagnostic d’entrée : l’étape 0'
-      subtitle='Avant de réviser, savoir d’où tu pars. Trois parties, une auto-notation guidée, un profil en trois axes.'
+      subtitle='Avant de réviser, il faut savoir d’où tu pars. Trois parties, une auto-notation guidée, un profil en trois axes.'
     >
       <DiagnosticClient />
     </MethodoPage>

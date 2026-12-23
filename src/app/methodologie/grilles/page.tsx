@@ -21,7 +21,7 @@ export default function GrillesPage() {
       current='/methodologie/grilles'
       badge='Grilles /20'
       title='Les grilles d’auto-évaluation /20'
-      subtitle='Utilisables sur n’importe quel sujet, après chaque exercice. Interactives ici, imprimables pour la correction papier à J+1.'
+      subtitle='Tu peux les utiliser sur n’importe quel sujet, après chaque exercice. Ici, elles sont interactives ; imprime-les pour corriger ta copie sur papier le lendemain.'
     >
       <GrillesClient />
     </MethodoPage>

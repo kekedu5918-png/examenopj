@@ -82,7 +82,7 @@ export default function EpreuvesHubPage() {
           badge='EXAMEN OPJ'
           badgeClassName='bg-ij-accent/20 text-ij-accent'
           title='Les trois épreuves'
-          subtitle='Durées, coefficients, et ce qui se note — épreuve par épreuve.'
+          subtitle='Durées, coefficients, et ce qui te rapporte des points — épreuve par épreuve.'
           size='display'
           titleGradient
           titleAs='h1'
@@ -109,7 +109,7 @@ export default function EpreuvesHubPage() {
           <h2 className='font-display text-lg font-bold text-ij-text'>La méthode, pas seulement les fiches</h2>
           <p className='mt-2 max-w-3xl text-sm leading-relaxed text-ij-text-muted'>
             La rubrique Méthodologie te fait travailler ces trois épreuves : diagnostic d’entrée, découpages des 3 h et des 4 h,
-            erreurs qui coûtent des points, grilles /20, jour J au code vierge. Lecture gratuite.
+            erreurs qui coûtent des points, grilles /20, jour J au code vierge. Tout se lit gratuitement.
           </p>
           <Link
             href='/methodologie'
@@ -157,7 +157,7 @@ export default function EpreuvesHubPage() {
                       href={e.href}
                       className='mt-4 inline-flex items-center gap-2 rounded-lg bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-2'
                     >
-                      Voir la méthode détaillée
+                      Voir l’épreuve en détail
                       <ArrowRight className='size-4' aria-hidden />
                     </Link>
                   </div>

@@ -13,7 +13,7 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 export async function generateMetadata(): Promise<Metadata> {
   const n = getInfractionsCatalog().length;
   const title = `Infractions — ${n} fiches (référentiel OPJ)`;
-  const description = `${APP_NAME} : ${n} infractions du programme — tableau et fiches avec élément moral formulé à réciter mot pour mot, matériel et peines. Préparation examen OPJ.`;
+  const description = `${APP_NAME} : les ${n} infractions du programme, en tableau et en fiches. Pour chacune : l’élément légal, l’élément matériel, l’élément moral formulé pour que tu puisses le réciter mot pour mot, et les peines. De quoi préparer ton examen OPJ.`;
   return {
     title,
     description,

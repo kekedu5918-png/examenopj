@@ -25,27 +25,23 @@ export default function AProposPage() {
         <div className='space-y-4 text-base leading-relaxed text-ij-text'>
           <p>
             {APP_NAME} est conçu et rédigé par un gardien de la paix à Paris, qui a suivi la formation OPJ en
-            présentiel et passé l&apos;examen en juin 2026 — avec réussite.
+            présentiel et réussi l&apos;examen en juin 2026.
           </p>
-          <p>L&apos;identité reste volontairement anonyme pour des raisons professionnelles.</p>
-          <p>
-            La légitimité du contenu repose sur une seule chose : il transmet la méthode et les contenus de cette
-            formation, tels qu&apos;ils y sont enseignés.
-          </p>
-          <p>Ce que tu révises ici, c&apos;est ce qui est enseigné en formation.</p>
+          <p>Il reste volontairement anonyme, pour des raisons professionnelles.</p>
+          <p>Ce que tu révises ici, c&apos;est ce qui est enseigné en formation : la méthode et les contenus, tels qu&apos;ils y sont présentés.</p>
         </div>
       </section>
 
       <section className='not-prose mt-12 space-y-4'>
-        <h2 className='font-display text-xl font-bold text-ij-text'>Pourquoi ce site existe ?</h2>
+        <h2 className='font-display text-xl font-bold text-ij-text'>Pourquoi ce site existe-t-il ?</h2>
         <div className='space-y-4 text-base leading-relaxed text-ij-text'>
           <p>
-            La préparation à l&apos;examen OPJ manque d&apos;outils précis et calés sur le programme réel. Les ressources
-            existantes sont soit trop généralistes, soit déconnectées de ce que l&apos;examen demande concrètement.
+            Quand tu prépares l&apos;OPJ, tu trouves surtout des ressources généralistes, loin de ce que l&apos;examen
+            te demande vraiment. Il manquait un outil précis, calé sur le programme réel.
           </p>
           <p>
-            {APP_NAME} comble ce manque : enquêtes types issues de la formation, modèles de PV alignés sur les supports
-            officiels, méthode d&apos;articulation, infractions exhaustives.
+            C&apos;est ce que tu trouves ici : des enquêtes types issues de la formation, des modèles de PV alignés sur
+            les supports officiels, la méthode d&apos;articulation et toutes les infractions au programme.
           </p>
         </div>
       </section>

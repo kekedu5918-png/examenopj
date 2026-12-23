@@ -74,7 +74,7 @@ function GrilleInteractive({ grille }: { grille: Grille }) {
         </p>
         <p className='mt-1 text-sm text-ij-text-muted'>{seuilLabel(total)}</p>
         <p className='mt-2 text-xs text-ij-text-muted'>
-          Seuils et pondérations : reconstruction pédagogique, étiquetée comme telle — aucun barème de jury n’est publié.
+          Seuils et pondérations : c’est une reconstruction pédagogique, indiquée comme telle — le jury ne publie pas son barème.
         </p>
       </GlassCard>
 
@@ -156,7 +156,7 @@ export function GrillesClient() {
       </div>
 
       <GlassCard className='mt-10 p-5 md:p-6 print:hidden' padding='p-0'>
-        <h2 className='font-display text-xl font-bold text-ij-text'>Les règles d’auto-notation honnête</h2>
+        <h2 className='font-display text-xl font-bold text-ij-text'>Les règles pour te noter honnêtement</h2>
         <p className='mt-1 text-sm text-ij-text-muted'>Une grille ne vaut que si tu notes honnêtement. Cinq règles :</p>
         <ol className='mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ij-text-muted'>
           {REGLES_AUTO_NOTATION.map((r) => (

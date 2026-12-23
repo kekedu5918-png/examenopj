@@ -140,8 +140,8 @@ export function PricingThreeColumnPage({
         <p className='h-eyebrow'>Tarifs</p>
         <h1 className='mt-2 text-4xl font-bold tracking-tight text-ij-text sm:text-5xl'>Choisis ton accès</h1>
         <p className='mx-auto mt-3 max-w-xl leading-relaxed text-ij-text-muted'>
-          Gratuit pour démarrer, sans carte bancaire. Premium pour tout débloquer jusqu’au jour J —
-          4,99 €/mois sans engagement, ou 30 € le pass annuel.
+          Tu démarres gratuitement, sans carte bancaire. Avec Premium, tu débloques tout jusqu’au jour J :
+          4,99 €/mois sans engagement, ou 30 € pour le Pass annuel.
         </p>
         <div className='mx-auto mt-8 max-w-xl'>
           <ExamSessionNotice />
@@ -212,7 +212,7 @@ export function PricingThreeColumnPage({
           </li>
           <li className='flex gap-2.5'>
             <ShieldCheck className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
-            <span><strong className='text-ij-text'>Essai 7 jours sans carte</strong>, puis gratuit. Mensuel sans engagement, résiliable à tout moment.</span>
+            <span><strong className='text-ij-text'>Essai de 7 jours sans carte</strong>. Après, tu repasses en gratuit si tu ne continues pas. Mensuel sans engagement, résiliable à tout moment.</span>
           </li>
           <li className='flex gap-2.5'>
             <RotateCcw className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
@@ -253,8 +253,8 @@ export function PricingThreeColumnPage({
             </>
           )}
           <ul className='mt-6 flex-1 space-y-2.5'>
-            <RowOk>TOUT le contenu gratuit</RowOk>
-            <RowOk>9 enquêtes Premium d’entraînement : Bravo avec documents corrigés, 8 scénarios guidés acte par acte (PV attendus, pièges, corrigé) + examen blanc chronométré</RowOk>
+            <RowOk>Tout le contenu gratuit, et en plus :</RowOk>
+            <RowOk>9 enquêtes Premium pour t’entraîner : Bravo, avec les documents corrigés, et 8 scénarios guidés acte par acte (PV attendus, pièges, corrigé), plus l’examen blanc chronométré</RowOk>
             <RowOk>Quiz illimité + stats de progression</RowOk>
             <RowOk>Flashcards illimitées avec répétition espacée</RowOk>
             <RowOk>Méthodologies détaillées des épreuves 1, 2 et 3</RowOk>
@@ -326,7 +326,7 @@ export function PricingThreeColumnPage({
         <section className='h-card flex flex-col p-6 md:p-8 lg:order-1'>
           <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Gratuit</p>
           <p className='mt-2 font-ij-serif text-3xl font-bold text-ij-text'>0 €</p>
-          <p className='mt-1 text-sm text-ij-text-muted'>Pour découvrir</p>
+          <p className='mt-1 text-sm text-ij-text-muted'>Pour commencer tes révisions</p>
           <ul className='mt-6 flex-1 space-y-2.5'>
             <RowOk>46 fiches fondamentaux en accès libre</RowOk>
             <RowOk>168 infractions, mode Par cœur mot pour mot inclus</RowOk>
@@ -334,13 +334,13 @@ export function PricingThreeColumnPage({
             <RowOk>5 questions de quiz et 5 flashcards par jour</RowOk>
             <RowOk>Parcours cadres d’enquête en 7 leçons (compte gratuit)</RowOk>
             <RowOk>Articulation : exercice libre, corrigé Alpha inclus</RowOk>
-            <RowNo>Premium — 9 enquêtes d’entraînement (Bravo corrigée + 8 scénarios guidés)</RowNo>
-            <RowNo>Premium — Ateliers PV et rapport de synthèse, avec correction</RowNo>
-            <RowNo>Premium — Quiz et flashcards illimités</RowNo>
+            <RowNo>Les 9 enquêtes d’entraînement Premium (Bravo corrigée et 8 scénarios guidés)</RowNo>
+            <RowNo>Les ateliers PV et rapport de synthèse, avec correction</RowNo>
+            <RowNo>Quiz et flashcards en illimité</RowNo>
             <RowOk>Méthodologie en lecture libre : parcours, plans, découpages, grilles, diagnostic</RowOk>
-            <RowNo>Premium — Méthodologies détaillées des épreuves 1, 2 et 3</RowNo>
-            <RowNo>Premium — Exercices de méthodologie corrigés et suivi de progression</RowNo>
-            <RowNo>Premium — Modèles de PV et modèles d’articulation Bravo / enquête incidente</RowNo>
+            <RowNo>Les méthodologies détaillées des épreuves 1, 2 et 3</RowNo>
+            <RowNo>Les exercices de méthodologie corrigés et le suivi de progression</RowNo>
+            <RowNo>Les modèles de PV et d’articulation Bravo / enquête incidente</RowNo>
           </ul>
           <Link
             href='/inscription'
@@ -370,11 +370,11 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Le contenu est-il à jour des dernières lois ?',
-    a: "Oui. Toutes les fiches sont alignées sur les dernières mises à jour officielles du programme, y compris la loi du 9 juillet 2025 (homicide routier — art. 221-18 C.P.) et les évolutions récentes du Code de procédure pénale.",
+    a: "Oui. Les fiches suivent le programme officiel et ses dernières mises à jour, y compris la loi du 9 juillet 2025 (homicide routier — art. 221-18 C.P.) et les évolutions récentes du Code de procédure pénale.",
   },
   {
     q: 'Puis-je tester avant de payer ?',
-    a: "Oui. La création d'un compte donne accès à 7 jours d'essai complet, puis bascule en plan gratuit : 46 fiches fondamentaux, 168 infractions avec le mode Par cœur, enquête Alpha, exercice d'articulation avec corrigé Alpha, parcours en 7 leçons, et 5 questions de quiz comme 5 flashcards par jour. Aucune carte bancaire n'est demandée à l'inscription.",
+    a: "Oui. Quand tu crées ton compte, tu as 7 jours d'essai complet, sans carte bancaire. Ensuite, tu repasses en gratuit : 46 fiches fondamentaux, 168 infractions avec le mode Par cœur, l'enquête Alpha, l'exercice d'articulation avec le corrigé Alpha, le parcours en 7 leçons, et 5 questions de quiz et 5 flashcards par jour.",
   },
   {
     q: 'Comment fonctionne la garantie satisfait ou remboursé ?',
@@ -382,15 +382,15 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Le site est-il accessible sur mobile ?',
-    a: "Oui, l'interface est entièrement responsive. Quiz, flashcards, fiches et enquêtes fonctionnent sur smartphone, tablette et ordinateur. Les flashcards utilisent un algorithme de répétition espacée (SM-2) optimisé pour les sessions courtes (5 à 10 minutes).",
+    a: "Oui, tout fonctionne sur ton téléphone, ta tablette ou ton ordinateur : quiz, flashcards, fiches et enquêtes. Les flashcards reviennent au bon moment grâce à la répétition espacée (SM-2), pensée pour des sessions courtes de 5 à 10 minutes.",
   },
   {
     q: "Y a-t-il des supports pour l'épreuve d'oral ?",
-    a: "Oui. La présentation de l'épreuve 3 est en accès libre, et sa méthodologie détaillée (préparation à l'oral, compte rendu au magistrat, structure et exemples) est incluse dans le Premium, comme les méthodologies détaillées des épreuves 1 et 2. Le Premium couvre aussi l'écrit : rédaction d'un PV ou d'un rapport de synthèse à partir d'une enquête, avec correction.",
+    a: "Oui. La présentation de l'épreuve 3 est en accès libre. Sa méthodologie détaillée (préparation à l'oral, compte rendu au magistrat, structure et exemples) est dans Premium, comme celles des épreuves 1 et 2. Premium couvre aussi l'écrit : tu rédiges un PV ou un rapport de synthèse à partir d'une enquête, et tu as la correction.",
   },
   {
     q: "Que se passe-t-il après l'examen ?",
-    a: "Le pass annuel reste accessible 12 mois à partir de l'achat, renouvelable par un nouvel achat. Il couvre ainsi les examens du 8 janvier et de juin 2027 pour un achat dès l'ouverture des souscriptions. Pour le mensuel, tu peux résilier à tout moment depuis ton espace personnel.",
+    a: "Ton Pass annuel reste actif 12 mois à partir de l'achat. Si tu le prends dès l'ouverture des souscriptions, il te couvre pour les examens du 8 janvier et de juin 2027. Après, tu peux en reprendre un. Pour le mensuel, tu résilies quand tu veux depuis ton espace.",
   },
 ];
 
@@ -401,7 +401,7 @@ function PricingFaq() {
         Questions fréquentes
       </h2>
       <p className='mt-2 text-center text-sm text-ij-text-muted'>
-        Tout ce qu&apos;il faut savoir avant de souscrire.
+        Les réponses aux questions que tu te poses avant de choisir.
       </p>
       <div className='mt-8 space-y-3'>
         {FAQ_ITEMS.map((item, idx) => (

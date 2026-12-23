@@ -17,22 +17,22 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
         Corrigé-type — {titreModele}
       </h3>
       <p className='mt-2 text-xs text-[#5f5f64]'>
-        Comparaison automatique sur les <strong className='text-[#111113]'>titres de cartouches</strong> (tolérance sur la casse et les accents).
-        Ce n’est pas une notation officielle : grille d’entraînement pour repérer oublis et désordre.
+        Je compare tes <strong className='text-[#111113]'>titres de cartouches</strong> à ceux du modèle, sans tenir compte des majuscules ni des accents.
+        Ce n’est pas une note officielle : c’est un repère pour voir ce que tu as oublié et ce qui est dans le désordre.
       </p>
       <p className='mt-2 text-sm text-[#111113]'>
         {manquantes === 0 ? (
-          <span className='text-[#1a7f4b]'>Aucun titre de référence manifestement absent.</span>
+          <span className='text-[#1a7f4b]'>Tous les titres du modèle sont là : beau travail.</span>
         ) : (
           <span>
-            <strong>{manquantes}</strong> titre{manquantes > 1 ? 's' : ''} de référence non détecté
-            {manquantes > 1 ? 's' : ''}.
+            <strong>{manquantes}</strong> titre{manquantes > 1 ? 's' : ''} du modèle absent
+            {manquantes > 1 ? 's' : ''} de ton articulation.
           </span>
         )}
         {ordreRespecte ? (
-          <span className='ml-2 text-[#1a7f4b]'>— Ordre global cohérent.</span>
+          <span className='ml-2 text-[#1a7f4b]'>— L’ordre chronologique est cohérent.</span>
         ) : (
-          <span className='ml-2 text-[#9a6b12]'>— Vérifiez l’ordre chronologique des cartouches.</span>
+          <span className='ml-2 text-[#9a6b12]'>— Pense à vérifier l’ordre chronologique de tes cartouches.</span>
         )}
       </p>
       <ul className='mt-4 max-h-64 space-y-1.5 overflow-y-auto text-sm md:max-h-80'>

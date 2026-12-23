@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 const CHECKLIST: readonly string[] = [
   'Convocation et pièce d’identité',
   'Codes conformes : vérifier la veille l’absence totale d’annotations personnelles, de surlignage et d’onglets',
-  'Matériel d’écriture en double (stylos qui fonctionnent, testés)',
+  'Stylos en double, testés la veille : ils doivent fonctionner',
   'Montre visible pour tenir les découpages — pas de téléphone comme minuteur',
-  'Arrivée en avance : installation, repérage de la salle, pas de découverte logistique le matin même',
+  'Arrive en avance : installe-toi, repère la salle — ne découvre pas la logistique le matin même',
   'Plan de repli connu par cœur : règle de repli épreuve 2 à 3:00, relectures protégées des deux écrits',
 ] as const;
 
@@ -32,7 +32,7 @@ export default function JourJPage() {
       current='/methodologie/jour-j'
       badge='Jour J'
       title='Jour J : le code vierge et les conditions réelles'
-      subtitle='Le piège de l’écran : réviser avec la recherche plein texte à portée de main — puis composer sur papier, avec un code inconnu.'
+      subtitle='Attention au piège de l’écran : à l’entraînement, tu as la recherche plein texte sous la main ; le jour J, tu composes sur papier, avec un code vierge.'
     >
       <OfficielReconstruit />
 
@@ -52,17 +52,17 @@ export default function JourJPage() {
           <h2 className='font-display text-xl font-bold text-ij-text'>S’entraîner au code vierge</h2>
           <ul className='mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ij-text-muted'>
             <li>Repérage chronométré : trouver un article, vérifier une condition, contrôler un délai — objectif moins de 2 minutes par recherche.</li>
-            <li>Mémoriser l’architecture des codes (livres, titres, chapitres) plutôt que des numéros isolés : c’est elle qui fait gagner du temps.</li>
-            <li>Vérifier chaque qualification dans le texte pendant les sujets d’entraînement, comme le jour J — jamais « de mémoire, à peu près ».</li>
-            <li>Ne jamais s’entraîner uniquement avec la recherche plein texte d’un écran : le geste du jour J est papier.</li>
+            <li>Apprends l’architecture des codes (livres, titres, chapitres) plutôt que des numéros isolés : c’est elle qui te fait gagner du temps.</li>
+            <li>Vérifie chaque qualification dans le code pendant tes sujets d’entraînement, comme le jour J — jamais « de mémoire, à peu près ».</li>
+            <li>Ne t’entraîne pas uniquement avec la recherche plein texte sur écran : le jour J, tu tournes des pages, pas des résultats de recherche.</li>
           </ul>
         </GlassCard>
         <GlassCard className='p-5 md:p-6' padding='p-0'>
           <h2 className='font-display text-xl font-bold text-ij-text'>Simuler les conditions réelles</h2>
           <ul className='mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ij-text-muted'>
-            <li>Papier et feuilles type examen, code vierge, minuteur visible, aucune pause écran.</li>
+            <li>Travaille sur papier, avec des feuilles type examen, un code vierge et un minuteur visible. Pas de pause écran.</li>
             <li>Téléphone éteint, dans une autre pièce, pour toute la durée du sujet.</li>
-            <li>Correction le lendemain, à froid, avec la grille — jamais à chaud.</li>
+            <li>Corrige-toi le lendemain, à froid, avec la grille — jamais juste après avoir fini.</li>
             <li>Sessions 2027 : écrits le 8 janvier 2027, puis une session en juin 2027 (jour non communiqué, sous réserve de la convocation). Le déroulé exact d’une session n’est pas publié : ne construis pas ta logistique sur un horaire supposé.</li>
           </ul>
         </GlassCard>

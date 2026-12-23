@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { CartouchePV } from '@/components/cartouches/CartouchePV';
 import type { CartoucheBlock } from '@/data/cartouches-data';
 
 type PVCardProps = {
@@ -8,24 +9,27 @@ type PVCardProps = {
   children: ReactNode;
 };
 
-/** Cartouche type formulaire officiel — bordures nettes, 2 colonnes, sans glassmorphism. */
+/**
+ * Cartouche modèle du catalogue — rendu unique <CartouchePV> : tableau à
+ * deux colonnes côte à côte à toutes les largeurs, comme le document
+ * officiel. La colonne gauche porte le gabarit (P.V. N°, date, qualité).
+ */
 export function PVCard({ titre, sousTitre, children }: PVCardProps) {
   return (
-    <div className='mb-4 overflow-hidden rounded-none border border-ij-border'>
-      <div className='border-b border-ij-border bg-ij-surface px-4 py-2.5'>
-        <h3 className='text-sm font-bold leading-tight text-ij-text'>{titre}</h3>
+    <div className='mb-4 overflow-hidden rounded-xl border border-ij-border bg-ij-surface shadow-ij-soft'>
+      <CartouchePV
+        leftSlot={
+          <div className='space-y-1 text-[11px] leading-tight text-ij-text-muted sm:text-xs'>
+            <p>JJ/MM/AA</p>
+            <p>à **h**</p>
+            <p className='font-medium text-ij-text'>OPJ</p>
+          </div>
+        }
+      >
+        <h3 className='font-ij-serif text-[15px] font-bold leading-snug text-ij-text sm:text-base'>{titre}</h3>
         {sousTitre ? <p className='mt-0.5 text-xs italic text-ij-accent'>{sousTitre}</p> : null}
-      </div>
-
-      <div className='flex flex-col sm:flex-row'>
-        <div className='flex w-full shrink-0 flex-col justify-start gap-2 border-ij-border p-3 text-xs text-ij-text-muted sm:w-[100px] sm:border-r md:w-[130px] lg:w-[150px] sm:border-b-0 border-b'>
-          <div className='font-bold text-ij-text'>P.V. N°</div>
-          <div>JJ/MM/AA à **h**</div>
-          <div>OPJ</div>
-        </div>
-
-        <div className='flex-1 p-3 text-sm leading-relaxed text-ij-text'>{children}</div>
-      </div>
+        <div className='mt-2 text-sm leading-relaxed text-ij-text'>{children}</div>
+      </CartouchePV>
     </div>
   );
 }

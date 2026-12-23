@@ -80,7 +80,7 @@ export function ExerciceCard({ exercice, fullAccess = false }: { exercice: Exerc
       </details>
       ) : (
         <p className='mt-3 rounded-xl bg-[#f7f7f5] p-3 text-sm text-[#5f5f64]'>
-          Corrigé et grille d’auto-notation inclus dans le Premium — la consigne reste en lecture libre.
+          Le corrigé et la grille d’auto-notation sont dans le Premium — la consigne, elle, reste en lecture libre.
         </p>
       )}
       <div className='mt-3'>
@@ -95,9 +95,8 @@ export function ExercicesGraduesSection({ fullAccess = false }: { fullAccess?: b
     <section aria-label='Exercices de production gradués'>
       <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Exercices gradués</h2>
       <p className='mt-1 text-sm text-[#5f5f64]'>
-        {TOUS_MICRO.length} micro-exercices (5 à 15 min, format jour de vacation) et {EXERCICES_PARTIELS.length}{' '}
-        exercices partiels (30 à 60 min, format premier repos). Consigne en lecture libre ; corrigé et grille en
-        Premium.
+        {TOUS_MICRO.length} micro-exercices (5 à 15 min, à faire un jour de vacation) et {EXERCICES_PARTIELS.length}{' '}
+        exercices partiels (30 à 60 min, pour ton premier jour de repos). La consigne se lit gratuitement ; le corrigé et la grille sont en Premium.
       </p>
       <h3 className={`${SERIF} mt-6 text-xl font-bold text-[#111113]`}>Micro-exercices</h3>
       <div className='mt-3 grid gap-3'>
@@ -241,8 +240,7 @@ export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: bool
     <section aria-label='Plan hebdomadaire selon les vacations'>
       <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Plan hebdomadaire : tes vacations d’abord</h2>
       <p className='mt-1 text-sm text-[#5f5f64]'>
-        Le planning suit les vacations, pas l’inverse. Charge hebdomadaire plafonnée et affichée pour chaque cycle
-        et chaque phase d’échéance.
+        Le planning suit tes vacations, pas l’inverse. Pour chaque cycle et chaque phase, la charge hebdomadaire est plafonnée — et le plafond est affiché.
       </p>
       <div className='mt-3 grid gap-3 sm:grid-cols-2'>
         {ECHEANCES_PLAN.map((e) => (
@@ -313,8 +311,7 @@ export function PlanJournalierSection({
     <section aria-label='Plan personnalisé jour par jour' className='mt-10'>
       <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Ton plan jour par jour — {cycleLabel}</h2>
       <p className='mt-1 text-sm text-[#5f5f64]'>
-        Les 14 prochains jours, datés (Europe/Paris), déroulés depuis la semaine type ci-dessus : micro les jours de
-        vacation, partiel au premier repos, sujet entier au grand repos quand la phase le prévoit, repos protégé. Charge
+        Voici tes 14 prochains jours, jour par jour, à partir de la semaine type ci-dessus : un micro-exercice les jours de vacation, un partiel à ton premier repos, un sujet entier au grand repos quand la phase le prévoit, et du repos protégé. Charge
         plafonnée à {plan.plafondMinutes} min par semaine calendaire
         {plan.semaines.map((s) => ` · semaine du ${s.semaineDebut} : ${s.totalMinutes}/${s.plafondMinutes} min`).join('')}.
       </p>
@@ -336,8 +333,7 @@ export function PlanJournalierSection({
       ) : (
         <div className='mt-4'>
           <VerrouPremium>
-            Le plan jour par jour daté (14 jours déroulés depuis tes vacations, charge plafonnée par semaine) est inclus
-            dans le Premium. La semaine type et le principe — tes vacations d’abord — restent en lecture libre.
+            Le plan jour par jour daté (tes 14 prochains jours, construits à partir de tes vacations, avec une charge plafonnée par semaine) est inclus dans le Premium. La semaine type et le principe — tes vacations d’abord — restent en lecture libre.
           </VerrouPremium>
         </div>
       )}
@@ -351,8 +347,7 @@ export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): R
     <section aria-label='Entraînement oral'>
       <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Oral : s’entraîner seul, comme en salle</h2>
       <p className='mt-1 text-sm text-[#5f5f64]'>
-        {SUJETS_ORAL.length} sujets tirés au sort, minuteur de préparation de 40 minutes, enregistrement de soi,
-        grille d’écoute sur 20 et banque de {BANQUE_QUESTIONS.length} questions types par famille.
+        Tu tires un sujet parmi {SUJETS_ORAL.length}, tu prépares en 40 minutes au minuteur, tu t’enregistres, puis tu te notes avec la grille d’écoute sur 20. En plus : une banque de {BANQUE_QUESTIONS.length} questions types, classées par famille.
       </p>
       <div className='mt-4'>
         <OralRecorder preparationMinutes={40} fallbackText={PROTOCOLE_ENREGISTREMENT[1]} />
