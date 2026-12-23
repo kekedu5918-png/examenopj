@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Voir src/app/design-system/page.tsx : gate évalué au runtime.
+export const dynamic = 'force-dynamic';
+
 export default function DesignSystemFicheV3Page() {
   if (process.env.ENABLE_DESIGN_SYSTEM !== 'true') {
     notFound();

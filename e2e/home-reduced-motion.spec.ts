@@ -62,7 +62,11 @@ test.describe('Accueil DA H — prefers-reduced-motion', () => {
     expect(animationName, 'aucune animation de révélation en reduced-motion').toBe('none');
     const chiffres = page.locator('[aria-label="Le programme en chiffres"]');
     await expect(chiffres).toContainText('168');
-    await expect(chiffres).toContainText('253');
+    // Source de vérité : quizQuestions.length (src/data/quiz-questions.ts),
+    // passé en quizTotal par src/app/page.tsx. 252 depuis le lot
+    // « corrections entraînements » (2026-12-23, suppression d'un doublon).
+    // Ne pas importer la banque ici : elle est `server-only` et lourde.
+    await expect(chiffres).toContainText('252');
   });
 });
 
@@ -117,7 +121,8 @@ test.describe('Accueil refonte Terminal — animation une fois par session', () 
     await chiffres.scrollIntoViewIfNeeded();
     await expect(chiffres).toContainText('168');
     await expect(chiffres).toContainText('46');
-    await expect(chiffres).toContainText('253');
+    // 252 = quizQuestions.length — voir commentaire dans le premier describe.
+    await expect(chiffres).toContainText('252');
 
     const tarifCard = page.locator('section[aria-labelledby="home-tarifs-title"] article').first();
     await tarifCard.scrollIntoViewIfNeeded();

@@ -92,8 +92,11 @@ function isClientEntry(source: string): boolean {
   return /^\s*(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/\s*)*['"]use client['"]/.test(source);
 }
 
-/** Fichiers atteignables depuis un composant client, transitivement. */
+let cachedReachable: Set<string> | null = null;
+
+/** Fichiers atteignables depuis un composant client, transitivement. Mémoïsé : le balayage complet de src/ est coûteux et identique entre les tests du fichier. */
 function clientReachableFiles(): Set<string> {
+  if (cachedReachable) return cachedReachable;
   const all = walk(SRC);
   const sources = new Map(all.map((f) => [f, readFileSync(f, 'utf8')]));
   const reachable = new Set<string>();
@@ -107,11 +110,15 @@ function clientReachableFiles(): Set<string> {
       if (target && !reachable.has(target)) queue.push(target);
     }
   }
+  cachedReachable = reachable;
   return reachable;
 }
 
 describe('verrouillage serveur Premium (enquêtes, examen blanc)', () => {
-  it('aucun import valeur des données Premium depuis le graphe client', () => {
+  // Timeout explicite : ce test reconstruit tout le graphe d'imports de src/
+  // (propriété structurelle, pas une mesure de performance). Le défaut
+  // Vitest de 5 000 ms est inadapté à un balayage complet du dépôt sous charge.
+  it('aucun import valeur des données Premium depuis le graphe client', { timeout: 30_000 }, () => {
     const offences: string[] = [];
     for (const file of clientReachableFiles()) {
       const source = readFileSync(file, 'utf8');

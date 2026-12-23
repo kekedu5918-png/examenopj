@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Le gate ENABLE_DESIGN_SYSTEM doit être évalué à la requête, pas figé
+// au build : sans force-dynamic, Next pré-rend le 404 en statique et
+// l'env fourni au serveur par playwright.config.ts arrive trop tard.
+export const dynamic = 'force-dynamic';
+
 const TOKENS = [
   { name: '--ij-bg', light: '#F6F7F9', dark: '#F6F7F9', role: 'Fond neutre froid' },
   { name: '--ij-surface', light: '#FDFCF9', dark: '#FDFCF9', role: 'Cartes / panels' },
