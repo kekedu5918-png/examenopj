@@ -11,6 +11,8 @@ const cgvTitle = 'Conditions générales de vente';
 const cgvDescription =
   'Offres ExamenOPJ : abonnement mensuel 4,99 € sans engagement ou Pass annuel 30 € pour 12 mois, garantie satisfait ou remboursé 14 jours. Souscription en ligne bientôt ouverte.';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: cgvTitle,
   description: cgvDescription,

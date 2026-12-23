@@ -11,6 +11,8 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 const title = 'Mentions légales';
 const description = `Éditeur, hébergement, propriété intellectuelle et données personnelles du site ${APP_NAME}, outil de révision pour l'examen OPJ.`;
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title,
   description,

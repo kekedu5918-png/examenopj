@@ -1,4 +1,4 @@
-import { PropsWithChildren, Suspense } from 'react';
+import { PropsWithChildren } from 'react';
 import type { Metadata, Viewport } from 'next';
 
 import { AnalyticsProviders } from '@/components/analytics/AnalyticsProviders';
@@ -66,15 +66,10 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
-      { url: '/icons/icon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icons/icon-16.png', sizes: '16x16', type: 'image/png' },
       { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
-    shortcut: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+    apple: [{ url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
   },
   appleWebApp: {
     capable: true,
@@ -117,16 +112,14 @@ export default async function RootLayout({ children }: PropsWithChildren) {
               Aller au contenu principal
             </a>
             <div className='flex min-h-screen flex-col'>
-              {/* Chrome personnalisé (session, Premium, série, XP) isolé
-                  derrière Suspense : il est rendu par requête et diffusé en
-                  flux, sans forcer le rendu dynamique — ni la mise en cache
-                  interdite — des pages publiques dont le contenu est
-                  identique pour tous les visiteurs. Le chrome est en
-                  position fixe : aucun décalage de mise en page pendant
-                  le chargement. */}
-              <Suspense fallback={null}>
-                <Header />
-              </Suspense>
+              {/* Chrome global : le shell (logo, navigation, J- examen)
+                  est statique et identique pour tous — il fait partie du
+                  HTML public cacheable des pages. La personnalisation
+                  (session, Premium, série, XP) est chargée côté client
+                  par Header depuis /api/header-state (no-store), après le
+                  premier rendu, sans décalage de mise en page (chrome en
+                  position fixe / sticky, espace déjà réservé). */}
+              <Header />
               <PageTransition>{children}</PageTransition>
               <FloatingQuickFlashcards />
               <Footer />

@@ -11,6 +11,8 @@ import { openGraphForPage } from '@/utils/seo-metadata';
 const title = 'Politique de confidentialité';
 const description = `Données collectées, finalités, sous-traitants, durées de conservation et droits sur le site ${APP_NAME}, outil de révision pour l'examen OPJ.`;
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title,
   description,

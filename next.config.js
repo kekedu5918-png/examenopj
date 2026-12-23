@@ -62,7 +62,7 @@ const withPWA = require('next-pwa')({
       },
     },
     {
-      urlPattern: /^https?:\/\/[^/]+\/api\/(?!correction-pv|correction-rapport|premium).*$/,
+      urlPattern: /^https?:\/\/[^/]+\/api\/(?!correction-pv|correction-rapport|premium|header-state).*$/,
       handler: 'NetworkFirst',
       options: {
         cacheName: 'api-cache',
