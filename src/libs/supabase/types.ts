@@ -549,18 +549,21 @@ export interface Database {
           user_id: string;
           email_reminders_opt_in: boolean;
           theme_hint: 'light' | 'dark' | 'system' | null;
+          exam_session: 'janvier-2027' | 'juin-2027' | null;
           updated_at: string;
         };
         Insert: {
           user_id: string;
           email_reminders_opt_in?: boolean;
           theme_hint?: 'light' | 'dark' | 'system' | null;
+          exam_session?: 'janvier-2027' | 'juin-2027' | null;
           updated_at?: string;
         };
         Update: {
           user_id?: string;
           email_reminders_opt_in?: boolean;
           theme_hint?: 'light' | 'dark' | 'system' | null;
+          exam_session?: 'janvier-2027' | 'juin-2027' | null;
           updated_at?: string;
         };
         Relationships: [];

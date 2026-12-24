@@ -122,7 +122,17 @@ describe('DailyMissionCard — badge de phase (lot 2)', () => {
   });
 
   it('après l’épreuve : aucun badge, aucun J-0 éternel', () => {
-    render(<DailyMissionCard habit={habitFor('2027-01-09')} />);
+    // Adaptation pièce « date choisie » : au 9 janvier, le défaut vise
+    // désormais juin ; on vise donc explicitement la session de janvier
+    // pour garder l'attendu métier d'origine (épreuve passée → rien).
+    const habit = assembleDailyHabit({
+      rows: emptyRows,
+      parisDay: '2027-01-09',
+      hasFullAccess: false,
+      nextLesson: null,
+      examSessionChoice: 'janvier-2027',
+    });
+    render(<DailyMissionCard habit={habit} />);
     expect(screen.queryByText(/phase Consolider/)).toBeNull();
     expect(screen.queryByText(/Phase Simulations/)).toBeNull();
     expect(screen.queryByText(/J-0/)).toBeNull();

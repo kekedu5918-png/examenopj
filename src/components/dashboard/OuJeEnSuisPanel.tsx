@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 import { useAnimatedCounter } from '@/hooks/use-animated-counter';
 import type { DailyHabit } from '@/lib/daily-habit';
+import { examSessionTargetPhrase } from '@/lib/exam-session';
 import { computeRetestMetrics, readRetestLedger } from '@/lib/retest';
 
 /**
@@ -107,11 +110,26 @@ export function OuJeEnSuisPanel({ habit }: { habit: DailyHabit }) {
           <span className='font-semibold text-ij-text'>Phase</span>
           <span className='text-[15px] text-ij-text-muted'>
             {habit.examPhase === 'consolider' && habit.daysUntilExam !== null
-              ? `Consolider — J-${habit.daysUntilExam} avant l’épreuve du 8 janvier`
+              ? `Consolider — J-${habit.daysUntilExam} avant ${examSessionTargetPhrase(habit.examSessionId)}`
               : habit.examPhase === 'simulations'
-                ? 'Simulations — dernière semaine avant l’épreuve du 8 janvier'
+                ? `Simulations — dernière semaine avant ${examSessionTargetPhrase(habit.examSessionId)}`
                 : 'Aucune phase en cours : épreuve datée passée ou session sans date précise.'}
           </span>
+        </li>
+        <li className='py-2'>
+          <Link
+            href='/methodologie/derniers-jours'
+            className={
+              habit.examPhase === 'simulations'
+                ? 'inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-ij-accent-soft px-3 py-2 text-sm font-semibold text-ij-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+                : 'inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 py-2 text-sm font-medium text-ij-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            }
+          >
+            {habit.examPhase === 'simulations'
+              ? 'Dernière semaine : ton écran de sortie'
+              : 'Derniers jours : l’écran de sortie'}
+            <ArrowRight className='size-4' aria-hidden />
+          </Link>
         </li>
         <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
           <span className='font-semibold text-ij-text'>Points à re-tester</span>

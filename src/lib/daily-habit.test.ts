@@ -450,10 +450,23 @@ describe('assembleDailyHabit — phase d’examen et J-x (lot 1 parcours candida
     expect(habitOn('2027-01-08')).toMatchObject({ examPhase: 'simulations', daysUntilExam: 0 });
   });
 
-  it('J+1 : aucune phase et aucun J-x — pas de « J-0 » éternel après l’épreuve', () => {
-    const habit = habitOn('2027-01-09');
+  it('J+1 (session de janvier visée explicitement) : aucune phase et aucun J-x — pas de « J-0 » éternel après l’épreuve', () => {
+    // Adaptation pièce « date choisie » : sans choix, le défaut vise
+    // désormais la session suivante (juin) dès le 9 janvier — l'ancien
+    // attendu « phase null au 9 janvier » supposait la constante globale
+    // unique. Avec la session de janvier visée, l'attendu métier est
+    // inchangé : après l'épreuve, ni phase ni J-x.
+    const habit = habitOn('2027-01-09', { examSessionChoice: 'janvier-2027' });
     expect(habit.examPhase).toBeNull();
     expect(habit.daysUntilExam).toBeNull();
+  });
+
+  it('J+1 sans choix : le défaut vise la session de juin (ancre), phase consolider', () => {
+    const habit = habitOn('2027-01-09');
+    expect(habit.examSessionId).toBe('juin-2027');
+    expect(habit.examSessionIsPlanningAnchor).toBe(true);
+    expect(habit.examPhase).toBe('consolider');
+    expect(habit.daysUntilExam).toBe(143); // 9 janvier → 1er juin 2027
   });
 
   it('quête « chaine » (fusion chaine-essentiel) : transmise au compositeur, Consolider uniquement', () => {
@@ -471,7 +484,9 @@ describe('assembleDailyHabit — phase d’examen et J-x (lot 1 parcours candida
   });
 
   it('valeur plafonnée fournie par l’appelant (0 après l’épreuve) ne ressuscite pas la phase', () => {
-    const habit = habitOn('2027-01-09', { daysUntilExam: 0 });
+    // Session de janvier visée explicitement : voir le test J+1 ci-dessus
+    // pour la justification de l'adaptation (défaut = session suivante).
+    const habit = habitOn('2027-01-09', { daysUntilExam: 0, examSessionChoice: 'janvier-2027' });
     expect(habit.examPhase).toBeNull();
     expect(habit.daysUntilExam).toBeNull();
   });
@@ -480,6 +495,61 @@ describe('assembleDailyHabit — phase d’examen et J-x (lot 1 parcours candida
     const habit = habitOn('2027-06-15', { examDate: null });
     expect(habit.examPhase).toBeNull();
     expect(habit.daysUntilExam).toBeNull();
+  });
+});
+
+describe('assembleDailyHabit — session visée choisie (pièce « date choisie »)', () => {
+  const habitOn = (parisDay: string, extra: Record<string, unknown> = {}) =>
+    assembleDailyHabit({
+      rows: emptyRows,
+      parisDay,
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date(`${parisDay}T10:00:00Z`),
+      ...extra,
+    });
+
+  it('choix juin explicite : phase et J-x calculés sur l’ancre du 1er juin, drapeaux exposés', () => {
+    const habit = habitOn('2026-12-24', { examSessionChoice: 'juin-2027' });
+    expect(habit.examSessionId).toBe('juin-2027');
+    expect(habit.examSessionIsPlanningAnchor).toBe(true);
+    expect(habit.examSessionEffectiveParisDay).toBe('2027-06-01');
+    expect(habit.examPhase).toBe('consolider');
+    expect(habit.daysUntilExam).toBe(159); // 24 décembre 2026 → 1er juin 2027
+  });
+
+  it('choix juin : bascule Simulations à J-7 de l’ancre (25 mai 2027), J-0 le 1er juin', () => {
+    expect(habitOn('2027-05-24', { examSessionChoice: 'juin-2027' })).toMatchObject({
+      examPhase: 'consolider',
+      daysUntilExam: 8,
+    });
+    expect(habitOn('2027-05-25', { examSessionChoice: 'juin-2027' })).toMatchObject({
+      examPhase: 'simulations',
+      daysUntilExam: 7,
+    });
+    expect(habitOn('2027-06-01', { examSessionChoice: 'juin-2027' })).toMatchObject({
+      examPhase: 'simulations',
+      daysUntilExam: 0,
+    });
+    expect(habitOn('2027-06-02', { examSessionChoice: 'juin-2027' }).examPhase).toBeNull();
+  });
+
+  it('non-régression défaut janvier : le 24 décembre 2026, session janvier, consolider J-15', () => {
+    const habit = habitOn('2026-12-24');
+    expect(habit.examSessionId).toBe('janvier-2027');
+    expect(habit.examSessionIsPlanningAnchor).toBe(false);
+    expect(habit.examSessionEffectiveParisDay).toBe('2027-01-08');
+    expect(habit.examPhase).toBe('consolider');
+    expect(habit.daysUntilExam).toBe(15);
+  });
+
+  it('examDate explicite garde la précédence sur le choix de session', () => {
+    const habit = habitOn('2026-12-24', {
+      examSessionChoice: 'juin-2027',
+      examDate: new Date('2027-01-08T08:00:00+01:00'),
+    });
+    expect(habit.examPhase).toBe('consolider');
+    expect(habit.daysUntilExam).toBe(15); // date de janvier, pas l'ancre de juin
   });
 });
 

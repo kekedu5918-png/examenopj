@@ -18,6 +18,7 @@ export const METHODO_SOUS_PAGES: readonly { href: string; label: string }[] = [
   { href: '/methodologie/erreurs', label: 'Erreurs fréquentes' },
   { href: '/methodologie/grilles', label: 'Grilles /20' },
   { href: '/methodologie/jour-j', label: 'Jour J' },
+  { href: '/methodologie/derniers-jours', label: 'Derniers jours' },
   { href: '/methodologie/exercices', label: 'Exercices gradués' },
   { href: '/methodologie/copies-annotees', label: 'Copies annotées' },
   { href: '/methodologie/plan-hebdomadaire', label: 'Plan hebdomadaire' },

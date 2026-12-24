@@ -6,6 +6,7 @@ import { Check } from 'lucide-react';
 import { AccountLearningShortcuts } from '@/components/account/AccountLearningShortcuts';
 import { AccountSectionCard } from '@/components/account/AccountSectionCard';
 import { EngagementPreferencesCard } from '@/components/account/EngagementPreferencesCard';
+import { ExamSessionPicker } from '@/components/account/ExamSessionPicker';
 import { AccountCheckoutSuccessAnalytics } from '@/components/analytics/CheckoutReturnAnalytics';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { Button } from '@/components/ui/button';
@@ -101,6 +102,14 @@ export default async function AccountPage({
             description='Vous gardez le contrôle : activation explicite, conformité RGPD.'
           >
             <EngagementPreferencesCard />
+          </AccountSectionCard>
+
+          <AccountSectionCard
+            id='preferences-session'
+            title='Session visée'
+            description='La session d’examen sur laquelle se calent ta phase et ton compte à rebours.'
+          >
+            <ExamSessionPicker variant='card' />
           </AccountSectionCard>
 
           <AccountSectionCard

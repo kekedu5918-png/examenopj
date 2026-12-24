@@ -10,6 +10,11 @@ import {
   type QuizRow,
 } from '@/lib/daily-habit';
 import { getDaysUntilExam } from '@/lib/exam-countdown';
+import {
+  type ExamSessionId,
+  isExamSessionId,
+  resolveExamSession,
+} from '@/lib/exam-session';
 import { parisDayId, xpForMissionComplete, xpForMissionQuest } from '@/lib/habit';
 import {
   awardXpIdempotent,
@@ -100,12 +105,40 @@ async function getReservedToday(
   }
 }
 
+/**
+ * Session visée du compte (colonne `exam_session`, pièce « date
+ * choisie »). Lecture tolérante : colonne pas encore migrée, ligne
+ * absente ou valeur inconnue → choix `null` (résolution par défaut),
+ * jamais d'échec de page.
+ */
+async function getAccountExamSessionChoice(
+  supabase: SupabaseClient<any>,
+  userId: string,
+): Promise<ExamSessionId | null> {
+  try {
+    const { data, error } = await supabase
+      .from('user_engagement_preferences')
+      .select('exam_session')
+      .eq('user_id', userId)
+      .maybeSingle();
+    if (error) return null;
+    const value = (data as { exam_session?: unknown } | null)?.exam_session;
+    return isExamSessionId(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getDailyHabit(
   userId: string,
   nextLesson: { title: string; href: string } | null,
 ): Promise<DailyHabit> {
   const supabase = (await createSupabaseServerClient()) as unknown as SupabaseClient<any>;
   const parisDay = parisDayId();
+  const examSessionChoice = await getAccountExamSessionChoice(supabase, userId);
+  // Date effective de la session visée, pour le compte à rebours plafonné
+  // (la phase, elle, est déduite de l'écart signé dans l'assemblage).
+  const resolvedSession = resolveExamSession(examSessionChoice, new Date());
 
   const [journalRes, quizRes, cardsRes, masteryRes, lessonsRes, xpRes, access, reservedToday] =
     await Promise.all([
@@ -143,11 +176,12 @@ export async function getDailyHabit(
     ]);
 
   const habit = assembleDailyHabit({
-    // Phase/J-x (lot 1) : compte à rebours de la date globale, calculé en
-    // mémoire — aucune requête supplémentaire. La phase elle-même est
-    // déduite de l'écart signé dans l'assemblage (la valeur plafonnée de
+    // Phase/J-x (lot 1) : compte à rebours de la date effective de la
+    // session visée, calculé en mémoire. La phase elle-même est déduite
+    // de l'écart signé dans l'assemblage (la valeur plafonnée de
     // getDaysUntilExam vaudrait encore 0 après l'épreuve).
-    daysUntilExam: getDaysUntilExam(),
+    daysUntilExam: getDaysUntilExam(resolvedSession.effectiveDate),
+    examSessionChoice,
     rows: {
       journal: (journalRes.data ?? []) as JournalRow[],
       quizAttempts: (quizRes.data ?? []) as QuizRow[],

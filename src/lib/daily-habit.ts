@@ -1,10 +1,13 @@
-import { EXAM_OFFICIAL_DATE } from '@/constants/site';
 import { themeShortLabel } from '@/data/fascicules-list';
 import {
   type ExamPhase,
   getExamPhaseForParisDay,
   getSignedDaysUntilExamForParisDay,
 } from '@/lib/exam-phase';
+import {
+  type ExamSessionId,
+  resolveExamSession,
+} from '@/lib/exam-session';
 import {
   addDaysToDayId,
   computeStreak,
@@ -86,6 +89,17 @@ export type DailyHabit = {
    * l'épreuve on n'affiche pas un « J-0 » éternel.
    */
   daysUntilExam: number | null;
+  /**
+   * Session visée résolue pour ce jour (pièce « date choisie ») : choix
+   * explicite du candidat ou, à défaut, session la plus proche non
+   * passée. Sert uniquement aux libellés (badges, liens) — la phase et
+   * le J-x ci-dessus restent la source des calculs.
+   */
+  examSessionId: ExamSessionId;
+  /** Vrai quand la session visée est juin 2027 : date = ancre de planification, pas un jour officiel. */
+  examSessionIsPlanningAnchor: boolean;
+  /** Jour Paris de la date effective de la session visée. */
+  examSessionEffectiveParisDay: string;
   streak: StreakState;
   mission: DailyMission;
   readiness: ReadinessIndex;
@@ -189,10 +203,18 @@ export function assembleDailyHabit(input: {
   now?: Date;
   /**
    * Date d'épreuve datée à utiliser pour la phase (lot 1). Par défaut la
-   * constante globale `EXAM_OFFICIAL_DATE` ; `null` explicite = aucune
-   * session datée (cas juin 2027) → aucune phase.
+   * date effective de la session visée (voir `examSessionChoice`) ;
+   * `null` explicite = aucune session datée → aucune phase.
    */
   examDate?: Date | null;
+  /**
+   * Session visée par le candidat (pièce « date choisie »). Précédence :
+   * si `examDate` est explicitement fourni (y compris `null`), il fait
+   * foi et le comportement historique est inchangé ; sinon la date
+   * effective vient de `resolveExamSession(examSessionChoice, jour Paris
+   * de la mission)` — choix explicite, ou session la plus proche.
+   */
+  examSessionChoice?: ExamSessionId | null;
   /**
    * Compte à rebours plafonné fourni par l'appelant serveur
    * (`getDaysUntilExam()`, aucune requête nouvelle). Il ne sert qu'à
@@ -219,8 +241,15 @@ export function assembleDailyHabit(input: {
 }): DailyHabit {
   const { rows, parisDay } = input;
   // Phase du jour (lot 1) : écart signé entre le jour Paris de la mission
-  // et la date d'épreuve globale — voir `exam-phase.ts` (bascule V1).
-  const examDate = input.examDate === undefined ? EXAM_OFFICIAL_DATE : input.examDate;
+  // et la date d'épreuve — voir `exam-phase.ts` (bascule V1). La date
+  // effective vient de la session visée résolue pour le jour Paris de la
+  // mission, sauf `examDate` explicite qui garde la précédence (voir
+  // l'input `examSessionChoice`).
+  const resolvedSession = resolveExamSession(
+    input.examSessionChoice ?? null,
+    new Date(`${parisDay}T12:00:00Z`),
+  );
+  const examDate = input.examDate === undefined ? resolvedSession.effectiveDate : input.examDate;
   const signedDaysUntilExam = getSignedDaysUntilExamForParisDay(parisDay, examDate);
   const examPhase = getExamPhaseForParisDay(parisDay, examDate);
   const daysUntilExam: number | null =
@@ -421,6 +450,9 @@ export function assembleDailyHabit(input: {
     parisDay,
     examPhase,
     daysUntilExam,
+    examSessionId: resolvedSession.id,
+    examSessionIsPlanningAnchor: resolvedSession.isPlanningAnchor,
+    examSessionEffectiveParisDay: resolvedSession.session.effectiveParisDay,
     streak,
     mission,
     readiness,

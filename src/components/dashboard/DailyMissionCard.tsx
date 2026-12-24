@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 
+import { ExamSessionPicker } from '@/components/account/ExamSessionPicker';
 import { useAnimatedCounter, usePrefersReducedMotionSafe } from '@/hooks/use-animated-counter';
 import { AnalyticsEvents, track } from '@/lib/analytics/events';
 import type { DailyHabit } from '@/lib/daily-habit';
+import { examSessionTargetPhrase } from '@/lib/exam-session';
 import {
   applyChaineProgressToMission,
   applyTargetedSessionToMission,
@@ -45,11 +47,15 @@ const DAY_LONG = new Intl.DateTimeFormat('fr-FR', {
  * datée) → aucun badge, jamais de « J-0 » éternel.
  */
 function phaseBadge(habit: DailyHabit): string | null {
+  // Libellés issus de la session visée résolue : pour janvier, les
+  // textes historiques exacts ; pour juin, la formulation « repère de
+  // planification » (jamais une date d'épreuve inventée).
+  const target = examSessionTargetPhrase(habit.examSessionId);
   if (habit.examPhase === 'simulations') {
-    return 'Phase Simulations — dernière semaine avant l’épreuve du 8 janvier';
+    return `Phase Simulations — dernière semaine avant ${target}`;
   }
   if (habit.examPhase === 'consolider' && habit.daysUntilExam !== null) {
-    return `Mission du jour · phase Consolider — J-${habit.daysUntilExam} avant l’épreuve du 8 janvier`;
+    return `Mission du jour · phase Consolider — J-${habit.daysUntilExam} avant ${target}`;
   }
   return null;
 }
@@ -212,6 +218,28 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
           {badge}
         </p>
       ) : null}
+      <ExamSessionPicker variant='inline' />
+      {habit.examPhase === 'simulations' ? (
+        <p className='mt-3 rounded-lg bg-ij-accent-soft px-3 py-2.5'>
+          <Link
+            href='/methodologie/derniers-jours'
+            className='inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          >
+            Dernière semaine : ton écran de sortie
+            <ArrowRight className='size-4' aria-hidden />
+          </Link>
+        </p>
+      ) : (
+        <p className='mt-1'>
+          <Link
+            href='/methodologie/derniers-jours'
+            className='inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 py-2 text-sm font-medium text-ij-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          >
+            Derniers jours : l’écran de sortie
+            <ArrowRight className='size-4' aria-hidden />
+          </Link>
+        </p>
+      )}
       <div className='flex flex-wrap items-end justify-between gap-3'>
         <div>
           <p className='h-eyebrow'>
