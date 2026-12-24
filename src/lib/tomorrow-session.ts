@@ -59,6 +59,18 @@ export function targetedSessionHref(pointKey: string): string {
   return '/entrainement/quiz';
 }
 
+/**
+ * Barème E2 et justifications (lot 6 du plan « parcours candidat ») :
+ * aucun point du registre ne relève aujourd'hui d'une épreuve — les
+ * `pointKey` sont préfixés `quiz-theme:`, `card-theme:` ou `par-coeur:`
+ * (et `theme:` côté bilan), et l'examen blanc ne produit aucun outcome
+ * de re-test. La justification ci-dessous ne cite donc aucun poste du
+ * barème E2 (articulation / PV / rapport), et aucun rattachement n'est
+ * inventé pour l'y brancher. Si un point « épreuve » apparaît un jour,
+ * sa justification devra nommer le poste suivi de l'étiquette
+ * « barème du site — reconstruit » — jamais un chiffre de barème seul.
+ * Garde-fou automatisé : `bareme-e2-justifications.test.ts`.
+ */
 export function justificationFor(pointLabel: string, errorCount: number, sessionCount: number): string {
   return `${errorCount} erreur${errorCount > 1 ? 's' : ''} sur ${pointLabel}, en ${sessionCount} session${sessionCount > 1 ? 's' : ''} sur ${ELIGIBILITY_WINDOW_DAYS} jours`;
 }

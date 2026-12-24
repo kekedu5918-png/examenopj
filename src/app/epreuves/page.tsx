@@ -63,7 +63,7 @@ const epreuves = [
     icon: Mic,
     attendus: [
       '40 minutes pour préparer : faits, cadre, actes accomplis, demandes.',
-      'Un exposé en 5 blocs : chapeau, faits, qualifications, actes, demandes — le magistrat décide, tu proposes.',
+      'Un exposé en 3 temps (chapeau, déroulé circonstancié, suites judiciaires), préparé avec l’aide-mémoire en 5 blocs qui en dérive — le magistrat décide, tu proposes.',
       'Puis ses questions : réponses courtes, justifiées par le texte.',
     ],
     accent: 'from-ij-accent-soft to-transparent border-ij-accent/20',

@@ -34,7 +34,7 @@ AFFAIRE : C/ Paul DESVIGNES
 
 REFERENCE : - Initiative du service.
 
-P. JOINTES : Une procédure n° 20AA/1000 comprenant 23 procès verbaux et leurs annexes, ainsi que sa copie et un scellé transmis au Greffe.
+P. JOINTES : Une procédure n° 20AA/1000 comprenant 22 procès verbaux et leurs annexes, ainsi que sa copie et un scellé transmis au Greffe.
 
 J'ai l'honneur de vous rendre compte des résultats de l'enquête diligentée en flagrant délit avec l'assistance des gardiens de la paix A et B du service, et pour laquelle vous avez été constamment informé.`,
   },

@@ -1,3 +1,4 @@
+import { STRUCTURE_RAPPORT_A14, STRUCTURE_RAPPORT_A14_JUGE_INSTRUCTION } from '@/data/rapport-synthese-trame';
 import type { SujetRapportSynthese } from '@/data/sujets-rapport-synthese';
 import type { SujetRedactionPV } from '@/data/sujets-redaction-pv';
 import type { CorrigeAnnote } from '@/types/pv';
@@ -482,18 +483,7 @@ Rédigez le procès-verbal de notification de placement en garde à vue : cadre 
 // Atelier rapport de synthèse — 3 sujets (intermédiaire → avancé)
 // ---------------------------------------------------------------------------
 
-const STRUCTURE_RAPPORT = [
-  'En-tête rapport (service, destinataire)',
-  'Objet du rapport et affaire (C/ …)',
-  'Exposé des faits (chronologie)',
-  'L’enquête : actes accomplis et éléments recueillis',
-  'Éléments à charge',
-  'Éléments à décharge',
-  'Qualifications pénales proposées et base légale',
-  'Situation actuelle du mis en cause',
-  'Propositions de suites',
-  'Formule de clôture, signature, destinataires',
-];
+const STRUCTURE_RAPPORT = STRUCTURE_RAPPORT_A14;
 
 export const SUJETS_RAPPORT_LOT4: SujetRapportSynthese[] = [
   {
@@ -674,17 +664,7 @@ Dernière audition : M. TAUZIN revient sur ses déclarations et reconnaît l’i
     titre: 'Affaire du parking — Viol aggravé, commission rogatoire',
     contexte:
       'Une jeune femme regagnant son domicile après une soirée en discothèque est agressée sexuellement sous la menace d’un couteau le 26 octobre vers 5 h 30. Les premières investigations en flagrance (plainte, examen médical, constatations, portrait-robot, vidéoprotection montrant un véhicule dont une aile est d’une couleur différente) ne permettent pas d’identifier l’auteur. Une information judiciaire est ouverte contre X du chef de viol commis avec usage ou menace d’une arme ; une commission rogatoire est transmise au service le 31 octobre. Le 2 novembre, un autre service interpelle, pour une conduite sous l’empire d’un état alcoolique, un individu correspondant au portrait-robot et conduisant un véhicule semblable à celui des images. Le rapport de synthèse est destiné au juge d’instruction, sous couvert de la voie hiérarchique.',
-    structureAttendue: [
-      'En-tête rapport (service, destinataire : juge d’instruction, sous couvert de la voie hiérarchique)',
-      'Objet, affaire, référence de la commission rogatoire et pièces jointes',
-      'Les faits : agression et premières investigations en flagrance',
-      'L’enquête sur commission rogatoire : identification différée et reprise de la garde à vue',
-      'Éléments à charge',
-      'Éléments à décharge et points restant à vérifier',
-      'Qualification retenue à l’ouverture de l’information et éléments la confortant',
-      'Situation actuelle du mis en cause et scellés transmis',
-      'Formule de clôture, signature, destinataires des exemplaires',
-    ],
+    structureAttendue: [...STRUCTURE_RAPPORT_A14_JUGE_INSTRUCTION],
     dureeConseillee: 120,
     difficulte: 'avance',
     isPremium: true,

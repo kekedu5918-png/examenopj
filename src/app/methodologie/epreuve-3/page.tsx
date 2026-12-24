@@ -7,9 +7,9 @@ import { getContentAccess } from '@/features/access/get-content-access';
 import { DECOUPAGE_ORAL_PREP } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
-const title = 'Méthode oral OPJ — préparation 40 min découpée, exposé en 5 blocs | ExamenOPJ';
+const title = 'Méthode oral OPJ — préparation 40 min découpée, exposé en 3 temps | ExamenOPJ';
 const description =
-  'Oral OPJ (compte rendu téléphonique à un magistrat, 40 min de préparation + 20 min, coefficient 1) : découpage de la préparation, canevas d’exposé en 5 blocs, questions à anticiper, entraînement enregistré.';
+  'Oral OPJ (compte rendu téléphonique à un magistrat, 40 min de préparation + 20 min, coefficient 1) : découpage de la préparation, exposé en 3 temps (chapeau, déroulé circonstancié, suites judiciaires), questions à anticiper, entraînement enregistré.';
 
 export const metadata: Metadata = {
   // Titre absolu (lot cap-9, A-S3) : la marque figure déjà dans `title`,
@@ -33,9 +33,15 @@ export default async function MethodoEpreuve3Page() {
         regle={
           <>
             <p>
-              <strong className='text-ij-text'>L’exposé suit 5 blocs, toujours dans le même ordre :</strong> chapeau (qui je suis,
+              <strong className='text-ij-text'>La référence, c’est la trame officielle en 3 temps :</strong> chapeau introductif
+              → déroulé circonstancié (flèche temporelle) → suites judiciaires envisageables. C’est la trame de la fiche de
+              formation « Le compte rendu téléphonique au parquet » et de la « Synthèse de la méthodologie de l’épreuve oral ».
+            </p>
+            <p>
+              Aide-mémoire dérivé de cette trame, dans le même ordre : l’exposé en 5 blocs — chapeau (qui je suis,
               service, affaire — environ 20 secondes) → faits chronologiques → qualifications avec articles → actes accomplis et
-              état de l’enquête → demandes et suites proposées.
+              état de l’enquête → demandes et suites proposées. Les blocs 2 à 4 détaillent le déroulé circonstancié, le bloc 5
+              ouvre les suites : ce découpage sert à ne rien oublier, il ne remplace pas la trame en 3 temps.
             </p>
             <p>
               Tu proposes, le magistrat décide : demandes précises (prolongation, présentation, actes à accomplir), jamais de décision

@@ -199,8 +199,8 @@ export const DECOUPAGE_ORAL_PREP: readonly SegmentTemps[] = [
     plage: '20 – 30 min',
     debutMin: 20,
     finMin: 30,
-    tache: 'Canevas d’exposé en 5 blocs',
-    detail: 'Chapeau (qui je suis, service, affaire) → faits → qualifications → actes et état de l’enquête → demandes et suites proposées.',
+    tache: 'Canevas d’exposé — trame en 3 temps',
+    detail: 'Trame officielle en 3 temps (chapeau → déroulé circonstancié → suites judiciaires), préparée avec l’aide-mémoire en 5 blocs qui en dérive : chapeau (qui je suis, service, affaire) → faits → qualifications → actes et état de l’enquête → demandes et suites proposées.',
   },
   {
     plage: '30 – 40 min',
@@ -212,7 +212,12 @@ export const DECOUPAGE_ORAL_PREP: readonly SegmentTemps[] = [
   },
 ] as const;
 
-/** Les 5 blocs de l’exposé oral, toujours dans le même ordre (méthode de base, gratuit). */
+/**
+ * Les 5 blocs de l’exposé oral : aide-mémoire dérivé de la trame officielle
+ * en 3 temps (chapeau introductif → déroulé circonstancié → suites
+ * judiciaires envisageables), qui reste la structure de référence.
+ * Les blocs 2 à 4 détaillent le déroulé, le bloc 5 ouvre les suites.
+ */
 export const ORAL_BLOCS_EXPOSE: readonly { titre: string; detail: string }[] = [
   { titre: 'Chapeau', detail: 'Qui je suis, mon service, l’affaire — environ 20 secondes.' },
   { titre: 'Faits chronologiques', detail: 'Les faits, dans l’ordre, heures à l’appui, sans digression.' },
@@ -374,7 +379,7 @@ export const ERREUR_FAMILLES: readonly FamilleErreur[] = [
     exempleFautif: '« Alors euh, en fait, on a été appelés pour un truc, et du coup on a mis le gars en garde à vue. »',
     annotation:
       'À l’oral, tu rends compte à un magistrat : chapeau complet, faits chronologiques, qualifications avec articles, demandes précises — sans familiarité et sans lire ton brouillon.',
-    correction: 'Chapeau en 20 secondes, 5 blocs dans l’ordre, réponses courtes justifiées par le texte ; savoir dire « je vérifie dans le code » plutôt que bluffer.',
+    correction: 'Chapeau en 20 secondes, trame en 3 temps tenue (aide-mémoire en 5 blocs dans l’ordre), réponses courtes justifiées par le texte ; savoir dire « je vérifie dans le code » plutôt que bluffer.',
     fiche: { href: '/methodologie/epreuve-3', label: 'Méthode épreuve 3 — oral' },
     exercice: { href: '/methodologie/epreuve-3', label: 'S’entraîner à l’oral seul' },
   },

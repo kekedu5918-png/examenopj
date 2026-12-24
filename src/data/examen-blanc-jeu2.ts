@@ -1,4 +1,5 @@
 import type { ExamenBlancSujet } from '@/data/examen-blanc-types';
+import { GRILLE_CONTROLE_METHODE_ORAL } from '@/data/methodo/grille-controle-methode-oral';
 
 import 'server-only';
 
@@ -329,6 +330,7 @@ export const EXAMEN_BLANC_JEU2_SUJETS: ExamenBlancSujet[] = [
       { critere: 'Actes restants et suites judiciaires', points: 4, attendu: 'Actes hiérarchisés : audition de Karim T., perquisitions dans les formes de l’article 76, saisies et scellés, confrontation éventuelle, compte rendu au procureur ; suites proposées sans décider à la place du magistrat (COPJ, présentation, classement partiel).' },
       { critere: 'Réponses aux questions et relances du jury', points: 3, attendu: 'Réponses exactes sur les délais, les droits et les nullités encourues ; « je vérifierais » plutôt qu’une invention ; écoute et reformulation des questions.' },
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
     corrige: [
       {
         titre: 'Exposé attendu — Chapeau et qualification',

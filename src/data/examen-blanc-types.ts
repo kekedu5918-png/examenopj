@@ -38,6 +38,13 @@ export type ExamenBlancSujet = {
     tableau?: { colonnes: string[]; lignes: string[][] };
   }[];
   autoEvaluation: string[];
+  /**
+   * Grille de contrôle de la méthode orale (sujets oraux uniquement) :
+   * checklist cochable des 8 points du chapeau et des items critiques du
+   * canevas, en plus de la grille /20. Livrée avec la correction, jamais
+   * avant soumission.
+   */
+  grilleControleMethode?: readonly string[];
   /** Simulation jury de l'oral : questions, relances, attendus. */
   jury?: JuryQuestion[];
 };
@@ -45,12 +52,15 @@ export type ExamenBlancSujet = {
 /** Sujet tel que transmis au candidat Premium avant soumission. */
 export type ExamenBlancSujetPublic = Omit<
   ExamenBlancSujet,
-  'grille' | 'grilleTitre' | 'corrige' | 'autoEvaluation' | 'jury'
+  'grille' | 'grilleTitre' | 'corrige' | 'autoEvaluation' | 'grilleControleMethode' | 'jury'
 > & {
   juryQuestions?: Omit<JuryQuestion, 'attendu'>[];
 };
 
 /** Ce qui n'est livré qu'après soumission de la copie. */
-export type ExamenBlancCorrection = Pick<ExamenBlancSujet, 'grille' | 'grilleTitre' | 'corrige' | 'autoEvaluation'> & {
+export type ExamenBlancCorrection = Pick<
+  ExamenBlancSujet,
+  'grille' | 'grilleTitre' | 'corrige' | 'autoEvaluation' | 'grilleControleMethode'
+> & {
   juryAttendus: { id: string; attendu: string }[];
 };

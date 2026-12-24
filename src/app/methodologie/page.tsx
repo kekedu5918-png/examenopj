@@ -41,7 +41,7 @@ const SOUS_RUBRIQUES = [
     href: '/methodologie/epreuve-3',
     icon: Compass,
     titre: 'Oral — 40 min + 20 min, coefficient 1',
-    texte: 'Les 40 minutes de préparation découpées, l’exposé en 5 blocs, l’entraînement seul, enregistré.',
+    texte: 'Les 40 minutes de préparation découpées, l’exposé en 3 temps (aide-mémoire en 5 blocs), l’entraînement seul, enregistré.',
   },
   {
     href: '/methodologie/erreurs',

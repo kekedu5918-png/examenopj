@@ -1,86 +1,64 @@
-function Block({
-  borderClass,
-  title,
-  items,
-}: {
-  borderClass: string;
-  title: string;
-  items: readonly string[];
-}) {
-  return (
-    <div className={`mb-4 rounded-r-xl border border-ij-border bg-ij-surface p-6 pl-5 ${borderClass}`}>
-      <h3 className='mb-4 font-display text-lg font-bold text-ij-text'>{title}</h3>
-      <ul className='space-y-2.5 text-sm text-ij-text-muted'>
-        {items.map((line) => (
-          <li key={line} className='flex gap-2'>
-            <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ij-accent-soft' aria-hidden />
-            <span>{line}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+import {
+  PHRASE_ACCROCHE_RAPPORT,
+  PHRASE_CONCLUSION_QUALIFICATION_RAPPORT,
+  PHRASE_CONCLUSION_SUITES_RAPPORT,
+  TRAME_RAPPORT_POINTS,
+  TRAME_RAPPORT_REFERENCE,
+} from '@/data/rapport-synthese-trame';
 
-const bloc1 = [
-  'Service / Unité',
-  'Numéro de procédure',
-  'Objet : Rapport de synthèse relatif à…',
-  'Qualification des faits',
-  'Destinataire : Monsieur / Madame le Procureur de la République',
-] as const;
-
-const bloc2 = [
-  'Circonstances de la saisine',
-  'Nature des faits',
-  'Qualifications retenues avec circonstances aggravantes',
-  'Cadre juridique (flagrance, préliminaire, etc.)',
-] as const;
-
-const bloc3 = [
-  "Chronologie des actes d'enquête effectués",
-  'Résultats des investigations',
-  'Éléments à charge et à décharge',
-  'Scellés constitués (liste)',
-] as const;
-
-const bloc4 = [
-  'Mis en cause : identité complète, statut procédural (GAV, libre), antécédents, déclarations résumées',
-  'Victimes : identité, préjudice (matériel, physique, moral), ITT, constitution partie civile',
-  'Témoins : identité, déclarations résumées',
-] as const;
-
-const bloc5 = [
-  'Synthèse des charges retenues contre chaque mis en cause',
-  'Suites judiciaires proposées ou sollicitées',
-  "Date et signature de l'OPJ",
-] as const;
-
+/**
+ * Schéma du rapport de synthèse : la trame complète du support
+ * A14_04_Rapp_synth_1024 (16 points de passage), source unique partagée
+ * avec l'atelier Premium, les sujets d'entraînement et la correction IA
+ * (`@/data/rapport-synthese-trame`). Les rapports des enquêtes Alpha et
+ * Bravo sont les exemplaires remplis de cette même trame.
+ */
 export function RapportSyntheseSchema() {
   return (
     <div className='rounded-2xl border border-ij-border bg-ij-surface/40 p-4 md:p-6'>
-      <Block borderClass='border-l-4 border-l-ij-accent' title='Bloc 1 — En-tête' items={bloc1} />
-      <Block borderClass='border-l-4 border-l-ij-warning' title='Bloc 2 — Rappel des faits' items={bloc2} />
-      <Block
-        borderClass='border-l-4 border-l-ij-success'
-        title="Bloc 3 — Déroulement de l'enquête"
-        items={bloc3}
-      />
-      <Block
-        borderClass='border-l-4 border-l-ij-accent'
-        title='Bloc 4 — Situation des personnes'
-        items={bloc4}
-      />
-      <div className='rounded-r-xl border border-ij-border border-l-4 border-l-ij-accent bg-ij-surface p-6 pl-5'>
-        <h3 className='mb-4 font-display text-lg font-bold text-ij-text'>Bloc 5 — Conclusion</h3>
-        <ul className='space-y-2.5 text-sm text-ij-text-muted'>
-          {bloc5.map((line) => (
-            <li key={line} className='flex gap-2'>
-              <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ij-warning/60' aria-hidden />
-              <span>{line}</span>
-            </li>
-          ))}
-        </ul>
+      <p className='mb-6 text-sm leading-relaxed text-ij-text-muted'>
+        Le rapport suit la trame du modèle de formation ({TRAME_RAPPORT_REFERENCE}) : 16 points de passage, dans cet
+        ordre, avec des phrases types imposées. C&apos;est cette structure — et elle seule — qui est attendue le jour J.
+      </p>
+
+      <ol className='space-y-3'>
+        {TRAME_RAPPORT_POINTS.map((point) => (
+          <li
+            key={point.numero}
+            className='rounded-r-xl border border-ij-border border-l-4 border-l-ij-accent bg-ij-surface p-4 pl-5'
+          >
+            <h3 className='font-display text-base font-bold text-ij-text'>
+              {point.numero}. {point.titre}
+            </h3>
+            <p className='mt-1 text-sm leading-relaxed text-ij-text-muted'>{point.detail}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div className='mt-6 space-y-4'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Les phrases types, mot pour mot</h3>
+        <blockquote className='rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm leading-relaxed text-ij-text'>
+          <span className='mb-1 block text-xs font-bold uppercase tracking-wide text-ij-text-muted'>
+            Accroche (point 9)
+          </span>
+          {PHRASE_ACCROCHE_RAPPORT}
+        </blockquote>
+        <blockquote className='rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm leading-relaxed text-ij-text'>
+          <span className='mb-1 block text-xs font-bold uppercase tracking-wide text-ij-text-muted'>
+            Conclusion — qualification (point 12)
+          </span>
+          {PHRASE_CONCLUSION_QUALIFICATION_RAPPORT}
+        </blockquote>
+        <blockquote className='rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm leading-relaxed text-ij-text'>
+          <span className='mb-1 block text-xs font-bold uppercase tracking-wide text-ij-text-muted'>
+            Conclusion — suites (point 13)
+          </span>
+          {PHRASE_CONCLUSION_SUITES_RAPPORT}
+        </blockquote>
+        <p className='text-sm leading-relaxed text-ij-text-muted'>
+          Et dans L&apos;ENQUETE, toute mesure prise avec l&apos;accord du parquet s&apos;introduit par « Suite à votre
+          accord, … ».
+        </p>
       </div>
     </div>
   );

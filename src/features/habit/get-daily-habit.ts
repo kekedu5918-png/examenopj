@@ -8,6 +8,7 @@ import {
   type MasteryRow,
   type QuizRow,
 } from '@/lib/daily-habit';
+import { getDaysUntilExam } from '@/lib/exam-countdown';
 import { parisDayId, xpForMissionComplete, xpForMissionQuest } from '@/lib/habit';
 import {
   awardXpIdempotent,
@@ -141,6 +142,11 @@ export async function getDailyHabit(
     ]);
 
   const habit = assembleDailyHabit({
+    // Phase/J-x (lot 1) : compte à rebours de la date globale, calculé en
+    // mémoire — aucune requête supplémentaire. La phase elle-même est
+    // déduite de l'écart signé dans l'assemblage (la valeur plafonnée de
+    // getDaysUntilExam vaudrait encore 0 après l'épreuve).
+    daysUntilExam: getDaysUntilExam(),
     rows: {
       journal: (journalRes.data ?? []) as JournalRow[],
       quizAttempts: (quizRes.data ?? []) as QuizRow[],

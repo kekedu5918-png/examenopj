@@ -142,6 +142,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
   const [loaded, setLoaded] = useState(false);
   const [correction, setCorrection] = useState<ExamenBlancCorrection | null>(null);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
+  const [controleChecked, setControleChecked] = useState<Record<string, boolean>>({});
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('chargement');
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -619,6 +620,32 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                 </li>
               ))}
             </ul>
+            {correction.grilleControleMethode && correction.grilleControleMethode.length > 0 ? (
+              <div className='mt-6'>
+                <h4 className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
+                  Grille de contrôle de la méthode orale
+                </h4>
+                <p className='mt-1 text-sm text-[#5f5f64]'>
+                  En plus de la grille /20 ci-dessus : coche un par un les 8 points du chapeau introductif et les items
+                  critiques du canevas de la fiche de formation.
+                </p>
+                <ul className='mt-3 space-y-2'>
+                  {correction.grilleControleMethode.map((item) => (
+                    <li key={item}>
+                      <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-sm text-[#111113]'>
+                        <input
+                          type='checkbox'
+                          checked={Boolean(controleChecked[item])}
+                          onChange={(e) => setControleChecked((prev) => ({ ...prev, [item]: e.target.checked }))}
+                          className='mt-0.5 size-5 shrink-0 accent-[#1b4d3e]'
+                        />
+                        <span className={cn(controleChecked[item] && 'text-[#5f5f64] line-through')}>{item}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             {sujet.id.endsWith('ecrit-1') ? (
               <div className='mt-4 rounded-xl border border-[#e6e6e1] bg-white px-4 py-3'>
                 <p className='text-sm font-bold text-[#111113]'>Caler ton niveau sur des copies annotées</p>

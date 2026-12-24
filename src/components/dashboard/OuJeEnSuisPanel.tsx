@@ -1,0 +1,156 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+import type { DailyHabit } from '@/lib/daily-habit';
+import { computeRetestMetrics, readRetestLedger } from '@/lib/retest';
+
+/**
+ * Panneau « Où j'en suis / ce qui m'attend » (lot 5 « parcours candidat »).
+ *
+ * LECTURE SEULE STRICTE : aucune donnée nouvelle n'est calculée ici.
+ * - phase + J-x, compteurs de l'indice et échéances de demain viennent de
+ *   `habit`, déjà assemblé côté serveur pour le dashboard ;
+ * - les compteurs d'erreurs viennent du registre local de l'appareil
+ *   (`computeRetestMetrics`), lu en `useEffect` exactement comme
+ *   `DailyMissionCard` lit déjà ce registre. Seuls les deux statuts
+ *   fondés sur une preuve différée sont affichés : « à re-tester » et
+ *   « corrigée ». Registre vide = états vides dits tels quels, jamais un
+ *   0 déguisé en progression.
+ * Aucun appel serveur, aucune table, aucun état persisté nouveau.
+ */
+
+type RetestCounts = { pendingCount: number; correctedCount: number };
+
+function tomorrowLine(count: number, alreadyDue: number, unit: string): string {
+  if (count === 0 && alreadyDue === 0) return `Aucune ${unit} à échéance demain`;
+  const parts: string[] = [];
+  if (count > 0) parts.push(`${count} ${unit}${count > 1 ? 's' : ''} due${count > 1 ? 's' : ''} demain`);
+  if (alreadyDue > 0) {
+    parts.push(
+      `${alreadyDue} déjà due${alreadyDue > 1 ? 's' : ''} aujourd’hui ou avant, toujours là demain`,
+    );
+  }
+  return parts.join(' · ');
+}
+
+export function OuJeEnSuisPanel({ habit }: { habit: DailyHabit }) {
+  const [retest, setRetest] = useState<RetestCounts | null>(null);
+
+  useEffect(() => {
+    const metrics = computeRetestMetrics(readRetestLedger());
+    setRetest({ pendingCount: metrics.pendingCount, correctedCount: metrics.correctedCount });
+  }, []);
+
+  const definitions = habit.readiness.components.find((c) => c.key === 'definitions');
+  const lessons = habit.readiness.components.find((c) => c.key === 'lessons');
+  const { tomorrow } = habit;
+  const tomorrowTotal =
+    tomorrow.flashcardsDueTomorrow +
+    tomorrow.parCoeurDueTomorrow +
+    tomorrow.flashcardsAlreadyDue +
+    tomorrow.parCoeurAlreadyDue;
+
+  return (
+    <section
+      id='ou-je-en-suis'
+      className='h-card scroll-mt-24 p-4 sm:p-6'
+      aria-labelledby='ou-je-en-suis-title'
+    >
+      <p className='h-eyebrow'>Où j’en suis</p>
+      <h2
+        id='ou-je-en-suis-title'
+        className='mt-1.5 font-ij-serif text-lg font-bold tracking-tight text-ij-text'
+      >
+        Ton point d’étape
+      </h2>
+
+      <ul className='mt-4 divide-y divide-ij-border'>
+        <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
+          <span className='font-semibold text-ij-text'>Phase</span>
+          <span className='text-[15px] text-ij-text-muted'>
+            {habit.examPhase === 'consolider' && habit.daysUntilExam !== null
+              ? `Consolider — J-${habit.daysUntilExam} avant l’épreuve du 8 janvier`
+              : habit.examPhase === 'simulations'
+                ? 'Simulations — dernière semaine avant l’épreuve du 8 janvier'
+                : 'Aucune phase en cours : épreuve datée passée ou session sans date précise.'}
+          </span>
+        </li>
+        <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
+          <span className='font-semibold text-ij-text'>Points à re-tester</span>
+          <span className='text-[15px] tabular-nums text-ij-text-muted'>
+            {retest === null
+              ? 'Lecture du registre de cet appareil…'
+              : retest.pendingCount > 0
+                ? `${retest.pendingCount} point${retest.pendingCount > 1 ? 's' : ''} à re-tester`
+                : 'Aucun point à re-tester'}
+          </span>
+        </li>
+        <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
+          <span className='font-semibold text-ij-text'>Points corrigés</span>
+          <span className='text-[15px] tabular-nums text-ij-text-muted'>
+            {retest === null
+              ? 'Lecture du registre de cet appareil…'
+              : retest.correctedCount > 0
+                ? `${retest.correctedCount} point${retest.correctedCount > 1 ? 's' : ''} corrigé${retest.correctedCount > 1 ? 's' : ''} (re-test réussi un jour ultérieur, sans aide)`
+                : 'Aucun point corrigé pour le moment'}
+          </span>
+        </li>
+        {definitions ? (
+          <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
+            <span className='font-semibold text-ij-text'>Définitions Par cœur maîtrisées</span>
+            <span className='text-[15px] tabular-nums text-ij-text-muted'>
+              {definitions.numerator}/{definitions.denominator}
+            </span>
+          </li>
+        ) : null}
+        {lessons ? (
+          <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
+            <span className='font-semibold text-ij-text'>Leçons du parcours terminées</span>
+            <span className='text-[15px] tabular-nums text-ij-text-muted'>
+              {lessons.numerator}/{lessons.denominator}
+            </span>
+          </li>
+        ) : null}
+      </ul>
+
+      <h3 className='mt-4 font-ij-serif text-base font-bold tracking-tight text-ij-text'>Demain</h3>
+      {tomorrowTotal > 0 ? (
+        <ul className='mt-2 divide-y divide-ij-border'>
+          <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
+            <span className='font-semibold text-ij-text'>Flashcards</span>
+            <span className='text-[15px] tabular-nums text-ij-text-muted'>
+              {tomorrowLine(tomorrow.flashcardsDueTomorrow, tomorrow.flashcardsAlreadyDue, 'carte')}
+            </span>
+          </li>
+          <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
+            <span className='font-semibold text-ij-text'>Par cœur</span>
+            <span className='text-[15px] tabular-nums text-ij-text-muted'>
+              {tomorrowLine(tomorrow.parCoeurDueTomorrow, tomorrow.parCoeurAlreadyDue, 'définition')}
+            </span>
+          </li>
+        </ul>
+      ) : (
+        <p className='mt-2 text-[15px] leading-relaxed text-ij-text-muted'>
+          Aucune échéance de révision demain.
+        </p>
+      )}
+
+      <h3 className='mt-4 font-ij-serif text-base font-bold tracking-tight text-ij-text'>
+        Ce qui m’attend
+      </h3>
+      <ul className='mt-2 space-y-2 text-[15px] leading-relaxed text-ij-text-muted'>
+        <li>
+          <span className='font-semibold text-ij-text'>Consolider :</span> les missions du jour
+          enchaînent révisions dues, erreurs ou thème faible, puis leçon du parcours — jusqu’à la
+          dernière semaine.
+        </li>
+        <li>
+          <span className='font-semibold text-ij-text'>Simulations :</span> Dernière semaine :
+          c’est la date qui décide. Tes points pas encore corrigés passent en premier dans chaque
+          mission, avant le sujet du jour — ils ne repoussent pas les simulations.
+        </li>
+      </ul>
+    </section>
+  );
+}

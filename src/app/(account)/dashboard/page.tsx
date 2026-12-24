@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { AccountDashboardSection } from '@/components/account/AccountDashboardSection';
 import { DailyMissionCard } from '@/components/dashboard/DailyMissionCard';
 import { DashboardNextAction } from '@/components/dashboard/DashboardNextAction';
+import { OuJeEnSuisPanel } from '@/components/dashboard/OuJeEnSuisPanel';
 import { ReadinessCard } from '@/components/dashboard/ReadinessCard';
 import { TomorrowReturnCard } from '@/components/dashboard/TomorrowReturnCard';
 import { fasciculesList, themeShortLabel } from '@/data/fascicules-list';
@@ -106,6 +107,8 @@ export default async function DashboardPage() {
           <ReadinessCard readiness={habit.readiness} />
         </div>
       ) : null}
+
+      {habit ? <OuJeEnSuisPanel habit={habit} /> : null}
 
       {habit ? (
         <TomorrowReturnCard tomorrow={habit.tomorrow} weakestTheme={habit.weakestTheme} />

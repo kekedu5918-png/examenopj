@@ -89,6 +89,37 @@ const chapeauPoints = [
 
 const timelineSteps = ['Saisine', 'Actes effectués', '…', "Heure de l'avis", 'Actes à venir'] as const;
 
+const suiteCanevasItems = [
+  'Version de chacune des parties (mis en cause, victime, témoins...)',
+  "Les actes d'enquête effectués : auditions, confrontations, constatations, perquisitions, saisies, réquisitions",
+  "Les actes d'enquête restant à effectuer",
+  "Les éléments vérifiés au cours de l'enquête",
+  "Les éléments restant à vérifier → modalités, changement éventuel de cadre d'enquête / transport hors ressort",
+  'Scellés',
+] as const;
+
+const suitesJudiciaires = [
+  {
+    titre: 'Alternatives aux poursuites',
+    detail:
+      'À évoquer avant les poursuites : les mesures alternatives que le parquet peut retenir au lieu d’une saisine de la juridiction.',
+  },
+  {
+    titre: 'Poursuites et modes de saisine',
+    detail:
+      'Comparution immédiate, COPJ (convocation par officier de police judiciaire), CPV (convocation par procès-verbal), CRPC (comparution sur reconnaissance préalable de culpabilité) ; réquisitoire introductif si crime (ouverture d’une information judiciaire).',
+  },
+  {
+    titre: 'Mesures envisageables',
+    detail: 'Contrôle judiciaire, ARSE (assignation à résidence avec surveillance électronique), détention provisoire.',
+  },
+  {
+    titre: 'Suites civiles et administratives',
+    detail:
+      'Suites civiles (partie civile, indemnisation) et suites administratives (par exemple suspension du permis de conduire, arme...).',
+  },
+] as const;
+
 const versionMisEnCause = [
   "Les actes d'enquête effectués : constatations, perquisitions, saisies, réquisitions",
   "Les actes d'enquête effectués sans l'assistance d'un avocat",
@@ -113,8 +144,14 @@ export function Epreuve3Sections() {
           puis questions.
         </p>
         <p className='mt-3 text-sm text-ij-text-muted'>
-          Le compte-rendu téléphonique au parquet garde une valeur pédagogique pour structurer l’oral, mais le format exact
-          est celui fixé par ta session et le livret de l’examen OPJ.
+          Le jour J, tu rends compte de manière structurée devant un jury composé d’un magistrat et d’un commissaire :
+          cette trame — chapeau introductif, déroulé circonstancié (flèche temporelle), suites judiciaires envisageables —
+          est la méthodologie de l’épreuve orale, pas un outil parmi d’autres.
+        </p>
+        <p className='mt-3 text-sm text-ij-text-muted'>
+          Sources de la méthode présentée sur cette page : fiche méthodologique « Le compte rendu téléphonique au
+          parquet » (réf. 01_FICHE_METHODO_CR_Pqt_FIOPJ_M2_0122) et « Synthèse de la méthodologie de l’épreuve oral » —
+          documents de formation OPJ.
         </p>
       </GlassCard>
 
@@ -203,6 +240,27 @@ export function Epreuve3Sections() {
             </div>
           </div>
         </GlassCard>
+        <div className='space-y-4'>
+          <p className='text-sm font-semibold text-ij-text'>Suite du canevas</p>
+          <ul className='space-y-1 text-sm text-ij-text-muted'>
+            {suiteCanevasItems.map((x) => (
+              <li key={x}>• {x}</li>
+            ))}
+          </ul>
+          <p className='text-sm leading-relaxed text-ij-text-muted'>
+            C’est, entre autre, l’occasion d’exposer sa ou ses stratégies pour la suite de l’enquête.
+          </p>
+          <GlassCard className='border-ij-warning/20 bg-ij-warning/5' padding='p-5'>
+            <p className='text-sm font-semibold text-ij-text'>Discernement : l’ordre du canevas peut être revu</p>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>
+              En fonction du dossier dont l’OPJ a la charge et en fonction de la sensibilité connue du magistrat sur tel
+              ou tel point, l’ordre de ce canevas peut être revu : par exemple, il est parfois judicieux de commencer
+              tout de suite par le retentissement médiatique, ou encore par l’identité de la victime. De même s’il n’y a
+              pas de retentissement médiatique, est-ce utile de l’aborder ? Nous sommes ici encore clairement dans le
+              discernement...
+            </p>
+          </GlassCard>
+        </div>
       </Phase1Card>
 
       <Phase1Card n={5} title="SOLLICITER SON INTERLOCUTEUR">
@@ -298,6 +356,14 @@ export function Epreuve3Sections() {
       {chapeauPoints.map((text, i) => (
         <CopyBox key={i} tag='CHAPEAU' label={`Point ${i + 1}`} text={text} />
       ))}
+      <GlassCard padding='p-5'>
+        <p className='text-sm font-semibold text-ij-text'>Exemple du point 3 — qualifications exactes, date et lieu</p>
+        <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>
+          « vol en réunion dans un local d’habitation commis le 01/01/2018 au 25 rue de la Paix à Bordeaux » : la
+          qualification est exacte et complète, avec la date et le lieu des faits — comme l’exemple du point 1, à Lyon,
+          pour la présentation.
+        </p>
+      </GlassCard>
     </div>
   );
 
@@ -346,10 +412,21 @@ export function Epreuve3Sections() {
   );
 
   const suitesContent = (
-    <div>
+    <div className='space-y-4'>
       <p className='text-sm text-ij-text-muted'>
         Alternatives aux poursuites, poursuites et conditions de mise en œuvre — à évoquer de manière précise et alignée
-        sur le cadre procédural et les instructions possibles du parquet.
+        sur le cadre procédural et les instructions possibles du parquet. Détail repris de la fiche fondamentaux
+        chapitre 45 (orientations du parquet) :
+      </p>
+      {suitesJudiciaires.map((s) => (
+        <GlassCard key={s.titre} padding='p-5'>
+          <p className='font-bold text-ij-text'>{s.titre}</p>
+          <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{s.detail}</p>
+        </GlassCard>
+      ))}
+      <p className='text-sm text-ij-text-muted'>
+        Si poursuites : choisir le mode de saisine approprié au dossier et le proposer — le candidat propose, le
+        magistrat décide.
       </p>
     </div>
   );

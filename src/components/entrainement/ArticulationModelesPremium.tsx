@@ -10,7 +10,7 @@ export function ArticulationModeleBravo() {
 
         <GlassCard padding='p-6' className='space-y-5 text-sm text-[#111113]'>
           <div>
-            <p className='font-sans text-lg font-bold text-[#111113]'>Modèle officiel — enquête BRAVO (35 actes)</p>
+            <p className='font-sans text-lg font-bold text-[#111113]'>Modèle officiel — enquête BRAVO (36 actes)</p>
             <p className='mt-1 text-xs text-[#5f5f64]'>Structure type d&apos;articulation en flagrance — formation OPJ</p>
           </div>
           <div className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] p-4 font-mono text-[11px] text-[#111113]'>
@@ -24,7 +24,7 @@ export function ArticulationModeleBravo() {
             </ul>
           </div>
           <div>
-            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-[#5f5f64]'>Structure type (35 actes)</p>
+            <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-[#5f5f64]'>Structure type (36 actes)</p>
             <ol className='space-y-1 text-[#5f5f64]'>
               {[
                 '01 — PV de flagrance (ouverture de procédure)',

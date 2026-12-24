@@ -1,100 +1,144 @@
-'use client';
-
 /**
- * ATTENTION Premium : ce panneau contient le modèle officiel en dur dans un
- * composant client. Il n'est importé nulle part actuellement (donc absent du
- * bundle public) ; ne le rendre que derrière `hasPremiumAccess`, sinon le
- * modèle part dans le bundle JS public. Idéalement, servir ce contenu via
- * une route API protégée comme les ateliers.
+ * Panneau-gabarit du rapport de synthèse — composant SERVEUR (aucune
+ * interactivité) : il ne doit être rendu que par un composant serveur
+ * ayant vérifié le droit Premium (`hasPremiumAccess`), comme le fait
+ * `RapportSyntheseModesSection` dans la page atelier. Ne jamais
+ * l'importer depuis un composant client : son contenu partirait dans le
+ * bundle JS public.
  *
- * Structure type rapport de synthèse OPJ — // TODO: caler mot pour mot sur B7_02_RAPP_SYNT_1024.pdf (affaire VERT/VILLA)
- * lorsque le PDF officiel est intégré au dépôt sous le nom attendu.
+ * Gabarit calé sur la trame de référence A14_04_Rapp_synth_1024
+ * (`@/data/rapport-synthese-trame`, 16 points de passage) — la même trame
+ * que le support B7_02_RAPP_SYNT_1024 (affaire VERT / VILLA). Les
+ * exemplaires remplis sont les rapports des enquêtes Alpha (POTIN /
+ * DESVIGNES) et Bravo (VERT / VILLA).
  */
 export function RapportModeleOfficielPanel() {
   return (
     <div className='space-y-8 text-sm leading-relaxed text-[#111113]'>
       <p className='text-xs text-[#5f5f64]'>
-        Lecture seule — annotations pédagogiques. Les formules marquées « obligatoire » doivent être recopiées à l’identique
-        le jour J.
+        Lecture seule — annotations pédagogiques. Les formules marquées « obligatoire » doivent être recopiées à
+        l’identique le jour J. Gabarit vierge : les passages entre crochets sont à adapter au dossier.
       </p>
 
       <section className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 font-mono text-[11px] text-[#111113] md:p-6 md:text-xs'>
-        <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-ij-warning'>PAGE 1 — En-tête (cartouche type)</p>
+        <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-ij-warning'>
+          PAGE 1 — En-tête, titre, bloc rédacteur → destinataire
+        </p>
         <pre className='whitespace-pre-wrap break-words'>
-          {`MINISTÈRE DE L'INTÉRIEUR          RÉPUBLIQUE FRANÇAISE
+          {`REPUBLIQUE FRANCAISE
+◆ ◆
+MINISTERE DE L'INTERIEUR
+◆ ◆
+DIPN [département]
+◆ ◆
+[Service — ex. Division de la Criminalité Territoriale]
+
+RAPPORT DE SYNTHESE
 
 [Ville], le [date]
-DIRECTION GÉNÉRALE DE LA POLICE NATIONALE    [Service — ex. DIPN …]
-[DIPN du département]                        [Grade Prénom NOM]
-                                             En fonction à [Service]
-                                             …
-                                             Monsieur le procureur de la République
-                                             Près le tribunal judiciaire de [VILLE]
-                                             S/couvert de la voie hiérarchique
 
-OBJET : [QUALIFICATIONS EN MAJUSCULES] commis le [date] à [heure] [lieu] sur la personne de [NOM Prénom].
+Le [Grade] de Police [Prénom NOM]
+de [service] de [ville]
 
-AFFAIRE : C/ [NOM Prénom MEC], [qualité — ex. mineur 15 ans]
+à
 
-RÉFÉRENCE : - Initiative du service.
-            - Vos instructions téléphoniques.
+Monsieur le procureur de la République
+Près le Tribunal Judiciaire de
+[VILLE].
 
-P. JOINTES : Une procédure n°[XX/XXXX] comprenant [X] procès-verbaux et leurs annexes…`}
+S/couvert de la voie hiérarchique`}
+        </pre>
+      </section>
+
+      <section className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 font-mono text-[11px] text-[#111113] md:p-6 md:text-xs'>
+        <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-ij-warning'>
+          PAGE 1 — Rubriques d’identification de l’affaire
+        </p>
+        <pre className='whitespace-pre-wrap break-words'>
+          {`OBJET : [QUALIFICATION EN CAPITALES] commis le [date] à [lieu] ([département]) au préjudice de [NOM Prénom de la victime].
+
+AFFAIRE : C/ [NOM Prénom du mis en cause]
+
+REFERENCE : - Initiative du service.
+            - [Vos instructions téléphoniques, le cas échéant.]
+
+P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et leurs annexes, ainsi que sa copie et [nombre] scellé(s) transmis au Greffe.`}
         </pre>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Formule d’introduction (texte exact)</h3>
+        <h3 className='font-display text-lg font-bold text-[#111113]'>Phrase d’accroche (obligatoire, texte exact)</h3>
         <blockquote className='mt-3 border-l-4 border-[#177245]/60 bg-white px-4 py-3 text-[#111113]'>
-          J&apos;ai l&apos;honneur de vous rendre compte des résultats de l&apos;enquête diligentée en [cadre], conformément aux
-          instructions citées en référence, assisté des [qualité des agents] du service et pour laquelle vous avez été tenu
-          régulièrement informé.
+          J&apos;ai l&apos;honneur de vous rendre compte des résultats de l&apos;enquête diligentée en [cadre — ex.
+          flagrant délit] avec l&apos;assistance des [qualité des agents — ex. gardiens de la paix A et B] du service, et
+          pour laquelle vous avez été constamment informé.
         </blockquote>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « Les faits »</h3>
+        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « LES FAITS »</h3>
         <p className='mt-2 text-[#5f5f64]'>
-          Narration factuelle chronologique — date, heure, lieu ; victime (état civil) ; conditions de saisine.
+          Saisine, faits, victime, lieu : date et heure, identité et qualité de la victime, acte initial. Narration
+          factuelle, sans qualification développée.
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « L’enquête »</h3>
+        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « L’ENQUETE »</h3>
         <p className='mt-2 text-[#5f5f64]'>
-          Chronologie des investigations, témoins, GAV (dates, motifs, droits), perquisitions et scellés, confrontations,
-          changement de cadre si applicable.
+          Récit chronologique et synthétique des actes et de leurs résultats, y compris négatifs, au passé, un
+          paragraphe par temps fort : plainte, identification, constatations, voisinage et vidéoprotection,
+          interpellation et garde à vue, perquisition et scellés, reconnaissance, audition. Toute mesure prise avec
+          l’accord du parquet s’introduit par « Suite à votre accord, … ».
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « Conclusion » — formule exacte</h3>
+        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « CONCLUSION » — qualification (obligatoire, texte exact)</h3>
         <blockquote className='mt-3 border-l-4 border-[#177245]/60 bg-white px-4 py-3 text-[#111113]'>
-          Des éléments rassemblés au cours de cette enquête, il ressort que le nommé [NOM Prénom] pourrait faire l&apos;objet
-          de poursuites pour [QUALIFICATIONS COMPLÈTES AVEC TOUTES CIRCONSTANCES AGGRAVANTES], faits prévus par [articles
-          définissant] et réprimés par [articles réprimant] du code pénal.
+          Des éléments rassemblés au cours de cette enquête, il ressort que le nommé [NOM Prénom] pourrait être
+          poursuivi pour [qualification complète], faits prévus par les articles […] du code pénal et réprimés par
+          l’article […] du code pénal.
         </blockquote>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>État civil du mis en cause — modèle</h3>
+        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « CONCLUSION » — suites (obligatoire, texte exact)</h3>
+        <blockquote className='mt-3 border-l-4 border-[#177245]/60 bg-white px-4 py-3 text-[#111113]'>
+          A l’issue de la garde à vue qui s’est déroulée sans incident, et conformément à vos instructions, [NOM
+          Prénom] était remis en liberté et convoqué à l’audience du tribunal correctionnel de [ville] en date du
+          [date] à [heure] heures.
+        </blockquote>
+        <p className='mt-2 text-[#5f5f64]'>Puis la signature : le grade du rédacteur (« Le Brigadier de police »).</p>
+      </section>
+
+      <section>
+        <h3 className='font-display text-lg font-bold text-[#111113]'>ETAT CIVIL DES MIS EN CAUSE — modèle</h3>
         <p className='mt-2 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 font-mono text-[11px] text-[#111113]'>
-          [NOM Prénom], né(e) le [date] à [ville] ([n° dépt.]), nationalité [X], fils/fille de [père] et de [mère],
+          - [NOM Prénom], né le [date] [âge] à [lieu de naissance] ([département]) de [père] et de [mère],
           [profession], demeurant [adresse complète].
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Vu et transmis — destinataires</h3>
-        <ul className='mt-2 list-disc space-y-1 pl-5 text-[#5f5f64]'>
+        <h3 className='font-display text-lg font-bold text-[#111113]'>VU ET TRANSMIS — DESTINATAIRES</h3>
+        <p className='mt-2 font-mono text-[11px] text-[#111113]'>
+          VU ET TRANSMIS
+          <br />
+          Le Commandant de Police
+          <br />
+          [Nom du chef de service]
+        </p>
+        <ul className='mt-3 list-disc space-y-1 pl-5 text-[#5f5f64]'>
           <li>Deux exemplaires au parquet de [ville]</li>
-          <li>Un exemplaire au DTPJ</li>
+          <li>Un exemplaire à la direction territoriale de police judiciaire</li>
           <li>Un exemplaire aux archives du service</li>
         </ul>
       </section>
 
       <p className='text-xs text-[#5f5f64]'>
-        Structure calée sur le modèle B7_02_RAPP_SYNT — vérifier les formules exactes sur le support officiel de votre centre de formation.
+        Structure calée sur le modèle A14_04_Rapp_synth_1024 — même trame que le support B7_02_RAPP_SYNT_1024
+        (affaire VERT / VILLA). Vérifiez les formules exactes sur le support officiel de votre centre de formation.
       </p>
     </div>
   );

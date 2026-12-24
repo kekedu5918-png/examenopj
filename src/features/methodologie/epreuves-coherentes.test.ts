@@ -31,6 +31,22 @@ describe('lot épreuves cohérentes — barème épreuve 2 unique', () => {
     }
   });
 
+  it('lot 6 : les modules de justification (mission / tomorrow-session / session-return) ne citent aucun poste E2 sans l’étiquette « barème du site — reconstruit », et jamais le seuil interdit', () => {
+    // Périmètre justifications de quête ciblée / de session : balayage
+    // de chaînes (le test fonctionnel complet est dans
+    // src/lib/bareme-e2-justifications.test.ts).
+    for (const path of ['src/lib/mission.ts', 'src/lib/tomorrow-session.ts', 'src/lib/session-return.ts']) {
+      const src = read(path);
+      expect(src, path).not.toMatch(/éliminatoire/i);
+      expect(src, path).not.toContain('60/120');
+      for (const line of src.split('\n')) {
+        const poste = /articulation|procès-verbaux|pv rédigés|rapport de synthèse/i.test(line);
+        const points = /\b12\s*(points?|\/\s*20)|\b4\s*(points?|\/\s*20)/i.test(line);
+        if (poste && points) expect(line, `${path}: ${line}`).toContain('barème du site — reconstruit');
+      }
+    }
+  });
+
   it('copies de calibration E2 : maxima alignés (Sur 12 / Sur 4), notes inchangées', () => {
     for (const copie of [...COPIES_CALIBRATION_E2, COPIE_COMPLETE_E2]) {
       const somme = copie.notation.reduce((acc, n) => acc + n.points, 0);

@@ -1,12 +1,23 @@
 import Link from 'next/link';
 
+import { RapportModeleOfficielPanel } from '@/components/rapport-synthese/RapportModeleOfficielPanel';
 import { RapportSyntheseModesShell } from '@/components/rapport-synthese/RapportSyntheseModesShell';
 import { GlassCard } from '@/components/ui/GlassCard';
+import { BRAVO_RAPPORT_SECTIONS } from '@/data/enquetes/bravo-rapport-transcription';
+import {
+  PHRASE_ACCROCHE_RAPPORT,
+  PHRASE_CONCLUSION_QUALIFICATION_RAPPORT,
+  TRAME_RAPPORT_REFERENCE,
+} from '@/data/rapport-synthese-trame';
 
 /**
  * Modèle rapport de synthèse réservé au Premium — composant serveur :
  * rendu uniquement si la page a vérifié le droit, absent du HTML public
  * et des bundles clients.
+ *
+ * Le panneau-gabarit (`RapportModeleOfficielPanel`, composant serveur)
+ * est rendu ici, dans le slot « Modèle officiel » : la page atelier ne
+ * monte cette section qu'après `hasPremiumAccess()` côté serveur.
  */
 export function RapportSyntheseModesSection() {
   return (
@@ -17,7 +28,7 @@ export function RapportSyntheseModesSection() {
           Méthode — rapport de synthèse
         </h2>
         <p className='mt-2 text-sm text-[#5f5f64]'>
-          Structure conforme au support officiel. PDF :{' '}
+          Structure conforme à la trame du modèle de formation ({TRAME_RAPPORT_REFERENCE}). PDF :{' '}
           <Link href='/api/premium/docs/docs/rapport-synthese-officiel.pdf' className='text-[#1b4d3e] hover:underline' target='_blank' rel='noopener noreferrer'>
             rapport-synthese-officiel.pdf
           </Link>
@@ -38,19 +49,19 @@ export function RapportSyntheseModesSection() {
             <p className='font-semibold text-[#111113]'>Annotations pédagogiques (aperçu)</p>
             <p className='mt-3 leading-relaxed'>
               L&apos;en-tête reprend le cartouche institutionnel, l&apos;objet en qualifications en majuscules, l&apos;affaire
-              (mis en cause), les références et les pièces jointes. La formule d&apos;introduction et la conclusion sont
-              imposées — voir PDF et cours garde à vue et audition libre.
+              (mis en cause), les références et les pièces jointes. La formule d&apos;accroche et la conclusion sont
+              imposées, mot pour mot.
             </p>
             <p className='mt-3 text-xs text-ij-warning'>
-              Formule d&apos;introduction (à recaler sur le support officiel) : « J&apos;ai l&apos;honneur de vous rendre compte
-              des résultats de l&apos;enquête diligentée en [cadre], conformément aux instructions citées en référence,
-              assisté des [qualité des agents] du service et pour laquelle vous avez été tenu régulièrement informé. »
+              Formule d&apos;accroche (texte exact) : « {PHRASE_ACCROCHE_RAPPORT} »
             </p>
             <p className='mt-3 text-xs text-ij-warning'>
-              Formule de conclusion (schéma) : « Des éléments rassemblés au cours de cette enquête, il ressort que le nommé
-              [NOM Prénom] pourrait faire l&apos;objet de poursuites pour [qualifications complètes avec circonstances
-              aggravantes], faits prévus par [articles définissant] et réprimés par [articles réprimant] du code pénal. »
+              Formule de conclusion — qualification (texte exact) : « {PHRASE_CONCLUSION_QUALIFICATION_RAPPORT} »
             </p>
+          </GlassCard>
+          <GlassCard padding='p-6' className='text-sm text-[#111113]'>
+            <p className='mb-4 font-semibold text-[#111113]'>Panneau-gabarit — la trame vierge, point par point</p>
+            <RapportModeleOfficielPanel />
           </GlassCard>
         </div>
       )}
@@ -67,8 +78,20 @@ export function RapportSyntheseModesSection() {
         <GlassCard padding='p-6' className='text-sm text-[#111113]'>
           <p className='font-semibold text-[#111113]'>Exemple corrigé — affaire VERT / VILLA</p>
           <p className='mt-2 text-[#5f5f64]'>
-            Contenu corrigé annoté : à intégrer depuis le support officiel — ne pas inventer d&apos;exemple.
+            Le rapport de synthèse de l&apos;enquête Bravo (violences aggravées, affaire VERT / VILLA) est l&apos;exemplaire
+            rempli de la trame {TRAME_RAPPORT_REFERENCE} : le même document que le PDF du modèle officiel, reproduit
+            ci-dessous section par section. Le panneau-gabarit vierge est dans l&apos;onglet « Modèle officiel ».
           </p>
+          <div className='mt-4 max-h-[560px] space-y-4 overflow-y-auto pr-1'>
+            {BRAVO_RAPPORT_SECTIONS.map((section) => (
+              <pre
+                key={section.type}
+                className='whitespace-pre-wrap break-words rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-mono text-[11px] leading-relaxed text-[#111113]'
+              >
+                {section.content}
+              </pre>
+            ))}
+          </div>
         </GlassCard>
       )}
     />

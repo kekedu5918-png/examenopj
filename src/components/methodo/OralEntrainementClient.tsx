@@ -42,6 +42,7 @@ export function OralEntrainementClient({
   const [sujetId, setSujetId] = useState(sujets[0]?.id ?? '');
   const [attendusReveles, setAttendusReveles] = useState(false);
   const [notes, setNotes] = useState<Record<string, number>>({});
+  const [controleCoche, setControleCoche] = useState<Record<string, boolean>>({});
 
   const sujet = useMemo(() => sujets.find((s) => s.id === sujetId) ?? sujets[0], [sujets, sujetId]);
 
@@ -55,6 +56,7 @@ export function OralEntrainementClient({
   const choisir = (id: string) => {
     setSujetId(id);
     setAttendusReveles(false);
+    setControleCoche({});
   };
 
   const tirerAuHasard = () => {
@@ -156,7 +158,32 @@ export function OralEntrainementClient({
       </div>
 
       <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-        <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>Grille d’écoute /20 (reconstruction pédagogique)</h3>
+        <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>Grille de contrôle de la méthode — sujet : {sujet.titre}</h3>
+        <p className='mt-1 text-sm text-[#5f5f64]'>
+          En plus de la grille d’écoute /20 : coche un par un les 8 points du chapeau introductif et les items critiques
+          du canevas, tels qu’ils figurent dans ton exposé — pas tels que tu aurais voulu les dire.
+        </p>
+        <ul className='mt-3 space-y-2'>
+          {sujet.grilleControleMethode.map((item) => (
+            <li key={item}>
+              <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-sm text-[#111113]'>
+                <input
+                  type='checkbox'
+                  checked={Boolean(controleCoche[item])}
+                  onChange={(e) => setControleCoche((prev) => ({ ...prev, [item]: e.target.checked }))}
+                  className='mt-0.5 size-5 shrink-0 accent-[#1b4d3e]'
+                />
+                <span className={controleCoche[item] ? 'text-[#5f5f64] line-through' : undefined}>{item}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+        <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>
+          Grille d’écoute /20 (grille alignée sur la fiche de formation ; barème chiffré reconstruit)
+        </h3>
         <p className='mt-1 text-sm text-[#5f5f64]'>
           Après ta réécoute, note chaque critère dans son barème : le total se calcule tout seul.
         </p>

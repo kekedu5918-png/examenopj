@@ -5,18 +5,27 @@ import { expect, test } from './fixtures';
  * masqué (opacity 0) ni dépendre d'une animation pour être lu ou cliqué.
  * Hero, mission du jour et sections sous le hero sont visibles d'emblée.
  *
- * Aligné sur l'accueil hybride (2026-12-21) : nouveau H1, bloc mission
- * « session type » pour le visiteur anonyme, sections méthode / preuve /
- * tarifs. L'ancienne version du spec visait l'accueil d'avant l'hybride
- * (H1 « Préparer l'examen OPJ… », sections indice/révisions/chemin),
- * d'où la CI rouge sur main depuis le push du 2026-12-21.
- *
- * Refonte « Terminal » (2026-12-21) : les contrôles reduced-motion
- * ci-dessous couvrent aussi le nouveau comportement — révélation du
- * hero neutralisée (animation: none), compteurs à valeur finale,
- * apparition au scroll désarmée. Le second describe couvre le
- * comportement animé : révélation ligne par ligne jouée une seule
- * fois par session (cookie serveur), statique ensuite.
+ * Réaligné sur le méga-lot revue (2026-12-23, chantier 2 « accueil à
+ * 3 portes », commit 8486fd6, contenu poussé dans dc28908c) :
+ * - le H1 anonyme est « Tu fais quoi, là, maintenant ? » (l'ancien
+ *   « L'examen OPJ, révisé dans l'ordre » n'est plus qu'un <strong> du
+ *   paragraphe sous le H1) ;
+ * - le hero ne porte plus ni CTA « Commencer gratuitement » ni champ
+ *   « Rechercher une infraction » : il porte les 3 portes (« Réviser un
+ *   thème », « M'entraîner », « Reprendre où j'en étais »), et la
+ *   recherche vit sur /infractions ;
+ * - les tarifs complets et la FAQ longue ont quitté l'accueil : il ne
+ *   reste qu'une section « Tarifs et confiance » avec un renvoi
+ *   « Voir les tarifs » vers /pricing, sans heading home-tarifs-title ;
+ * - l'ancien hero « Terminal » n'existe plus ; la mécanique de
+ *   révélation du hero (animation home-hero-rise, cookie
+ *   opj-hero-played, classe home-hero-static) subsiste sur le nouveau
+ *   hero et reste couverte par le second describe.
+ * Les sections réellement présentes sous le hero (anonyme) sont :
+ * « Par où commencer », l'aperçu mission, la bande compteurs, la
+ * méthode, la preuve (rendue directement pour l'anonyme ; le
+ * <details> « Découvrir le programme » ne concerne que le connecté)
+ * et le renvoi tarifs.
  */
 test.describe('Accueil DA H — prefers-reduced-motion', () => {
   test.beforeEach(async ({ page }) => {
@@ -24,12 +33,16 @@ test.describe('Accueil DA H — prefers-reduced-motion', () => {
     await page.goto('/');
   });
 
-  test('hero : H1 et CTA visibles sans animation', async ({ page }) => {
+  test('hero : H1 et portes visibles sans animation', async ({ page }) => {
     await expect(
-      page.getByRole('heading', { level: 1, name: /L’examen OPJ, révisé dans l’ordre/ }),
+      page.getByRole('heading', { level: 1, name: /Tu fais quoi, là, maintenant/ }),
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Commencer gratuitement' }).first()).toBeVisible();
-    await expect(page.getByRole('searchbox', { name: /Rechercher une infraction/ })).toBeVisible();
+    // Les 3 portes du chantier 2 remplacent l'ancien CTA unique et la
+    // recherche du hero : ce sont elles qui doivent être lisibles et
+    // cliquables d'emblée en reduced-motion.
+    await expect(page.getByRole('link', { name: /Réviser un thème/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /M’entraîner/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Reprendre où j’en étais/ })).toBeVisible();
   });
 
   test('mission du jour : les 3 gestes sont visibles et cliquables', async ({ page }) => {
@@ -41,11 +54,15 @@ test.describe('Accueil DA H — prefers-reduced-motion', () => {
     await expect(mission.getByRole('link', { name: /Par cœur — une définition à apprendre mot pour mot/ })).toBeVisible();
   });
 
-  test('sections sous le hero visibles (méthode, preuve, tarifs)', async ({ page }) => {
+  test('sections sous le hero visibles (commencer, méthode, preuve, tarifs)', async ({ page }) => {
+    // Sections à heading réellement présentes sous le hero dans le
+    // nouvel accueil. L'ancienne attente sur home-tarifs-title est
+    // remplacée ci-dessous par la section « Tarifs et confiance »
+    // (renvoi /pricing), seule forme que les tarifs gardent sur
+    // l'accueil depuis le chantier 2.
     for (const [id, heading] of [
+      ['home-commencer-title', 'Par où commencer'],
       ['home-methode-title', 'La méthode de la formation, où que tu la suives'],
-      ['home-preuve-title', 'L’essentiel d’abord, le détail ensuite'],
-      ['home-tarifs-title', 'Gratuit d’abord, Premium ensuite'],
     ] as const) {
       const section = page.locator(`section[aria-labelledby="${id}"]`);
       await section.scrollIntoViewIfNeeded();
@@ -53,9 +70,30 @@ test.describe('Accueil DA H — prefers-reduced-motion', () => {
       const opacity = await section.evaluate((el) => getComputedStyle(el).opacity);
       expect(opacity, `${id} ne doit pas rester masquée en reduced-motion`).toBe('1');
     }
+
+    // Preuve : rendue directement pour le visiteur anonyme (le
+    // <details> « Découvrir le programme » ne concerne que le visiteur
+    // connecté) ; son heading doit être visible et non masqué en
+    // reduced-motion.
+    const preuve = page.locator('section[aria-labelledby="home-preuve-title"]');
+    await preuve.scrollIntoViewIfNeeded();
+    await expect(
+      preuve.getByRole('heading', { name: 'L’essentiel d’abord, le détail ensuite' }),
+    ).toBeVisible();
+    const preuveOpacity = await preuve.evaluate((el) => getComputedStyle(el).opacity);
+    expect(preuveOpacity, 'home-preuve-title ne doit pas rester masquée en reduced-motion').toBe('1');
+
+    // Tarifs : plus de section à heading, un renvoi d'une ligne vers
+    // /pricing dans la section « Tarifs et confiance ».
+    const tarifs = page.locator('section[aria-label="Tarifs et confiance"]');
+    await tarifs.scrollIntoViewIfNeeded();
+    await expect(tarifs).toBeVisible();
+    await expect(tarifs.getByRole('link', { name: 'Voir les tarifs' })).toBeVisible();
+    const tarifsOpacity = await tarifs.evaluate((el) => getComputedStyle(el).opacity);
+    expect(tarifsOpacity, 'Tarifs et confiance ne doit pas rester masquée en reduced-motion').toBe('1');
   });
 
-  test('refonte Terminal : révélation du hero neutralisée, compteurs à valeur finale', async ({ page }) => {
+  test('hero : révélation neutralisée, compteurs à valeur finale', async ({ page }) => {
     const line = page.locator('.home-hero-line > span').first();
     await expect(line).toBeVisible();
     const animationName = await line.evaluate((el) => getComputedStyle(el).animationName);
@@ -70,11 +108,16 @@ test.describe('Accueil DA H — prefers-reduced-motion', () => {
   });
 });
 
-test.describe('Accueil refonte Terminal — animation une fois par session', () => {
+test.describe('Accueil — animation du hero une fois par session', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   });
 
+  // Ancien describe « refonte Terminal » : l'accueil Terminal a disparu
+  // avec le chantier 2, mais la mécanique testée (révélation ligne par
+  // ligne du H1 une seule fois par session, cookie opj-hero-played)
+  // est celle du hero actuel — le test est donc réécrit sur le nouveau
+  // H1, pas supprimé.
   test('première visite : révélation ligne par ligne, puis cookie de session posé', async ({ page }) => {
     await page.goto('/');
     const line = page.locator('.home-hero-line > span').first();
@@ -82,7 +125,7 @@ test.describe('Accueil refonte Terminal — animation une fois par session', () 
     expect(animationName).toBe('home-hero-rise');
     // Animation terminée (~0,9 s) : le titre est pleinement visible.
     await expect(
-      page.getByRole('heading', { level: 1, name: /L’examen OPJ, révisé dans l’ordre/ }),
+      page.getByRole('heading', { level: 1, name: /Tu fais quoi, là, maintenant/ }),
     ).toBeVisible();
     await page.waitForTimeout(1200);
     const opacity = await line.evaluate((el) => getComputedStyle(el).opacity);
@@ -106,13 +149,27 @@ test.describe('Accueil refonte Terminal — animation une fois par session', () 
     expect(styles.opacity).toBe('1');
   });
 
-  test('peek : le haut de la section suivante est visible dès l’ouverture (mobile)', async ({ page }) => {
+  // Ancien test « peek » : il exigeait que la section mission dépasse
+  // dans le premier écran mobile (y < 844). Le chantier 2 a remplacé
+  // cette intention par « les 3 portes tiennent dans le premier
+  // écran » (critère du lot revue, bas de la 3e porte mesuré à 677 px ;
+  // la section suivante démarre à y ≈ 1 033 px). Le test est réécrit
+  // sur l'intention décidée, pas relâché en silence.
+  test('premier écran mobile : les 3 portes tiennent dans le premier écran', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    const mission = page.locator('section[aria-labelledby="home-mission-title"]');
-    const box = await mission.boundingBox();
-    expect(box, 'la carte mission doit être rendue').not.toBeNull();
-    expect(box!.y, 'la section suivante doit dépasser dans le premier écran').toBeLessThan(844);
+    const doors = page.locator('[data-home-doors] [data-home-door]');
+    await expect(doors).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      const door = doors.nth(i);
+      await expect(door).toBeVisible();
+      const box = await door.boundingBox();
+      expect(box, `la porte ${i + 1} doit être rendue`).not.toBeNull();
+      expect(
+        box!.y + box!.height,
+        `le bas de la porte ${i + 1} doit tenir dans le premier écran`,
+      ).toBeLessThanOrEqual(844);
+    }
   });
 
   test('compteurs et apparition au scroll : valeurs finales atteintes', async ({ page }) => {
@@ -124,12 +181,18 @@ test.describe('Accueil refonte Terminal — animation une fois par session', () 
     // 252 = quizQuestions.length — voir commentaire dans le premier describe.
     await expect(chiffres).toContainText('252');
 
-    const tarifCard = page.locator('section[aria-labelledby="home-tarifs-title"] article').first();
-    await tarifCard.scrollIntoViewIfNeeded();
-    await expect(tarifCard).toHaveClass(/home-reveal-in/);
+    // L'ancienne cible (carte de la section tarifs) a quitté l'accueil
+    // avec le chantier 2. L'apparition au scroll (home-reveal-in) est
+    // vérifiée sur un élément qui subsiste et porte data-home-reveal :
+    // le premier geste de la section méthode.
+    const revealItem = page
+      .locator('section[aria-labelledby="home-methode-title"] li[data-home-reveal]')
+      .first();
+    await revealItem.scrollIntoViewIfNeeded();
+    await expect(revealItem).toHaveClass(/home-reveal-in/);
     // La transition d’apparition dure 0,7 s : attendre sa fin réelle.
     await expect
-      .poll(() => tarifCard.evaluate((el) => getComputedStyle(el).opacity), { timeout: 3000 })
+      .poll(() => revealItem.evaluate((el) => getComputedStyle(el).opacity), { timeout: 3000 })
       .toBe('1');
   });
 });

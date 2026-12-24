@@ -165,6 +165,11 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
         </p>
 
         <h3 className='mt-6 font-sans text-base font-bold text-ij-text'>L’exposé en 5 blocs, toujours dans le même ordre</h3>
+        <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>
+          Aide-mémoire dérivé de la trame officielle en 3 temps — chapeau introductif → déroulé circonstancié (flèche
+          temporelle) → suites judiciaires envisageables — qui reste la structure de référence de l’épreuve : les blocs 2
+          à 4 détaillent le déroulé, le bloc 5 ouvre les suites.
+        </p>
         <ol className='mt-3 space-y-2 text-sm text-ij-text'>
           {ORAL_BLOCS_EXPOSE.map((b, i) => (
             <li key={b.titre} className='flex gap-2'>
@@ -202,7 +207,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
       {access.tier === 'freemium' ? (
         <ContentPremiumOverlay
           title='Épreuve 3 — la profondeur, en Premium'
-          description='La méthode de base de l’oral (forme de l’épreuve, exposé en 5 blocs, découpage des 40 minutes de préparation, conduite pendant les questions) est gratuite ci-dessus et sur la page Méthodologie épreuve 3. Ici, le Premium débloque la profondeur : sujets complets, attendus détaillés et simulation d’entraînement.'
+          description='La méthode de base de l’oral (forme de l’épreuve, trame en 3 temps et aide-mémoire en 5 blocs, découpage des 40 minutes de préparation, conduite pendant les questions) est gratuite ci-dessus et sur la page Méthodologie épreuve 3. Ici, le Premium débloque la profondeur : sujets complets, attendus détaillés et simulation d’entraînement.'
         >
           <div className='min-h-[80vh] bg-ds-bg-primary ' />
         </ContentPremiumOverlay>

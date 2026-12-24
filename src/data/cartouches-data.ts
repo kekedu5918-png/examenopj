@@ -123,7 +123,7 @@ export const AUDITION_EXTRA_CARTOUCHES: AuditionExtraCartouche[] = [
   {
     id: 'pv-aud-d',
     accordionTitle: 'Avis Tuteur / Curateur / Mandataire spécial (audition libre)',
-    titre: 'Avis Tuteur / Curateur / Mandataire spécial',
+    titre: 'Avis Tuteur / Curateur / Mandataire spécial (audition libre)',
     sousTitre: "(Audition libre crime ou délit puni d'une peine d'emprisonnement)",
     blocks: [
       {

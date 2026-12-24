@@ -10,6 +10,7 @@
  * quête sont stables (`<jour>:<kind>`) pour l'idempotence XP/journal.
  */
 
+import { type ExamPhase } from './exam-phase';
 import { type ParisDayId,XP_RULES } from './habit';
 
 /** Quotas gratuits journaliers (miroir de get-content-access, sans import serveur). */
@@ -69,7 +70,8 @@ export type MissionQuestKind =
   | 'definitions'
   | 'lesson'
   | 'reading'
-  | 'targeted_session';
+  | 'targeted_session'
+  | 'simulation';
 
 export type MissionQuest = {
   /** Stable pour le jour : `<parisDay>:<kind>` (idempotence XP/journal). */
@@ -82,7 +84,7 @@ export type MissionQuest = {
   target: number;
   /** Progression réelle du jour, plafonnée à `target` pour l'affichage. */
   progress: number;
-  unit: 'cartes' | 'questions' | 'définitions' | 'leçon' | 'fiche';
+  unit: 'cartes' | 'questions' | 'définitions' | 'leçon' | 'fiche' | 'sujet';
   xpReward: number;
   status: 'todo' | 'done';
 };
@@ -99,6 +101,12 @@ export type DailyMission = {
 
 export type DailyMissionInput = {
   parisDay: ParisDayId;
+  /**
+   * Phase de préparation du jour (lot 1 « parcours candidat »), calculée
+   * par l'appelant depuis la date d'examen globale. Optionnelle : absente
+   * ou `null`, la mission composée est exactement la mission historique.
+   */
+  examPhase?: ExamPhase | null;
   /** Accès complet (Premium/essai) : cibles élargies, pas de plafond quota. */
   hasFullAccess: boolean;
   /** Cartes dues brutes (dédupliquées ici) ou déjà dédupliquées. */
@@ -162,6 +170,17 @@ function quest(
  * 3. définitions par cœur, sinon leçon du parcours, sinon quiz/cartes selon quota.
  * Aucune quête ne demande plus que le quota gratuit restant : si un quota est
  * épuisé, la quête correspondante est remplacée, jamais affichée bloquée.
+ *
+ * En phase `consolider` (lot 3 « parcours candidat »), l'ordre est formalisé
+ * et verrouillé par test : (1) dues SM-2, (2) erreurs / thème faible /
+ * session ciblée, (3) leçon-fondamental (`lesson`, repli `reading` quand
+ * aucune leçon n'est disponible), les définitions passant en complément.
+ * En phase `simulations` (lot 4) : (1) dues SM-2 si elles existent,
+ * (2) quiz erreurs/thème (la session ciblée acceptée s'y insère ensuite,
+ * via `applyTargetedSessionToMission`), (3) quête `simulation` — puis
+ * compléments jusqu'à 3 quêtes, jamais davantage.
+ * Sans `examPhase` (ou à `null`), l'ordre historique ci-dessus s'applique
+ * tel quel — rétro-compatibilité stricte.
  */
 export function buildDailyMission(input: DailyMissionInput): DailyMission {
   const { parisDay, hasFullAccess } = input;
@@ -306,8 +325,46 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
       unit: 'fiche',
     });
 
+  /**
+   * Quête simulation (lot 4, phase `simulations` uniquement) : 1 sujet
+   * complet chronométré d'examen blanc, alternance E1/E2 déterministe par
+   * parité du jour Paris (jour calendaire pair → E1, impair → E2 ; deux
+   * jours consécutifs alternent donc toujours). Aucune durée affichée :
+   * le sujet EST la session du jour, pas une étape minutée. Aucune
+   * progression inventée : l'examen blanc ne produit ni outcome de
+   * re-test ni ligne de journal consommée ici, la quête reste « à faire »
+   * tant qu'aucune source réelle ne dit le contraire. Le détail ne
+   * prétend pas à un sujet neuf : les sujets tentés ne sont pas connus de
+   * ce compositeur (risque §5.3 du plan, assumé tel quel).
+   */
+  const simulationQuest = (): MissionQuest | null => {
+    if (input.examPhase !== 'simulations') return null;
+    const [year, month, dayOfMonth] = parisDay.split('-').map(Number);
+    const dayNumber = Math.floor(Date.UTC(year, month - 1, dayOfMonth) / 86_400_000);
+    const epreuve = dayNumber % 2 === 0 ? 'E1' : 'E2';
+    return quest(parisDay, 'simulation', {
+      label: `Simulation : sujet ${epreuve}`,
+      detail:
+        'Un sujet complet chronométré d’examen blanc, à traiter en conditions réelles : c’est la session du jour.',
+      href: '/entrainement/examen-blanc',
+      target: 1,
+      rawProgress: 0,
+      unit: 'sujet',
+    });
+  };
+
   // Priorités, puis compléments jusqu'à 3 quêtes réalisables aujourd'hui.
-  for (const build of [dueCardsQuest, quizQuest, definitionsQuest, lessonQuest]) {
+  // Phase simulations (lot 4) : dues → ciblée/quiz → simulation, puis
+  // compléments. Phase consolider (lot 3) : la leçon-fondamental passe
+  // avant les définitions (qui deviennent le complément). Sinon, ordre
+  // historique inchangé.
+  const builders =
+    input.examPhase === 'simulations'
+      ? [dueCardsQuest, quizQuest, simulationQuest, definitionsQuest, lessonQuest]
+      : input.examPhase === 'consolider'
+        ? [dueCardsQuest, quizQuest, lessonQuest, definitionsQuest]
+        : [dueCardsQuest, quizQuest, definitionsQuest, lessonQuest];
+  for (const build of builders) {
     const q = build();
     if (q) push(q);
     if (quests.length >= 3) break;
@@ -347,6 +404,10 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
  * - VETO SM-2 : la quête `due_cards` n'est jamais remplacée ni déplacée ;
  *   si la mission ne contenait que des dues (impossible par construction,
  *   une seule quête de dues existe), la mission reste inchangée.
+ * - En phase Simulations (lot 4), la quête `simulation` n'est pas non plus
+ *   remplaçable : la session ciblée acceptée prend le créneau 2 (la quête
+ *   quiz qu'elle remplace), jamais celui du sujet, et ne crée pas de
+ *   4ᵉ quête — le remplacement se fait toujours en place.
  * La progression vient des résultats réels enregistrés sur le point le
  * jour même (registre des erreurs), fournis par l'appelant.
  */
@@ -363,12 +424,23 @@ export function applyTargetedSessionToMission(
   progressToday: number,
 ): DailyMission {
   if (!accepted || accepted.targetDay !== mission.parisDay) return mission;
-  // Dernier bloc remplaçable : tout sauf les cartes dues SM-2.
+  // Bloc remplaçable : tout sauf les cartes dues SM-2 (veto). En phase
+  // Simulations, la quête `simulation` est protégée elle aussi : la
+  // ciblée prend le créneau de la quête quiz (créneau 2 du §2 du plan) —
+  // à défaut de quête quiz, le dernier bloc remplaçable hors sujet.
   let replaceIndex = -1;
-  for (let i = mission.quests.length - 1; i >= 0; i -= 1) {
-    if (mission.quests[i].kind !== 'due_cards') {
-      replaceIndex = i;
-      break;
+  if (mission.quests.some((q) => q.kind === 'simulation')) {
+    replaceIndex = mission.quests.findIndex((q) =>
+      ['quiz_mistakes', 'quiz_weak_theme', 'quiz_global'].includes(q.kind),
+    );
+  }
+  if (replaceIndex < 0) {
+    for (let i = mission.quests.length - 1; i >= 0; i -= 1) {
+      const kind = mission.quests[i].kind;
+      if (kind !== 'due_cards' && kind !== 'simulation') {
+        replaceIndex = i;
+        break;
+      }
     }
   }
   if (replaceIndex < 0) return mission;

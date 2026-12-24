@@ -46,10 +46,15 @@ describe('enquêtes — corrections du lot 2026-12-23', () => {
   });
 
   it('rapports : le nombre de PV annoncés égale le nombre de cartouches de l’articulation', () => {
+    // Alpha fait exception, et c'est tracé : le modèle photographié par Kevin
+    // (A14_04_Rapp_synth_1024, affaire POTIN / DESVIGNES) annonce « 22 procès
+    // verbaux » aux P. JOINTES, alors que l'articulation compte 23 cartouches
+    // (cotes 1 à 23, récolement compris). Le recollage du 2026-12-23 a rétabli
+    // le chiffre du modèle (22) dans le rapport ; l'écart avec l'articulation
+    // reste à arbitrer sur les pièces sources, pas en réécrivant le rapport.
     const alphaObjet = ALPHA_RAPPORT_SECTIONS.find((s) => s.type === 'objet')!;
-    expect(alphaObjet.content).toContain(
-      `comprenant ${ALPHA_ARTICULATION_CARTOUCHES.length} procès verbaux`,
-    );
+    expect(alphaObjet.content).toContain('comprenant 22 procès verbaux');
+    expect(ALPHA_ARTICULATION_CARTOUCHES).toHaveLength(23);
     const bravoObjet = BRAVO_RAPPORT_SECTIONS.find((s) => s.type === 'objet')!;
     expect(bravoObjet.content).toContain(
       `comprenant ${BRAVO_ARTICULATION_CARTOUCHES.length} procès verbaux`,

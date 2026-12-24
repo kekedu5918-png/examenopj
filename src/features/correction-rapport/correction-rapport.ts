@@ -20,6 +20,7 @@
  */
 import { z } from 'zod';
 
+import { TRAME_A14_CONTROLE_CORRECTION } from '@/data/rapport-synthese-trame';
 import { parisDayId } from '@/lib/habit';
 import {
   claimQuotaReservation,
@@ -84,6 +85,8 @@ export type RapportSujetContexte = {
     pieges: string[];
     articulation: string[];
   };
+  /** Corrigé rédigé dans la trame A14_04, quand le sujet en dispose. */
+  corrigeRedige?: string;
 };
 
 /**
@@ -130,6 +133,9 @@ export function buildRapportDossierPrompt(sujet: RapportSujetContexte): string {
     `Structure attendue :\n${sujet.structureAttendue.map((x) => `- ${x}`).join('\n')}`,
     pieces ? `Pièces du dossier :\n${pieces}` : '',
     corrige ? `Corrigé annoté du dossier :\n${corrige}` : '',
+    sujet.corrigeRedige
+      ? `Corrigé rédigé du dossier (rapport modèle dans la trame A14_04) :\n${sujet.corrigeRedige}`
+      : '',
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -163,12 +169,16 @@ export function formatCorrectionRapportText(result: CorrectionRapportResultData)
   ].join('\n');
 }
 
-function systemPrompt(kind: CorrectionKind): string {
+export function systemPrompt(kind: CorrectionKind): string {
   const base =
     kind === 'rapport-synthese'
-      ? `Tu es un correcteur expert pour l'examen d'Officier de Police Judiciaire (France). Tu corriges un RAPPORT DE SYNTHÈSE rédigé par un candidat et destiné au Procureur de la République.
+      ? `Tu es un correcteur expert pour l'examen d'Officier de Police Judiciaire (France). Tu corriges un RAPPORT DE SYNTHÈSE rédigé par un candidat et destiné au Procureur de la République (variante : au juge d'instruction, sur commission rogatoire).
 
-Attendus : ton professionnel, neutre et factuel ; respect de la structuration parquet (faits établis / charges / décharges / qualification / suites) ; citations d'articles uniquement si tu es certain — sinon signale prudemment de vérifier sur Légifrance.
+Attendus : ton professionnel, neutre et factuel ; conformité à la trame A14_04_Rapp_synth_1024 ci-dessous — c'est elle, et non une structuration générique, qui fait foi pour la forme ; citations d'articles uniquement si tu es certain — sinon signale prudemment de vérifier sur Légifrance.
+
+${TRAME_A14_CONTROLE_CORRECTION}
+
+Pour chaque formule imposée absente, tronquée ou déformée, marque la rubrique correspondante « absent » ou « incomplet » et cite la formule exacte attendue dans le commentaire.
 
 Tu disposes, en plus de la copie, des PIÈCES DU DOSSIER et du CORRIGÉ ANNOTÉ du dossier : sers-t'en pour relever concrètement toute pièce du dossier omise ou mal exploitée dans la copie, et tout élément à décharge oublié. Ne moralises pas ; reste pédagogique.
 

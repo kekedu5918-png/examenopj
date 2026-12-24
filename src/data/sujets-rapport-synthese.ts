@@ -1,3 +1,5 @@
+import { CORRIGES_RAPPORT_REDIGES } from '@/data/corriges-rapport-rediges';
+import { STRUCTURE_RAPPORT_A14 } from '@/data/rapport-synthese-trame';
 import { CORRIGES_RAPPORT_EXISTANTS, SUJETS_RAPPORT_LOT4 } from '@/data/sujets-atelier-lot4';
 import type { CorrigeAnnote } from '@/types/pv';
 
@@ -14,23 +16,14 @@ export type SujetRapportSynthese = {
   pieces: PieceJointe[];
   structureAttendue: string[];
   corrigeAnnote?: CorrigeAnnote;
+  /** Corrigé rédigé dans la trame A14_04 (rapport complet), en complément du corrigé annoté. */
+  corrigeRedige?: string;
   dureeConseillee: number;
   difficulte: 'intermediaire' | 'avance';
   isPremium: boolean;
 };
 
-const STRUCTURE_STANDARD = [
-  'En-tête rapport (service, destinataire : M. le Procureur de la République)',
-  'Objet du rapport',
-  'Exposé des faits (chronologie)',
-  'Éléments à charge',
-  'Éléments à décharge',
-  'Qualification juridique retenue et base légale',
-  'Mesures prises (GAV, notification droits, auditions)',
-  'Situation actuelle du mis en cause',
-  'Propositions de suites (déferrement / convocation / classement)',
-  'Formule de clôture et signature',
-] as const;
+const STRUCTURE_STANDARD = STRUCTURE_RAPPORT_A14;
 
 export const SUJET_RAPPORT_MARTIN: SujetRapportSynthese = {
   id: 'martin-violences-conjugales',
@@ -301,7 +294,10 @@ export const SUJETS_RAPPORT_SYNTHESE: SujetRapportSynthese[] = [
     corrigeAnnote: sujet.corrigeAnnote ?? CORRIGES_RAPPORT_EXISTANTS[sujet.id],
   })),
   ...SUJETS_RAPPORT_LOT4,
-];
+].map((sujet) => ({
+  ...sujet,
+  corrigeRedige: sujet.corrigeRedige ?? CORRIGES_RAPPORT_REDIGES[sujet.id],
+}));
 
 export function getSujetRapportById(id: string): SujetRapportSynthese | undefined {
   return SUJETS_RAPPORT_SYNTHESE.find((s) => s.id === id);

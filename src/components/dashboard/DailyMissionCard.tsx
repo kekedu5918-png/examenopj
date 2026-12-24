@@ -33,9 +33,42 @@ const DAY_LONG = new Intl.DateTimeFormat('fr-FR', {
   timeZone: 'UTC',
 });
 
+/**
+ * Badge de phase (lot 2 « parcours candidat ») : libellés figés du plan
+ * §2, J-x issu de `habit.daysUntilExam` (même source que la mission).
+ * Aucune phase (`examPhase === null`, épreuve passée ou session non
+ * datée) → aucun badge, jamais de « J-0 » éternel.
+ */
+function phaseBadge(habit: DailyHabit): string | null {
+  if (habit.examPhase === 'simulations') {
+    return 'Phase Simulations — dernière semaine avant l’épreuve du 8 janvier';
+  }
+  if (habit.examPhase === 'consolider' && habit.daysUntilExam !== null) {
+    return `Mission du jour · phase Consolider — J-${habit.daysUntilExam} avant l’épreuve du 8 janvier`;
+  }
+  return null;
+}
+
+/**
+ * Doctrine de l'arriéré SM-2 (lot 7) : affichée uniquement quand la
+ * quête dues du jour est réellement plafonnée (le détail de la quête
+ * dit « X cartes sur Y dues » avec Y > cible). Le plafond interpolé est
+ * la cible réellement appliquée à cette mission (5 en gratuit, 10 en
+ * accès complet sur un jour neuf) — jamais un chiffre supposé.
+ */
+function dueCapDoctrine(mission: DailyMission): string | null {
+  const dueQuest = mission.quests.find((q) => q.kind === 'due_cards');
+  if (!dueQuest) return null;
+  const totalDue = /sur (\d+) dues/.exec(dueQuest.detail)?.[1];
+  if (!totalDue || Number(totalDue) <= dueQuest.target) return null;
+  return `Un jour manqué décale la mission, il ne la double pas. Les révisions dues restent dues — la mission n’en met que ${dueQuest.target} par jour, dans l’ordre des plus en retard ; le reste attend demain, rien n’est perdu et rien ne s’ajoute en rattrapage.`;
+}
+
 export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
   const { streak } = habit;
   const [mission, setMission] = useState<DailyMission>(habit.mission);
+  const badge = phaseBadge(habit);
+  const doctrine = dueCapDoctrine(mission);
 
   // Insertion de la session ciblée acceptée pour aujourd'hui, si elle
   // existe dans le registre de cet appareil. Progression relue depuis
@@ -71,6 +104,11 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
 
   return (
     <section className='h-card p-4 sm:p-6' aria-labelledby='dashboard-mission-title'>
+      {badge ? (
+        <p className='mb-3 inline-block rounded-full bg-ij-accent-soft px-3 py-1 text-sm font-semibold text-ij-accent'>
+          {badge}
+        </p>
+      ) : null}
       <div className='flex flex-wrap items-end justify-between gap-3'>
         <div>
           <p className='h-eyebrow'>Mission du jour · {mission.completedCount}/{mission.quests.length} quêtes</p>
@@ -137,6 +175,20 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
         {mission.isComplete
           ? ` Bonus de mission crédité (${mission.completionBonusXp} XP).`
           : ` Chaque quête terminée vaut ${mission.quests[0]?.xpReward ?? 5} XP, mission complète +${mission.completionBonusXp} XP.`}
+      </p>
+
+      {doctrine ? (
+        <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{doctrine}</p>
+      ) : null}
+
+      <p className='mt-3'>
+        <Link
+          href='#ou-je-en-suis'
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 py-2 text-sm font-semibold text-ij-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+        >
+          Où j’en suis
+          <ArrowRight className='size-4' aria-hidden />
+        </Link>
       </p>
 
       <ol

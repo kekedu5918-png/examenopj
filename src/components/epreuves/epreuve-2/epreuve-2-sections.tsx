@@ -2,7 +2,11 @@ import Link from 'next/link';
 
 import { ArticulationDefinitionForme } from '@/components/epreuves/epreuve-2/articulation-definition-forme';
 import { ArticulationTableExample } from '@/components/epreuves/epreuve-2/articulation-table-example';
-import { PVCartouchesSection, type PVTabValue } from '@/components/epreuves/epreuve-2/pv-cartouches-section';
+import {
+  PV_CARTOUCHE_COUNT_BY_TAB,
+  PVCartouchesSection,
+  type PVTabValue,
+} from '@/components/epreuves/epreuve-2/pv-cartouches-section';
 import { QualificationFaitsBlock } from '@/components/epreuves/epreuve-2/qualification-faits-block';
 import { RapportSyntheseSchema } from '@/components/epreuves/epreuve-2/rapport-synthese-blocks';
 import { MotionSection } from '@/components/epreuves/epreuve-interactive';
@@ -20,32 +24,17 @@ const sectionMotion = {
   transition: { duration: 0.55, ease },
 };
 
-const cartoucheSections: { id: string; trigger: string; badge: string; lock: PVTabValue }[] = [
-  { id: 'cart-saisines', trigger: 'Cartouches — Saisines et plaintes', badge: '3 PV', lock: 'saisines' },
-  { id: 'cart-gav', trigger: 'Cartouches — Garde à vue', badge: '5 PV', lock: 'gav' },
-  {
-    id: 'cart-prolongation',
-    trigger: 'Cartouches — Prolongation et fin de GAV',
-    badge: '4 PV',
-    lock: 'prolongation',
-  },
-  { id: 'cart-avis', trigger: 'Cartouches — Avis obligatoires', badge: '6 PV', lock: 'avis' },
-  { id: 'cart-interpellations', trigger: 'Cartouches — Interpellations', badge: '4 PV', lock: 'interpellations' },
-  {
-    id: 'cart-constatations',
-    trigger: 'Cartouches — Constatations et transport',
-    badge: '5 PV',
-    lock: 'constatations',
-  },
-  { id: 'cart-fouilles', trigger: 'Cartouches — Fouilles et perquisitions', badge: '6 PV', lock: 'fouilles' },
-  { id: 'cart-auditions', trigger: 'Cartouches — Auditions et confrontations', badge: '8 PV', lock: 'auditions' },
-  {
-    id: 'cart-techniques',
-    trigger: 'Cartouches — PV techniques et réquisitions',
-    badge: '5 PV',
-    lock: 'techniques',
-  },
-  { id: 'cart-divers', trigger: 'Cartouches — Divers et clôture', badge: '4 PV', lock: 'divers' },
+const cartoucheSections: { id: string; trigger: string; lock: PVTabValue }[] = [
+  { id: 'cart-saisines', trigger: 'Cartouches — Saisines et plaintes', lock: 'saisines' },
+  { id: 'cart-gav', trigger: 'Cartouches — Garde à vue', lock: 'gav' },
+  { id: 'cart-prolongation', trigger: 'Cartouches — Prolongation et fin de GAV', lock: 'prolongation' },
+  { id: 'cart-avis', trigger: 'Cartouches — Avis obligatoires', lock: 'avis' },
+  { id: 'cart-interpellations', trigger: 'Cartouches — Interpellations', lock: 'interpellations' },
+  { id: 'cart-constatations', trigger: 'Cartouches — Constatations et transport', lock: 'constatations' },
+  { id: 'cart-fouilles', trigger: 'Cartouches — Fouilles et perquisitions', lock: 'fouilles' },
+  { id: 'cart-auditions', trigger: 'Cartouches — Auditions et confrontations', lock: 'auditions' },
+  { id: 'cart-techniques', trigger: 'Cartouches — PV techniques et réquisitions', lock: 'techniques' },
+  { id: 'cart-divers', trigger: 'Cartouches — Divers et clôture', lock: 'divers' },
 ];
 
 export function Epreuve2Sections() {
@@ -103,7 +92,7 @@ export function Epreuve2Sections() {
   const cartItems: SectionAccordionItem[] = cartoucheSections.map((c) => ({
     id: c.id,
     trigger: c.trigger,
-    badge: c.badge,
+    badge: `${PV_CARTOUCHE_COUNT_BY_TAB[c.lock]} PV`,
     badgeColor: 'gray' as const,
     content: <PVCartouchesSection lockCategory={c.lock} />,
   }));

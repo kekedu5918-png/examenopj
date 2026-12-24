@@ -4,6 +4,7 @@ import type {
   ExamenBlancSujet,
   ExamenBlancSujetPublic,
 } from '@/data/examen-blanc-types';
+import { GRILLE_CONTROLE_METHODE_ORAL } from '@/data/methodo/grille-controle-methode-oral';
 
 import 'server-only';
 
@@ -359,6 +360,7 @@ const EXAMEN_BLANC_JEU1_SUJETS: ExamenBlancSujet[] = [
       { critere: 'Réponses aux questions du magistrat', points: 3, attendu: 'Réponses exactes sur les délais, les droits, les scellés et la victime ; « je ne sais pas encore, je vérifie » plutôt qu’une invention.' },
       { critere: 'Posture', points: 1, attendu: 'Ton respectueux, écoute, reformulation des instructions reçues en fin d’appel.' },
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
     corrige: [
       {
         titre: 'Trame d’appel attendue — Ouverture et faits',
@@ -482,7 +484,15 @@ export function getExamenBlancSujet(id: string): ExamenBlancSujet | undefined {
  * l'API Premium, après soumission de la copie.
  */
 export function toPublicSujet(sujet: ExamenBlancSujet): ExamenBlancSujetPublic {
-  const { grille: _grille, grilleTitre: _grilleTitre, corrige: _corrige, autoEvaluation: _autoEvaluation, jury, ...publicSujet } = sujet;
+  const {
+    grille: _grille,
+    grilleTitre: _grilleTitre,
+    corrige: _corrige,
+    autoEvaluation: _autoEvaluation,
+    grilleControleMethode: _grilleControleMethode,
+    jury,
+    ...publicSujet
+  } = sujet;
   return {
     ...publicSujet,
     ...(jury
@@ -497,6 +507,7 @@ export function toCorrection(sujet: ExamenBlancSujet): ExamenBlancCorrection {
     grilleTitre: sujet.grilleTitre,
     corrige: sujet.corrige,
     autoEvaluation: sujet.autoEvaluation,
+    grilleControleMethode: sujet.grilleControleMethode,
     juryAttendus: (sujet.jury ?? []).map((q) => ({ id: q.id, attendu: q.attendu })),
   };
 }

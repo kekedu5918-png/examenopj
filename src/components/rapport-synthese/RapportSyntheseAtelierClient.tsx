@@ -151,13 +151,13 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
             `À l’attention de M. le Procureur de la République de …\n`,
         );
         setRightDoc(
-          `OBJET : …\n\nI. EXPOSÉ DES FAITS\n\n(chronologie factuelle à partir des pièces)\n\n` +
-            `II. ÉLÉMENTS À CHARGE / À DÉCHARGE\n\n` +
-            `III. QUALIFICATION(S) ET BASE LÉGALE\n\n` +
-            `IV. MESURES DÉJÀ POSÉES\n\n` +
-            `V. SITUATION ACTUELLE DU MIS EN CAUSE\n\n` +
-            `VI. PROPOSITIONS DE SUITES\n\n` +
-            `Je soussigné(e) …\n`,
+          `OBJET : …\n\nAFFAIRE : C/ …\n\nREFERENCE : …\n\nP. JOINTES : …\n\n` +
+            `J'ai l'honneur de vous rendre compte des résultats de l'enquête diligentée en …, et pour laquelle vous avez été constamment informé.\n\n` +
+            `LES FAITS\n\n(chronologie factuelle à partir des pièces)\n\n` +
+            `L'ENQUETE\n\n(actes accomplis et résultats, y compris négatifs ; « Suite à votre accord, … » pour les mesures prises avec l'accord du parquet)\n\n` +
+            `CONCLUSION\n\nDes éléments rassemblés au cours de cette enquête, il ressort que le nommé … pourrait être poursuivi pour …, faits prévus par les articles … et réprimés par l'article … du code pénal.\n\n` +
+            `…, et conformément à vos instructions, …\n\n` +
+            `ETAT CIVIL DES MIS EN CAUSE\n\n…\n\nVU ET TRANSMIS\n\nDESTINATAIRES\n`,
         );
       }
     } catch {
@@ -268,6 +268,20 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
           </ol>
         </div>
         {sujet.corrigeAnnote ? <CorrigeAnnotePanel corrige={sujet.corrigeAnnote} /> : null}
+        {sujet.corrigeRedige ? (
+          <details className='rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] p-3'>
+            <summary className='cursor-pointer text-[11px] font-bold uppercase tracking-wider text-[#1b4d3e]'>
+              Corrigé rédigé — trame A14_04
+            </summary>
+            <p className='mt-2 text-[11px] leading-relaxed text-[#5f5f64]'>
+              Un rapport complet rédigé dans la trame (16 points, phrases types), en complément du corrigé annoté
+              ci-dessus. À lire après ta propre rédaction.
+            </p>
+            <pre className='mt-3 max-h-[520px] overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-[#111113]'>
+              {sujet.corrigeRedige}
+            </pre>
+          </details>
+        ) : null}
       </aside>
 
       <div className='min-w-0'>

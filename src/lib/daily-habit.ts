@@ -1,4 +1,10 @@
+import { EXAM_OFFICIAL_DATE } from '@/constants/site';
 import { themeShortLabel } from '@/data/fascicules-list';
+import {
+  type ExamPhase,
+  getExamPhaseForParisDay,
+  getSignedDaysUntilExamForParisDay,
+} from '@/lib/exam-phase';
 import {
   addDaysToDayId,
   computeStreak,
@@ -67,6 +73,19 @@ export type ActivityWeekDay = {
 
 export type DailyHabit = {
   parisDay: string;
+  /**
+   * Phase de préparation du jour (lot 1) : 'consolider' | 'simulations',
+   * ou `null` quand aucune phase ne s'applique (épreuve passée ou pas de
+   * date datée — session de juin 2027). Dérivée du jour Paris de la mission
+   * et de la date globale, jamais d'une déclaration inventée.
+   */
+  examPhase: ExamPhase | null;
+  /**
+   * Jours calendaires avant l'épreuve datée quand une phase s'applique
+   * (J-7…J-0 en Simulations, ≥ 8 en Consolider) ; `null` sinon — après
+   * l'épreuve on n'affiche pas un « J-0 » éternel.
+   */
+  daysUntilExam: number | null;
   streak: StreakState;
   mission: DailyMission;
   readiness: ReadinessIndex;
@@ -157,6 +176,7 @@ const QUEST_CTA_LABELS: Record<string, string> = {
   definitions: 'Travailler le Par cœur →',
   lesson: 'Continuer →',
   reading: 'Lire la fiche →',
+  simulation: 'Lancer la simulation →',
 };
 
 /** Assemblage pur (testable) : lignes réelles -> série, mission, indice. */
@@ -166,8 +186,33 @@ export function assembleDailyHabit(input: {
   hasFullAccess: boolean;
   nextLesson: { title: string; href: string } | null;
   now?: Date;
+  /**
+   * Date d'épreuve datée à utiliser pour la phase (lot 1). Par défaut la
+   * constante globale `EXAM_OFFICIAL_DATE` ; `null` explicite = aucune
+   * session datée (cas juin 2027) → aucune phase.
+   */
+  examDate?: Date | null;
+  /**
+   * Compte à rebours plafonné fourni par l'appelant serveur
+   * (`getDaysUntilExam()`, aucune requête nouvelle). Il ne sert qu'à
+   * exposer `daysUntilExam` quand une phase s'applique : la phase, elle,
+   * est toujours déduite de l'écart signé, car la valeur plafonnée vaut
+   * encore 0 après l'épreuve.
+   */
+  daysUntilExam?: number | null;
 }): DailyHabit {
   const { rows, parisDay } = input;
+  // Phase du jour (lot 1) : écart signé entre le jour Paris de la mission
+  // et la date d'épreuve globale — voir `exam-phase.ts` (bascule V1).
+  const examDate = input.examDate === undefined ? EXAM_OFFICIAL_DATE : input.examDate;
+  const signedDaysUntilExam = getSignedDaysUntilExamForParisDay(parisDay, examDate);
+  const examPhase = getExamPhaseForParisDay(parisDay, examDate);
+  const daysUntilExam: number | null =
+    examPhase === null || signedDaysUntilExam === null
+      ? null
+      : input.daysUntilExam != null && input.daysUntilExam >= 0
+        ? input.daysUntilExam
+        : signedDaysUntilExam;
   // Activité réelle uniquement : les anciennes lignes de réservation
   // quota: du journal (ouverture de session sans réponse) ne valident
   // ni la série, ni une quête, ni la semaine d'activité.
@@ -249,6 +294,7 @@ export function assembleDailyHabit(input: {
 
   const mission = buildDailyMission({
     parisDay,
+    examPhase,
     hasFullAccess: input.hasFullAccess,
     dueCards: flashcardRows.map((c) => ({
       cardId: c.card_id,
@@ -355,6 +401,8 @@ export function assembleDailyHabit(input: {
 
   return {
     parisDay,
+    examPhase,
+    daysUntilExam,
     streak,
     mission,
     readiness,

@@ -38,6 +38,26 @@ const TAB_OPTIONS = [
 
 export type PVTabValue = (typeof TAB_OPTIONS)[number]['value'];
 
+/**
+ * Nombre de cartouches réellement rendus par onglet (pv-1 à pv-60 et
+ * pv-aud-a à pv-aud-f). La cohérence avec les cartouches effectivement
+ * rendus est verrouillée par pv-cartouches-alignement.test.ts.
+ */
+export const PV_CARTOUCHE_COUNT_BY_TAB: Record<PVTabValue, number> = {
+  saisines: 2,
+  gav: 7,
+  prolongation: 6,
+  avis: 15,
+  interpellations: 3,
+  constatations: 2,
+  fouilles: 3,
+  auditions: 11,
+  techniques: 4,
+  divers: 13,
+};
+
+export const PV_CARTOUCHE_TOTAL = Object.values(PV_CARTOUCHE_COUNT_BY_TAB).reduce((a, b) => a + b, 0);
+
 function AccBlock({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <AccordionItem value={id} className='border-ij-border px-1'>
@@ -71,13 +91,16 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
                 <PVLine m='Identité de la victime :' i='Nom, Prénom' />
                 <PVLine m="Bref exposé des faits, éléments d'enquête permettant de qualifier l'infraction avec les circonstances aggravantes." />
                 <PVLine m='Cadre juridique :' i='ex. Enquête de flagrance' />
-                <PVLine m="Qualification de l'infraction (Q1, Q2)" i='avec CA' />
-                <PVLine m='Information des organes.' />
+                <PVLine m="Qualification de l'infraction (Q1, Q2)" i='avec CA — commis le (date) à (lieu)' />
                 <PVLine m='Documents remis.' />
                 <PVLine m='Droits à victime et mise en œuvre.' />
+                <PVLine
+                  m='« Je ne souhaite pas être assisté d’un avocat pour cette procédure »'
+                  i='refus d’assistance d’un avocat par la victime, le cas échéant'
+                />
                 <PVLine m='Avis parquet.' />
                 <PVLine m='Avis hiérarchie.' />
-                <PVLine m='Annexes :' i='certificat médical, facture, devis, etc.' />
+                <PVLine m='Annexes :' i='certificat médical, facture, devis, etc. — copie acquittée' />
               </div>
             </PVCard>
           </AccBlock>
@@ -87,6 +110,7 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
               <div className='space-y-2'>
                 <PVLine m='Identité du témoin' />
                 <PVLine m="Bref exposé des faits, éléments d'enquête permettant de qualifier l'infraction." />
+                <PVLine m="Qualification de l'infraction" i='Q1, Q2 — commis le (date) à (lieu)' />
                 <PVLine m='Cadre juridique.' />
                 <PVLine m='Avis parquet.' />
                 <PVLine m='Avis hiérarchie.' />
@@ -118,6 +142,7 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
                   { m: 'Silence' },
                   { m: 'Interprète' },
                   { m: 'Avis personne de son choix / employeur / autorités consulaires' },
+                  { m: 'Avocat' },
                   { m: 'Médecin' },
                   { m: 'Communiquer avec un tiers' },
                   { m: 'Consulter certaines pièces de procédure' },
@@ -159,12 +184,18 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
                   { m: 'Droit au silence ; interprète si besoin', i: 'notifier de manière adaptée à l’âge' },
                   { m: 'Avis au représentant légal', i: 'dès que possible — assistance obligatoire en audition/CPI' },
                   { m: 'Avis à avocat', i: 'obligatoire — commis d’office par le Bâtonnier si aucun choix' },
+                  { m: 'Avis personne de son choix / employeur / autorités consulaires' },
+                  {
+                    m: 'Droit à l’accompagnement / information / remplacement des titulaires de l’autorité parentale',
+                  },
                   {
                     m: 'Visite du médecin',
                     i: 'obligatoire avant toute audition qui peut nuire — relever équivalence matinale / retard',
                   },
                   { m: 'Droit au respect de la vie privée ; image à protéger' },
-                  { m: 'Détenu séparément des majeurs' },
+                  {
+                    m: 'Détenu séparément des majeurs / préservation santé, liberté de religion ou de conviction',
+                  },
                   { m: 'Communiquer avec un tiers, consulter les pièces utiles, présenter observations au magistrat', i: 'selon texte' },
                 ]}
               />
@@ -253,39 +284,52 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
 
           <AccBlock id='pv-8' title='Audition sur des faits distincts — Majeur'>
             <PVCard titre='Audition sur des faits distincts — Majeur'>
+              <div className='space-y-2'>
+                <PVLine m='Infraction : Q1' i='selon le thème' />
+                <PVLine m="Date et lieu présumés de l'infraction" i='JJ/MM/AA à Lieu' />
+              </div>
+              <PVDivider />
               <PVDroitsGroup
-                title='Droits'
+                title='Notification des droits (art. 65)'
                 bullets={[
                   { m: 'Silence' },
                   { m: 'Interprète' },
                   { m: 'Avocat' },
-                  { m: 'Consultation du procès-verbal' },
+                  { m: "Consultation des procès-verbaux d'audition ou de confrontation" },
                 ]}
               />
+              <PVDivider />
+              <PVLine
+                m='Si majeur protégé :'
+                i='Avis à tuteur / curateur / mandataire spécial obligatoire'
+              />
+              <PVRecueilDemandes />
             </PVCard>
           </AccBlock>
 
           <AccBlock id='pv-9' title='Audition sur des faits distincts — Mineur'>
             <PVCard titre='Audition sur des faits distincts — Mineur'>
               <div className='space-y-2'>
-                <PVLine m='Cadre :' i='libre ou, si la personne est en GAV/retenue, audition au sein de la mesure ; rappeler la qualification distincte des faits entendus.' />
-                <PVLine m='Représentation obligatoire :' i='parent / titulaire de l’autorité parentale / représentant légal ou personne désignée selon le C.P.P. — jamais d’audition contradictoire sans cette présence sauf exemption expresse du texte.' />
+                <PVLine m='Infraction : Q1' i='selon le thème' />
+                <PVLine m="Date et lieu présumés de l'infraction" i='JJ/MM/AA à Lieu' />
               </div>
               <PVDivider />
               <PVDroitsGroup
-                title='Notification préalable (compléter le PV d’audition)'
+                title='Notification des droits (art. 65)'
                 bullets={[
-                  { m: 'Qualité OPJ ; objet de l’audition (faits distincts)' },
-                  { m: 'Droit au silence ; absence de valeur probante défavorable si silence' },
-                  { m: 'Assistance d’un avocat (commis d’office si besoin)' },
-                  { m: 'Interprète si la langue est inconnue' },
-                  { m: 'Accès au dossier utile / copie des pièces selon le stade' },
+                  { m: 'Silence' },
+                  { m: 'Interprète' },
+                  { m: 'Avis responsable légal', i: 'Obligatoire' },
+                  { m: 'Avocat', i: 'Obligatoire' },
+                  { m: "Consultation des procès-verbaux d'audition ou de confrontation" },
                   {
-                    m: 'Pour mineur victime d’infractions sexuelles :',
-                    i: 'personne qualifiée + psychologue ou personne compétente si le texte / le thème l’exigent — ne pas paraphraser : citer le support officiel',
+                    m: 'Droit à l’accompagnement / information / remplacement des titulaires de l’autorité parentale',
                   },
+                  { m: 'Droit au respect de la vie privée' },
                 ]}
               />
+              <PVDivider />
+              <PVRecueilDemandes />
             </PVCard>
           </AccBlock>
         </Accordion>
@@ -302,16 +346,15 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
                 <PVLine m='Présentation préalable à magistrat' i='selon le thème' />
                 <PVItalicBullet
                   indent={1}
-                  text='(Téléconsultation possible sur autorisation ou magistrat libéré / géolocalisation)'
+                  text='(Téléconsultation possible sur autorisation ou magistrat libéré)'
                 />
               </div>
               <PVDivider />
               <PVDroitsGroup
                 title='Notification des droits'
                 bullets={[
-                  { m: 'Avocat — Obligatoire' },
-                  { m: 'Médecin — Obligatoire' },
-                  { i: '(géolocalisation)', sub: true },
+                  { m: 'Avocat' },
+                  { m: 'Médecin' },
                 ]}
               />
               <PVDivider />
@@ -385,7 +428,7 @@ export function PVCartouchesSection({ lockCategory }: PVCartouchesSectionProps =
                 <PVLine m='Rappels des droits notifiés en début de mesure' />
                 <PVLine m='Diligences pour garantir les droits (dans l’ordre procédural logique) :' />
                 <PVLine
-                  m='1) Avis au représentant légal ou à la personne de confiance'
+                  m='1) Avis personne de son choix / employeur / autorités consulaires'
                   i='date et heure — mode (téléphone, présentation, OPJ relais)'
                   indent={2}
                 />

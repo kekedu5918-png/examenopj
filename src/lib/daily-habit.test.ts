@@ -398,8 +398,7 @@ describe('assembleDailyHabit — mission, indice, série réels', () => {
   });
 });
 
-describe('assembleDailyHabit — dues Par cœur (lot 6)', () => {
-  it('les lignes par-coeur alimentent la quête définitions, jamais les flashcards dues', () => {
+describe('assembleDailyHabit — dues Par cœur (lot 6)', () => {  it('les lignes par-coeur alimentent la quête définitions, jamais les flashcards dues', () => {
     const habit = assembleDailyHabit({
       rows: {
         ...emptyRows,
@@ -425,5 +424,97 @@ describe('assembleDailyHabit — dues Par cœur (lot 6)', () => {
     });
     expect(habit.tomorrow.parCoeurAlreadyDue).toBe(1);
     expect(habit.tomorrow.flashcardsAlreadyDue).toBe(0);
+  });
+});
+
+describe('assembleDailyHabit — phase d’examen et J-x (lot 1 parcours candidat)', () => {
+  const habitOn = (parisDay: string, extra: Record<string, unknown> = {}) =>
+    assembleDailyHabit({
+      rows: emptyRows,
+      parisDay,
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date(`${parisDay}T10:00:00Z`),
+      ...extra,
+    });
+
+  it('J-19 (20 décembre 2026) : phase consolider, daysUntilExam = 19', () => {
+    const habit = habitOn('2026-12-20');
+    expect(habit.examPhase).toBe('consolider');
+    expect(habit.daysUntilExam).toBe(19);
+  });
+
+  it('J-8 : consolider ; J-7 : simulations ; J-0 : simulations', () => {
+    expect(habitOn('2026-12-31')).toMatchObject({ examPhase: 'consolider', daysUntilExam: 8 });
+    expect(habitOn('2027-01-01')).toMatchObject({ examPhase: 'simulations', daysUntilExam: 7 });
+    expect(habitOn('2027-01-08')).toMatchObject({ examPhase: 'simulations', daysUntilExam: 0 });
+  });
+
+  it('J+1 : aucune phase et aucun J-x — pas de « J-0 » éternel après l’épreuve', () => {
+    const habit = habitOn('2027-01-09');
+    expect(habit.examPhase).toBeNull();
+    expect(habit.daysUntilExam).toBeNull();
+  });
+
+  it('valeur plafonnée fournie par l’appelant (0 après l’épreuve) ne ressuscite pas la phase', () => {
+    const habit = habitOn('2027-01-09', { daysUntilExam: 0 });
+    expect(habit.examPhase).toBeNull();
+    expect(habit.daysUntilExam).toBeNull();
+  });
+
+  it('aucune date datée (session de juin) : phase et J-x absents', () => {
+    const habit = habitOn('2027-06-15', { examDate: null });
+    expect(habit.examPhase).toBeNull();
+    expect(habit.daysUntilExam).toBeNull();
+  });
+});
+
+describe('assembleDailyHabit — phase Simulations (lot 4 parcours candidat)', () => {
+  it('J-7 : la mission assemblée contient la quête simulation après le quiz', () => {
+    const habit = assembleDailyHabit({
+      rows: emptyRows,
+      parisDay: '2027-01-01',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2027-01-01T10:00:00Z'),
+    });
+    expect(habit.examPhase).toBe('simulations');
+    expect(habit.mission.quests.map((q) => q.kind)).toEqual([
+      'quiz_global',
+      'simulation',
+      'definitions',
+    ]);
+    const sim = habit.mission.quests.find((q) => q.kind === 'simulation');
+    expect(sim).toMatchObject({ id: '2027-01-01:simulation', href: '/entrainement/examen-blanc', unit: 'sujet', target: 1 });
+  });
+
+  it('J-8 : aucune quête simulation dans la mission assemblée', () => {
+    const habit = assembleDailyHabit({
+      rows: emptyRows,
+      parisDay: '2026-12-31',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2026-12-31T10:00:00Z'),
+    });
+    expect(habit.examPhase).toBe('consolider');
+    expect(habit.mission.quests.some((q) => q.kind === 'simulation')).toBe(false);
+  });
+
+  it('action unique sur la simulation : CTA « Lancer la simulation → » depuis QUEST_CTA_LABELS', () => {
+    const habit = assembleDailyHabit({
+      rows: { ...emptyRows, reservedToday: { quizQuestions: 5, flashcards: 0 } },
+      parisDay: '2027-01-01',
+      hasFullAccess: false,
+      nextLesson: null,
+      now: new Date('2027-01-01T10:00:00Z'),
+    });
+    // Quota quiz réservé en entier et aucune due : la simulation devient
+    // la première quête non terminée, donc l'action unique du dashboard.
+    expect(habit.mission.quests[0]?.kind).toBe('simulation');
+    expect(habit.nextAction).toMatchObject({
+      kind: 'mission_quest',
+      href: '/entrainement/examen-blanc',
+      ctaLabel: 'Lancer la simulation →',
+    });
   });
 });

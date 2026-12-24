@@ -34,10 +34,21 @@ test.describe('Header et footer (landmarks, a11y, viewports)', () => {
     await expect(skip).toBeFocused();
   });
 
-  test('mobile 375px : bouton ouvrir le menu présent', async ({ page }) => {
+  // Chantier 3 du méga-lot revue (2026-12-23) : le hamburger « Ouvrir le
+  // menu » de l'en-tête mobile est supprimé ; un seul déclencheur de menu
+  // subsiste, le bouton « Menu » de la barre basse. Le test unitaire
+  // navigation-dedup.test.tsx verrouille l'absence de « Ouvrir le menu ».
+  // Intention conservée : la navigation reste ouvrable en mobile.
+  test('mobile 375px : bouton « Menu » de la barre basse présent et ouvre la navigation', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/');
-    await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeVisible();
+    const menuButton = page
+      .locator('nav[aria-label="Navigation rapide"]')
+      .getByRole('button', { name: 'Menu', exact: true });
+    await expect(menuButton).toBeVisible();
+    await menuButton.click();
+    await expect(page.getByRole('dialog', { name: 'Menu de navigation' })).toBeVisible();
+    await expect(page.locator('nav[aria-label="Navigation mobile"]')).toBeVisible();
   });
 
   test('desktop 1280px : navigation « Menu » présente', async ({ page }) => {

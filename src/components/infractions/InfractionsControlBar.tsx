@@ -137,7 +137,7 @@ export function InfractionsControlBar({
               className={cn(chipBase, active ? chipActive : chipIdle)}
             >
               {FAMILY_CHIP_LABELS[opt.id]}
-              <span className='tabular-nums opacity-75'>{familyCounts.get(opt.id) ?? 0}</span>
+              <span className='tabular-nums'>{familyCounts.get(opt.id) ?? 0}</span>
             </button>
           );
         })}

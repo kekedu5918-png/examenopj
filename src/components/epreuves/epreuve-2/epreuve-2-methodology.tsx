@@ -3,6 +3,11 @@ import { ArrowRight, ListOrdered } from 'lucide-react';
 
 import { GlassCard } from '@/components/ui/GlassCard';
 import { ENQUETES } from '@/data/enquetes-data';
+import {
+  PHRASE_ACCROCHE_RAPPORT,
+  PHRASE_CONCLUSION_QUALIFICATION_RAPPORT,
+  PHRASE_CONCLUSION_SUITES_RAPPORT,
+} from '@/data/rapport-synthese-trame';
 
 const STEPS = [
   { n: 1, t: 'FAITS', d: 'Que s’est-il passé ?' },
@@ -144,21 +149,41 @@ export function Epreuve2Methodology() {
       <section id='e2-rapport' className='scroll-mt-28'>
         <h2 className='font-display text-2xl font-bold text-ij-text md:text-3xl'>3. Le rapport de synthèse</h2>
         <p className='mt-3 text-ij-text-muted'>
-          Le rapport de synthèse obéit à une structure stricte issue du programme officiel. Chaque partie a ses formules
-          imposées.
+          Le rapport de synthèse obéit à la trame du modèle de formation (A14_04_Rapp_synth_1024) : 16 points de
+          passage, dans l’ordre, et des formules imposées à recopier à l’identique.
         </p>
         <div className='mt-8 space-y-4'>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold text-ij-text-muted'>Structure conforme</h3>
-            <p className='mt-2 text-sm text-ij-text'>Parties obligatoires selon le modèle parquet / rapport de synthèse.</p>
+            <h3 className='text-sm font-bold text-ij-text-muted'>Structure conforme — la trame en 16 points</h3>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text'>
+              En-tête institutionnel, titre et lieu/date, bloc rédacteur → procureur, « S/couvert de la voie
+              hiérarchique », OBJET, AFFAIRE, REFERENCE, P. JOINTES, accroche, LES FAITS, L’ENQUETE, CONCLUSION
+              (qualification puis suites), signature, ETAT CIVIL DES MIS EN CAUSE, VU ET TRANSMIS et DESTINATAIRES.
+              Le schéma complet, point par point, est détaillé dans la section « Le rapport de synthèse — Structure
+              complète » ci-dessous.
+            </p>
           </GlassCard>
           <GlassCard padding='p-6'>
-            <h3 className='text-sm font-bold text-ij-text-muted'>Introduction et clôture</h3>
-            <p className='mt-2 text-sm text-ij-text'>Formules d’accroche et de synthèse à stabiliser à l’entraînement.</p>
+            <h3 className='text-sm font-bold text-ij-text-muted'>Accroche — formule imposée</h3>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text'>« {PHRASE_ACCROCHE_RAPPORT} »</p>
+          </GlassCard>
+          <GlassCard padding='p-6'>
+            <h3 className='text-sm font-bold text-ij-text-muted'>Conclusion — qualification, formule imposée</h3>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text'>« {PHRASE_CONCLUSION_QUALIFICATION_RAPPORT} »</p>
+          </GlassCard>
+          <GlassCard padding='p-6'>
+            <h3 className='text-sm font-bold text-ij-text-muted'>Conclusion — suites, formule imposée</h3>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text'>« {PHRASE_CONCLUSION_SUITES_RAPPORT} »</p>
+            <p className='mt-2 text-sm leading-relaxed text-ij-text'>
+              Dans L’ENQUETE, une mesure prise avec l’accord du parquet s’introduit par « Suite à votre accord, … ».
+            </p>
           </GlassCard>
           <GlassCard padding='p-6'>
             <h3 className='text-sm font-bold text-ij-text-muted'>Ce qu’on évalue</h3>
-            <p className='mt-2 text-sm text-ij-text'>Fond, forme, exhaustivité des faits et des suites proposées.</p>
+            <p className='mt-2 text-sm text-ij-text'>
+              La conformité à la trame (aucun des 16 points ne doit manquer), les formules imposées recopiées à
+              l’identique, l’exhaustivité des faits et des actes, et un état civil complet pour chaque mis en cause.
+            </p>
           </GlassCard>
         </div>
       </section>

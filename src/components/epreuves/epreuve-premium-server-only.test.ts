@@ -60,7 +60,7 @@ const METHODOLOGY_SENTINELS = [
   'liste chronologique des divers procès-verbaux',
   'Notification de placement en GAV — Mineur 13-16 ans',
   'Exemple rédigé pour ce sujet — chaque ligne du tableau',
-  'Bloc 5 — Conclusion',
+  'Les phrases types, mot pour mot',
   'suis-je bien en relation avec la permanence du parquet',
   'huit points du chapeau introductif',
   'Frontière escroquerie / abus de confiance manquée',

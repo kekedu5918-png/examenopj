@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { AUDITION_EXTRA_CARTOUCHES } from '@/data/cartouches-data';
 
-import { PVCard, PVCartoucheFromDef, PVDivider, PVLine, PVNote } from './pv-card';
+import { PVCard, PVCartoucheFromDef, PVDivider, PVLine, PVNote, PVRecueilDemandes } from './pv-card';
 
 function AccBlock({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -53,13 +53,36 @@ export function PanelAvisObligatoires() {
 
       <AccBlock id='pv-18' title='Avis représentant légal (mineur 16-18 ans)'>
         <PVCard titre='Avis représentant légal (mineur 16-18 ans)'>
-          <PVLine m='Mêmes éléments que pour 10-16 ans,' i='adaptés à la tranche 16-18 ans' />
+          <div className='space-y-2'>
+            <PVLine m='Placement en GAV de Prénom NOM.' />
+            <PVLine m='Infraction.' />
+            <PVLine m='Date et lieu présumés.' />
+            <PVLine m='Motifs' i='art. 62-2 du C.P.P.' />
+            <PVLine m="Informé que le mineur doit être assisté d'un avocat." />
+            <PVLine
+              m='Informé de son droit à demander un avocat'
+              i="si le mineur n'en a pas sollicité"
+            />
+            <PVLine
+              m='Informé de son droit à demander un examen médical'
+              i="si le mineur n'en a pas sollicité"
+            />
+            <PVLine m='Recueil des demandes.' />
+          </div>
         </PVCard>
       </AccBlock>
 
       <AccBlock id='pv-19' title='Avis aux autorités consulaires (mineur uniquement)'>
         <PVCard titre='Avis aux autorités consulaires (mineur uniquement)'>
-          <PVLine m='Formalités et mentions' i='selon le thème et la nationalité' />
+          <div className='space-y-2'>
+            <PVLine m='Placement en GAV de Prénom NOM.' />
+            <PVLine
+              m="L'autorité consulaire peut désigner un avocat et/ou demander un examen médical"
+              i="selon l'âge du mineur dans le thème"
+            />
+          </div>
+          <PVDivider />
+          <PVRecueilDemandes />
         </PVCard>
       </AccBlock>
 
@@ -76,27 +99,56 @@ export function PanelAvisObligatoires() {
       <AccBlock id='pv-21' title='Avis à avocat (mineur 10-16 ans)'>
         <PVCard titre='Avis à avocat (mineur 10-16 ans)'>
           <div className='space-y-2'>
-            <PVLine m="Informé que le mineur doit être assisté d'un avocat." />
-            <PVLine m={"Si le mineur n'en a pas désigné"} i={"avocat commis d'office"} />
+            <PVLine
+              m="Information sur la nature et la date présumée de l'infraction"
+              i='→ Q1 commis le … à …'
+            />
+            <PVLine m="Demande d'assistance pour Prénom NOM." />
           </div>
+          <PVDivider />
+          <PVRecueilDemandes />
         </PVCard>
       </AccBlock>
 
       <AccBlock id='pv-22' title='Avis à avocat (mineur 16-18 ans)'>
         <PVCard titre='Avis à avocat (mineur 16-18 ans)'>
-          <PVLine m='Mêmes principes que 10-16 ans,' i='adaptés à la tranche 16-18 ans' />
+          <div className='space-y-2'>
+            <PVLine
+              m="Information sur la nature et la date présumée de l'infraction"
+              i='→ Q1 commis le … à …'
+            />
+            <PVLine m="Demande d'assistance pour Prénom NOM." />
+          </div>
+          <PVDivider />
+          <PVRecueilDemandes />
         </PVCard>
       </AccBlock>
 
       <AccBlock id='pv-23' title='Avis Tuteur / Curateur / Mandataire spécial'>
         <PVCard titre='Avis Tuteur / Curateur / Mandataire spécial'>
-          <PVLine m='Mentions relatives à la protection' i='selon le thème' />
+          <div className='space-y-2'>
+            <PVLine m='Placement en GAV de Prénom NOM.' />
+            <PVLine
+              m="S'ils n'ont pas été déjà exercés :"
+              i='avisé de ses droits à désigner un avocat et à demander un examen médical'
+            />
+          </div>
+          <PVDivider />
+          <PVRecueilDemandes />
         </PVCard>
       </AccBlock>
 
       <AccBlock id='pv-24' title='Avis tiers (mineur uniquement)'>
         <PVCard titre='Avis tiers (mineur uniquement)'>
-          <PVLine m='Destinataire et contenu' i='selon le thème' />
+          <div className='space-y-2'>
+            <PVLine m='Placement en GAV de Prénom NOM.' />
+            <PVLine
+              m='Le tiers peut désigner un avocat et/ou demander un examen médical'
+              i="selon l'âge du mineur dans le thème"
+            />
+          </div>
+          <PVDivider />
+          <PVRecueilDemandes />
         </PVCard>
       </AccBlock>
 
@@ -137,6 +189,7 @@ export function PanelAvisObligatoires() {
         <PVCard titre='Examen médical de Prénom NOM — PGAV'>
           <div className='space-y-2'>
             <PVLine m='État de santé compatible avec la GAV' i='majeurs et mineurs' />
+            <PVLine m='+ MEC alcoolisé' i='examen médical du mis en cause alcoolisé' />
             <PVLine
               m='État de santé compatible avec le placement sous vidéosurveillance'
               i='mineurs uniquement'
@@ -192,6 +245,8 @@ export function PanelInterpellations() {
             <PVLine m='Menottage' i='(seulement si effectué et justifié)' />
             <PVLine m='Palpation' i='(positive / négative)' />
             <PVLine m='Recherches fichiers.' />
+            <PVLine m='Avis parquet.' />
+            <PVLine m='Avis hiérarchie.' />
           </div>
         </PVCard>
       </AccBlock>
@@ -237,7 +292,7 @@ export function PanelConstatationsTransport() {
             />
           </div>
           <PVDivider />
-          <p className='text-sm font-bold text-ij-text'>Obligatoire → 2 exports (date) à (lieu)</p>
+          <p className='text-sm font-bold text-ij-text'>Vidéoprotection : obligatoire → 2 exports (date) à (lieu)</p>
         </PVCard>
       </AccBlock>
 
@@ -245,6 +300,7 @@ export function PanelConstatationsTransport() {
         <PVCard titre='Saisine, Saisie incidente'>
           <div className='space-y-2'>
             <PVLine m='Circonstances de la saisie incidente.' />
+            <PVLine m="Interpellation de l'individu sur la propriété de l'objet." />
             <PVLine
               m='Cadre juridique + assentiment manuscrit préalable'
               i='si préliminaire'
@@ -288,10 +344,14 @@ export function PanelFouillesPerquisitions() {
       <AccBlock id='pv-37' title='Fouille intégrale de Prénom NOM'>
         <PVCard titre='Fouille intégrale de Prénom NOM'>
           <div className='space-y-2'>
-            <PVLine m="Nécessités de l'enquête" i='motivation' />
+            <PVLine m="Nécessités de l'enquête" i='motivation de l’acte — objet utile à l’enquête' />
             <PVLine m='Palpation et détection électronique.' />
             <PVLine m={"Résultat négatif ou éléments d'enquête."} />
             <PVLine m='Si découverte :' i='saisie, scellé numéro' />
+            <PVLine
+              m='Annexes :'
+              i='assentiment manuscrit préalable ou autorisation JLD (en préliminaire)'
+            />
           </div>
         </PVCard>
       </AccBlock>
@@ -360,6 +420,10 @@ export function PanelAuditionsConfrontations() {
               i='qualification (Q1, Q2) commis le (date) à (lieu)'
             />
             <PVLine m='Information des droits à victime et mise en œuvre.' />
+            <PVLine
+              m='« Je ne souhaite pas être assisté d’un avocat pour cette procédure »'
+              i='refus d’assistance d’un avocat par la victime, le cas échéant'
+            />
             <PVLine
               m='Si confrontation ou séance d’identification envisagée à ce stade :'
               i='avis de son droit à assistance avocat pour confrontation / séance d’identification (peut aussi faire l’objet d’un PV séparé)'
@@ -477,8 +541,12 @@ export function PanelDiversCloture() {
 
       <AccBlock id='pv-51' title='Enquête de voisinage (Adresse)'>
         <PVCard titre='Enquête de voisinage (Adresse)'>
-          <PVLine m='Positive ou négative.' />
-          <PVLine m='Si positive :' i='audition du témoin → PV séparé' />
+          <div className='space-y-2'>
+            <PVLine m='Positive ou négative.' />
+            <PVLine m='Convocation du témoin Prénom NOM.' />
+            <PVLine m='Si positive :' i='audition du témoin → PV séparé' />
+            <PVLine m='Vidéoprotection :' i='Oui / Non' />
+          </div>
         </PVCard>
       </AccBlock>
 
@@ -511,7 +579,11 @@ export function PanelDiversCloture() {
 
       <AccBlock id='pv-55' title='Assistance à autopsie de Prénom NOM'>
         <PVCard titre='Assistance à autopsie de Prénom NOM'>
-          <PVLine m='Concertation avec le Parquet.' />
+          <div className='space-y-2'>
+            <PVLine m='Concertation avec le Parquet.' />
+            <PVLine m='Avis parquet.' />
+            <PVLine m='Accord pour extraits aux fins d’inhumation.' />
+          </div>
         </PVCard>
       </AccBlock>
 
@@ -527,7 +599,7 @@ export function PanelDiversCloture() {
         <PVCard titre='Scellé CD ROM audition(s) sous vidéo'>
           <div className='space-y-2'>
             <PVLine m='Auditions / confrontations de Prénom NOM.' />
-            <PVLine m='Annexes :' i='copie CD Rom' />
+            <PVLine m='Annexes :' i="copie CD Rom et rapport de déroulement de l'(ou des) audition(s)" />
           </div>
         </PVCard>
       </AccBlock>

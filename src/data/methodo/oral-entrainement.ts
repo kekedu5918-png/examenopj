@@ -1,3 +1,4 @@
+import { GRILLE_CONTROLE_METHODE_ORAL } from '@/data/methodo/grille-controle-methode-oral';
 import type { CritereGrille, FamilleErreur } from '@/data/methodo/methodo-types';
 
 import 'server-only';
@@ -18,6 +19,13 @@ export type SujetOral = {
   enonce: string[];
   /** Points que le canevas de préparation doit couvrir. */
   attendusPreparation: string[];
+  /**
+   * Grille de contrôle de la méthode (checklist cochable, en plus de la
+   * grille d'écoute /20) : les 8 points du chapeau un par un — dont le
+   * retentissement et le rappel des faits motivant la saisine — et les
+   * items critiques du canevas. Même grille pour tous les sujets.
+   */
+  grilleControleMethode: readonly string[];
 };
 
 export const SUJETS_ORAL: SujetOral[] = [
@@ -34,6 +42,7 @@ export const SUJETS_ORAL: SujetOral[] = [
       'Heures : interpellation 3 h 55, placement 4 h 10 — point de départ de la mesure.',
       'Demandes : poursuite des investigations, perquisition éventuelle, présentation.',
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
   },
   {
     id: 'oral-conducteur-fuite',
@@ -48,6 +57,7 @@ export const SUJETS_ORAL: SujetOral[] = [
       'Délais : fin des premières 24 heures le lendemain à 23 h 40 — la prolongation se prépare dès ce compte rendu.',
       'Actes : dépistage et prélèvements, droits notifiés, victime et certificat médical.',
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
   },
   {
     id: 'oral-temoin-suspect',
@@ -61,6 +71,7 @@ export const SUJETS_ORAL: SujetOral[] = [
       'Ce qui a été dit avant la bascule : le dire franchement, sans le maquiller.',
       'Demandes : régime d’audition proposé, perquisitions et réquisitions numériques envisagées.',
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
   },
   {
     id: 'oral-entrepot-c',
@@ -74,6 +85,7 @@ export const SUJETS_ORAL: SujetOral[] = [
       'Statuts : l’interpellé en garde à vue (heures), le salarié suspect à entendre (régime proposé et pourquoi).',
       'Scellés et pièces : les citer sans les détailler inutilement.',
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
   },
   {
     id: 'oral-violences-familiales',
@@ -87,6 +99,7 @@ export const SUJETS_ORAL: SujetOral[] = [
       'Qualifications : violences volontaires par conjoint (art. 222-13 du code pénal, aggravante du lien), ITT à confirmer par certificat.',
       'Sort du conjoint : garde à vue motivée (art. 62-2) ou audition libre — choisir et justifier.',
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
   },
   {
     id: 'oral-stupefiants-vehicule',
@@ -100,6 +113,7 @@ export const SUJETS_ORAL: SujetOral[] = [
       'Qualifications : détention et transport de stupéfiants (art. 222-37 du code pénal) ; l’offre ou la cession à discuter selon les éléments, pas à affirmer.',
       'Suites : exploitation du téléphone (cadre et autorisations), perquisition éventuelle, présentation.',
     ],
+    grilleControleMethode: GRILLE_CONTROLE_METHODE_ORAL,
   },
 ];
 
@@ -126,7 +140,11 @@ export const BANQUE_QUESTIONS: QuestionJury[] = [
   { id: 'q-oral-1', famille: 'oral', question: 'Reformulez-moi votre demande en une phrase.', attendu: 'Une phrase. Si la réponse repart pour deux minutes, la posture orale est le chantier — pas les connaissances.' },
 ];
 
-/** Grille d'écoute de l'oral, sur 20 — reconstruction pédagogique. */
+/**
+ * Grille d'écoute de l'oral, sur 20 — grille d'écoute alignée sur la fiche
+ * de formation (compte rendu téléphonique au parquet) ; seul le barème
+ * chiffré est reconstruit, le jury ne publiant pas le sien.
+ */
 export const GRILLE_ORAL: CritereGrille[] = [
   { critere: 'Chapeau (identité, service, affaire, objet de l’appel)', points: 3, attendu: 'Complet en 20 à 30 secondes.' },
   { critere: 'Faits chronologiques, sans digression', points: 3, attendu: 'L’histoire tient en 3 minutes, heures à l’appui.' },

@@ -29,11 +29,20 @@ test.describe('Header DA H — navigation toujours accessible au scroll', () => 
 
     const header = page.locator('header[aria-label="Navigation principale"]');
     await expect(header).toBeVisible();
-    await expect(header.getByRole('button', { name: 'Ouvrir le menu' })).toBeVisible();
+    // Chantier 3 du méga-lot revue : le déclencheur de menu n'est plus le
+    // hamburger « Ouvrir le menu » de la barre haute, mais le bouton
+    // « Menu » de la barre basse fixe (nav « Navigation rapide »).
+    const menuButton = page
+      .locator('nav[aria-label="Navigation rapide"]')
+      .getByRole('button', { name: 'Menu', exact: true });
+    await expect(menuButton).toBeVisible();
 
     await page.evaluate(() => window.scrollTo(0, 1200));
     await expect(header).toBeVisible();
     const box = await header.boundingBox();
     expect(box?.y, 'barre sticky : haut toujours à 0 après scroll').toBe(0);
+    // Intention conservée : la navigation reste ouvrable après scroll,
+    // la barre basse étant fixe.
+    await expect(menuButton).toBeVisible();
   });
 });

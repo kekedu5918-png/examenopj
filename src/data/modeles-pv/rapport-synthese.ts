@@ -1,9 +1,19 @@
 import type { ModelePV } from '@/types/pv';
 
-/** Rapport de synthèse au parquet — ME1 « La procédure pénale policière », p. 259 et s. (pas de rapport-type : présentation générale, faits, enquête, conclusion). */
+/**
+ * Rapport de synthèse au parquet — ME1 « La procédure pénale policière »,
+ * p. 259 et s. (pas de rapport-type : présentation générale, faits,
+ * enquête, conclusion).
+ *
+ * ATTENTION : cette structure en 9 rubriques n'est PAS la trame enseignée
+ * pour l'épreuve 2. La structure de référence du rapport de synthèse est
+ * la trame A14_04_Rapp_synth_1024 (16 points de passage) — voir
+ * `@/data/rapport-synthese-trame`. Ce modèle ME1 n'est conservé qu'à
+ * titre de comparaison.
+ */
 export const modeleRapportSynthese: ModelePV = {
   id: 'rapport-synthese',
-  titre: 'Rapport de synthèse — structure officielle',
+  titre: 'Rapport de synthèse — autre structure — à titre de comparaison',
   source: 'procédure pénale policière — La procédure pénale policière, rapport de synthèse p. 259 et s.',
   fascicule: 'ME1',
   categorie: 'rapport-synthese',

@@ -152,7 +152,7 @@ const cardsE3: HubCard[] = [
     href: '/epreuves/epreuve-3',
     Icon: Mic,
     title: 'Méthode Épreuve 3',
-    desc: 'Le compte rendu au magistrat : les 5 blocs, et les questions qui reviennent.',
+    desc: 'Le compte rendu au magistrat : la trame en 3 temps, l’aide-mémoire en 5 blocs, et les questions qui reviennent.',
     badge: null,
     exam: 3,
     duration: '≈ 10 min',
