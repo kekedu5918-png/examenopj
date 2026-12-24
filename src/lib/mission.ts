@@ -71,7 +71,8 @@ export type MissionQuestKind =
   | 'lesson'
   | 'reading'
   | 'targeted_session'
-  | 'simulation';
+  | 'simulation'
+  | 'chaine';
 
 export type MissionQuest = {
   /** Stable pour le jour : `<parisDay>:<kind>` (idempotence XP/journal). */
@@ -84,7 +85,7 @@ export type MissionQuest = {
   target: number;
   /** Progression réelle du jour, plafonnée à `target` pour l'affichage. */
   progress: number;
-  unit: 'cartes' | 'questions' | 'définitions' | 'leçon' | 'fiche' | 'sujet';
+  unit: 'cartes' | 'questions' | 'définitions' | 'leçon' | 'fiche' | 'sujet' | 'chaîne';
   xpReward: number;
   status: 'todo' | 'done';
 };
@@ -141,7 +142,16 @@ export type DailyMissionInput = {
     lessonsCompleted: number;
     /** Fiches fondamentaux lues aujourd'hui (quête de repli). */
     fichesRead?: number;
+    /** Chaînes de qualification terminées aujourd'hui (lot 2). */
+    chainesTerminees?: number;
   };
+  /**
+   * Au moins une chaîne de qualification est proposable (lot 2) :
+   * alimentée par l'appelant depuis le catalogue des sujets publics.
+   * Absent ou faux, la mission composée est exactement la mission
+   * historique — la quête `chaine` n'apparaît qu'en phase Consolider.
+   */
+  chaineDisponible?: boolean;
 };
 
 function quest(
@@ -175,6 +185,9 @@ function quest(
  * et verrouillé par test : (1) dues SM-2, (2) erreurs / thème faible /
  * session ciblée, (3) leçon-fondamental (`lesson`, repli `reading` quand
  * aucune leçon n'est disponible), les définitions passant en complément.
+ * Le lot 2 y insère la quête `chaine` (qualification en chaîne) entre le
+ * quiz et la leçon quand une chaîne est disponible : elle reste une
+ * quête parmi les 3, à budget fermé, jamais une 4ᵉ quête.
  * En phase `simulations` (lot 4) : (1) dues SM-2 si elles existent,
  * (2) quiz erreurs/thème (la session ciblée acceptée s'y insère ensuite,
  * via `applyTargetedSessionToMission`), (3) quête `simulation` — puis
@@ -337,6 +350,24 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
    * prétend pas à un sujet neuf : les sujets tentés ne sont pas connus de
    * ce compositeur (risque §5.3 du plan, assumé tel quel).
    */
+  /**
+   * Quête chaîne de qualification (lot 2, phase `consolider` uniquement) :
+   * une chaîne complète (guidée puis libre), qui entraîne la production
+   * de l'Écrit 1 maillon par maillon. Progression réelle uniquement :
+   * le nombre de chaînes terminées aujourd'hui, fourni par l'appelant.
+   */
+  const chaineQuest = (): MissionQuest | null => {
+    if (input.examPhase !== 'consolider' || !input.chaineDisponible) return null;
+    return quest(parisDay, 'chaine', {
+      label: 'Qualification en chaîne',
+      detail: 'Un micro-sujet complet : relever, qualifier, éléments, PRQC — maillon par maillon.',
+      href: '/entrainement/chaine',
+      target: 1,
+      rawProgress: input.doneToday.chainesTerminees ?? 0,
+      unit: 'chaîne',
+    });
+  };
+
   const simulationQuest = (): MissionQuest | null => {
     if (input.examPhase !== 'simulations') return null;
     const [year, month, dayOfMonth] = parisDay.split('-').map(Number);
@@ -362,7 +393,7 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
     input.examPhase === 'simulations'
       ? [dueCardsQuest, quizQuest, simulationQuest, definitionsQuest, lessonQuest]
       : input.examPhase === 'consolider'
-        ? [dueCardsQuest, quizQuest, lessonQuest, definitionsQuest]
+        ? [dueCardsQuest, quizQuest, chaineQuest, lessonQuest, definitionsQuest]
         : [dueCardsQuest, quizQuest, definitionsQuest, lessonQuest];
   for (const build of builders) {
     const q = build();
@@ -390,6 +421,42 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
     completedCount,
     totalXpReward: quests.reduce((sum, q) => sum + q.xpReward, 0),
     completionBonusXp: XP_RULES.missionComplete.bonus,
+    isComplete: quests.length > 0 && completedCount === quests.length,
+  };
+}
+
+/**
+ * Progression réelle de la quête `chaine`, appliquée côté client à la
+ * mission composée côté serveur (fusion chaine-essentiel) : les chaînes
+ * terminées ne sont persistées que dans le registre local des erreurs
+ * (appareil du candidat, voir `countChaineSessionsOnDay`), que le serveur
+ * ne peut pas lire — même patron que la session ciblée ci-dessous, dont
+ * la progression est elle aussi relue du registre par `DailyMissionCard`.
+ * Aucune quête ajoutée ni retirée : seule la progression (plafonnée à la
+ * cible) et le statut de la quête `chaine` existante sont mis à jour,
+ * compteurs de la mission recalculés. Sans quête `chaine` (hors phase
+ * Consolider ou chaîne indisponible), la mission est rendue inchangée.
+ */
+export function applyChaineProgressToMission(
+  mission: DailyMission,
+  chainesTerminees: number,
+): DailyMission {
+  const index = mission.quests.findIndex((q) => q.kind === 'chaine');
+  if (index < 0) return mission;
+  const current = mission.quests[index];
+  const progress = Math.min(current.target, Math.max(0, chainesTerminees));
+  if (progress === current.progress) return mission;
+  const updated: MissionQuest = {
+    ...current,
+    progress,
+    status: progress >= current.target ? 'done' : 'todo',
+  };
+  const quests = mission.quests.map((q, i) => (i === index ? updated : q));
+  const completedCount = quests.filter((q) => q.status === 'done').length;
+  return {
+    ...mission,
+    quests,
+    completedCount,
     isComplete: quests.length > 0 && completedCount === quests.length,
   };
 }

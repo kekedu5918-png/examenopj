@@ -6,8 +6,12 @@ import { ArrowRight, Check } from 'lucide-react';
 
 import { AnalyticsEvents, track } from '@/lib/analytics/events';
 import type { DailyHabit } from '@/lib/daily-habit';
-import { applyTargetedSessionToMission, type DailyMission } from '@/lib/mission';
-import { readRetestLedger, writeRetestLedger } from '@/lib/retest';
+import {
+  applyChaineProgressToMission,
+  applyTargetedSessionToMission,
+  type DailyMission,
+} from '@/lib/mission';
+import { countChaineSessionsOnDay, readRetestLedger, writeRetestLedger } from '@/lib/retest';
 import { countPointOutcomesOnDay } from '@/lib/tomorrow-session';
 
 /**
@@ -70,24 +74,38 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
   const badge = phaseBadge(habit);
   const doctrine = dueCapDoctrine(mission);
 
-  // Insertion de la session ciblée acceptée pour aujourd'hui, si elle
-  // existe dans le registre de cet appareil. Progression relue depuis
-  // les résultats réels du jour sur le point ciblé.
+  // Corrections locales de la mission serveur, depuis le registre des
+  // erreurs de cet appareil (le serveur ne peut pas le lire) :
+  // 1. progression réelle de la quête « chaine » — les chaînes terminées
+  //    aujourd'hui y sont les seules persistées (sessions traitées par
+  //    `ChaineClient`, comptées par `countChaineSessionsOnDay`) ;
+  // 2. insertion de la session ciblée acceptée pour aujourd'hui, si elle
+  //    existe. Progression relue depuis les résultats réels du jour sur
+  //    le point ciblé.
   useEffect(() => {
     const ledger = readRetestLedger();
+    let next = applyChaineProgressToMission(
+      habit.mission,
+      countChaineSessionsOnDay(ledger, habit.mission.parisDay),
+    );
     const accepted = ledger.accepted;
-    if (!accepted || accepted.targetDay !== habit.mission.parisDay) return;
-    const progress = countPointOutcomesOnDay(ledger.records, accepted.pointKey, accepted.targetDay);
-    const withTargeted = applyTargetedSessionToMission(habit.mission, accepted, progress);
-    setMission(withTargeted);
-    const targetedQuest = withTargeted.quests.find((q) => q.kind === 'targeted_session');
-    if (targetedQuest?.status === 'done' && !accepted.completionTracked) {
-      track(AnalyticsEvents.tomorrowSessionCompleted, { pointKey: accepted.pointKey });
-      writeRetestLedger({
-        ...ledger,
-        accepted: { ...accepted, completionTracked: true },
-      });
+    if (accepted && accepted.targetDay === habit.mission.parisDay) {
+      const progress = countPointOutcomesOnDay(
+        ledger.records,
+        accepted.pointKey,
+        accepted.targetDay,
+      );
+      next = applyTargetedSessionToMission(next, accepted, progress);
+      const targetedQuest = next.quests.find((q) => q.kind === 'targeted_session');
+      if (targetedQuest?.status === 'done' && !accepted.completionTracked) {
+        track(AnalyticsEvents.tomorrowSessionCompleted, { pointKey: accepted.pointKey });
+        writeRetestLedger({
+          ...ledger,
+          accepted: { ...accepted, completionTracked: true },
+        });
+      }
     }
+    if (next !== habit.mission) setMission(next);
   }, [habit.mission]);
   const nextQuestId = mission.quests.find((q) => q.status === 'todo')?.id ?? null;
 

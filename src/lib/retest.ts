@@ -1,4 +1,4 @@
-import { addDaysToDayId, diffDayIds, type ParisDayId } from './habit';
+import { addDaysToDayId, diffDayIds, type ParisDayId,parisDayId } from './habit';
 
 /**
  * Suivi honnête des erreurs de session (lot « plan sincère », chantier 1).
@@ -23,7 +23,7 @@ import { addDaysToDayId, diffDayIds, type ParisDayId } from './habit';
  * session ; l'idempotence par session rend les doubles montages sûrs.
  */
 
-export type RetestSource = 'quiz' | 'flashcards' | 'par-coeur';
+export type RetestSource = 'quiz' | 'flashcards' | 'par-coeur' | 'chaine';
 
 /** Résultat d'un item dans une session, du point de vue du re-test. */
 export type RetestOutcome = {
@@ -324,6 +324,29 @@ export function writeRetestLedger(ledger: RetestLedger): void {
   } catch {
     /* stockage indisponible : le suivi reste en mémoire de session */
   }
+}
+
+/**
+ * Chaînes de qualification terminées un jour Paris donné, relues depuis
+ * ce même registre — la seule persistance existante des chaînes (lot 2) :
+ * `ChaineClient.terminerChaine()` y applique la session complète via
+ * `applySessionOutcomes`, une seule fois (garde locale + idempotence par
+ * session), avec un identifiant de la forme
+ * `chaine-<sujetId>-<millisecondes epoch>` forgé à l'ouverture de la
+ * session (`Date.now()`). Chaque identifiant ainsi traité dont
+ * l'horodatage tombe le jour demandé vaut donc une chaîne terminée ce
+ * jour-là. Les sessions des autres sources (quiz, flashcards, Par cœur)
+ * n'ont pas ce préfixe et ne sont jamais comptées.
+ */
+export function countChaineSessionsOnDay(ledger: RetestLedger, day: ParisDayId): number {
+  let count = 0;
+  for (const sessionId of ledger.processedSessionIds) {
+    if (!sessionId.startsWith('chaine-')) continue;
+    const timestamp = Number(sessionId.slice(sessionId.lastIndexOf('-') + 1));
+    if (!Number.isFinite(timestamp) || timestamp <= 0) continue;
+    if (parisDayId(new Date(timestamp)) === day) count += 1;
+  }
+  return count;
 }
 
 /** Jour cible d'une session acceptée aujourd'hui : demain, jour Paris. */

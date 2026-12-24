@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { assembleDailyHabit, type DailyHabit } from '@/lib/daily-habit';
 import { buildDailyMission, type DailyMission, type DueCard } from '@/lib/mission';
+import { RETEST_LEDGER_KEY } from '@/lib/retest';
 import { cleanup, render, screen } from '@testing-library/react';
 
 import { DailyMissionCard } from './DailyMissionCard';
@@ -77,6 +78,35 @@ describe('DailyMissionCard — badge de phase (lot 2)', () => {
     render(<DailyMissionCard habit={habitFor('2026-12-18')} />);
     expect(
       screen.getByText('Mission du jour · phase Consolider — J-21 avant l’épreuve du 8 janvier'),
+    ).toBeTruthy();
+  });
+
+  it('quête « chaine » : la progression réelle du registre local valide la quête affichée', () => {
+    const habit = assembleDailyHabit({
+      rows: emptyRows,
+      parisDay: '2026-12-18',
+      hasFullAccess: false,
+      nextLesson: null,
+      chaineDisponible: true,
+    });
+    expect(habit.mission.quests.some((q) => q.kind === 'chaine' && q.status === 'todo')).toBe(true);
+    const ts = new Date('2026-12-18T10:00:00Z').getTime();
+    localStorage.setItem(
+      RETEST_LEDGER_KEY,
+      JSON.stringify({
+        records: [],
+        processedSessionIds: [`chaine-temoin-appartement-${ts}`],
+        refusals: [],
+        accepted: null,
+        proposals: [],
+        acceptances: [],
+      }),
+    );
+    render(<DailyMissionCard habit={habit} />);
+    expect(screen.getByText('Qualification en chaîne')).toBeTruthy();
+    expect(screen.getByText('1/1 chaîne')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Qualification en chaîne — 1 sur 1 chaîne, terminé'),
     ).toBeTruthy();
   });
 

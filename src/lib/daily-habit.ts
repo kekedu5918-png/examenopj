@@ -174,6 +174,7 @@ const QUEST_CTA_LABELS: Record<string, string> = {
   quiz_weak_theme: 'Lancer le quiz →',
   quiz_global: 'Lancer le quiz →',
   definitions: 'Travailler le Par cœur →',
+  chaine: 'Enchaîner →',
   lesson: 'Continuer →',
   reading: 'Lire la fiche →',
   simulation: 'Lancer la simulation →',
@@ -200,6 +201,21 @@ export function assembleDailyHabit(input: {
    * encore 0 après l'épreuve.
    */
   daysUntilExam?: number | null;
+  /**
+   * Chaîne de qualification proposable (lot 2, fusion chaine-essentiel) :
+   * transmise telle quelle au compositeur de mission. L'appelant serveur
+   * la déduit du catalogue public des sujets ; absente, aucune quête
+   * `chaine` n'est composée.
+   */
+  chaineDisponible?: boolean;
+  /**
+   * Chaînes terminées aujourd'hui, quand l'appelant les connaît. Le
+   * serveur ne les connaît pas (registre local de l'appareil, lu côté
+   * client par `DailyMissionCard` via `applyChaineProgressToMission`) :
+   * absent, la quête part à 0 et sa progression réelle est appliquée à
+   * l'affichage, jamais inventée ici.
+   */
+  chainesTerminees?: number;
 }): DailyHabit {
   const { rows, parisDay } = input;
   // Phase du jour (lot 1) : écart signé entre le jour Paris de la mission
@@ -334,7 +350,9 @@ export function assembleDailyHabit(input: {
       quizQuestions: quizQuestionsToday,
       definitionsMastered: definitionsToday,
       lessonsCompleted: lessonsToday,
+      chainesTerminees: input.chainesTerminees,
     },
+    chaineDisponible: input.chaineDisponible,
   });
 
   const readiness = computeReadinessIndex({

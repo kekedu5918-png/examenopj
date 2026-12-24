@@ -84,7 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    */
   const entrainementPages = ['/entrainement', '/entrainement/redaction-pv', '/entrainement/rapport-synthese'];
 
-  const infractionsPages = ['/infractions'];
+  const infractionsPages = ['/infractions', '/essentiel'];
 
   const allStaticPaths = [
     ...mainPages,

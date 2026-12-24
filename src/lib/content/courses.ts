@@ -4,6 +4,7 @@ import {
   isPublicTag,
 } from '@/lib/content/course-plan-meta';
 import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
+import { essentielSchema, type FicheEssentiel } from '@/lib/fondamentaux/fiche-frontmatter-v3';
 
 /** Forme publique envoyée au navigateur : aucun code interne de support. */
 export type PublicCourseSummary = Omit<CourseSummary, 'fasciculeTag'> & { themeLabel?: string };
@@ -24,6 +25,8 @@ export type CourseSummary = {
   partieIndex?: number;
   chapitre?: number;
   loi2025?: boolean;
+  /** Essentiel 5 lignes du frontmatter V3, repris tel quel (vue « L'essentiel par thème »). */
+  essentiel?: FicheEssentiel;
 };
 
 const PARTIE_ROMAIN_TO_INDEX: Readonly<Record<string, number>> = {
@@ -86,6 +89,8 @@ export async function getCourseSummaries(): Promise<CourseSummary[]> {
           ? PARTIE_INDEX_TO_ROMAIN[pl - 1]
           : undefined;
     const loi2025 = parseLoi2025(data);
+    const essentielParsed = essentielSchema.safeParse(data.essentiel);
+    const essentiel = essentielParsed.success ? essentielParsed.data : undefined;
     const dureeLectureMinutes = estimateReadingMinutes(data, content);
     const fasciculeTag = extractFasciculeTag(tags);
 
@@ -100,6 +105,7 @@ export async function getCourseSummaries(): Promise<CourseSummary[]> {
       partieIndex,
       chapitre,
       loi2025,
+      essentiel,
     });
   }
   return out.sort((a, b) => {

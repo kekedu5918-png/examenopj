@@ -61,7 +61,7 @@ const schemaMemoSchema = z.discriminatedUnion('type', [
  * gabarit Quoi/Quand/Pouvoirs/Délai souvent faux. Remplace l'ancien
  * doublon mémo (encart 30 s + carte Mémo).
  */
-const essentielSchema = z
+export const essentielSchema = z
   .object({
     etiquettes: z
       .tuple([

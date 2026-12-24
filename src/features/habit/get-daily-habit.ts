@@ -1,3 +1,4 @@
+import { CHAINES_SUJETS } from '@/data/chaine/chaine-sujets';
 import { getContentAccess } from '@/features/access/get-content-access';
 import {
   assembleDailyHabit,
@@ -164,6 +165,15 @@ export async function getDailyHabit(
     parisDay,
     hasFullAccess: access.tier === 'full',
     nextLesson,
+    // Quête « chaine » (lot 2, fusion chaine-essentiel) : disponible dès
+    // que le catalogue public contient au moins un sujet. Le nombre de
+    // chaînes terminées aujourd'hui n'est PAS connu ici : il n'existe
+    // que dans le registre local des erreurs, sur l'appareil du candidat
+    // (aucune persistance serveur des chaînes). Comme la file d'erreurs
+    // quiz ci-dessus (`mistakeCount`), on ne l'invente pas côté serveur :
+    // `DailyMissionCard` relit le registre et applique la progression
+    // réelle à la quête via `applyChaineProgressToMission`.
+    chaineDisponible: CHAINES_SUJETS.length > 0,
   });
 
   try {

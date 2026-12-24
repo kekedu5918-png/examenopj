@@ -456,6 +456,20 @@ describe('assembleDailyHabit — phase d’examen et J-x (lot 1 parcours candida
     expect(habit.daysUntilExam).toBeNull();
   });
 
+  it('quête « chaine » (fusion chaine-essentiel) : transmise au compositeur, Consolider uniquement', () => {
+    const habit = habitOn('2026-12-20', { chaineDisponible: true, chainesTerminees: 1 });
+    const q = habit.mission.quests.find((quest) => quest.kind === 'chaine');
+    expect(q).toBeDefined();
+    expect(q?.status).toBe('done');
+    expect(habit.mission.quests.length).toBeLessThanOrEqual(3);
+    // Sans disponibilité transmise par l'appelant : aucune quête chaîne.
+    const sans = habitOn('2026-12-20');
+    expect(sans.mission.quests.some((quest) => quest.kind === 'chaine')).toBe(false);
+    // En phase Simulations, même disponible : aucune quête chaîne.
+    const simu = habitOn('2027-01-05', { chaineDisponible: true });
+    expect(simu.mission.quests.some((quest) => quest.kind === 'chaine')).toBe(false);
+  });
+
   it('valeur plafonnée fournie par l’appelant (0 après l’épreuve) ne ressuscite pas la phase', () => {
     const habit = habitOn('2027-01-09', { daysUntilExam: 0 });
     expect(habit.examPhase).toBeNull();

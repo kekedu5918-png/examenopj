@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { CoursFichesListClient } from '@/components/cours/CoursFichesListClient';
 import { ResumeReadingCard } from '@/components/fondamentaux/ReadingProgress';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { themeShortLabel } from '@/data/fascicules-list';
+import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { SYNTHESES_THEMES } from '@/data/syntheses-registry';
 import { getCourseSummaries, type PublicCourseSummary } from '@/lib/content/courses';
 import { openGraphForPage } from '@/utils/seo-metadata';
@@ -55,6 +57,21 @@ export default async function FondamentauxPage() {
       </header>
 
       <ResumeReadingCard />
+
+      {/* Point d'entrée unique vers la vue « L'essentiel par thème » (lot 1) :
+          le hub Fondamentaux est la porte « apprendre l'essentiel » du site
+          (les synthèses y vivent déjà) ; aucun lien parallèle dans la
+          navigation ni sur /infractions, pour ne pas dupliquer l'accès. */}
+      <Link
+        href='/essentiel'
+        className='mb-3 flex min-h-11 items-center justify-between gap-3 rounded-xl border border-ij-accent/40 bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:mb-4'
+      >
+        <span>
+          L’essentiel par thème — lecture rapide des {getInfractionsCatalog().length} infractions et des{' '}
+          {items.length} fondamentaux
+        </span>
+        <span aria-hidden>→</span>
+      </Link>
 
 
       {/* Indicateurs en une ligne (lot C) : les 4 cartes KPI dupliquaient
