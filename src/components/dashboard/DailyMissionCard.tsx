@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 
+import { useAnimatedCounter, usePrefersReducedMotionSafe } from '@/hooks/use-animated-counter';
 import { AnalyticsEvents, track } from '@/lib/analytics/events';
 import type { DailyHabit } from '@/lib/daily-habit';
 import {
@@ -68,6 +69,81 @@ function dueCapDoctrine(mission: DailyMission): string | null {
   return `Un jour manqué décale la mission, il ne la double pas. Les révisions dues restent dues — la mission n’en met que ${dueQuest.target} par jour, dans l’ordre des plus en retard ; le reste attend demain, rien n’est perdu et rien ne s’ajoute en rattrapage.`;
 }
 
+type Quest = DailyMission['quests'][number];
+
+/**
+ * Ligne de quête (lot « fluidité ») : le compteur de progression défile
+ * de l'ancienne valeur vers la nouvelle quand la quête avance pendant
+ * l'affichage (ex. registre local relu après montage), et la coche se
+ * dessine brièvement UNIQUEMENT lors d'une transition todo → done
+ * survenue pendant la session d'affichage — une quête déjà terminée au
+ * premier rendu garde sa coche statique. Le `aria-label` du lien porte
+ * toujours les valeurs finales réelles ; le compteur visuel est masqué
+ * aux lecteurs d'écran pour ne jamais annoncer de valeur transitoire.
+ */
+function QuestRow({
+  quest,
+  index,
+  isNext,
+}: {
+  quest: Quest;
+  index: number;
+  isNext: boolean;
+}) {
+  const displayedProgress = useAnimatedCounter(quest.progress);
+  const reducedMotion = usePrefersReducedMotionSafe();
+  const prevStatusRef = useRef(quest.status);
+  const [justDone, setJustDone] = useState(false);
+
+  useEffect(() => {
+    const prev = prevStatusRef.current;
+    prevStatusRef.current = quest.status;
+    if (prev !== 'done' && quest.status === 'done' && !reducedMotion) {
+      setJustDone(true);
+    }
+  }, [quest.status, reducedMotion]);
+
+  return (
+    <li>
+      <Link
+        href={quest.href}
+        className={
+          isNext
+            ? 'group -mx-2 flex min-h-11 items-center gap-3.5 rounded-lg bg-ij-accent-soft px-2 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            : 'group flex min-h-11 items-center gap-3.5 rounded-lg py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+        }
+        aria-label={`${quest.label} — ${quest.progress} sur ${quest.target} ${quest.unit}${quest.status === 'done' ? ', terminé' : isNext ? ', prochaine action' : ''}`}
+      >
+        <span
+          className={
+            quest.status === 'done'
+              ? `flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent text-white${justDone ? ' quest-check-draw' : ''}`
+              : 'flex size-8 shrink-0 items-center justify-center rounded-full border border-ij-border font-ij-serif text-sm font-bold text-ij-accent'
+          }
+          aria-hidden
+        >
+          {quest.status === 'done' ? <Check className='size-4' /> : index + 1}
+        </span>
+        <span className='min-w-0 flex-1'>
+          <span className='block font-semibold leading-snug text-ij-text'>
+            {quest.label}
+            {isNext ? (
+              <span className='ml-2 rounded-full bg-ij-accent px-2 py-0.5 align-middle text-xs font-semibold text-ij-bg'>
+                Prochaine action
+              </span>
+            ) : null}
+          </span>
+          <span className='mt-0.5 block text-[15px] leading-snug text-ij-text-muted'>{quest.detail}</span>
+        </span>
+        <span className='shrink-0 text-sm tabular-nums text-ij-text-muted' aria-hidden='true'>
+          {displayedProgress}/{quest.target} {quest.unit}
+        </span>
+        <ArrowRight className='hidden size-4 shrink-0 text-ij-text-subtle transition-transform motion-safe:group-hover:translate-x-0.5 sm:block' aria-hidden />
+      </Link>
+    </li>
+  );
+}
+
 export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
   const { streak } = habit;
   const [mission, setMission] = useState<DailyMission>(habit.mission);
@@ -108,6 +184,15 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
     if (next !== habit.mission) setMission(next);
   }, [habit.mission]);
   const nextQuestId = mission.quests.find((q) => q.status === 'todo')?.id ?? null;
+  // Compteurs animés (lot « fluidité ») : première valeur affichée telle
+  // quelle, défilement uniquement lors d'un changement en cours
+  // d'affichage ; l'aria des zones concernées porte la valeur finale.
+  const animatedCompletedCount = useAnimatedCounter(mission.completedCount);
+  const animatedStreak = useAnimatedCounter(streak.currentStreak);
+  const animatedXp = useAnimatedCounter(habit.xpTotal ?? 0);
+  const streakBadgeLabel = `Série ${streak.currentStreak} jour${streak.currentStreak > 1 ? 's' : ''}${
+    habit.xpTotal !== null ? ` · ${habit.xpTotal.toLocaleString('fr-FR')} XP` : ''
+  }`;
 
   const streakLine =
     streak.status === 'done_today'
@@ -129,62 +214,39 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
       ) : null}
       <div className='flex flex-wrap items-end justify-between gap-3'>
         <div>
-          <p className='h-eyebrow'>Mission du jour · {mission.completedCount}/{mission.quests.length} quêtes</p>
+          <p className='h-eyebrow'>
+            Mission du jour ·{' '}
+            <span role='text' aria-label={`${mission.completedCount}/${mission.quests.length} quêtes`}>
+              <span aria-hidden='true'>
+                {animatedCompletedCount}/{mission.quests.length} quêtes
+              </span>
+            </span>
+          </p>
           <h2 id='dashboard-mission-title' className='mt-1.5 font-ij-serif text-lg font-bold tracking-tight text-ij-text'>
             {mission.isComplete ? 'Mission terminée, beau travail' : 'Trois gestes, puis c’est terminé'}
           </h2>
         </div>
-        <span className='rounded-full border border-ij-border px-3 py-1 text-sm text-ij-text-muted'>
-          Série <strong className='tabular-nums text-ij-text'>{streak.currentStreak}</strong> jour
-          {streak.currentStreak > 1 ? 's' : ''}
-          {habit.xpTotal !== null ? (
-            <>
-              {' · '}
-              <strong className='tabular-nums text-ij-text'>{habit.xpTotal.toLocaleString('fr-FR')}</strong> XP
-            </>
-          ) : null}
+        <span
+          className='rounded-full border border-ij-border px-3 py-1 text-sm text-ij-text-muted'
+          role='text'
+          aria-label={streakBadgeLabel}
+        >
+          <span aria-hidden='true'>
+            Série <strong className='tabular-nums text-ij-text'>{animatedStreak}</strong> jour
+            {streak.currentStreak > 1 ? 's' : ''}
+            {habit.xpTotal !== null ? (
+              <>
+                {' · '}
+                <strong className='tabular-nums text-ij-text'>{animatedXp.toLocaleString('fr-FR')}</strong> XP
+              </>
+            ) : null}
+          </span>
         </span>
       </div>
 
       <ol className='mt-4 divide-y divide-ij-border'>
         {mission.quests.map((quest, i) => (
-          <li key={quest.id}>
-            <Link
-              href={quest.href}
-              className={
-                quest.id === nextQuestId
-                  ? 'group -mx-2 flex min-h-11 items-center gap-3.5 rounded-lg bg-ij-accent-soft px-2 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
-                  : 'group flex min-h-11 items-center gap-3.5 rounded-lg py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
-              }
-              aria-label={`${quest.label} — ${quest.progress} sur ${quest.target} ${quest.unit}${quest.status === 'done' ? ', terminé' : quest.id === nextQuestId ? ', prochaine action' : ''}`}
-            >
-              <span
-                className={
-                  quest.status === 'done'
-                    ? 'flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent text-white'
-                    : 'flex size-8 shrink-0 items-center justify-center rounded-full border border-ij-border font-ij-serif text-sm font-bold text-ij-accent'
-                }
-                aria-hidden
-              >
-                {quest.status === 'done' ? <Check className='size-4' /> : i + 1}
-              </span>
-              <span className='min-w-0 flex-1'>
-                <span className='block font-semibold leading-snug text-ij-text'>
-                  {quest.label}
-                  {quest.id === nextQuestId ? (
-                    <span className='ml-2 rounded-full bg-ij-accent px-2 py-0.5 align-middle text-xs font-semibold text-ij-bg'>
-                      Prochaine action
-                    </span>
-                  ) : null}
-                </span>
-                <span className='mt-0.5 block text-[15px] leading-snug text-ij-text-muted'>{quest.detail}</span>
-              </span>
-              <span className='shrink-0 text-sm tabular-nums text-ij-text-muted'>
-                {quest.progress}/{quest.target} {quest.unit}
-              </span>
-              <ArrowRight className='hidden size-4 shrink-0 text-ij-text-subtle transition-transform motion-safe:group-hover:translate-x-0.5 sm:block' aria-hidden />
-            </Link>
-          </li>
+          <QuestRow key={quest.id} quest={quest} index={i} isNext={quest.id === nextQuestId} />
         ))}
       </ol>
 

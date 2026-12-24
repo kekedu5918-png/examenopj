@@ -1,12 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle, XCircle } from 'lucide-react';
 
+import {
+  FLUIDITE_EASE,
+  fluiditeFeedbackEnter,
+  fluiditeFeedbackTransition,
+} from '@/components/entrainement/fluidite-motion';
 import { QuizSyntheseTable } from '@/components/quiz/QuizSyntheseTable';
 import { Button } from '@/components/ui/button';
 import type { QuizAnswerResponse } from '@/features/entrainement/types';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
 
 export interface QuizCardProps {
@@ -30,7 +36,7 @@ export function QuizCard({
   onSubmit,
   onAnswer,
 }: QuizCardProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<QuizAnswerResponse | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -64,7 +70,7 @@ export function QuizCard({
     onAnswer(feedback.isCorrect, selectedIndex);
   }
 
-  const springPop = reduceMotion ? { scale: 1 } : { scale: [1, 1.05, 1] };
+  const popKeyframes = reduceMotion ? { scale: 1 } : { scale: [1, 1.05, 1] };
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
@@ -130,10 +136,10 @@ export function QuizCard({
                 showAsWrong &&
                   'border-[#c0392b] bg-white',
               )}
-              animate={showCorrectSpring && !reduceMotion ? springPop : { scale: 1 }}
+              animate={showCorrectSpring && !reduceMotion ? popKeyframes : { scale: 1 }}
               transition={
                 showCorrectSpring && !reduceMotion
-                  ? { type: 'spring', stiffness: 520, damping: 24 }
+                  ? { duration: 0.35, ease: [...FLUIDITE_EASE] }
                   : { duration: reduceMotion ? 0 : 0.2 }
               }
             >
@@ -160,18 +166,22 @@ export function QuizCard({
         <p role="status" className="text-sm text-[#5f5f64]">Correction en cours…</p>
       ) : null}
 
-      <AnimatePresence mode="wait">
+      {/*
+        Feedback de réponse : glissement + fondu ~420 ms (translateY +
+        opacity, easing fluidité unique). Aucun mode="wait" : le feedback
+        est monté dès que la correction arrive et son bouton « Continuer »
+        est cliquable immédiatement, l'animation ne retient pas l'état.
+      */}
+      <AnimatePresence>
         {answered && selectedIndex !== null ? (
           <motion.div
             key="feedback"
-            initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            data-testid="quiz-feedback"
+            data-reduced-motion={reduceMotion ? 'true' : 'false'}
+            initial={fluiditeFeedbackEnter(!!reduceMotion)}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : { type: 'spring', stiffness: 380, damping: 32 }
-            }
+            exit={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
+            transition={fluiditeFeedbackTransition(!!reduceMotion)}
             className={cn(
               'overflow-hidden rounded-xl border shadow-sm',
               isCorrectChoice

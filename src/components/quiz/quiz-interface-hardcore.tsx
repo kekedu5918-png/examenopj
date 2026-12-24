@@ -1,14 +1,23 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Keyboard, X } from 'lucide-react';
 
+import {
+  FLUIDITE_EASE,
+  fluiditeFeedbackEnter,
+  fluiditeFeedbackTransition,
+  fluiditeSlideEnter,
+  fluiditeSlideExit,
+  fluiditeSlideTransition,
+} from '@/components/entrainement/fluidite-motion';
 import { QuizSyntheseTable } from '@/components/quiz/QuizSyntheseTable';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { themeShortLabel } from '@/data/themes-public';
 import { submitQuizAnswer } from '@/features/entrainement/client';
 import type { QuizAnswerResponse, QuizDomaine, QuizQuestionDTO } from '@/features/entrainement/types';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
 
 
@@ -26,7 +35,7 @@ type Props = {
 };
 
 export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: Props) {
-  const shouldReduce = useReducedMotion();
+  const shouldReduce = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [input, setInput] = useState('');
@@ -130,7 +139,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
           className='h-full rounded-full bg-[#1b4d3e]'
           initial={false}
           animate={{ width: `${progressPct}%` }}
-          transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 0.35, ease: [...FLUIDITE_EASE] }}
         />
       </div>
 
@@ -148,10 +157,12 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
       <AnimatePresence mode='wait'>
         <motion.div
           key={q.id}
-          initial={{ opacity: 0, x: 40 }}
+          data-fluidite-direction={1}
+          data-reduced-motion={shouldReduce ? 'true' : 'false'}
+          initial={fluiditeSlideEnter(1, !!shouldReduce)}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -40 }}
-          transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+          exit={fluiditeSlideExit(1, !!shouldReduce)}
+          transition={fluiditeSlideTransition(!!shouldReduce)}
         >
           <GlassCard padding='p-6 md:p-8'>
             <span
@@ -214,8 +225,9 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
             {locked && lastCorrect !== null ? (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={fluiditeFeedbackEnter(!!shouldReduce)}
                 animate={{ opacity: 1, y: 0 }}
+                transition={fluiditeFeedbackTransition(!!shouldReduce)}
                 className={cn(
                   'mt-6 rounded-xl border p-4',
                   lastCorrect

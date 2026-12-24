@@ -1,11 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight, RotateCw, Shuffle, X } from 'lucide-react';
 
+import {
+  FLUIDITE_EASE,
+  fluiditeSlideEnter,
+  fluiditeSlideExit,
+  fluiditeSlideTransition,
+} from '@/components/entrainement/fluidite-motion';
 import { revealFlashcardVerso } from '@/features/entrainement/client';
 import type { FlashcardVersoResponse } from '@/features/entrainement/types';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { cn } from '@/utils/cn';
 import { splitRecapElements } from '@/utils/recap-bullets';
 
@@ -13,12 +20,6 @@ import { FlashcardRichText } from './flashcard-rich-text';
 import type { FlashcardFacet, PreparedFlashcard } from './types';
 
 const VERSO_TEXT = 'text-[15px] leading-snug tracking-normal text-[#111113] sm:text-base sm:leading-relaxed';
-
-const slideVariants = {
-  enter: (dir: number) => ({ x: dir > 0 ? 24 : -24, opacity: 0 }),
-  center: { x: 0, opacity: 1 },
-  exit: (dir: number) => ({ x: dir < 0 ? 24 : -24, opacity: 0 }),
-};
 
 const flipTransition = { type: 'spring' as const, stiffness: 280, damping: 28 };
 
@@ -117,7 +118,7 @@ export function FlashcardInterface({
   onNext,
   onRandom,
 }: FlashcardInterfaceProps) {
-  const shouldReduce = useReducedMotion();
+  const shouldReduce = usePrefersReducedMotion();
   const { card } = prepared;
   const facet = card.facet;
   const [flipped, setFlipped] = useState(false);
@@ -171,12 +172,12 @@ export function FlashcardInterface({
 
   return (
     <motion.div
-      custom={direction}
-      variants={slideVariants}
-      initial='enter'
-      animate='center'
-      exit='exit'
-      transition={shouldReduce ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 32 }}
+      data-fluidite-direction={direction < 0 ? -1 : 1}
+      data-reduced-motion={shouldReduce ? 'true' : 'false'}
+      initial={fluiditeSlideEnter(direction, !!shouldReduce)}
+      animate={{ opacity: 1, x: 0 }}
+      exit={fluiditeSlideExit(direction, !!shouldReduce)}
+      transition={fluiditeSlideTransition(!!shouldReduce)}
       className='mx-auto w-full max-w-lg'
     >
       {/* En-tête avec progression et compteurs */}
@@ -188,7 +189,7 @@ export function FlashcardInterface({
               className='h-full rounded-full bg-[#1b4d3e]'
               initial={false}
               animate={{ width: `${progressPct}%` }}
-              transition={{ duration: shouldReduce ? 0 : 0.4, ease: 'easeOut' }}
+              transition={{ duration: shouldReduce ? 0 : 0.4, ease: [...FLUIDITE_EASE] }}
             />
           </div>
           <span className='text-xs font-medium text-[#5f5f64]'>{index + 1}/{total}</span>

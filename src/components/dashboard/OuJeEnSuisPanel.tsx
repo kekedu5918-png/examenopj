@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
+import { useAnimatedCounter } from '@/hooks/use-animated-counter';
 import type { DailyHabit } from '@/lib/daily-habit';
 import { computeRetestMetrics, readRetestLedger } from '@/lib/retest';
 
@@ -21,6 +22,42 @@ import { computeRetestMetrics, readRetestLedger } from '@/lib/retest';
  */
 
 type RetestCounts = { pendingCount: number; correctedCount: number };
+
+/**
+ * Compteurs animés (lot « fluidité ») : ces sous-composants ne sont
+ * montés qu'avec une valeur réelle (registre lu, composant readiness
+ * présent) — la première valeur s'affiche donc telle quelle, et le
+ * défilement ne joue que lors d'un changement ultérieur. Le texte
+ * visible reste composé en texte brut ; l'enveloppe porte la valeur
+ * finale en `aria-label` et masque le défilement aux lecteurs d'écran.
+ */
+function PendingText({ count }: { count: number }) {
+  const displayed = useAnimatedCounter(count);
+  return (
+    <>
+      {displayed} point{displayed > 1 ? 's' : ''} à re-tester
+    </>
+  );
+}
+
+function CorrectedText({ count }: { count: number }) {
+  const displayed = useAnimatedCounter(count);
+  return (
+    <>
+      {displayed} point{displayed > 1 ? 's' : ''} corrigé{displayed > 1 ? 's' : ''} (re-test réussi
+      un jour ultérieur, sans aide)
+    </>
+  );
+}
+
+function FractionText({ numerator, denominator }: { numerator: number; denominator: number }) {
+  const displayed = useAnimatedCounter(numerator);
+  return (
+    <>
+      {displayed}/{denominator}
+    </>
+  );
+}
 
 function tomorrowLine(count: number, alreadyDue: number, unit: string): string {
   if (count === 0 && alreadyDue === 0) return `Aucune ${unit} à échéance demain`;
@@ -79,28 +116,50 @@ export function OuJeEnSuisPanel({ habit }: { habit: DailyHabit }) {
         <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
           <span className='font-semibold text-ij-text'>Points à re-tester</span>
           <span className='text-[15px] tabular-nums text-ij-text-muted'>
-            {retest === null
-              ? 'Lecture du registre de cet appareil…'
-              : retest.pendingCount > 0
-                ? `${retest.pendingCount} point${retest.pendingCount > 1 ? 's' : ''} à re-tester`
-                : 'Aucun point à re-tester'}
+            {retest === null ? (
+              'Lecture du registre de cet appareil…'
+            ) : retest.pendingCount > 0 ? (
+              <span
+                role='text'
+                aria-label={`${retest.pendingCount} point${retest.pendingCount > 1 ? 's' : ''} à re-tester`}
+              >
+                <span aria-hidden='true'>
+                  <PendingText count={retest.pendingCount} />
+                </span>
+              </span>
+            ) : (
+              'Aucun point à re-tester'
+            )}
           </span>
         </li>
         <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
           <span className='font-semibold text-ij-text'>Points corrigés</span>
           <span className='text-[15px] tabular-nums text-ij-text-muted'>
-            {retest === null
-              ? 'Lecture du registre de cet appareil…'
-              : retest.correctedCount > 0
-                ? `${retest.correctedCount} point${retest.correctedCount > 1 ? 's' : ''} corrigé${retest.correctedCount > 1 ? 's' : ''} (re-test réussi un jour ultérieur, sans aide)`
-                : 'Aucun point corrigé pour le moment'}
+            {retest === null ? (
+              'Lecture du registre de cet appareil…'
+            ) : retest.correctedCount > 0 ? (
+              <span
+                role='text'
+                aria-label={`${retest.correctedCount} point${retest.correctedCount > 1 ? 's' : ''} corrigé${retest.correctedCount > 1 ? 's' : ''} (re-test réussi un jour ultérieur, sans aide)`}
+              >
+                <span aria-hidden='true'>
+                  <CorrectedText count={retest.correctedCount} />
+                </span>
+              </span>
+            ) : (
+              'Aucun point corrigé pour le moment'
+            )}
           </span>
         </li>
         {definitions ? (
           <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
             <span className='font-semibold text-ij-text'>Définitions Par cœur maîtrisées</span>
             <span className='text-[15px] tabular-nums text-ij-text-muted'>
-              {definitions.numerator}/{definitions.denominator}
+              <span role='text' aria-label={`${definitions.numerator}/${definitions.denominator}`}>
+                <span aria-hidden='true'>
+                  <FractionText numerator={definitions.numerator} denominator={definitions.denominator} />
+                </span>
+              </span>
             </span>
           </li>
         ) : null}
@@ -108,7 +167,11 @@ export function OuJeEnSuisPanel({ habit }: { habit: DailyHabit }) {
           <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
             <span className='font-semibold text-ij-text'>Leçons du parcours terminées</span>
             <span className='text-[15px] tabular-nums text-ij-text-muted'>
-              {lessons.numerator}/{lessons.denominator}
+              <span role='text' aria-label={`${lessons.numerator}/${lessons.denominator}`}>
+                <span aria-hidden='true'>
+                  <FractionText numerator={lessons.numerator} denominator={lessons.denominator} />
+                </span>
+              </span>
             </span>
           </li>
         ) : null}

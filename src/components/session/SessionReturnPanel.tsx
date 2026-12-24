@@ -16,6 +16,7 @@ import {
   getSessionReturnProgressAction,
   type SessionReturnProgress,
 } from '@/features/habit/get-session-return-progress';
+import { useAnimatedCounter, useAnimatedValueText } from '@/hooks/use-animated-counter';
 import { AnalyticsEvents, track } from '@/lib/analytics/events';
 import { parisDayId } from '@/lib/habit';
 import {
@@ -70,6 +71,13 @@ function Row({
   value: string;
   detail: string;
 }) {
+  // Lot « fluidité » : les entiers de la valeur défilent quand elle
+  // change pendant l'affichage (ex. progression du compte relue après
+  // la session : « 1/3 quêtes du jour » → « 2/3 quêtes du jour »).
+  // Première valeur affichée telle quelle ; `aria-label` porte toujours
+  // la valeur finale réelle, le défilement visuel est masqué aux
+  // lecteurs d'écran.
+  const displayedValue = useAnimatedValueText(value);
   return (
     <div className='flex gap-3 py-3 first:pt-0 last:pb-0'>
       <span className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8efe9] text-[#1b4d3e]' aria-hidden>
@@ -78,7 +86,9 @@ function Row({
       <div className='min-w-0'>
         <p className='text-[15px] leading-snug text-[#111113]'>
           <span className='font-semibold'>{label} : </span>
-          <span className='font-bold tabular-nums'>{value}</span>
+          <span className='font-bold tabular-nums' role='text' aria-label={value}>
+            <span aria-hidden='true'>{displayedValue}</span>
+          </span>
         </p>
         <p className='mt-0.5 text-sm leading-relaxed text-[#5f5f64]'>{detail}</p>
       </div>
@@ -111,6 +121,25 @@ function progressionLine(progress: SessionReturnProgress, kind: SessionReturnSum
       : `${progress.mission.completedCount}/${progress.mission.totalCount} quêtes du jour`,
     detail: `${mission} ${streak} ${indice}${examenNote}`,
   };
+}
+
+/**
+ * Compteur de section du bilan (lot « fluidité ») : compte réel des
+ * items de la section (« à re-tester » de la session, « corrigées » à
+ * froid), défilant lors d'un changement pendant l'affichage. Monté avec
+ * la section → première valeur telle quelle ; `aria-label` = finale.
+ */
+function SectionCount({ value, ariaLabel }: { value: number; ariaLabel: string }) {
+  const displayed = useAnimatedCounter(value);
+  return (
+    <span
+      className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-bold tabular-nums text-[#1b4d3e]'
+      role='text'
+      aria-label={ariaLabel}
+    >
+      <span aria-hidden='true'>{displayed}</span>
+    </span>
+  );
 }
 
 type RetestPanelState = {
@@ -267,6 +296,10 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
           <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
             <ListChecks className='size-4 text-[#1b4d3e]' aria-hidden />
             Erreurs de cette session, une par une
+            <SectionCount
+              value={summary.namedErrors.length}
+              ariaLabel={`${summary.namedErrors.length} à re-tester`}
+            />
           </p>
           <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
             Chacune est marquée « à re-tester » : elle ne passera « corrigée » qu’après un re-test
@@ -293,6 +326,10 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
           <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
             <CheckCircle2 className='size-4 text-[#1b4d3e]' aria-hidden />
             Corrigées à froid
+            <SectionCount
+              value={retest.resolved.length}
+              ariaLabel={`${retest.resolved.length} corrigée${retest.resolved.length > 1 ? 's' : ''}`}
+            />
           </p>
           <ul className='mt-2 space-y-1.5'>
             {retest.resolved.map((record) => (

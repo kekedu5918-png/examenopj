@@ -1,15 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
-import { LANDING_EASE } from '@/components/home/motion';
+import {
+  fluiditeSlideEnter,
+  fluiditeSlideTransition,
+} from '@/components/entrainement/fluidite-motion';
 import { QuizCard } from '@/components/quiz/QuizCard';
 import { SessionProgress } from '@/components/quiz/SessionProgress';
 import { submitQuizAnswer } from '@/features/entrainement/client';
 import type { QuizQuestionDTO } from '@/features/entrainement/types';
-
-const ease = [...LANDING_EASE] as [number, number, number, number];
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 
 /** Résultat de session QCM — passé au parent à la dernière question. */
 export type QuizMcqSessionResult = {
@@ -33,7 +35,7 @@ type QuizInterfaceProps = {
 };
 
 export function QuizInterface({ questions, sessionToken, onComplete, onQuit, streak }: QuizInterfaceProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [lives, setLives] = useState(3);
@@ -104,11 +106,20 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
       />
 
       <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-6">
+        {/*
+          Transition entre questions : fondu + glissement directionnel
+          (le quiz n'avance que vers la question suivante, direction = 1).
+          Purement visuelle : l'index change de façon synchrone dans
+          handleCardAnswer, la nouvelle question est interactive dès son
+          montage, l'animation ne verrouille aucun input.
+        */}
         <motion.div
           key={q.id}
-          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.28, ease }}
+          data-fluidite-direction={1}
+          data-reduced-motion={reduceMotion ? 'true' : 'false'}
+          initial={fluiditeSlideEnter(1, !!reduceMotion)}
+          animate={{ opacity: 1, x: 0 }}
+          transition={fluiditeSlideTransition(!!reduceMotion)}
         >
           <QuizCard
             question={q.question}

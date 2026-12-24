@@ -81,7 +81,7 @@ describe('DailyMissionCard — badge de phase (lot 2)', () => {
     ).toBeTruthy();
   });
 
-  it('quête « chaine » : la progression réelle du registre local valide la quête affichée', () => {
+  it('quête « chaine » : la progression réelle du registre local valide la quête affichée', async () => {
     const habit = assembleDailyHabit({
       rows: emptyRows,
       parisDay: '2026-12-18',
@@ -104,10 +104,13 @@ describe('DailyMissionCard — badge de phase (lot 2)', () => {
     );
     render(<DailyMissionCard habit={habit} />);
     expect(screen.getByText('Qualification en chaîne')).toBeTruthy();
-    expect(screen.getByText('1/1 chaîne')).toBeTruthy();
+    // L'aria du lien porte la valeur finale dès la correction locale…
     expect(
       screen.getByLabelText('Qualification en chaîne — 1 sur 1 chaîne, terminé'),
     ).toBeTruthy();
+    // …et le compteur visuel, qui défile de 0/1 vers 1/1 (lot
+    // « fluidité »), finit exactement sur la valeur réelle.
+    expect(await screen.findByText('1/1 chaîne', undefined, { timeout: 3000 })).toBeTruthy();
   });
 
   it('phase Simulations : badge « dernière semaine », sans J-x', () => {

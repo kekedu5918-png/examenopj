@@ -320,6 +320,23 @@
     .fiche-panel-enter { animation: none; }
   }
 
+  /* Quête qui vient de se terminer (lot « fluidité ») : la coche se
+     dessine (tracé SVG, ~380 ms) avec un léger fondu d'opacité — aucun
+     autre effet, pas de célébration. Classe posée uniquement lors d'une
+     transition todo → done pendant la session d'affichage ; en
+     reduced-motion, la coche est instantanée et déjà dessinée. */
+  @keyframes quest-check-draw {
+    from { stroke-dashoffset: 24; opacity: 0.3; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+  }
+  .quest-check-draw svg path {
+    stroke-dasharray: 24;
+    animation: quest-check-draw 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quest-check-draw svg path { animation: none; }
+  }
+
   /* Accueil « Terminal » (2026-12-21) — révélation du hero ligne par ligne.
      Le texte est rendu visible côté serveur ; seuls transform/opacity
      animent (~0,9 s, délais enchaînés). Deux neutralisations :
@@ -597,3 +614,75 @@ body[data-session-focus='1'] [data-cookie-banner] { display: none !important; }
 .comparatif-panel-sortie { animation: comparatif-panel-sortie 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 .comparatif-scrim-entree { animation: comparatif-scrim-entree 240ms ease-out; }
 .comparatif-scrim-sortie { animation: comparatif-scrim-sortie 240ms ease-out forwards; }
+
+/*
+ * Chaîne de qualifications — fluidité (directions A et B).
+ * Mouvements de la prévisualisation validée : easing unique
+ * cubic-bezier(0.22, 1, 0.36, 1), durées 150–450 ms, transform/opacity
+ * uniquement (stroke-dashoffset pour le tracé SVG de la coche : peinture,
+ * aucun recalcul de mise en page). Le bloc global
+ * prefers-reduced-motion en tête de fichier neutralise déjà ces
+ * animations ; les règles ci-dessous les coupent aussi explicitement,
+ * et le composant ne pose pas les classes quand le hook
+ * usePrefersReducedMotion détecte la préférence (états finaux directs).
+ */
+@keyframes chaine-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chaine-rise {
+  animation: chaine-rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--chaine-i, 0) * 110ms);
+}
+@keyframes chaine-screen-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chaine-screen-enter { animation: chaine-screen-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes chaine-check-draw {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+.chaine-check-path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 0;
+  animation: chaine-check-draw 380ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}
+.chaine-node-dot {
+  transition:
+    background 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chaine-segment-fill {
+  display: block;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chaine-segment-fill[data-filled='true'] { transform: scaleX(1); }
+.chaine-opt {
+  transition:
+    border-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chaine-opt .chaine-radio {
+  transition:
+    border-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chaine-btn { transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1); }
+.chaine-btn:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) {
+  .chaine-rise, .chaine-screen-enter, .chaine-check-path { animation: none; }
+  .chaine-segment-fill, .chaine-node-dot, .chaine-opt, .chaine-opt .chaine-radio, .chaine-btn { transition: none; }
+  .chaine-btn:active { transform: none; }
+}
+[data-reduced-motion='true'] .chaine-rise,
+[data-reduced-motion='true'] .chaine-screen-enter,
+[data-reduced-motion='true'] .chaine-check-path { animation: none; }
+[data-reduced-motion='true'] .chaine-segment-fill,
+[data-reduced-motion='true'] .chaine-node-dot,
+[data-reduced-motion='true'] .chaine-btn { transition: none; }

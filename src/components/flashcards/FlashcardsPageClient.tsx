@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { AnimatePresence } from 'framer-motion';
 import { Brain, ChevronDown, Layers, Play, RotateCcw, Settings2, Shuffle } from 'lucide-react';
 
 import {
@@ -124,7 +123,6 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
     };
   }, []);
 
-  const exitToResultRef = useRef(false);
   const lastModeRef = useRef<ContentStudyMode>('mixed');
   const lastScopeRef = useRef<string>('all');
   const lastLaunchRef = useRef<{
@@ -280,7 +278,6 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
         setSessionKnowIds([]);
         setSessionReviewIds([]);
         setSessionDontKnowIds([]);
-        exitToResultRef.current = false;
         scrollTopInstant();
         setPhase('play');
       } catch (error) {
@@ -314,13 +311,6 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
     void startSession({ category: categoryFilter, theme, contentMode, dueOnly: true });
   };
 
-  const handleExitComplete = useCallback(() => {
-    if (exitToResultRef.current) {
-      exitToResultRef.current = false;
-      setPhase('result');
-    }
-  }, []);
-
   const handleAnswer = useCallback(
     (kind: 'know' | 'review' | 'dontKnow') => {
       const d = deckRef.current;
@@ -345,11 +335,10 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
       }
 
       setDirection(1);
-      setIndex((prev) => {
-        const next = prev + 1;
-        if (next >= d.length) exitToResultRef.current = true;
-        return next;
-      });
+      // Fin de deck : le bilan s'affiche de façon synchrone, sans attendre
+      // la fin d'une animation de sortie (aucun délai ajouté).
+      if (i + 1 >= d.length) setPhase('result');
+      setIndex((prev) => prev + 1);
     },
     [progressScope]
   );
@@ -686,8 +675,10 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
         <div className='mx-auto max-w-lg'>
           <SessionFocus />
           <button type='button' onClick={handleChangeTheme} className='mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-[#1b4d3e]'>← Quitter la session</button>
-          <AnimatePresence mode='wait' custom={direction} onExitComplete={handleExitComplete}>
-            {prepared && fascMeta ? (
+          {/* Pas d'AnimatePresence mode="wait" : la carte suivante est
+              montée (et interactive) dès le changement d'index, son
+              animation d'entrée directionnelle est purement visuelle. */}
+          {prepared && fascMeta ? (
               <FlashcardInterface
                 sessionToken={sessionToken}
                 key={`${prepared.card.id}-${prepared.card.facet}-${index}`}
@@ -704,7 +695,6 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                 onRandom={handleRandom}
               />
             ) : null}
-          </AnimatePresence>
         </div>
       )}
 
