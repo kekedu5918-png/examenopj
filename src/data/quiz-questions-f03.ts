@@ -34,7 +34,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     theme: 3,
     domaine: 'DPS',
     explication:
-      "L'ivresse manifeste (art. L.237-1 C.R., ancien art. L.234-1 II) se constate aux signes extérieurs : élocution, équilibre, coordination, comportement. Aucun seuil chiffré n'est exigé, contrairement à la conduite sous l'empire d'un état alcoolique, qui repose sur le taux.",
+      "L'ivresse manifeste (art. L. 234-1 / II et V C.R.) se constate aux signes extérieurs : élocution, équilibre, coordination, comportement. Aucun seuil chiffré n'est exigé, contrairement à la conduite sous l'empire d'un état alcoolique, qui repose sur le taux.",
   },
   {
     id: 'f03-q03',
@@ -107,13 +107,19 @@ export const quizQuestionsF03: QuizQuestion[] = [
   },
   {
     id: 'f03-q10',
-    question: 'Le grand excès de vitesse délictuel suppose un dépassement d’au moins :',
-    options: ['30 km/h', '40 km/h', '50 km/h', '60 km/h'],
-    correctIndex: 2,
+    question:
+      'Le grand excès de vitesse (dépassement d’au moins 50 km/h de la vitesse maximale autorisée) ne constitue un délit que :',
+    options: [
+      'Dès la première commission, quel que soit le délai écoulé depuis un éventuel précédent excès',
+      'En état de récidive, la première commission relevant de la contravention de 5e classe',
+      'Si le dépassement atteint au moins 70 km/h dès la première commission',
+      'Lorsque le conducteur a déjà perdu des points sur son permis à cette occasion',
+    ],
+    correctIndex: 1,
     theme: 3,
     domaine: 'DPS',
     explication:
-      'Art. L. 413-1 C.R. : depuis le 29/12/2025, le dépassement d’au moins 50 km/h est un délit dès la première fois (loi n° 2025-622 du 9 juillet 2025, décret n° 2025-1269 du 22 décembre 2025).',
+      'Art. L. 413-1 C.R. : l’excès d’au moins 50 km/h est une contravention de 5e classe (art. R. 413-14-1 / I C.R.) qui devient un délit lorsqu’elle est commise en état de récidive (art. 132-11 C.P., délai porté à 3 ans). Peine du délit : 3 mois d’emprisonnement et 3 750 € d’amende.',
   },
   {
     id: 'f03-q11',
@@ -181,7 +187,7 @@ export const quizQuestionsF03: QuizQuestion[] = [
     theme: 3,
     domaine: 'DPS',
     explication:
-      "Le rodéo motorisé est défini à l'art. L.236-1 C.R. : répéter de façon intentionnelle des manœuvres constituant des violations d'obligations particulières de sécurité ou de prudence du code de la route (depuis le 20/08/2026, sans condition d'atteinte à la sécurité des usagers ni de trouble à la tranquillité publique) ; peine : 2 ans d'emprisonnement et 30 000 € d'amende.",
+      "Le rodéo motorisé est défini à l'art. L.236-1 C.R. : répéter de façon intentionnelle des manœuvres constituant des violations d'obligations particulières de sécurité ou de prudence du code de la route, exposant à un danger pour la sécurité des usagers ou troublant la tranquillité publique ; peine simple : 1 an d'emprisonnement et 15 000 € d'amende.",
   },
   {
     id: 'f03-q16',

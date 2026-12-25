@@ -663,8 +663,8 @@
   {
     "fascicule": "F03",
     "infraction": "La conduite en état d’ivresse manifeste",
-    "legal": "Art. L. 237-1 C.R.",
-    "peineSimple": "3 ans d'emprisonnement et 9 000 € d'amende (art. L. 237-1 C.R. ; ancien art. L. 234-1/II, abrogé au 20/08/2026)",
+    "legal": "Art. L. 234-1/II C.R.",
+    "peineSimple": "3 ans d'emprisonnement et 9 000 € d'amende (art. L. 234-1/II C.R.)",
     "aggravantes": [],
     "tentative": false,
     "complicite": true,
@@ -776,17 +776,17 @@
     "tentative": false,
     "complicite": true,
     "immunite": null,
-    "source": "Programme officiel — circulation routière, chapitre « Le délit de grand excès de vitesse », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; délit dès la première fois depuis le 29/12/2025 (loi n° 2025-622 du 9 juillet 2025, décret n° 2025-1269 du 22 décembre 2025 ; source officielle : service-public.gouv.fr / ministère de l’Intérieur, 24/12/2025)"
+    "source": "Programme officiel — circulation routière, chapitre « Le délit de grand excès de vitesse », sections IV-V (circonstances aggravantes et répression), version 01/12/2025 — IV : aucune circonstance aggravante ; délit constitué en état de récidive (art. 132-11 C.P.)"
   },
   {
     "fascicule": "F03",
     "infraction": "Le rodéo motorisé",
     "legal": "Art. L. 236-1 C.R.",
-    "peineSimple": "2 ans d'emprisonnement et 30 000 € d'amende (art. L. 236-1/I C.R., rédaction issue de la loi n° 2026-798 du 18/08/2026)",
+    "peineSimple": "1 an d'emprisonnement et 15 000 € d'amende (art. L. 236-1/I C.R.)",
     "aggravantes": [
       {
         "circonstance": "Art. L. 236-1/II C.R. (premier degré d'aggravation) — faits commis en réunion",
-        "peine": "3 ans d'emprisonnement et 45 000 € d'amende"
+        "peine": "2 ans d'emprisonnement et 30 000 € d'amende"
       },
       {
         "circonstance": "Art. L. 236-1/III C.R. (deuxième degré d'aggravation) — une des circonstances suivantes : usage de stupéfiants établi par analyse sanguine ou salivaire, ou refus de se soumettre aux vérifications ; état alcoolique caractérisé par une concentration d'alcool égale ou supérieure aux taux fixés par le code de la route, ou refus de se soumettre aux vérifications ; conducteur non titulaire du permis exigé, ou permis annulé, invalidé, suspendu ou retenu",

@@ -26,41 +26,49 @@
  *    `REVELATION_VIDE`), remplacée par la définition de la fiche
  *    (`essentiel.quoi`, déjà affichée sur la fiche).
  *
- * Règle d'ordre de SÉLECTION (plafond de 3 items) — la flashcard propre
- * à la fiche, item le plus spécifique, n'est jamais évincée :
- *   1. la flashcard de la fiche ;
- *   2. le piège/repère, sauf s'il double la flashcard (même contenu :
- *      on garde la flashcard, plus riche, et on complète avec le quiz) ;
- *   3. les questions de quiz, directes d'abord, puis de distinction.
- * L'ordre d'AFFICHAGE reste quiz → piège → flashcard, comme avant.
+ * Chantier 3 (audit 2026-12-24, volet 3 — « envie ») :
+ * - le plafond historique de 3 items (`MAX_ITEMS`) est SUPPRIMÉ : le
+ *   bloc de synthèse en fin de fiche reçoit TOUTES les questions de
+ *   quiz strictement rattachées à la fiche (directes d'abord, puis
+ *   distinctions) ;
+ * - le piège/repère de l'essentiel n'est PLUS un item de restitution :
+ *   il est déjà affiché en tête de fiche (ligne 5 de l'essentiel) et sa
+ *   « révélation » ne faisait que re-servir un texte déjà lu ;
+ * - la flashcard de la fiche n'est PLUS assemblée dans le bloc : son
+ *   verso re-servait l'intégralité du matériel + moral déjà affichés.
+ *   Les éléments constitutifs sont désormais testés tôt, par
+ *   discrimination, via `buildElementsRestitutionFiche` ci-dessous
+ *   (auto-test placé juste après les éléments, avant les peines).
  * La couverture réelle est verrouillée par `restitution-fiche.test.ts`.
  */
 import type {
+  RestitutionElementItem,
   RestitutionFlashcardItem,
   RestitutionItem,
   RestitutionQuizItem,
 } from '@/components/infractions/restitution-types';
 import { flashcardsData } from '@/data/flashcards-data';
 import type { Flashcard } from '@/data/flashcards-types';
-import { getInfractionEssentiel } from '@/data/infractions-essentiel';
 import type { PublicInfractionItem } from '@/data/infractions-public';
 import { quizQuestions } from '@/data/quiz-questions';
 import type { QuizQuestion } from '@/data/types';
 import { publicItemId } from '@/features/entrainement/token';
+import { splitRecapElements } from '@/utils/recap-bullets';
 
 import 'server-only';
 
 type FicheRef = Pick<PublicInfractionItem, 'id' | 'infraction' | 'legal'> & {
   /** Fascicule de la fiche au catalogue ('F01'…'F07'). */
   fascicule: string;
+  /** Éléments constitutifs (auto-test précoce) — présents au catalogue. */
+  materiel?: string;
+  moral?: string;
 };
 
 /** Numéro de fascicule (= thème quiz/flashcards) d'une fiche. */
 export function ficheTheme(fiche: FicheRef): number {
   return Number.parseInt(fiche.fascicule.replace(/\D/g, ''), 10);
 }
-
-const MAX_ITEMS = 3;
 
 function normalize(value: string): string {
   return value
@@ -253,33 +261,16 @@ function seededShuffle<T>(items: readonly T[], seedText: string): T[] {
   return out;
 }
 
-/** Les items de restitution d'une fiche : 1 à 3, jamais inventés. */
+/**
+ * Items du bloc de synthèse « Vérifie que tu sais » (fin de fiche) :
+ * TOUTES les questions de quiz strictement rattachées à la fiche,
+ * sans plafond (chantier 3) — directes d'abord, puis distinctions
+ * (ordre de `quizRattachementsForFiche`). Ni piège (déjà dans
+ * l'essentiel, en tête de fiche) ni flashcard (verso = matériel/moral
+ * déjà affichés, désormais testés par l'auto-test précoce) : aucun
+ * contenu déjà lu n'est re-servi comme une « révélation ».
+ */
 export function buildRestitutionFiche(fiche: FicheRef): RestitutionItem[] {
-  const essentiel = getInfractionEssentiel(fiche.id);
-  const flashcard = flashcardForFiche(fiche);
-
-  // Piège/repère de la fiche ; révélation vide → définition de la fiche.
-  let piege: RestitutionItem | null = null;
-  if (essentiel?.piege) {
-    const reveal = isRevelationVide(essentiel.piege)
-      ? (essentiel.quoi?.trim() ?? '')
-      : essentiel.piege;
-    if (reveal) {
-      piege = {
-        kind: 'piege',
-        etiquette: essentiel.etiquettes?.includes('Piège') ? 'Piège' : 'Repère',
-        reveal,
-      };
-    }
-  }
-  // Déduplication : même contenu que la flashcard → on garde la
-  // flashcard (plus riche) et le quiz complètera le bloc.
-  if (piege && flashcard && sameReveal(piege.reveal, flashcard.reveal)) {
-    piege = null;
-  }
-
-  // Sélection (voir la règle d'ordre en tête de fichier) : flashcard,
-  // puis piège, puis quiz — la flashcard n'est jamais évincée.
   const quizItems: RestitutionQuizItem[] = quizRattachementsForFiche(fiche).map((r) => ({
     kind: 'quiz',
     id: publicItemId('quiz', r.question.id),
@@ -287,17 +278,62 @@ export function buildRestitutionFiche(fiche: FicheRef): RestitutionItem[] {
     options: seededShuffle(r.question.options, `${fiche.id}:${r.question.id}`),
     distinction: r.distinction,
   }));
+  return quizItems;
+}
 
-  const selected: RestitutionItem[] = [];
-  if (flashcard) selected.push(flashcard);
-  if (piege) selected.push(piege);
-  for (const item of quizItems) {
-    if (selected.length >= MAX_ITEMS) break;
-    selected.push(item);
+/** Énoncé d'élément comparable/affichable : markdown neutralisé. */
+function elementTexte(segment: string): string {
+  return segment.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Le découpage par « / » peut couper une parenthèse en deux
+ * (« USAGE ILLICITE (consommation » / « absorption) ») : on regroupe
+ * les fragments tant que la parenthèse n'est pas refermée — le texte
+ * recollé (« … / … ») est exactement celui des données de la fiche.
+ */
+export function regrouperParentheses(segments: string[]): string[] {
+  const out: string[] = [];
+  let courant: string | null = null;
+  const desequilibre = (s: string) =>
+    (s.match(/\(/g) ?? []).length - (s.match(/\)/g) ?? []).length;
+  for (const segment of segments) {
+    courant = courant === null ? segment : `${courant} / ${segment}`;
+    if (desequilibre(courant) <= 0) {
+      out.push(courant);
+      courant = null;
+    }
   }
+  if (courant !== null) out.push(courant);
+  return out;
+}
 
-  // Affichage : quiz d'abord, puis piège, puis flashcard (inchangé).
-  const rank = (item: RestitutionItem) =>
-    item.kind === 'quiz' ? 0 : item.kind === 'piege' ? 1 : 2;
-  return selected.sort((a, b) => rank(a) - rank(b)).slice(0, MAX_ITEMS);
+/** Segments d'éléments d'une catégorie, prêts à être testés. */
+export function segmentsElements(texte: string | undefined): string[] {
+  return regrouperParentheses(splitRecapElements(texte ?? '').map(elementTexte).filter(Boolean));
+}
+
+/**
+ * Auto-test précoce des éléments constitutifs (chantier 3) : un item
+ * de discrimination par élément RÉEL de la fiche — chaque segment de
+ * l'élément matériel et de l'élément moral (découpage
+ * `splitRecapElements`, le même que l'affichage de la fiche) devient
+ * un item « matériel ou moral ? ». Aucun plafond : la couverture est
+ * par construction de 100 % des éléments affichés. Aucun énoncé
+ * inventé ni reformulé. Un énoncé présent à l'identique dans les deux
+ * catégories serait indiscriminable : il n'est testé que côté matériel
+ * (premier affiché). L'ordre est mélangé de façon déterministe par
+ * fiche pour ne pas trahir la catégorie par la position.
+ */
+export function buildElementsRestitutionFiche(fiche: FicheRef): RestitutionElementItem[] {
+  const materiel = segmentsElements(fiche.materiel);
+  const materielKeys = new Set(materiel.map((t) => normalize(t)));
+  const moral = segmentsElements(fiche.moral).filter((t) => !materielKeys.has(normalize(t)));
+
+  const dedup = (list: string[]) => [...new Map(list.map((t) => [normalize(t), t])).values()];
+  const items: RestitutionElementItem[] = [
+    ...dedup(materiel).map((element) => ({ kind: 'element' as const, element, categorie: 'materiel' as const })),
+    ...dedup(moral).map((element) => ({ kind: 'element' as const, element, categorie: 'moral' as const })),
+  ];
+  return seededShuffle(items, `elements:${fiche.id}`);
 }

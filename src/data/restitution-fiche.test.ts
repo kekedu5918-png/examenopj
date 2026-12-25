@@ -4,6 +4,7 @@ import { getInfractionEssentiel } from '@/data/infractions-essentiel';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import {
   articlesOf,
+  buildElementsRestitutionFiche,
   buildRestitutionFiche,
   citesArticle,
   ficheTheme,
@@ -11,7 +12,9 @@ import {
   isRevelationVide,
   quizQuestionsForFiche,
   quizRattachementsForFiche,
+  regrouperParentheses,
   sameReveal,
+  segmentsElements,
 } from '@/data/restitution-fiche';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
 
@@ -32,12 +35,15 @@ describe('restitution-fiche — assemblage et couverture', () => {
     expect(articlesOf('Art. L.234-1 C.R.')).toEqual(['234-1']);
   });
 
-  it('chaque fiche a entre 1 et 3 items, jamais de réponse dans le DTO quiz', () => {
+  it('synthèse (chantier 3) : que des quiz, SANS plafond — toutes les questions rattachées, jamais de réponse dans le DTO', () => {
     for (const item of catalog) {
       const items = buildRestitutionFiche(item);
-      expect(items.length, item.id).toBeGreaterThanOrEqual(1);
-      expect(items.length, item.id).toBeLessThanOrEqual(3);
+      // Aucun plafond : le bloc reçoit l'intégralité des questions
+      // strictement rattachées (avant le chantier 3, MAX_ITEMS = 3
+      // était partagé avec flashcard + piège et évincait des quiz).
+      expect(items.length, item.id).toBe(quizRattachementsForFiche(item).length);
       for (const it of items) {
+        expect(it.kind, item.id).toBe('quiz');
         if (it.kind === 'quiz') {
           expect(it).not.toHaveProperty('correctIndex');
           expect(it.options.length).toBeGreaterThanOrEqual(4);
@@ -47,26 +53,64 @@ describe('restitution-fiche — assemblage et couverture', () => {
     }
   });
 
+  it('déduplication (chantier 3) : ni piège ni flashcard re-servis dans la synthèse', () => {
+    // Le piège est déjà la 5e ligne de l'essentiel (tête de fiche) et
+    // le verso flashcard re-servait matériel + moral déjà affichés :
+    // aucun des deux ne doit réapparaître comme « révélation ».
+    for (const item of catalog) {
+      const kinds = buildRestitutionFiche(item).map((i) => i.kind);
+      expect(kinds, item.id).not.toContain('piege');
+      expect(kinds, item.id).not.toContain('flashcard');
+    }
+  });
+
+  it('auto-test précoce : chaque élément matériel et moral de chaque fiche est testé', () => {
+    for (const item of catalog) {
+      const items = buildElementsRestitutionFiche(item);
+      const materiel = segmentsElements(item.materiel);
+      const moral = segmentsElements(item.moral).filter((t) => !materiel.includes(t));
+      // Couverture complète, sans plafond : autant d'items que
+      // d'éléments affichés (hors doublon inter-catégories exact).
+      const attendu = new Set([...materiel, ...moral]);
+      expect(new Set(items.map((i) => i.element)), item.id).toEqual(attendu);
+      expect(items.length, item.id).toBeGreaterThanOrEqual(2);
+      for (const it of items) {
+        // Chaque item est classé dans la catégorie où la fiche l'affiche.
+        const source = it.categorie === 'materiel' ? materiel : moral;
+        expect(source, `${item.id} <- ${it.element}`).toContain(it.element);
+        // Aucun énoncé inventé : le texte vient des données de la fiche.
+        expect(`${item.materiel} ${item.moral}`.replace(/\*\*/g, '')).toContain(
+          it.element.split(' / ')[0]!,
+        );
+      }
+    }
+  });
+
+  it('regroupement des parenthèses coupées par le découpage en « / »', () => {
+    expect(
+      regrouperParentheses(['USAGE ILLICITE (consommation', 'absorption)', 'UNE SUBSTANCE']),
+    ).toEqual(['USAGE ILLICITE (consommation / absorption)', 'UNE SUBSTANCE']);
+    expect(regrouperParentheses(['A', 'B'])).toEqual(['A', 'B']);
+  });
+
   it('couverture réelle mesurée sur le catalogue (seuils = plancher anti-régression)', () => {
     let fichesAvecQuiz = 0;
-    let fichesAvecFlashcard = 0;
-    let fichesAvec3 = 0;
+    let totalQuiz = 0;
+    let totalElements = 0;
     for (const item of catalog) {
       const items = buildRestitutionFiche(item);
       if (items.some((i) => i.kind === 'quiz')) fichesAvecQuiz += 1;
-      if (items.some((i) => i.kind === 'flashcard')) fichesAvecFlashcard += 1;
-      if (items.length === 3) fichesAvec3 += 1;
+      totalQuiz += items.length;
+      totalElements += buildElementsRestitutionFiche(item).length;
     }
-    // Mesuré le 2026-12-22 : quiz 22/168 fiches, flashcard 158/168,
-    // 3 items 22/168, 2 items 136/168, piège seul 10/168.
-    // Remesuré le 2026-12-23 après frontières strictes d'article :
-    // quiz 21/168 (les tortures perdent leurs 3 questions étrangères —
-    // ASN, embuscade, violences ITT ≤ 8 j — et retrouvent piège +
-    // flashcard), flashcard 158/168, 3 items 21/168, 2 items 137/168,
-    // piège seul 10/168, questions étrangères rattachées : 0 (5 avant).
+    // Historique : 2026-12-22 quiz 22/168 fiches ; 2026-12-23 après
+    // frontières strictes : quiz 21/168, questions étrangères 0.
+    // Chantier 3 (2026-12-25) : synthèse = quiz seuls sans plafond,
+    // 27 questions sur 21 fiches ; auto-test précoce = 100 % des
+    // éléments constitutifs de 168/168 fiches.
     expect(fichesAvecQuiz).toBeGreaterThanOrEqual(20);
-    expect(fichesAvecFlashcard).toBeGreaterThanOrEqual(145);
-    expect(fichesAvec3).toBeGreaterThanOrEqual(20);
+    expect(totalQuiz).toBeGreaterThanOrEqual(27);
+    expect(totalElements).toBeGreaterThan(800);
   });
 
   it('frontières strictes : « 222-1 » ne cite ni 222-15, ni 222-1-1, ni 1222-1', () => {
@@ -94,12 +138,13 @@ describe('restitution-fiche — assemblage et couverture', () => {
 
   it('collisions mesurées par l’audit : tortures, ASN, harcèlement sexuel', () => {
     const byId = (id: string) => catalog.find((i) => i.id === id)!;
-    // Tortures (222-1) : plus aucune question étrangère, bloc = piège + sa flashcard.
+    // Tortures (222-1) : plus aucune question étrangère ; la synthèse
+    // est vide (aucun quiz) et ses éléments passent par l'auto-test
+    // précoce — ni piège ni flashcard re-servis (chantier 3).
     const tortures = byId('f01-p1-r22');
     expect(quizRattachementsForFiche(tortures)).toHaveLength(0);
-    const itemsTortures = buildRestitutionFiche(tortures);
-    expect(itemsTortures.some((i) => i.kind === 'flashcard')).toBe(true);
-    expect(itemsTortures.some((i) => i.kind === 'piege')).toBe(true);
+    expect(buildRestitutionFiche(tortures)).toHaveLength(0);
+    expect(buildElementsRestitutionFiche(tortures).length).toBeGreaterThanOrEqual(2);
     // ASN (222-15) : la question embuscade (222-15-1) n'est plus rattachée,
     // sa propre question et sa propre flashcard sont présentes.
     const asn = byId('f01-p1-r9');
@@ -107,7 +152,8 @@ describe('restitution-fiche — assemblage et couverture', () => {
     expect(asnIds).not.toContain('f01p1-26');
     expect(asnIds).toContain('f01p1-16');
     const itemsAsn = buildRestitutionFiche(asn);
-    expect(itemsAsn.some((i) => i.kind === 'flashcard')).toBe(true);
+    expect(itemsAsn.some((i) => i.kind === 'quiz')).toBe(true);
+    expect(itemsAsn.some((i) => i.kind === 'flashcard')).toBe(false);
     // Harcèlement sexuel (222-33) : la diffusion d'images (222-33-3) n'est plus rattachée.
     const harcelement = byId('f01-p1-r14');
     expect(quizRattachementsForFiche(harcelement).map((r) => r.question.id)).not.toContain(
@@ -127,21 +173,13 @@ describe('restitution-fiche — assemblage et couverture', () => {
     expect(quizRattachementsForFiche(asn).every((r) => !r.distinction)).toBe(true);
   });
 
-  it('révélations vides : aucune servie ; meurtre et usurpation remplacés par la définition', () => {
+  it('révélations vides : le détecteur reste verrouillé (le piège n’est plus un item de restitution)', () => {
+    // Le piège de l'essentiel n'est plus assemblé en item (chantier 3) :
+    // plus aucune révélation — vide ou non — n'est servie par la synthèse.
+    expect(isRevelationVide('Socle programme — citez la définition au mot près')).toBe(true);
+    expect(isRevelationVide('La soustraction doit être frauduleuse.')).toBe(false);
     for (const item of catalog) {
-      for (const it of buildRestitutionFiche(item)) {
-        if (it.kind === 'piege') {
-          expect(isRevelationVide(it.reveal), item.id).toBe(false);
-          expect(it.reveal.trim().length, item.id).toBeGreaterThan(20);
-        }
-      }
-    }
-    for (const id of ['f01-p1-r0', 'f04-etat-r14', 'f01-p1-r6']) {
-      const fiche = catalog.find((i) => i.id === id)!;
-      const piege = buildRestitutionFiche(fiche).find((i) => i.kind === 'piege');
-      expect(piege && 'reveal' in piege ? piege.reveal : null).toBe(
-        getInfractionEssentiel(id)!.quoi,
-      );
+      expect(buildRestitutionFiche(item).some((i) => i.kind === 'piege'), item.id).toBe(false);
     }
   });
 
@@ -171,10 +209,26 @@ describe('restitution-fiche — assemblage et couverture', () => {
     }
   });
 
-  it('fiche témoin : le meurtre a son piège documenté', () => {
+  it('fiche témoin : le meurtre garde son piège dans l’essentiel, pas en restitution', () => {
     const meurtre = catalog.find((i) => i.id === 'f01-p1-r0')!;
-    const items = buildRestitutionFiche(meurtre);
-    expect(items.some((i) => i.kind === 'piege')).toBe(true);
+    expect(getInfractionEssentiel(meurtre.id)!.piege.length).toBeGreaterThan(10);
+    expect(buildRestitutionFiche(meurtre).some((i) => i.kind === 'piege')).toBe(false);
+    // Et ses éléments constitutifs sont couverts par l'auto-test précoce.
+    const elements = buildElementsRestitutionFiche(meurtre);
+    expect(elements.some((i) => i.categorie === 'materiel')).toBe(true);
+    expect(elements.some((i) => i.categorie === 'moral')).toBe(true);
+  });
+
+  it('fiche témoin : le vol — auto-test précoce couvre soustraction, chose, autrui et le moral', () => {
+    const vol = catalog.find((i) => i.id === 'f02-vol-r0')!;
+    const elements = buildElementsRestitutionFiche(vol);
+    const materiel = elements.filter((i) => i.categorie === 'materiel').map((i) => i.element);
+    const moral = elements.filter((i) => i.categorie === 'moral').map((i) => i.element);
+    expect(materiel).toContain('LA SOUSTRACTION');
+    expect(materiel).toContain('LA CHOSE');
+    expect(materiel).toContain("D'AUTRUI");
+    expect(moral.length).toBeGreaterThanOrEqual(1);
+    expect(elements.length).toBeGreaterThan(3);
   });
 
   it('flashcard témoin : le meurtre retrouve sa carte, sans réponse QCM dedans', () => {

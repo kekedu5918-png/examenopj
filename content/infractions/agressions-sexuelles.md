@@ -36,7 +36,7 @@ Atteintes à l’intégrité sexuelle d’autrui, dont la **typologie** repose s
 | Infraction | Texte | Caractéristique |
 |-----------|-------|-----------------|
 | **Atteinte sexuelle sur mineur ≤ 15 ans** | 227-25 | Sans violence/contrainte/surprise (sinon viol/agression) — **7 ans** |
-| **Inceste** | 222-31-1 / 227-27-2-1 | Qualification **complémentaire** des viols/agressions sur mineur par ascendant |
+| **Inceste** | 222-22-3 / 222-23-2 et 222-23-3 / 222-29-3 / 227-27-2-1 | Qualification **complémentaire** des viols/agressions sur mineur par ascendant (auteurs visés à l’art. 222-22-3) |
 | **Exhibition sexuelle** | 222-32 | **1 an / 15 000 €** |
 | **Harcèlement sexuel** | 222-33 | Propos / comportements répétés à connotation sexuelle |
 | **Diffusion non consentie d’images intimes** | 226-2-1 | « Revenge porn » — **2 ans / 60 000 €** |

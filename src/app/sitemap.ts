@@ -34,8 +34,9 @@ function priorityForPath(path: string): number {
  * - Fiches infractions : le catalogue (`recapitulatif-data`) ne porte aucune
  *   date par fiche → `lastModified` omis, sauf les deux fiches réellement
  *   mises à jour le 20/12/2026 (homicide routier : fusion du doublon ;
- *   grand excès de vitesse : délit dès la première fois depuis le
- *   29/12/2025), documentées ci-dessous.
+ *   grand excès de vitesse : alignement sur le fascicule F03 —
+ *   délit constitué en état de récidive, art. 132-11 C.P.), documentées
+ *   ci-dessous.
  */
 const BULK_PLACEHOLDER_DATE_ISO = '2025-12-01';
 const INFRACTIONS_UPDATED_2026_12_20 = new Set(['homicide-routier', 'grand-exces-de-vitesse']);

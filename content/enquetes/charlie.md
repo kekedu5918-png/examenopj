@@ -42,7 +42,7 @@ Une jeune femme dépose plainte pour **agression sexuelle** subie quelques jours
 - **Audition de la victime mineure** : enregistrement audiovisuel **obligatoire** (art. 706-52 C.P.P.).
 - **Pas de confrontation** sans garanties : vitre sans tain, vidéo, présence d’avocat.
 - **Prescription** : 20 ans pour le viol sur majeur ; **30 ans à compter de la majorité** pour le viol sur mineur.
-- **Inceste** : qualification **complémentaire** (art. 222-31-1) à mentionner si circonstance.
+- **Inceste** : qualification **complémentaire** à mentionner si circonstance — auteurs visés à l’art. 222-22-3 C.P. ; viol incestueux (art. 222-23-2 et 222-23-3 C.P.), agression sexuelle incestueuse (art. 222-29-3 C.P.), atteinte sexuelle incestueuse (art. 227-27-2-1 C.P.).
 - En **commission rogatoire**, l’OPJ ne peut pas mettre en examen — il auditionne, place en GAV (avec information JI), saisit, mais c’est le JI qui statue sur le statut.
 
 ## Pièges classiques

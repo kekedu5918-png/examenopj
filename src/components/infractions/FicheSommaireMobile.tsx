@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { ChevronRight } from 'lucide-react';
 
 import { cn } from '@/utils/cn';
 
@@ -13,11 +14,13 @@ export type FicheSommaireItem = { id: string; label: string };
  * présente pendant tout le défilement de la fiche. Masquée dès lg, où le
  * PageSommaire latéral (sticky) prend le relais.
  *
- * Raison d'être : l'auto-test « Vérifie que tu sais » reste à sa place,
- * après le contenu, mais il était enfoui au 3e écran (2 413 px mesurés)
- * et le premier écran n'offrait aucune action. Le chip mis en avant
- * (`highlightId`) y mène en 1 tap, par défilement fluide vers l'ancre du
- * bloc existant — le bloc n'est ni déplacé ni dupliqué.
+ * Raison d'être : l'auto-test était enfoui au 3e écran (2 413 px
+ * mesurés) et le premier écran n'offrait aucune action. Depuis le
+ * chantier 3 (audit 2026-12-24, volet 3), la première production est
+ * l'auto-test des éléments, placé juste après les éléments constitutifs
+ * — le chip mis en avant (`highlightId`) pointe sur ce bloc précoce,
+ * dans l'ordre réel de la fiche ; le bloc de synthèse « Vérifie que tu
+ * sais » reste en fin de fiche.
  *
  * Ancres natives en repli : le JS ne fait que le défilement fluide, la
  * mise à jour du hash et le suivi de la section courante.
@@ -31,7 +34,25 @@ export function FicheSommaireMobile({
   highlightId?: string;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [canScrollRight, setCanScrollRight] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
+
+  // D3 (audit mobile 2026-12-24) : la rangée fait 964 px pour 390 px
+  // d'écran et la scrollbar est masquée — sans indice, 3 rubriques sur 6
+  // étaient invisibles à l'arrivée. Un fondu + une flèche signalent le
+  // défilement restant et disparaissent en fin de rangée. Le retour à la
+  // ligne a été écarté : il triplerait la hauteur de cette barre épinglée
+  // pendant tout le défilement de la fiche.
+  const updateScrollHint = () => {
+    const nav = navRef.current;
+    if (nav) setCanScrollRight(nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4);
+  };
+
+  useEffect(() => {
+    updateScrollHint();
+    window.addEventListener('resize', updateScrollHint);
+    return () => window.removeEventListener('resize', updateScrollHint);
+  }, []);
 
   useEffect(() => {
     const sections = items
@@ -67,11 +88,13 @@ export function FicheSommaireMobile({
 
   if (items.length < 2) return null;
   return (
-    <nav
-      ref={navRef}
-      aria-label='Sommaire de la fiche'
-      className='sticky top-[61px] z-40 -mx-4 mb-4 flex gap-2 overflow-x-auto bg-ij-bg/95 px-4 py-2 backdrop-blur [-ms-overflow-style:none] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 lg:hidden'
-    >
+    <div className='sticky top-[61px] z-40 -mx-4 mb-4 bg-ij-bg/95 backdrop-blur sm:-mx-6 lg:hidden'>
+      <nav
+        ref={navRef}
+        aria-label='Sommaire de la fiche'
+        onScroll={updateScrollHint}
+        className='flex gap-2 overflow-x-auto px-4 py-2 pr-10 [-ms-overflow-style:none] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:px-6 sm:pr-12'
+      >
       {items.map((item) => {
         const active = activeId === item.id;
         const highlighted = highlightId === item.id;
@@ -107,6 +130,18 @@ export function FicheSommaireMobile({
           </a>
         );
       })}
-    </nav>
+      </nav>
+      {canScrollRight ? (
+        <div
+          aria-hidden
+          data-testid='fiche-sommaire-scroll-hint'
+          className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#f7f7f5] via-[#f7f7f5]/90 to-transparent pl-8 pr-1'
+        >
+          <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow'>
+            <ChevronRight className='h-4 w-4' />
+          </span>
+        </div>
+      ) : null}
+    </div>
   );
 }

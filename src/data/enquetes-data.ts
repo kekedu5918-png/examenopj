@@ -79,7 +79,7 @@ export const ENQUETES: EnqueteMeta[] = [
     resume:
       "Violences volontaires avec arme sur un enseignant par un mineur masqué. Changement de cadre juridique en cours d'enquête (flagrance → préliminaire). GAV mineur, confrontation, saisine incidente.",
     qualification: 'Violences volontaires aggravées avec arme',
-    articles: 'Art. 222-13 C.P.',
+    articles: 'Art. 222-12 C.P.',
     personnages: {
       opj: 'Brigadier Chef de Police Paul DUCHAMPS',
       victime: 'M. Alain VILLA',

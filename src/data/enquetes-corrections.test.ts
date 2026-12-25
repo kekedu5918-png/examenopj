@@ -24,10 +24,16 @@ describe('enquêtes — corrections du lot 2026-12-23', () => {
     }
   });
 
-  it('Bravo : métadonnée alignée sur la conclusion du rapport (ITT 4 jours → 222-13)', () => {
+  it('Bravo : métadonnée alignée sur le scénario pédagogique bravo.md (ITT 12 jours → 222-12)', () => {
+    // Chantier 1A (2026-12-24) : la métadonnée d'enquetes-data décrit le
+    // scénario de content/enquetes/bravo.md (ITT de 12 jours, deux
+    // circonstances), pas le rapport modèle de Kevin (ITT 4 jours → 222-13,
+    // support distinct dans enquetes-alpha-bravo.ts, inchangé).
+    // L'ancien test confondait les deux supports et verrouillait l'erreur
+    // documentée par l'audit VOLET1-FIDELITE.md (B-É2).
     const bravo = ENQUETES.find((e) => e.id === 'bravo')!;
-    expect(bravo.articles).toContain('222-13');
-    expect(bravo.articles).not.toContain('222-12');
+    expect(bravo.articles).toContain('222-12');
+    expect(bravo.articles).not.toContain('222-13');
   });
 
   it('Bravo : le cartouche du changement de cadre explique pourquoi (53) et la conséquence (76)', () => {

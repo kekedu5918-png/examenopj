@@ -28,7 +28,7 @@ Le **11 décembre 20AA**, à **Beaumont (63)**, **M. Alain VILLA**, enseignant, 
 | Flagrance | Constatation, vidéoprotection, périmètre | Art. 53-54 C.P.P. |
 | Identification | Réquisition vidéoprotection | Art. 60-1 C.P.P. |
 | Bascule | Procès-verbal de **changement de cadre** | Pratique + visa parquet |
-| Préliminaire | Audition libre de témoins | Art. 61-1 C.P.P. |
+| Préliminaire | Audition de témoins | Art. 62 C.P.P. |
 | Interpellation différée | OPJ + accord parquet | Art. 73 + visa |
 | GAV mineur 15 ans | Notification spécifique CJPM | Art. L.413-1 et s. CJPM |
 | Présence avocat | Obligatoire dès le début | Art. L.413-9 CJPM |
@@ -42,7 +42,7 @@ Le **11 décembre 20AA**, à **Beaumont (63)**, **M. Alain VILLA**, enseignant, 
 - **Mineur de 15 ans** : la GAV est limitée à **24 h** (prolongeable 24 h sur autorisation magistrat) — art. L.413-3 CJPM.
 - L’**enregistrement audiovisuel** des auditions du mineur est **obligatoire** (art. L.413-13 CJPM) — l’absence d’enregistrement est une cause de nullité.
 - Le **changement de cadre** doit être **motivé** dans un PV : pourquoi quitter la flagrance, quels actes restent à mener.
-- **Aggravation 222-12** : circonstance « avec arme » + circonstance « sur un enseignant dans l’exercice de ses fonctions » (art. 222-12 5° bis) → **5 ans / 75 000 €**.
+- **Aggravation 222-12** : circonstance « avec arme » + circonstance « sur un enseignant dans l’exercice de ses fonctions » (art. 222-12 4° bis) → **7 ans / 100 000 €** (deux circonstances aggravantes cumulées ; une seule circonstance : 5 ans / 75 000 €).
 
 ## Pièges classiques
 

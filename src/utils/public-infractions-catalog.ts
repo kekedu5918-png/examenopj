@@ -11,7 +11,7 @@ import {
 } from '@/data/recapitulatif-data';
 import { extractMotPourMotSegments } from '@/utils/mot-pour-mot';
 
-const FAMILY_BY_THEME: Record<RecapFasciculeId, InfractionFamilyId> = {
+export const FAMILY_BY_THEME: Record<RecapFasciculeId, InfractionFamilyId> = {
   F01: 'personnes',
   F02: 'biens',
   F03: 'circulation',

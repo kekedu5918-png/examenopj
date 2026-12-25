@@ -41,8 +41,12 @@ describe('F03 — refus de se soumettre aux vérifications (L. 233-2)', () => {
     expect(row.materiel).toContain('EXCLUSION');
     expect(row.materiel).toContain('L. 234-8');
     expect(row.materiel).toContain('L. 235-3');
-    expect(row.moral).toContain('3 mois');
-    expect(row.moral).toContain('3 750 €');
+    // Chantier fidélité 1B (2026-12-24) : la peine (3 mois / 3 750 €) ne fait
+    // pas partie de l'élément moral — F03, III donne le seul titre « REFUSER
+    // VOLONTAIREMENT ET EN CONNAISSANCE DE CAUSE… ». La peine reste vérifiée
+    // dans les données peines (fidelite-fascicules.test.ts, bloc 1B).
+    expect(row.moral).toContain('REFUSER VOLONTAIREMENT');
+    expect(row.moral).not.toContain('3 mois');
   });
 
   it('flashcard : même sens, pas de dépistage alcool/stupéfiants', () => {
@@ -193,8 +197,16 @@ describe('F06 — soustraction d’un parent, privation, propositions, atteinte 
     expect(propositions.materiel).not.toContain('PROPOSITION DE RENCONTRE AYANT POUR OBJECTIF');
 
     const atteinte = recapRow('atteintes sexuelles sur mineur de quinze ans');
-    expect(atteinte.materiel).toContain('ÉCART D’ÂGE INFÉRIEUR À CINQ ANS');
-    expect(atteinte.materiel).toContain('222-29-2');
+    // Chantier 1A (2026-12-24, audit VOLET1-FIDELITE A-14) : F06 ne compte que
+    // trois titres matériels ; l'écart d'âge est un sous-point du corps de
+    // « UN AUTEUR MAJEUR », sans renvois 222-23-1 / 222-29-2. L'ancien test
+    // verrouillait l'écart (4e élément fabriqué).
+    expect(atteinte.materiel).toContain('UNE ATTEINTE SEXUELLE');
+    expect(atteinte.materiel).toContain('UN AUTEUR MAJEUR');
+    expect(atteinte.materiel).toContain('UNE VICTIME MINEURE DE QUINZE ANS');
+    expect(atteinte.materiel).toContain('différence d’âge est d’au moins cinq ans');
+    expect(atteinte.materiel).not.toContain('ÉCART D’ÂGE INFÉRIEUR À CINQ ANS');
+    expect(atteinte.materiel).not.toContain('222-29-2');
   });
 
   it('flashcards : mêmes corrections', () => {

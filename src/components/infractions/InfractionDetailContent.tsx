@@ -203,10 +203,10 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
               Peines et circonstances aggravantes
               <span className='hidden text-xs font-normal text-[#6b6b70] sm:inline'>référence, pas par cœur</span>
             </span>
+            {/* Déduplication (chantier 3) : la peine simple n'est plus
+                répétée dans l'en-tête du bloc replié — elle reste
+                affichée une fois dans le corps du bloc, ci-dessous. */}
             <span className='flex min-w-0 items-center gap-2'>
-              {item.peines.peineSimple ? (
-                <span className='min-w-0 break-words text-right font-ij-mono text-xs font-semibold text-[#5f5f64]'>{item.peines.peineSimple}</span>
-              ) : null}
               <span className='text-[#6b6b70] transition group-open:rotate-180' aria-hidden>▼</span>
             </span>
           </summary>

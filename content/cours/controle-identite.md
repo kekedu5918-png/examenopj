@@ -22,7 +22,7 @@ stats:
   - num: 4 h
     label: 4 heures = durée maximale absolue de vérification d'ident…
   - num: 8 h
-    label: 8 heures pour les ressortissants étrangers en matière de…
+    label: 8 heures à Mayotte et dans la collectivité territoriale de Guyane (art. 78-3 CPP)…
   - num: '4'
     label: Nullité textuelle (art. 78-3) si 4h dépassées — grief requis (art. 802)
 schemaMemo:
@@ -104,7 +104,7 @@ Type de contrôle Base Précisions Police judiciaire, initiative des policiers (
 
 ## 8.2 La vérification d'identité (art. 78-3 CPP)
 
-Lorsque la personne refuse ou se trouve dans l'impossibilité de justifier de son identité, elle peut être retenue pour vérification sur place ou conduite dans un local de police. Durée max: 4 heures à compter de l'interpellation (8 heures pour les ressortissants de certains États en matière de séjour). Aspect Règle Durée maximale 4 heures (8h matière séjour) Autorité OPJ ou sur instructions OPJ Information PR Dès que possible pendant la vérification Droit au silence Notifié Avis à proche Possible Fouille à corps NON (sans raison plausible d'infraction) Relevé signalétique Possible (art. 55-1 CPP) Passage automatique en GAV Si raisons plausibles d'infraction apparaissent
+Lorsque la personne refuse ou se trouve dans l'impossibilité de justifier de son identité, elle peut être retenue pour vérification sur place ou conduite dans un local de police. Durée max: 4 heures à compter de l'interpellation (8 heures à Mayotte et dans la collectivité territoriale de Guyane, art. 78-3 CPP). Aspect Règle Durée maximale 4 heures (8 h à Mayotte et en Guyane, art. 78-3 CPP) Autorité OPJ ou sur instructions OPJ Information PR Dès que possible pendant la vérification Droit au silence Notifié Avis à proche Possible Fouille à corps NON (sans raison plausible d'infraction) Relevé signalétique Possible (art. 55-1 CPP) Passage automatique en GAV Si raisons plausibles d'infraction apparaissent
 
 > ATTENTION Nullité textuelle: le dépassement du délai de 4 heures sans décision de placement en GAV ni de libération viole une formalité prescrite à peine de nullité par l'art. 78-3 CPP ; la nullité ne peut être prononcée que si l'irrégularité a porté atteinte aux intérêts de la partie concernée (art. 802 CPP), hors nullités d'ordre public. PARTIE III LA PHASE JURIDICTIONNELLE Cette partie couvre l'interface entre l'enquête et le jugement. Elle traite de l'action publique et civile, de l'instruction, du JLD, du contrôle judiciaire, de la détention provisoire, des modes de saisine des juridictions, et du contrôle de légalité via les nullités. C'est le passage du terrain vers la salle d'audience — phase décisive où la rigueur procédurale est sanctionnée.
 

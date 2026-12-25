@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { FicheEssentiel } from '@/components/fondamentaux/fiche/FicheEssentiel';
+import { FicheAutoTestElements } from '@/components/infractions/FicheAutoTestElements';
 import { FicheRestitution } from '@/components/infractions/FicheRestitution';
 import { FicheSommaireMobile } from '@/components/infractions/FicheSommaireMobile';
 import { PeinesAggravantesList } from '@/components/infractions/PeinesAggravantesList';
@@ -15,15 +16,17 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { APP_NAME } from '@/constants/site';
 import { getInfractionEssentiel } from '@/data/infractions-essentiel';
+import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { droitVerifieMention } from '@/data/infractions-peines';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
-import { buildRestitutionFiche } from '@/data/restitution-fiche';
+import { buildElementsRestitutionFiche, buildRestitutionFiche } from '@/data/restitution-fiche';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
 import {
   buildInfractionSlugMap,
   plainInfractionName,
   resolveInfractionSlug,
 } from '@/utils/infraction-slug';
+import { FAMILY_BY_THEME } from '@/utils/public-infractions-catalog';
 import { infractionSeoDescription, infractionSeoTitle } from '@/utils/seo-description';
 import { openGraphForPage } from '@/utils/seo-metadata';
 import { getSiteUrl } from '@/utils/site-url';
@@ -67,6 +70,9 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
   const ficheId = item.id;
   const essentiel = getInfractionEssentiel(ficheId);
   const restitution = buildRestitutionFiche(item);
+  // Auto-test précoce (chantier 3) : discrimination matériel/moral sur
+  // les éléments réels de la fiche, juste après leur lecture.
+  const elementsTest = buildElementsRestitutionFiche(item);
   // Sommaire unique de la fiche, partagé par la barre mobile sticky
   // (premier écran, chantier 6) et le sommaire latéral desktop.
   const sommaireItems = [
@@ -74,6 +80,9 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
     { id: 'element-legal', label: 'Élément légal' },
     { id: 'element-materiel', label: 'Élément matériel' },
     { id: 'element-moral', label: 'Élément moral' },
+    ...(elementsTest.length > 0
+      ? [{ id: 'auto-test-elements', label: 'Auto-test : les éléments' }]
+      : []),
     ...(item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0)
       ? [{ id: 'peines', label: 'Peines et circonstances aggravantes' }]
       : []),
@@ -82,6 +91,9 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       : []),
   ];
   const plainTitle = plainInfractionName(item.infraction);
+  const familyOption = INFRACTION_FAMILY_OPTIONS.find(
+    (opt) => opt.id === FAMILY_BY_THEME[item.fascicule],
+  );
   const description = infractionSeoDescription(item);
   const base = getSiteUrl();
   const canonicalUrl = `${base}/infractions/${slug}`;
@@ -131,14 +143,26 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       />
       <div className='lg:grid lg:grid-cols-[minmax(0,42rem)_13rem] lg:justify-center lg:gap-8 xl:gap-10'>
         <div className='min-w-0'>
-      <nav className='mb-3 font-ij-sans text-sm text-[#5f5f64]'>
+      {/* D5 (audit mobile 2026-12-24) : le fil d'Ariane ne répète plus le
+          titre complet (3 lignes sur les titres longs) — retour
+          « Infractions » + famille seulement, sur une ligne. */}
+      <nav aria-label="Fil d'Ariane" className='mb-3 font-ij-sans text-sm text-[#5f5f64]'>
         <Link href='/infractions' className='text-[#1b4d3e] hover:underline'>
           Infractions
         </Link>
         <span aria-hidden className='mx-2'>
           /
         </span>
-        <span className='text-[#111113]'>{plainTitle}</span>
+        {familyOption ? (
+          <Link
+            href={`/infractions?famille=${familyOption.id}`}
+            className='text-[#111113] hover:underline'
+          >
+            {familyOption.label}
+          </Link>
+        ) : (
+          <span className='text-[#111113]'>{item.groupTitle}</span>
+        )}
       </nav>
 
       <SectionTitle
@@ -147,12 +171,18 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         title={plainTitle}
         titleAs='h1'
         subtitle={`${item.groupTitle} — élément légal, matériel et moral de l'infraction.`}
-        className='mb-5 [&>span]:hidden [&>h1]:text-3xl sm:[&>h1]:text-4xl'
+        className='mb-5 [&>span]:hidden [&>h1]:text-2xl [&>h1]:leading-snug sm:[&>h1]:text-4xl'
       />
 
       <FicheSommaireMobile
         items={sommaireItems}
-        highlightId={restitution.length > 0 ? 'verifie-que-tu-sais' : undefined}
+        highlightId={
+          elementsTest.length > 0
+            ? 'auto-test-elements'
+            : restitution.length > 0
+              ? 'verifie-que-tu-sais'
+              : undefined
+        }
       />
 
       {essentiel ? (
@@ -161,9 +191,9 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         </div>
       ) : null}
 
-      <GlassCard padding='p-6' className={`${essentiel ? 'mt-5 ' : ''}space-y-6 text-sm text-[#5f5f64]`}>
+      <GlassCard padding='p-6' className={`${essentiel ? 'mt-5 ' : ''}space-y-6 text-base text-[#5f5f64]`}>
         <section id='element-legal' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-          <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
             Élément légal
           </h2>
           <div className='mt-2 text-base text-[#111113]'>
@@ -171,7 +201,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           </div>
         </section>
         <section id='element-materiel' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-          <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
             Élément matériel
           </h2>
           <div className='mt-2'>
@@ -179,26 +209,51 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           </div>
         </section>
         <section id='element-moral' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-          <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
             Élément moral
           </h2>
           <div className='mt-2'>
             <RecapBulletCell text={item.moral} />
           </div>
         </section>
+      </GlassCard>
+
+      {/* Chantier 3 : première production tôt — l'auto-test des
+          éléments suit immédiatement leur lecture, avant les peines. */}
+      <FicheAutoTestElements infractionId={ficheId} items={elementsTest} />
+
+      <GlassCard padding='p-6' className='mt-5 space-y-6 text-base text-[#5f5f64]'>
         {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
           <section id='peines' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-            <h2 className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+            <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
               Peines et circonstances aggravantes
             </h2>
-            {item.peines.peineSimple ? (
+            {/* Déduplication (chantier 3) : la peine simple n'apparaît
+                qu'UNE fois dans le corps de la fiche — dans l'essentiel
+                en tête de page (ligne « Peine »), son emplacement
+                canonique. Elle n'est répétée ici que si la fiche n'a
+                pas d'essentiel. */}
+            {!essentiel && item.peines.peineSimple ? (
               <p className='mt-2 break-words text-[#111113]'>
                 <span className='font-semibold'>Peine simple : </span>
                 {item.peines.peineSimple}
               </p>
             ) : null}
             {item.peines.aggravantes.length > 0 ? (
-              <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
+              <details className='mt-3 rounded-xl border border-[#e6e6e1] bg-[#f7f7f5]'>
+                <summary className='flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-[#5f5f64] [&::-webkit-details-marker]:hidden'>
+                  <span>
+                    Circonstances aggravantes ({item.peines.aggravantes.length}) — référence, à
+                    consulter, pas par cœur
+                  </span>
+                  <span aria-hidden className='shrink-0 text-[#5f5f64]'>
+                    ▾
+                  </span>
+                </summary>
+                <div className='border-t border-[#e6e6e1] px-4 py-3 text-sm'>
+                  <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
+                </div>
+              </details>
             ) : null}
           </section>
         ) : null}

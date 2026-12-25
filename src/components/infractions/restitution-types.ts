@@ -43,6 +43,26 @@ export type RestitutionPiegeItem = {
   reveal: string;
 };
 
+/**
+ * Item d'auto-test précoce des éléments constitutifs (chantier 3,
+ * audit 2026-12-24 volet 3) : un énoncé d'élément RÉEL de la fiche
+ * (segment matériel ou moral, repris tel quel des données de la fiche,
+ * markdown neutralisé) que le candidat doit classer « élément
+ * matériel » ou « élément moral ». Aucun énoncé inventé : le texte est
+ * celui affiché dans la section correspondante de la fiche, et le
+ * feedback renvoie à cette section. La catégorie fait partie du DTO :
+ * contrairement aux réponses du quiz de la banque (corrigées serveur),
+ * l'énoncé et sa catégorie sont déjà affichés sur la fiche elle-même —
+ * même régime que les révélations flashcard/piège ci-dessus.
+ */
+export type RestitutionElementItem = {
+  kind: 'element';
+  /** Énoncé de l'élément, repris tel quel de la fiche (sans markdown). */
+  element: string;
+  /** Catégorie réelle de l'élément dans la fiche. */
+  categorie: 'materiel' | 'moral';
+};
+
 export type RestitutionItem =
   | RestitutionQuizItem
   | RestitutionFlashcardItem

@@ -25,7 +25,10 @@ export function RecapBulletCell({
     <ul
       className={cn(
         'list-none text-[#111113]',
-        isMicro ? 'space-y-0.5 text-[11px] leading-snug' : isCompact ? 'space-y-1 text-xs leading-snug' : 'space-y-2.5 text-sm leading-relaxed',
+        // Densité par défaut = lecture (fiches infractions, D4 audit mobile
+        // 2026-12-24) : corps à 16 px, standard de lecture mobile. Les
+        // densités compact/micro (aperçus, flashcards) restent inchangées.
+        isMicro ? 'space-y-0.5 text-[11px] leading-snug' : isCompact ? 'space-y-1 text-xs leading-snug' : 'space-y-2.5 text-base leading-relaxed',
       )}
     >
       {parts.map((line, i) => (

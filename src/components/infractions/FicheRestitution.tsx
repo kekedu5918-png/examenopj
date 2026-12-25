@@ -20,10 +20,16 @@ import {
 } from '@/features/infractions/actions/restitution-actions';
 
 /**
- * Bloc « Vérifie que tu sais » en bas de fiche (lot apprentissage actif,
- * 2026-12-22) : la restitution au point de lecture. Questions de la
- * banque déjà rattachées à la fiche (corrigées côté serveur), flashcard
- * de la fiche et piège documenté en révélation auto-évaluée.
+ * Bloc « Vérifie que tu sais » en fin de fiche (lot apprentissage actif,
+ * 2026-12-22) : il subsiste comme SYNTHÈSE (chantier 3, audit
+ * 2026-12-24 volet 3) — la première production a lieu plus tôt, dans
+ * l'auto-test des éléments placé juste après les éléments constitutifs
+ * (`FicheAutoTestElements`). L'assemblage (`buildRestitutionFiche`) ne
+ * fournit plus que les questions de quiz strictement rattachées, sans
+ * plafond : ni piège (déjà dans l'essentiel en tête de fiche) ni
+ * flashcard (verso = matériel/moral déjà affichés) ne sont re-servis
+ * ici comme des « révélations ». Le rendu des items flashcard/piège
+ * reste supporté pour compatibilité des DTO.
  *
  * Toute erreur alimente le Par cœur SM-2 existant : la fiche est notée
  * « dontKnow » (miroir local + compte), et une flashcard ratée est aussi
@@ -143,11 +149,11 @@ export function FicheRestitution({
         <div>
           <h2
             id='verifie-que-tu-sais-titre'
-            className='[font-family:Georgia,serif] font-mono-label text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'
+            className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'
           >
             Vérifie que tu sais
           </h2>
-          <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
+          <p className='mt-2 text-base leading-relaxed text-[#5f5f64]'>
             Réponds de mémoire, avant de relire la fiche : c’est l’effort de restitution qui fait
             retenir. Tes erreurs partent dans ton Par cœur, en révision espacée.
           </p>

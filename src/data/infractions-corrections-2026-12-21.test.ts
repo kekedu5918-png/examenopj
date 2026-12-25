@@ -25,10 +25,14 @@ describe('corrections de fond — relecture fiches 2026-12-21', () => {
     expect(item?.peines?.aggravantes[1].peine).toContain('75 000');
   });
 
-  it('223-1-1 : pas d’« intention de nuire gravement », élément finaliste présent', () => {
+  it('223-1-1 : aligné sur le fascicule F01 (chantier fidélité 1B, 2026-12-24)', () => {
+    // Déverrouillage 1B : l'assertion précédente figeait un écart au fascicule
+    // (moral « INTENTION DE NUIRE GRAVEMENT À AUTRUI » = titre F01, III ;
+    // le segment finaliste « RISQUE DIRECT » n'est pas un titre matériel F01).
+    // La règle de Kevin : le fascicule prime pour les éléments constitutifs.
     const item = byName('mise en danger par la diffusion');
-    expect(item?.moral).not.toContain('INTENTION DE NUIRE GRAVEMENT');
-    expect(item?.materiel).toContain('RISQUE DIRECT');
+    expect(item?.moral).toContain('INTENTION DE NUIRE GRAVEMENT');
+    expect(item?.materiel).toContain('COMMISE PAR TOUTE PERSONNE');
   });
 
   it('312-12-1 : les circonstances constitutives figurent au matériel', () => {
@@ -59,25 +63,33 @@ describe('corrections de fond — relecture fiches 2026-12-21', () => {
     expect(item?.peines?.peineSimple).toContain("323-3 al. 1, 5 ans d'emprisonnement et 150 000 €");
   });
 
-  it('L. 324-2 : la négligence suffit, pas de conscience exigée', () => {
+  it('L. 324-2 : aligné sur le fascicule F03 (chantier fidélité 1B, 2026-12-24)', () => {
+    // Déverrouillage 1B : l'assertion précédente figeait un écart au fascicule
+    // (F03, III : « CONDUIRE VOLONTAIREMENT UN VÉHICULE TOUT EN SACHANT
+    // QU'IL N'EST PAS ASSURE » ; F03, II : titres « LES VÉHICULES CONCERNÉS
+    // PAR L’OBLIGATION DE S’ASSURER » / « UN DÉFAUT D’ASSURANCE »).
     const item = byName('défaut d’assurance');
-    expect(item?.moral).toContain('NÉGLIGENCE');
-    expect(item?.moral).not.toContain('CONSCIENCE DE NE PAS ÊTRE ASSURÉ');
-    expect(item?.materiel).toContain('MAINTIEN');
+    expect(item?.moral).toContain('CONDUIRE VOLONTAIREMENT UN VÉHICULE');
+    expect(item?.moral).toContain('SACHANT');
+    expect(item?.materiel).toContain('UN DÉFAUT D’ASSURANCE');
   });
 
-  it('L. 236-1 : rodéo à jour de la loi du 18/08/2026 (2 ans/30 000 € ; réunion 3 ans/45 000 €)', () => {
+  it('L. 236-1 : rodéo aligné sur le fascicule F03 (chantier fidélité 1B, 2026-12-24)', () => {
+    // Déverrouillage 1B : les assertions précédentes figeaient la « loi
+    // n° 2026-798 du 18/08/2026 », absente des documents de Kevin. Le tableau
+    // V de F03 donne, en simple : 1 an / 15 000 € (L. 236-1/I) et, au II
+    // (réunion) : 2 ans / 30 000 € ; le danger pour la sécurité des usagers
+    // ou le trouble à la tranquillité publique est un titre matériel F03.
     const item = byName('rodéo motorisé');
-    expect(item?.peines?.peineSimple).toContain("2 ans d'emprisonnement et 30 000 €");
-    expect(item?.peines?.aggravantes[0].peine).toContain("3 ans d'emprisonnement et 45 000 €");
-    expect(item?.materiel).not.toContain('TRANQUILLITÉ PUBLIQUE');
+    expect(item?.peines?.peineSimple).toContain("1 an d'emprisonnement et 15 000 €");
+    expect(item?.peines?.aggravantes[0].peine).toContain("2 ans d'emprisonnement et 30 000 €");
+    expect(item?.materiel).toContain('TRANQUILLITÉ PUBLIQUE');
   });
 
-  it('L. 236-1 : la note « Piège » du rodéo ne réclame plus les éléments supprimés le 20/08/2026', () => {
+  it('L. 236-1 : la note « Piège » du rodéo est celle du programme (fascicule F03)', () => {
     const item = byName('rodéo motorisé');
     expect(item?.noteExamen).toContain('une seule manœuvre dangereuse ne suffit pas');
-    expect(item?.noteExamen).toContain('2026-798');
-    expect(item?.noteExamen).not.toContain('compromettant la sécurité des usagers ou troublant la tranquillité publique');
+    expect(item?.noteExamen).not.toContain('2026-798');
   });
 
   it('432-11 : le trafic d’influence passif est au 2°, pas « al. 1 et 3 »', () => {
@@ -130,13 +142,18 @@ describe('corrections de fond — relecture fiches 2026-12-21', () => {
     expect(item?.materiel).toContain('À L’EXCEPTION DE CEUX QUI PRÉSENTENT UNE FAIBLE DANGEROSITÉ');
   });
 
-  it('222-33 : 9 circonstances (transport collectif inclus), but sexuel limité à la forme assimilée', () => {
+  it('222-33 : 9 circonstances (transport collectif inclus) ; moral aligné sur le fascicule F01 (chantier fidélité 1B)', () => {
+    // Déverrouillage 1B pour le seul élément moral : F01, III donne deux
+    // titres — « CONSCIENCE DE L’AUTEUR DE SE LIVRER À UN ACTE DE
+    // HARCÈLEMENT » et « VOLONTÉ POUR L’AUTEUR D’OBTENIR UN ACTE DE NATURE
+    // SEXUELLE » — et non la formulation « forme assimilée » du site.
+    // Les assertions sur les circonstances aggravantes (peines) sont inchangées.
     const item = byName('harcèlement sexuel');
     const agg = item?.peines?.aggravantes[0];
     expect(agg?.circonstance).toContain('1° à 9°');
     expect(agg?.circonstance).toContain('transport collectif');
-    expect(item?.moral).toContain('FORME ASSIMILÉE');
-    expect(item?.moral).not.toContain('VOLONTÉ POUR L');
+    expect(item?.moral).toContain('CONSCIENCE DE L’AUTEUR DE SE LIVRER À UN ACTE DE HARCÈLEMENT');
+    expect(item?.moral).toContain('VOLONTÉ POUR L’AUTEUR D’OBTENIR UN ACTE DE NATURE SEXUELLE');
   });
 
   it('222-19-2 : plus de références « al. 2 » / « al. 10 » pour les agressions par un chien', () => {

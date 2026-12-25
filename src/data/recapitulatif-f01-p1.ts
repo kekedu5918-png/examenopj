@@ -21,7 +21,7 @@ export const recapSectionF01P1 = {
       legal:
         'Art. 221-3 C.P. — qualification du meurtre aggravé par la préméditation (art. 132-72 C.P.), distinct du meurtre simple',
       materiel: '**MÊMES ÉLÉMENTS QUE LE MEURTRE** / **PRÉMÉDITATION**',
-      moral: '**INTENTION HOMICIDE** / **PROJET RÉFLÉCHI — INTERVALLE ENTRE RÉSOLUTION ET EXÉCUTION**',
+      moral: '**UNE INTENTION HOMICIDE**',
       priorite: 'core',
       noteExamen: 'Qualification aggravée du meurtre : citez la préméditation et le lien avec le meurtre simple.',
     },
@@ -40,17 +40,15 @@ export const recapSectionF01P1 = {
       legal: 'Art. 221-6 C.P.',
       materiel:
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE**',
-      moral: '**ABSENCE D\'INTENTION DE DONNER LA MORT**',
+      moral: '**L’ÉLÉMENT MORAL N’EST PAS REQUIS POUR LES INFRACTIONS NON INTENTIONNELLES** — toutefois, il est nécessaire d’établir que l’auteur a adopté un comportement risqué en toute connaissance de cause, sans vouloir pour autant que le résultat se réalise.',
       priorite: 'freq',
       noteExamen: 'Piège : pas d’intention homicide ; tout se joue sur la faute (imprudence, négligence, manquement) et le lien de causalité avec le décès.',
     },
     {
       infraction: '**Les violences ayant entraîné la mort sans intention de la donner**',
       legal: 'Art. 222-7 C.P.',
-      materiel:
-        '**UN ACTE POSITIF** / **SUR LA PERSONNE D\'AUTRUI** / **UN RÉSULTAT DOMMAGEABLE : LE DÉCÈS** / **LIEN DE CAUSALITÉ**',
-      moral:
-        '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI** / **ABSENCE D\'INTENTION DE DONNER LA MORT**',
+      materiel: '**UN ACTE POSITIF** / **SUR LA PERSONNE D\'AUTRUI** / **UN RÉSULTAT DOMMAGEABLE : LE DÉCÈS**',
+      moral: '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI**',
       priorite: 'freq',
       noteExamen: 'Piège : violences volontaires, mort sans intention de la donner, lien de causalité ; à distinguer du meurtre, où l’intention homicide est exigée.',
     },
@@ -68,7 +66,7 @@ export const recapSectionF01P1 = {
       infraction: '**Les violences ayant entraîné une ITT supérieure à 8 jours**',
       legal: 'Art. 222-11 C.P.',
       materiel:
-        '**UN ACTE POSITIF** / **SUR LA PERSONNE D\'AUTRUI** / **UN RÉSULTAT DOMMAGEABLE : ITT > 8 JOURS**',
+        '**UN ACTE POSITIF** / **SUR LA PERSONNE D\'AUTRUI** / **UN RÉSULTAT DOMMAGEABLE**',
       moral:
         '**CONSCIENCE DE COMMETTRE UN ACTE QUI VA AFFECTER L\'INTÉGRITÉ PHYSIQUE ET/OU PSYCHIQUE D\'AUTRUI**',
       priorite: 'core',
@@ -107,7 +105,7 @@ export const recapSectionF01P1 = {
       infraction: '**Le viol**',
       legal: 'Art. 222-23 C.P. (définit et réprime : 15 ans)',
       materiel:
-        '**UN ACTE DE PÉNÉTRATION SEXUELLE OU UN ACTE BUCCO-GÉNITAL OU BUCCO-ANAL** / **COMMIS SUR LA PERSONNE DE LA VICTIME OU SUR LA PERSONNE DE L\'AUTEUR** / **UNE VICTIME** / **UNE ABSENCE DE CONSENTEMENT**',
+        '**UN ACTE DE PÉNÉTRATION SEXUELLE** / **OU UN ACTE BUCCO-GÉNITAL OU BUCCO-ANAL** / **COMMIS SUR LA PERSONNE DE LA VICTIME OU SUR LA PERSONNE DE L\'AUTEUR** / **UNE VICTIME** / **UNE ABSENCE DE CONSENTEMENT**',
       moral:
         '**CONNAISSANCE DE L\'AUTEUR DE L\'ABSENCE DE CONSENTEMENT** / **VOLONTÉ DE L\'AUTEUR D\'IMPOSER UN ACTE DE NATURE SEXUELLE**',
       priorite: 'core',
@@ -147,8 +145,7 @@ export const recapSectionF01P1 = {
       legal: 'Art. 222-33 C.P.',
       materiel:
         '**HARCÈLEMENT SEXUEL EXIGEANT DES ACTES RÉPÉTÉS** / **OU HARCÈLEMENT SEXUEL RÉSULTANT DE LA COMMISSION D\'UN ACTE UNIQUE**',
-      moral:
-        '**CONSCIENCE D\'IMPOSER DES PROPOS OU COMPORTEMENTS À CONNOTATION SEXUELLE OU SEXISTE** / **POUR LA FORME ASSIMILÉE (PRESSION GRAVE, MÊME NON RÉPÉTÉE) : BUT RÉEL OU APPARENT D\'OBTENIR UN ACTE DE NATURE SEXUELLE, POUR L\'AUTEUR OU POUR UN TIERS**',
+      moral: '**CONSCIENCE DE L’AUTEUR DE SE LIVRER À UN ACTE DE HARCÈLEMENT** / **VOLONTÉ POUR L’AUTEUR D’OBTENIR UN ACTE DE NATURE SEXUELLE**',
       priorite: 'freq',
       noteExamen: 'Piège : propos ou comportements à connotation sexuelle ou sexiste répétés, ou pression grave même non répétée en vue d’obtenir un acte de nature sexuelle.',
     },
@@ -164,7 +161,7 @@ export const recapSectionF01P1 = {
     {
       infraction: '**Les menaces de mort — sans condition**',
       legal: 'Art. 222-17 al. 2 C.P.',
-      materiel: '**MENACE DE MORT** / **MATÉRIALISÉE**',
+      materiel: '**MENACE D’UN CRIME OU DÉLIT DONT LA TENTATIVE EST PUNISSABLE — ici, MENACE DE MORT** / **DIRIGÉE CONTRE UNE PERSONNE** / **UN MOYEN DÉTERMINÉ** (menace réitérée ou matérialisée par un écrit, une image ou tout autre objet)',
       moral: '**CONSCIENCE D\'EXERCER UNE PRESSION SUR LA VICTIME**',
       priorite: 'freq',
       noteExamen: 'Piège : menace de mort réitérée ou matérialisée ; la condition éventuelle change d’article, pas seulement la peine.',
@@ -182,7 +179,7 @@ export const recapSectionF01P1 = {
     {
       infraction: '**Les menaces de mort — avec condition**',
       legal: 'Art. 222-18 al. 2 C.P.',
-      materiel: '**MENACE DE MORT** / **ACCOMPAGNÉE D\'UNE CONDITION**',
+      materiel: '**MENACE DE TOUT CRIME OU DÉLIT CONTRE LES PERSONNES — ici, MENACE DE MORT** / **DIRIGÉE CONTRE UNE PERSONNE** / **UN MOYEN INDÉTERMINÉ** / **ORDRE DE REMPLIR UNE CONDITION**',
       moral:
         '**CONSCIENCE D\'EXERCER UNE PRESSION SUR LA VICTIME EN VUE DE LA CONTRAINDRE À FAIRE OU NE PAS FAIRE UN ACTE DÉTERMINÉ**',
       priorite: 'secours',
@@ -193,7 +190,7 @@ export const recapSectionF01P1 = {
       legal: 'Art. 222-19 C.P.',
       materiel:
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE : ITT > 3 MOIS**',
-      moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
+      moral: '**L’ÉLÉMENT MORAL N’EST PAS REQUIS POUR LES INFRACTIONS NON INTENTIONNELLES** — toutefois, il est nécessaire d’établir que l’auteur a adopté un comportement risqué en toute connaissance de cause, sans vouloir pour autant que le résultat se réalise.',
       priorite: 'freq',
       noteExamen: 'Piège : faute involontaire et ITT supérieure à 3 mois ; la violation manifestement délibérée relève d’un texte distinct à ITT moindre.',
     },
@@ -202,7 +199,7 @@ export const recapSectionF01P1 = {
       legal: 'Art. R.625-2 C.P.',
       materiel:
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE : ITT ≤ 3 MOIS**',
-      moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
+      moral: '**L’ÉLÉMENT MORAL N’EST PAS REQUIS POUR LES INFRACTIONS NON INTENTIONNELLES** — toutefois, il est nécessaire d’établir que l’auteur a adopté un comportement risqué en toute connaissance de cause, sans vouloir pour autant que le résultat se réalise.',
       priorite: 'freq',
       noteExamen: 'Piège : ITT de 3 mois au plus et faute simple ; violation manifestement délibérée = délit, même à ITT égale.',
     },
@@ -219,9 +216,9 @@ export const recapSectionF01P1 = {
       infraction: '**Les tortures et actes de barbarie**',
       legal: 'Art. 222-1 C.P.',
       materiel:
-        '**DES ACTES DE TORTURE ET DE BARBARIE** / **UNE SOUFFRANCE PHYSIQUE OU MORALE D\'INTENSITÉ INSUPPORTABLE** / **SUR LA PERSONNE D\'AUTRUI**',
+        '**DES ACTES DE TORTURE ET DE BARBARIE** / **UNE SOUFFRANCE INFLIGÉE** / **SUR LA PERSONNE D\'AUTRUI**',
       moral:
-        '**INTENTION COUPABLE** / **VOLONTÉ DE CAUSER UNE SOUFFRANCE EXCEPTIONNELLEMENT AIGUË OU DE NIER LA DIGNITÉ DE LA VICTIME**',
+        '**INTENTION COUPABLE** / **VOLONTÉ DE CAUSER UNE SOUFFRANCE**',
       priorite: 'core',
       noteExamen: 'Piège : actes d’une gravité exceptionnelle dépassant de simples violences ; la volonté de soumettre la victime à ces actes est au centre.',
     },
@@ -288,8 +285,8 @@ export const recapSectionF01P1 = {
       infraction: '**L\'homicide routier**',
       legal: 'Art. 221-18 C.P. (loi n° 2025-622 du 09/07/2025)',
       materiel:
-        '**CONDUCTEUR DE VTM** / **FAUTE + AU MOINS UN COMPORTEMENT DANGEREUX PRÉVU PAR LA LOI (éthanol, stupéfiants, excès vitesse ≥30 km/h, défaut de permis, fuite, téléphone tenu, refus d\'obtempérer, écran, etc.)** / **MORT** / **CAUSALITÉ** / **PAS D\'INTENTION DE DONNER LA MORT**',
-      moral: '**ABSENCE D\'INTENTION HOMICIDE** / **COMMISSION D\'UNE FAUTE QUALIFIÉE AVEC COMPORTEMENT DANGEREUX**',
+        '**UN CONDUCTEUR DE VÉHICULE TERRESTRE À MOTEUR** / **UN ACTE FAUTIF ACCOMPAGNÉ D\'UN COMPORTEMENT DANGEREUX** (liste 1° à 10° de l\'art. 221-18 : violation manifestement délibérée, alcool, stupéfiants, substances psychoactives, défaut de permis, excès de vitesse ≥ 30 km/h, fuite, téléphone tenu en main ou dispositif sonore à l\'oreille, refus d\'obtempérer, rodéo) / **UN LIEN DE CAUSALITÉ** / **UN DOMMAGE : LA MORT D\'AUTRUI**',
+      moral: '**L’ÉLÉMENT MORAL N’EST PAS REQUIS POUR LES INFRACTIONS NON INTENTIONNELLES** — toutefois, il est nécessaire d’établir que l’auteur a adopté un comportement risqué en toute connaissance de cause, sans vouloir pour autant que le résultat se réalise.',
       priorite: 'core',
       alsoInFascicules: ['F03'],
       noteExamen: 'Piège : conducteur de véhicule terrestre à moteur, circonstance de violence routière et mort sans intention de la donner ; sans cette circonstance, homicide involontaire de droit commun.',
@@ -297,9 +294,8 @@ export const recapSectionF01P1 = {
     {
       infraction: '**Les blessures routières — ITT > 3 mois**',
       legal: 'Art. 221-19 C.P. (loi n° 2025-622)',
-      materiel:
-        '**CONDUCTEUR VTM** / **ITT > 3 MOIS** / **MÊMES COMPORTEMENTS DANGEREUX QUE L\'HOMICIDE ROUTIER** / **CAUSALITÉ**',
-      moral: '**ABSENCE D\'INTENTION DE BLESSER** / **FAUTE QUALIFIÉE + CIRCONSTANCE AGGRAVANTE ROUTIÈRE**',
+      materiel: '**UN CONDUCTEUR DE VÉHICULE TERRESTRE À MOTEUR** / **UN ACTE FAUTIF ACCOMPAGNÉ D’UN COMPORTEMENT DANGEREUX** / **UN LIEN DE CAUSALITÉ** / **UN DOMMAGE : UNE I.T.T. > À TROIS MOIS À AUTRUI**',
+      moral: '**L’ÉLÉMENT MORAL N’EST PAS REQUIS POUR LES INFRACTIONS NON INTENTIONNELLES** — toutefois, il est nécessaire d’établir que l’auteur a adopté un comportement risqué en toute connaissance de cause, sans vouloir pour autant que le résultat se réalise.',
       priorite: 'freq',
       alsoInFascicules: ['F03'],
       noteExamen: 'Piège : circonstance de violence routière et ITT supérieure à 3 mois ; vérifier d’abord la circonstance, ensuite le seuil d’ITT.',
@@ -307,9 +303,8 @@ export const recapSectionF01P1 = {
     {
       infraction: '**Les blessures routières — ITT ≤ 3 mois**',
       legal: 'Art. 221-20 C.P. (loi n° 2025-622)',
-      materiel:
-        '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE** / **CONDUCTEUR DE VTM (ITT ≤ 3 MOIS)**',
-      moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
+      materiel: '**UN CONDUCTEUR DE VÉHICULE TERRESTRE À MOTEUR** / **UN ACTE FAUTIF ACCOMPAGNÉ D’UN COMPORTEMENT DANGEREUX** / **UN LIEN DE CAUSALITÉ** / **UN DOMMAGE : UNE I.T.T. ≤ À TROIS MOIS À AUTRUI**',
+      moral: '**L’ÉLÉMENT MORAL N’EST PAS REQUIS POUR LES INFRACTIONS NON INTENTIONNELLES** — toutefois, il est nécessaire d’établir que l’auteur a adopté un comportement risqué en toute connaissance de cause, sans vouloir pour autant que le résultat se réalise.',
       alsoInFascicules: ['F03'],
       priorite: 'freq',
       noteExamen: 'Piège : même seuil d’ITT que les blessures involontaires, mais la circonstance de violence routière change la qualification ; vérifier l’article selon le résultat.',
@@ -320,7 +315,8 @@ export const recapSectionF01P1 = {
       legal: 'Art. 222-20-1 C.P.',
       materiel:
         '**UN ACTE INVOLONTAIRE : LA FAUTE** / **UN LIEN DE CAUSALITÉ** / **SUR LA PERSONNE D\'AUTRUI** / **UN DOMMAGE**',
-      moral: '**ABSENCE D\'INTENTION DE PORTER ATTEINTE À L\'INTÉGRITÉ**',
+      moral:
+        '**L’ÉLÉMENT MORAL N’EST PAS REQUIS POUR LES INFRACTIONS NON INTENTIONNELLES** — toutefois, il est nécessaire d’établir que l’auteur a adopté un comportement risqué en toute connaissance de cause, sans vouloir pour autant que le résultat se réalise.',
       priorite: 'freq',
       alsoInFascicules: ['F03'],
       noteExamen: 'Piège : conducteur de véhicule terrestre à moteur sans circonstance de violence routière ; avec cette circonstance, basculer vers les blessures routières.',

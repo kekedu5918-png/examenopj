@@ -19,13 +19,33 @@ describe('FicheSommaireMobile — accès anticipé à l’auto-test (chantier 6)
   it('rend une ancre tactile par section, barre sticky masquée dès lg', () => {
     render(<FicheSommaireMobile items={ITEMS} highlightId='verifie-que-tu-sais' />);
     const nav = screen.getByRole('navigation', { name: 'Sommaire de la fiche' });
-    expect(nav.className).toContain('sticky');
-    expect(nav.className).toContain('lg:hidden');
+    // L'épinglage et le masquage desktop sont portés par l'enveloppe sticky
+    // (elle porte aussi l'indice de défilement, D3) ; la barre elle-même
+    // reste la zone défilante.
+    expect(nav.parentElement?.className).toContain('sticky');
+    expect(nav.parentElement?.className).toContain('lg:hidden');
+    expect(nav.className).toContain('overflow-x-auto');
     for (const item of ITEMS) {
       const lien = screen.getByRole('link', { name: item.label });
       expect(lien.getAttribute('href')).toBe(`#${item.id}`);
       expect(lien.className).toContain('min-h-11');
+      expect(lien.className).toContain('shrink-0');
     }
+  });
+
+  it('D3 : indice de défilement visible tant que des rubriques restent hors écran', () => {
+    render(<FicheSommaireMobile items={ITEMS} highlightId='verifie-que-tu-sais' />);
+    const nav = screen.getByRole('navigation', { name: 'Sommaire de la fiche' });
+    // jsdom ne connaît pas la géométrie : on simule une rangée de 964 px
+    // pour 390 px visibles, comme mesuré par l'audit.
+    Object.defineProperty(nav, 'scrollWidth', { value: 964, configurable: true });
+    Object.defineProperty(nav, 'clientWidth', { value: 390, configurable: true });
+    fireEvent(window, new Event('resize'));
+    expect(screen.getByTestId('fiche-sommaire-scroll-hint')).toBeTruthy();
+    // En fin de rangée, l'indice disparaît.
+    Object.defineProperty(nav, 'scrollLeft', { value: 574, configurable: true });
+    fireEvent.scroll(nav);
+    expect(screen.queryByTestId('fiche-sommaire-scroll-hint')).toBeNull();
   });
 
   it('le chip « Vérifie que tu sais » est mis en avant (accent) dès le premier écran', () => {

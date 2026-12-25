@@ -54,7 +54,7 @@ export function FicheEssentiel({ essentiel }: FicheEssentielProps) {
       className='mt-4 rounded-2xl border border-ij-accent/30 bg-ij-accent-soft px-4 py-3.5 sm:px-5'
       data-testid='fiche-essentiel'
     >
-      <h2 className='text-xs font-semibold uppercase tracking-wide text-ij-accent'>L’essentiel</h2>
+      <h2 className='text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>L’essentiel</h2>
       <dl className='mt-2.5 space-y-2'>
         {CLES.map((cle, i) => (
           <div

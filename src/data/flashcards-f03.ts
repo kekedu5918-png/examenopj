@@ -69,7 +69,7 @@ export const flashcardsF03: Flashcard[] = [
     'État alcoolique et ivresse',
     'Conduite en état d’ivresse manifeste',
     '**Ivresse appréciée par signes extérieurs, sans seuil de taux obligatoire (distinct de la CEA chiffrée).**',
-    '*Art. L. 237-1 du Code de la route* (état d’ivresse manifeste ; ancien art. L. 234-1 II, abrogé au 20/08/2026) — délit.',
+    '*Art. L. 234-1 / II et V du Code de la route* (état d’ivresse manifeste) — délit.',
     `**ÉLÉMENT MATÉRIEL :** conducteur ou accompagnateur ; ivresse *manifeste* (troubles de l’élocution, équilibre, coordination, agressivité…).
 
 **ÉLÉMENT MORAL :** conscience d’être en état d’ivresse au moment de conduire.`,
@@ -176,11 +176,11 @@ export const flashcardsF03: Flashcard[] = [
     'fc-f03-vitesse',
     'Vitesse',
     'Grand excès de vitesse',
-    '**Dépassement d’au moins 50 km/h de la vitesse autorisée : délit dès la première fois depuis le 29/12/2025 (loi n° 2025-622 du 9 juillet 2025, décret n° 2025-1269 du 22 décembre 2025).**',
+    '**Dépassement d’au moins 50 km/h de la vitesse autorisée : délit seulement en état de récidive (art. 132-11 C.P.) — sans récidive, contravention de 5e classe.**',
     '*Art. L.413-1 du Code de la route*.',
-    `**ÉLÉMENT MATÉRIEL :** conducteur ; dépassement ≥ 50 km/h ; délit dès la première infraction depuis le 29/12/2025 (avant cette date : contravention de 5e classe, délit seulement en récidive).
+    `**ÉLÉMENT MATÉRIEL :** conducteur ; dépassement ≥ 50 km/h ; commission en état de récidive (sans récidive : contravention de 5e classe — art. R. 413-14-1 / I C.R.).
 
-**ÉLÉMENT MORAL :** volonté de dépasser la limitation.`,
+**ÉLÉMENT MORAL :** conscience et volonté de commettre un dépassement de la vitesse maximale autorisée égal ou supérieur à 50 km/h en récidive.`,
     'NON',
     'OUI',
   ),
@@ -188,9 +188,9 @@ export const flashcardsF03: Flashcard[] = [
     'fc-f03-rodeo',
     'Comportements dangereux',
     'Rodéo motorisé',
-    '**Manœuvres répétées et intentionnelles, en violation d’obligations particulières de sécurité ou de prudence (depuis le 20/08/2026, sans condition d’atteinte à la sécurité des usagers ni de trouble à la tranquillité publique).**',
+    '**Manœuvres répétées et intentionnelles, en violation d’obligations particulières de sécurité ou de prudence, exposant à un danger pour la sécurité des usagers ou troublant la tranquillité publique.**',
     '*Art. L.236-1 du Code de la route* — ca : réunion ; récidive (texte).',
-    `**ÉLÉMENT MATÉRIEL :** véhicule terrestre à moteur ; conduite répétant de façon intentionnelle des manœuvres constituant des violations d’obligations particulières de sécurité ou de prudence du code de la route (depuis le 20/08/2026, sans condition d’atteinte à la sécurité des usagers ni de trouble à la tranquillité publique).
+    `**ÉLÉMENT MATÉRIEL :** véhicule terrestre à moteur ; conduite répétant de façon intentionnelle des manœuvres constituant des violations d’obligations particulières de sécurité ou de prudence du code de la route, exposant à un danger pour la sécurité des usagers ou troublant la tranquillité publique.
 
 **ÉLÉMENT MORAL :** volonté d’adopter cette conduite dangereuse de façon répétée.`,
     'NON',

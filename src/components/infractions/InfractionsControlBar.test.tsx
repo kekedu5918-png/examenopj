@@ -76,6 +76,33 @@ describe('zone de contrôles unique /infractions', () => {
     expect(within(bar).queryByText(/dans la liste ci-dessous/)).toBeNull();
   });
 
+  it('D1 : les groupes priorité et nature sont en shrink-0 (aucun recouvrement possible)', () => {
+    renderBar();
+    const bar = screen.getByTestId('infractions-control-bar');
+    // Sans shrink-0, les groupes se comprimaient et leurs puces recouvraient
+    // le groupe suivant (recouvrements mesurés de 7 à 125 px par l'audit).
+    const prio = within(bar).getByRole('group', { name: /priorité/ });
+    const nature = within(bar).getByRole('group', { name: /nature/ });
+    expect(prio.className).toContain('shrink-0');
+    expect(nature.className).toContain('shrink-0');
+    // La rangée qui les contient défile horizontalement au lieu de compresser.
+    expect(prio.parentElement?.className).toContain('overflow-x-auto');
+    // Chaque puce est elle-même incompressible.
+    for (const btn of within(bar).getAllByRole('button')) {
+      if (btn.textContent?.match(/Incontournable|Forte chance|À connaître|Toute nature|Crime|Délit/)) {
+        expect(btn.className).toContain('shrink-0');
+      }
+    }
+  });
+
+  it('D2 : la rangée des familles défile et toutes les puces restent dans le DOM', () => {
+    renderBar();
+    const bar = screen.getByTestId('infractions-control-bar');
+    const famGroup = within(bar).getByRole('group', { name: /famille/ });
+    expect(famGroup.className).toContain('overflow-x-auto');
+    expect(within(famGroup).getAllByTestId('infraction-family-chip')).toHaveLength(8);
+  });
+
   it('les puces priorité et famille remontent leur sélection', () => {
     const props = renderBar();
     fireEvent.click(screen.getByRole('button', { name: /Incontournable/ }));

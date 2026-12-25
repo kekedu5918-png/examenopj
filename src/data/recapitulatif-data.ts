@@ -89,9 +89,8 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**La mise en danger par la diffusion d\'informations personnelles**',
         legal: 'Art. 223-1-1 C.P. — définit et réprime la mise en danger par la diffusion d\'informations personnelles',
-        materiel:
-          '**LA RÉVÉLATION, DIFFUSION OU TRANSMISSION, PAR QUELQUE MOYEN QUE CE SOIT** / **D\'INFORMATIONS RELATIVES À LA VIE PRIVÉE, FAMILIALE OU PROFESSIONNELLE** / **PERMETTANT D\'IDENTIFIER OU DE LOCALISER LA PERSONNE** / **DANS LE BUT D\'EXPOSER LA PERSONNE OU LES MEMBRES DE SA FAMILLE À UN RISQUE DIRECT D\'ATTEINTE À LA PERSONNE OU AUX BIENS** / **COMMISE PAR TOUTE PERSONNE**',
-        moral: '**CONSCIENCE D’EXPOSER LA PERSONNE OU SA FAMILLE À UN RISQUE DIRECT D’ATTEINTE À LA PERSONNE OU AUX BIENS, RISQUE QUE L’AUTEUR NE POUVAIT IGNORER**',
+        materiel: '**LA RÉVÉLATION, DIFFUSION OU TRANSMISSION, PAR QUELQUE MOYEN QUE CE SOIT** / **D’INFORMATIONS RELATIVES À LA VIE PRIVÉE, FAMILIALE OU PROFESSIONNELLE** / **PERMETTANT D\'IDENTIFIER OU DE LOCALISER LA PERSONNE** / **COMMISE PAR TOUTE PERSONNE**',
+        moral: '**INTENTION DE NUIRE GRAVEMENT À AUTRUI**',
         priorite: 'secours',
       },
       {
@@ -156,8 +155,7 @@ export const recapSections: RecapSection[] = [
         infraction: '**Les discriminations**',
         legal:
           'Art. 225-1 C.P. (personnes physiques et morales) — 225-1-1 (discrimination résultant d\'un harcèlement sexuel) — 225-1-2 (bizutage) — 225-2 C.P. (situations d\'interdiction)',
-        materiel:
-          'Six situations (art. 225-2) / **LES MOTIFS DISCRIMINATOIRES** / **UNE VICTIME** / **LES EXCEPTIONS**',
+        materiel: '**REFUS DE FOURNITURE D’UN BIEN OU D’UN SERVICE** / **ENTRAVER L’EXERCICE NORMAL D’UNE ACTIVITÉ ÉCONOMIQUE QUELCONQUE** / **REFUSER D’EMBAUCHER, SANCTIONNER OU LICENCIER UNE PERSONNE** / **SUBORDONNER LA FOURNITURE D’UN BIEN OU D’UN SERVICE À UNE CONDITION FONDÉE SUR L’UN DES ÉLÉMENTS VISÉS AUX ARTICLES 225-1 À 225-1-2 DU C.P.** / **SUBORDONNER UNE OFFRE D’EMPLOI, UNE DEMANDE DE STAGE OU UNE PÉRIODE DE FORMATION EN ENTREPRISE À UNE CONDITION FONDÉE SUR L’UN DES ÉLÉMENTS VISÉS AUX ARTICLES 225-1 À 225-1-2 DU C.P.** / **REFUSER D’ACCEPTER UNE PERSONNE A L’UN DES STAGES VISÉS PAR LE 2° DE L’ARTICLE L.412-8 DU CODE DE LA SÉCURITÉ SOCIALE** / **LES MOTIFS DISCRIMINATOIRES** / **UNE VICTIME** / **LES EXCEPTIONS**',
         moral: '**CONSCIENCE DE L\'AUTEUR DE SE LIVRER À DES AGISSEMENTS DISCRIMINATOIRES**',
         priorite: 'secours',
         noteExamen: 'Piège : il faut un motif de l’art. 225-1 ET une situation de l’art. 225-2 ; commise par une personne dépositaire de l’autorité publique, c’est l’art. 432-7.',
@@ -260,8 +258,7 @@ export const recapSections: RecapSection[] = [
         infraction: '**L\'atteinte à l\'intimité de la vie privée**',
         legal:
           'Art. 226-1 C.P. — définit et réprime les atteintes à l\'intimité de la vie privée ; Art. 226-2 C.P. — conservation, diffusion ou utilisation des documents ou enregistrements',
-        materiel:
-          'AU MOYEN D\'UN PROCÉDÉ QUELCONQUE / **LA CAPTATION, L\'ENREGISTREMENT OU LA TRANSMISSION DES PAROLES…** / **LA FIXATION, L\'ENREGISTREMENT OU LA TRANSMISSION DE L\'IMAGE…** / **LA LOCALISATION…** / **LA CONSERVATION, LA DIVULGATION OU L\'UTILISATION D\'UN ENREGISTREMENT…**',
+        materiel: '**AU MOYEN D’UN PROCÉDÉ QUELCONQUE** / **LA CAPTATION, L’ENREGISTREMENT OU LA TRANSMISSION DES PAROLES D’UNE PERSONNE PRONONCÉES À TITRE PRIVÉ OU CONFIDENTIEL** / **LA FIXATION, L’ENREGISTREMENT OU LA TRANSMISSION DE L’IMAGE D’UNE PERSONNE SE TROUVANT DANS UN LIEU PRIVÉ** / **LA CAPTATION, L’ENREGISTREMENT OU LA TRANSMISSION DE LA LOCALISATION EN TEMPS RÉEL OU EN DIFFÉRÉ D’UNE PERSONNE SANS SON CONSENTEMENT** / **LA CONSERVATION, LA DIVULGATION OU L’UTILISATION D’UN ENREGISTREMENT OU D’UN DOCUMENT OBTENU À L’AIDE D’UNE ATTEINTE À LA VIE PRIVÉE**',
         moral: '**CONSCIENCE DE SE LIVRER À UN ACTE ILLICITE** / **VOLONTÉ DE PORTER ATTEINTE À LA VIE PRIVÉE D\'AUTRUI**',
         priorite: 'freq',
         noteExamen: 'Piège : paroles privées ou confidentielles, image dans un lieu privé, ou localisation, toujours sans consentement ; la conservation ou diffusion de l’enregistrement est une infraction de conséquence distincte.',
@@ -391,9 +388,8 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**La demande de fonds sous contrainte**',
         legal: 'Art. 312-12-1 C.P. — définit et réprime la demande de fonds sous contrainte',
-        materiel: 'UNE SOLLICITATION, SUR LA VOIE PUBLIQUE, DE LA REMISE DE FONDS, DE VALEURS OU D’UN BIEN / EN RÉUNION ET DE MANIÈRE AGRESSIVE, OU SOUS LA MENACE D’UN ANIMAL DANGEREUX',
-        moral:
-          'CONSCIENCE DE SOLLICITER, EN RÉUNION ET DE MANIÈRE AGRESSIVE OU SOUS LA MENACE D\'UN ANIMAL DANGEREUX, LA REMISE DE FONDS, DE VALEURS OU D\'UN BIEN',
+        materiel: '**UN COMPORTEMENT** / **UNE SOLLICITATION** (sur la VOIE PUBLIQUE, de la remise de fonds, de valeurs ou d’un bien, en réunion et de manière agressive, ou sous la menace d’un ANIMAL DANGEREUX)',
+        moral: '**CONSCIENCE DE L’AUTEUR D’AVOIR UN COMPORTEMENT MENAÇANT POUR OBTENIR LA REMISE DE FONDS, DE VALEURS OU D’UN BIEN**',
         priorite: 'secours',
         noteExamen: 'Piège : sans voie publique + réunion agressive, ou menace d’un animal dangereux, l’infraction n’existe pas — ces circonstances sont constitutives, pas aggravantes.',
       },
@@ -443,8 +439,7 @@ export const recapSections: RecapSection[] = [
         legal: 'Art. 321-6 al. 1 C.P. — définit et réprime la non-justification de ressources',
         materiel:
           'ABSENCE DE JUSTIFICATION DE RESSOURCES OU DE L\'ORIGINE DES BIENS POSSÉDÉS / RELATIONS HABITUELLES DU MIS EN CAUSE',
-        moral:
-          'CONSCIENCE DE BÉNÉFICIER DU PRODUIT DE LA COMMISSION D\'INFRACTIONS / CONSCIENCE DE PROFITER DES RESSOURCES DE LA VICTIME',
+        moral: '**CONSCIENCE DE BÉNÉFICIER DU PRODUIT DE LA COMMISSION D’INFRACTIONS COMMISES PAR UNE PERSONNE AVEC LAQUELLE IL ENTRETIENT DES RELATIONS HABITUELLES** / **CONSCIENCE DE PROFITER DES RESSOURCES DE LA VICTIME DE CES INFRACTIONS**',
         priorite: 'secours',
       },
       {
@@ -510,10 +505,8 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**Destructions dangereuses — non intentionnelle**',
         legal: 'Art. 322-5 al. 1 C.P. — définit et réprime les atteintes dangereuses pour les personnes commises par imprudence ou manquement',
-        materiel:
-          'UN MANQUEMENT A UNE OBLIGATION DE PRUDENCE OU DE SÉCURITÉ / UNE ATTEINTE MATÉRIELLE / SUR UN BIEN APPARTENANT A AUTRUI / ENTRAÎNANT UN DOMMAGE / UN LIEN DE CAUSALITÉ',
-        moral:
-          'AGIR EN MÉCONNAISSANT LES EXIGENCES LÉGALES OU RÉGLEMENTAIRES (al.1) / AGIR EN MÉCONNAISSANT VOLONTAIREMENT LES EXIGENCES LÉGALES OU RÉGLEMENTAIRES EN TOUTE CONNAISSANCE DES RISQUES ENCOURUS (al.2)',
+        materiel: '**UN MANQUEMENT A UNE OBLIGATION DE PRUDENCE OU DE SÉCURITÉ IMPOSÉE PAR LA LOI OU LE RÈGLEMENT** / **UNE ATTEINTE MATÉRIELLE** / **SUR UN BIEN APPARTENANT A AUTRUI** / **ENTRAÎNANT UN DOMMAGE** / **UN LIEN DE CAUSALITÉ**',
+        moral: '**AGIR EN MÉCONNAISSANT LES EXIGENCES LÉGALES OU RÉGLEMENTAIRES QUI AURAIENT DU ÊTRE RESPECTÉES** / **AGIR EN MÉCONNAISSANT VOLONTAIREMENT LES EXIGENCES LÉGALES OU RÉGLEMENTAIRES EN TOUTE CONNAISSANCE DES RISQUES ENCOURUS**',
         priorite: 'secours',
       },
       {
@@ -528,7 +521,7 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**Détention/transport de substances en vue de destructions**',
         legal: 'Art. 322-11-1 al. 1 C.P. — définit et réprime la détention ou le transport de substances incendiaires ou explosifs en vue d\'infractions au 322-6 ou d\'atteintes aux personnes',
-        materiel: 'NATURE DES SUBSTANCES / PRÉPARATION CARACTÉRISÉE / ABSENCE D\'UTILISATION',
+        materiel: '**LA DÉTENTION OU LE TRANSPORT** / **LA NATURE DES SUBSTANCES ET PRODUITS INCENDIAIRES OU EXPLOSIFS** / **LA PRÉPARATION CARACTÉRISÉE DE CERTAINES INFRACTIONS** / **L’ABSENCE D’UTILISATION DE CES SUBSTANCES OU PRODUITS INCENDIAIRES OU EXPLOSIFS**',
         moral:
           'CONSCIENCE DE DÉTENIR OU DE TRANSPORTER DES PRODUITS OU SUBSTANCES INCENDIAIRES OU EXPLOSIFS DANS LE BUT DE COMMETTRE UNE INFRACTION DANGEREUSE POUR LES PERSONNES',
         priorite: 'secours',
@@ -536,7 +529,7 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**Détention/transport de substances sans motif légitime**',
         legal: 'Art. 322-11-1 al. 3 C.P. — définit et réprime la détention ou le transport sans motif légitime de substances ou produits incendiaires ou explosifs',
-        materiel: 'LA POSSESSION SANS MOTIF LÉGITIME / NATURE DES SUBSTANCES / ABSENCE D\'UTILISATION',
+        materiel: '**LA POSSESSION DE SUBSTANCES OU PRODUITS INCENDIAIRES OU EXPLOSIFS, SANS MOTIF LÉGITIME** / **LA NATURE DES SUBSTANCES ET PRODUITS INCENDIAIRES OU EXPLOSIFS** / **L’ABSENCE D’UTILISATION DE CES PRODUITS INCENDIAIRES OU EXPLOSIFS**',
         moral:
           'CONSCIENCE DE DÉTENIR OU DE TRANSPORTER DES SUBSTANCES OU PRODUITS EXPLOSIFS SANS MOTIF LÉGITIME (1°) / N\'AVOIR AUCUN MOTIF LÉGITIME ET NE PAS RESPECTER L\'ARRÊTÉ PRÉFECTORAL (2°)',
         priorite: 'secours',
@@ -544,7 +537,7 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**Menaces de destruction sans condition**',
         legal: 'Art. 322-12 C.P. — définit et réprime les menaces de destruction, dégradation ou détérioration dangereuses pour les personnes, sans condition',
-        materiel: 'UNE MENACE DE DESTRUCTION, DÉGRADATION OU DÉTÉRIORATION DANGEREUSES POUR LES PERSONNES / MENACE RÉITÉRÉE OU MATÉRIALISÉE PAR UN ÉCRIT, UNE IMAGE OU TOUT AUTRE OBJET',
+        materiel: '**LA FORME DE LA MENACE** (menace réitérée ou matérialisée par un écrit, une image ou tout autre objet) / **L’OBJET DE LA MENACE** (une destruction, dégradation ou détérioration dangereuses pour les personnes)',
         moral: 'VOLONTÉ D\'ATTEINDRE MORALEMENT LA VICTIME',
         priorite: 'secours',
         noteExamen: 'Piège : seules les menaces de destruction dangereuses pour les personnes sont punies ici, et seulement si elles sont réitérées ou matérialisées (écrit, image, objet).',
@@ -560,8 +553,7 @@ export const recapSections: RecapSection[] = [
         infraction: '**Fausses alertes**',
         legal: 'Art. 322-14 C.P. — définit et réprime les fausses alertes',
         materiel: 'LA COMMUNICATION OU LA DIVULGATION / UNE FAUSSE INFORMATION',
-        moral:
-          'CONNAISSANCE DE LA FAUSSETÉ DE L\'INFORMATION / VOLONTÉ DE FAIRE CROIRE A AUTRUI SOIT L\'EXISTENCE OU LA SURVENUE D\'UNE DESTRUCTION OU D\'UN SINISTRE',
+        moral: '**CONNAISSANCE DE LA FAUSSETÉ DE L’INFORMATION** / **VOLONTÉ DE FAIRE CROIRE A AUTRUI SOIT L’EXISTENCE OU LA SURVENANCE D’UNE DESTRUCTION, UNE DÉGRADATION OU UNE DÉTÉRIORATION DANGEREUSE POUR LES PERSONNES SOIT LA NÉCESSITÉ D’UNE INTERVENTION DES SECOURS**',
         priorite: 'freq',
         noteExamen: 'Piège : fausse information communiquée ou divulguée en connaissance de sa fausseté, pour faire croire à une destruction ou à un sinistre.',
       },
@@ -593,9 +585,8 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**Introduction/suppression/modification frauduleuse de données**',
         legal: 'Art. 323-3 C.P. — définit et réprime l\'introduction, l\'extraction, la détention, la reproduction, la transmission, la suppression ou la modification frauduleuses de données',
-        materiel: 'DES ACTES PORTANT SUR LES DONNÉES',
-        moral:
-          'CONSCIENCE DE L\'AUTEUR D\'INTRODUIRE, DÉTENIR, REPRODUIRE, EXTRAIRE ET TRANSMETTRE, SUPPRIMER OU MODIFIER FRAUDULEUSEMENT DES DONNÉES',
+        materiel: '**UNE ACTION SUR LES DONNÉES** / **LES PRATIQUES INCRIMINÉES**',
+        moral: '**CONSCIENCE DE L’AUTEUR D’INTRODUIRE, DE DÉTENIR, DE REPRODUIRE, D\'EXTRAIRE ET DE TRANSMETTRE, SUPPRIMER OU MODIFIER FRAUDULEUSEMENT DES DONNÉES CONTENUES DANS UN SYSTÈME**',
         priorite: 'secours',
       },
       {
@@ -608,7 +599,7 @@ export const recapSections: RecapSection[] = [
       {
         infraction: '**Association de malfaiteurs en informatique**',
         legal: 'Art. 323-4 C.P. — définit et réprime l\'association de malfaiteurs en informatique',
-        materiel: 'UN GROUPEMENT OU UNE ENTENTE / LA PRÉPARATION A LA COMMISSION D\'INFRACTIONS',
+        materiel: 'UN GROUPEMENT OU UNE ENTENTE / LA PRÉPARATION A LA COMMISSION D\'UNE OU PLUSIEURS INFRACTIONS',
         moral: 'CONSCIENCE DE L\'AUTEUR DE L\'ACTIVITÉ DU GROUPEMENT ET DE SON OBJET',
         priorite: 'secours',
       },

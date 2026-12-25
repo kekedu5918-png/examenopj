@@ -29,7 +29,7 @@ Le **10 septembre 20AA**, à **Clermont-Ferrand**, **Mme Danielle POTIN** rentre
 | Notification de garde à vue | Art. 63 et s. C.P.P. | Mesure de contrainte nécessaire à l’enquête |
 | Perquisition au domicile du suspect | Art. 56, 57 et 59 C.P.P. | Recherche de butin / autres objets volés, dans les heures légales (6 h – 21 h) |
 | Audition de la victime, des témoins | Art. 62 C.P.P. | Recueil des déclarations |
-| Audition libre de tiers (voisins) | Art. 61-1 C.P.P. | Pas de soupçon contre eux |
+| Audition de tiers (voisins), en qualité de témoins | Art. 62 C.P.P. | Pas de soupçon contre eux : le statut de suspect libre (art. 61-1) ne s’applique qu’à la personne soupçonnée |
 | Restitution des objets retrouvés | Art. 41-4 C.P.P. | Décision parquet |
 | Rapport de synthèse | Pratique professionnelle | Présentation au parquet |
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { RotateCcw, Search, X } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode,useEffect, useRef, useState } from 'react';
+import { ChevronRight, RotateCcw, Search, X } from 'lucide-react';
 
 import {
   INFRACTION_FAMILY_OPTIONS,
@@ -51,6 +51,69 @@ const FAMILY_CHIP_LABELS: Record<InfractionFamily, string> = {
 
 const chipBase =
   'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none';
+
+/**
+ * Rangée de puces défilante AVEC indice visible (chantier mobile D2,
+ * audit 2026-12-24) : la scrollbar est masquée, donc un fondu + une
+ * flèche en pastille verte signalent qu'il reste des puces à droite ;
+ * l'indice disparaît quand la fin de la rangée est atteinte. Le retour
+ * à la ligne a été écarté : 891 px de puces familles feraient 3 à 4
+ * rangées dans une barre déjà épinglée (~340 px), ce qui repousserait
+ * la première fiche hors du premier écran.
+ */
+function HintedScrollRow({
+  children,
+  ariaLabel,
+  className,
+}: {
+  children: ReactNode;
+  ariaLabel?: string;
+  className?: string;
+}) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const update = () =>
+      setCanScrollRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  return (
+    <div className='relative'>
+      <div
+        ref={rowRef}
+        onScroll={() => {
+          const el = rowRef.current;
+          if (el) setCanScrollRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+        }}
+        role={ariaLabel ? 'group' : undefined}
+        aria-label={ariaLabel}
+        className={cn(
+          'flex gap-1.5 overflow-x-auto pb-0.5 pr-8 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+          className,
+        )}
+      >
+        {children}
+      </div>
+      {canScrollRight ? (
+        <div
+          aria-hidden
+          data-testid='chip-row-scroll-hint'
+          className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#ffffff] via-[#ffffff]/90 to-transparent pl-8'
+        >
+          <span className='flex h-6 w-6 items-center justify-center rounded-full bg-[#1b4d3e] text-white shadow'>
+            <ChevronRight className='h-4 w-4' />
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+}
 const chipIdle = 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64] hover:text-[#111113]';
 const chipActive = 'border-[#1b4d3e] bg-[#1b4d3e] text-white';
 
@@ -119,11 +182,7 @@ export function InfractionsControlBar({
         ) : null}
       </div>
 
-      <div
-        className='flex gap-1.5 overflow-x-auto pb-0.5 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
-        role='group'
-        aria-label='Filtrer par famille'
-      >
+      <HintedScrollRow ariaLabel='Filtrer par famille'>
         {INFRACTION_FAMILY_OPTIONS.map((opt) => {
           const active = familyFilter === opt.id;
           return (
@@ -141,11 +200,14 @@ export function InfractionsControlBar({
             </button>
           );
         })}
-      </div>
+      </HintedScrollRow>
 
-      <div className='flex items-center gap-3 overflow-x-auto pb-0.5 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+      {/* D1 (audit 2026-12-24) : les deux groupes portent shrink-0 — sans
+          quoi ils se comprimaient à la largeur du conteneur et leurs puces
+          recouvraient le groupe suivant au lieu de faire défiler la rangée. */}
+      <HintedScrollRow className='items-center gap-3'>
         <div
-          className='flex items-center gap-1.5'
+          className='flex shrink-0 items-center gap-1.5'
           role='group'
           aria-label='Filtrer par priorité de révision'
         >
@@ -180,7 +242,7 @@ export function InfractionsControlBar({
         </div>
         {showNature ? (
           <div
-            className='flex items-center gap-1.5'
+            className='flex shrink-0 items-center gap-1.5'
             role='group'
             aria-label='Filtrer par nature'
           >
@@ -207,7 +269,7 @@ export function InfractionsControlBar({
               ))}
           </div>
         ) : null}
-      </div>
+      </HintedScrollRow>
 
       <div className='flex flex-wrap items-center gap-2 border-t border-[#e6e6e1] pt-2'>
         {viewToggle}
