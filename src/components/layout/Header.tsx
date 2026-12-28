@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useEffect } from 'react';
 
 import { signOut } from '@/app/(auth)/auth-actions';
+import { useExamSession } from '@/components/account/ExamSessionPicker';
 import type { HeaderState } from '@/components/layout/header-state';
 import { NEUTRAL_HEADER_STATE, parseHeaderState } from '@/components/layout/header-state';
-import { getDaysUntilExam } from '@/lib/exam-countdown';
+import { examContextForResolved } from '@/lib/exam-session';
 
 import { SiteHeaderClient } from './SiteHeaderClient';
 
@@ -14,9 +16,8 @@ import { SiteHeaderClient } from './SiteHeaderClient';
  * série / XP / J- examen.
  *
  * Depuis le lot « activation du cache » (2026-12-23), ce composant ne lit
- * plus la session côté serveur : le shell (logo, navigation, structure,
- * J- examen — donnée publique calculée depuis la date officielle) est
- * rendu avec l'état neutre, identique pour tous les visiteurs, donc
+ * plus la session côté serveur : le shell (logo, navigation, structure)
+ * est rendu avec l'état neutre, identique pour tous les visiteurs, donc
  * présent tel quel dans le HTML public cacheable des pages. Juste après
  * le chargement, l'état personnalisé du visiteur est récupéré depuis
  * `/api/header-state` (`private, no-store`) et appliqué : un utilisateur
@@ -25,10 +26,24 @@ import { SiteHeaderClient } from './SiteHeaderClient';
  * compte). L'espace de l'en-tête est réservé par la mise en page fixe /
  * sticky existante : l'arrivée de l'état personnalisé ne décale pas le
  * contenu, et aucun chiffre personnel n'est affiché avant son chargement.
+ *
+ * Le J- examen suit la MÊME règle depuis le chantier « date et phase
+ * unifiées » (2026-12-28) : il est calculé côté client depuis la session
+ * visée par le candidat (`useExamSession` → `examContextForResolved`,
+ * source unique `exam-session.ts`) — jamais depuis la constante janvier.
+ * Un candidat de juin voit donc son J-155 et la mention du repère de
+ * planification, pas le J-11 de la session de janvier.
  */
 export function Header() {
   const [state, setState] = useState<HeaderState>(NEUTRAL_HEADER_STATE);
-  const [daysUntilExam] = useState<number | null>(() => getDaysUntilExam());
+  const { resolved, loaded } = useExamSession();
+  const examContext = examContextForResolved(resolved, new Date());
+  // Pilule masquée tant que le choix n'est pas lu (aucun J- janvier
+  // « par défaut » affiché à tort) et une fois l'échéance passée.
+  const daysUntilExam =
+    loaded && examContext.signedDays !== null && examContext.signedDays >= 0
+      ? examContext.signedDays
+      : null;
 
   useEffect(() => {
     let cancelled = false;
@@ -58,6 +73,8 @@ export function Header() {
       initialStreak={state.streak}
       initialXp={state.xp}
       daysUntilExam={daysUntilExam}
+      examSessionLabel={examContext.shortLabel}
+      examSessionIsPlanningAnchor={examContext.isPlanningAnchor}
     />
   );
 }

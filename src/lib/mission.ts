@@ -389,9 +389,15 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
   // compléments. Phase consolider (lot 3) : la leçon-fondamental passe
   // avant les définitions (qui deviennent le complément). Sinon, ordre
   // historique inchangé.
+  // Phase Simulations : la leçon nouvelle est EXCLUE des constructeurs
+  // et du filet de sécurité (chantier « date et phase unifiées »,
+  // 2026-12-28). La règle du plan hebdomadaire pour cette fenêtre —
+  // « aucune notion nouvelle » — et la mission disent désormais la même
+  // chose par construction : en dernière semaine, on entretient et on
+  // simule, on n'attaque plus de leçon du parcours.
   const builders =
     input.examPhase === 'simulations'
-      ? [dueCardsQuest, quizQuest, simulationQuest, definitionsQuest, lessonQuest]
+      ? [dueCardsQuest, quizQuest, simulationQuest, definitionsQuest]
       : input.examPhase === 'consolider'
         ? [dueCardsQuest, quizQuest, chaineQuest, lessonQuest, definitionsQuest]
         : [dueCardsQuest, quizQuest, definitionsQuest, lessonQuest];
@@ -407,7 +413,10 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
     if (q) push(q);
   }
   if (quests.length < 3) {
-    const q = definitionsQuest() ?? lessonQuest() ?? dueCardsQuest();
+    const q =
+      definitionsQuest() ??
+      (input.examPhase === 'simulations' ? null : lessonQuest()) ??
+      dueCardsQuest();
     if (q) push(q);
   }
   // Dernier repli hors quota : garantit 3 quêtes même quota gratuit épuisé.

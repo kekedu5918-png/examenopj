@@ -17,6 +17,11 @@
 
 import { EXAM_OFFICIAL_DATE } from '@/constants/site';
 
+import {
+  type ExamPhase,
+  examPhaseFromSignedDays,
+  getSignedDaysUntilExam,
+} from './exam-phase';
 import { type ParisDayId,parisDayId } from './habit';
 
 export type ExamSessionId = 'janvier-2027' | 'juin-2027';
@@ -129,6 +134,98 @@ export function examSessionDisplayLabel(resolved: ResolvedExamSession): string {
   return resolved.isPlanningAnchor
     ? 'Juin 2027 (jour officiel non communiqué — repère de planification : 1er juin)'
     : '8 janvier 2027';
+}
+
+/** Libellé court de la session visée, pour les pilules et en-têtes compacts. */
+export function examSessionShortLabel(resolved: ResolvedExamSession): string {
+  return resolved.isPlanningAnchor ? 'Juin 2027 (repère : 1er juin)' : '8 janvier 2027';
+}
+
+/** Vocabulaire unique de la phase, affiché partout (mission, plan, panneau). */
+export function examPhaseLabel(phase: ExamPhase | null): string | null {
+  if (phase === 'consolider') return 'Consolider';
+  if (phase === 'simulations') return 'Simulations';
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Contexte d'examen unifié (chantier « date et phase unifiées », audit du
+// 2026-12-28) : LA source unique consommée par le header, l'accueil, le
+// plan hebdomadaire, le dashboard, la mission et l'écran de sortie. À
+// partir de la session résolue, ce module — et lui seul — calcule
+// l'écart signé, la phase canonique (Consolider / Simulations, bascule
+// J-7) et l'intensité du plan hebdomadaire. Aucune autre surface ne doit
+// recalculer une date ou une phase : la contradiction historique
+// (mission « Consolider » servant une leçon nouvelle pendant que le plan
+// hebdomadaire affichait « affutage — aucune notion nouvelle » à J-11)
+// venait de trois calculs indépendants.
+// ---------------------------------------------------------------------------
+
+/**
+ * Intensité du plan hebdomadaire, dérivée du MÊME écart signé que la
+ * phase canonique. La règle « aucune notion nouvelle » (intensité
+ * `affutage`) ne s'applique QUE dans la fenêtre Simulations (J-7 → J-0) :
+ * tant que la phase est Consolider, le plan autorise les notions
+ * nouvelles, exactement comme la mission.
+ */
+export type ExamPlanPhase = 'lointaine' | 'intermediaire' | 'proche' | 'affutage';
+
+/** Plafonds de charge hebdomadaire du plan (minutes), par intensité. */
+export const EXAM_PLAN_PLAFONDS: Record<ExamPlanPhase, number> = {
+  lointaine: 240,
+  intermediaire: 360,
+  proche: 480,
+  affutage: 360,
+};
+
+export function planPhaseForSignedDays(signedDays: number | null): ExamPlanPhase {
+  if (signedDays === null || signedDays < 0) return 'affutage';
+  if (signedDays <= 7) return 'affutage';
+  if (signedDays <= 60) return 'proche';
+  if (signedDays <= 120) return 'intermediaire';
+  return 'lointaine';
+}
+
+export type ExamContext = ResolvedExamSession & {
+  /** Écart calendaire signé (jours Paris) jusqu'à la date effective. */
+  signedDays: number | null;
+  /** Phase canonique unique : Consolider / Simulations / aucune. */
+  phase: ExamPhase | null;
+  /** Libellé de la phase canonique (« Consolider » / « Simulations »). */
+  phaseLabel: string | null;
+  /** Intensité du plan hebdomadaire, dérivée de la même phase. */
+  planPhase: ExamPlanPhase;
+  /** Plafond hebdomadaire du plan (minutes) pour cette intensité. */
+  planPlafondMinutes: number;
+  /** Libellé court de la session (pilules, en-têtes). */
+  shortLabel: string;
+  /** Libellé complet de la session (mentions « repère » incluses). */
+  displayLabel: string;
+};
+
+/** Contexte complet à partir d'une session déjà résolue. */
+export function examContextForResolved(
+  resolved: ResolvedExamSession,
+  today: Date,
+): ExamContext {
+  const signedDays = getSignedDaysUntilExam(today, resolved.effectiveDate);
+  const phase = examPhaseFromSignedDays(signedDays);
+  const planPhase = planPhaseForSignedDays(signedDays);
+  return {
+    ...resolved,
+    signedDays,
+    phase,
+    phaseLabel: examPhaseLabel(phase),
+    planPhase,
+    planPlafondMinutes: EXAM_PLAN_PLAFONDS[planPhase],
+    shortLabel: examSessionShortLabel(resolved),
+    displayLabel: examSessionDisplayLabel(resolved),
+  };
+}
+
+/** Contexte complet à partir du choix explicite (ou de son absence). */
+export function getExamContext(choice: ExamSessionId | null, today: Date): ExamContext {
+  return examContextForResolved(resolveExamSession(choice, today), today);
 }
 
 const longDayFormatter = new Intl.DateTimeFormat('fr-FR', {

@@ -8,6 +8,7 @@ import {
 } from '@/components/methodo/CopiesAnnoteesUnlock';
 import { OralEntrainementClient } from '@/components/methodo/OralEntrainementClient';
 import { OralRecorder } from '@/components/methodo/OralRecorder';
+import { PlanJournalierView } from '@/components/methodo/PlanJournalierView';
 import { COPIE_MODELE_E1, ETIQUETTE_COPIE_MODELE_E1 } from '@/data/methodo/copie-modele-e1';
 import { COPIE_COMPLETE_E2, COPIES_CALIBRATION_E1, COPIES_CALIBRATION_E2, ETIQUETTE_COPIES, SUJET_CALIBRATION_E1, SUJET_CALIBRATION_E2 } from '@/data/methodo/copies-calibration';
 import { TOUS_MICRO } from '@/data/methodo/exercices-micro';
@@ -31,19 +32,8 @@ import type { PlanJournalier } from '@/features/methodologie/plan-journalier';
 
 const SERIF = '[font-family:Georgia,serif]';
 
-export function VerrouPremium({ children }: { children: string }) {
-  return (
-    <div className='rounded-2xl border border-[#1b4d3e]/30 bg-[#e8efe9] p-4 sm:p-5'>
-      <p className='text-sm leading-relaxed text-[#111113]'>{children}</p>
-      <Link
-        href='/pricing'
-        className='mt-3 inline-flex min-h-11 items-center rounded-xl bg-[#1b4d3e] px-4 py-2.5 text-sm font-bold text-white'
-      >
-        Voir l’offre Premium
-      </Link>
-    </div>
-  );
-}
+export { VerrouPremium } from '@/components/methodo/VerrouPremium';
+import { VerrouPremium } from '@/components/methodo/VerrouPremium';
 
 function Familles({ exercice }: { exercice: ExerciceGradue }) {
   return (
@@ -419,47 +409,13 @@ export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: bool
   );
 }
 
-export function PlanJournalierSection({
-  fullAccess = false,
-  plan,
-  cycleLabel,
-}: {
+/** Conservé pour compatibilité : le rendu vit dans `PlanJournalierView`. */
+export function PlanJournalierSection(props: {
   fullAccess?: boolean;
   plan: PlanJournalier;
   cycleLabel: string;
 }) {
-  return (
-    <section aria-label='Plan personnalisé jour par jour' className='mt-10'>
-      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Ton plan jour par jour — {cycleLabel}</h2>
-      <p className='mt-1 text-sm text-[#5f5f64]'>
-        Voici tes 14 prochains jours, jour par jour, à partir de la semaine type ci-dessus : un micro-exercice les jours de vacation, un partiel à ton premier repos, un sujet entier au grand repos quand la phase le prévoit, et du repos protégé. Charge
-        plafonnée à {plan.plafondMinutes} min par semaine calendaire
-        {plan.semaines.map((s) => ` · semaine du ${s.semaineDebut} : ${s.totalMinutes}/${s.plafondMinutes} min`).join('')}.
-      </p>
-      {fullAccess ? (
-        <ol className='mt-4 grid gap-3'>
-          {plan.jours.map((j) => (
-            <li key={j.date} className='rounded-2xl border border-[#e6e6e1] bg-white p-4'>
-              <div className='flex flex-wrap items-baseline justify-between gap-2'>
-                <p className={`${SERIF} text-base font-bold capitalize text-[#111113]`}>{j.label}</p>
-                <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-[#1b4d3e]'>
-                  {j.dureeMinutes > 0 ? `${j.dureeMinutes} min` : 'repos protégé'}
-                  {j.plafonnee ? ' · plafonné' : ''}
-                </span>
-              </div>
-              <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>{j.activite}</p>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <div className='mt-4'>
-          <VerrouPremium>
-            Le plan jour par jour daté (tes 14 prochains jours, construits à partir de tes vacations, avec une charge plafonnée par semaine) est inclus dans le Premium. La semaine type et le principe — tes vacations d’abord — restent en lecture libre.
-          </VerrouPremium>
-        </div>
-      )}
-    </section>
-  );
+  return <PlanJournalierView {...props} />;
 }
 
 export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): ReactNode {

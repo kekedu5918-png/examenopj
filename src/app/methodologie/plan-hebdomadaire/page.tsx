@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 
-import { PlanJournalierSection, PlanVacationsSection } from '@/components/methodo/MethodoSections';
+import { PlanVacationsSection } from '@/components/methodo/MethodoSections';
+import { PlanHebdoPersonnalise } from '@/components/methodo/PlanHebdoPersonnalise';
 import { MethodoPage } from '@/components/methodologie/MethodoUi';
-import { CYCLES, phasePourEcheance, PLAFONDS } from '@/data/methodo/plan-vacations';
+import { CYCLES } from '@/data/methodo/plan-vacations';
 import { getContentAccess } from '@/features/access/get-content-access';
 import { genererPlanJournalier } from '@/features/methodologie/plan-journalier';
-import { diffDayIds, parisDayId } from '@/lib/habit';
+import { getExamContext } from '@/lib/exam-session';
+import { parisDayId } from '@/lib/habit';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Plan hebdomadaire OPJ — réviser selon ses vacations | ExamenOPJ';
@@ -24,18 +26,23 @@ export const metadata: Metadata = {
 export default async function MethodoPlanPage() {
   const access = await getContentAccess();
   // Plan jour par jour : cycle par défaut « jour / repos » (brigade de
-  // police secours), phase déduite de la prochaine échéance datée
-  // (8 janvier 2027, constante du site), 14 jours à partir d'aujourd'hui
-  // (Europe/Paris). Aucune date d'examen inventée.
+  // police secours), 14 jours à partir d'aujourd'hui (Europe/Paris).
+  // La phase et le plafond viennent de la source unique
+  // (`exam-session.ts`) : côté serveur, la session par défaut (la plus
+  // proche non passée — le choix du compte n'est pas lisible ici) ;
+  // côté client, `PlanHebdoPersonnalise` recalcule le plan depuis la
+  // session visée par le candidat dès qu'elle est lue. Avant le
+  // chantier « date et phase unifiées » (2026-12-28), cette page
+  // codait en dur l'échéance du 8 janvier 2027.
   const today = parisDayId();
-  const phase = phasePourEcheance(diffDayIds(today, '2027-01-08'));
+  const context = getExamContext(null, new Date());
   const cycle = 'jour-repos' as const;
   const plan = genererPlanJournalier({
     startDay: today,
     nombreJours: 14,
     cycle,
-    phase,
-    plafondMinutes: PLAFONDS[phase],
+    phase: context.planPhase,
+    plafondMinutes: context.planPlafondMinutes,
   });
   const cycleLabel = CYCLES.find((c) => c.id === cycle)?.label ?? cycle;
   return (
@@ -46,7 +53,11 @@ export default async function MethodoPlanPage() {
       subtitle='Le planning suit tes vacations, jamais l’inverse : sessions courtes en service, productions longues au premier repos. Le détail semaine par semaine est en Premium.'
     >
       <PlanVacationsSection fullAccess={access.tier === 'full'} />
-      <PlanJournalierSection fullAccess={access.tier === 'full'} plan={plan} cycleLabel={cycleLabel} />
+      <PlanHebdoPersonnalise
+        fullAccess={access.tier === 'full'}
+        serverPlan={plan}
+        cycleLabel={cycleLabel}
+      />
     </MethodoPage>
   );
 }

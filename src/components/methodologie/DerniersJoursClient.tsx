@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { ExamSessionPicker, useExamSession } from '@/components/account/ExamSessionPicker';
-import { getSignedDaysUntilExamForParisDay } from '@/lib/exam-phase';
 import {
+  examContextForResolved,
   examSessionDisplayLabel,
   formatParisDayLong,
 } from '@/lib/exam-session';
@@ -13,10 +13,11 @@ import { addDaysToDayId, parisDayId } from '@/lib/habit';
 
 /**
  * Partie personnalisée de l'écran de sortie (pièce 2) : session visée,
- * J-x du jour et état de fenêtre, calculés côté client avec les mêmes
- * fonctions pures que le serveur (exam-session / exam-phase, jours
- * Europe/Paris). Aucun blocage : la page reste consultable par tous,
- * connectés ou non, dedans comme dehors de la fenêtre.
+ * J-x du jour et état de fenêtre, calculés côté client depuis le
+ * contexte unifié (`exam-session.ts`, source unique partagée avec le
+ * header, la mission et le plan hebdomadaire, jours Europe/Paris).
+ * Aucun blocage : la page reste consultable par tous, connectés ou
+ * non, dedans comme dehors de la fenêtre.
  */
 
 type SortieDay = { offset: number; title: string; detail: string };
@@ -69,7 +70,7 @@ export function DerniersJoursClient() {
   const today = new Date();
   const parisDay = parisDayId(today);
   const effectiveDay = resolved.session.effectiveParisDay;
-  const signed = getSignedDaysUntilExamForParisDay(parisDay, resolved.effectiveDate);
+  const signed = examContextForResolved(resolved, today).signedDays;
   const inWindow = signed !== null && signed >= 0 && signed <= 7;
   const windowStartDay = addDaysToDayId(effectiveDay, -7);
   const anchorNote = resolved.isPlanningAnchor

@@ -87,7 +87,15 @@ describe('lot méthodologie 5 — plan vacations et oral', () => {
     expect(phasePourEcheance(200)).toBe('lointaine');
     expect(phasePourEcheance(90)).toBe('intermediaire');
     expect(phasePourEcheance(40)).toBe('proche');
-    expect(phasePourEcheance(10)).toBe('affutage');
+    // Chantier « date et phase unifiées » (2026-12-28) : l'affûtage
+    // (« aucune notion nouvelle ») ne commence qu'à J-7, dans la même
+    // fenêtre que la phase Simulations de la mission. À J-10, le plan
+    // reste en intensité « proche » (notions nouvelles autorisées),
+    // cohérent avec la mission en phase Consolider.
+    expect(phasePourEcheance(10)).toBe('proche');
+    expect(phasePourEcheance(8)).toBe('proche');
+    expect(phasePourEcheance(7)).toBe('affutage');
+    expect(phasePourEcheance(0)).toBe('affutage');
   });
 
   it('charge hebdomadaire plafonnée et affichée, formats selon le jour', () => {

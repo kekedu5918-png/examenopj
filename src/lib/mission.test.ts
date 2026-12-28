@@ -262,6 +262,20 @@ describe('phase Simulations (lot 4 parcours candidat)', () => {
     expect(mission.quests).toHaveLength(3);
   });
 
+  it('en Simulations, aucune quête leçon même si elle est la seule source restante (chantier date/phase unifiées, 2026-12-28)', () => {
+    // Quota quiz épuisé, tout est maîtrisé : avant ce chantier, le filet
+    // de sécurité servait la leçon du parcours en pleine dernière
+    // semaine — en contradiction avec le « aucune notion nouvelle »
+    // du plan hebdomadaire pour la même phase.
+    const mission = buildDailyMission(
+      simInput('2027-01-05', {
+        usedToday: { quizQuestions: 5, flashcards: 5 },
+        masteredDefinitions: 164,
+      }),
+    );
+    expect(mission.quests.map((q) => q.kind)).not.toContain('lesson');
+  });
+
   it('J-8 (phase consolider) ⇒ aucune quête simulation', () => {
     const mission = buildDailyMission({
       ...baseInput,

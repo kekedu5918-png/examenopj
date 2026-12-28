@@ -40,6 +40,12 @@ function generatePlan(
   const isLowMastery = level === 'Novice' || level === 'Débutant';
   const isLate = formationPhase === 'late';
 
+  // Étapes du programme personnalisé. Depuis le chantier « date et
+  // phase unifiées » (2026-12-28), leurs noms emploient le vocabulaire
+  // unique du site (Consolider / Simulations, ceux de la phase du
+  // jour) au lieu d'un troisième vocabulaire concurrent (« Consolidation /
+  // Révision Intensive / Examen Blanc & Oral »). Les plans déjà stockés
+  // en base gardent leurs anciens noms jusqu'à régénération.
   const phases = [];
 
   // Phase 1 : Fondamentaux (sauf Expert ou J-28)
@@ -60,7 +66,7 @@ function generatePlan(
 
     phases.push({
       phase_number: 1,
-      name: 'Consolidation',
+      name: 'Consolider',
       duration_weeks: isLowMastery ? 3 : 2,
       daily_time_minutes: 30,
       topics: phase1Topics,
@@ -71,7 +77,7 @@ function generatePlan(
   const phase2Weeks = isHighMastery ? 5 : isLate ? 2 : isLowMastery ? 3 : 3;
   phases.push({
     phase_number: isHighMastery || isLate ? 1 : 2,
-    name: 'Révision Intensive',
+    name: 'Révisions intensives',
     duration_weeks: phase2Weeks,
     daily_time_minutes: 45,
     topics: [
@@ -84,7 +90,7 @@ function generatePlan(
   // Phase 3 : Examen blanc
   phases.push({
     phase_number: phases.length + 1,
-    name: 'Examen Blanc & Oral',
+    name: 'Simulations et oral',
     duration_weeks: isLate ? 2 : 2,
     daily_time_minutes: 60,
     topics: [

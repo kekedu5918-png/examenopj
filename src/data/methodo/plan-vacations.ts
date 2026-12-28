@@ -1,3 +1,5 @@
+import { EXAM_PLAN_PLAFONDS, type ExamPlanPhase, planPhaseForSignedDays } from '@/lib/exam-session';
+
 import 'server-only';
 
 /**
@@ -33,21 +35,33 @@ export const CYCLES: { id: CycleVacations; label: string; description: string }[
   },
 ];
 
-export type PhaseEcheance = 'lointaine' | 'intermediaire' | 'proche' | 'affutage';
+/**
+ * Intensité du plan hebdomadaire. Depuis le chantier « date et phase
+ * unifiées » (2026-12-28), ce n'est plus un système de phase autonome :
+ * c'est une intensité dérivée, par `exam-session.ts` (source unique),
+ * du même écart signé que la phase canonique Consolider / Simulations.
+ * L'intensité `affutage` — et sa règle « aucune notion nouvelle » — ne
+ * s'applique QUE dans la fenêtre Simulations (J-7 → J-0), exactement
+ * quand la mission cesse de servir des leçons nouvelles. Avant, un
+ * candidat à J-11 lisait « affutage » ici et « Consolider » (avec
+ * leçon nouvelle) dans sa mission, le même jour.
+ */
+export type PhaseEcheance = ExamPlanPhase;
 
 export const PHASES: { id: PhaseEcheance; label: string; regle: string }[] = [
-  { id: 'lointaine', label: 'Plus de 4 mois avant l’échéance', regle: 'Formes par cœur et gestes un par un ; 1 partiel par semaine, aucun sujet entier.' },
-  { id: 'intermediaire', label: '2 à 4 mois avant', regle: 'Partiels chronométrés ; 1 sujet entier toutes les 2 semaines ; oral toutes les 2 semaines.' },
-  { id: 'proche', label: '1 à 2 mois avant', regle: '1 sujet entier par semaine en alternance épreuve 1 / épreuve 2 ; oral hebdomadaire ; grilles systématiques.' },
-  { id: 'affutage', label: 'Moins de 3 semaines avant', regle: 'Affûtage : aucune notion nouvelle ; relecture des erreurs personnelles, formes par cœur, 1 sujet entier par semaine maximum, oral hebdomadaire, sommeil et logistique jour J.' },
+  { id: 'lointaine', label: 'Phase Consolider — plus de 4 mois avant l’échéance', regle: 'Formes par cœur et gestes un par un ; 1 partiel par semaine, aucun sujet entier.' },
+  { id: 'intermediaire', label: 'Phase Consolider — 2 à 4 mois avant', regle: 'Partiels chronométrés ; 1 sujet entier toutes les 2 semaines ; oral toutes les 2 semaines.' },
+  { id: 'proche', label: 'Phase Consolider — de 8 jours à 2 mois avant', regle: 'Notions nouvelles encore au programme ; 1 sujet entier par semaine en alternance épreuve 1 / épreuve 2 ; oral hebdomadaire ; grilles systématiques.' },
+  { id: 'affutage', label: 'Phase Simulations — dernière semaine avant l’épreuve', regle: 'Affûtage : aucune notion nouvelle ; relecture des erreurs personnelles, formes par cœur, 1 sujet entier par semaine maximum, oral hebdomadaire, sommeil et logistique jour J.' },
 ];
 
-/** Périodisation : distance à l'échéance (en jours) → phase. */
+/**
+ * Périodisation : distance à l'échéance (en jours) → intensité du plan.
+ * Délègue à la source unique (`exam-session.ts`) : mêmes seuils pour
+ * toutes les surfaces du site.
+ */
 export function phasePourEcheance(joursRestants: number): PhaseEcheance {
-  if (joursRestants < 21) return 'affutage';
-  if (joursRestants <= 60) return 'proche';
-  if (joursRestants <= 120) return 'intermediaire';
-  return 'lointaine';
+  return planPhaseForSignedDays(joursRestants);
 }
 
 export type JourType = 'vacation' | 'repos-1' | 'grand-repos' | 'semaine';
@@ -70,13 +84,8 @@ export type SemainePlan = {
   regles: string[];
 };
 
-/** Plafonds de charge hebdomadaire affichés (minutes), par phase. */
-export const PLAFONDS: Record<PhaseEcheance, number> = {
-  lointaine: 240,
-  intermediaire: 360,
-  proche: 480,
-  affutage: 360,
-};
+/** Plafonds de charge hebdomadaire affichés (minutes), par intensité — définis dans la source unique. */
+export const PLAFONDS: Record<PhaseEcheance, number> = EXAM_PLAN_PLAFONDS;
 
 const REGLES_COMMUNES = [
   'Jour de vacation : micro-exercice de 10 à 15 minutes maximum, jamais de rédaction longue.',

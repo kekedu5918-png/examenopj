@@ -19,7 +19,7 @@ export const HOME_PAGE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: 'Le contenu d’ExamenOPJ est-il à jour pour la session 2027 ?',
     answer:
-      "Oui. Le contenu suit le programme officiel, réformes récentes comprises, pour les examens du 8 janvier 2027 et de juin 2027. Le compte à rebours du site vise le 8 janvier, la première échéance.",
+      "Oui. Le contenu suit le programme officiel, réformes récentes comprises, pour les examens du 8 janvier 2027 et de juin 2027. Le compte à rebours du site suit la session que tu vises : le 8 janvier par défaut, ou ton repère de juin si tu choisis cette session.",
   },
   {
     question: 'Quelle est la différence entre l’accès gratuit et Premium ?',

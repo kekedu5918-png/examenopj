@@ -49,8 +49,16 @@ type SiteHeaderClientProps = {
   initialStreak?: number;
   /** XP réel du compte ; null = lecture impossible, pilule masquée (aucun chiffre inventé). */
   initialXp?: number | null;
-  /** Jours avant l'examen du 8 janvier 2027, calculés côté serveur. */
+  /**
+   * Jours avant la date effective de la session visée par le candidat
+   * (source unique : `exam-session.ts`, via `Header`). Jamais une
+   * constante : un candidat de juin reçoit son propre J-x.
+   */
   daysUntilExam?: number | null;
+  /** Libellé court de la session visée (ex. « Juin 2027 (repère : 1er juin) »). */
+  examSessionLabel?: string;
+  /** Vrai pour juin : la date affichée est un repère de planification. */
+  examSessionIsPlanningAnchor?: boolean;
 };
 
 function isActivePath(pathname: string, href: string): boolean {
@@ -125,6 +133,8 @@ export function SiteHeaderClient({
   initialStreak = 0,
   initialXp = null,
   daysUntilExam = null,
+  examSessionLabel = '8 janvier 2027',
+  examSessionIsPlanningAnchor = false,
 }: SiteHeaderClientProps) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion() === true;
@@ -179,7 +189,7 @@ export function SiteHeaderClient({
       {avecExamen && examLabel ? (
         <span className='inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3.5 py-1.5 text-sm shadow-ij-soft'>
           <strong className='font-bold tabular-nums text-ij-text'>{examLabel}</strong>
-          <span className='text-ij-text-muted'>8 janvier 2027</span>
+          <span className='text-ij-text-muted'>{examSessionLabel}</span>
         </span>
       ) : null}
     </>
@@ -214,7 +224,11 @@ export function SiteHeaderClient({
       {examLabel ? (
         <span
           className='inline-flex min-h-11 shrink-0 items-center rounded-full border border-ij-border bg-ij-surface px-2.5 py-1 text-xs shadow-ij-soft'
-          aria-label={`Examen dans ${daysUntilExam} jours, le 8 janvier 2027`}
+          aria-label={
+            examSessionIsPlanningAnchor
+              ? `Repère de planification dans ${daysUntilExam} jours : session de juin 2027, jour officiel non communiqué, repère au 1er juin`
+              : `Examen dans ${daysUntilExam} jours, le ${examSessionLabel}`
+          }
         >
           <strong className='font-bold tabular-nums text-ij-text'>{examLabel}</strong>
         </span>
@@ -385,7 +399,9 @@ export function SiteHeaderClient({
             <div className={cn('rounded-2xl border border-ij-accent/25 bg-ij-accent-soft px-4 py-3.5', railOpen ? 'block' : 'hidden xl:block')}>
               <p className='font-ij-serif text-2xl font-bold leading-none text-ij-accent'>{examLabel}</p>
               <p className='mt-1.5 text-[13px] leading-snug text-ij-text-muted'>
-                Écrits du 8 janvier 2027. Douze minutes par jour suffisent à avancer.
+                {examSessionIsPlanningAnchor
+                  ? 'Session de juin 2027 : repère de planification au 1er juin — jour officiel non communiqué. Douze minutes par jour suffisent à avancer.'
+                  : `Écrits du ${examSessionLabel}. Douze minutes par jour suffisent à avancer.`}
               </p>
             </div>
           ) : null}
