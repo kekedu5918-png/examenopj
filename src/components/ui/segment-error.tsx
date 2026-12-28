@@ -8,15 +8,23 @@ import { ErrorFallbackLayout } from '@/components/ui/error-fallback-layout';
 /**
  * Error boundary de segment partagée (lot design 10/10, 2026-12-28 —
  * audit design C5 : boundaries sur 4 routes seulement, les autres
- * retombaient sur l'écran générique global). Même grammaire que
- * l'écran quiz historique : ce qui s'est passé, la progression est
- * sauvegardée, réessayer (zone tactile ≥ 44 px) ou revenir à la rubrique.
+ * retombaient sur l'écran générique global).
+ *
+ * Lot « finitions » (2026-12-28) : la copie n'est plus générique.
+ * L'évaluation indépendante du lot seuils avait relevé que la phrase
+ * « Ta progression précédente est sauvegardée » s'affichait jusque sur
+ * /pricing et /methodologie, où il n'y a aucune progression à
+ * sauvegarder, et que le bouton de retour bouclait sur le segment en
+ * erreur. Le `message` est donc désormais **obligatoire** : chaque
+ * segment décrit ce qui n'a pas pu s'afficher et ce que le retour
+ * proposé permet de faire — aucune promesse que la page ne tient pas.
  */
 export function SegmentError({
   error,
   reset,
   logTag,
   title,
+  message,
   backHref,
   backLabel,
 }: {
@@ -24,6 +32,8 @@ export function SegmentError({
   reset: () => void;
   logTag: string;
   title: string;
+  /** Ce qui n'a pas pu s'afficher, et ce que le retour permet — par segment. */
+  message: string;
   backHref: string;
   backLabel: string;
 }) {
@@ -35,10 +45,7 @@ export function SegmentError({
     <ErrorFallbackLayout>
       <p className='text-sm font-semibold uppercase tracking-wide text-ij-warning'>Erreur</p>
       <h2 className='mt-3 font-ij-sans text-xl font-bold text-ij-text'>{title}</h2>
-      <p className='mt-2 max-w-sm font-ij-sans text-sm text-ij-text-muted'>
-        Une erreur s&apos;est produite lors du chargement de cette page. Ta progression précédente
-        est sauvegardée.
-      </p>
+      <p className='mt-2 max-w-sm font-ij-sans text-sm text-ij-text-muted'>{message}</p>
       <div className='mt-6 flex flex-wrap items-center justify-center gap-3'>
         <button
           type='button'

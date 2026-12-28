@@ -66,11 +66,11 @@ function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
       <nav className='mb-8 text-sm text-[#5f5f64]'>
-        <Link href='/fondamentaux' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
+        <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
           Cours
         </Link>
         <span className='mx-2'>/</span>
-        <Link href='/enquetes' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
+        <Link href='/enquetes' className='text-ij-accent hover:text-ij-accent'>
           Enquêtes
         </Link>
         <span className='mx-2'>/</span>
@@ -79,7 +79,7 @@ function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
 
       <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
         {enquete.themeCourt ? (
-          <p className='text-xs font-bold uppercase tracking-[0.2em] text-[#1b4d3e]'>
+          <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
             Parcours enquête — {enquete.themeCourt}
           </p>
         ) : null}
@@ -90,7 +90,7 @@ function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
             <Lock className='size-3' aria-hidden />
             Premium
           </span>
-          <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+          <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
             Enquête complète corrigée
           </span>
         </div>
@@ -98,7 +98,7 @@ function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
       </header>
 
       <GlassCard padding='p-6' className='border-[#e6e6e1]'>
-        <p className='text-xs font-semibold uppercase tracking-widest text-[#1b4d3e]'>Premium</p>
+        <p className='text-xs font-semibold uppercase tracking-widest text-ij-accent'>Premium</p>
         <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>
           Enquête {enquete.code} — réservée au Premium
         </h2>

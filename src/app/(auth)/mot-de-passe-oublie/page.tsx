@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
           <ForgotPasswordForm />
           <p className='text-center text-sm text-[#111113]'>
             Vous vous en souvenez ?{' '}
-            <Link href='/login' className='text-[#1b4d3e] font-semibold underline underline-offset-2'>
+            <Link href='/login' className='text-ij-accent font-semibold underline underline-offset-2'>
               Se connecter
             </Link>
           </p>

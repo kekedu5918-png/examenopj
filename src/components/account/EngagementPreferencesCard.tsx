@@ -88,7 +88,7 @@ export function EngagementPreferencesCard() {
               checked={optIn}
               disabled={saving}
               onChange={(e) => void onToggle(e.target.checked)}
-              className='mt-1 h-4 w-4 shrink-0 rounded border-[#e6e6e1] text-[#1b4d3e] focus:ring-[#1b4d3e]/30 '
+              className='mt-1 h-4 w-4 shrink-0 rounded border-[#e6e6e1] text-ij-accent focus:ring-ij-accent/30 '
             />
             <span>
               <span className='block text-sm font-medium text-[#111113]'>Rappels par e-mail</span>

@@ -21,7 +21,7 @@ export default function QuizError({ error, reset }: { error: Error & { digest?: 
         <button
           type='button'
           onClick={() => reset()}
-          className='rounded-xl bg-[#1b4d3e] px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-90'
+          className='rounded-xl bg-ij-accent px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-90'
         >
           Réessayer
         </button>

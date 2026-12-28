@@ -26,21 +26,21 @@ const PARCOURS_STYLE: Record<
   { bubble: string; ring: string; label: string; step: string }
 > = {
   alpha: {
-    bubble: 'bg-white border-[#991b1b]/40 text-[#991b1b]',
-    ring: 'ring-[#991b1b]/30',
-    label: 'bg-white text-[#991b1b] border-[#991b1b]/30',
-    step: 'text-[#991b1b]',
+    bubble: 'bg-white border-ij-danger/40 text-ij-danger',
+    ring: 'ring-ij-danger/30',
+    label: 'bg-white text-ij-danger border-ij-danger/30',
+    step: 'text-ij-danger',
   },
   bravo: {
-    bubble: 'bg-[#e8efe9] border-[#1b4d3e]/40 text-[#1b4d3e]',
-    ring: 'ring-[#1b4d3e]/30',
-    label: 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/30',
-    step: 'text-[#1b4d3e]',
+    bubble: 'bg-[#e8efe9] border-ij-accent/40 text-ij-accent',
+    ring: 'ring-ij-accent/30',
+    label: 'bg-[#e8efe9] text-ij-accent border-ij-accent/30',
+    step: 'text-ij-accent',
   },
   charlie: {
-    bubble: 'bg-white border-[#92600a]/35 text-ij-warning',
-    ring: 'ring-[#92600a]/30',
-    label: 'bg-white text-ij-warning border-[#92600a]/30',
+    bubble: 'bg-white border-ij-warning/35 text-ij-warning',
+    ring: 'ring-ij-warning/30',
+    label: 'bg-white text-ij-warning border-ij-warning/30',
     step: 'text-ij-warning',
   },
 };
@@ -60,7 +60,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
     <div className='space-y-10'>
       {/* Bulles fil conducteur */}
       <div className='rounded-3xl border border-[#e6e6e1] bg-white p-6 md:p-8'>
-        <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-[#1b4d3e]/90'>Parcours de formation — dans l’ordre</p>
+        <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-ij-accent/90'>Parcours de formation — dans l’ordre</p>
         <p className='mx-auto mt-2 max-w-xl text-center text-sm text-[#111113]'>
           Fais-les dans l’ordre, comme en formation : <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
           <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charly</strong>. Tu exploreras
@@ -94,7 +94,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   </div>
                   <Link
                     href={`/enquetes/${e.id}`}
-                    className='mt-2 inline-flex min-h-11 items-center text-center text-sm font-bold text-[#111113] underline-offset-4 transition hover:text-[#1b4d3e] hover:underline'
+                    className='mt-2 inline-flex min-h-11 items-center text-center text-sm font-bold text-[#111113] underline-offset-4 transition hover:text-ij-accent hover:underline'
                   >
                     {e.titre.replace(/^Enquête \w+ — /, '')}
                   </Link>
@@ -117,7 +117,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
       {/* Tableau comparatif */}
       <div className='overflow-x-auto rounded-2xl border border-[#e6e6e1] bg-[#ffffff]'>
         <table className='w-full min-w-[520px] border-collapse text-left text-sm'>
-          <caption className='border-b border-[#e6e6e1] bg-[#e8efe9] px-4 py-3 text-left text-xs font-bold uppercase tracking-widest text-[#1b4d3e]'>
+          <caption className='border-b border-[#e6e6e1] bg-[#e8efe9] px-4 py-3 text-left text-xs font-bold uppercase tracking-widest text-ij-accent'>
             Synthèse rapide — les trois du parcours
           </caption>
           <thead>
@@ -148,11 +148,11 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <td className='px-4 py-3 text-[#111113]'>{e.cadre}</td>
                   <td className='px-4 py-3'>
                     {e.premium ? (
-                      <span className='rounded-full border border-[#92600a]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
+                      <span className='rounded-full border border-ij-warning/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
                         Premium
                       </span>
                     ) : (
-                      <span className='rounded-full border border-[#1b4d3e]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-[#1b4d3e]'>
+                      <span className='rounded-full border border-ij-accent/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-accent'>
                         Gratuit
                       </span>
                     )}
@@ -160,7 +160,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <td className='px-4 py-3'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='inline-flex min-h-10 items-center px-1 font-semibold text-[#1b4d3e] underline-offset-2 hover:text-[#1b4d3e] hover:underline'
+                      className='inline-flex min-h-10 items-center px-1 font-semibold text-ij-accent underline-offset-2 hover:text-ij-accent hover:underline'
                     >
                       Ouvrir
                     </Link>
@@ -175,7 +175,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
       <div className='flex flex-wrap justify-center gap-3 text-sm'>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#991b1b]/35 bg-white px-4 py-2.5 font-semibold text-[#991b1b] transition hover:bg-white'
+          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-ij-danger/35 bg-white px-4 py-2.5 font-semibold text-ij-danger transition hover:bg-white'
         >
           <BookOpen className='h-4 w-4' aria-hidden />
           Commencer par Alpha
@@ -196,31 +196,31 @@ function MemosPanel() {
   const memos = [
     {
       title: 'Cartouche Épreuve 2',
-      color: 'border-[#1b4d3e]/35 bg-white',
-      accent: 'text-[#1b4d3e]',
+      color: 'border-ij-accent/35 bg-white',
+      accent: 'text-ij-accent',
       body: 'Dans chaque cartouche, tu écris qui agit, quand, sous quel titre et pour quoi — en faits télégraphiques.',
       href: '/epreuves/epreuve-2',
       cta: 'Voir la méthode',
     },
     {
       title: 'PRQC — Épreuve 1',
-      color: 'border-[#1b4d3e]/35 bg-[#e8efe9]',
-      accent: 'text-[#1b4d3e]',
+      color: 'border-ij-accent/35 bg-[#e8efe9]',
+      accent: 'text-ij-accent',
       body: 'Pour qualifier, cite les éléments mot pour mot, depuis le référentiel infractions.',
       href: '/infractions',
       cta: 'Référentiel',
     },
     {
       title: 'Articulation guidée',
-      color: 'border-[#1b4d3e]/35 bg-[#e8efe9]',
-      accent: 'text-[#1b4d3e]',
+      color: 'border-ij-accent/35 bg-[#e8efe9]',
+      accent: 'text-ij-accent',
       body: 'Les modèles d’Alpha et de Bravo, débloqués après validation — puis à toi de jouer en chronométré.',
       href: '/entrainement/articulation',
       cta: 'Lancer',
     },
     {
       title: 'Tableau récap entraînement',
-      color: 'border-[#92600a]/35 bg-white',
+      color: 'border-ij-warning/35 bg-white',
       accent: 'text-ij-warning',
       body: 'Filtre par thème du programme et révise en mode flash.',
       href: '/entrainement/recapitulatif',
@@ -269,7 +269,7 @@ function MemosPanel() {
           </p>
           <p>
             Méthode détaillée :{' '}
-            <Link href='/epreuves/epreuve-2' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#1b4d3e] underline'>
+            <Link href='/epreuves/epreuve-2' className='inline-flex min-h-10 items-center px-1 font-semibold text-ij-accent underline'>
               page épreuve 2
             </Link>
             .
@@ -291,7 +291,7 @@ function MemosPanel() {
 
       <p className='text-center text-xs text-[#5f5f64]'>
         Rappels de méthode :{' '}
-        <Link href='/entrainement' className='inline-flex min-h-10 items-center px-1 text-[#1b4d3e] underline-offset-2 hover:underline'>
+        <Link href='/entrainement' className='inline-flex min-h-10 items-center px-1 text-ij-accent underline-offset-2 hover:underline'>
           hub Entraînement
         </Link>
         .
@@ -324,14 +324,14 @@ export function EnquetesHubTabs({ enquetes }: { enquetes: EnqueteMeta[] }) {
               className={cn(
                 'flex flex-1 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition sm:min-w-[160px] sm:flex-initial',
                 active
-                  ? 'border-[#1b4d3e]/50 bg-[#e8efe9] shadow-ij-card shadow-[#111113]/10 ring-1 ring-[#1b4d3e]/30'
+                  ? 'border-ij-accent/50 bg-[#e8efe9] shadow-ij-card shadow-[#111113]/10 ring-1 ring-ij-accent/30'
                   : 'border-[#e6e6e1] bg-[#ffffff] hover:border-[#c9c9c2] hover:bg-[#f1f1ee]',
               )}
             >
               <span
                 className={cn(
                   'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border',
-                  active ? 'border-[#1b4d3e]/40 bg-[#e8efe9] text-[#1b4d3e]' : 'border-[#e6e6e1] bg-[#111113]/20 text-[#111113]',
+                  active ? 'border-ij-accent/40 bg-[#e8efe9] text-ij-accent' : 'border-[#e6e6e1] bg-[#111113]/20 text-[#111113]',
                 )}
               >
                 <Icon className='h-5 w-5' aria-hidden />

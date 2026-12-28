@@ -49,7 +49,7 @@ export default async function FreemiumDashboardPage() {
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.dashboard ?? 'blue'} pad='default'>
       <AccountDashboardSection spacing='relaxed'>
         <header className='space-y-2'>
-          <div className='inline-flex items-center gap-2 rounded-full border border-[#1b4d3e]/40 bg-[#e8efe9] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1b4d3e]'>
+          <div className='inline-flex items-center gap-2 rounded-full border border-ij-accent/40 bg-[#e8efe9] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ij-accent'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Espace gratuit
           </div>
@@ -103,7 +103,7 @@ export default async function FreemiumDashboardPage() {
           </div>
           <Button
             asChild
-            className='bg-[#1b4d3e] font-semibold text-[#f7f7f5] hover:opacity-90'
+            className='bg-ij-accent font-semibold text-[#f7f7f5] hover:opacity-90'
           >
             <Link href='/pricing' className='inline-flex items-center gap-2'>
               <Trophy className='h-4 w-4' aria-hidden />
@@ -120,7 +120,7 @@ export default async function FreemiumDashboardPage() {
 function FreemiumStat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className='flex items-center gap-3 rounded-lg border border-[#e6e6e1] bg-[#f1f1ee] p-3'>
-      <div className='flex h-9 w-9 items-center justify-center rounded-md bg-[#e8efe9] text-[#1b4d3e]'>
+      <div className='flex h-9 w-9 items-center justify-center rounded-md bg-[#e8efe9] text-ij-accent'>
         {icon}
       </div>
       <div className='min-w-0 flex-1'>
@@ -190,11 +190,11 @@ function FreemiumCard({
   return (
     <Link
       href={href}
-      className='group relative flex h-full flex-col gap-2 rounded-lg border border-[#e6e6e1] bg-[#f1f1ee] p-4 transition-colors hover:border-[#1b4d3e]/60 hover:bg-[#e8efe9]'
+      className='group relative flex h-full flex-col gap-2 rounded-lg border border-[#e6e6e1] bg-[#f1f1ee] p-4 transition-colors hover:border-ij-accent/60 hover:bg-[#e8efe9]'
     >
-      <div className='flex items-center gap-2 text-[#1b4d3e] '>
+      <div className='flex items-center gap-2 text-ij-accent '>
         <Icon className='h-4 w-4' />
-        <p className='text-sm font-semibold text-[#111113] group-hover:text-[#1b4d3e]'>
+        <p className='text-sm font-semibold text-[#111113] group-hover:text-ij-accent'>
           {title}
         </p>
       </div>
@@ -236,7 +236,7 @@ const PREMIUM_LINKS = [
 
 function PremiumTeaser({ label, description }: { label: string; description: string }) {
   return (
-    <div className='flex h-full flex-col gap-2 rounded-lg border border-[#92600a]/50 bg-white p-4'>
+    <div className='flex h-full flex-col gap-2 rounded-lg border border-ij-warning/50 bg-white p-4'>
       <div className='flex items-center gap-2 text-ij-warning '>
         <Lock className='h-4 w-4' />
         <p className='text-sm font-semibold'>{label}</p>

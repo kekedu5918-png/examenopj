@@ -147,7 +147,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           titre complet (3 lignes sur les titres longs) — retour
           « Infractions » + famille seulement, sur une ligne. */}
       <nav aria-label="Fil d'Ariane" className='mb-3 font-ij-sans text-sm text-[#5f5f64]'>
-        <Link href='/infractions' className='text-[#1b4d3e] hover:underline'>
+        <Link href='/infractions' className='text-ij-accent hover:underline'>
           Infractions
         </Link>
         <span aria-hidden className='mx-2'>
@@ -167,7 +167,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
 
       <SectionTitle
         badge='ÉPREUVE 1'
-        badgeClassName='text-[#991b1b]'
+        badgeClassName='text-ij-danger'
         title={plainTitle}
         titleAs='h1'
         subtitle={`${item.groupTitle} — élément légal, matériel et moral de l'infraction.`}
@@ -193,7 +193,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
 
       <GlassCard padding='p-6' className={`${essentiel ? 'mt-5 ' : ''}space-y-6 text-base text-[#5f5f64]`}>
         <section id='element-legal' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
+          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>
             Élément légal
           </h2>
           <div className='mt-2 text-base text-[#111113]'>
@@ -201,7 +201,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           </div>
         </section>
         <section id='element-materiel' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
+          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>
             Élément matériel
           </h2>
           <div className='mt-2'>
@@ -209,7 +209,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           </div>
         </section>
         <section id='element-moral' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
+          <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>
             Élément moral
           </h2>
           <div className='mt-2'>
@@ -225,7 +225,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       <GlassCard padding='p-6' className='mt-5 space-y-6 text-base text-[#5f5f64]'>
         {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
           <section id='peines' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-            <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'>
+            <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>
               Peines et circonstances aggravantes
             </h2>
             {/* Déduplication (chantier 3) : la peine simple n'apparaît
@@ -267,7 +267,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       <p className='mt-8'>
         <Link
           href={`/infractions?inf=${encodeURIComponent(slug)}`}
-          className='inline-flex items-center gap-2 rounded-xl bg-[#e8efe9] px-5 py-3 text-sm font-semibold text-[#1b4d3e] ring-1 ring-[#1b4d3e]/40 transition hover:bg-[#e8efe9]'
+          className='inline-flex items-center gap-2 rounded-xl bg-[#e8efe9] px-5 py-3 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/40 transition hover:bg-[#e8efe9]'
         >
           Ouvrir dans le référentiel interactif
         </Link>

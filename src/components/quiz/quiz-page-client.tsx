@@ -438,7 +438,7 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
         <SessionFocus />
         {(launchConfig?.answerMode ?? answerMode) === 'hardcore' ? (
           <div className='mx-auto max-w-2xl px-4 pt-4'>
-            <button type='button' onClick={handleChangerMode} className='inline-flex min-h-11 items-center text-sm font-semibold text-[#1b4d3e]'>
+            <button type='button' onClick={handleChangerMode} className='inline-flex min-h-11 items-center text-sm font-semibold text-ij-accent'>
               ← Quitter la session
             </button>
           </div>

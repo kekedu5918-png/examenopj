@@ -83,7 +83,7 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
           </p>
         ) : null}
         {banner ? (
-          <p className='rounded-md border border-[#991b1b]/40 bg-white px-3 py-2 text-sm text-[#991b1b]'>
+          <p className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'>
             {banner}{' '}
             {searchParams.error !== 'auth_callback' ? (
               <>
@@ -99,7 +99,7 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
         <LoginForm nextPath={nextPath} />
         <p className='text-center text-sm text-[#111113]'>
           Pas encore de compte ?{' '}
-          <Link href={signupPathForOffer(offer)} className='text-[#1b4d3e] font-semibold underline underline-offset-2'>
+          <Link href={signupPathForOffer(offer)} className='text-ij-accent font-semibold underline underline-offset-2'>
             S&apos;inscrire gratuitement
           </Link>
         </p>

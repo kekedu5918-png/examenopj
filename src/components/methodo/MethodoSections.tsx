@@ -48,7 +48,7 @@ export function ExerciceCard({ exercice, fullAccess = false }: { exercice: Exerc
     <article className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
         <h3 className={`${SERIF} text-lg font-bold leading-snug text-[#111113]`}>{exercice.titre}</h3>
-        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-[#1b4d3e]'>
+        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-ij-accent'>
           {exercice.dureeMinutes} min
         </span>
       </div>
@@ -58,7 +58,7 @@ export function ExerciceCard({ exercice, fullAccess = false }: { exercice: Exerc
       </p>
       {fullAccess ? (
       <details className='mt-3 rounded-xl bg-[#f7f7f5] p-3'>
-        <summary className='cursor-pointer text-sm font-semibold text-[#1b4d3e]'>
+        <summary className='cursor-pointer text-sm font-semibold text-ij-accent'>
           Corrigé et grille d’auto-notation (Premium)
         </summary>
         <div className='mt-2 space-y-2'>
@@ -117,7 +117,7 @@ function CopieCard({ copie }: { copie: CopieCalibration }) {
     <article className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
         <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>{niveauLabel}</h4>
-        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-sm font-bold text-[#1b4d3e]'>
+        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-sm font-bold text-ij-accent'>
           {String(copie.noteIndicative).replace('.', ',')}/20
         </span>
       </div>
@@ -135,7 +135,7 @@ function CopieCard({ copie }: { copie: CopieCalibration }) {
           <blockquote key={i} className='rounded-xl bg-[#f7f7f5] p-3'>
             <p className='text-sm italic leading-relaxed text-[#111113]'>{a.extrait}</p>
             <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
-              <strong className='text-[#1b4d3e]'>
+              <strong className='text-ij-accent'>
                 {a.type === 'point-fort' ? 'Point fort' : a.type === 'erreur' ? 'Erreur' : 'Méthode'} —{' '}
                 {FAMILLE_LABELS[a.famille]} :
               </strong>{' '}
@@ -278,7 +278,7 @@ export function CopieModeleE1Section({
         <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
       ))}
       <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
-        <strong className='text-[#1b4d3e]'>Annotation — {s.bareme} :</strong> {s.annotation}
+        <strong className='text-ij-accent'>Annotation — {s.bareme} :</strong> {s.annotation}
       </p>
     </div>
   );
@@ -304,7 +304,7 @@ export function CopieModeleE1Section({
           ))}
         </ul>
         <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
-          <strong className='text-[#1b4d3e]'>Annotation — Introduction (1 pt) et présentation (2 pts) :</strong> la phrase
+          <strong className='text-ij-accent'>Annotation — Introduction (1 pt) et présentation (2 pts) :</strong> la phrase
           d’ouverture est reproduite exactement, la liste est numérotée et contextualisée, et chaque développement
           reprend cet ordre — c’est ce qui rend la copie lisible et notée comme « terminée ».
         </p>
@@ -373,7 +373,7 @@ export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: bool
               return (
                 <div key={cycle.id} className='rounded-2xl border border-[#e6e6e1] bg-white p-4'>
                   <p className={`${SERIF} text-base font-bold text-[#111113]`}>{cycle.label}</p>
-                  <p className='mt-1 text-xs font-semibold uppercase tracking-wide text-[#1b4d3e]'>
+                  <p className='mt-1 text-xs font-semibold uppercase tracking-wide text-ij-accent'>
                     Charge : {semaine.chargeTotaleMinutes} min / plafond {semaine.plafondMinutes} min
                   </p>
                   <ul className='mt-2 space-y-1.5'>
@@ -457,7 +457,7 @@ export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): R
               </summary>
               {fullAccess ? (
               <p className='mt-1.5 text-sm leading-relaxed text-[#5f5f64]'>
-                <strong className='text-[#1b4d3e]'>Bonne réponse :</strong> {q.attendu}
+                <strong className='text-ij-accent'>Bonne réponse :</strong> {q.attendu}
               </p>
               ) : (
                 <p className='mt-1.5 text-sm text-[#5f5f64]'>Réponse attendue incluse dans le Premium.</p>

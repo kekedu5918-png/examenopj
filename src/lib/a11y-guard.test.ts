@@ -91,6 +91,44 @@ describe('a11y — palette sémantique unifiée (lot design 10/10, 2026-12-28)',
       expect(read(file), `${file} : ancienne palette sémantique`).not.toMatch(legacy);
     }
   });
+
+  it('aucune classe arbitraire ne recode un hex de token sémantique (finitions 2026-12-28)', () => {
+    // Les rôles sémantiques vivent dans les tokens --ij-* (globals.css) et
+    // s'utilisent via les classes ij-accent / ij-success / ij-warning /
+    // ij-danger. Recoder la valeur en classe arbitraire (`bg-[#1b4d3e]`,
+    // `text-[#991b1b]`…) rouvrirait la dette « unifiée en valeurs, pas en
+    // système » relevée par l'évaluation du lot seuils. Seul
+    // `src/lib/design-tokens.ts` (miroir JS pour SVG/canvas) peut porter
+    // les valeurs, et le test ci-dessous vérifie qu'il reste synchronisé.
+    const arbitraryTokenHex = /[a-z-]+-\[#(1b4d3e|991b1b|92600a)\]/i;
+    for (const file of listSources('src')) {
+      expect(read(file), `${file} : classe arbitraire sur un token sémantique`).not.toMatch(
+        arbitraryTokenHex,
+      );
+    }
+  });
+
+  it('le miroir JS des tokens (design-tokens.ts) reste synchronisé avec globals.css', () => {
+    const tokens = ijTokens();
+    const mirror = read('src/lib/design-tokens.ts');
+    const roles: Record<string, string> = {
+      accent: 'ij-accent',
+      success: 'ij-success',
+      warning: 'ij-warning',
+      danger: 'ij-danger',
+    };
+    for (const [role, token] of Object.entries(roles)) {
+      const m = mirror.match(new RegExp(`${role}:\\s*'#([0-9a-f]{6})'`, 'i'));
+      expect(m, `rôle ${role} absent du miroir JS`).not.toBeNull();
+      const hex = m![1];
+      const rgb: [number, number, number] = [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16),
+      ];
+      expect(rgb, `${role} (miroir JS) vs ${token} (globals.css)`).toEqual(tokens.get(token));
+    }
+  });
 });
 
 describe('a11y — vert succès texte (11.4)', () => {

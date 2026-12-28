@@ -120,7 +120,7 @@ function PartieRedaction({
                     type='checkbox'
                     checked={!!coches[i]}
                     onChange={(e) => setCoches((prev) => ({ ...prev, [i]: e.target.checked }))}
-                    className='mt-0.5 size-4 shrink-0 accent-[#1b4d3e]'
+                    className='mt-0.5 size-4 shrink-0 accent-ij-accent'
                   />
                   <span>{a}</span>
                 </label>

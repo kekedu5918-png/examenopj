@@ -12,6 +12,7 @@ import { CADRES_QUIZ_PASS_PCT, type CadresStepMeta, type CadresStepSlug } from '
 import { isCadresStepUnlocked } from '@/data/parcours-cadres-unlock';
 import { cadresMarkLessonCompleteAction } from '@/features/parcours/cadres-enquetes-actions';
 import type { CadresProgressRow } from '@/features/parcours/cadres-progress';
+import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 import { cn } from '@/utils/cn';
 
 type CadresQuizQuestionDTO = { id: string; prompt: string; options: string[] };
@@ -87,7 +88,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
 
   if (!unlocked) {
     return (
-      <div className='rounded-2xl border border-[#991b1b]/30 bg-white p-8 text-center'>
+      <div className='rounded-2xl border border-ij-danger/30 bg-white p-8 text-center'>
         <p className='text-lg font-semibold text-[#111113]'>Étape encore verrouillée</p>
         <p className='mt-2 text-sm text-[#5f5f64]'>Termine l&apos;étape précédente pour continuer.</p>
         <Link
@@ -109,7 +110,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
             particleCount: 90,
             spread: 60,
             origin: { y: 0.65 },
-            colors: ['#1b4d3e', '#111113', '#e8efe9'],
+            colors: [SEMANTIC_COLORS.accent, '#111113', '#e8efe9'],
           });
           setPhase('done');
         } else {
@@ -150,7 +151,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
             gravity: 0.9,
             scalar: 1.05,
             origin: { x: 0.5, y: 0.55 },
-            colors: ['#1b4d3e', '#111113', '#92600a', '#1b4d3e', '#e8efe9'],
+            colors: [SEMANTIC_COLORS.accent, '#111113', SEMANTIC_COLORS.warning, SEMANTIC_COLORS.accent, '#e8efe9'],
           });
         }
         router.refresh();
@@ -211,7 +212,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
         >
           <MarkdownArticle
             markdown={markdown}
-            className='prose  max-w-none prose-headings:font-display prose-h2:text-xl prose-h2:text-[#1b4d3e] prose-p:text-[#111113] prose-strong:text-[#111113] prose-li:marker:text-[#1b4d3e]'
+            className='prose  max-w-none prose-headings:font-display prose-h2:text-xl prose-h2:text-ij-accent prose-p:text-[#111113] prose-strong:text-[#111113] prose-li:marker:text-ij-accent'
           />
         </motion.div>
 
@@ -223,9 +224,9 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -12 }}
-                className='rounded-2xl border border-[#1b4d3e]/25 bg-white p-5 shadow-lg shadow-[#111113]/10'
+                className='rounded-2xl border border-ij-accent/25 bg-white p-5 shadow-lg shadow-[#111113]/10'
               >
-                <div className='flex items-center gap-2 text-[#1b4d3e]'>
+                <div className='flex items-center gap-2 text-ij-accent'>
                   <Zap className='h-5 w-5' />
                   <span className='text-sm font-bold'>Action</span>
                 </div>
@@ -238,7 +239,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                   type='button'
                   disabled={pending}
                   onClick={() => onCompleteLesson()}
-                  className='mt-5 w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10 transition hover:opacity-95 disabled:opacity-50'
+                  className='mt-5 w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10 transition hover:opacity-95 disabled:opacity-50'
                 >
                   {pending
                     ? 'Enregistrement…'
@@ -255,9 +256,9 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                className='space-y-4 rounded-2xl border border-[#1b4d3e]/30 bg-white p-5 shadow-lg shadow-[#111113]/15'
+                className='space-y-4 rounded-2xl border border-ij-accent/30 bg-white p-5 shadow-lg shadow-[#111113]/15'
               >
-                <p className='text-sm font-bold text-[#1b4d3e]'>Mini-QCM ({CADRES_QUIZ_PASS_PCT}% pour valider)</p>
+                <p className='text-sm font-bold text-ij-accent'>Mini-QCM ({CADRES_QUIZ_PASS_PCT}% pour valider)</p>
                 {quizError && <p className='text-center text-xs text-ij-warning'>{quizError}</p>}
                 {!quiz && !quizError && <p className='text-center text-xs text-[#5f5f64]'>Chargement du QCM…</p>}
                 {quiz?.map((q, qi) => {
@@ -272,9 +273,9 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                             className={cn(
                               'flex cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-[11px] transition',
                               fb && fb.correctIndex === oi
-                                ? 'border-[#1b4d3e]/60 bg-[#e8efe9] text-[#111113]'
+                                ? 'border-ij-accent/60 bg-[#e8efe9] text-[#111113]'
                                 : answers[qi] === oi
-                                ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#111113]'
+                                ? 'border-ij-accent/50 bg-[#e8efe9] text-[#111113]'
                                 : 'border-transparent hover:bg-[#f1f1ee]'
                             )}
                           >
@@ -309,7 +310,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                     type='button'
                     disabled={pending}
                     onClick={() => onSubmitQuiz()}
-                    className='w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                    className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
                   >
                     {pending ? 'Correction…' : 'Valider mes réponses'}
                   </button>
@@ -322,7 +323,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                     <button
                       type='button'
                       onClick={onRetryQuiz}
-                      className='w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                      className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
                     >
                       Recommencer le QCM
                     </button>
@@ -330,11 +331,11 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 )}
                 {result && feedback && result.passed && (
                   <>
-                    <p className='text-center text-xs text-[#1b4d3e]'>Score {result.scorePct}% — étape validée.</p>
+                    <p className='text-center text-xs text-ij-accent'>Score {result.scorePct}% — étape validée.</p>
                     <button
                       type='button'
                       onClick={() => setPhase('done')}
-                      className='w-full rounded-xl bg-[#1b4d3e] py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                      className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
                     >
                       Continuer
                     </button>
@@ -348,13 +349,13 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 key='done'
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className='overflow-hidden rounded-2xl border border-[#1b4d3e]/35 bg-[#1b4d3e] p-6 text-center shadow-lg shadow-[#111113]/15'
+                className='overflow-hidden rounded-2xl border border-ij-accent/35 bg-ij-accent p-6 text-center shadow-lg shadow-[#111113]/15'
               >
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                  className='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#1b4d3e]'
+                  className='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-ij-accent'
                 >
                   {step.kind === 'synthese' ? (
                     <PartyPopper className='h-8 w-8' />

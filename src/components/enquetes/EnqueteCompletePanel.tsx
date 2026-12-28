@@ -20,8 +20,8 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
 
   return (
     <div className='space-y-8'>
-      <GlassCard padding='p-6' className='border-[#1b4d3e]/20 bg-[#e8efe9]'>
-        <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>
+      <GlassCard padding='p-6' className='border-ij-accent/20 bg-[#e8efe9]'>
+        <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
           {sujetLabel}
         </p>
         <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>Le sujet</h2>
@@ -47,7 +47,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
         <ul className='mt-3 space-y-2'>
           {complete.faitsCles.map((f) => (
             <li key={f.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-[#111113]'>
-              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
               <span>{f}</span>
             </li>
           ))}
@@ -56,7 +56,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
 
       <section aria-labelledby='actes'>
         <h2 id='actes' className='[font-family:Georgia,serif] flex items-center gap-2 text-lg font-bold text-[#111113]'>
-          <ListOrdered className='size-5 text-[#1b4d3e]' aria-hidden />
+          <ListOrdered className='size-5 text-ij-accent' aria-hidden />
           Actes à accomplir, dans l’ordre
         </h2>
         <ol className='mt-4 space-y-3'>
@@ -64,7 +64,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
             <li key={acte.titre}>
               <GlassCard padding='p-4'>
                 <p className='text-sm font-bold text-[#111113]'>
-                  <span className='mr-2 inline-flex size-6 items-center justify-center rounded-full bg-[#e8efe9] text-xs font-bold text-[#1b4d3e]'>
+                  <span className='mr-2 inline-flex size-6 items-center justify-center rounded-full bg-[#e8efe9] text-xs font-bold text-ij-accent'>
                     {i + 1}
                   </span>
                   {acte.titre}
@@ -89,7 +89,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
 
       <section aria-labelledby='documents-attendus'>
         <h2 id='documents-attendus' className='[font-family:Georgia,serif] flex items-center gap-2 text-lg font-bold text-[#111113]'>
-          <FileText className='size-5 text-[#1b4d3e]' aria-hidden />
+          <FileText className='size-5 text-ij-accent' aria-hidden />
           Documents attendus au dossier
         </h2>
         <ul className='mt-3 grid gap-2 sm:grid-cols-2'>
@@ -104,7 +104,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
         </ul>
         <p className='mt-3 text-sm text-[#5f5f64]'>
           Rédige chaque procès-verbal dans l’
-          <Link href='/entrainement/redaction-pv' className='font-semibold text-[#1b4d3e] underline-offset-4 hover:underline'>
+          <Link href='/entrainement/redaction-pv' className='font-semibold text-ij-accent underline-offset-4 hover:underline'>
             atelier rédaction de PV
           </Link>{' '}
           avec les modèles et la correction.
@@ -133,7 +133,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
           <button
             type='button'
             onClick={() => setCorrigeVisible((v) => !v)}
-            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:opacity-90'
+            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:opacity-90'
           >
             {corrigeVisible ? <EyeOff className='size-4' aria-hidden /> : <Eye className='size-4' aria-hidden />}
             {corrigeVisible ? 'Masquer le corrigé' : 'Révéler le corrigé'}
@@ -143,7 +143,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
           <ol className='mt-4 space-y-3'>
             {complete.corrige.map((etape, i) => (
               <li key={etape.slice(0, 48)} className='flex gap-3 text-sm leading-relaxed text-[#111113]'>
-                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#1b4d3e]'>
+                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-ij-accent'>
                   {i + 1}
                 </span>
                 <span>{etape}</span>
@@ -167,7 +167,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
               <li key={m.href}>
                 <Link
                   href={m.href}
-                  className='inline-flex min-h-11 items-center rounded-lg border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-2 text-sm font-medium text-[#1b4d3e]'
+                  className='inline-flex min-h-11 items-center rounded-lg border border-ij-accent/35 bg-[#e8efe9] px-3 py-2 text-sm font-medium text-ij-accent'
                 >
                   {m.label}
                 </Link>

@@ -99,7 +99,7 @@ export function ElementsObligatoiresChecklist({
                     onChange={(e) =>
                       setCoche((prev) => ({ ...prev, [element]: e.target.checked }))
                     }
-                    className='h-4 w-4 accent-[#1b4d3e]'
+                    className='h-4 w-4 accent-ij-accent'
                   />
                 </td>
               </tr>

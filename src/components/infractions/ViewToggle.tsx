@@ -52,7 +52,7 @@ export function ViewToggle({ className, mode, onChange }: Props) {
             onClick={() => onChange(id)}
             className={cn(
               'inline-flex min-h-11 items-center justify-center rounded-full px-3 py-2 font-ij-sans text-sm font-semibold transition-colors duration-150 sm:px-4',
-              active ? 'bg-[#1b4d3e] text-[#f7f7f5]' : 'text-[#6b6b70] hover:text-[#111113]',
+              active ? 'bg-ij-accent text-[#f7f7f5]' : 'text-[#6b6b70] hover:text-[#111113]',
             )}
           >
             <span aria-hidden className='mr-1.5'>

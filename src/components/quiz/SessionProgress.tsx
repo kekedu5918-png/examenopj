@@ -88,7 +88,7 @@ export function SessionProgress({
         <button
           type="button"
           onClick={() => setQuitOpen(true)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[#1b4d3e]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] focus-visible:outline focus-visible:ring-2 focus-visible:ring-ij-accent"
           aria-label="Quitter la session"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden />
@@ -104,7 +104,7 @@ export function SessionProgress({
             aria-label={`Progression ${current} sur ${total}`}
           >
             <motion.div
-              className="h-full w-full origin-left rounded-full bg-[#1b4d3e]"
+              className="h-full w-full origin-left rounded-full bg-ij-accent"
               initial={false}
               animate={{ scaleX: progressPct / 100 }}
               transition={barTransition}
@@ -163,7 +163,7 @@ export function SessionProgress({
                     className={cn(
                       'h-4 w-4 md:h-[18px] md:w-[18px]',
                       full
-                        ? 'fill-[#1b4d3e] text-[#1b4d3e]'
+                        ? 'fill-ij-accent text-ij-accent'
                         : 'fill-none text-[#5f5f64] opacity-80',
                     )}
                     strokeWidth={full ? 0 : 1.75}
@@ -174,18 +174,18 @@ export function SessionProgress({
             })}
           </div>
 
-          <span className="inline-flex items-center gap-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs" role="img" aria-label={`${xpGained} points de session, non cumulés`}>
+          <span className="inline-flex items-center gap-0.5 font-mono text-[11px] font-semibold tabular-nums text-ij-accent md:text-xs" role="img" aria-label={`${xpGained} points de session, non cumulés`}>
             <Zap className="h-3.5 w-3.5" aria-hidden />{xpGained} pts
           </span>
           {answerStreak >= 5 ? (
-            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
+            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-ij-success md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
               <Flame className="h-3.5 w-3.5" aria-hidden />{answerStreak} d’affilée
             </span>
           ) : null}
 
           {streak > 0 ? (
             <span
-              className="text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs"
+              className="text-[11px] font-semibold tabular-nums text-ij-accent md:text-xs"
               role='img' aria-label={`Série : ${streak}`}
             >
               <Flame className="inline h-3.5 w-3.5" aria-hidden />{streak}
@@ -203,7 +203,7 @@ export function SessionProgress({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-end">
-            <Button type="button" variant="outline" className="border-[#991b1b]/50 text-[#991b1b] hover:bg-white " onClick={handleQuitConfirm}>
+            <Button type="button" variant="outline" className="border-ij-danger/50 text-ij-danger hover:bg-white " onClick={handleQuitConfirm}>
               Quitter
             </Button>
             <Button type="button" onClick={() => setQuitOpen(false)}>

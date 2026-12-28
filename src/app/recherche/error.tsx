@@ -15,8 +15,9 @@ export default function RechercheError({
       reset={reset}
       logTag='recherche'
       title='Impossible de charger la recherche'
-      backHref='/recherche'
-      backLabel='Retour à la recherche'
+      message='La recherche n’a pas pu s’afficher. Réessaie, ou reviens à l’accueil pour repartir des rubriques.'
+      backHref='/'
+      backLabel='Retour à l’accueil'
     />
   );
 }

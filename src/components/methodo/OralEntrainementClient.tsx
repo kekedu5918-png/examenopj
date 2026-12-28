@@ -74,7 +74,7 @@ export function OralEntrainementClient({
           <button
             type='button'
             onClick={tirerAuHasard}
-            className='min-h-11 rounded-xl bg-[#1b4d3e] px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='min-h-11 rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Tirer un sujet au hasard
           </button>
@@ -88,7 +88,7 @@ export function OralEntrainementClient({
               aria-pressed={s.id === sujet.id}
               className={
                 s.id === sujet.id
-                  ? 'min-h-11 rounded-xl bg-[#1b4d3e] px-3 py-2 text-left text-sm font-semibold text-white'
+                  ? 'min-h-11 rounded-xl bg-ij-accent px-3 py-2 text-left text-sm font-semibold text-white'
                   : 'min-h-11 rounded-xl border border-[#e6e6e1] px-3 py-2 text-left text-sm font-semibold text-[#111113] hover:bg-[#f1f1ee]'
               }
             >
@@ -109,7 +109,7 @@ export function OralEntrainementClient({
             <button
               type='button'
               onClick={() => setAttendusReveles(true)}
-              className='min-h-11 rounded-xl border border-[#1b4d3e]/40 px-4 py-2 text-sm font-semibold text-[#1b4d3e] hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+              className='min-h-11 rounded-xl border border-ij-accent/40 px-4 py-2 text-sm font-semibold text-ij-accent hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Préparation terminée — afficher les attendus de ce sujet
             </button>
@@ -171,7 +171,7 @@ export function OralEntrainementClient({
                   type='checkbox'
                   checked={Boolean(controleCoche[item])}
                   onChange={(e) => setControleCoche((prev) => ({ ...prev, [item]: e.target.checked }))}
-                  className='mt-0.5 size-5 shrink-0 accent-[#1b4d3e]'
+                  className='mt-0.5 size-5 shrink-0 accent-ij-accent'
                 />
                 <span className={controleCoche[item] ? 'text-[#5f5f64] line-through' : undefined}>{item}</span>
               </label>

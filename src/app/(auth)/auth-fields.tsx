@@ -82,7 +82,7 @@ export function PasswordField({
           onClick={() => setVisible((v) => !v)}
           aria-pressed={visible}
           aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-          className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-[#5f5f64] transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1b4d3e]/50'
+          className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-[#5f5f64] transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
         >
           {visible ? <EyeOff className='h-5 w-5' aria-hidden /> : <Eye className='h-5 w-5' aria-hidden />}
         </button>
@@ -133,7 +133,7 @@ export function ResendConfirmation({ email, nextPath }: { email: string; nextPat
 
   if (state === 'sent') {
     return (
-      <p role='status' className='text-sm text-[#1b4d3e]'>
+      <p role='status' className='text-sm text-ij-accent'>
         Si un compte en attente de confirmation existe avec cette adresse, un nouveau lien vient
         d’être envoyé. Pense à vérifier tes courriers indésirables.
       </p>
@@ -146,12 +146,12 @@ export function ResendConfirmation({ email, nextPath }: { email: string; nextPat
         type='button'
         onClick={handleResend}
         disabled={!email || state === 'pending'}
-        className='inline-flex min-h-11 items-center font-medium text-[#1b4d3e] underline underline-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
+        className='inline-flex min-h-11 items-center font-medium text-ij-accent underline underline-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
       >
         {state === 'pending' ? 'Renvoi en cours…' : 'Renvoyer le lien de confirmation'}
       </button>
       {errorText ? (
-        <p role='alert' className='text-sm text-[#991b1b]'>
+        <p role='alert' className='text-sm text-ij-danger'>
           {errorText}
         </p>
       ) : null}

@@ -15,8 +15,9 @@ export default function PremiumError({
       reset={reset}
       logTag='premium'
       title='Impossible de charger l’espace Premium'
-      backHref='/premium'
-      backLabel='Retour à l’espace Premium'
+      message='L’espace Premium n’a pas pu s’afficher. Réessaie, ou consulte les offres depuis la page des tarifs.'
+      backHref='/pricing'
+      backLabel='Voir les tarifs'
     />
   );
 }

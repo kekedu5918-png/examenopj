@@ -22,6 +22,7 @@ vi.mock('@/features/infractions/actions/infraction-mastery-actions', () => ({
   syncInfractionMasteryAction: vi.fn(async () => ({ mode: 'visitor', ids: [] })),
 }));
 
+import { INFRACTIONS_ESSENTIEL } from '@/data/infractions-essentiel';
 import { PRIORITE_ORDER } from '@/data/infractions-public';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
@@ -74,6 +75,16 @@ describe('/infractions — HTML initial (SSR)', () => {
       expect(texte, `nom absent pour ${item.slug}`).toContain(
         plainInfractionName(item.infraction).replace(/\s+/g, ' '),
       );
+    }
+  });
+
+  it('chaque carte de la première fenêtre affiche sa ligne d’essentiel (finitions design)', () => {
+    const lines = html.match(/data-testid="infraction-card-essentiel"/g) ?? [];
+    expect(lines).toHaveLength(30);
+    for (const item of expectedFirstWindow) {
+      const essentiel = INFRACTIONS_ESSENTIEL[item.id];
+      expect(essentiel, `essentiel manquant pour ${item.id}`).toBeTruthy();
+      expect(texte).toContain(essentiel!.quoi.slice(0, 40).replace(/\s+/g, ' '));
     }
   });
 

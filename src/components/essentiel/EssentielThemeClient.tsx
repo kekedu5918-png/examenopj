@@ -1,12 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { RotateCcw, Search, X } from 'lucide-react';
 
 import { FicheEssentiel } from '@/components/fondamentaux/fiche/FicheEssentiel';
 import { surlignerReperes } from '@/components/fondamentaux/fiche/FicheEssentiel';
 import type { EssentielThemeEntry, EssentielThemeSection } from '@/lib/essentiel-theme';
+import { readSessionState, writeSessionState } from '@/lib/session-pagination';
 import { cn } from '@/utils/cn';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
@@ -99,10 +100,32 @@ function searchText(entry: EssentielThemeEntry, section: EssentielThemeSection):
   );
 }
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export function EssentielThemeClient({ sections }: { sections: EssentielThemeSection[] }) {
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(ESSENTIEL_PAGE_SIZE);
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null);
+
+  // Retour arrière depuis une fiche (finitions design) : la fenêtre
+  // élargie et la recherche en cours sont restaurées depuis la session
+  // avant le premier paint, pour que la restauration de scroll du
+  // navigateur retombe sur la carte quittée. Le rendu serveur et la
+  // première hydratation restent à 30, sans divergence.
+  useIsomorphicLayoutEffect(() => {
+    const saved = readSessionState<{ visibleCount?: number; query?: string }>('essentiel');
+    if (!saved) return;
+    if (typeof saved.query === 'string' && saved.query) setQuery(saved.query);
+    if (typeof saved.visibleCount === 'number' && saved.visibleCount > ESSENTIEL_PAGE_SIZE) {
+      setVisibleCount(saved.visibleCount);
+    }
+    // Une seule fois au montage.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    writeSessionState('essentiel', { visibleCount, query });
+  }, [visibleCount, query]);
 
   const allEntries = useMemo<FlatEntry[]>(
     () => sections.flatMap((section) => section.entries.map((entry) => ({ entry, section }))),

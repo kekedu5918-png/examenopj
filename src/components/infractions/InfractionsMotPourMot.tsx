@@ -86,13 +86,13 @@ function SegmentList({
         return (
           <div key={i}>
             {heading ? (
-              <p className='mb-1.5 mt-3 text-xs font-black uppercase tracking-wider text-[#1b4d3e] first:mt-0'>
+              <p className='mb-1.5 mt-3 text-xs font-black uppercase tracking-wider text-ij-accent first:mt-0'>
                 {heading}
               </p>
             ) : null}
             {visible ? (
               <p className='flex gap-2 py-0.5 text-[15px] font-bold leading-snug text-[#111113]'>
-                <span aria-hidden className='mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1b4d3e]' />
+                <span aria-hidden className='mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ij-accent' />
                 <span className='min-w-0 break-words'>{segment.text}</span>
               </p>
             ) : (
@@ -348,10 +348,10 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
               setRevealedCounts(new Map());
             }}
             className={cn(
-              'inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-1.5 py-2 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm',
+              'inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-1.5 py-2 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm',
               !autoTest
-                ? 'bg-[#1b4d3e] text-white'
-                : 'border border-[#1b4d3e]/40 bg-[#ffffff] text-[#111113]',
+                ? 'bg-ij-accent text-white'
+                : 'border border-ij-accent/40 bg-[#ffffff] text-[#111113]',
             )}
           >
             {autoTest ? <Eye className='h-4 w-4' aria-hidden /> : <EyeOff className='h-4 w-4' aria-hidden />}
@@ -361,7 +361,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             type='button'
             aria-label='Mélanger les nouvelles'
             onClick={() => setSeed(Math.floor(Math.random() * 2 ** 31))}
-            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
+            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
           >
             <Shuffle className='h-4 w-4' aria-hidden /> Mélanger
           </button>
@@ -370,7 +370,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             aria-pressed={fullList}
             aria-label={fullList ? 'Revenir aux paquets' : 'Tout afficher'}
             onClick={() => setFullList((v) => !v)}
-            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
+            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
           >
             <List className='h-4 w-4' aria-hidden /> {fullList ? 'Paquets' : 'Tout'}
           </button>
@@ -380,9 +380,9 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             aria-label={focus ? 'Quitter le focus' : 'Mode focus'}
             onClick={toggleFocus}
             className={cn(
-              'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:justify-start sm:px-4',
+              'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:px-4',
               focus
-                ? 'bg-[#1b4d3e] text-white'
+                ? 'bg-ij-accent text-white'
                 : 'border border-[#e6e6e1] bg-[#ffffff] text-[#111113]',
             )}
           >
@@ -391,7 +391,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
           </button>
         </div>
         <details className='text-sm text-[#5f5f64]'>
-          <summary className='inline-flex min-h-11 cursor-pointer list-none items-center py-1 font-semibold text-[#1b4d3e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 [&::-webkit-details-marker]:hidden'>
+          <summary className='inline-flex min-h-11 cursor-pointer list-none items-center py-1 font-semibold text-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 [&::-webkit-details-marker]:hidden'>
             Comment ça marche ?
           </summary>
           <div className='space-y-1.5 pb-1 leading-relaxed'>
@@ -421,7 +421,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
           <button
             type='button'
             onClick={toggleFocus}
-            className='ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#e6e6e1] px-3 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#e6e6e1] px-3 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             <Minimize2 className='h-4 w-4' aria-hidden /> Quitter le focus
           </button>
@@ -465,14 +465,14 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                 data-testid='mot-pour-mot-card'
                 className={cn(
                   'rounded-3xl border bg-[#ffffff] p-4 shadow-ij-card',
-                  mastered ? 'border-[#1b4d3e]/45' : 'border-[#e6e6e1]',
+                  mastered ? 'border-ij-success/45' : 'border-[#e6e6e1]',
                 )}
               >
                 <div className='flex items-start gap-3'>
                   <div className='min-w-0 flex-1'>
                     <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
                       <PriorityDots item={item} />
-                      <span className='font-ij-mono text-xs font-bold text-[#1b4d3e]'>
+                      <span className='font-ij-mono text-xs font-bold text-ij-accent'>
                         {shortLegalRef(item.legal)}
                       </span>
                       <span className='text-xs font-semibold uppercase tracking-wide text-[#6b6b70]'>
@@ -482,7 +482,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                         className={cn(
                           'rounded-full px-2 py-0.5 text-xs font-bold',
                           entry && new Date(entry.nextReviewAt).getTime() <= now.getTime()
-                            ? 'bg-[#991b1b]/10 text-[#991b1b]'
+                            ? 'bg-ij-danger/10 text-ij-danger'
                             : 'bg-[#f7f7f5] text-[#5f5f64]',
                         )}
                       >
@@ -514,11 +514,11 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                       else grade(item, 'know');
                     }}
                     className={cn(
-                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
+                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                       mastered
-                        ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white'
+                        ? 'border-ij-success bg-ij-success text-white'
                         : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70]',
-                      checkEnabled && !mastered && 'hover:border-[#1b4d3e]/50 hover:text-[#1b4d3e]',
+                      checkEnabled && !mastered && 'hover:border-ij-accent/50 hover:text-ij-accent',
                       !checkEnabled && 'cursor-not-allowed opacity-50',
                     )}
                   >
@@ -541,7 +541,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                       aria-label={`Segments révélés pour ${stripMdBold(item.infraction)}`}
                     >
                       <div
-                        className='h-full w-full origin-left rounded-full bg-[#1b4d3e] transition-transform duration-300 motion-reduce:transition-none'
+                        className='h-full w-full origin-left rounded-full bg-ij-accent transition-transform duration-300 motion-reduce:transition-none'
                         style={{ transform: `scaleX(${total ? revealed / total : 0})` }}
                       />
                     </div>
@@ -554,7 +554,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                               new Map(prev).set(item.id, Math.min(total, revealed + 1)),
                             )
                           }
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 bg-[#f7f7f5] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-accent/40 bg-[#f7f7f5] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:flex-none'
                         >
                           <Eye className='h-4 w-4' aria-hidden />
                           Révéler le segment suivant ({revealed}/{total})
@@ -564,7 +564,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                           onClick={() =>
                             setRevealedCounts((prev) => new Map(prev).set(item.id, total))
                           }
-                          className='inline-flex min-h-11 items-center justify-center rounded-2xl px-3 py-2 text-sm font-bold text-[#5f5f64] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                          className='inline-flex min-h-11 items-center justify-center rounded-2xl px-3 py-2 text-sm font-bold text-[#5f5f64] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                         >
                           Tout révéler
                         </button>
@@ -575,7 +575,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                         onClick={() =>
                           setRevealedCounts((prev) => new Map(prev).set(item.id, 0))
                         }
-                        className='inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                        className='inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                       >
                         <EyeOff className='h-4 w-4' aria-hidden /> Masquer à nouveau
                       </button>
@@ -586,21 +586,21 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                         <button
                           type='button'
                           onClick={() => grade(item, 'know')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/50 bg-white px-4 py-2 text-sm font-bold text-[#1b4d3e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-accent/50 bg-white px-4 py-2 text-sm font-bold text-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:flex-none'
                         >
                           <Check className='h-4 w-4' aria-hidden /> Je savais
                         </button>
                         <button
                           type='button'
                           onClick={() => grade(item, 'review')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#92600a]/50 bg-white px-4 py-2 text-sm font-bold text-ij-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92600a]/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-warning/50 bg-white px-4 py-2 text-sm font-bold text-ij-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-warning/60 sm:flex-none'
                         >
                           <RotateCcw className='h-4 w-4' aria-hidden /> Hésitant
                         </button>
                         <button
                           type='button'
                           onClick={() => grade(item, 'dontKnow')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-[#991b1b]/50 bg-white px-4 py-2 text-sm font-bold text-[#991b1b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991b1b]/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-danger/50 bg-white px-4 py-2 text-sm font-bold text-ij-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-danger/60 sm:flex-none'
                         >
                           <RotateCcw className='h-4 w-4' aria-hidden /> Je ne savais pas
                         </button>
@@ -645,13 +645,13 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
         <button
           type='button'
           onClick={() => setPackCount((n) => n + 1)}
-          className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95'
+          className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white hover:opacity-95'
         >
           Paquet suivant · {Math.min(PACK, orderedRows.length - visibleRows.length)} fiches{' '}
           <ChevronRight className='h-5 w-5' aria-hidden />
         </button>
       ) : scheduleReady && !fullList && orderedRows.length > PACK ? (
-        <p className='mt-4 rounded-2xl border border-[#1b4d3e]/40 bg-white px-4 py-3 text-center text-sm font-semibold text-[#1b4d3e]'>
+        <p className='mt-4 rounded-2xl border border-ij-accent/40 bg-white px-4 py-3 text-center text-sm font-semibold text-ij-accent'>
           File terminée : {orderedRows.length}/{orderedRows.length} fiches vues · {masteredHere}{' '}
           maîtrisées.
         </p>

@@ -26,7 +26,7 @@ export function DocumentSheet({ pdfHref, children, variant = 'paper', className 
     variant === 'paper'
       ? 'border border-[#111113]/10 bg-[#ffffff] text-[#111113] shadow-ij-card shadow-[#111113]/10'
       : variant === 'cream'
-        ? 'border border-[#92600a]/15 bg-[#ffffff] text-[#111113] shadow-ij-card shadow-[#111113]/10'
+        ? 'border border-ij-warning/15 bg-[#ffffff] text-[#111113] shadow-ij-card shadow-[#111113]/10'
         : 'border border-[#e6e6e1] bg-[#ffffff] text-[#111113] shadow-ij-card';
 
   return (
@@ -45,7 +45,7 @@ export function DocumentSheet({ pdfHref, children, variant = 'paper', className 
           download
           target='_blank'
           rel='noopener noreferrer'
-          className='inline-flex items-center gap-1.5 rounded-lg border border-[#92600a]/40 bg-white px-2.5 py-1.5 text-xs font-semibold text-ij-warning transition hover:bg-white '
+          className='inline-flex items-center gap-1.5 rounded-lg border border-ij-warning/40 bg-white px-2.5 py-1.5 text-xs font-semibold text-ij-warning transition hover:bg-white '
         >
           <FileDown className='size-3.5' aria-hidden />
           Télécharger le PDF

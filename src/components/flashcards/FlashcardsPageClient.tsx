@@ -452,7 +452,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
 
       {phase === 'select' && !flashSelectBlocked ? (
         <div className='mx-auto mt-5 max-w-2xl'>
-          <section aria-label='Lancer une session' className='rounded-3xl border border-[#1b4d3e]/30 bg-[#ffffff] p-5 shadow-ij-card'>
+          <section aria-label='Lancer une session' className='rounded-3xl border border-ij-accent/30 bg-[#ffffff] p-5 shadow-ij-card'>
             {previewLoading ? (
               <>
                 <p className='text-sm font-semibold text-[#111113]' aria-live='polite'>Préparation de ta session…</p>
@@ -475,18 +475,18 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
               </>
             )}
             {dueCounts.due > 0 ? (
-              <button type='button' onClick={handleStartDue} className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white hover:opacity-95'>
+              <button type='button' onClick={handleStartDue} className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white hover:opacity-95'>
                 <RotateCcw className='h-5 w-5' aria-hidden /> Réviser ce qui est dû · {dueSessionSize} carte{dueSessionSize > 1 ? 's' : ''}
               </button>
             ) : null}
             <button type='button' disabled={playableCount === 0 || flashRemainingToday === 0 || launching || !preview} onClick={handleStart}
               className={dueCounts.due > 0
-                ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#1b4d3e]/40 px-6 py-2.5 text-sm font-bold text-[#1b4d3e] disabled:cursor-not-allowed disabled:border-[#e6e6e1] disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
-                : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'}>
+                ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-ij-accent/40 px-6 py-2.5 text-sm font-bold text-ij-accent disabled:cursor-not-allowed disabled:border-[#e6e6e1] disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+                : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'}>
               <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : previewLoading ? 'Lancer la session' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
             </button>
             {launchError ? (
-              <p role='alert' className='mt-3 text-sm font-medium text-[#991b1b]'>{launchError}</p>
+              <p role='alert' className='mt-3 text-sm font-medium text-ij-danger'>{launchError}</p>
             ) : null}
             {maxFlashcardsPerDay != null ? (
               <p className='mt-3 text-xs text-[#5f5f64]'>
@@ -497,7 +497,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
           {exempleCarte ? <FlashcardExempleApercu exemple={exempleCarte} /> : null}
           <button type='button' aria-expanded={customOpen} onClick={() => setCustomOpen((v) => !v)}
             className='mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-[#111113]'>
-            <span className='inline-flex items-center gap-2'><Settings2 className='h-4 w-4 text-[#1b4d3e]' aria-hidden /> Personnaliser</span>
+            <span className='inline-flex items-center gap-2'><Settings2 className='h-4 w-4 text-ij-accent' aria-hidden /> Personnaliser</span>
             <ChevronDown className={cn('h-4 w-4 transition', customOpen && 'rotate-180')} aria-hidden />
           </button>
           {customOpen ? (<>
@@ -525,7 +525,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                       className={cn(
                         'inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-150',
                         categoryFilter === cat.value
-                          ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#1b4d3e]'
+                          ? 'border-ij-accent bg-[#e8efe9] text-ij-accent'
                           : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2] hover:bg-[#f1f1ee] hover:text-[#111113]',
                       )}
                     >
@@ -546,7 +546,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                       className={cn(
                         'inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 text-xs font-bold transition-all duration-150',
                         theme === 'all'
-                          ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#1b4d3e]'
+                          ? 'border-ij-accent bg-[#e8efe9] text-ij-accent'
                           : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2] hover:text-[#111113]',
                       )}
                     >
@@ -561,7 +561,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                         className={cn(
                           'inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 text-xs font-bold transition-all duration-150',
                           theme === f.numero
-                            ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#1b4d3e]'
+                            ? 'border-ij-accent bg-[#e8efe9] text-ij-accent'
                             : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2] hover:text-[#111113]',
                         )}
                       >
@@ -584,9 +584,9 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                 <div className='grid grid-cols-3 gap-3'>
                   {(
                     [
-                      { value: 'materiel' as const, label: 'Élément matériel', desc: 'Acte, résultat, lien causal', icon: Layers, active: 'border-[#1b4d3e] bg-[#e8efe9] text-[#111113]', activeIcon: 'text-[#1b4d3e]' },
-                      { value: 'moral' as const, label: 'Élément moral', desc: 'Intention ou imprudence', icon: Brain, active: 'border-[#1b4d3e] bg-[#e8efe9] text-[#111113]', activeIcon: 'text-[#1b4d3e]' },
-                      { value: 'mixed' as const, label: 'Tout mélangé', desc: 'Matériel + moral aléatoire', icon: Shuffle, active: 'border-[#1b4d3e] bg-[#e8efe9] text-[#111113]', activeIcon: 'text-[#1b4d3e]' },
+                      { value: 'materiel' as const, label: 'Élément matériel', desc: 'Acte, résultat, lien causal', icon: Layers, active: 'border-ij-accent bg-[#e8efe9] text-[#111113]', activeIcon: 'text-ij-accent' },
+                      { value: 'moral' as const, label: 'Élément moral', desc: 'Intention ou imprudence', icon: Brain, active: 'border-ij-accent bg-[#e8efe9] text-[#111113]', activeIcon: 'text-ij-accent' },
+                      { value: 'mixed' as const, label: 'Tout mélangé', desc: 'Matériel + moral aléatoire', icon: Shuffle, active: 'border-ij-accent bg-[#e8efe9] text-[#111113]', activeIcon: 'text-ij-accent' },
                     ]
                   ).map((m) => {
                     const Icon = m.icon;
@@ -616,12 +616,12 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
               )}
               {/* ── Messages d'état ── */}
               {preview != null && sourceCount === 0 ? (
-                <p className='rounded-xl border border-[#92600a]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
+                <p className='rounded-xl border border-ij-warning/20 bg-white px-4 py-3 text-sm text-ij-warning'>
                   Aucune flashcard pour ce module pour le moment.
                 </p>
               ) : null}
               {preview != null && sourceCount > 0 && playableCount === 0 ? (
-                <p className='rounded-xl border border-[#92600a]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
+                <p className='rounded-xl border border-ij-warning/20 bg-white px-4 py-3 text-sm text-ij-warning'>
                   Aucune carte pour ce mode — essayez &laquo;&nbsp;Tout mélangé&nbsp;&raquo;.
                 </p>
               ) : null}
@@ -633,7 +633,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                     <span className='text-[#5f5f64]'>
                       {dueCounts.due > 0 ? (
                         <>
-                          <span className='font-bold text-[#1b4d3e]'>{dueCounts.due} à revoir aujourd’hui</span>
+                          <span className='font-bold text-ij-accent'>{dueCounts.due} à revoir aujourd’hui</span>
                           {' · '}
                           {dueCounts.fresh} nouvelles
                         </>
@@ -658,7 +658,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                     type='button'
                     disabled={flashRemainingToday === 0 || launching}
                     onClick={handleStart}
-                    className='w-full rounded-2xl bg-[#1b4d3e] px-8 py-4 text-center text-base font-bold text-[#f7f7f5] shadow-ij-card transition-all duration-200 hover:shadow-ij-card enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+                    className='w-full rounded-2xl bg-ij-accent px-8 py-4 text-center text-base font-bold text-[#f7f7f5] shadow-ij-card transition-all duration-200 hover:shadow-ij-card enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
                   >
                     <span className='relative z-10'>Lancer la session →</span>
                     
@@ -674,7 +674,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
       {phase === 'play' && (
         <div className='mx-auto max-w-lg'>
           <SessionFocus />
-          <button type='button' onClick={handleChangeTheme} className='mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-[#1b4d3e]'>← Quitter la session</button>
+          <button type='button' onClick={handleChangeTheme} className='mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-ij-accent'>← Quitter la session</button>
           {/* Pas d'AnimatePresence mode="wait" : la carte suivante est
               montée (et interactive) dès le changement d'index, son
               animation d'entrée directionnelle est purement visuelle. */}

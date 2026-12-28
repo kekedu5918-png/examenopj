@@ -11,7 +11,7 @@ export function CopiesAnnoteesSection({ epreuve }: { epreuve: CopieAnnotee['epre
   const copie = getCopieAnnotee(epreuve);
   return (
     <section aria-labelledby={`copie-annotee-${epreuve}`} className='mx-auto w-full max-w-3xl px-4 py-10 md:py-14'>
-      <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>Copie annotée · Premium</p>
+      <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Copie annotée · Premium</p>
       <h2
         id={`copie-annotee-${epreuve}`}
         className='[font-family:Georgia,serif] mt-2 text-2xl font-bold leading-snug text-[#111113]'

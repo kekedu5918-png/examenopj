@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { INFRACTIONS_ESSENTIEL } from '@/data/infractions-essentiel';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
 import { buildInfractionSlugMap } from '@/utils/infraction-slug';
@@ -76,8 +77,23 @@ describe('catalogue résumé infractions (page liste)', () => {
     }
   });
 
-  it('pèse moins de la moitié du catalogue complet sérialisé', () => {
+  it('porte la ligne d’essentiel des cartes (étiquette + quoi tronqué)', () => {
+    for (const item of summary) {
+      const essentiel = INFRACTIONS_ESSENTIEL[item.id];
+      expect(essentiel, `essentiel source manquant pour ${item.id}`).toBeTruthy();
+      expect(item.essentiel?.etiquette).toBe(essentiel!.etiquettes?.[0] ?? 'Définition');
+      expect(item.essentiel?.quoi.length).toBeLessThanOrEqual(160);
+      expect(essentiel!.quoi.startsWith(item.essentiel!.quoi.replace(/…$/, ''))).toBe(true);
+    }
+  });
+
+  it('reste sous le budget payload du catalogue complet sérialisé', () => {
+    // Budget relevé de 0,50 à 0,56 le 2026-12-28 (finitions design) :
+    // la ligne d'essentiel des cartes ajoute ~28 Ko mesurés (ratio
+    // constaté 0,546) — un coût assumé et borné par ce plafond, pour
+    // que /infractions apprenne quelque chose dès la liste. Le plafond
+    // reste un garde-fou : toute nouvelle ligne devra le respecter.
     const ratio = JSON.stringify(summary).length / JSON.stringify(full).length;
-    expect(ratio).toBeLessThan(0.5);
+    expect(ratio).toBeLessThan(0.56);
   });
 });

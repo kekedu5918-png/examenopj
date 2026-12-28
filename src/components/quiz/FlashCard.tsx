@@ -73,7 +73,7 @@ export function FlashCard({
               >
                 <div className="flex w-full flex-col items-center gap-4">
                   {category ? (
-                    <span className="rounded-full border border-[color-mix(in_srgb,#1b4d3e_35%,transparent)] bg-[color-mix(in_srgb,#1b4d3e_12%,transparent)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#1b4d3e]">
+                    <span className="rounded-full border border-ij-accent/35 bg-ij-accent/[0.12] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ij-accent">
                       {category}
                     </span>
                   ) : null}
@@ -122,7 +122,7 @@ export function FlashCard({
             >
               <div className="flex w-full flex-col items-center gap-4">
                 {category ? (
-                  <span className="rounded-full border border-[color-mix(in_srgb,#1b4d3e_35%,transparent)] bg-[color-mix(in_srgb,#1b4d3e_12%,transparent)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#1b4d3e]">
+                  <span className="rounded-full border border-ij-accent/35 bg-ij-accent/[0.12] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ij-accent">
                     {category}
                   </span>
                 ) : null}
@@ -167,14 +167,14 @@ export function FlashCard({
           >
             <button
               type="button"
-              className="flex-1 rounded-xl border border-[#1b4d3e]/40 bg-white py-3 text-sm font-semibold text-[#1b4d3e] transition hover:bg-white "
+              className="flex-1 rounded-xl border border-ij-accent/40 bg-white py-3 text-sm font-semibold text-ij-accent transition hover:bg-white "
               onClick={handleKnew}
             >
               ✓ Je savais
             </button>
             <button
               type="button"
-              className="flex-1 rounded-xl border border-[#991b1b]/40 bg-white py-3 text-sm font-semibold text-[#991b1b] transition hover:bg-white "
+              className="flex-1 rounded-xl border border-ij-danger/40 bg-white py-3 text-sm font-semibold text-ij-danger transition hover:bg-white "
               onClick={handleDidntKnow}
             >
               ✗ À revoir

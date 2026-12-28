@@ -15,8 +15,9 @@ export default function PricingError({
       reset={reset}
       logTag='pricing'
       title='Impossible de charger les tarifs'
-      backHref='/pricing'
-      backLabel='Retour aux tarifs'
+      message='Les tarifs n’ont pas pu s’afficher. Réessaie, ou reviens à l’accueil.'
+      backHref='/'
+      backLabel='Retour à l’accueil'
     />
   );
 }

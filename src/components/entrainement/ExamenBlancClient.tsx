@@ -55,7 +55,7 @@ function SujetTimer({ dureeMinutes }: { dureeMinutes: number }) {
       className='sticky top-2 z-30 flex flex-wrap items-center gap-3 rounded-xl border border-[#e6e6e1] bg-[#ffffff]/95 px-4 py-3 shadow-ij-card backdrop-blur'
     >
       <span className='inline-flex items-center gap-2 text-sm font-bold text-[#111113]'>
-        <Timer className='size-5 text-[#1b4d3e]' aria-hidden />
+        <Timer className='size-5 text-ij-accent' aria-hidden />
         <span className='tabular-nums' aria-live='polite'>
           {formatClock(remaining)}
         </span>
@@ -68,7 +68,7 @@ function SujetTimer({ dureeMinutes }: { dureeMinutes: number }) {
           type='button'
           onClick={() => setRunning((r) => !r)}
           disabled={done}
-          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#1b4d3e] px-3 py-2 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
         >
           {running ? <Pause className='size-4' aria-hidden /> : <Play className='size-4' aria-hidden />}
           {running ? 'Pause' : remaining === total ? 'Démarrer' : 'Reprendre'}
@@ -305,14 +305,14 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
   return (
     <div className='space-y-8'>
       <GlassCard padding='p-6' className='border-[#e6e6e1] bg-white'>
-        <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>
+        <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
           {sujet.epreuve} · coefficient {sujet.coefficient} · sujet fictif d’entraînement
         </p>
         <h2 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-[#111113]'>{sujet.titre}</h2>
         <ul className='mt-4 space-y-1.5 text-[15px] leading-relaxed text-[#111113]'>
           {sujet.consignes.map((c) => (
             <li key={c.slice(0, 48)} className='flex gap-2'>
-              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
               <span>{c}</span>
             </li>
           ))}
@@ -328,7 +328,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
         <div className='mt-4 space-y-6'>
           {sujet.sujet.map((bloc) => (
             <div key={bloc.titre}>
-              <h4 className='text-sm font-bold uppercase tracking-wide text-[#1b4d3e]'>{bloc.titre}</h4>
+              <h4 className='text-sm font-bold uppercase tracking-wide text-ij-accent'>{bloc.titre}</h4>
               <div className='[font-family:Georgia,serif] mt-2 space-y-3 text-[15.5px] leading-[1.75] text-[#111113]'>
                 {bloc.paragraphes.map((p) => (
                   <p key={p.slice(0, 48)}>{p}</p>
@@ -362,7 +362,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               ? 'Chapeau : identité, qualification, cadre, saisine…\n\nDéroulé : …\n\nSuites : …'
               : 'Introduction…\n\nI. …\n\nII. …\n\nConclusion…'
           }
-          className='mt-3 w-full rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-[15.5px] leading-relaxed text-[#111113] placeholder:text-[#5f5f64] focus:border-[#1b4d3e] focus:outline-none read-only:bg-[#f7f7f5]'
+          className='mt-3 w-full rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-[15.5px] leading-relaxed text-[#111113] placeholder:text-[#5f5f64] focus:border-ij-accent focus:outline-none read-only:bg-[#f7f7f5]'
         />
         <p className='mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#5f5f64]' aria-live='polite'>
           <span>
@@ -389,7 +389,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               return (
                 <li key={q.id}>
                   <GlassCard padding='p-4' className='border-[#e6e6e1] bg-white'>
-                    <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>
+                    <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
                       Question {index + 1} · {q.membre}
                     </p>
                     <p className='[font-family:Georgia,serif] mt-1 text-[15.5px] font-bold leading-relaxed text-[#111113]'>
@@ -407,14 +407,14 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                       readOnly={submitted}
                       rows={3}
                       placeholder='Ta réponse, en quelques phrases précises…'
-                      className='mt-3 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-[15px] leading-relaxed text-[#111113] placeholder:text-[#5f5f64] focus:border-[#1b4d3e] focus:outline-none read-only:bg-[#f7f7f5]'
+                      className='mt-3 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-[15px] leading-relaxed text-[#111113] placeholder:text-[#5f5f64] focus:border-ij-accent focus:outline-none read-only:bg-[#f7f7f5]'
                     />
                     {q.relances.slice(0, revealed).map((relance) => (
                       <p
                         key={relance.slice(0, 48)}
-                        className='mt-3 border-l-2 border-[#1b4d3e] pl-3 text-sm leading-relaxed text-[#111113]'
+                        className='mt-3 border-l-2 border-ij-accent pl-3 text-sm leading-relaxed text-[#111113]'
                       >
-                        <span className='font-bold text-[#1b4d3e]'>Relance du {q.membre.toLowerCase()} :</span>{' '}
+                        <span className='font-bold text-ij-accent'>Relance du {q.membre.toLowerCase()} :</span>{' '}
                         {relance}
                       </p>
                     ))}
@@ -434,7 +434,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                     ) : null}
                     {attendu ? (
                       <p className='mt-3 rounded-lg bg-[#e8efe9] px-3 py-2 text-sm leading-relaxed text-[#111113]'>
-                        <span className='font-bold text-[#1b4d3e]'>Attendu du jury :</span> {attendu}
+                        <span className='font-bold text-ij-accent'>Attendu du jury :</span> {attendu}
                       </p>
                     ) : null}
                   </GlassCard>
@@ -483,7 +483,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                 type='button'
                 onClick={handleSubmit}
                 disabled={submitting}
-                className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+                className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
               >
                 <Send className='size-4' aria-hidden />
                 {submitting ? 'Soumission…' : 'Oui, soumettre'}
@@ -494,7 +494,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
           <button
             type='button'
             onClick={() => setConfirmSubmit(true)}
-            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:opacity-90'
+            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:opacity-90'
           >
             <Send className='size-4' aria-hidden />
             Soumettre ma copie et révéler le corrigé
@@ -532,7 +532,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               Grille de correction, {totalPoints} points
             </h3>
             {correction.grilleTitre ? (
-              <p className='mt-2 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 text-sm font-semibold text-[#1b4d3e]'>
+              <p className='mt-2 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 text-sm font-semibold text-ij-accent'>
                 {correction.grilleTitre}
               </p>
             ) : null}
@@ -542,7 +542,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                   <GlassCard padding='p-4'>
                     <p className='flex items-baseline justify-between gap-3 text-sm font-bold text-[#111113]'>
                       <span>{g.critere}</span>
-                      <span className='shrink-0 rounded-full bg-[#e8efe9] px-2.5 py-0.5 text-xs font-bold text-[#1b4d3e]'>
+                      <span className='shrink-0 rounded-full bg-[#e8efe9] px-2.5 py-0.5 text-xs font-bold text-ij-accent'>
                         {g.points} pt{g.points > 1 ? 's' : ''}
                       </span>
                     </p>
@@ -560,7 +560,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
             <div className='mt-4 space-y-6'>
               {correction.corrige.map((bloc) => (
                 <div key={bloc.titre}>
-                  <h4 className='text-sm font-bold uppercase tracking-wide text-[#1b4d3e]'>{bloc.titre}</h4>
+                  <h4 className='text-sm font-bold uppercase tracking-wide text-ij-accent'>{bloc.titre}</h4>
                   <div className='[font-family:Georgia,serif] mt-2 space-y-3 text-[15.5px] leading-[1.75] text-[#111113]'>
                     {bloc.paragraphes.map((p) => (
                       <p key={p.slice(0, 48)}>{p}</p>
@@ -575,7 +575,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                               <th
                                 key={c}
                                 scope='col'
-                                className='border-b border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 align-top font-bold text-[#1b4d3e]'
+                                className='border-b border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 align-top font-bold text-ij-accent'
                               >
                                 {c}
                               </th>
@@ -613,7 +613,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                       type='checkbox'
                       checked={Boolean(checked[i])}
                       onChange={(e) => setChecked((prev) => ({ ...prev, [i]: e.target.checked }))}
-                      className='mt-0.5 size-5 shrink-0 accent-[#1b4d3e]'
+                      className='mt-0.5 size-5 shrink-0 accent-ij-accent'
                     />
                     <span className={cn(checked[i] && 'text-[#5f5f64] line-through')}>{q}</span>
                   </label>
@@ -637,7 +637,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                           type='checkbox'
                           checked={Boolean(controleChecked[item])}
                           onChange={(e) => setControleChecked((prev) => ({ ...prev, [item]: e.target.checked }))}
-                          className='mt-0.5 size-5 shrink-0 accent-[#1b4d3e]'
+                          className='mt-0.5 size-5 shrink-0 accent-ij-accent'
                         />
                         <span className={cn(controleChecked[item] && 'text-[#5f5f64] line-through')}>{item}</span>
                       </label>
@@ -655,7 +655,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                 </p>
                 <a
                   href='/methodologie/copies-annotees'
-                  className='mt-2 inline-flex min-h-11 items-center rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5]'
+                  className='mt-2 inline-flex min-h-11 items-center rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5]'
                 >
                   Voir les copies de calibration annotées
                 </a>
@@ -693,7 +693,7 @@ export function ExamenBlancClient({ jeux, sujets }: Props) {
             className={cn(
               'min-h-11 rounded-xl border px-4 py-3 text-left text-sm font-semibold',
               jeu.id === activeJeu
-                ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#111113]'
+                ? 'border-ij-accent/50 bg-[#e8efe9] text-[#111113]'
                 : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64]',
             )}
           >
@@ -713,7 +713,7 @@ export function ExamenBlancClient({ jeux, sujets }: Props) {
             className={cn(
               'min-h-11 rounded-xl border px-4 py-3 text-left text-sm font-semibold',
               s.id === active?.id
-                ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#111113]'
+                ? 'border-ij-accent/50 bg-[#e8efe9] text-[#111113]'
                 : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64]',
             )}
           >

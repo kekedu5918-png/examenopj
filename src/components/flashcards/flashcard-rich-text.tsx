@@ -7,7 +7,7 @@ function parseItalicSegment(segment: string, keyBase: string): ReactNode {
   return parts.map((p, i) => {
     if (p.length >= 2 && p.startsWith('*') && p.endsWith('*')) {
       return (
-        <em key={`${keyBase}-i-${i}`} className='italic text-[#1b4d3e]'>
+        <em key={`${keyBase}-i-${i}`} className='italic text-ij-accent'>
           {p.slice(1, -1)}
         </em>
       );

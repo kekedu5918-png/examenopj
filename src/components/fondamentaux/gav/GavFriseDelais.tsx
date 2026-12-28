@@ -8,6 +8,7 @@ import {
   GAV_FRISE_REPERES,
   type GavRegimeFrise,
 } from '@/data/gav-comparateur';
+import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 
 /**
  * Frise des délais de garde à vue à échelle linéaire vraie (lot
@@ -88,7 +89,7 @@ export function GavFriseDelais({ regimes }: { regimes: GavRegimeFrise[] }) {
                     left: `${frisePourcent(r.baseHeures)}%`,
                     width: `${frisePourcent(r.prolongationHeures)}%`,
                     background:
-                      'repeating-linear-gradient(45deg, #1b4d3e 0 6px, #2c6a55 6px, #2c6a55 12px)',
+                      `repeating-linear-gradient(45deg, ${SEMANTIC_COLORS.accent} 0 6px, #2c6a55 6px, #2c6a55 12px)`,
                     borderTopRightRadius: '999px',
                     borderBottomRightRadius: '999px',
                   }}

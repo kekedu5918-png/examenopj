@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode,useEffect, useRef, useState } from 'react';
-import { ChevronRight, RotateCcw, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 
 import {
   INFRACTION_FAMILY_OPTIONS,
@@ -50,7 +50,7 @@ const FAMILY_CHIP_LABELS: Record<InfractionFamily, string> = {
 };
 
 const chipBase =
-  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none';
+  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none';
 
 /**
  * Rangée de puces défilante AVEC indice visible (chantier mobile D2,
@@ -106,7 +106,7 @@ function HintedScrollRow({
           data-testid='chip-row-scroll-hint'
           className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#ffffff] via-[#ffffff]/90 to-transparent pl-8'
         >
-          <span className='flex h-6 w-6 items-center justify-center rounded-full bg-[#1b4d3e] text-white shadow'>
+          <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow'>
             <ChevronRight className='h-4 w-4' />
           </span>
         </div>
@@ -115,7 +115,7 @@ function HintedScrollRow({
   );
 }
 const chipIdle = 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64] hover:text-[#111113]';
-const chipActive = 'border-[#1b4d3e] bg-[#1b4d3e] text-white';
+const chipActive = 'border-ij-accent bg-ij-accent text-white';
 
 /**
  * Zone de contrôles UNIQUE de /infractions (revue générale, chantier 1 — R3) :
@@ -145,11 +145,24 @@ export function InfractionsControlBar({
   onReset,
 }: Props) {
   const showNature = natureCounts['a-verifier'] < total / 2;
+  // Lot design « finitions » (2026-12-28) : sur mobile, les rangées de
+  // filtres et le choix de vue vivent dans un panneau replié par défaut
+  // — la barre épinglée ne garde que la recherche et la rangée méta
+  // (bouton Filtres, compteur, réinitialisation), ce qui rend ~110 px
+  // de hauteur utile pendant le défilement (la barre occupait
+  // ~34–36 % du viewport à 390 px). Sur desktop (sm+), le panneau est
+  // toujours déplié. Aucun filtre n'est supprimé : le bouton annonce
+  // le nombre de filtres actifs quand le panneau est fermé.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeFilterCount =
+    (familyFilter !== 'all' ? 1 : 0) +
+    (prioriteTier !== 'all' ? 1 : 0) +
+    (natureFilter !== 'all' ? 1 : 0);
 
   return (
     <div
       data-testid='infractions-control-bar'
-      className='sticky top-[65px] z-30 mb-3 space-y-2 rounded-3xl border border-[#e6e6e1] bg-[#ffffff]/95 p-2.5 shadow-ij-card backdrop-blur'
+      className='sticky top-[65px] z-30 mb-3 space-y-1.5 rounded-3xl border border-[#e6e6e1] bg-[#ffffff]/95 p-2 shadow-ij-card backdrop-blur sm:space-y-2 sm:p-2.5'
     >
       <div className='relative'>
         <label htmlFor='inf-search' className='sr-only'>
@@ -168,20 +181,25 @@ export function InfractionsControlBar({
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder='Rechercher : vol, 223-1…'
-          className='min-h-11 w-full rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] py-2.5 pl-12 pr-12 text-base text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#1b4d3e] focus:ring-2 focus:ring-[#1b4d3e]/25 [&::-webkit-search-cancel-button]:hidden'
+          className='min-h-11 w-full rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] py-2.5 pl-12 pr-12 text-base text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25 [&::-webkit-search-cancel-button]:hidden'
         />
         {query ? (
           <button
             type='button'
             onClick={() => onQueryChange('')}
             aria-label='Effacer la recherche'
-            className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-2xl text-[#5f5f64] transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1b4d3e]/60'
+            className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-2xl text-[#5f5f64] transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/60'
           >
             <X className='h-5 w-5' aria-hidden />
           </button>
         ) : null}
       </div>
 
+      <div
+        id='infractions-filtres-panel'
+        data-testid='infractions-filters-panel'
+        className={cn('space-y-2', filtersOpen ? 'block' : 'hidden', 'sm:block')}
+      >
       <HintedScrollRow ariaLabel='Filtrer par famille'>
         {INFRACTION_FAMILY_OPTIONS.map((opt) => {
           const active = familyFilter === opt.id;
@@ -271,8 +289,30 @@ export function InfractionsControlBar({
         ) : null}
       </HintedScrollRow>
 
+      {viewToggle ? <div className='flex'>{viewToggle}</div> : null}
+      </div>
+
       <div className='flex flex-wrap items-center gap-2 border-t border-[#e6e6e1] pt-2'>
-        {viewToggle}
+        <button
+          type='button'
+          data-testid='infractions-filters-toggle'
+          aria-expanded={filtersOpen}
+          aria-controls='infractions-filtres-panel'
+          onClick={() => setFiltersOpen((open) => !open)}
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#111113] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:hidden'
+        >
+          <SlidersHorizontal className='h-4 w-4' aria-hidden />
+          Filtres
+          {activeFilterCount > 0 ? (
+            <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ij-accent px-1 text-[11px] font-bold text-white'>
+              {activeFilterCount}
+            </span>
+          ) : null}
+          <ChevronDown
+            className={cn('h-4 w-4 transition-transform', filtersOpen && 'rotate-180')}
+            aria-hidden
+          />
+        </button>
         <p className='ml-auto flex items-center gap-2 text-sm font-semibold text-[#111113]' aria-live='polite'>
           <span className='tabular-nums'>
             {visibleCount < filteredCount
@@ -287,7 +327,7 @@ export function InfractionsControlBar({
           <button
             type='button'
             onClick={onReset}
-            className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             <RotateCcw className='h-3.5 w-3.5' aria-hidden /> Réinitialiser
           </button>

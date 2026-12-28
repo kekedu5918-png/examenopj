@@ -52,7 +52,7 @@ export function FicheAutoTestElements({
         <div>
           <h2
             id='auto-test-elements-titre'
-            className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'
+            className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'
           >
             À toi : matériel ou moral ?
           </h2>
@@ -86,7 +86,7 @@ export function FicheAutoTestElements({
           <p>
             <Link
               href='/infractions'
-              className='inline-flex min-h-[44px] items-center font-semibold text-[#1b4d3e] underline underline-offset-2'
+              className='inline-flex min-h-[44px] items-center font-semibold text-ij-accent underline underline-offset-2'
             >
               Ouvrir le Par cœur
             </Link>
@@ -125,10 +125,10 @@ function ElementItem({
 
   const optionClass = (categorie: 'materiel' | 'moral') => {
     const base =
-      'min-h-[44px] rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1b4d3e] disabled:cursor-default';
-    if (!chosen) return `${base} border-[#e3e6e2] bg-white text-[#111113] hover:border-[#1b4d3e]/50`;
+      'min-h-[44px] rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent disabled:cursor-default';
+    if (!chosen) return `${base} border-[#e3e6e2] bg-white text-[#111113] hover:border-ij-accent/50`;
     if (categorie === item.categorie)
-      return `${base} border-[#1b4d3e] bg-[#e8efe9] text-[#111113]`;
+      return `${base} border-ij-accent bg-[#e8efe9] text-[#111113]`;
     if (categorie === chosen)
       return `${base} border-[#8a2f23]/60 bg-[#f6e9e6] text-[#111113]`;
     return `${base} border-[#e3e6e2] bg-white text-[#5f5f64]`;
@@ -169,7 +169,7 @@ function ElementItem({
           <p>
             <strong>{isCorrect ? 'Exact. ' : 'Non. '}</strong>
             C’est un {categorieLabel} de la fiche : « {item.element} » —{' '}
-            <a href={`#${sectionId}`} className='font-semibold text-[#1b4d3e] underline underline-offset-2'>
+            <a href={`#${sectionId}`} className='font-semibold text-ij-accent underline underline-offset-2'>
               le revoir dans la section {categorieLabel}
             </a>
             .

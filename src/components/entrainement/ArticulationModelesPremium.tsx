@@ -61,7 +61,7 @@ export function ArticulationModeleIncidente() {
             <p className='font-sans text-lg font-bold text-[#111113]'>Enquête incidente</p>
             <p className='mt-1 text-xs text-[#5f5f64]'>Changement de cadre en cours d&apos;enquête</p>
           </div>
-          <div className='rounded-lg border border-[#1b4d3e]/20 bg-[#e8efe9] p-4 text-sm text-[#111113]'>
+          <div className='rounded-lg border border-ij-accent/20 bg-[#e8efe9] p-4 text-sm text-[#111113]'>
             <p className='font-semibold text-[#111113]'>Principe</p>
             <p className='mt-2'>
               Une enquête incidente survient lorsqu&apos;au cours d&apos;une enquête principale (ex. flagrance),
@@ -72,10 +72,10 @@ export function ArticulationModeleIncidente() {
           <div>
             <p className='mb-2 font-sans text-xs font-bold uppercase tracking-wide text-[#5f5f64]'>Règles de numérotation</p>
             <ul className='space-y-2 text-[#5f5f64]'>
-              <li className='flex gap-2'><span className='text-[#1b4d3e]'>→</span>La numérotation repart de <strong className='text-[#111113]'>01</strong> dans la nouvelle procédure incidente</li>
-              <li className='flex gap-2'><span className='text-[#1b4d3e]'>→</span>Chaque procédure dispose de son propre <strong className='text-[#111113]'>numéro de procédure</strong></li>
-              <li className='flex gap-2'><span className='text-[#1b4d3e]'>→</span>Un <strong className='text-[#111113]'>CR téléphonique parquet</strong> est obligatoire pour informer de l&apos;ouverture de la procédure incidente</li>
-              <li className='flex gap-2'><span className='text-[#1b4d3e]'>→</span>Les deux procédures sont ensuite <strong className='text-[#111113]'>jointes</strong> dans le même bordereau de transmission</li>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>La numérotation repart de <strong className='text-[#111113]'>01</strong> dans la nouvelle procédure incidente</li>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>Chaque procédure dispose de son propre <strong className='text-[#111113]'>numéro de procédure</strong></li>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>Un <strong className='text-[#111113]'>CR téléphonique parquet</strong> est obligatoire pour informer de l&apos;ouverture de la procédure incidente</li>
+              <li className='flex gap-2'><span className='text-ij-accent'>→</span>Les deux procédures sont ensuite <strong className='text-[#111113]'>jointes</strong> dans le même bordereau de transmission</li>
             </ul>
           </div>
           <div className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] p-4'>

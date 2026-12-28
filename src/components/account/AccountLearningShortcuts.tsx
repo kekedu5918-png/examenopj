@@ -34,8 +34,8 @@ export function AccountLearningShortcuts() {
             href={href}
             className={cn(
               'group flex h-full flex-col rounded-xl border border-[#e6e6e1] bg-[#f7f7f5]/70 p-4 transition-all',
-              'hover:border-[#1b4d3e]/35 hover:shadow-md hover:shadow-[#111113]/5',
-              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b4d3e]/60',
+              'hover:border-ij-accent/35 hover:shadow-md hover:shadow-[#111113]/5',
+              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ij-accent/60',
               ' ',
             )}
           >

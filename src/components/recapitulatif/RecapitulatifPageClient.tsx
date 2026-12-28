@@ -65,7 +65,7 @@ function RecapRowMobileCard({
   const pTier = (row.priorite ?? 'secours') as RecapPriorite;
   return (
     <article className='overflow-hidden rounded-2xl border border-[#e6e6e1] bg-white shadow-ij-card ring-1 ring-[#e6e6e1]'>
-      <div className='border-b border-[#e6e6e1] bg-[#1b4d3e] px-4 py-3'>
+      <div className='border-b border-[#e6e6e1] bg-ij-accent px-4 py-3'>
         <div className='flex flex-wrap items-center gap-2'>
           <span
             className={cn(
@@ -84,21 +84,21 @@ function RecapRowMobileCard({
         ) : null}
       </div>
       <div className='space-y-3 p-4'>
-        <div className='rounded-xl border border-[#1b4d3e]/20 bg-[#e8efe9] px-3 py-2 text-xs text-[#1b4d3e]'>
-          <p className='text-[9px] font-bold uppercase tracking-wide text-[#1b4d3e]/90'>Élément légal</p>
+        <div className='rounded-xl border border-ij-accent/20 bg-[#e8efe9] px-3 py-2 text-xs text-ij-accent'>
+          <p className='text-[9px] font-bold uppercase tracking-wide text-ij-accent/90'>Élément légal</p>
           <div className='mt-1'>
             <CellPlain text={row.legal} compact={compact} />
           </div>
         </div>
         <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <div className='rounded-xl border border-[#1b4d3e]/20 bg-white px-3 py-2'>
-            <p className='text-[9px] font-bold uppercase tracking-wide text-[#1b4d3e]'>Élément matériel</p>
+          <div className='rounded-xl border border-ij-accent/20 bg-white px-3 py-2'>
+            <p className='text-[9px] font-bold uppercase tracking-wide text-ij-accent'>Élément matériel</p>
             <div className='mt-1'>
               <RecapBulletCell text={row.materiel} compact={compact} density='compact' />
             </div>
           </div>
-          <div className='rounded-xl border border-[#1b4d3e]/20 bg-[#e8efe9] px-3 py-2'>
-            <p className='text-[9px] font-bold uppercase tracking-wide text-[#1b4d3e]/90'>Élément moral</p>
+          <div className='rounded-xl border border-ij-accent/20 bg-[#e8efe9] px-3 py-2'>
+            <p className='text-[9px] font-bold uppercase tracking-wide text-ij-accent/90'>Élément moral</p>
             <div className='mt-1'>
               <RecapBulletCell text={row.moral} compact={compact} density='compact' />
             </div>
@@ -165,7 +165,7 @@ export function RecapitulatifPageClient({
     >
       <SectionTitle
         badge='SYNTHÈSE'
-        badgeClassName='text-[#1b4d3e] print:border print:border-[#e6e6e1]'
+        badgeClassName='text-ij-accent print:border print:border-[#e6e6e1]'
         title='Récapitulatif'
         titleGradient
         size='display'
@@ -191,7 +191,7 @@ export function RecapitulatifPageClient({
               onClick={() => setFilter(v)}
               className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
                 filter === v
-                  ? 'border-[#1b4d3e]/50 bg-white text-[#1b4d3e]'
+                  ? 'border-ij-accent/50 bg-white text-ij-accent'
                   : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]'
               }`}
             >
@@ -235,7 +235,7 @@ export function RecapitulatifPageClient({
             className={cn(
               'rounded-xl border px-4 py-2 text-sm font-medium transition',
               !vueConcours
-                ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#1b4d3e]'
+                ? 'border-ij-accent/50 bg-[#e8efe9] text-ij-accent'
                 : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]',
             )}
           >
@@ -247,7 +247,7 @@ export function RecapitulatifPageClient({
             className={cn(
               'rounded-xl border px-4 py-2 text-sm font-medium transition',
               vueConcours
-                ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#1b4d3e]'
+                ? 'border-ij-accent/50 bg-[#e8efe9] text-ij-accent'
                 : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]',
             )}
           >

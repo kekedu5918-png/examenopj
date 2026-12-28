@@ -51,7 +51,7 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
   return (
     <section aria-label='Familles d’infractions' className='mb-2 sm:mb-3'>
       <div className='mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
-        <h2 className='text-sm font-bold uppercase tracking-[0.12em] text-[#1b4d3e]'>
+        <h2 className='text-sm font-bold uppercase tracking-[0.12em] text-ij-accent'>
           Par famille
         </h2>
         <p className='text-sm text-[#5f5f64]' aria-live='polite'>
@@ -80,10 +80,10 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
               onClick={() => onSelect(family.id)}
               className={cn(
                 'flex min-h-12 shrink-0 items-center gap-2 rounded-full border py-2 pl-2 pr-2.5 text-left shadow-ij-card transition duration-200 motion-reduce:transition-none sm:min-h-[60px] sm:gap-2.5 sm:rounded-[1.25rem] sm:p-2.5',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/70 focus-visible:ring-offset-2',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/70 focus-visible:ring-offset-2',
                 active
-                  ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white'
-                  : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-[#1b4d3e]/45 hover:bg-[#e8efe9]/60',
+                  ? 'border-ij-accent bg-ij-accent text-white'
+                  : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-ij-accent/45 hover:bg-[#e8efe9]/60',
               )}
             >
               <span
@@ -92,7 +92,7 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
                   'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border sm:h-9 sm:w-9',
                   active
                     ? 'border-white/30 bg-white/15 text-white'
-                    : 'border-[#1b4d3e]/20 bg-[#e8efe9] text-[#1b4d3e]',
+                    : 'border-ij-accent/20 bg-[#e8efe9] text-ij-accent',
                 )}
               >
                 <Icon className='h-4 w-4 sm:h-5 sm:w-5' />
@@ -114,7 +114,7 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
               <span
                 className={cn(
                   'shrink-0 rounded-full px-2 py-1 text-xs font-black tabular-nums',
-                  active ? 'bg-white/20 text-white' : 'bg-[#f1f1ee] text-[#1b4d3e]',
+                  active ? 'bg-white/20 text-white' : 'bg-[#f1f1ee] text-ij-accent',
                 )}
               >
                 {count}

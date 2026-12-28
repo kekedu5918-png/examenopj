@@ -77,7 +77,7 @@ function CopieCard({ copie, etiquette }: { copie: CopieCalibration; etiquette: s
     <article className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
         <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>{niveauLabel}</h4>
-        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-sm font-bold text-[#1b4d3e]'>
+        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-sm font-bold text-ij-accent'>
           {String(copie.noteIndicative).replace('.', ',')}/20
         </span>
       </div>
@@ -97,7 +97,7 @@ function CopieCard({ copie, etiquette }: { copie: CopieCalibration; etiquette: s
           <blockquote key={i} className='rounded-xl bg-[#f7f7f5] p-3'>
             <p className='text-sm italic leading-relaxed text-[#111113]'>{a.extrait}</p>
             <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
-              <strong className='text-[#1b4d3e]'>
+              <strong className='text-ij-accent'>
                 {a.type === 'point-fort' ? 'Point fort' : a.type === 'erreur' ? 'Erreur' : 'Méthode'} —{' '}
                 {FAMILLE_LABELS[a.famille]} :
               </strong>{' '}
@@ -131,7 +131,7 @@ export function CopieModeleSuiteUnlock({ children }: { children: ReactNode }) {
             </p>
           ))}
           <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
-            <strong className='text-[#1b4d3e]'>Annotation — {s.bareme} :</strong> {s.annotation}
+            <strong className='text-ij-accent'>Annotation — {s.bareme} :</strong> {s.annotation}
           </p>
         </div>
       ))}

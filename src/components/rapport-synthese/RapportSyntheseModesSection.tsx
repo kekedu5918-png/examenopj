@@ -29,7 +29,7 @@ export function RapportSyntheseModesSection() {
         </h2>
         <p className='mt-2 text-sm text-[#5f5f64]'>
           Structure conforme à la trame du modèle de formation ({TRAME_RAPPORT_REFERENCE}). PDF :{' '}
-          <Link href='/api/premium/docs/docs/rapport-synthese-officiel.pdf' className='text-[#1b4d3e] hover:underline' target='_blank' rel='noopener noreferrer'>
+          <Link href='/api/premium/docs/docs/rapport-synthese-officiel.pdf' className='text-ij-accent hover:underline' target='_blank' rel='noopener noreferrer'>
             rapport-synthese-officiel.pdf
           </Link>
           . </p>

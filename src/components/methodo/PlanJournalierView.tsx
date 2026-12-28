@@ -34,7 +34,7 @@ export function PlanJournalierView({
             <li key={j.date} className='rounded-2xl border border-[#e6e6e1] bg-white p-4'>
               <div className='flex flex-wrap items-baseline justify-between gap-2'>
                 <p className={`${SERIF} text-base font-bold capitalize text-[#111113]`}>{j.label}</p>
-                <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-[#1b4d3e]'>
+                <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-ij-accent'>
                   {j.dureeMinutes > 0 ? `${j.dureeMinutes} min` : 'repos protégé'}
                   {j.plafonnee ? ' · plafonné' : ''}
                 </span>

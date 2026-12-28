@@ -80,7 +80,7 @@ function Row({
   const displayedValue = useAnimatedValueText(value);
   return (
     <div className='flex gap-3 py-3 first:pt-0 last:pb-0'>
-      <span className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8efe9] text-[#1b4d3e]' aria-hidden>
+      <span className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8efe9] text-ij-accent' aria-hidden>
         {icon}
       </span>
       <div className='min-w-0'>
@@ -133,7 +133,7 @@ function SectionCount({ value, ariaLabel }: { value: number; ariaLabel: string }
   const displayed = useAnimatedCounter(value);
   return (
     <span
-      className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-bold tabular-nums text-[#1b4d3e]'
+      className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-bold tabular-nums text-ij-accent'
       role='text'
       aria-label={ariaLabel}
     >
@@ -254,7 +254,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
           };
 
   const actionClass =
-    'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60';
+    'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60';
 
   return (
     <section
@@ -294,7 +294,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
       {summary.namedErrors.length > 0 ? (
         <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
           <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
-            <ListChecks className='size-4 text-[#1b4d3e]' aria-hidden />
+            <ListChecks className='size-4 text-ij-accent' aria-hidden />
             Erreurs de cette session, une par une
             <SectionCount
               value={summary.namedErrors.length}
@@ -312,7 +312,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
                 <p className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#5f5f64]'>
                   <span>{error.pointLabel}</span>
                   {error.reference ? <span>· {error.reference}</span> : null}
-                  <span className='rounded-full bg-white px-2 py-0.5 font-semibold text-[#1b4d3e] ring-1 ring-[#1b4d3e]/25'>
+                  <span className='rounded-full bg-white px-2 py-0.5 font-semibold text-ij-accent ring-1 ring-ij-accent/25'>
                     À re-tester
                   </span>
                 </p>
@@ -324,7 +324,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
       {retest.resolved.length > 0 ? (
         <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
           <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
-            <CheckCircle2 className='size-4 text-[#1b4d3e]' aria-hidden />
+            <CheckCircle2 className='size-4 text-ij-accent' aria-hidden />
             Corrigées à froid
             <SectionCount
               value={retest.resolved.length}
@@ -335,7 +335,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
             {retest.resolved.map((record) => (
               <li key={record.itemKey} className='text-sm leading-relaxed text-[#111113]'>
                 {record.label}{' '}
-                <span className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-semibold text-[#1b4d3e]'>
+                <span className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-semibold text-ij-accent'>
                   Corrigée
                 </span>
               </li>
@@ -347,9 +347,9 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
         </div>
       ) : null}
       {retest.candidate && !retest.decided ? (
-        <div className='mt-4 rounded-xl border border-[#1b4d3e]/30 bg-[#f7f7f5] px-4 py-4'>
+        <div className='mt-4 rounded-xl border border-ij-accent/30 bg-[#f7f7f5] px-4 py-4'>
           <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
-            <Sparkles className='size-4 text-[#1b4d3e]' aria-hidden />
+            <Sparkles className='size-4 text-ij-accent' aria-hidden />
             Une session ciblée demain ?
           </p>
           <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
@@ -364,14 +364,14 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
             <button
               type='button'
               onClick={() => decideTomorrow(true)}
-              className='min-h-11 rounded-xl bg-[#1b4d3e] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+              className='min-h-11 rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Oui, demain
             </button>
             <button
               type='button'
               onClick={() => decideTomorrow(false)}
-              className='min-h-11 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#111113] ring-1 ring-[#e6e6e1] transition hover:bg-[#f7f7f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+              className='min-h-11 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#111113] ring-1 ring-[#e6e6e1] transition hover:bg-[#f7f7f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Non merci
             </button>

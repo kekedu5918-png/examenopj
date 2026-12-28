@@ -13,6 +13,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { useToast } from '@/components/ui/use-toast';
 import type { SujetRedactionPV, SujetRedactionPVServi } from '@/data/sujets-redaction-pv';
 import { useSessionFocus } from '@/hooks/use-session-focus';
+import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 import { PV_CATEGORIE_META, PV_CATEGORIES_ORDER } from '@/lib/pv-categories';
 import type { ModelePVServi, PVCategorie } from '@/types/pv';
 import { cn } from '@/utils/cn';
@@ -42,9 +43,9 @@ const DIFF_LABEL: Record<SujetRedactionPV['difficulte'], string> = {
 };
 
 const DIFF_BADGE: Record<SujetRedactionPV['difficulte'], string> = {
-  debutant: 'border-[#1b4d3e]/40 bg-white text-[#1b4d3e]',
-  intermediaire: 'border-[#92600a]/40 bg-white text-ij-warning',
-  avance: 'border-[#991b1b]/40 bg-white text-[#991b1b]',
+  debutant: 'border-ij-accent/40 bg-white text-ij-accent',
+  intermediaire: 'border-ij-warning/40 bg-white text-ij-warning',
+  avance: 'border-ij-danger/40 bg-white text-ij-danger',
 };
 
 function formatElapsed(totalSec: number): string {
@@ -96,7 +97,7 @@ function NoteCircle({ note }: { note: number }) {
   const c = 2 * Math.PI * r;
   const pct = Math.min(20, Math.max(0, note)) / 20;
   const dash = c * pct;
-  const color = note >= 15 ? '#1b4d3e' : note >= 10 ? '#92600a' : '#991b1b';
+  const color = note >= 15 ? SEMANTIC_COLORS.success : note >= 10 ? SEMANTIC_COLORS.warning : SEMANTIC_COLORS.danger;
   return (
     <div className='relative mx-auto h-36 w-36'>
       <svg className='-rotate-90 transform' viewBox='0 0 120 120' aria-hidden>
@@ -172,7 +173,7 @@ export function RedactionPVAtelierClient({ initialSujetId, initialModeleSlug }: 
         <p className='text-sm font-medium text-[#111113]'>{loadError}</p>
         <Link
           href='/pricing'
-          className='mt-6 inline-flex rounded-lg bg-[#1b4d3e] px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
+          className='mt-6 inline-flex rounded-lg bg-ij-accent px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
         >
           Passer Premium
         </Link>
@@ -500,7 +501,7 @@ function RedactionPVAtelierInner({
                   className={cn(
                     'w-full rounded-xl border p-3 text-left transition-colors',
                     s.id === sujet.id
-                      ? 'border-[#1b4d3e] bg-[#e8efe9] ring-1 ring-[#1b4d3e]/25'
+                      ? 'border-ij-accent bg-[#e8efe9] ring-1 ring-ij-accent/25'
                       : 'border-[#e6e6e1] bg-[#ffffff] hover:border-[#c9c9c2]',
                   )}
                 >
@@ -596,7 +597,7 @@ function RedactionPVAtelierInner({
               {sujet.titre}
             </span>
             {chronoOn ? (
-              <span className='shrink-0 font-mono-label text-xs tabular-nums text-[#1b4d3e]'>
+              <span className='shrink-0 font-mono-label text-xs tabular-nums text-ij-accent'>
                 {formatElapsed(chronoSec)}
               </span>
             ) : null}
@@ -640,7 +641,7 @@ function RedactionPVAtelierInner({
                 Commencer
               </Button>
             ) : (
-              <div className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 font-mono-label text-sm tabular-nums text-[#1b4d3e]'>
+              <div className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 font-mono-label text-sm tabular-nums text-ij-accent'>
                 {formatElapsed(chronoSec)}
               </div>
             )}
@@ -746,7 +747,7 @@ function RedactionPVAtelierInner({
                 placeholder={
                   'Rédigez votre procès-verbal ici...\nCommencez par la formule d\'ouverture officielle.'
                 }
-                className='box-border min-h-[52dvh] w-full resize-y rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 pb-10 text-base leading-relaxed sm:text-sm lg:min-h-[600px] text-[#111113] placeholder:text-[#6b6b70] focus:border-[#1b4d3e]/50 focus:outline-none focus:ring-1 focus:ring-[#1b4d3e]/30'
+                className='box-border min-h-[52dvh] w-full resize-y rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 pb-10 text-base leading-relaxed sm:text-sm lg:min-h-[600px] text-[#111113] placeholder:text-[#6b6b70] focus:border-ij-accent/50 focus:outline-none focus:ring-1 focus:ring-ij-accent/30'
                 style={{
                   fontFamily: 'var(--font-jetbrains-mono), ui-monospace, monospace',
                 }}
@@ -761,9 +762,9 @@ function RedactionPVAtelierInner({
                 type='button'
                 onClick={() => setAideMemoireOpen(true)}
                 aria-expanded={false}
-                className='flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-[#c9c9c2] bg-[#ffffff] px-4 py-2.5 text-left text-sm font-semibold text-[#111113] transition hover:border-[#1b4d3e]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                className='flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-[#c9c9c2] bg-[#ffffff] px-4 py-2.5 text-left text-sm font-semibold text-[#111113] transition hover:border-ij-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
               >
-                <PanelRightOpen className='h-4 w-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+                <PanelRightOpen className='h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
                 Aide-mémoire
                 <span className='font-normal text-[#5f5f64]'>modèle masqué, à ouvrir seulement si besoin</span>
               </button>
@@ -835,7 +836,7 @@ function RedactionPVAtelierInner({
                     >
                       <p className='max-w-[240px] text-center text-xs leading-relaxed text-[#111113]'>
                         Modèle masqué — en cas de trou de mémoire, appuyez sur{' '}
-                        <span className='font-semibold text-[#1b4d3e]'>Démasquer</span>.
+                        <span className='font-semibold text-ij-accent'>Démasquer</span>.
                       </p>
                       <Button type='button' size='sm' onClick={() => setModeleDemasque(true)} className='gap-1.5'>
                         <Eye className='h-3.5 w-3.5' aria-hidden />
@@ -851,7 +852,7 @@ function RedactionPVAtelierInner({
                   </Button>
                   <Link
                     href={`/entrainement/redaction-pv?modele=${encodeURIComponent(modeleRef.id)}`}
-                    className='inline-flex items-center rounded-md border border-[#e6e6e1] px-3 py-1.5 text-xs font-medium text-[#1b4d3e] hover:bg-[#f1f1ee]'
+                    className='inline-flex items-center rounded-md border border-[#e6e6e1] px-3 py-1.5 text-xs font-medium text-ij-accent hover:bg-[#f1f1ee]'
                   >
                     Fiche modèle →
                   </Link>
@@ -915,7 +916,7 @@ function RedactionPVAtelierInner({
 
             <div className='grid gap-4 md:grid-cols-2'>
               <div className='rounded-lg bg-white p-4'>
-                <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>Points forts</p>
+                <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Points forts</p>
                 <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-[#111113]'>
                   {result.pointsForts.map((p, i) => (
                     <li key={i}>{p}</li>
@@ -989,7 +990,7 @@ function RedactionPVAtelierInner({
               <ModelePVOfficielLayout modele={modeleRef} />
               <Link
                 href={`/entrainement/redaction-pv?modele=${encodeURIComponent(modeleRef.id)}`}
-                className='mt-6 inline-flex text-sm font-semibold text-[#1b4d3e] hover:underline'
+                className='mt-6 inline-flex text-sm font-semibold text-ij-accent hover:underline'
               >
                 Fiche modèle complète →
               </Link>
@@ -1053,7 +1054,7 @@ function RedactionPVAtelierInner({
                       <ModelePVOfficielLayout modele={m} />
                       <Link
                         href={`/entrainement/redaction-pv?modele=${encodeURIComponent(m.id)}`}
-                        className='mt-6 inline-flex text-sm font-semibold text-[#1b4d3e] hover:underline'
+                        className='mt-6 inline-flex text-sm font-semibold text-ij-accent hover:underline'
                       >
                         Fiche modèle complète →
                       </Link>

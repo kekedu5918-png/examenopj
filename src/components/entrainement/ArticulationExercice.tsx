@@ -248,7 +248,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               <button
                 type='button'
                 onClick={reprendreBrouillon}
-                className='rounded-lg bg-[#1b4d3e] px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:bg-[#1b4d3e]'
+                className='rounded-lg bg-ij-accent px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:bg-ij-accent'
               >
                 Oui, reprendre
               </button>
@@ -265,7 +265,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
       ) : null}
 
       <header className='mb-8 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 text-[#111113]'>
-        <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1b4d3e]/25 bg-[#e8efe9] text-[#1b4d3e]'>
+        <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ij-accent/25 bg-[#e8efe9] text-ij-accent'>
           <FileText className='size-5' aria-hidden />
         </span>
         <h1 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-[#111113]'>Exercice : Articulation de procédure</h1>
@@ -276,7 +276,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
           {referenceEnqueteId ? (
             <>
               {' '}
-              <span className='text-[#1b4d3e]/90'>
+              <span className='text-ij-accent/90'>
                 À la fin, tu pourras comparer tes titres à ceux du modèle attendu pour repérer tes oublis.
               </span>
             </>
@@ -292,7 +292,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               value={numeroProcedure}
               onChange={(e) => setNumeroProcedure(e.target.value)}
               placeholder='Ex. : n° 2026/123'
-              className='mt-1 w-full rounded-lg border border-[#92600a]/30 bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#92600a]/70'
+              className='mt-1 w-full rounded-lg border border-ij-warning/30 bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-ij-warning/70'
             />
           </div>
           <div>
@@ -304,7 +304,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               value={titreArticulation}
               onChange={(e) => setTitreArticulation(e.target.value)}
               placeholder='ARTICULATION DE PROCÉDURE — ENQUÊTE « … » n° …'
-              className='mt-1 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#1b4d3e]/50'
+              className='mt-1 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-ij-accent/50'
             />
           </div>
         </div>

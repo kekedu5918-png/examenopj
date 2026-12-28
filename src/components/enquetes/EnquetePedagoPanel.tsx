@@ -21,8 +21,8 @@ export function EnquetePedagoPanel({ enquete, complete = null }: Props) {
 
   return (
     <div className='space-y-8'>
-      <GlassCard padding='p-6' className='border-[#1b4d3e]/20 bg-[#e8efe9]'>
-        <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>Fiche pédagogique</p>
+      <GlassCard padding='p-6' className='border-ij-accent/20 bg-[#e8efe9]'>
+        <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Fiche pédagogique</p>
         <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>Scénario — planches complètes en préparation</h2>
         <p className='mt-3 text-sm leading-relaxed text-[#111113]'>{enquete.resume}</p>
         <p className='mt-4 text-sm text-[#5f5f64]'>
@@ -58,7 +58,7 @@ export function EnquetePedagoPanel({ enquete, complete = null }: Props) {
               <li key={m.href}>
                 <Link
                   href={m.href}
-                  className='inline-flex rounded-lg border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-2 text-sm font-medium text-[#1b4d3e] hover:bg-[#e8efe9]'
+                  className='inline-flex rounded-lg border border-ij-accent/35 bg-[#e8efe9] px-3 py-2 text-sm font-medium text-ij-accent hover:bg-[#e8efe9]'
                 >
                   {m.label}
                 </Link>
@@ -70,9 +70,9 @@ export function EnquetePedagoPanel({ enquete, complete = null }: Props) {
 
       <MethodoRappel title='Préparer l’épreuve 2 ici' variant='accent' id='methodo-ep2'>
         <p>
-          Lisez la page <Link href='/epreuves/epreuve-2' className='font-semibold text-[#1b4d3e] underline'>méthode épreuve 2</Link> avant de
+          Lisez la page <Link href='/epreuves/epreuve-2' className='font-semibold text-ij-accent underline'>méthode épreuve 2</Link> avant de
           refaire une articulation sur papier ou au{' '}
-          <Link href={`/entrainement/articulation?ref=${refQ}`} className='font-semibold text-[#1b4d3e] underline'>
+          <Link href={`/entrainement/articulation?ref=${refQ}`} className='font-semibold text-ij-accent underline'>
             module interactif (modèle attendu si disponible)
           </Link>
           .
@@ -82,7 +82,7 @@ export function EnquetePedagoPanel({ enquete, complete = null }: Props) {
       <div className='flex flex-wrap gap-3'>
         <Link
           href='/epreuves/epreuve-2'
-          className='rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:bg-[#1b4d3e]'
+          className='rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:bg-ij-accent'
         >
           Épreuve 2 — attendus & cartouches
         </Link>

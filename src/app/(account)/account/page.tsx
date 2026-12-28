@@ -62,10 +62,10 @@ export default async function AccountPage({
 
         {checkoutSuccess ? (
           <div
-            className='mb-6 rounded-2xl border border-[#1b4d3e]/40 bg-white px-5 py-5'
+            className='mb-6 rounded-2xl border border-ij-accent/40 bg-white px-5 py-5'
             role='status'
           >
-            <h2 className='[font-family:Georgia,serif] text-base font-bold text-[#1b4d3e]'>
+            <h2 className='[font-family:Georgia,serif] text-base font-bold text-ij-accent'>
               Paiement confirmé — bienvenue en Premium
               {purchasedOffer ? ` (${OFFERS[purchasedOffer].name}, ${OFFERS[purchasedOffer].priceLabel})` : ''}
             </h2>
@@ -77,7 +77,7 @@ export default async function AccountPage({
             <ul className='mt-3 space-y-1.5'>
               {PREMIUM_UNLOCKED_ITEMS.map((item) => (
                 <li key={item} className='flex gap-2 text-sm text-[#111113]'>
-                  <Check className='mt-0.5 h-4 w-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+                  <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
                   <span>{item}</span>
                 </li>
               ))}
@@ -138,10 +138,10 @@ export default async function AccountPage({
                 {plan.lines.map((line) => (
                   <div
                     key={line.kind}
-                    className='rounded-xl border border-[#1b4d3e]/30 bg-white px-4 py-3'
+                    className='rounded-xl border border-ij-accent/30 bg-white px-4 py-3'
                   >
                     <p className='flex items-center gap-2 text-sm font-bold text-[#111113]'>
-                      <Check className='h-4 w-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+                      <Check className='h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
                       {line.title}
                     </p>
                     <p className='mt-1 text-sm text-[#5f5f64]'>{line.detail}</p>
@@ -162,7 +162,7 @@ export default async function AccountPage({
                 <p className='text-[#5f5f64] '>
                   Premium : 4,99&nbsp;€/mois sans engagement, ou Pass annuel 30&nbsp;€ en paiement unique pour
                   12 mois d’accès. Détail sur la page{' '}
-                  <Link className='font-medium text-[#1b4d3e] underline underline-offset-2 hover:text-[#1b4d3e] ' href='/pricing'>
+                  <Link className='font-medium text-ij-accent underline underline-offset-2 hover:text-ij-accent ' href='/pricing'>
                     Tarifs
                   </Link>
                   .

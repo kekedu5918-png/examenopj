@@ -29,14 +29,14 @@ export function FreemiumDailyQuotaProgress({
             key={i}
             className={cn(
               'h-2.5 w-2.5 shrink-0 rounded-full',
-              i < used ? 'bg-[#1b4d3e]' : 'border border-[#c9c9c2] bg-white',
+              i < used ? 'bg-ij-accent' : 'border border-[#c9c9c2] bg-white',
             )}
           />
         ))}
       </div>
       <p className='text-center text-sm font-medium text-[#111113]'>{label}</p>
       <p className='text-center text-xs text-[#5f5f64]'>
-        <Link href='/pricing' className='font-semibold text-[#1b4d3e] underline-offset-2 hover:underline'>
+        <Link href='/pricing' className='font-semibold text-ij-accent underline-offset-2 hover:underline'>
           Accès complet
         </Link>{' '}
         : illimité.

@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Medal, RotateCcw, Star, Target, ThumbsUp } from 'lucide-react';
 
 import { LANDING_EASE } from '@/components/home/motion';
+import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 
 const ease = [...LANDING_EASE] as [number, number, number, number];
 
@@ -21,10 +22,10 @@ type QuizResultProps = {
 function ConfettiDots({ show }: { show: boolean }) {
   if (!show) return null;
   const dots = [
-    { x: '-40px', y: '-60px', color: '#1b4d3e', delay: 0 },
+    { x: '-40px', y: '-60px', color: SEMANTIC_COLORS.accent, delay: 0 },
     { x: '40px', y: '-70px', color: '#111113', delay: 0.08 },
-    { x: '-60px', y: '-20px', color: '#1b4d3e', delay: 0.12 },
-    { x: '60px', y: '-30px', color: '#92600a', delay: 0.06 },
+    { x: '-60px', y: '-20px', color: SEMANTIC_COLORS.accent, delay: 0.12 },
+    { x: '60px', y: '-30px', color: SEMANTIC_COLORS.warning, delay: 0.06 },
     { x: '-20px', y: '-80px', color: '#6b6b70', delay: 0.1 },
     { x: '20px', y: '-55px', color: '#C93A2C', delay: 0.04 },
   ];
@@ -55,8 +56,8 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
 
   const ResultIcon = pct >= 90 ? Medal : pct >= 70 ? Target : pct >= 50 ? ThumbsUp : BookOpen;
   const msg = pct >= 90 ? 'Excellent — niveau examen' : pct >= 70 ? 'Très bien !' : pct >= 50 ? 'Pas mal, continuez !' : 'Reprenez les fiches';
-  const scoreColor = pct >= 70 ? 'text-[#1b4d3e]' : pct >= 50 ? 'text-ij-warning' : 'text-[#991b1b]';
-  const ringColor = pct >= 70 ? ['#1b4d3e', '#111113'] : pct >= 50 ? ['#92600a', '#1b4d3e'] : ['#991b1b', '#92600a'];
+  const scoreColor = pct >= 70 ? 'text-ij-success' : pct >= 50 ? 'text-ij-warning' : 'text-ij-danger';
+  const ringColor = pct >= 70 ? [SEMANTIC_COLORS.success, '#111113'] : pct >= 50 ? [SEMANTIC_COLORS.warning, SEMANTIC_COLORS.accent] : [SEMANTIC_COLORS.danger, SEMANTIC_COLORS.warning];
   const wrong = total - correct;
   const r = 52;
   const circumference = 2 * Math.PI * r;
@@ -78,7 +79,7 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
             transition={{ type: 'spring', stiffness: 300, damping: 22, delay: 0.1 }}
             className='flex h-20 w-20 items-center justify-center rounded-3xl border border-[#e6e6e1] bg-white shadow-ij-card'
           >
-            <ResultIcon className='h-10 w-10 text-[#1b4d3e]' strokeWidth={1.5} aria-hidden />
+            <ResultIcon className='h-10 w-10 text-ij-accent' strokeWidth={1.5} aria-hidden />
           </motion.div>
         </div>
 
@@ -148,8 +149,8 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
         className='mt-10 overflow-hidden rounded-2xl border border-[#e6e6e1] bg-[#ffffff]'
       >
         {[
-          { label: 'Bonnes réponses', value: correct, color: 'text-[#1b4d3e]' },
-          { label: 'Mauvaises réponses', value: wrong, color: 'text-[#991b1b]' },
+          { label: 'Bonnes réponses', value: correct, color: 'text-ij-success' },
+          { label: 'Mauvaises réponses', value: wrong, color: 'text-ij-danger' },
           { label: 'Taux de réussite', value: `${pct}%`, color: scoreColor },
         ].map((row, i) => (
           <div
@@ -177,13 +178,13 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className='mt-5 rounded-xl border border-[#1b4d3e]/20 bg-[#e8efe9] px-4 py-3 text-sm text-[#111113]'
+          className='mt-5 rounded-xl border border-ij-accent/20 bg-[#e8efe9] px-4 py-3 text-sm text-[#111113]'
         >
-          <p className='font-semibold text-[#1b4d3e]'>Conseil</p>
+          <p className='font-semibold text-ij-accent'>Conseil</p>
           <p className='mt-1 text-[#5f5f64]'>
             Révisez les fiches fondamentaux correspondantes avant de relancer ce quiz.
           </p>
-          <Link href='/fondamentaux' className='mt-2 inline-flex items-center gap-1.5 text-[#1b4d3e] hover:text-[#1b4d3e]'>
+          <Link href='/fondamentaux' className='mt-2 inline-flex items-center gap-1.5 text-ij-accent hover:text-ij-accent'>
             Aller aux fondamentaux <ArrowRight className='h-3.5 w-3.5' aria-hidden />
           </Link>
         </motion.div>
@@ -207,7 +208,7 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
         <button
           type='button'
           onClick={onChangerMode}
-          className='inline-flex items-center justify-center gap-2 rounded-xl bg-[#1b4d3e] px-6 py-3 text-sm font-semibold text-[#f7f7f5] shadow-ij-card transition hover:shadow-ij-card'
+          className='inline-flex items-center justify-center gap-2 rounded-xl bg-ij-accent px-6 py-3 text-sm font-semibold text-[#f7f7f5] shadow-ij-card transition hover:shadow-ij-card'
         >
           Changer de mode
           <ArrowRight className='h-4 w-4' aria-hidden />

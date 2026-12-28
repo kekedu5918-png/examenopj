@@ -15,8 +15,9 @@ export default function InfractionsError({
       reset={reset}
       logTag='infractions'
       title='Impossible de charger les infractions'
+      message='La liste des infractions n’a pas pu s’afficher. Réessaie, ou reviens au référentiel complet.'
       backHref='/infractions'
-      backLabel='Retour aux infractions'
+      backLabel='Retour au référentiel'
     />
   );
 }

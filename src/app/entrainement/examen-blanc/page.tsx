@@ -30,7 +30,7 @@ function ExamenBlancHeader() {
   return (
     <>
       <nav className='mb-3 text-sm text-[#5f5f64]'>
-        <Link href='/entrainement' className='text-[#1b4d3e] hover:opacity-90'>
+        <Link href='/entrainement' className='text-ij-accent hover:opacity-90'>
           Entraînement
         </Link>
         <span className='mx-2'>/</span>
@@ -38,7 +38,7 @@ function ExamenBlancHeader() {
       </nav>
       <SectionTitle
         badge='PREMIUM'
-        badgeClassName='bg-[#e8efe9] text-[#1b4d3e]'
+        badgeClassName='bg-[#e8efe9] text-ij-accent'
         title='Examen blanc chronométré'
         subtitle='Deux jeux complets de sujets fictifs, au format des trois épreuves. Tu composes au minuteur, ta rédaction est sauvegardée, et la grille sur 20 comme le corrigé type ne s’affichent qu’une fois ta copie rendue. Attention : ce ne sont ni des sujets officiels, ni des annales.'
         size='default'
@@ -63,7 +63,7 @@ function ExamenBlancPremiumTeaser() {
   ];
   return (
     <GlassCard padding='p-5 sm:p-6' className='border-[#e6e6e1]'>
-      <p className='text-xs font-semibold uppercase tracking-widest text-[#1b4d3e]'>Premium</p>
+      <p className='text-xs font-semibold uppercase tracking-widest text-ij-accent'>Premium</p>
       <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>
         Aperçu : deux jeux complets, comme le jour J
       </h2>
@@ -99,13 +99,13 @@ function ExamenBlancPremiumTeaser() {
       <div className='mt-5 flex flex-wrap gap-3'>
         <Link
           href='/pricing'
-          className='inline-flex min-h-11 items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          className='inline-flex min-h-11 items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Voir les offres et l&apos;essai gratuit
         </Link>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Ouvrir l’enquête Alpha gratuite
         </Link>

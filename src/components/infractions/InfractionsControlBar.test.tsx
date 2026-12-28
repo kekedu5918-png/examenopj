@@ -103,6 +103,23 @@ describe('zone de contrôles unique /infractions', () => {
     expect(within(famGroup).getAllByTestId('infraction-family-chip')).toHaveLength(8);
   });
 
+  it('finitions : sur mobile, les filtres vivent dans un panneau replié, dépliable au tap', () => {
+    renderBar();
+    const toggle = screen.getByTestId('infractions-filters-toggle');
+    const panel = screen.getByTestId('infractions-filters-panel');
+    // Replié par défaut sur mobile (hidden), toujours déplié dès sm.
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.getAttribute('aria-controls')).toBe('infractions-filtres-panel');
+    expect(panel.className).toContain('hidden');
+    expect(panel.className).toContain('sm:block');
+    // Les filtres restent dans le DOM (aucun n'est perdu) et le panneau
+    // se déplie au tap.
+    expect(within(panel).getAllByTestId('infraction-family-chip')).toHaveLength(8);
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByTestId('infractions-filters-panel').className).not.toContain('hidden');
+  });
+
   it('les puces priorité et famille remontent leur sélection', () => {
     const props = renderBar();
     fireEvent.click(screen.getByRole('button', { name: /Incontournable/ }));

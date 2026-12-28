@@ -100,6 +100,14 @@ export type PublicInfractionSummaryItem = {
   priorite?: RecapPriorite;
   alsoFamilies?: InfractionFamilyId[];
   noteExamen?: string;
+  /**
+   * Ligne d'essentiel visible sur la carte de liste (lot design
+   * « finitions », 2026-12-28) : première ligne de l'essentiel 5 lignes
+   * de la fiche (étiquette + « quoi »), tronquée en extrait — la même
+   * ligne que la carte fermée de /essentiel, pour que /infractions
+   * apprenne quelque chose dès la liste au lieu d'être un sommaire nu.
+   */
+  essentiel?: { etiquette: string; quoi: string };
   /** Peine simple seule (badge carte/tableau) ; `null` si non renseignée. */
   peineSimple?: string | null;
   /** Paramètre public lisible du tableau récapitulatif. */

@@ -71,7 +71,7 @@ function RevealItem({
   return (
     <li className='rounded-xl border border-[#e3e6e2] bg-white p-4'>
       <p className='flex flex-wrap items-center gap-2'>
-        <span className='inline-flex rounded-full bg-[#e8efe9] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+        <span className='inline-flex rounded-full bg-[#e8efe9] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
           {etiquette}
         </span>
         <span className='[font-family:Georgia,serif] text-base font-semibold text-[#111113]'>
@@ -87,7 +87,7 @@ function RevealItem({
         <button
           type='button'
           onClick={() => setState({ revealed: true, grade: null })}
-          className='mt-3 min-h-[44px] w-full rounded-lg bg-[#e8efe9] px-4 text-sm font-semibold text-[#1b4d3e] ring-1 ring-[#1b4d3e]/40 transition hover:bg-[#dfe9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1b4d3e]'
+          className='mt-3 min-h-[44px] w-full rounded-lg bg-[#e8efe9] px-4 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/40 transition hover:bg-[#dfe9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
         >
           Révéler
         </button>
@@ -97,14 +97,14 @@ function RevealItem({
           <button
             type='button'
             onClick={() => grade('know')}
-            className='min-h-[44px] rounded-lg border border-[#1b4d3e] bg-[#1b4d3e] px-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1b4d3e]'
+            className='min-h-[44px] rounded-lg border border-ij-accent bg-ij-accent px-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
           >
             Je savais
           </button>
           <button
             type='button'
             onClick={() => grade('dontKnow')}
-            className='min-h-[44px] rounded-lg border border-[#e3e6e2] bg-white px-3 text-sm font-semibold text-[#111113] hover:border-[#8a2f23]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1b4d3e]'
+            className='min-h-[44px] rounded-lg border border-[#e3e6e2] bg-white px-3 text-sm font-semibold text-[#111113] hover:border-[#8a2f23]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
           >
             Je ne savais pas
           </button>
@@ -149,7 +149,7 @@ export function FicheRestitution({
         <div>
           <h2
             id='verifie-que-tu-sais-titre'
-            className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-[#1b4d3e]'
+            className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'
           >
             Vérifie que tu sais
           </h2>
@@ -229,7 +229,7 @@ export function FicheRestitution({
           <p>
             <Link
               href='/infractions'
-              className='inline-flex min-h-[44px] items-center font-semibold text-[#1b4d3e] underline underline-offset-2'
+              className='inline-flex min-h-[44px] items-center font-semibold text-ij-accent underline underline-offset-2'
             >
               Ouvrir le Par cœur
             </Link>
@@ -285,7 +285,7 @@ function QuizItemWithFiche({
     <li className='rounded-xl border border-[#e3e6e2] bg-white p-4'>
       {item.distinction ? (
         <p className='mb-2'>
-          <span className='inline-flex rounded-full bg-[#e8efe9] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+          <span className='inline-flex rounded-full bg-[#e8efe9] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
             Question de distinction
           </span>
           <span className='mt-1 block text-xs leading-relaxed text-[#5f5f64]'>
@@ -308,12 +308,12 @@ function QuizItemWithFiche({
               disabled={state.phase !== 'idle'}
               onClick={() => void answer(option)}
               aria-pressed={isChosen}
-              className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1b4d3e] ${
+              className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent ${
                 isCorrect
-                  ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#111113]'
+                  ? 'border-ij-accent bg-[#e8efe9] text-[#111113]'
                   : isChosen && done && !done.result.isCorrect
                     ? 'border-[#8a2f23]/60 bg-[#f6e9e6] text-[#111113]'
-                    : 'border-[#e3e6e2] bg-white text-[#111113] hover:border-[#1b4d3e]/50'
+                    : 'border-[#e3e6e2] bg-white text-[#111113] hover:border-ij-accent/50'
               } disabled:cursor-default`}
             >
               {option}
@@ -333,7 +333,7 @@ function QuizItemWithFiche({
             {done.result.explanation}
           </p>
           {done.result.article ? (
-            <p className='mt-1 text-xs font-semibold text-[#1b4d3e]'>{done.result.article}</p>
+            <p className='mt-1 text-xs font-semibold text-ij-accent'>{done.result.article}</p>
           ) : null}
         </div>
       ) : null}

@@ -53,7 +53,7 @@ function SectionShell({
   children: ReactNode;
 }) {
   // Palette DA H uniquement : accent-soft / surface, texte ij-text.
-  // (Avant : fond vert vif #1b4d3e avec titre gris = contraste 1,26:1.)
+  // (Avant : fond vert vif avec titre gris = contraste 1,26:1.)
   const border =
     accent === 'emerald'
       ? 'border-ij-accent/30 bg-ij-accent-soft'
@@ -100,7 +100,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
           aria-hidden
         />
         <div className='relative flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1.5 rounded-full border border-[#92600a]/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+          <span className='inline-flex items-center gap-1.5 rounded-full border border-ij-warning/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Fiche express
           </span>
@@ -125,8 +125,8 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
         <p className='mt-2 font-ij-sans text-xs font-medium text-[#6b6b70]'>{item.groupTitle}</p>
 
         <div className='mt-4 flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-2 rounded-xl border border-[#1b4d3e]/25 bg-[#e8efe9] px-3 py-2 font-ij-mono text-xs text-[#1b4d3e]'>
-            <Scale className='h-3.5 w-3.5 shrink-0 text-[#1b4d3e]/80' aria-hidden />
+          <span className='inline-flex items-center gap-2 rounded-xl border border-ij-accent/25 bg-[#e8efe9] px-3 py-2 font-ij-mono text-xs text-ij-accent'>
+            <Scale className='h-3.5 w-3.5 shrink-0 text-ij-accent/80' aria-hidden />
             {item.legal}
           </span>
           {peine.label !== PEINE_NON_RENSEIGNEE_LABEL ? (
@@ -147,12 +147,12 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
       {(item.tentative || item.complicite) && (
         <div className='flex flex-wrap gap-2'>
           {item.tentative ? (
-            <span className='rounded-xl border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-[#1b4d3e]'>
+            <span className='rounded-xl border border-ij-accent/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-ij-accent'>
               Tentative : {item.tentative}
             </span>
           ) : null}
           {item.complicite ? (
-            <span className='rounded-xl border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-[#1b4d3e]'>
+            <span className='rounded-xl border border-ij-accent/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-ij-accent'>
               Complicité : {item.complicite}
             </span>
           ) : null}
@@ -160,14 +160,14 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
       )}
 
       {item.elementsValides ? (
-        <details className='group rounded-xl border border-[#1b4d3e]/20 bg-[#e8efe9]'>
-          <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-[#1b4d3e]/90 [&::-webkit-details-marker]:hidden'>
+        <details className='group rounded-xl border border-ij-accent/20 bg-[#e8efe9]'>
+          <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-ij-accent/90 [&::-webkit-details-marker]:hidden'>
             <span className='inline-flex items-center gap-2'>
               Source
-              <span aria-hidden className='text-[#1b4d3e] transition group-open:rotate-180'>▼</span>
+              <span aria-hidden className='text-ij-accent transition group-open:rotate-180'>▼</span>
             </span>
           </summary>
-          <p className='border-t border-[#1b4d3e]/15 px-3 py-2 text-[11px] leading-relaxed text-[#1b4d3e]/85'>
+          <p className='border-t border-ij-accent/15 px-3 py-2 text-[11px] leading-relaxed text-ij-accent/85'>
             Éléments matériel et moral résumés depuis le programme officiel. En cas d’écart, les textes en vigueur font foi.
           </p>
         </details>
@@ -248,7 +248,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
       </div>
 
       {item.noteExamen && !hideNote ? (
-        <div className='rounded-xl border border-[#92600a]/30 bg-[#111113] px-4 py-3'>
+        <div className='rounded-xl border border-ij-warning/30 bg-[#111113] px-4 py-3'>
           <p className='text-[11px] font-semibold uppercase tracking-wide text-ij-warning'>Repère examen</p>
           <p className='mt-1.5 text-sm leading-relaxed text-ij-warning'>{item.noteExamen}</p>
         </div>
@@ -264,7 +264,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
           href={legifranceSearchUrl(item.legal)}
           target='_blank'
           rel='noopener noreferrer'
-          className='mt-2 inline-flex items-center gap-2 font-medium text-[#1b4d3e] hover:text-[#1b4d3e]'
+          className='mt-2 inline-flex items-center gap-2 font-medium text-ij-accent hover:text-ij-accent'
         >
           Recherche Légifrance
           <ExternalLink className='h-3.5 w-3.5' aria-hidden />
@@ -276,7 +276,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
         {item.flashcardsCat ? (
           <Button
             asChild
-            className='h-11 rounded-xl bg-[#1b4d3e] font-ij-sans font-semibold text-[#f7f7f5] shadow-lg shadow-[#1b4d3e]/20 hover:opacity-95'
+            className='h-11 rounded-xl bg-ij-accent font-ij-sans font-semibold text-[#f7f7f5] shadow-lg shadow-ij-accent/20 hover:opacity-95'
           >
             <Link href={`/flashcards?cat=${item.flashcardsCat}`}>Réviser en flashcards</Link>
           </Button>

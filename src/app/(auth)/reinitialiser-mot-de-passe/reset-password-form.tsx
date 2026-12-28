@@ -50,10 +50,10 @@ export function ResetPasswordForm() {
   if (done) {
     return (
       <div className='space-y-3 text-sm text-[#111113]' role='status'>
-        <p className='rounded-md border border-[#1b4d3e]/40 bg-white px-3 py-2 text-[#1b4d3e]'>
+        <p className='rounded-md border border-ij-accent/40 bg-white px-3 py-2 text-ij-accent'>
           Mot de passe mis à jour. Vous pouvez reprendre vos révisions.
         </p>
-        <Button asChild className='min-h-11 w-full bg-[#1b4d3e] hover:bg-[#1b4d3e]'>
+        <Button asChild className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent'>
           <Link href='/account'>Aller à mon compte</Link>
         </Button>
       </div>
@@ -63,10 +63,10 @@ export function ResetPasswordForm() {
   if (ready === false) {
     return (
       <div className='space-y-3 text-sm text-[#111113]'>
-        <p className='rounded-md border border-[#991b1b]/40 bg-white px-3 py-2 text-[#991b1b]'>
+        <p className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-ij-danger'>
           Ce lien est expiré ou déjà utilisé. Demandez-en un nouveau.
         </p>
-        <Button asChild className='min-h-11 w-full bg-[#1b4d3e] hover:bg-[#1b4d3e]'>
+        <Button asChild className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent'>
           <Link href='/mot-de-passe-oublie'>Recevoir un nouveau lien</Link>
         </Button>
       </div>
@@ -78,7 +78,7 @@ export function ResetPasswordForm() {
       {errorText ? (
         <p
           role='alert'
-          className='rounded-md border border-[#991b1b]/40 bg-white px-3 py-2 text-sm text-[#991b1b]'
+          className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'
         >
           {errorText}
         </p>
@@ -99,7 +99,7 @@ export function ResetPasswordForm() {
       />
       <Button
         type='submit'
-        className='min-h-11 w-full bg-[#1b4d3e] hover:bg-[#1b4d3e]'
+        className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent'
         disabled={pending || ready === null}
       >
         {pending ? 'Mise à jour…' : 'Enregistrer le nouveau mot de passe'}

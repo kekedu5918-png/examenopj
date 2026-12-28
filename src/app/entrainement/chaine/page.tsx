@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ChaineClient } from '@/components/chaine/ChaineClient';
 import { CHAINES_SUJETS, getChaineSujet } from '@/data/chaine/chaine-sujets';
+import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ export default function ChaineGuideePage({
             className='inline-flex min-h-11 items-center rounded-full border bg-white px-[14px] text-[11.5px]'
             style={
               s.id === sujet.id
-                ? { borderColor: '#1b4d3e', color: '#1b4d3e', fontWeight: 700 }
+                ? { borderColor: SEMANTIC_COLORS.accent, color: SEMANTIC_COLORS.accent, fontWeight: 700 }
                 : { borderColor: '#e5e5e0' }
             }
           >
@@ -48,7 +49,7 @@ export default function ChaineGuideePage({
         <Link
           href={`/entrainement/chaine-libre?sujet=${sujet.id}`}
           className='inline-flex min-h-11 items-center rounded-full border bg-white px-[14px] text-[11.5px] font-bold'
-          style={{ borderColor: '#1b4d3e', color: '#1b4d3e' }}
+          style={{ borderColor: SEMANTIC_COLORS.accent, color: SEMANTIC_COLORS.accent }}
         >
           Passer en production libre →
         </Link>

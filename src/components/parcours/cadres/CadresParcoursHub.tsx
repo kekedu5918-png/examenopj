@@ -48,7 +48,7 @@ export function CadresParcoursHub({ progress }: Props) {
       />
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-        <div className='relative overflow-hidden rounded-3xl border border-[#e6e6e1] bg-white p-8 shadow-ij-card ring-1 ring-[#1b4d3e]/10'>
+        <div className='relative overflow-hidden rounded-3xl border border-[#e6e6e1] bg-white p-8 shadow-ij-card ring-1 ring-ij-accent/10'>
           <div
             className='pointer-events-none absolute inset-0 opacity-[0.35]'
             style={{
@@ -57,7 +57,7 @@ export function CadresParcoursHub({ progress }: Props) {
           />
           <div className='relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
             <div>
-              <p className='text-xs font-bold uppercase tracking-[0.2em] text-[#1b4d3e]/90'>Parcours immersif</p>
+              <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent/90'>Parcours immersif</p>
               <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold tracking-tight text-[#111113] md:text-4xl'>
                 Cadres d&apos;enquête
               </h1>
@@ -70,7 +70,7 @@ export function CadresParcoursHub({ progress }: Props) {
               <div className='flex items-center gap-3'>
                 <div className='h-2 w-40 overflow-hidden rounded-full bg-[#ffffff]'>
                   <motion.div
-                    className='h-full w-full origin-left rounded-full bg-[#1b4d3e]'
+                    className='h-full w-full origin-left rounded-full bg-ij-accent'
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: pct / 100 }}
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -113,7 +113,7 @@ export function CadresParcoursHub({ progress }: Props) {
                 className={cn(
                   'group relative block overflow-hidden rounded-2xl border p-5 transition',
                   unlocked
-                    ? 'border-[#e6e6e1] bg-white hover:border-[#1b4d3e]/30 hover:shadow-lg hover:shadow-[#111113]/10'
+                    ? 'border-[#e6e6e1] bg-white hover:border-ij-accent/30 hover:shadow-lg hover:shadow-[#111113]/10'
                     : 'cursor-not-allowed border-[#e6e6e1] bg-[#ffffff] opacity-60',
                   'bg-white',
                 )}
@@ -139,7 +139,7 @@ export function CadresParcoursHub({ progress }: Props) {
                   {!unlocked ? (
                     <Lock className='h-4 w-4 text-[#5f5f64]' aria-label='Verrouillé' />
                   ) : done ? (
-                    <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#1b4d3e]'>
+                    <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-ij-accent'>
                       OK
                     </span>
                   ) : (
@@ -158,7 +158,7 @@ export function CadresParcoursHub({ progress }: Props) {
                 )}
                 {unlocked && (
                   <motion.span
-                    className='relative mt-4 inline-flex text-xs font-semibold text-[#1b4d3e]'
+                    className='relative mt-4 inline-flex text-xs font-semibold text-ij-accent'
                     whileHover={{ x: 4 }}
                   >
                     Entrer dans l&apos;étape →

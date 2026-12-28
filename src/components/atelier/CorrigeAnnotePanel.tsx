@@ -17,7 +17,7 @@ export function CorrigeAnnotePanel({ corrige }: { corrige: CorrigeAnnote }) {
       <summary className='cursor-pointer list-none text-sm font-semibold text-[#111113] marker:hidden [&::-webkit-details-marker]:hidden'>
         Corrigé annoté
         <span className='ml-2 text-xs font-normal text-[#5f5f64]'>à ouvrir après votre rédaction</span>
-        <span aria-hidden className='float-right text-[#1b4d3e] transition-transform group-open:rotate-180'>
+        <span aria-hidden className='float-right text-ij-accent transition-transform group-open:rotate-180'>
           ▾
         </span>
       </summary>
@@ -28,7 +28,7 @@ export function CorrigeAnnotePanel({ corrige }: { corrige: CorrigeAnnote }) {
           const List = ordered ? 'ol' : 'ul';
           return (
             <section key={key}>
-              <h3 className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>{label}</h3>
+              <h3 className='text-xs font-bold uppercase tracking-wide text-ij-accent'>{label}</h3>
               <List
                 className={`mt-2 space-y-1 pl-5 text-sm leading-relaxed text-[#111113] ${
                   ordered ? 'list-decimal' : 'list-disc'

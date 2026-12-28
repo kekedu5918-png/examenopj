@@ -18,6 +18,7 @@ import {
   questionLabel,
   titreMaillonEnCours,
 } from '@/lib/chaine/labels';
+import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 import { parisDayId } from '@/lib/habit';
 import {
   applySessionOutcomes,
@@ -34,7 +35,7 @@ type Phase = 'question' | 'feedback';
 
 type CorrigeResponse = { correct: boolean | null; corrige: ChaineCorrigeMaillon };
 
-const GREEN = '#1b4d3e';
+const GREEN = SEMANTIC_COLORS.accent;
 
 function Fil({ total, current, resolvedCount, reduced }: { total: number; current: number; resolvedCount: number; reduced: boolean }) {
   return (

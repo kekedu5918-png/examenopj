@@ -87,7 +87,7 @@ export function RapportSyntheseAtelierClient() {
         <p className='text-sm font-medium text-[#111113]'>{loadError}</p>
         <Link
           href='/pricing'
-          className='mt-6 inline-flex rounded-lg bg-[#1b4d3e] px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
+          className='mt-6 inline-flex rounded-lg bg-ij-accent px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
         >
           Passer Premium
         </Link>
@@ -228,7 +228,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
       <aside className='space-y-4 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-4 xl:sticky xl:top-24 xl:self-start'>
         <div>
           <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Chrono continu</p>
-          <p className='mt-1 font-mono-label text-2xl font-bold tabular-nums text-[#1b4d3e]'>{formatElapsed(chrono)}</p>
+          <p className='mt-1 font-mono-label text-2xl font-bold tabular-nums text-ij-accent'>{formatElapsed(chrono)}</p>
         </div>
         <div>
           <label htmlFor='rs-sujet' className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>
@@ -270,7 +270,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
         {sujet.corrigeAnnote ? <CorrigeAnnotePanel corrige={sujet.corrigeAnnote} /> : null}
         {sujet.corrigeRedige ? (
           <details className='rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] p-3'>
-            <summary className='cursor-pointer text-[11px] font-bold uppercase tracking-wider text-[#1b4d3e]'>
+            <summary className='cursor-pointer text-[11px] font-bold uppercase tracking-wider text-ij-accent'>
               Corrigé rédigé — trame A14_04
             </summary>
             <p className='mt-2 text-[11px] leading-relaxed text-[#5f5f64]'>
@@ -335,7 +335,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
               <Button
                 type='button'
                 size='sm'
-                className='bg-[#1b4d3e] text-[#f7f7f5] hover:bg-[#1b4d3e]'
+                className='bg-ij-accent text-[#f7f7f5] hover:bg-ij-accent'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >
@@ -400,7 +400,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                   </div>
                   {correctionResult.pointsForts.length > 0 ? (
                     <div>
-                      <p className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>Points forts</p>
+                      <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Points forts</p>
                       <ul className='mt-1 list-disc space-y-1 pl-5 text-sm text-[#111113]'>
                         {correctionResult.pointsForts.map((p, i) => (<li key={i}>{p}</li>))}
                       </ul>
@@ -421,7 +421,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
               )}
               <Button
                 type='button'
-                className='mt-4 bg-[#1b4d3e] text-[#f7f7f5] hover:bg-[#1b4d3e]'
+                className='mt-4 bg-ij-accent text-[#f7f7f5] hover:bg-ij-accent'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >

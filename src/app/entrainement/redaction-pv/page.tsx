@@ -48,7 +48,7 @@ export default async function RedactionPVPage({ searchParams }: Props) {
           )}
         >
           <div className='flex items-start gap-3'>
-            <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8efe9] text-[#1b4d3e]'>
+            <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8efe9] text-ij-accent'>
               <Lock className='h-5 w-5' aria-hidden />
             </span>
             <div className='min-w-0'>
@@ -99,13 +99,13 @@ export default async function RedactionPVPage({ searchParams }: Props) {
           <div className='mt-5 flex flex-wrap gap-3'>
             <Link
               href='/pricing'
-              className='inline-flex min-h-11 items-center justify-center rounded-xl bg-[#1b4d3e] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+              className='inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-accent px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Voir les offres et l’essai gratuit
             </Link>
             <Link
               href='/entrainement/articulation'
-              className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+              className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               S’entraîner gratuitement : articulation
             </Link>

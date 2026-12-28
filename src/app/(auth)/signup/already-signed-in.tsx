@@ -7,7 +7,7 @@ import { type OfferId, OFFERS, resumeCheckoutPath } from '@/features/pricing/off
 export function AlreadySignedInPanel({ offer = null }: { offer?: OfferId | null }) {
   return (
     <div className='space-y-4'>
-      <div className='rounded-md border border-[#92600a]/30 bg-white px-3 py-2 text-sm text-ij-warning'>
+      <div className='rounded-md border border-ij-warning/30 bg-white px-3 py-2 text-sm text-ij-warning'>
         <p className='font-medium'>Tu es déjà connecté.</p>
         <p className='mt-1 text-ij-warning'>
           L&apos;essai de 7 jours concerne la création d&apos;un nouveau compte. En accès gratuit, tu as accès aux fiches de cours,
@@ -19,7 +19,7 @@ export function AlreadySignedInPanel({ offer = null }: { offer?: OfferId | null 
         {offer ? (
           <Button
             asChild
-            className='w-full bg-[#1b4d3e] font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
+            className='w-full bg-ij-accent font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
           >
             <Link href={resumeCheckoutPath(offer)}>
               Continuer — {OFFERS[offer].name} {OFFERS[offer].priceLabel}
@@ -28,7 +28,7 @@ export function AlreadySignedInPanel({ offer = null }: { offer?: OfferId | null 
         ) : null}
         <Button
           asChild
-          className='w-full bg-[#1b4d3e] font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
+          className='w-full bg-ij-accent font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
         >
           <Link href='/entrainement'>Accéder à l&apos;entraînement</Link>
         </Button>

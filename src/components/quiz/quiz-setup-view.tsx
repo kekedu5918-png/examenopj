@@ -52,8 +52,8 @@ const chip = (active: boolean) =>
   cn(
     'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition',
     active
-      ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white'
-      : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-[#1b4d3e]/50',
+      ? 'border-ij-accent bg-ij-accent text-white'
+      : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-ij-accent/50',
   );
 
 export function QuizSetupView(props: QuizSetupViewProps) {
@@ -80,11 +80,11 @@ export function QuizSetupView(props: QuizSetupViewProps) {
       <p className='mt-1 text-sm text-[#5f5f64]'>
         Correction immédiate après chaque réponse.
         {streakDays > 0 ? (
-          <span className='ml-2 inline-flex items-center gap-1 font-semibold text-[#1b4d3e]'>
+          <span className='ml-2 inline-flex items-center gap-1 font-semibold text-ij-accent'>
             <Flame className='h-4 w-4' aria-hidden /> Série : {streakDays} jour{streakDays > 1 ? 's' : ''}
           </span>
         ) : null}
-        {localBest != null ? <span className='ml-2'>Record sur ce mode : <strong className='text-[#1b4d3e]'>{localBest}%</strong></span> : null}
+        {localBest != null ? <span className='ml-2'>Record sur ce mode : <strong className='text-ij-accent'>{localBest}%</strong></span> : null}
       </p>
 
       {quotaBlocked ? (
@@ -95,7 +95,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
             <div className='mt-4'><FreemiumDailyQuotaProgress used={quizUsedToday} max={maxDailyQuiz} unit='quiz' /></div>
           ) : null}
 
-          <section aria-label='Lancer une session' className='mt-5 rounded-3xl border border-[#1b4d3e]/30 bg-[#ffffff] p-5 shadow-ij-card'>
+          <section aria-label='Lancer une session' className='mt-5 rounded-3xl border border-ij-accent/30 bg-[#ffffff] p-5 shadow-ij-card'>
             <p className='text-sm font-semibold text-[#111113]'>Prêt quand tu l’es</p>
             <p className='mt-1 text-sm text-[#5f5f64]' aria-live='polite'>{summary}</p>
             {poolLoading ? (
@@ -111,7 +111,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               type='button'
               onClick={onLaunch}
               disabled={poolLoading || poolPreviewLength === 0}
-              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1b4d3e] px-6 py-3.5 text-base font-bold text-white transition enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white transition enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
             >
               <Play className='h-5 w-5' aria-hidden /> {poolLoading ? 'Lancer la session' : `Lancer · ~${minutes} min`}
             </button>
@@ -119,14 +119,14 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               <button
                 type='button'
                 onClick={onReviewQueue}
-                className='mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#991b1b]/40 bg-white px-6 py-2.5 text-sm font-bold text-[#991b1b]'
+                className='mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-ij-danger/40 bg-white px-6 py-2.5 text-sm font-bold text-ij-danger'
               >
                 <RotateCcw className='h-4 w-4' aria-hidden />
                 Revoir mes erreurs · {mistakeQueueCount} question{mistakeQueueCount > 1 ? 's' : ''} en file
               </button>
             ) : null}
             {!poolLoading && poolPreviewLength === 0 ? (
-              <p className='mt-3 text-sm text-[#991b1b]'>Aucune question pour cette sélection : personnalise ci-dessous ou choisis « Tout mélangé ».</p>
+              <p className='mt-3 text-sm text-ij-danger'>Aucune question pour cette sélection : personnalise ci-dessous ou choisis « Tout mélangé ».</p>
             ) : null}
           </section>
 
@@ -138,7 +138,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
             onClick={() => setCustomOpen((v) => !v)}
             className='mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-[#111113]'
           >
-            <span className='inline-flex items-center gap-2'><Settings2 className='h-4 w-4 text-[#1b4d3e]' aria-hidden /> Personnaliser</span>
+            <span className='inline-flex items-center gap-2'><Settings2 className='h-4 w-4 text-ij-accent' aria-hidden /> Personnaliser</span>
             <ChevronDown className={cn('h-4 w-4 transition', customOpen && 'rotate-180')} aria-hidden />
           </button>
 

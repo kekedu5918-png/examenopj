@@ -37,7 +37,7 @@ export default function EnquetesHubPage() {
       </nav>
       <SectionTitle
         badge='FORMATION'
-        badgeClassName='bg-[#e8efe9] text-[#1b4d3e]'
+        badgeClassName='bg-[#e8efe9] text-ij-accent'
         title='Les enquêtes'
         subtitle='Des mises en situation comme à l’examen : un sujet, une procédure à dérouler, un écrit à rendre. Filtre le catalogue et ouvre le dossier qui t’intéresse.'
         size='display'

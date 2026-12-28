@@ -85,19 +85,19 @@ export function ExamenBlancWaitlistCard({ source = 'examen-blanc', variant = 'ca
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder='ton@email.fr'
-          className='min-h-11 flex-1 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-2.5 text-sm text-[#111113] placeholder:text-[#5f5f64] focus:border-[#1b4d3e]/40 focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]/25'
+          className='min-h-11 flex-1 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-2.5 text-sm text-[#111113] placeholder:text-[#5f5f64] focus:border-ij-accent/40 focus:outline-none focus:ring-2 focus:ring-ij-accent/25'
         />
         <button
           type='submit'
           disabled={status === 'loading'}
-          className='rounded-lg bg-[#1b4d3e] px-6 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:bg-[#1b4d3e] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+          className='rounded-lg bg-ij-accent px-6 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:bg-ij-accent disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
         >
           {status === 'loading' ? 'Envoi…' : 'Me prévenir'}
         </button>
       </form>
       {message ? (
         <p
-          className={`mt-3 text-sm ${status === 'ok' ? 'text-[#1b4d3e]' : 'text-[#991b1b]'}`}
+          className={`mt-3 text-sm ${status === 'ok' ? 'text-ij-accent' : 'text-ij-danger'}`}
           role={status === 'err' ? 'alert' : 'status'}
         >
           {message}

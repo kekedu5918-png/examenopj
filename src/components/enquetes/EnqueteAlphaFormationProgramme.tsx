@@ -18,7 +18,7 @@ import { cn } from '@/utils/cn';
 export function EnqueteAlphaFormationProgramme() {
   return (
     <section
-      className='relative mb-10 overflow-hidden rounded-3xl border border-[#1b4d3e]/30 bg-white p-5 shadow-ij-card shadow-[#111113]/10 md:p-8'
+      className='relative mb-10 overflow-hidden rounded-3xl border border-ij-accent/30 bg-white p-5 shadow-ij-card shadow-[#111113]/10 md:p-8'
       aria-labelledby='alpha-formation-title'
     >
       <div
@@ -26,20 +26,20 @@ export function EnqueteAlphaFormationProgramme() {
         aria-hidden
       />
       <div className='relative flex flex-wrap items-start gap-3'>
-        <span className='inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#1b4d3e]/40 bg-[#e8efe9] text-[#1b4d3e] shadow-lg shadow-[#111113]/10'>
+        <span className='inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ij-accent/40 bg-[#e8efe9] text-ij-accent shadow-lg shadow-[#111113]/10'>
           <GraduationCap className='h-6 w-6' aria-hidden />
         </span>
         <div className='min-w-0 flex-1'>
-          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-[#1b4d3e]/90'>Programme — formation</p>
+          <p className='text-[11px] font-bold uppercase tracking-[0.2em] text-ij-accent/90'>Programme — formation</p>
           <h2 id='alpha-formation-title' className='[font-family:Georgia,serif] mt-1 text-xl font-bold text-[#111113] md:text-2xl'>
             {ALPHA_FORMATION_TITRE}
           </h2>
           <p className='mt-2 text-sm text-[#111113]'>({ALPHA_FORMATION_SCENARIO})</p>
           <div className='mt-4 flex flex-wrap gap-2'>
-            <span className='rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-1 text-[11px] font-semibold text-[#1b4d3e]'>
+            <span className='rounded-full border border-ij-accent/35 bg-[#e8efe9] px-3 py-1 text-[11px] font-semibold text-ij-accent'>
               DPS / thèmes procédure
             </span>
-            <span className='rounded-full border border-[#92600a]/35 bg-white px-3 py-1 text-[11px] font-semibold text-ij-warning'>
+            <span className='rounded-full border border-ij-warning/35 bg-white px-3 py-1 text-[11px] font-semibold text-ij-warning'>
               Mémo examen
             </span>
           </div>
@@ -57,7 +57,7 @@ export function EnqueteAlphaFormationProgramme() {
               {section.id === 'dps' ? (
                 <BookOpen className='h-4 w-4 text-ij-warning' aria-hidden />
               ) : (
-                <ClipboardList className='h-4 w-4 text-[#1b4d3e]/90' aria-hidden />
+                <ClipboardList className='h-4 w-4 text-ij-accent/90' aria-hidden />
               )}
               {section.titre}
             </h3>
@@ -67,7 +67,7 @@ export function EnqueteAlphaFormationProgramme() {
                   <li key={item.id} className='list-none'>
                     <div className='rounded-xl border border-[#e6e6e1] bg-[#111113]/25 p-4'>
                       <p className='text-sm font-semibold leading-snug text-[#111113]'>{item.titre}</p>
-                      <div className='mt-3 border-l-2 border-[#1b4d3e]/40 pl-3 text-sm leading-relaxed text-[#5f5f64]'>
+                      <div className='mt-3 border-l-2 border-ij-accent/40 pl-3 text-sm leading-relaxed text-[#5f5f64]'>
                         {item.corps}
                       </div>
                     </div>
@@ -86,7 +86,7 @@ export function EnqueteAlphaFormationProgramme() {
                         ) : item.richModuleId === 'pv-formalisme-probant' ? (
                           <AlphaPvFormalismFiche />
                         ) : (
-                          <div className='border-l-2 border-[#1b4d3e]/40 pl-3'>{item.corps}</div>
+                          <div className='border-l-2 border-ij-accent/40 pl-3'>{item.corps}</div>
                         )}
                       </div>
                     </div>

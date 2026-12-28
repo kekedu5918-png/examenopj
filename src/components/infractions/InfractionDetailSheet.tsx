@@ -42,9 +42,9 @@ function MotPourMotSection({
   return (
     <section
       aria-label={`${title} mot pour mot`}
-      className='rounded-2xl border border-[#1b4d3e]/25 bg-[#e8efe9]/70 p-4'
+      className='rounded-2xl border border-ij-accent/25 bg-[#e8efe9]/70 p-4'
     >
-      <h3 className='text-xs font-bold uppercase tracking-[0.14em] text-[#1b4d3e]'>
+      <h3 className='text-xs font-bold uppercase tracking-[0.14em] text-ij-accent'>
         {title} · mot pour mot
       </h3>
       {segments.length > 0 ? (
@@ -52,7 +52,7 @@ function MotPourMotSection({
           {segments.map((segment) => (
             <li
               key={segment}
-              className='rounded-lg border border-[#1b4d3e]/20 bg-[#ffffff] px-3 py-2 text-sm font-bold leading-snug text-[#111113]'
+              className='rounded-lg border border-ij-accent/20 bg-[#ffffff] px-3 py-2 text-sm font-bold leading-snug text-[#111113]'
             >
               {segment}
             </li>
@@ -207,7 +207,7 @@ export function InfractionDetailSheet({
             (returnFocusRef.current ?? document.getElementById('inf-search'))?.focus();
           }}
           className={cn(
-            'fixed inset-x-0 bottom-0 z-[1210] flex flex-col overflow-hidden border border-[#1b4d3e]/25 bg-[#ffffff] shadow-ij-elevated outline-none',
+            'fixed inset-x-0 bottom-0 z-[1210] flex flex-col overflow-hidden border border-ij-accent/25 bg-[#ffffff] shadow-ij-elevated outline-none',
             'rounded-t-[1.75rem]',
             detent === 'large' ? 'h-[92dvh]' : 'h-[62dvh]',
             'lg:inset-x-auto lg:bottom-4 lg:right-4 lg:top-4 lg:h-auto lg:w-[min(34rem,calc(100vw-2rem))] lg:rounded-[1.75rem]',
@@ -257,7 +257,7 @@ export function InfractionDetailSheet({
                 }
                 setDetent((d) => (d === 'large' ? 'medium' : 'large'));
               }}
-              className='mx-auto flex min-h-11 w-full touch-none items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 lg:hidden'
+              className='mx-auto flex min-h-11 w-full touch-none items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 lg:hidden'
             >
               <span aria-hidden className='h-1.5 w-12 rounded-full bg-[#111113]/25' />
               <span aria-hidden className='ml-2 text-[#6b6b70]'>
@@ -272,7 +272,7 @@ export function InfractionDetailSheet({
             <div className='flex items-start justify-between gap-3 pb-3 pt-1'>
               <div className='min-w-0'>
                 <div className='flex flex-wrap items-center gap-2'>
-                  <span className='rounded-full border border-[#1b4d3e]/30 bg-[#e8efe9] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+                  <span className='rounded-full border border-ij-accent/30 bg-[#e8efe9] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
                     {familyLabel}
                   </span>
                   <PriorityBadge item={item} compact />
@@ -291,8 +291,8 @@ export function InfractionDetailSheet({
                     {item.groupTitle} — matériel et moral mot pour mot, puis fiche complète.
                   </p>
                 </DialogPrimitive.Description>
-                <p className='mt-2 flex flex-wrap items-center gap-2 font-ij-mono text-xs text-[#1b4d3e]'>
-                  <span className='inline-flex items-center gap-1.5 rounded-lg border border-[#1b4d3e]/25 bg-[#e8efe9] px-2 py-1'>
+                <p className='mt-2 flex flex-wrap items-center gap-2 font-ij-mono text-xs text-ij-accent'>
+                  <span className='inline-flex items-center gap-1.5 rounded-lg border border-ij-accent/25 bg-[#e8efe9] px-2 py-1'>
                     <Scale className='h-3.5 w-3.5' aria-hidden />
                     {item.legal}
                   </span>
@@ -314,7 +314,7 @@ export function InfractionDetailSheet({
                 data-testid='infraction-sheet-close'
                 aria-label={`Fermer le détail : ${plainInfractionName(item.infraction)}`}
                 onClick={requestClose}
-                className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#e6e6e1] bg-[#ffffff] text-[#111113] shadow-ij-card transition hover:bg-[#f7f7f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none'
+                className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#e6e6e1] bg-[#ffffff] text-[#111113] shadow-ij-card transition hover:bg-[#f7f7f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none'
               >
                 <X className='h-5 w-5' aria-hidden />
               </button>
@@ -338,7 +338,7 @@ export function InfractionDetailSheet({
             {piege ? (
               <section
                 aria-label={piegeLabel}
-                className='rounded-2xl border border-[#92600a]/45 bg-[#f7f7f5] p-4'
+                className='rounded-2xl border border-ij-warning/45 bg-[#f7f7f5] p-4'
               >
                 <h3 className='flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-ij-warning'>
                   <TriangleAlert className='h-4 w-4' aria-hidden />
@@ -359,7 +359,7 @@ export function InfractionDetailSheet({
               <Link
                 href={ficheHref}
                 data-testid='infraction-sheet-fiche-link'
-                className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#1b4d3e] px-5 py-3 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none'
+                className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ij-accent px-5 py-3 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none'
               >
                 Fiche complète
                 <ArrowUpRight className='h-4 w-4' aria-hidden />
@@ -367,7 +367,7 @@ export function InfractionDetailSheet({
             ) : null}
             <Link
               href={`/entrainement/recapitulatif?f=${item.recapParam}`}
-              className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-[#1b4d3e]/40 bg-[#ffffff] px-5 py-3 text-sm font-bold text-[#1b4d3e] transition hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none'
+              className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-ij-accent/40 bg-[#ffffff] px-5 py-3 text-sm font-bold text-ij-accent transition hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none'
             >
               <BookOpen className='h-4 w-4' aria-hidden />
               <span className='sm:hidden'>Récapitulatif</span>

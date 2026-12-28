@@ -28,12 +28,12 @@ function CartoucheTable({ cartouches }: { cartouches: CartouchePVData[] }) {
             ))}
           </ul>
           {c.annotations?.length ? (
-            <div className='mt-3 rounded-md border border-[#1b4d3e]/30 bg-[#e8efe9] px-2.5 py-2'>
-              <p className='text-[10px] font-semibold uppercase tracking-wide text-[#1b4d3e]'>
+            <div className='mt-3 rounded-md border border-ij-accent/30 bg-[#e8efe9] px-2.5 py-2'>
+              <p className='text-[10px] font-semibold uppercase tracking-wide text-ij-accent'>
                 Note du correcteur (manuscrit)
               </p>
               {c.annotations.map((a, i) => (
-                <p key={i} className='mt-1 text-sm italic text-[#1b4d3e]'>
+                <p key={i} className='mt-1 text-sm italic text-ij-accent'>
                   {a}
                 </p>
               ))}

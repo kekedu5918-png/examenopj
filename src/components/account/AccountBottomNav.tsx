@@ -41,7 +41,7 @@ export function AccountBottomNav() {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-xs font-medium transition-colors',
-                  active ? 'text-[#1b4d3e] ' : 'text-[#5f5f64] hover:text-[#111113]',
+                  active ? 'text-ij-accent ' : 'text-[#5f5f64] hover:text-[#111113]',
                 )}
               >
                 <Icon className='h-5 w-5 shrink-0' aria-hidden />

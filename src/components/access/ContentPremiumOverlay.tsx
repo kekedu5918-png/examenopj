@@ -18,7 +18,7 @@ export function ContentPremiumOverlay({ title, description, children }: ContentP
       </div>
       <div className='absolute inset-0 flex items-center justify-center bg-[#f7f7f5]/85 px-4 py-16'>
         <div className='max-w-md rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-8 text-center shadow-ij-card'>
-          <p className='text-xs font-semibold uppercase tracking-widest text-[#1b4d3e]'>Premium</p>
+          <p className='text-xs font-semibold uppercase tracking-widest text-ij-accent'>Premium</p>
           <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>{title}</h2>
           <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>{description}</p>
           <Link

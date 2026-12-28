@@ -32,6 +32,10 @@ import {
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import {
+  readSessionVisibleCount,
+  writeSessionVisibleCount,
+} from '@/lib/session-pagination';
+import {
   countByNature,
   countByPriorite,
   getInfractionNature,
@@ -154,7 +158,14 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           : INFRACTIONS_PAGE_SIZE,
       );
     } else {
-      setVisibleCount(INFRACTIONS_PAGE_SIZE);
+      // Retour arrière depuis une fiche (finitions design) : la fenêtre
+      // élargie avant le départ est restaurée depuis la session, pour
+      // que la restauration de scroll du navigateur retombe sur la
+      // carte quittée. À défaut, première fenêtre.
+      setVisibleCount(
+        readSessionVisibleCount('infractions', INFRACTIONS_PAGE_SIZE, catalog.length) ??
+          INFRACTIONS_PAGE_SIZE,
+      );
     }
     // Une seule fois au montage : le catalogue est stable (prop serveur).
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -162,7 +173,23 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
 
   const handleVueChange = (next: InfractionsViewMode) => {
     setVue(next);
+    setVisibleCount(INFRACTIONS_PAGE_SIZE);
     replaceUrlParam('vue', next === 'liste' ? null : next);
+  };
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    setVisibleCount(INFRACTIONS_PAGE_SIZE);
+  };
+
+  const handlePrioriteChange = (tier: RecapPriorite | 'all') => {
+    setPrioriteTier(tier);
+    setVisibleCount(INFRACTIONS_PAGE_SIZE);
+  };
+
+  const handleNatureChange = (nature: InfractionNature | 'all') => {
+    setNatureFilter(nature);
+    setVisibleCount(INFRACTIONS_PAGE_SIZE);
   };
 
   useEffect(() => {
@@ -226,9 +253,13 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     });
   }, [catalog, catalogIndex, debouncedQuery, familyFilter, natureFilter, prioriteTier]);
 
+  // La fenêtre repart à 30 sur chaque changement de filtre ou de vue,
+  // posé dans les handlers ci-dessous (pas dans un effet : un effet se
+  // rejouerait après l'initialisation URL/session et écraserait la
+  // fenêtre restaurée au retour arrière).
   useEffect(() => {
-    setVisibleCount(INFRACTIONS_PAGE_SIZE);
-  }, [debouncedQuery, familyFilter, prioriteTier, natureFilter, vue]);
+    writeSessionVisibleCount('infractions', visibleCount);
+  }, [visibleCount]);
 
   // Deep-link ?focus= / ?inf= : élargir la fenêtre bornée jusqu'à la fiche ciblée.
   useEffect(() => {
@@ -267,10 +298,12 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     setFamilyFilter('all');
     setPrioriteTier('all');
     setNatureFilter('all');
+    setVisibleCount(INFRACTIONS_PAGE_SIZE);
   };
 
   const handleSelectFamily = (family: InfractionFamily) => {
     setFamilyFilter((current) => (family === 'all' || current === family ? 'all' : family));
+    setVisibleCount(INFRACTIONS_PAGE_SIZE);
   };
 
   const openInListe = (id: string) => {
@@ -287,8 +320,8 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.infractions} pad='tight'>
       <div className='mb-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 sm:mb-3'>
         <div className='min-w-0'>
-          <p className='text-xs font-bold uppercase tracking-[0.14em] text-[#991b1b]'>Référentiel</p>
-          <h1 className='font-ij-serif text-3xl font-bold leading-tight tracking-tight text-[#1b4d3e] sm:text-4xl'>
+          <p className='text-xs font-bold uppercase tracking-[0.14em] text-ij-danger'>Référentiel</p>
+          <h1 className='font-ij-serif text-3xl font-bold leading-tight tracking-tight text-ij-accent sm:text-4xl'>
             Infractions
           </h1>
           <p className='mt-0.5 hidden max-w-2xl text-sm leading-snug text-[#5f5f64] sm:block'>
@@ -302,7 +335,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <div className='flex min-w-[11rem] flex-1 items-center gap-2 sm:max-w-xs' aria-label='Maîtrise'>
             <span className='shrink-0 text-sm font-bold text-[#111113]'>Maîtrisées</span>
             <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f1f1ee]' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
-              <div className='h-full w-full origin-left rounded-full bg-[#1b4d3e] transition-transform duration-500 motion-reduce:transition-none' style={{ transform: `scaleX(${masteredPct / 100})` }} />
+              <div className='h-full w-full origin-left rounded-full bg-ij-success transition-transform duration-500 motion-reduce:transition-none' style={{ transform: `scaleX(${masteredPct / 100})` }} />
             </div>
             <span className='shrink-0 text-sm font-black tabular-nums text-[#111113]'>
               {masteredCount}<span className='text-[#5f5f64]'>/{catalog.length}</span> · {masteredPct}%
@@ -311,7 +344,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         ) : null}
       </div>
       {maitrise.syncError ? (
-        <p role='status' className='mb-2 text-xs font-semibold text-[#991b1b]'>
+        <p role='status' className='mb-2 text-xs font-semibold text-ij-danger'>
           Impossible de synchroniser ton compte : ta progression reste enregistrée sur cet appareil.
         </p>
       ) : null}
@@ -319,16 +352,16 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       <div id='infractions-resultats' className='scroll-mt-[140px]' />
       <InfractionsControlBar
         query={query}
-        onQueryChange={setQuery}
+        onQueryChange={handleQueryChange}
         familyFilter={familyFilter}
         onSelectFamily={handleSelectFamily}
         familyCounts={familyCounts}
         total={catalog.length}
         prioriteTier={prioriteTier}
-        onPrioriteChange={setPrioriteTier}
+        onPrioriteChange={handlePrioriteChange}
         prioriteCounts={prioriteCounts}
         natureFilter={natureFilter}
-        onNatureChange={setNatureFilter}
+        onNatureChange={handleNatureChange}
         natureCounts={natureCounts}
         viewToggle={<ViewToggle mode={vue} onChange={handleVueChange} />}
         visibleCount={visibleFiltered.length}
@@ -358,14 +391,14 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <button
             type='button'
             onClick={() => setVisibleCount((c) => c + INFRACTIONS_PAGE_SIZE)}
-            className='inline-flex min-h-11 items-center rounded-full bg-[#1b4d3e] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Afficher plus ({Math.min(INFRACTIONS_PAGE_SIZE, remainingCount)} suivantes · {remainingCount} restantes)
           </button>
           <button
             type='button'
             onClick={() => setVisibleCount(filtered.length)}
-            className='inline-flex min-h-11 items-center rounded-full border border-[#e6e6e1] bg-[#ffffff] px-5 py-2.5 text-sm font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='inline-flex min-h-11 items-center rounded-full border border-[#e6e6e1] bg-[#ffffff] px-5 py-2.5 text-sm font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Tout afficher ({filtered.length})
           </button>
@@ -376,7 +409,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         <div className='rounded-3xl border border-dashed border-[#e6e6e1] bg-[#ffffff] px-6 py-14 text-center'>
           <p className='text-lg font-bold text-[#111113]'>Rien ne correspond à ces filtres</p>
           <p className='mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5f5f64]'>Essaie un autre mot, un numéro d’article, ou réinitialise les filtres pour revoir les {catalog.length} infractions.</p>
-          <button type='button' onClick={resetFilters} className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b4d3e] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>
+          <button type='button' onClick={resetFilters} className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
             <RotateCcw className='h-4 w-4' aria-hidden /> Tout réafficher
           </button>
         </div>

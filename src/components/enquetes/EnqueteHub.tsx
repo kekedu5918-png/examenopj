@@ -27,21 +27,21 @@ function CadreBadge({ cadre }: { cadre: string }) {
   const flag = cadre.toLowerCase().includes('flagrant');
   if (flag && !prelim) {
     return (
-      <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         Flagrant délit
       </span>
     );
   }
   if (prelim && flag) {
     return (
-      <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         Flagrance → préliminaire
       </span>
     );
   }
   if (prelim) {
     return (
-      <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         Préliminaire
       </span>
     );
@@ -80,7 +80,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
             className={cn(
               'rounded-xl border px-3 py-2 text-xs font-semibold transition md:text-sm',
               filtre === f.id
-                ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#1b4d3e]'
+                ? 'border-ij-accent/50 bg-[#e8efe9] text-ij-accent'
                 : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-[#c9c9c2]',
             )}
           >
@@ -98,11 +98,11 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
             const isPedago = e.contenuMode === 'pedago';
             return (
               <li key={e.id}>
-                <GlassCard hover padding='p-6' className={cn('h-full transition hover:border-[#1b4d3e]/20')}>
+                <GlassCard hover padding='p-6' className={cn('h-full transition hover:border-ij-accent/20')}>
                   <div className='flex flex-wrap items-center gap-2'>
                     <CadreBadge cadre={e.cadre} />
                     {e.premium ? (
-                      <span className='inline-flex items-center gap-1 rounded-full border border-[#92600a]/40 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+                      <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                         <Lock className='size-3' aria-hidden />
                         Premium
                       </span>
@@ -112,7 +112,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
                       </span>
                     )}
                     {isPedago ? (
-                      <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+                      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
                         Péda
                       </span>
                     ) : null}
@@ -123,7 +123,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <h2 className='[font-family:Georgia,serif] mt-3 text-lg font-bold text-[#111113]'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='text-[#111113] hover:text-[#1b4d3e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/50'
+                      className='text-[#111113] hover:text-ij-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
                     >
                       {e.titre}
                     </Link>
@@ -139,7 +139,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <div className='mt-4 flex flex-wrap gap-2'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='rounded-lg border border-[#1b4d3e]/40 bg-[#e8efe9] px-2.5 py-1 text-[11px] font-semibold text-[#1b4d3e] hover:bg-[#e8efe9]'
+                      className='rounded-lg border border-ij-accent/40 bg-[#e8efe9] px-2.5 py-1 text-[11px] font-semibold text-ij-accent hover:bg-[#e8efe9]'
                     >
                       Fiche
                     </Link>

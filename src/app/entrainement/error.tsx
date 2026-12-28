@@ -15,8 +15,9 @@ export default function EntrainementError({
       reset={reset}
       logTag='entrainement'
       title='L’entraînement n’a pas pu démarrer'
+      message='L’écran d’entraînement n’a pas pu s’afficher. Réessaie, ou reviens au hub pour choisir un autre exercice.'
       backHref='/entrainement'
-      backLabel='Retour à l’entraînement'
+      backLabel='Retour au hub d’entraînement'
     />
   );
 }

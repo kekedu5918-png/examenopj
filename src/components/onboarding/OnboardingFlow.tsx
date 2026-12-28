@@ -82,22 +82,22 @@ function OnboardingStage({
                 className={cn(
                   'flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold',
                   i + 1 < step
-                    ? 'bg-[#1b4d3e] text-[#f7f7f5]'
+                    ? 'bg-ij-accent text-[#f7f7f5]'
                     : i + 1 === step
-                      ? 'bg-[#1b4d3e] text-[#f7f7f5] ring-2 ring-[#1b4d3e]/40'
+                      ? 'bg-ij-accent text-[#f7f7f5] ring-2 ring-ij-accent/40'
                       : 'bg-[#ffffff] text-[#5f5f64]',
                 )}
               >
                 {i + 1 < step ? '✓' : i + 1}
               </div>
               {i < STAGES.length - 1 && (
-                <div className={cn('h-0.5 w-8', i + 1 < step ? 'bg-[#1b4d3e]' : 'bg-[#ffffff]')} />
+                <div className={cn('h-0.5 w-8', i + 1 < step ? 'bg-ij-accent' : 'bg-[#ffffff]')} />
               )}
             </div>
           ))}
         </div>
 
-        <Progress value={(step / total) * 100} className='mb-6 h-1.5 bg-[#ffffff] [&>div]:bg-[#1b4d3e]' />
+        <Progress value={(step / total) * 100} className='mb-6 h-1.5 bg-[#ffffff] [&>div]:bg-ij-accent' />
 
         <div className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
           <h1 className='[font-family:Georgia,serif] mb-1 text-2xl font-bold text-[#111113]'>{title}</h1>
@@ -131,7 +131,7 @@ function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
             className={cn(
               'w-full rounded-xl border px-4 py-4 text-left transition-all',
               selected === p.id
-                ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#111113] ring-1 ring-[#1b4d3e]'
+                ? 'border-ij-accent bg-[#e8efe9] text-[#111113] ring-1 ring-ij-accent'
                 : 'border-[#e6e6e1] bg-[#ffffff]/60 text-[#111113] hover:border-[#c9c9c2]',
             )}
           >
@@ -144,7 +144,7 @@ function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
       </div>
 
       <Button
-        className='mt-6 w-full bg-[#1b4d3e] hover:bg-[#1b4d3e]'
+        className='mt-6 w-full bg-ij-accent hover:bg-ij-accent'
         disabled={!selected}
         onClick={() => selected && onNext(selected)}
       >
@@ -187,7 +187,7 @@ function CheckItem({
       className={cn(
         'w-full rounded-xl border px-4 py-3 text-left transition-all',
         checked
-          ? 'border-[#1b4d3e] bg-[#e8efe9] text-[#111113]'
+          ? 'border-ij-accent bg-[#e8efe9] text-[#111113]'
           : 'border-[#e6e6e1] bg-[#ffffff]/50 text-[#111113] hover:border-[#c9c9c2]',
       )}
     >
@@ -195,7 +195,7 @@ function CheckItem({
         <div
           className={cn(
             'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-bold',
-            checked ? 'border-[#1b4d3e] bg-[#1b4d3e] text-[#f7f7f5]' : 'border-[#e6e6e1]',
+            checked ? 'border-ij-accent bg-ij-accent text-[#f7f7f5]' : 'border-[#e6e6e1]',
           )}
         >
           {checked ? '✓' : ''}
@@ -229,7 +229,7 @@ function Stage2StrengthsWeaknesses({
     <OnboardingStage step={2} total={4} title='Vos forces et vos points à travailler' subtitle='Cochez tout ce qui vous correspond (plusieurs choix possibles).'>
       <div className='space-y-4'>
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#1b4d3e]'>Mes forces</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-ij-accent'>Mes forces</p>
           <div className='space-y-2'>
             {STRENGTHS_OPTIONS.map((o) => (
               <CheckItem
@@ -244,7 +244,7 @@ function Stage2StrengthsWeaknesses({
         </div>
 
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#991b1b]'>Mes points faibles</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-ij-danger'>Mes points faibles</p>
           <div className='space-y-2'>
             {WEAKNESSES_OPTIONS.map((o) => (
               <CheckItem
@@ -264,7 +264,7 @@ function Stage2StrengthsWeaknesses({
           ← Retour
         </Button>
         <Button
-          className='flex-1 bg-[#1b4d3e] hover:bg-[#1b4d3e]'
+          className='flex-1 bg-ij-accent hover:bg-ij-accent'
           onClick={() => onNext([...strengths], [...weaknesses])}
         >
           Lancer le diagnostic →
@@ -418,13 +418,13 @@ function Stage3Diagnostic({
         ) : null}
 
         {loadError ? (
-          <div className='mb-4 rounded-lg border border-[#991b1b]/40 bg-white px-3 py-2 text-sm text-[#991b1b]'>
+          <div className='mb-4 rounded-lg border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'>
             {loadError}
           </div>
         ) : null}
 
         {submitError ? (
-          <div className='mb-4 rounded-lg border border-[#991b1b]/40 bg-white px-3 py-2 text-sm text-[#991b1b]'>
+          <div className='mb-4 rounded-lg border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'>
             {submitError}
           </div>
         ) : null}
@@ -436,7 +436,7 @@ function Stage3Diagnostic({
               key={i}
               className={cn(
                 'h-1.5 flex-1 rounded-full',
-                i < currentQ ? 'bg-[#1b4d3e]' : i === currentQ ? 'bg-[#e8efe9]' : 'bg-[#ffffff]',
+                i < currentQ ? 'bg-ij-accent' : i === currentQ ? 'bg-[#e8efe9]' : 'bg-[#ffffff]',
               )}
             />
           ))}
@@ -458,8 +458,8 @@ function Stage3Diagnostic({
               className={cn(
                 'w-full rounded-xl border px-4 py-3 text-left text-sm transition-all',
                 !showFeedback && 'border-[#e6e6e1] bg-[#ffffff]/60 text-[#111113] hover:border-[#c9c9c2]',
-                isRight && 'border-[#1b4d3e] bg-white text-[#1b4d3e]',
-                isWrong && 'border-[#991b1b] bg-white text-[#991b1b]',
+                isRight && 'border-ij-accent bg-white text-ij-accent',
+                isWrong && 'border-ij-danger bg-white text-ij-danger',
                 showFeedback && !isRight && !isWrong && 'border-[#e6e6e1] bg-[#ffffff]/30 text-[#5f5f64]',
               )}
             >
@@ -473,7 +473,7 @@ function Stage3Diagnostic({
         <div
           className={cn(
             'mt-4 rounded-lg p-3 text-sm',
-            isCorrect ? 'bg-white text-[#1b4d3e]' : 'bg-white text-ij-warning',
+            isCorrect ? 'bg-white text-ij-accent' : 'bg-white text-ij-warning',
           )}
         >
           {isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
@@ -488,7 +488,7 @@ function Stage3Diagnostic({
           </Button>
         )}
         {showFeedback && (
-          <Button className='flex-1 bg-[#1b4d3e] hover:bg-[#1b4d3e]' onClick={handleNext} disabled={isSubmitting}>
+          <Button className='flex-1 bg-ij-accent hover:bg-ij-accent' onClick={handleNext} disabled={isSubmitting}>
             {isLast ? 'Voir mon plan →' : 'Question suivante →'}
           </Button>
         )}
@@ -503,11 +503,11 @@ function Stage3Diagnostic({
 // ─────────────────────────────────────────────────────────
 const LEVEL_META: Record<string, { color: string; message: string }> = {
   Expert: {
-    color: 'text-[#1b4d3e]',
+    color: 'text-ij-accent',
      message: 'Vous avez déjà de solides bases. Cap sur les cas pratiques avancés.',
   },
   Intermédiaire: {
-    color: 'text-[#1b4d3e]',
+    color: 'text-ij-accent',
      message: 'Vous avez les fondamentaux. Consolidez, puis entraînez-vous sur les enquêtes.',
   },
   Débutant: {
@@ -515,7 +515,7 @@ const LEVEL_META: Record<string, { color: string; message: string }> = {
      message: 'Le programme vous guide pas à pas, en commençant par les bases.',
   },
   Novice: {
-    color: 'text-[#991b1b]',
+    color: 'text-ij-danger',
      message: 'On commence par les bases, une étape à la fois.',
   },
 };
@@ -538,7 +538,7 @@ function Stage4Results({
     <OnboardingScreenShell>
       <div className='w-full max-w-lg space-y-5'>
         {saveWarning ? (
-          <div className='rounded-xl border border-[#92600a]/40 bg-white px-4 py-3 text-sm text-ij-warning'>
+          <div className='rounded-xl border border-ij-warning/40 bg-white px-4 py-3 text-sm text-ij-warning'>
             <p className='font-medium text-ij-warning'>Enregistrement à finaliser</p>
             <p className='mt-1 text-ij-warning'>{saveWarning}</p>
             {onRetrySave ? (
@@ -555,7 +555,7 @@ function Stage4Results({
         ) : null}
 
         {/* Résultat */}
-        <div className='rounded-2xl border border-[#1b4d3e]/30 bg-[#ffffff] p-6 shadow-ij-card'>
+        <div className='rounded-2xl border border-ij-accent/30 bg-[#ffffff] p-6 shadow-ij-card'>
           <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>
             Diagnostic terminé
           </h1>
@@ -577,10 +577,10 @@ function Stage4Results({
 
           {result.strengths.length > 0 && (
             <div className='mt-4'>
-              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#1b4d3e]'>Points forts</p>
+              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-ij-accent'>Points forts</p>
               <ul className='space-y-1'>
                 {result.strengths.map((s, i) => (
-                  <li key={i} className='text-sm text-[#1b4d3e]'>✓ {s}</li>
+                  <li key={i} className='text-sm text-ij-accent'>✓ {s}</li>
                 ))}
               </ul>
             </div>
@@ -599,7 +599,7 @@ function Stage4Results({
         </div>
 
         {/* Plan */}
-        <div className='rounded-2xl border border-[#1b4d3e]/30 bg-[#ffffff] p-6 shadow-ij-card'>
+        <div className='rounded-2xl border border-ij-accent/30 bg-[#ffffff] p-6 shadow-ij-card'>
           <h2 className='[font-family:Georgia,serif] mb-1 text-lg font-bold text-[#111113]'>Votre plan personnalisé</h2>
           <p className='mb-4 text-sm text-[#5f5f64]'>
             {result.plan.total_weeks} semaines de plan — examens 2027 — 8 janvier et juin
@@ -609,7 +609,7 @@ function Stage4Results({
             {result.plan.phases.map((phase) => (
               <div key={phase.phase_number} className='rounded-xl border border-[#e6e6e1] bg-[#ffffff]/50 p-4'>
                 <div className='mb-2 flex items-center gap-2'>
-                  <span className='flex h-6 w-6 items-center justify-center rounded-full bg-[#1b4d3e] text-xs font-bold text-[#f7f7f5]'>
+                  <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>
                     {phase.phase_number}
                   </span>
                   <p className='font-semibold text-[#111113]'>{phase.name}</p>
@@ -620,7 +620,7 @@ function Stage4Results({
                 <ul className='space-y-1'>
                   {phase.topics.map((t) => (
                     <li key={t.id} className='flex items-start gap-2 text-xs text-[#111113]'>
-                      <span className='mt-0.5 text-[#1b4d3e]'>•</span>
+                      <span className='mt-0.5 text-ij-accent'>•</span>
                       <span>
                         {t.name}
                         {t.items_per_week ? ` (${t.items_per_week}/semaine)` : ''}
@@ -647,7 +647,7 @@ function Stage4Results({
           </ul>
 
           <Button
-            className='w-full bg-[#1b4d3e] hover:bg-[#1b4d3e] text-base font-semibold'
+            className='w-full bg-ij-accent hover:bg-ij-accent text-base font-semibold'
             onClick={() => router.push('/dashboard')}
           >
             Commencer mon plan →
@@ -684,21 +684,21 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
 
         <div className='mx-auto mb-8 max-w-xs space-y-3'>
           <div className='flex items-center gap-3 rounded-lg bg-[#ffffff]/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1b4d3e] text-xs font-bold text-[#f7f7f5]'>1</span>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>1</span>
             <p className='text-sm text-[#111113]'>Votre situation actuelle</p>
           </div>
           <div className='flex items-center gap-3 rounded-lg bg-[#ffffff]/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1b4d3e] text-xs font-bold text-[#f7f7f5]'>2</span>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>2</span>
             <p className='text-sm text-[#111113]'>Vos forces et faiblesses</p>
           </div>
           <div className='flex items-center gap-3 rounded-lg bg-[#ffffff]/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1b4d3e] text-xs font-bold text-[#f7f7f5]'>3</span>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>3</span>
             <p className='text-sm text-[#111113]'>5 questions diagnostic</p>
           </div>
         </div>
 
         <Button
-          className='w-full max-w-xs bg-[#1b4d3e] text-base font-semibold hover:bg-[#1b4d3e]'
+          className='w-full max-w-xs bg-ij-accent text-base font-semibold hover:bg-ij-accent'
           onClick={onStart}
         >
           Commencer →
@@ -820,7 +820,7 @@ export function OnboardingFlow() {
           type='button'
           onClick={handleSkip}
           disabled={skipping}
-          className='inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#5f5f64] underline underline-offset-4 transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/50 disabled:opacity-50'
+          className='inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#5f5f64] underline underline-offset-4 transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 disabled:opacity-50'
         >
           {skipping ? 'Un instant…' : 'Passer pour l’instant →'}
         </button>

@@ -13,7 +13,7 @@ export function QuizExempleApercu({ exemple }: { exemple: QuizExemple }) {
       aria-label='Exemple de question de quiz'
       className='mt-5 rounded-3xl border border-[#e6e6e1] bg-[#ffffff] p-5 shadow-ij-card'
     >
-      <p className='text-[11px] font-black uppercase tracking-[0.14em] text-[#1b4d3e]'>
+      <p className='text-[11px] font-black uppercase tracking-[0.14em] text-ij-accent'>
         Exemple de question · lecture seule
       </p>
       <p className='mt-2 text-base font-bold leading-snug text-[#111113]'>{exemple.question}</p>
@@ -41,7 +41,7 @@ export function FlashcardExempleApercu({ exemple }: { exemple: FlashcardExemple 
       aria-label='Exemple de flashcard'
       className='mt-5 rounded-3xl border border-[#e6e6e1] bg-[#ffffff] p-5 shadow-ij-card'
     >
-      <p className='text-[11px] font-black uppercase tracking-[0.14em] text-[#1b4d3e]'>
+      <p className='text-[11px] font-black uppercase tracking-[0.14em] text-ij-accent'>
         Exemple de carte · recto, lecture seule
       </p>
       <p className='[font-family:Georgia,serif] mt-2 text-lg font-bold leading-snug text-[#111113]'>

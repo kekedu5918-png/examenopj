@@ -44,7 +44,7 @@ function GrilleInteractive({ grille }: { grille: Grille }) {
                 step={0.5}
                 value={value}
                 onChange={(e) => setNotes((prev) => ({ ...prev, [c.label]: Number(e.target.value) }))}
-                className='mt-3 w-full accent-[#1b4d3e]'
+                className='mt-3 w-full accent-ij-accent'
                 aria-describedby={`grille-${grille.id}-${c.label}-aide`}
               />
             </GlassCard>
@@ -58,7 +58,7 @@ function GrilleInteractive({ grille }: { grille: Grille }) {
             type='checkbox'
             checked={plafondApplique}
             onChange={(e) => setPlafondApplique(e.target.checked)}
-            className='mt-1 size-4 accent-[#1b4d3e]'
+            className='mt-1 size-4 accent-ij-accent'
           />
           <span>
             <strong>Plafond :</strong> {grille.plafond}

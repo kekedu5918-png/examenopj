@@ -94,19 +94,19 @@ export function FlashcardResult({
           value={know}
           total={total}
           label='cartes maîtrisées'
-          strokeClass='stroke-[#1b4d3e]'
+          strokeClass='stroke-ij-accent'
         />
         <StatCircle
           value={review}
           total={total}
           label='cartes à revoir'
-          strokeClass='stroke-[#92600a]'
+          strokeClass='stroke-ij-warning'
         />
         <StatCircle
           value={dontKnow}
           total={total}
           label='cartes à apprendre'
-          strokeClass='stroke-[#991b1b]'
+          strokeClass='stroke-ij-danger'
         />
       </div>
       {retour ? (
@@ -139,7 +139,7 @@ export function FlashcardResult({
           <button
             type='button'
             onClick={onReviewWeak}
-            className='min-h-[52px] rounded-xl bg-[#1b4d3e] px-6 py-4 font-bold text-white text-sm transition hover:opacity-95'
+            className='min-h-[52px] rounded-xl bg-ij-accent px-6 py-4 font-bold text-white text-sm transition hover:opacity-95'
           >
             Revoir les non maîtrisées maintenant
           </button>

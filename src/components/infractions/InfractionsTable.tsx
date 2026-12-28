@@ -53,10 +53,10 @@ export function PriorityDots({ item, className }: { item: Pick<PublicInfractionS
             'h-2 w-2 rounded-full border',
             n <= meta.dots
               ? meta.dots === 3
-                ? 'border-[#991b1b] bg-[#991b1b]'
+                ? 'border-ij-danger bg-ij-danger'
                 : meta.dots === 2
-                  ? 'border-[#92600a] bg-[#92600a]'
-                  : 'border-[#1b4d3e] bg-[#1b4d3e]'
+                  ? 'border-ij-warning bg-ij-warning'
+                  : 'border-ij-accent bg-ij-accent'
               : 'border-[#e6e6e1] bg-transparent',
           )}
         />
@@ -75,9 +75,9 @@ export function PriorityBadge({ item, compact = false }: { item: Pick<PublicInfr
         'inline-flex items-center gap-1.5 rounded-full border font-bold uppercase tracking-wide',
         compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]',
         tier === 'core'
-          ? 'border-[#991b1b]/45 bg-white text-[#111113]'
+          ? 'border-ij-danger/45 bg-white text-[#111113]'
           : tier === 'freq'
-            ? 'border-[#92600a]/45 bg-white text-[#111113]'
+            ? 'border-ij-warning/45 bg-white text-[#111113]'
             : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64]',
       )}
     >
@@ -141,10 +141,10 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                 onClick={() => toggleSort(opt.key)}
                 aria-pressed={sortKey === opt.key}
                 className={cn(
-                  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
+                  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                   sortKey === opt.key
-                    ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white shadow-sm'
-                    : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#1b4d3e]/40 hover:text-[#111113]',
+                    ? 'border-ij-accent bg-ij-accent text-white shadow-sm'
+                    : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-ij-accent/40 hover:text-[#111113]',
                 )}
               >
                 {opt.label}
@@ -157,7 +157,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
         <button
           type='button'
           onClick={exportCsv}
-          className='hidden min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border sm:inline-flex border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-semibold text-[#111113] transition hover:border-[#1b4d3e]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          className='hidden min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border sm:inline-flex border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-semibold text-[#111113] transition hover:border-ij-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           <Download className='h-4 w-4' aria-hidden />
           Exporter CSV
@@ -177,22 +177,22 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
             const meta = PRIORITE_META[tier];
             return (
               <li key={item.id} className={cn('relative transition-colors', mastered && 'bg-[#f7f7f5]')}>
-                <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', tier === 'core' ? 'bg-[#991b1b]' : tier === 'freq' ? 'bg-[#92600a]' : 'bg-[#e6e6e1]')} />
+                <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', tier === 'core' ? 'bg-ij-danger' : tier === 'freq' ? 'bg-ij-warning' : 'bg-[#e6e6e1]')} />
                 <div className='flex items-center gap-1 py-1 pl-3 pr-2'>
                   <Link
                     href={`/infractions/${encodeURIComponent(item.slug)}`}
                     prefetch={false}
                     aria-label={`Fiche complète : ${stripMdBold(item.infraction)}`}
-                    className='min-h-11 min-w-0 flex-1 rounded-xl px-1 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                    className='min-h-11 min-w-0 flex-1 rounded-xl px-1 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                   >
                     <span className='[font-family:Georgia,serif] block text-[16px] font-bold leading-snug text-[#111113] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden'>
                       <FlashcardRichText text={item.infraction} inline />
                     </span>
                     <span className='mt-1 flex min-w-0 items-center gap-1.5 text-xs'>
                       <PriorityDots item={item} className='shrink-0' />
-                      <span className={cn('shrink-0 font-bold', tier === 'core' ? 'text-[#991b1b]' : tier === 'freq' ? 'text-ij-warning' : 'text-[#5f5f64]')}>{meta.label}</span>
+                      <span className={cn('shrink-0 font-bold', tier === 'core' ? 'text-ij-danger' : tier === 'freq' ? 'text-ij-warning' : 'text-[#5f5f64]')}>{meta.label}</span>
                       <span aria-hidden className='text-[#e6e6e1]'>·</span>
-                      <span className='truncate font-ij-mono font-semibold text-[#1b4d3e]'>{shortLegalRef(item.legal)}</span>
+                      <span className='truncate font-ij-mono font-semibold text-ij-accent'>{shortLegalRef(item.legal)}</span>
                     </span>
                     <span className='mt-0.5 block truncate text-xs text-[#5f5f64]'>{familyLabel(item)}</span>
                   </Link>
@@ -203,8 +203,8 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     aria-label={mastered ? `Retirer ${stripMdBold(item.infraction)} des maîtrisées` : `Marquer ${stripMdBold(item.infraction)} comme maîtrisée`}
                     onClick={() => toggleMaitrise(item.id)}
                     className={cn(
-                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition active:scale-95 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-                      mastered ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#1b4d3e]/50 hover:text-[#1b4d3e]',
+                      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition active:scale-95 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
+                      mastered ? 'border-ij-success bg-ij-success text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-ij-accent/50 hover:text-ij-accent',
                       !maitriseReady && 'opacity-50',
                     )}
                   >
@@ -224,19 +224,19 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
             <thead className='sticky top-0 z-10 bg-[#f1f1ee] shadow-[0_1px_0_#e6e6e1]'>
               <tr className='text-[11px] font-bold uppercase tracking-wider text-[#6b6b70]'>
                 <th scope='col' className='w-[178px] px-4 py-3'>
-                  <button type='button' onClick={() => toggleSort('priorite')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Chances <SortIcon k='priorite' /></button>
+                  <button type='button' onClick={() => toggleSort('priorite')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>Chances <SortIcon k='priorite' /></button>
                 </th>
                 <th scope='col' className='min-w-[260px] px-4 py-3'>
-                  <button type='button' onClick={() => toggleSort('nom')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Infraction <SortIcon k='nom' /></button>
+                  <button type='button' onClick={() => toggleSort('nom')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>Infraction <SortIcon k='nom' /></button>
                 </th>
                 <th scope='col' className='w-[230px] px-4 py-3'>
-                  <button type='button' onClick={() => toggleSort('classification')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Classification <SortIcon k='classification' /></button>
+                  <button type='button' onClick={() => toggleSort('classification')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>Classification <SortIcon k='classification' /></button>
                 </th>
                 <th scope='col' className='w-[210px] px-4 py-3'>
-                  <button type='button' onClick={() => toggleSort('article')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Article <SortIcon k='article' /></button>
+                  <button type='button' onClick={() => toggleSort('article')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>Article <SortIcon k='article' /></button>
                 </th>
                 <th scope='col' className='w-[150px] px-4 py-3'>
-                  <button type='button' onClick={() => toggleSort('nature')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'>Nature <SortIcon k='nature' /></button>
+                  <button type='button' onClick={() => toggleSort('nature')} className='inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>Nature <SortIcon k='nature' /></button>
                 </th>
                 <th scope='col' className='w-[92px] px-3 py-3 text-center'>Maîtrise</th>
                 <th scope='col' className='w-[52px] px-2 py-3'><span className='sr-only'>Ouvrir la fiche</span></th>
@@ -260,7 +260,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                         href={`/infractions/${encodeURIComponent(item.slug)}`}
                         prefetch={false}
                         aria-label={`Fiche complète : ${stripMdBold(item.infraction)}`}
-                        className='[font-family:Georgia,serif] text-[15px] font-bold leading-snug text-[#111113] underline-offset-2 hover:text-[#1b4d3e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                        className='[font-family:Georgia,serif] text-[15px] font-bold leading-snug text-[#111113] underline-offset-2 hover:text-ij-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                       >
                         <FlashcardRichText text={item.infraction} inline />
                       </Link>
@@ -269,7 +269,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                       <span className='block text-sm font-semibold text-[#111113]'>{familyLabel(item)}</span>
                       <span className='mt-0.5 block text-xs leading-snug text-[#5f5f64]'>{item.groupTitle}</span>
                     </td>
-                    <td className='px-4 py-3 align-middle font-ij-mono text-[13px] font-semibold leading-snug text-[#1b4d3e]'>{item.legal}</td>
+                    <td className='px-4 py-3 align-middle font-ij-mono text-[13px] font-semibold leading-snug text-ij-accent'>{item.legal}</td>
                     <td className='px-4 py-3 align-middle'>
                       <span className='block text-sm font-bold text-[#111113]'>{getInfractionNature(item) === 'a-verifier' ? '—' : NATURE_META[getInfractionNature(item)].label}</span>
                     </td>
@@ -281,8 +281,8 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                         aria-label={mastered ? `Retirer ${stripMdBold(item.infraction)} des maîtrisées` : `Marquer ${stripMdBold(item.infraction)} comme maîtrisée`}
                         onClick={(e) => { e.stopPropagation(); toggleMaitrise(item.id); }}
                         className={cn(
-                          'inline-flex h-10 w-10 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-                          mastered ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#1b4d3e]/50 hover:text-[#1b4d3e]',
+                          'inline-flex h-10 w-10 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
+                          mastered ? 'border-ij-success bg-ij-success text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-ij-accent/50 hover:text-ij-accent',
                           !maitriseReady && 'opacity-50',
                         )}
                       >
@@ -294,7 +294,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                         type='button'
                         onClick={(e) => { e.stopPropagation(); onOpenInListe(item.id); }}
                         aria-label={`Voir ${stripMdBold(item.infraction)} dans la liste détaillée`}
-                        className='inline-flex h-10 w-10 items-center justify-center rounded-full text-[#1b4d3e] transition hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+                        className='inline-flex h-10 w-10 items-center justify-center rounded-full text-ij-accent transition hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                       >
                         <ChevronRight className='h-5 w-5' aria-hidden />
                       </button>

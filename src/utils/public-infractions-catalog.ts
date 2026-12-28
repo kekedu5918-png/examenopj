@@ -1,3 +1,4 @@
+import { getInfractionEssentiel } from '@/data/infractions-essentiel';
 import type {
   InfractionFamilyId,
   PublicInfractionItem,
@@ -96,6 +97,7 @@ export function toPublicInfractionSummary(
   full: PublicInfractionItem,
   slug: string,
 ): PublicInfractionSummaryItem {
+  const essentiel = getInfractionEssentiel(full.id);
   return {
     id: full.id,
     slug,
@@ -108,6 +110,14 @@ export function toPublicInfractionSummary(
     priorite: full.priorite,
     alsoFamilies: full.alsoFamilies,
     noteExamen: full.noteExamen,
+    ...(essentiel
+      ? {
+          essentiel: {
+            etiquette: essentiel.etiquettes?.[0] ?? 'Définition',
+            quoi: extraitCarte(essentiel.quoi),
+          },
+        }
+      : {}),
     peineSimple: full.peines ? full.peines.peineSimple : undefined,
     recapParam: full.recapParam,
     motPourMot: full.motPourMot,

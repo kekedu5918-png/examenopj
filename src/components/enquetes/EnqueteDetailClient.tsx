@@ -36,7 +36,7 @@ function CadrePill({ cadre }: { cadre: string }) {
   const transversal = c.includes('transversal');
   if (transversal) {
     return (
-      <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1b4d3e]'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ij-accent'>
         Transversal
       </span>
     );
@@ -46,8 +46,8 @@ function CadrePill({ cadre }: { cadre: string }) {
       className={cn(
         'inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
         mixed
-          ? 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]'
-          : 'border-[#1b4d3e]/35 bg-white text-[#1b4d3e]',
+          ? 'border-ij-accent/35 bg-[#e8efe9] text-ij-accent'
+          : 'border-ij-accent/35 bg-white text-ij-accent',
       )}
     >
       {mixed ? 'Évolution du cadre' : 'Flagrant / saisine'}
@@ -63,7 +63,7 @@ function renderDoc(
   const data = docRenders[doc.id] ?? null;
   if (!data) {
     return (
-      <p className='rounded-lg border border-[#92600a]/30 bg-white p-4 text-sm text-ij-warning'>
+      <p className='rounded-lg border border-ij-warning/30 bg-white p-4 text-sm text-ij-warning'>
         Ce document n’est pas encore en ligne. Il arrivera au fil de la formation.
       </p>
     );
@@ -135,11 +135,11 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
     return (
       <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
           <nav className='mb-8 text-sm text-[#5f5f64]'>
-            <Link href='/fondamentaux' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
+            <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
               Cours
             </Link>
             <span className='mx-2'>/</span>
-            <Link href='/enquetes' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
+            <Link href='/enquetes' className='text-ij-accent hover:text-ij-accent'>
               Enquêtes
             </Link>
             <span className='mx-2'>/</span>
@@ -147,7 +147,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
           </nav>
 
           <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
-            <p className='text-xs font-bold uppercase tracking-[0.2em] text-[#1b4d3e]'>Parcours enquête — {enquete.themeCourt}</p>
+            <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>Parcours enquête — {enquete.themeCourt}</p>
             <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>{enquete.titre}</h1>
             <p className='mt-2 text-lg text-[#111113]'>
               {enquete.cadre}
@@ -155,12 +155,12 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             <div className='mt-4 flex flex-wrap items-center gap-2'>
               <CadrePill cadre={enquete.cadre} />
               {enquete.premium ? (
-                <span className='inline-flex items-center gap-1 rounded-full border border-[#92600a]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+                <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                   <Lock className='size-3' aria-hidden />
                   Premium
                 </span>
               ) : null}
-              <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+              <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
                 Enquête complète corrigée
               </span>
             </div>
@@ -174,11 +174,11 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
         <nav className='mb-8 text-sm text-[#5f5f64]'>
-          <Link href='/fondamentaux' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
+          <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
             Cours
           </Link>
           <span className='mx-2'>/</span>
-          <Link href='/enquetes' className='text-[#1b4d3e] hover:text-[#1b4d3e]'>
+          <Link href='/enquetes' className='text-ij-accent hover:text-ij-accent'>
             Enquêtes
           </Link>
           <span className='mx-2'>/</span>
@@ -186,7 +186,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
         </nav>
 
         <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
-          <p className='text-xs font-bold uppercase tracking-[0.2em] text-[#1b4d3e]'>
+          <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
             {enquete.id === 'alpha' ? 'Référentiel + planches — Alpha' : 'Planches d’entraînement'}
           </p>
           <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>
@@ -200,7 +200,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
           <div className='mt-4 flex flex-wrap items-center gap-2'>
             <CadrePill cadre={enquete.cadre} />
             {enquete.premium ? (
-              <span className='inline-flex items-center gap-1 rounded-full border border-[#92600a]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+              <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                 <Lock className='size-3' aria-hidden />
                 Premium
               </span>
@@ -235,7 +235,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-[#e6e6e1] bg-white p-2 sm:grid-cols-2'>
               <TabsTrigger
                 value='formation'
-                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-[#991b1b] data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
+                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-ij-danger data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
               >
                 <GraduationCap className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
                 Programme de formation

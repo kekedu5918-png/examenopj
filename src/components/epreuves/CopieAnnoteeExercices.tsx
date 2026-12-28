@@ -14,7 +14,7 @@ import type { AnnotationType, CopieAnnotee } from './copies-annotees-types';
  */
 
 const ANNOTATION_STYLES: Record<AnnotationType, { label: string; chip: string; border: string }> = {
-  'point-fort': { label: 'Point fort', chip: 'bg-[#e8efe9] text-[#1b4d3e]', border: 'border-[#1b4d3e]' },
+  'point-fort': { label: 'Point fort', chip: 'bg-[#e8efe9] text-ij-accent', border: 'border-ij-accent' },
   erreur: { label: 'Erreur sanctionnée', chip: 'bg-[#f7e8e6] text-[#8c2b1f]', border: 'border-[#8c2b1f]' },
   methode: { label: 'Méthode', chip: 'bg-[#f3ecd9] text-[#7a5b12]', border: 'border-[#7a5b12]' },
 };
@@ -28,7 +28,7 @@ export function CopieAnnoteeExercices({ copie }: { copie: CopieAnnotee }) {
     <div className='space-y-8'>
       <div>
         <p className='text-sm leading-relaxed text-[#5f5f64]'>{copie.contexte}</p>
-        <p className='mt-2 inline-block rounded-full bg-[#e8efe9] px-3 py-1 text-xs font-bold text-[#1b4d3e]'>
+        <p className='mt-2 inline-block rounded-full bg-[#e8efe9] px-3 py-1 text-xs font-bold text-ij-accent'>
           {copie.noteIndicative}
         </p>
       </div>
@@ -52,7 +52,7 @@ export function CopieAnnoteeExercices({ copie }: { copie: CopieAnnotee }) {
                 <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>{extrait.annotation.commentaire}</p>
                 {extrait.annotation.reformulation ? (
                   <p className='mt-2 rounded-lg bg-[#f7f7f5] px-3 py-2 text-sm leading-relaxed text-[#111113]'>
-                    <span className='font-bold text-[#1b4d3e]'>Reformulation attendue :</span>{' '}
+                    <span className='font-bold text-ij-accent'>Reformulation attendue :</span>{' '}
                     {extrait.annotation.reformulation}
                   </p>
                 ) : null}
@@ -93,14 +93,14 @@ export function CopieAnnoteeExercices({ copie }: { copie: CopieAnnotee }) {
                         className={cn(
                           'flex min-h-11 items-start gap-2 rounded-lg border px-3 py-2.5 text-left text-sm leading-relaxed',
                           repondu && isBonne
-                            ? 'border-[#1b4d3e]/50 bg-[#e8efe9] text-[#111113]'
+                            ? 'border-ij-accent/50 bg-[#e8efe9] text-[#111113]'
                             : repondu && isChoisie
                               ? 'border-[#8c2b1f]/50 bg-[#f7e8e6] text-[#111113]'
-                              : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-[#1b4d3e]/50',
+                              : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-ij-accent/50',
                         )}
                       >
                         {repondu && isBonne ? (
-                          <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+                          <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
                         ) : repondu && isChoisie ? (
                           <XCircle className='mt-0.5 size-4 shrink-0 text-[#8c2b1f]' aria-hidden />
                         ) : null}
@@ -111,7 +111,7 @@ export function CopieAnnoteeExercices({ copie }: { copie: CopieAnnotee }) {
                 </div>
                 {repondu ? (
                   <p className='mt-3 rounded-lg bg-[#f7f7f5] px-3 py-2 text-sm leading-relaxed text-[#111113]'>
-                    <span className='font-bold text-[#1b4d3e]'>
+                    <span className='font-bold text-ij-accent'>
                       {reponse === exercice.bonneReponse ? 'Exact. ' : 'À retravailler. '}
                     </span>
                     {exercice.explication}
@@ -128,7 +128,7 @@ export function CopieAnnoteeExercices({ copie }: { copie: CopieAnnotee }) {
         <ul className='mt-3 space-y-1.5 text-sm leading-relaxed text-[#111113]'>
           {copie.aRetravailler.map((point) => (
             <li key={point.slice(0, 48)} className='flex gap-2'>
-              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1b4d3e]' aria-hidden />
+              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
               <span>{point}</span>
             </li>
           ))}

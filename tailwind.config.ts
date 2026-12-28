@@ -3,7 +3,11 @@ import type { Config } from 'tailwindcss';
 /** @type {import('tailwindcss').Config} */
 const config: Config = {
   darkMode: 'class',
-  content: ['./src/**/*.{ts,tsx}'],
+  // Les fichiers de test sont exclus du scan : leurs littéraux interdits
+  // (garde-fou a11y : anciens hex hors charte cités comme motifs à bannir)
+  // généraient des classes utilitaires mortes dans le CSS global
+  // (lot design « finitions », 2026-12-28).
+  content: ['./src/**/*.{ts,tsx}', '!./src/**/*.test.{ts,tsx}'],
   theme: {
     container: {
       center: true,

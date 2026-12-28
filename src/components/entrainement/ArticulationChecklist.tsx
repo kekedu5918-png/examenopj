@@ -12,8 +12,8 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
   const manquantes = items.filter((i) => !i.trouvee).length;
 
   return (
-    <div className='rounded-xl border border-[#1b4d3e]/25 bg-[#e8efe9] p-5 print:hidden'>
-      <h3 className='font-display text-sm font-bold uppercase tracking-wide text-[#1b4d3e]'>
+    <div className='rounded-xl border border-ij-accent/25 bg-[#e8efe9] p-5 print:hidden'>
+      <h3 className='font-display text-sm font-bold uppercase tracking-wide text-ij-accent'>
         Corrigé-type — {titreModele}
       </h3>
       <p className='mt-2 text-xs text-[#5f5f64]'>
@@ -22,7 +22,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
       </p>
       <p className='mt-2 text-sm text-[#111113]'>
         {manquantes === 0 ? (
-          <span className='text-[#1b4d3e]'>Tous les titres du modèle sont là : beau travail.</span>
+          <span className='text-ij-accent'>Tous les titres du modèle sont là : beau travail.</span>
         ) : (
           <span>
             <strong>{manquantes}</strong> titre{manquantes > 1 ? 's' : ''} du modèle absent
@@ -30,7 +30,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
           </span>
         )}
         {ordreRespecte ? (
-          <span className='ml-2 text-[#1b4d3e]'>— L’ordre chronologique est cohérent.</span>
+          <span className='ml-2 text-ij-accent'>— L’ordre chronologique est cohérent.</span>
         ) : (
           <span className='ml-2 text-ij-warning'>— Pense à vérifier l’ordre chronologique de tes cartouches.</span>
         )}
@@ -40,7 +40,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
           <li
             key={it.ordreRef}
             className={`flex gap-2 rounded-lg border px-2 py-1.5 ${
-              it.trouvee ? 'border-[#1b4d3e]/25 bg-white text-[#1b4d3e]' : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113]'
+              it.trouvee ? 'border-ij-accent/25 bg-white text-ij-accent' : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113]'
             }`}
           >
             <span className='shrink-0 font-mono text-xs opacity-70'>{it.ordreRef}.</span>

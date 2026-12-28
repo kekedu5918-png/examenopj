@@ -22,6 +22,10 @@ const item: PublicInfractionSummaryItem = {
   priorite: 'core',
   noteExamen: 'Piège : la soustraction suppose un déplacement, pas un simple usage.',
   recapParam: 'biens',
+  essentiel: {
+    etiquette: 'Définition',
+    quoi: 'Soustraction frauduleuse de la chose d’autrui.',
+  },
   motPourMot: {
     materiel: ['LA SOUSTRACTION', 'LA CHOSE', 'D’AUTRUI'],
     moral: ['CONSCIENCE DE SOUSTRAIRE'],
@@ -57,7 +61,7 @@ describe('hub familles (entrée)', () => {
   });
 });
 
-describe('carte infraction (sommaire 2 lignes)', () => {
+describe('carte infraction (sommaire + ligne d’essentiel)', () => {
   it('la carte entière est le lien vers la fiche : nom, nature, article, priorité', () => {
     render(
       <InfractionCard item={item} ficheHref='/infractions/vol' focused={false} reducedMotion={false} mastered={false} />,
@@ -69,9 +73,12 @@ describe('carte infraction (sommaire 2 lignes)', () => {
     expect(within(card).getByText('Délit')).toBeTruthy();
     expect(within(card).getByText(/311-1/)).toBeTruthy();
     expect(within(card).getByText('Incontournable')).toBeTruthy();
+    // Finitions design : la ligne d'essentiel est visible sans clic.
+    expect(within(card).getByTestId('infraction-card-essentiel')).toBeTruthy();
+    expect(within(card).getByText(/Soustraction frauduleuse de la chose d’autrui/)).toBeTruthy();
   });
 
-  it('aucun contenu d’apprentissage sans clic : ni matériel, ni moral, ni piège, ni peine, aucune action', () => {
+  it('contenu borné à la ligne d’essentiel : ni matériel, ni moral, ni piège, ni peine, aucune action', () => {
     render(
       <InfractionCard item={item} ficheHref='/infractions/vol' focused={false} reducedMotion={false} mastered={false} />,
     );

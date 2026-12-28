@@ -15,8 +15,9 @@ export default function EpreuvesError({
       reset={reset}
       logTag='epreuves'
       title='Impossible de charger les épreuves'
+      message='Le contenu des épreuves n’a pas pu s’afficher. Réessaie, ou reviens au sommaire des épreuves.'
       backHref='/epreuves'
-      backLabel='Retour aux épreuves'
+      backLabel='Retour au sommaire des épreuves'
     />
   );
 }

@@ -106,7 +106,7 @@ export function CartoucheEditable({
               value={date}
               onChange={(e) => setDate(e.target.value)}
               placeholder='JJ/MM/AA'
-              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
+              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-ij-accent sm:text-sm'
             />
             <label className='sr-only' htmlFor={`art-heure-${numero}`}>
               Heure
@@ -116,7 +116,7 @@ export function CartoucheEditable({
               value={heure}
               onChange={(e) => setHeure(e.target.value)}
               placeholder='HHhMM'
-              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
+              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-ij-accent sm:text-sm'
             />
             <label className='sr-only' htmlFor={`art-qual-${numero}`}>
               Qualité
@@ -133,7 +133,7 @@ export function CartoucheEditable({
                   setQualiteSelect(v);
                 }
               }}
-              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
+              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-center text-xs outline-none focus:border-ij-accent sm:text-sm'
             >
               {QUALITE_OPTIONS.map((q) => (
                 <option key={q} value={q}>
@@ -147,7 +147,7 @@ export function CartoucheEditable({
                 value={qualiteAutre}
                 onChange={(e) => setQualiteAutre(e.target.value)}
                 placeholder='Précise la qualité'
-                className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-xs outline-none focus:border-[#1b4d3e] sm:text-sm'
+                className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-1.5 py-1.5 text-xs outline-none focus:border-ij-accent sm:text-sm'
               />
             ) : null}
           </div>
@@ -162,7 +162,7 @@ export function CartoucheEditable({
               value={titre}
               onChange={(e) => setTitre(e.target.value)}
               placeholder='SAISINE – PLAINTE DE…'
-              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-3 py-2 text-sm outline-none focus:border-[#1b4d3e]'
+              className='w-full rounded border border-[#c9c9c2] bg-[#ffffff] px-3 py-2 text-sm outline-none focus:border-ij-accent'
             />
           </div>
           <div className='min-h-0 flex-1'>
@@ -177,7 +177,7 @@ export function CartoucheEditable({
                 '- Résumé des faits\n- Qualification\n- Cadre juridique\n- Actions menées\n- Annexes'
               }
               rows={6}
-              className='min-h-[120px] w-full resize-y rounded border border-[#c9c9c2] bg-[#ffffff] px-3 py-2 text-sm outline-none focus:border-[#1b4d3e]'
+              className='min-h-[120px] w-full resize-y rounded border border-[#c9c9c2] bg-[#ffffff] px-3 py-2 text-sm outline-none focus:border-ij-accent'
             />
           </div>
           {!canSubmit ? (
@@ -190,7 +190,7 @@ export function CartoucheEditable({
               disabled={!canSubmit}
               className={cn(
                 'rounded-lg px-4 py-2.5 text-sm font-bold text-[#111113] transition',
-                canSubmit ? 'bg-[#1b4d3e] hover:bg-[#1b4d3e]' : 'cursor-not-allowed bg-[#e6e6e1]',
+                canSubmit ? 'bg-ij-accent hover:bg-ij-accent' : 'cursor-not-allowed bg-[#e6e6e1]',
               )}
             >
               Valider cette côte
@@ -199,7 +199,7 @@ export function CartoucheEditable({
               <button
                 type='button'
                 onClick={onTerminer}
-                className='min-h-11 rounded-lg bg-[#1b4d3e] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95'
+                className='min-h-11 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95'
               >
                 Terminer l&apos;articulation
               </button>

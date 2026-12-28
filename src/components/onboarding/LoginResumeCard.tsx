@@ -9,7 +9,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
   if (!resume.showResume) return null;
 
   return (
-    <Card className='border border-[#1b4d3e]/30 bg-white shadow-ij-card'>
+    <Card className='border border-ij-accent/30 bg-white shadow-ij-card'>
       <CardHeader className='pb-3'>
         <CardTitle className='text-[#111113]'>
           {resume.userName ? `Bon retour, ${resume.userName}` : 'Bon retour'}
@@ -28,14 +28,14 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
         <div className='rounded-xl border border-[#e6e6e1] bg-[#ffffff]/50 p-4'>
           <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#5f5f64]'>Votre progression</p>
           <div className='mb-2 flex items-center gap-3'>
-            <span className='text-2xl font-black text-[#1b4d3e]'>{resume.progress.percentage}%</span>
+            <span className='text-2xl font-black text-ij-accent'>{resume.progress.percentage}%</span>
             <span className='text-sm text-[#111113]'>
               ({resume.progress.itemsMastered}/{resume.progress.totalItems} maîtrisées)
             </span>
           </div>
           <div className='h-2 w-full overflow-hidden rounded-full bg-[#ffffff]'>
             <div
-              className='h-full rounded-full bg-[#1b4d3e] transition-all'
+              className='h-full rounded-full bg-ij-accent transition-all'
               style={{ width: `${resume.progress.percentage}%` }}
             />
           </div>
@@ -49,7 +49,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
 
         {/* Série : repos protégé, sans culpabilisation */}
         {resume.streak.willBreak && resume.streak.current > 0 && (
-          <div className='rounded-xl border border-[#92600a]/30 bg-white p-3'>
+          <div className='rounded-xl border border-ij-warning/30 bg-white p-3'>
             <p className='text-sm font-semibold text-ij-warning'>
               Série de {resume.streak.current} jour{resume.streak.current > 1 ? 's' : ''}, repos protégé.
             </p>
@@ -72,7 +72,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
                 variant='outline'
                 className={cn(
                   'flex h-auto w-full items-start justify-start gap-3 border-[#e6e6e1] bg-[#ffffff]/40 px-4 py-3 text-left hover:bg-[#ffffff]/50',
-                  rec.priority === 1 && 'border-[#1b4d3e]/40 bg-[#e8efe9]',
+                  rec.priority === 1 && 'border-ij-accent/40 bg-[#e8efe9]',
                 )}
               >
                 <Link href={rec.href}>
@@ -94,7 +94,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
 
         {/* Actions rapides */}
         <div className='flex gap-2'>
-          <Button asChild className='flex-1 bg-[#1b4d3e] hover:bg-[#1b4d3e]'>
+          <Button asChild className='flex-1 bg-ij-accent hover:bg-ij-accent'>
             <Link href={resume.recommendations[0]?.href ?? '/quiz'}>Commencer</Link>
           </Button>
           <Button asChild variant='outline' className='border-[#e6e6e1] text-[#111113]'>

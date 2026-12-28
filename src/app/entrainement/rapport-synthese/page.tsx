@@ -25,7 +25,7 @@ export default async function RapportSynthesePage() {
     <InteriorPageShell maxWidth='7xl' glow={SHELL_GLOW.rapportSynthese} pad='default'>
       <SectionTitle
         badge='Premium'
-        badgeClassName='bg-[#111113]/25 text-[#1b4d3e]'
+        badgeClassName='bg-[#111113]/25 text-ij-accent'
         title='Atelier — rapport de synthèse'
         subtitle='Tu reçois un dossier avec ses pièces, tu rédiges ton rapport comme pour le parquet, puis l’IA te corrige. Le chrono tourne pendant toute la session.'
         size='display'
@@ -48,7 +48,7 @@ export default async function RapportSynthesePage() {
           <p className='mt-4 text-sm font-medium text-[#111113]'>Tu as besoin d’un abonnement Premium pour ouvrir cet atelier.</p>
           <Link
             href='/pricing'
-            className='mt-6 inline-flex rounded-lg bg-[#1b4d3e] px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
+            className='mt-6 inline-flex rounded-lg bg-ij-accent px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
           >
             Passer à Premium
           </Link>

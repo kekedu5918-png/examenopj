@@ -3,12 +3,12 @@ import type { QuizSynthese } from '@/data/types';
 /**
  * Tableau de synthèse de cluster, affiché dans le feedback du quiz après
  * réponse. DA H : carte blanche, bordures #e6e6e1, accent vert bouteille
- * #1b4d3e, défilement horizontal sur mobile.
+ * (token ij-accent), défilement horizontal sur mobile.
  */
 export function QuizSyntheseTable({ synthese }: { synthese: QuizSynthese }) {
   return (
     <figure className='overflow-hidden rounded-lg border border-[#e6e6e1] bg-white'>
-      <figcaption className='border-b border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>
+      <figcaption className='border-b border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 text-xs font-bold uppercase tracking-wide text-ij-accent'>
         {synthese.titre}
       </figcaption>
       <div className='overflow-x-auto'>
@@ -16,7 +16,7 @@ export function QuizSyntheseTable({ synthese }: { synthese: QuizSynthese }) {
           <thead>
             <tr>
               {synthese.colonnes.map((c) => (
-                <th key={c} scope='col' className='border-b border-[#e6e6e1] px-3 py-2 align-top font-bold text-[#1b4d3e]'>
+                <th key={c} scope='col' className='border-b border-[#e6e6e1] px-3 py-2 align-top font-bold text-ij-accent'>
                   {c}
                 </th>
               ))}

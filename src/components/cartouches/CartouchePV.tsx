@@ -47,7 +47,7 @@ export function CartouchePV({
     <div
       className={cn(
         'grid grid-cols-[30%_1fr] print:grid-cols-[130px_1fr]',
-        accent && 'border-l-2 border-l-[#1b4d3e]',
+        accent && 'border-l-2 border-l-ij-accent',
         className,
       )}
     >

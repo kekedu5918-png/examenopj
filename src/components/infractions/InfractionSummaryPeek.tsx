@@ -39,7 +39,7 @@ export function InfractionSummaryPeek({
     <div className='space-y-4'>
       <div>
         <div className='flex flex-wrap items-center gap-2'>
-          <span className='rounded-full border border-[#1b4d3e]/30 bg-[#e8efe9] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+          <span className='rounded-full border border-ij-accent/30 bg-[#e8efe9] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
             {familyLabel}
             {item.partLabel ? ` · ${item.partLabel}` : ''}
           </span>
@@ -56,8 +56,8 @@ export function InfractionSummaryPeek({
           <FlashcardRichText text={item.infraction} inline />
         </h3>
         <p className='mt-1 text-sm text-[#5f5f64]'>{item.groupTitle}</p>
-        <p className='mt-2 flex flex-wrap items-center gap-2 font-ij-mono text-xs text-[#1b4d3e]'>
-          <span className='inline-flex items-center gap-1.5 rounded-lg border border-[#1b4d3e]/25 bg-[#e8efe9] px-2 py-1'>
+        <p className='mt-2 flex flex-wrap items-center gap-2 font-ij-mono text-xs text-ij-accent'>
+          <span className='inline-flex items-center gap-1.5 rounded-lg border border-ij-accent/25 bg-[#e8efe9] px-2 py-1'>
             {item.legal}
           </span>
           {peine.label !== PEINE_NON_RENSEIGNEE_LABEL ? (
@@ -78,15 +78,15 @@ export function InfractionSummaryPeek({
         <section
           key={section.title}
           aria-label={section.title}
-          className='rounded-2xl border border-[#1b4d3e]/25 bg-[#e8efe9]/70 p-4'
+          className='rounded-2xl border border-ij-accent/25 bg-[#e8efe9]/70 p-4'
         >
-          <h4 className='text-xs font-bold uppercase tracking-[0.14em] text-[#1b4d3e]'>{section.title}</h4>
+          <h4 className='text-xs font-bold uppercase tracking-[0.14em] text-ij-accent'>{section.title}</h4>
           {section.values.length > 0 ? (
             <ul className='mt-2.5 space-y-1.5'>
               {section.values.map((segment) => (
                 <li
                   key={segment}
-                  className='rounded-lg border border-[#1b4d3e]/20 bg-[#ffffff] px-3 py-2 text-sm font-bold leading-snug text-[#111113]'
+                  className='rounded-lg border border-ij-accent/20 bg-[#ffffff] px-3 py-2 text-sm font-bold leading-snug text-[#111113]'
                 >
                   {segment}
                 </li>
@@ -99,7 +99,7 @@ export function InfractionSummaryPeek({
       ))}
 
       {piege ? (
-        <p className='flex gap-1.5 rounded-xl border border-[#92600a]/35 bg-[#f7f7f5] px-3 py-2.5 text-sm leading-snug text-[#111113]'>
+        <p className='flex gap-1.5 rounded-xl border border-ij-warning/35 bg-[#f7f7f5] px-3 py-2.5 text-sm leading-snug text-[#111113]'>
           <TriangleAlert className='mt-0.5 h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
           <span>
             <strong>{piegeLabel} · </strong>
@@ -115,7 +115,7 @@ export function InfractionSummaryPeek({
       <div className='flex flex-col gap-2 sm:flex-row'>
         <Link
           href={ficheHref}
-          className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1b4d3e] px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+          className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-ij-accent px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Fiche complète
           <ArrowUpRight className='h-4 w-4' aria-hidden />
@@ -124,7 +124,7 @@ export function InfractionSummaryPeek({
           <button
             type='button'
             onClick={() => onOpenInListe(item.id)}
-            className='inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-[#1b4d3e]/40 bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-[#1b4d3e] transition hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-ij-accent/40 bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-ij-accent transition hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Voir dans la liste
           </button>

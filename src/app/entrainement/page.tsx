@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   ...openGraphForPage('/entrainement', entTitle, entDescription),
 };
 
-const iconClass = 'size-6 shrink-0 text-[#1b4d3e]';
+const iconClass = 'size-6 shrink-0 text-ij-accent';
 const stroke = 1.75;
 
 type HubCard = {
@@ -61,13 +61,13 @@ type HubCard = {
 function ExamTag({ n }: { n: CardExamFocus }) {
   if (n === 'transversal') {
     return (
-      <span className='rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
+      <span className='rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         E1–E3
       </span>
     );
   }
   const cls =
-    n === 1 ? 'border-[#991b1b]/35 bg-white text-[#991b1b]' : n === 2 ? 'border-[#92600a]/35 bg-white text-ij-warning' : 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]';
+    n === 1 ? 'border-ij-danger/35 bg-white text-ij-danger' : n === 2 ? 'border-ij-warning/35 bg-white text-ij-warning' : 'border-ij-accent/35 bg-[#e8efe9] text-ij-accent';
   return (
     <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', cls)}>E{n}</span>
   );
@@ -80,7 +80,7 @@ const cardsE1: HubCard[] = [
     title: 'Quiz',
     desc: 'QCM par thème : droit pénal, procédure, ou tout mélangé. Corrigés aussitôt.',
     badge: 'Banque de questions',
-    badgeClass: 'bg-white text-[#991b1b]',
+    badgeClass: 'bg-white text-ij-danger',
     exam: 1,
     duration: '≈ 5 min',
   },
@@ -90,7 +90,7 @@ const cardsE1: HubCard[] = [
     title: 'Flashcards',
     desc: 'Les éléments constitutifs des infractions : tu les récites de mémoire, au lieu de les relire.',
     badge: '168 infractions',
-    badgeClass: 'bg-white text-[#991b1b]',
+    badgeClass: 'bg-white text-ij-danger',
     exam: 1,
     duration: '≈ 5 min',
   },
@@ -122,7 +122,7 @@ const cardsE2: HubCard[] = [
     title: 'Atelier rédaction PV',
     desc: 'Tu rédiges un PV dans les formes, mentions obligatoires comprises. La correction IA est en Premium.',
     badge: 'IA',
-    badgeClass: 'bg-[#e8efe9] text-[#1b4d3e]',
+    badgeClass: 'bg-[#e8efe9] text-ij-accent',
     exam: 2,
     duration: '≈ 20 min',
   },
@@ -141,7 +141,7 @@ const cardsE2: HubCard[] = [
     title: 'Rapport de synthèse',
     desc: 'Tu synthétises un dossier pour le parquet : les faits, l’enquête, ta conclusion — le tout au minuteur.',
     badge: 'IA',
-    badgeClass: 'bg-[#e8efe9] text-[#1b4d3e]',
+    badgeClass: 'bg-[#e8efe9] text-ij-accent',
     exam: 2,
     duration: '≈ 25 min',
   },
@@ -218,9 +218,9 @@ function CardGrid({ items }: { items: HubCard[] }) {
           <Link
             key={c.href}
             href={c.href}
-            className='group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/50'
+            className='group block focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
           >
-            <GlassCard padding='p-4' radius='3xl' topGlow className='h-full transition hover:border-[#1b4d3e]/25'>
+            <GlassCard padding='p-4' radius='3xl' topGlow className='h-full transition hover:border-ij-accent/25'>
               <div className='flex items-start justify-between gap-3'>
                 <Icon className={iconClass} strokeWidth={stroke} aria-hidden />
                 <div className='flex shrink-0 flex-wrap items-center justify-end gap-1'>
@@ -233,7 +233,7 @@ function CardGrid({ items }: { items: HubCard[] }) {
               <h3 className='mt-2 font-sans text-lg font-extrabold tracking-tight text-[#111113]'>{c.title}</h3>
               <p className='mt-1 text-sm leading-snug text-[#5f5f64]'>{c.desc}</p>
               <p className='mt-2.5 flex items-baseline justify-between gap-3'>
-                <span className='text-sm font-semibold text-[#1b4d3e]'>Ouvrir →</span>
+                <span className='text-sm font-semibold text-ij-accent'>Ouvrir →</span>
                 <span className='text-xs font-medium tabular-nums text-[#5f5f64]'>{c.duration}</span>
               </p>
             </GlassCard>
@@ -274,7 +274,7 @@ export default function EntrainementHubPage() {
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.entrainement} pad='default'>
       <SectionTitle
         badge='RÉVISION'
-        badgeClassName='text-[#1b4d3e]'
+        badgeClassName='text-ij-accent'
         title='Entraînement'
         titleAs='h1'
         titleGradient
@@ -283,7 +283,7 @@ export default function EntrainementHubPage() {
         className='mb-8'
       />
 
-      <section className='mb-10 rounded-2xl border border-[#1b4d3e]/30 bg-[#ffffff] p-4 shadow-ij-card sm:p-5' aria-labelledby='ent-commence-ici'>
+      <section className='mb-10 rounded-2xl border border-ij-accent/30 bg-[#ffffff] p-4 shadow-ij-card sm:p-5' aria-labelledby='ent-commence-ici'>
         <h2 id='ent-commence-ici' className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-[#111113]'>
           Commence ici
         </h2>
@@ -299,7 +299,7 @@ export default function EntrainementHubPage() {
             <li key={step.href}>
               <Link
                 href={step.href}
-                className='block h-full rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2.5 transition hover:border-[#1b4d3e]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/50'
+                className='block h-full rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2.5 transition hover:border-ij-accent/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
               >
                 <span className='flex items-baseline justify-between gap-2'>
                   <span className='font-semibold text-[#111113]'>{step.label}</span>
@@ -354,11 +354,11 @@ export default function EntrainementHubPage() {
         </section>
 
         <p className='text-center text-sm text-[#5f5f64]'>
-          <Link href='/fondamentaux' className='inline-flex min-h-10 items-center px-1 font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
+          <Link href='/fondamentaux' className='inline-flex min-h-10 items-center px-1 font-medium text-ij-accent/90 underline-offset-2 hover:text-ij-accent hover:underline'>
             Fiches fondamentaux
           </Link>
           {' · '}
-          <Link href='/epreuves' className='inline-flex min-h-10 items-center px-1 font-medium text-[#1b4d3e]/90 underline-offset-2 hover:text-[#1b4d3e] hover:underline'>
+          <Link href='/epreuves' className='inline-flex min-h-10 items-center px-1 font-medium text-ij-accent/90 underline-offset-2 hover:text-ij-accent hover:underline'>
             Détail des trois épreuves
           </Link>
         </p>

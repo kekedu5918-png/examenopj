@@ -23,7 +23,7 @@ export function EnquetePV({ render, code }: Props) {
             {sections.map((section, i) => (
               <section key={i}>
                 {section.label ? (
-                  <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#1b4d3e]'>
+                  <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.08em] text-ij-accent'>
                     {section.label}
                   </h3>
                 ) : null}

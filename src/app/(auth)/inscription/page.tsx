@@ -75,18 +75,18 @@ export default async function InscriptionPage({
         {!alreadyConnectedNoPremium ? (
           <p className='text-center text-sm text-[#111113]'>
             Déjà inscrit ?{' '}
-            <Link href={loginPathForOffer(offer)} className='text-[#1b4d3e] underline underline-offset-2'>
+            <Link href={loginPathForOffer(offer)} className='text-ij-accent underline underline-offset-2'>
               Se connecter
             </Link>
           </p>
         ) : null}
         <p className='text-center text-xs text-[#5f5f64]'>
           En t’inscrivant, tu acceptes nos{' '}
-          <Link href='/cgv' className='text-[#1b4d3e] underline underline-offset-2'>
+          <Link href='/cgv' className='text-ij-accent underline underline-offset-2'>
             CGV
           </Link>{' '}
           et nos{' '}
-          <Link href='/mentions-legales' className='text-[#1b4d3e] underline underline-offset-2'>
+          <Link href='/mentions-legales' className='text-ij-accent underline underline-offset-2'>
             mentions légales
           </Link>
           .

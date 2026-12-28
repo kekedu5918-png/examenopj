@@ -102,14 +102,14 @@ function NavLink({ item, pathname }: { item: Item; pathname: string }) {
       className={cn(
         'group flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
         active
-          ? 'bg-[#e8efe9] text-[#1b4d3e]'
+          ? 'bg-[#e8efe9] text-ij-accent'
           : 'text-[#5f5f64] hover:bg-[#f1f1ee] hover:text-[#111113]',
       )}
     >
       <Icon
         className={cn(
           'mt-0.5 h-4 w-4 shrink-0',
-          active ? 'text-[#1b4d3e] ' : 'text-[#5f5f64] group-hover:text-[#111113]',
+          active ? 'text-ij-accent ' : 'text-[#5f5f64] group-hover:text-[#111113]',
         )}
       />
       <div className='min-w-0 flex-1'>

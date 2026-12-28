@@ -30,7 +30,7 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <div className='space-y-3 text-sm text-[#111113]' role='status'>
-        <p className='rounded-md border border-[#1b4d3e]/40 bg-white px-3 py-2 text-[#1b4d3e]'>
+        <p className='rounded-md border border-ij-accent/40 bg-white px-3 py-2 text-ij-accent'>
           Si un compte existe avec cette adresse, un lien de réinitialisation vient d’être envoyé.
           Ouvrez-le pour choisir un nouveau mot de passe.
         </p>
@@ -50,7 +50,7 @@ export function ForgotPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className='space-y-4'>
       <EmailField label='Adresse e-mail de votre compte' disabled={pending} autoFocus />
-      <Button type='submit' className='min-h-11 w-full bg-[#1b4d3e] hover:bg-[#1b4d3e]' disabled={pending}>
+      <Button type='submit' className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent' disabled={pending}>
         {pending ? 'Envoi…' : 'Recevoir le lien de réinitialisation'}
       </Button>
     </form>

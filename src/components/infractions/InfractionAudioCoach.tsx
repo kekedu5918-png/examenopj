@@ -148,17 +148,17 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
   return (
     <div
       className={cn(
-        'rounded-2xl border border-[#1b4d3e]/30 bg-[#e8efe9] p-4',
+        'rounded-2xl border border-ij-accent/30 bg-[#e8efe9] p-4',
         className,
       )}
     >
       <div className='flex flex-wrap items-start justify-between gap-3'>
         <div className='flex items-start gap-2'>
-          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e8efe9] text-[#1b4d3e]'>
+          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e8efe9] text-ij-accent'>
             <Headphones className='h-4 w-4' aria-hidden />
           </span>
           <div>
-            <h3 className='text-xs font-bold uppercase tracking-wide text-[#1b4d3e]'>Révision vocale</h3>
+            <h3 className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Révision vocale</h3>
             <p className='mt-1 max-w-md text-[11px] leading-relaxed text-[#6b6b70]'>
               Séquence unique : <strong className='font-medium text-[#5f5f64]'>légal</strong>, puis{' '}
               <strong className='font-medium text-[#5f5f64]'>matériel</strong>, puis{' '}
@@ -176,7 +176,7 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
           type='button'
           size='sm'
           variant='secondary'
-          className='gap-1.5 border-[#1b4d3e]/30 bg-[#e8efe9] text-[#1b4d3e] hover:bg-[#e8efe9]'
+          className='gap-1.5 border-ij-accent/30 bg-[#e8efe9] text-ij-accent hover:bg-[#e8efe9]'
           onClick={() => runFromIndex(0)}
         >
           <Play className='h-3.5 w-3.5' aria-hidden />
@@ -232,14 +232,14 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
             step={0.02}
             value={rate}
             onChange={(e) => setRate(parseFloat(e.target.value))}
-            className='mt-2 w-full accent-[#1b4d3e]'
+            className='mt-2 w-full accent-ij-accent'
           />
           <p className='mt-1 text-[10px] text-[#6b6b70]'>Un léger débit vers 0,96 reste lisible et moins « robot ».</p>
         </div>
       </div>
 
       {playing && phase ? (
-        <p className='mt-3 flex items-center gap-2 text-xs text-[#1b4d3e]/90'>
+        <p className='mt-3 flex items-center gap-2 text-xs text-ij-accent/90'>
           <RotateCcw className='h-3.5 w-3.5 shrink-0 animate-spin' style={{ animationDuration: '3s' }} aria-hidden />
           {phase}
         </p>
