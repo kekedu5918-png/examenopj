@@ -105,29 +105,41 @@ export const FONDAMENTAUX_PART3: Fiche[] = [
     categorie: 'procedure',
     titre: 'Commission rogatoire et délégation technique',
     accroche:
-      'La commission rogatoire ne duplique pas une compétence : elle transporte précisément des actes encadrés dans le temps et dans l’objet.',
+      'Le juge d’instruction ne peut pas tout faire lui-même : la commission rogatoire délègue des actes d’information précis à un juge ou à un OPJ, qui agit alors dans les limites de la délégation.',
     source: 'Art. 81, 151 à 155 C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f11',
     regles: [
       {
-        label: 'Actes délégués',
+        label: 'Qui délègue, qui exécute',
         detail:
-          'L’OPJ peut accomplir les actes expressément énumérés (auditions hors MEE, constats, certaines missions techniques).',
-        article: 'Art. 81 C.P.P.',
+          'Toute juridiction d’instruction ou de jugement peut délivrer une commission rogatoire ; dans la pratique, elle émane du juge d’instruction, dans l’impossibilité de procéder lui-même à tous les actes. Seuls un juge ou un OPJ peuvent la recevoir ; APJ et assistants d’enquête ne font que seconder l’OPJ. L’OPJ agit dans son ressort ; l’extension à tout le territoire national suppose d’informer le juge, avec mention au procès-verbal.',
+        article: 'Art. 81 al. 4, 151 al. 1 et 18 C.P.P.',
+      },
+      {
+        label: 'Formalisme',
+        detail:
+          'Écrite, elle indique la nature de l’infraction, objet des poursuites ; elle est datée, signée par le magistrat qui la délivre et revêtue de son sceau. Elle peut être générale quant aux actes (jamais quant aux infractions) ou spéciale, délivrée contre une personne dénommée ou contre X.',
+        article: 'Art. 151 al. 2 C.P.P.',
+      },
+      {
+        label: 'Pouvoirs délégués',
+        detail:
+          'Dans les limites de la commission rogatoire, le délégué exerce tous les pouvoirs du juge d’instruction — sauf ses pouvoirs juridictionnels. Les actes accomplis doivent se rattacher directement à la répression de l’infraction visée aux poursuites.',
+        article: 'Art. 152 al. 1 et 151 al. 3 C.P.P.',
       },
       {
         label: 'Limites impératives',
         detail:
-          'Pas d’interrogatoire de mis en examen ni d’actes réservés au juge (ordonnances coercitives non prévues). Tout excès est une voie directe vers la nullité.',
-        article: 'Art. 99-1 C.P.P.',
+          'Interdits : interroger ou confronter une personne mise en examen ; entendre les parties civiles ou les témoins assistés sans leur demande ; ordonner une expertise ou délivrer un mandat. Tout excès est une voie directe vers la nullité.',
+        article: 'Art. 152 al. 2 C.P.P.',
         alerte: true,
       },
       {
-        label: 'Rendu d’écriture',
+        label: 'Retour au juge',
         detail:
-          'Chaque acte délégué est consigné et transmis sans filtre pour permettre au juge d’instruction de valider ou rectifier.',
-        article: 'Art. 154 C.P.P.',
+          'La commission rogatoire et les procès-verbaux d’exécution sont retournés dans le délai fixé par le juge d’instruction ; à défaut, ils lui sont transmis dans les huit jours de la fin des opérations.',
+        article: 'Art. 151 al. 4 C.P.P.',
       },
     ],
   },
@@ -273,27 +285,41 @@ export const FONDAMENTAUX_PART3: Fiche[] = [
     categorie: 'acteurs',
     titre: 'Juge des libertés et de la détention (JLD)',
     accroche:
-      'Le JLD est le garant des atteintes sérieuses à la liberté : garde à vue longue, perquisitions sensibles, placements sous contrôle.',
+      'Créé par la loi du 15 juin 2000, le JLD est le juge des atteintes graves à la liberté : détention provisoire, perquisitions sans assentiment, prolongations dérogatoires de garde à vue.',
     source: 'Art. 137-1 et suivants C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f12',
     regles: [
       {
-        label: 'Compétences transverses',
+        label: 'Statut',
         detail:
-          'Statuant souvent en audience dédiée, il autorise ou refuse les mesures atteignant domicile, secrets protégés et liberté individuelle.',
-        article: 'Art. 137-1 C.P.P.',
+          'Magistrat du siège exerçant une fonction spécialisée : il est nommé par décret en Conseil d’État après avis conforme du Conseil supérieur de la magistrature. En cas d’empêchement, il est suppléé par un magistrat du siège désigné par le président du tribunal judiciaire.',
+        article: 'Art. 137-1 et 137-1-1 C.P.P.',
       },
       {
-        label: 'Audience contradictoire',
+        label: 'Détention provisoire et contrôle judiciaire',
         detail:
-          'Sauf urgence absolue, le juge confronte parquet, défense et personne détenue pour décider du maintien des mesures.',
+          'Il statue sur le placement en détention provisoire, ses prolongations et les demandes de mise en liberté. Saisi, il peut aussi ordonner un contrôle judiciaire, le révoquer en prononçant un placement en détention, ou ordonner une assignation à résidence avec surveillance électronique.',
+        article: 'Art. 137-1 à 137-3, 138 et 142-5 C.P.P.',
       },
       {
-        label: 'Piège',
+        label: 'Autorisations en enquête',
         detail:
-          'Signaler un JLD au mauvais stade (avant constitution du dossier) : retard d’autorisation = nullité ou perte d’élément probant.',
+          'Sur requête du procureur de la République : perquisition sans assentiment en enquête préliminaire (décision écrite et motivée, crime ou délit puni d’au moins 3 ans d’emprisonnement), perquisitions de nuit en criminalité organisée, interceptions de correspondances, techniques spéciales d’enquête et saisies de patrimoine.',
+        article: 'Art. 76, 706-89, 706-95 et 706-148 C.P.P.',
+      },
+      {
+        label: 'Garde à vue dérogatoire',
+        detail:
+          'Pour les infractions de l’art. 706-73, il autorise les prolongations supplémentaires de garde à vue (jusqu’à 96 heures, ou une prolongation unique de 48 heures ; prolongation exceptionnelle en matière terroriste) ainsi que le report de l’intervention de l’avocat au-delà de la douzième heure.',
+        article: 'Art. 706-88, 706-88-1 et 63-4-2 C.P.P.',
         alerte: true,
+      },
+      {
+        label: 'Dans l’attente du jugement',
+        detail:
+          'En comparution immédiate ou différée ne pouvant être jugée le jour même, en CRPC ou sur convocation par procès-verbal, c’est lui qui statue en chambre du conseil sur le contrôle judiciaire, l’assignation à résidence avec surveillance électronique ou la détention provisoire.',
+        article: 'Art. 394, 396 et 495-11 C.P.P.',
       },
     ],
   },
@@ -302,23 +328,41 @@ export const FONDAMENTAUX_PART3: Fiche[] = [
     categorie: 'juridictions',
     titre: 'Chambre de l’instruction',
     accroche:
-      'Contrôle collégial de la tenue de l’information : elle statue sur les nullités, les placements et les coûts d’une enquête longue.',
-    source: 'Art. 179 à 226 C.P.P.',
+      'Juridiction d’instruction du second degré : elle contrôle la régularité de l’information, juge les appels des ordonnances et peut annuler les actes — ce que le juge d’instruction ne peut jamais faire lui-même.',
+    source: 'Art. 170, 173, 185-186, 191 à 221-3 C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f13',
     regles: [
       {
-        label: 'Contrôle de légalité',
+        label: 'Composition',
         detail:
-          'Peut casser ou valider les ordonnances du juge d’instruction sur réquisition des parties ou du parquet général.',
-        article: 'Art. 179 C.P.P.',
+          'Il y a au moins une chambre de l’instruction par cour d’appel : un président et deux conseillers, les fonctions du ministère public étant assurées par le procureur général. Ses arrêts ne sont susceptibles que de cassation.',
+        article: 'Art. 191 C.P.P.',
+      },
+      {
+        label: 'Appels des ordonnances',
+        detail:
+          'Elle connaît, par voie de requête directe ou d’appel, des ordonnances du juge d’instruction et du juge des libertés et de la détention. Elle peut confirmer, infirmer ou annuler l’acte litigieux.',
+        article: 'Art. 185 et 186 C.P.P.',
       },
       {
         label: 'Sort des nullités',
         detail:
-          'Sa décision impose le retrait des actes défectueux et parfois le renvoi devant un autre juge.',
-        article: 'Art. 184 C.P.P.',
+          'Saisie par requête au cours de l’instruction, elle doit examiner la régularité de la procédure soumise : elle annule les actes entachés et, s’il y échet, tout ou partie de la procédure ultérieure. Elle seule peut annuler ; le juge d’instruction ne peut pas annuler l’un de ses propres actes.',
+        article: 'Art. 170, 173 et 206 C.P.P.',
         alerte: true,
+      },
+      {
+        label: 'Détention provisoire et contrôle judiciaire',
+        detail:
+          'Elle connaît du contentieux de la détention provisoire et du contrôle judiciaire. En cas de détention provisoire datant de 3 mois, une audience publique de contrôle de l’ensemble de la procédure peut intervenir devant elle (mise en liberté, nullité d’actes, évocation, co-saisine…).',
+        article: 'Art. 221-3 C.P.P.',
+      },
+      {
+        label: 'Révision et évocation',
+        detail:
+          'Le pouvoir de révision s’exerce lorsque le juge d’instruction n’est plus en charge de l’affaire : la chambre refait l’instruction, essentiellement par un supplément d’information. Le droit d’évocation s’applique, lui, pendant que l’information est encore en cours : elle dessaisit le juge, en totalité ou partiellement. Si elle n’évoque pas, elle peut laisser le juge initial poursuivre ou confier l’affaire à un autre juge d’instruction — sans pouvoir lui donner de directives.',
+        article: 'Art. 205 et 207 C.P.P.',
       },
     ],
   },
@@ -327,22 +371,41 @@ export const FONDAMENTAUX_PART3: Fiche[] = [
     categorie: 'juridictions',
     titre: 'Juridiction et service d’application des peines',
     accroche:
-      'Au-delà du prononcé, la peine se « vit » devant le juge d’application des peines (JAP) et le SPIP.',
-    source: 'Art. 712-1 à 712-8 C.P.P.',
+      'Après le jugement, la peine s’exécute sous le contrôle des juridictions de l’application des peines : juge et tribunal de l’application des peines au premier degré, chambre de l’application des peines en appel.',
+    source: 'Art. 712-1 à 712-20 C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f13',
     regles: [
       {
-        label: 'JAP',
+        label: 'Le juge de l’application des peines (JAP)',
         detail:
-          'Ajuste les modalités d’exécution (semi-liberté, bracelet, aménagements). Statut hybride : magistrat du siège agissant hors débat public contradictoire complet.',
-        article: 'Art. 712-6 C.P.P.',
+          'Magistrat du siège désigné dans chaque tribunal judiciaire, il fixe les principales modalités d’exécution des peines privatives de liberté ou de certaines peines restrictives de liberté. Ses mesures sont accordées, modifiées, ajournées, refusées, retirées ou révoquées par ordonnance ou jugement motivé, d’office, à la demande du condamné ou sur réquisitions du procureur.',
+        article: 'Art. 712-2 C.P.P.',
       },
       {
-        label: 'SPIP',
+        label: 'Des jugements après débat contradictoire',
         detail:
-          'Contrôle le suivi socio-judiciaire et renseigne le juge sur le risque ; l’OPJ interagit pour les mesures de contrôle en milieu ouvert.',
-        article: 'Art. 712-11 C.P.P.',
+          'Depuis la juridictionnalisation engagée par la loi du 15 juin 2000, les grandes mesures de milieu fermé — placement à l’extérieur, semi-liberté, suspension ou fractionnement des peines, détention à domicile sous surveillance électronique, libération conditionnelle — sont prononcées par jugement, après avis de l’administration pénitentiaire et débat contradictoire en chambre du conseil : réquisitions du ministère public, observations du condamné et de son avocat.',
+        article: 'Art. 712-6 C.P.P.',
+        alerte: true,
+      },
+      {
+        label: 'Ordonnances et milieu ouvert',
+        detail:
+          'Le JAP statue par ordonnances sur les réductions de peine, les autorisations de sortie sous escorte et les permissions de sortir, après avis de la commission de l’application des peines. En milieu ouvert, il détermine les conditions d’exécution du suivi socio-judiciaire, de l’interdiction de séjour, du travail d’intérêt général ou du sursis probatoire. Le service pénitentiaire d’insertion et de probation (SPIP) assure le suivi des personnes et vérifie la faisabilité des mesures.',
+        article: 'Art. 712-4 et 712-6 C.P.P.',
+      },
+      {
+        label: 'Le tribunal de l’application des peines',
+        detail:
+          'Juridiction du premier degré établie dans le ressort de chaque cour d’appel, composée d’un président et de deux assesseurs désignés parmi les juges de l’application des peines. Il connaît du relèvement de la période de sûreté, de la libération conditionnelle des condamnés à une peine supérieure à 10 ans et des suspensions de peine ne relevant pas du JAP, par jugement motivé rendu après débat contradictoire.',
+        article: 'Art. 712-3 et 712-7 C.P.P.',
+      },
+      {
+        label: 'Pouvoirs et voies de recours',
+        detail:
+          'JAP et tribunal peuvent faire procéder, sur tout le territoire national, à examens, auditions, expertises, enquêtes et réquisitions ; le JAP délivre mandats d’amener ou d’arrêt contre le condamné qui ne respecte pas ses obligations et peut ordonner son incarcération provisoire. Appel des décisions du tribunal dans les 10 jours devant la chambre de l’application des peines ; pourvoi en cassation contre ses arrêts dans les 5 jours.',
+        article: 'Art. 712-11 à 712-20 C.P.P.',
       },
     ],
   },
@@ -351,27 +414,35 @@ export const FONDAMENTAUX_PART3: Fiche[] = [
     categorie: 'special',
     titre: 'Enquêtes sur mort suspecte (art. 74 C.P.P.)',
     accroche:
-      'Le cadre 74 est quasi autonome : préserver la scène, obtenir l’autorité scientifique et sécuriser la chaîne entre médecine légale et parquet.',
-    source: 'Art. 74 et 74-1 C.P.P.',
+      'Cadre autonome : l’enquête n’est pas conditionnée par la constatation préalable d’une infraction — elle sert à déterminer s’il y en a une. Le procureur de la République la pilote de bout en bout.',
+    source: 'Art. 74 et 80-4 C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f11',
     regles: [
       {
-        label: 'Ouverture',
+        label: 'Conditions d’ouverture',
         detail:
-          'Toute mort non naturelle apparente, corps non identifié ou circonstances incomplètes doit déclencher mesures renforcées (garde de scène, obtention d’autopsie).',
+          'Deux conditions cumulatives : la découverte d’un cadavre — même non dissimulé — et une cause de mort inconnue ou suspecte. Le même cadre s’applique à la découverte d’une personne grièvement blessée lorsque la cause de ses blessures est inconnue ou suspecte.',
         article: 'Art. 74 C.P.P.',
       },
       {
-        label: 'Coordination scientifique',
+        label: 'Premiers actes',
         detail:
-          'Saisine de l’IRMGL / structure locale ; emballage séparé des traces biologiques et numériques pour éviter la contamination.',
-        alerte: true,
+          'L’OPJ avisé, ou l’APJ sous son contrôle, informe immédiatement le procureur de la République, se transporte sans délai sur les lieux et procède aux premières constatations. Le procureur se rend sur place s’il le juge nécessaire et se fait assister de personnes capables d’apprécier la nature des circonstances du décès ; sauf inscription sur l’une des listes prévues à l’article 157, ces personnes prêtent par écrit serment d’apporter leur concours à la justice.',
+        article: 'Art. 74 al. 1 et 2 C.P.P.',
       },
       {
-        label: 'Transmission parquet',
+        label: 'L’enquête aux fins de recherche des causes de la mort',
         detail:
-          'Le procureur pilote la qualification provisoire (homicide, mise en danger, suicide assisté…) en attendant les expertises.',
+          'Sur instructions du procureur, il peut être procédé aux actes prévus par les articles 56 à 62 (perquisitions, saisies, réquisitions, auditions), et une autopsie peut être ordonnée dans ce cadre. À l’issue d’un délai de huit jours à compter des instructions du procureur, les investigations peuvent se poursuivre dans les formes de l’enquête préliminaire.',
+        article: 'Art. 74 al. 4 et 230-28 C.P.P.',
+      },
+      {
+        label: 'L’information pour recherche des causes de la mort',
+        detail:
+          'Le procureur peut aussi requérir une information : exorbitante du droit commun, elle a pour seul but la recherche des causes de la mort et ne met pas en mouvement l’action publique. Les membres de la famille ou les proches ne peuvent s’y constituer partie civile qu’à titre incident.',
+        article: 'Art. 80-4 C.P.P.',
+        alerte: true,
       },
     ],
   },
@@ -380,22 +451,34 @@ export const FONDAMENTAUX_PART3: Fiche[] = [
     categorie: 'special',
     titre: 'Disparitions inquiétantes et plans d’urgence',
     accroche:
-      'Articuler recherche immédiate, traitement des données personnelles et réquisition judiciaire est déterminant dans la « fenêtre » des premières heures.',
-    source: 'Art. 74-1, 99 et suivants C.P.P.',
+      'Cadre spécifique et transitoire : pas d’infraction constatée au départ, mais une disparition flagrante et inquiétante qui ouvre des pouvoirs d’enquête renforcés, sous l’autorité du procureur de la République.',
+    source: 'Art. 74-1 et 80-4 C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f11',
     regles: [
       {
-        label: 'Leviers numériques',
+        label: 'Conditions d’ouverture',
         detail:
-          'Géolocalisation, conservation de métadonnées et saisies opérateurs requièrent souvent une validation judiciaire anticipée pour ne pas brûler la preuve.',
-        article: 'Art. 230-32 C.P.P.',
+          'La disparition vient d’intervenir ou d’être constatée. Elle est obligatoirement inquiétante lorsqu’elle concerne un mineur ou un majeur protégé — même en cas de fugue habituelle. Pour un majeur, elle doit présenter un caractère inquiétant ou suspect eu égard aux circonstances, à son âge ou à son état de santé.',
+        article: 'Art. 74-1 C.P.P.',
+      },
+      {
+        label: 'Pouvoirs sur instructions du procureur',
+        detail:
+          'Sur instructions du procureur de la République, les OPJ — ou les APJ sous leur contrôle — peuvent procéder aux actes prévus par les articles 56 à 62 : perquisitions, y compris sans l’accord de l’intéressé, saisies, réquisitions et auditions. En revanche, aucune garde à vue n’est possible dans ce cadre : il n’existe pas encore de suspicion de crime ou de délit.',
+        article: 'Art. 74-1 al. 1 C.P.P.',
         alerte: true,
       },
       {
-        label: 'Plans nationaux',
+        label: 'Suites à huit jours',
         detail:
-          'Les dispositifs d’alerte (types « enlèvement », mineurs en danger) imposent des circuits médias et des points de contact uniques ; documenter les heures.',
+          'À l’issue d’un délai de huit jours à compter des instructions du procureur, les investigations peuvent se poursuivre dans les formes de l’enquête préliminaire. Le procureur peut également requérir l’ouverture d’une information pour recherche des causes de la disparition, qui ne met pas en mouvement l’action publique.',
+        article: 'Art. 74-1 et 80-4 C.P.P.',
+      },
+      {
+        label: 'Bascule et alerte enlèvement',
+        detail:
+          'Si des éléments laissent présumer que la disparition résulte d’un crime ou d’un délit, le cadre judiciaire de droit commun s’applique immédiatement (flagrance, enquête préliminaire ou information). En cas d’enlèvement avéré d’un mineur, le procureur de la République apprécie l’opportunité de déclencher le plan « Alerte enlèvement ».',
       },
     ],
   },
@@ -404,28 +487,35 @@ export const FONDAMENTAUX_PART3: Fiche[] = [
     categorie: 'special',
     titre: 'Entraide pénale et instruments européens',
     accroche:
-      'Commission rogatoire internationale, EAW, Prüm ou Eurojust : chaque canal a ses délais et ses nullités potentielles.',
-    source: 'L. 113-1 à 113-13 C.P.P. & instruments européens',
+      'Reconnaissance mutuelle et coopération : commissions rogatoires internationales, mandat d’arrêt européen et Eurojust permettent d’agir vite entre États — à condition de respecter les formes propres à chaque canal.',
+    source: 'Art. 694 et suivants, 695-4 et suivants, 695-11 et suivants C.P.P.',
     lienModule: '/fondamentaux',
     lienQuiz: '/quiz?mode=module&f=f11',
     regles: [
       {
-        label: 'Lettres rogatoires',
+        label: 'Commissions rogatoires internationales',
         detail:
-          'Transmissions via ministère de la Justice ou canal européen direct selon la matière ; joindre une traduction conforme et un référentiel probatoire.',
-        article: 'Art. 694 et suivants C.P.P.',
+          'Adressées à l’étranger ou reçues de l’étranger pour exécution, elles sont le plus souvent régies par des conventions internationales : la demande identifie l’autorité émettrice, expose précisément les faits, les qualifications et les textes applicables, précise les termes de la mission, et est généralement accompagnée d’une traduction. Les auditions réalisées à l’étranger à la demande des autorités françaises sont exécutées conformément au code de procédure pénale, sauf si une convention internationale y fait obstacle.',
+        article: 'Art. 694-5 C.P.P.',
       },
       {
-        label: 'Mandat d’arrêt européen',
+        label: 'Mandat d’arrêt européen : définition et seuils',
         detail:
-          'Instrument de remise : vérifier la liste des infractions « cadre » et l’absence de motifs de refus avant exécution matérielle.',
-        article: 'L. 696-4 C.P.P.',
+          'Décision judiciaire émise par un État membre de l’Union européenne en vue de l’arrestation et de la remise, par un autre État membre, d’une personne recherchée pour l’exercice de poursuites pénales ou pour l’exécution d’une peine ou d’une mesure de sûreté privative de liberté. Seuils : faits punis d’une peine privative de liberté d’au moins 1 an, ou peine prononcée d’au moins 4 mois. Pour les 32 catégories d’infractions listées, la double incrimination n’est pas vérifiée.',
+        article: 'Art. 695-11 et 694-32 C.P.P.',
+      },
+      {
+        label: 'Émission et exécution en France',
+        detail:
+          'Le mandat est émis par le ministère public près la juridiction qui a délivré le titre exécutoire, uniquement sur la base d’un titre préexistant et au moyen du formulaire type. La personne arrêtée en France est conduite devant le procureur général dans les 48 heures et bénéficie des droits reconnus aux personnes gardées à vue ; la chambre de l’instruction statue sur la remise (7 jours si la personne consent, 20 jours sinon), laquelle intervient dans les 10 jours de la décision définitive.',
+        article: 'Art. 695-13, 695-16 et 695-27 C.P.P.',
         alerte: true,
       },
       {
-        label: 'Eurojust / judicial cooperation',
+        label: 'Eurojust et traité de Prüm',
         detail:
-          'Coordonne les enquêtes parallèles dans plusieurs États : utile pour les chaînes cryptographiques ou les sociétés écran.',
+          'L’agence Eurojust promeut la coordination et la coopération entre les autorités des États membres dans les enquêtes et poursuites de son champ ; son membre national, magistrat, reçoit et transmet les demandes de coopération et en facilite l’exécution. Le traité de Prüm approfondit la coopération transfrontalière — échanges de données génétiques et dactyloscopiques — notamment contre le terrorisme et la criminalité organisée.',
+        article: 'Art. 695-4 à 695-9 C.P.P.',
       },
     ],
   },
