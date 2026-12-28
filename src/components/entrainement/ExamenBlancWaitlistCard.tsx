@@ -97,7 +97,7 @@ export function ExamenBlancWaitlistCard({ source = 'examen-blanc', variant = 'ca
       </form>
       {message ? (
         <p
-          className={`mt-3 text-sm ${status === 'ok' ? 'text-[#177245]' : 'text-[#c0392b]'}`}
+          className={`mt-3 text-sm ${status === 'ok' ? 'text-[#1b4d3e]' : 'text-[#991b1b]'}`}
           role={status === 'err' ? 'alert' : 'status'}
         >
           {message}

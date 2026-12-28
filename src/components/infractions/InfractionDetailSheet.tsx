@@ -338,7 +338,7 @@ export function InfractionDetailSheet({
             {piege ? (
               <section
                 aria-label={piegeLabel}
-                className='rounded-2xl border border-[#9a6b12]/45 bg-[#f7f7f5] p-4'
+                className='rounded-2xl border border-[#92600a]/45 bg-[#f7f7f5] p-4'
               >
                 <h3 className='flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-ij-warning'>
                   <TriangleAlert className='h-4 w-4' aria-hidden />

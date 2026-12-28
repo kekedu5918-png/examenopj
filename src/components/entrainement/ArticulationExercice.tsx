@@ -248,7 +248,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               <button
                 type='button'
                 onClick={reprendreBrouillon}
-                className='rounded-lg bg-[#177245] px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:bg-[#177245]'
+                className='rounded-lg bg-[#1b4d3e] px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:bg-[#1b4d3e]'
               >
                 Oui, reprendre
               </button>
@@ -292,7 +292,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               value={numeroProcedure}
               onChange={(e) => setNumeroProcedure(e.target.value)}
               placeholder='Ex. : n° 2026/123'
-              className='mt-1 w-full rounded-lg border border-[#9a6b12]/30 bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#9a6b12]/70'
+              className='mt-1 w-full rounded-lg border border-[#92600a]/30 bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-[#92600a]/70'
             />
           </div>
           <div>

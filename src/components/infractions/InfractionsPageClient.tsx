@@ -83,7 +83,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   // Ce hook suspendait le rendu serveur de toute la page (bailout CSR) :
   // le HTML servi ne contenait que « Chargement… », 0 fiche, 0 lien, 0 Hn.
   // L'état initial est donc celui de la vue par défaut — exactement ce que
-  // le serveur rend (catalogue complet, voir visibleCount) — puis les
+  // le serveur rend (première fenêtre de 30 fiches prioritaires) — puis les
   // paramètres d'URL (?q=, ?famille=, ?priorite=, ?nature=, ?vue=,
   // ?focus=/?inf=) sont lus depuis `window.location` dans un effet de
   // layout, avant le premier paint. La page reste statique/ISR : le
@@ -96,14 +96,14 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const [focusSlug, setFocusSlug] = useState<string | null>(null);
   /**
    * Rendu initial (serveur ET première hydratation, à l'identique) :
-   * le catalogue COMPLET — le HTML servi contient les noms et les liens
-   * des 168 fiches (maillage interne + contenu indexable). Juste après
-   * le montage, avant le premier paint, la fenêtre retombe à
-   * INFRACTIONS_PAGE_SIZE (« Afficher plus » par paliers de 30) : l'UX
-   * validée est inchangée pour l'utilisateur JavaScript, et sans JS la
-   * liste complète reste lisible.
+   * exactement la première fenêtre de la direction A renforcée. Les
+   * fiches sont triées par priorité d'examen puis par ordre catalogue :
+   * les incontournables ouvrent donc la liste, suivis des « forte
+   * chance », puis des fiches de secours. Le serveur rend directement
+   * ces 30 cartes — aucun catalogue complet à contracter à l'hydratation,
+   * donc aucun reflux 168 → 30.
    */
-  const [visibleCount, setVisibleCount] = useState(catalog.length);
+  const [visibleCount, setVisibleCount] = useState(INFRACTIONS_PAGE_SIZE);
 
   const debouncedQuery = useDebouncedValue(query, 150);
   const shouldReduceMotion = usePrefersReducedMotion();
@@ -215,9 +215,9 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     });
     const byCatalogOrder = (a: PublicInfractionSummaryItem, b: PublicInfractionSummaryItem) =>
       (catalogIndex.get(a.id) ?? 0) - (catalogIndex.get(b.id) ?? 0);
-    if (prioriteTier === 'all') {
-      return list.sort(byCatalogOrder);
-    }
+    // Direction A renforcée : les fiches prioritaires restent en tête
+    // dans la vue complète comme dans chaque résultat filtré. À priorité
+    // égale, l'ordre du catalogue (ordre du programme) fait foi.
     return list.sort((a, b) => {
       const pa = PRIORITE_ORDER[(a.priorite ?? 'secours') as RecapPriorite];
       const pb = PRIORITE_ORDER[(b.priorite ?? 'secours') as RecapPriorite];
@@ -287,7 +287,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.infractions} pad='tight'>
       <div className='mb-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 sm:mb-3'>
         <div className='min-w-0'>
-          <p className='text-xs font-bold uppercase tracking-[0.14em] text-[#c0392b]'>Référentiel</p>
+          <p className='text-xs font-bold uppercase tracking-[0.14em] text-[#991b1b]'>Référentiel</p>
           <h1 className='font-ij-serif text-3xl font-bold leading-tight tracking-tight text-[#1b4d3e] sm:text-4xl'>
             Infractions
           </h1>
@@ -302,7 +302,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <div className='flex min-w-[11rem] flex-1 items-center gap-2 sm:max-w-xs' aria-label='Maîtrise'>
             <span className='shrink-0 text-sm font-bold text-[#111113]'>Maîtrisées</span>
             <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f1f1ee]' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
-              <div className='h-full rounded-full bg-[#177245] transition-[width] duration-500 motion-reduce:transition-none' style={{ width: `${masteredPct}%` }} />
+              <div className='h-full w-full origin-left rounded-full bg-[#1b4d3e] transition-transform duration-500 motion-reduce:transition-none' style={{ transform: `scaleX(${masteredPct / 100})` }} />
             </div>
             <span className='shrink-0 text-sm font-black tabular-nums text-[#111113]'>
               {masteredCount}<span className='text-[#5f5f64]'>/{catalog.length}</span> · {masteredPct}%
@@ -311,7 +311,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         ) : null}
       </div>
       {maitrise.syncError ? (
-        <p role='status' className='mb-2 text-xs font-semibold text-[#c0392b]'>
+        <p role='status' className='mb-2 text-xs font-semibold text-[#991b1b]'>
           Impossible de synchroniser ton compte : ta progression reste enregistrée sur cet appareil.
         </p>
       ) : null}

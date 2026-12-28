@@ -89,9 +89,9 @@ export function QuizCard({
           aria-label={`Question ${questionNumber} sur ${totalQuestions}`}
         >
           <motion.div
-            className="h-full rounded-full bg-[#1b4d3e]"
+            className="h-full w-full origin-left rounded-full bg-[#1b4d3e]"
             initial={false}
-            animate={{ width: `${progressPct}%` }}
+            animate={{ scaleX: progressPct / 100 }}
             transition={
               reduceMotion
                 ? { duration: 0 }
@@ -132,9 +132,9 @@ export function QuizCard({
                 !answered && 'cursor-pointer',
                 answered && !isSelected && !isCorrectOption && 'opacity-50',
                 showAsCorrect &&
-                  'border-[#177245] bg-white',
+                  'border-[#1b4d3e] bg-white',
                 showAsWrong &&
-                  'border-[#c0392b] bg-white',
+                  'border-[#991b1b] bg-white',
               )}
               animate={showCorrectSpring && !reduceMotion ? popKeyframes : { scale: 1 }}
               transition={
@@ -143,15 +143,15 @@ export function QuizCard({
                   : { duration: reduceMotion ? 0 : 0.2 }
               }
             >
-              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-[#f1f1ee] text-[13px] font-bold text-[#111113]', showAsCorrect && 'bg-[#177245] text-white', showAsWrong && 'bg-[#c0392b] text-white')}>{String.fromCharCode(65 + index)}</span>
+              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-[#f1f1ee] text-[13px] font-bold text-[#111113]', showAsCorrect && 'bg-[#1b4d3e] text-white', showAsWrong && 'bg-[#991b1b] text-white')}>{String.fromCharCode(65 + index)}</span>
               {showAsCorrect ? (
                 <CheckCircle
-                  className="h-5 w-5 shrink-0 text-[#177245] "
+                  className="h-5 w-5 shrink-0 text-[#1b4d3e] "
                   aria-hidden
                 />
               ) : null}
               {showAsWrong ? (
-                <XCircle className="h-5 w-5 shrink-0 text-[#c0392b] " aria-hidden />
+                <XCircle className="h-5 w-5 shrink-0 text-[#991b1b] " aria-hidden />
               ) : null}
               <span className="min-w-0 flex-1">{label}</span>
             </motion.button>
@@ -160,7 +160,7 @@ export function QuizCard({
       </div>
 
       {submitError ? (
-        <p role="alert" className="text-sm font-medium text-[#c0392b]">{submitError}</p>
+        <p role="alert" className="text-sm font-medium text-[#991b1b]">{submitError}</p>
       ) : null}
       {submitting ? (
         <p role="status" className="text-sm text-[#5f5f64]">Correction en cours…</p>
@@ -193,8 +193,8 @@ export function QuizCard({
               className={cn(
                 'px-4 py-3 text-sm font-semibold',
                 isCorrectChoice
-                  ? '[font-family:Georgia,serif] bg-white text-[#177245] '
-                  : '[font-family:Georgia,serif] bg-white text-[#c0392b] ',
+                  ? '[font-family:Georgia,serif] bg-white text-[#1b4d3e] '
+                  : '[font-family:Georgia,serif] bg-white text-[#991b1b] ',
               )}
             >
               {isCorrectChoice ? 'Bonne réponse.' : 'Pas tout à fait — la bonne réponse est ci-dessus.'}

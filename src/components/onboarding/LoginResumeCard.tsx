@@ -49,7 +49,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
 
         {/* Série : repos protégé, sans culpabilisation */}
         {resume.streak.willBreak && resume.streak.current > 0 && (
-          <div className='rounded-xl border border-[#9a6b12]/30 bg-white p-3'>
+          <div className='rounded-xl border border-[#92600a]/30 bg-white p-3'>
             <p className='text-sm font-semibold text-ij-warning'>
               Série de {resume.streak.current} jour{resume.streak.current > 1 ? 's' : ''}, repos protégé.
             </p>

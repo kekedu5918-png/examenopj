@@ -67,7 +67,7 @@ function OAuthButton({ provider, className, nextPath }: OAuthButtonProps) {
         <span>{pending ? 'Redirection…' : 'Continuer avec ' + providerLabels[provider]}</span>
       </button>
       {error ? (
-        <p className='text-xs text-[#c0392b]' role='alert'>
+        <p className='text-xs text-[#991b1b]' role='alert'>
           {error}
         </p>
       ) : null}

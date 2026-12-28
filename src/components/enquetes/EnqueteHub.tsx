@@ -27,7 +27,7 @@ function CadreBadge({ cadre }: { cadre: string }) {
   const flag = cadre.toLowerCase().includes('flagrant');
   if (flag && !prelim) {
     return (
-      <span className='inline-flex rounded-full border border-[#177245]/35 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#177245]'>
+      <span className='inline-flex rounded-full border border-[#1b4d3e]/35 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1b4d3e]'>
         Flagrant délit
       </span>
     );
@@ -102,7 +102,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <div className='flex flex-wrap items-center gap-2'>
                     <CadreBadge cadre={e.cadre} />
                     {e.premium ? (
-                      <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+                      <span className='inline-flex items-center gap-1 rounded-full border border-[#92600a]/40 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                         <Lock className='size-3' aria-hidden />
                         Premium
                       </span>

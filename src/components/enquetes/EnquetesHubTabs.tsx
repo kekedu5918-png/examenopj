@@ -26,10 +26,10 @@ const PARCOURS_STYLE: Record<
   { bubble: string; ring: string; label: string; step: string }
 > = {
   alpha: {
-    bubble: 'bg-white border-[#c0392b]/40 text-[#c0392b]',
-    ring: 'ring-[#c0392b]/30',
-    label: 'bg-white text-[#c0392b] border-[#c0392b]/30',
-    step: 'text-[#c0392b]',
+    bubble: 'bg-white border-[#991b1b]/40 text-[#991b1b]',
+    ring: 'ring-[#991b1b]/30',
+    label: 'bg-white text-[#991b1b] border-[#991b1b]/30',
+    step: 'text-[#991b1b]',
   },
   bravo: {
     bubble: 'bg-[#e8efe9] border-[#1b4d3e]/40 text-[#1b4d3e]',
@@ -38,9 +38,9 @@ const PARCOURS_STYLE: Record<
     step: 'text-[#1b4d3e]',
   },
   charlie: {
-    bubble: 'bg-white border-[#9a6b12]/35 text-ij-warning',
-    ring: 'ring-[#9a6b12]/30',
-    label: 'bg-white text-ij-warning border-[#9a6b12]/30',
+    bubble: 'bg-white border-[#92600a]/35 text-ij-warning',
+    ring: 'ring-[#92600a]/30',
+    label: 'bg-white text-ij-warning border-[#92600a]/30',
     step: 'text-ij-warning',
   },
 };
@@ -148,11 +148,11 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <td className='px-4 py-3 text-[#111113]'>{e.cadre}</td>
                   <td className='px-4 py-3'>
                     {e.premium ? (
-                      <span className='rounded-full border border-[#9a6b12]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
+                      <span className='rounded-full border border-[#92600a]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
                         Premium
                       </span>
                     ) : (
-                      <span className='rounded-full border border-[#177245]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-[#177245]'>
+                      <span className='rounded-full border border-[#1b4d3e]/40 bg-white px-2 py-0.5 text-[11px] font-bold text-[#1b4d3e]'>
                         Gratuit
                       </span>
                     )}
@@ -175,7 +175,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
       <div className='flex flex-wrap justify-center gap-3 text-sm'>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c0392b]/35 bg-white px-4 py-2.5 font-semibold text-[#c0392b] transition hover:bg-white'
+          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#991b1b]/35 bg-white px-4 py-2.5 font-semibold text-[#991b1b] transition hover:bg-white'
         >
           <BookOpen className='h-4 w-4' aria-hidden />
           Commencer par Alpha
@@ -196,8 +196,8 @@ function MemosPanel() {
   const memos = [
     {
       title: 'Cartouche Épreuve 2',
-      color: 'border-[#177245]/35 bg-white',
-      accent: 'text-[#177245]',
+      color: 'border-[#1b4d3e]/35 bg-white',
+      accent: 'text-[#1b4d3e]',
       body: 'Dans chaque cartouche, tu écris qui agit, quand, sous quel titre et pour quoi — en faits télégraphiques.',
       href: '/epreuves/epreuve-2',
       cta: 'Voir la méthode',
@@ -220,7 +220,7 @@ function MemosPanel() {
     },
     {
       title: 'Tableau récap entraînement',
-      color: 'border-[#9a6b12]/35 bg-white',
+      color: 'border-[#92600a]/35 bg-white',
       accent: 'text-ij-warning',
       body: 'Filtre par thème du programme et révise en mode flash.',
       href: '/entrainement/recapitulatif',
@@ -269,7 +269,7 @@ function MemosPanel() {
           </p>
           <p>
             Méthode détaillée :{' '}
-            <Link href='/epreuves/epreuve-2' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#177245] underline'>
+            <Link href='/epreuves/epreuve-2' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#1b4d3e] underline'>
               page épreuve 2
             </Link>
             .

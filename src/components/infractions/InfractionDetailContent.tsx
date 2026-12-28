@@ -53,7 +53,7 @@ function SectionShell({
   children: ReactNode;
 }) {
   // Palette DA H uniquement : accent-soft / surface, texte ij-text.
-  // (Avant : fond vert vif #177245 avec titre gris = contraste 1,26:1.)
+  // (Avant : fond vert vif #1b4d3e avec titre gris = contraste 1,26:1.)
   const border =
     accent === 'emerald'
       ? 'border-ij-accent/30 bg-ij-accent-soft'
@@ -100,7 +100,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
           aria-hidden
         />
         <div className='relative flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1.5 rounded-full border border-[#9a6b12]/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+          <span className='inline-flex items-center gap-1.5 rounded-full border border-[#92600a]/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Fiche express
           </span>
@@ -248,7 +248,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
       </div>
 
       {item.noteExamen && !hideNote ? (
-        <div className='rounded-xl border border-[#9a6b12]/30 bg-[#111113] px-4 py-3'>
+        <div className='rounded-xl border border-[#92600a]/30 bg-[#111113] px-4 py-3'>
           <p className='text-[11px] font-semibold uppercase tracking-wide text-ij-warning'>Repère examen</p>
           <p className='mt-1.5 text-sm leading-relaxed text-ij-warning'>{item.noteExamen}</p>
         </div>

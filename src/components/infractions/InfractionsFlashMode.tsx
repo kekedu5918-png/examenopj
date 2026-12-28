@@ -305,9 +305,9 @@ export function InfractionsFlashMode({ filtered }: Props) {
           </p>
           <div className='mt-2 h-2 overflow-hidden rounded-full bg-[#111113]/[0.08]'>
             <motion.div
-              className='h-full rounded-full bg-[#1b4d3e]'
+              className='h-full w-full origin-left rounded-full bg-[#1b4d3e]'
               initial={false}
-              animate={{ width: `${Math.min(100, progress * 100)}%` }}
+              animate={{ scaleX: Math.min(1, Math.max(0, progress)) }}
               transition={{ duration: 0.35 }}
             />
           </div>
@@ -366,8 +366,8 @@ export function InfractionsFlashMode({ filtered }: Props) {
               {current ? (
                 <div className='flex h-full min-h-0 flex-col font-ij-sans text-[#111113]'>
                   <div className='grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#177245]/20 bg-white p-2.5 sm:p-3'>
-                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#177245]'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1b4d3e]/20 bg-white p-2.5 sm:p-3'>
+                      <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#1b4d3e]'>
                         <Layers className='h-3 w-3 shrink-0' aria-hidden />
                         Matériel
                       </p>
@@ -398,7 +398,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
                         <RecapBulletCell text={current.moral} density='micro' />
                       </div>
                     </div>
-                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-[#9a6b12]/20 bg-white p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
+                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-[#92600a]/20 bg-white p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
                       <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-warning'>
                         <Lightbulb className='h-3 w-3' aria-hidden />
                         Repère
@@ -451,7 +451,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               markSu();
             }}
             aria-label='Marquer comme sue'
-            className='inline-flex items-center gap-1 rounded-xl bg-[#177245] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#f7f7f5] hover:bg-[#177245]'
+            className='inline-flex items-center gap-1 rounded-xl bg-[#1b4d3e] px-4 py-2.5 font-ij-sans text-sm font-semibold text-[#f7f7f5] hover:bg-[#1b4d3e]'
           >
             <Check className='h-4 w-4' />
             Su

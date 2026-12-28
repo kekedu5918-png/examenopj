@@ -23,8 +23,8 @@ function ConfettiDots({ show }: { show: boolean }) {
   const dots = [
     { x: '-40px', y: '-60px', color: '#1b4d3e', delay: 0 },
     { x: '40px', y: '-70px', color: '#111113', delay: 0.08 },
-    { x: '-60px', y: '-20px', color: '#177245', delay: 0.12 },
-    { x: '60px', y: '-30px', color: '#9a6b12', delay: 0.06 },
+    { x: '-60px', y: '-20px', color: '#1b4d3e', delay: 0.12 },
+    { x: '60px', y: '-30px', color: '#92600a', delay: 0.06 },
     { x: '-20px', y: '-80px', color: '#6b6b70', delay: 0.1 },
     { x: '20px', y: '-55px', color: '#C93A2C', delay: 0.04 },
   ];
@@ -55,8 +55,8 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
 
   const ResultIcon = pct >= 90 ? Medal : pct >= 70 ? Target : pct >= 50 ? ThumbsUp : BookOpen;
   const msg = pct >= 90 ? 'Excellent — niveau examen' : pct >= 70 ? 'Très bien !' : pct >= 50 ? 'Pas mal, continuez !' : 'Reprenez les fiches';
-  const scoreColor = pct >= 70 ? 'text-[#177245]' : pct >= 50 ? 'text-ij-warning' : 'text-[#c0392b]';
-  const ringColor = pct >= 70 ? ['#177245', '#111113'] : pct >= 50 ? ['#9a6b12', '#1b4d3e'] : ['#c0392b', '#9a6b12'];
+  const scoreColor = pct >= 70 ? 'text-[#1b4d3e]' : pct >= 50 ? 'text-ij-warning' : 'text-[#991b1b]';
+  const ringColor = pct >= 70 ? ['#1b4d3e', '#111113'] : pct >= 50 ? ['#92600a', '#1b4d3e'] : ['#991b1b', '#92600a'];
   const wrong = total - correct;
   const r = 52;
   const circumference = 2 * Math.PI * r;
@@ -148,8 +148,8 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
         className='mt-10 overflow-hidden rounded-2xl border border-[#e6e6e1] bg-[#ffffff]'
       >
         {[
-          { label: 'Bonnes réponses', value: correct, color: 'text-[#177245]' },
-          { label: 'Mauvaises réponses', value: wrong, color: 'text-[#c0392b]' },
+          { label: 'Bonnes réponses', value: correct, color: 'text-[#1b4d3e]' },
+          { label: 'Mauvaises réponses', value: wrong, color: 'text-[#991b1b]' },
           { label: 'Taux de réussite', value: `${pct}%`, color: scoreColor },
         ].map((row, i) => (
           <div

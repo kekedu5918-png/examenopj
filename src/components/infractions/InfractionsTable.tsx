@@ -53,9 +53,9 @@ export function PriorityDots({ item, className }: { item: Pick<PublicInfractionS
             'h-2 w-2 rounded-full border',
             n <= meta.dots
               ? meta.dots === 3
-                ? 'border-[#c0392b] bg-[#c0392b]'
+                ? 'border-[#991b1b] bg-[#991b1b]'
                 : meta.dots === 2
-                  ? 'border-[#9a6b12] bg-[#9a6b12]'
+                  ? 'border-[#92600a] bg-[#92600a]'
                   : 'border-[#1b4d3e] bg-[#1b4d3e]'
               : 'border-[#e6e6e1] bg-transparent',
           )}
@@ -75,9 +75,9 @@ export function PriorityBadge({ item, compact = false }: { item: Pick<PublicInfr
         'inline-flex items-center gap-1.5 rounded-full border font-bold uppercase tracking-wide',
         compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]',
         tier === 'core'
-          ? 'border-[#c0392b]/45 bg-white text-[#111113]'
+          ? 'border-[#991b1b]/45 bg-white text-[#111113]'
           : tier === 'freq'
-            ? 'border-[#9a6b12]/45 bg-white text-[#111113]'
+            ? 'border-[#92600a]/45 bg-white text-[#111113]'
             : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64]',
       )}
     >
@@ -177,10 +177,11 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
             const meta = PRIORITE_META[tier];
             return (
               <li key={item.id} className={cn('relative transition-colors', mastered && 'bg-[#f7f7f5]')}>
-                <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', tier === 'core' ? 'bg-[#c0392b]' : tier === 'freq' ? 'bg-[#9a6b12]' : 'bg-[#e6e6e1]')} />
+                <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', tier === 'core' ? 'bg-[#991b1b]' : tier === 'freq' ? 'bg-[#92600a]' : 'bg-[#e6e6e1]')} />
                 <div className='flex items-center gap-1 py-1 pl-3 pr-2'>
                   <Link
                     href={`/infractions/${encodeURIComponent(item.slug)}`}
+                    prefetch={false}
                     aria-label={`Fiche complète : ${stripMdBold(item.infraction)}`}
                     className='min-h-11 min-w-0 flex-1 rounded-xl px-1 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
                   >
@@ -189,7 +190,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     </span>
                     <span className='mt-1 flex min-w-0 items-center gap-1.5 text-xs'>
                       <PriorityDots item={item} className='shrink-0' />
-                      <span className={cn('shrink-0 font-bold', tier === 'core' ? 'text-[#c0392b]' : tier === 'freq' ? 'text-ij-warning' : 'text-[#5f5f64]')}>{meta.label}</span>
+                      <span className={cn('shrink-0 font-bold', tier === 'core' ? 'text-[#991b1b]' : tier === 'freq' ? 'text-ij-warning' : 'text-[#5f5f64]')}>{meta.label}</span>
                       <span aria-hidden className='text-[#e6e6e1]'>·</span>
                       <span className='truncate font-ij-mono font-semibold text-[#1b4d3e]'>{shortLegalRef(item.legal)}</span>
                     </span>
@@ -203,7 +204,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     onClick={() => toggleMaitrise(item.id)}
                     className={cn(
                       'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition active:scale-95 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-                      mastered ? 'border-[#177245] bg-[#177245] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#177245]/50 hover:text-[#177245]',
+                      mastered ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#1b4d3e]/50 hover:text-[#1b4d3e]',
                       !maitriseReady && 'opacity-50',
                     )}
                   >
@@ -257,6 +258,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     <td className='px-4 py-3 align-middle'>
                       <Link
                         href={`/infractions/${encodeURIComponent(item.slug)}`}
+                        prefetch={false}
                         aria-label={`Fiche complète : ${stripMdBold(item.infraction)}`}
                         className='[font-family:Georgia,serif] text-[15px] font-bold leading-snug text-[#111113] underline-offset-2 hover:text-[#1b4d3e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
                       >
@@ -280,7 +282,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                         onClick={(e) => { e.stopPropagation(); toggleMaitrise(item.id); }}
                         className={cn(
                           'inline-flex h-10 w-10 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60',
-                          mastered ? 'border-[#177245] bg-[#177245] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#177245]/50 hover:text-[#177245]',
+                          mastered ? 'border-[#1b4d3e] bg-[#1b4d3e] text-white' : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70] hover:border-[#1b4d3e]/50 hover:text-[#1b4d3e]',
                           !maitriseReady && 'opacity-50',
                         )}
                       >

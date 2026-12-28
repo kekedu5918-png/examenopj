@@ -47,7 +47,7 @@ function CadrePill({ cadre }: { cadre: string }) {
         'inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
         mixed
           ? 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]'
-          : 'border-[#177245]/35 bg-white text-[#177245]',
+          : 'border-[#1b4d3e]/35 bg-white text-[#1b4d3e]',
       )}
     >
       {mixed ? 'Évolution du cadre' : 'Flagrant / saisine'}
@@ -63,7 +63,7 @@ function renderDoc(
   const data = docRenders[doc.id] ?? null;
   if (!data) {
     return (
-      <p className='rounded-lg border border-[#9a6b12]/30 bg-white p-4 text-sm text-ij-warning'>
+      <p className='rounded-lg border border-[#92600a]/30 bg-white p-4 text-sm text-ij-warning'>
         Ce document n’est pas encore en ligne. Il arrivera au fil de la formation.
       </p>
     );
@@ -155,7 +155,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             <div className='mt-4 flex flex-wrap items-center gap-2'>
               <CadrePill cadre={enquete.cadre} />
               {enquete.premium ? (
-                <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+                <span className='inline-flex items-center gap-1 rounded-full border border-[#92600a]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                   <Lock className='size-3' aria-hidden />
                   Premium
                 </span>
@@ -200,7 +200,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
           <div className='mt-4 flex flex-wrap items-center gap-2'>
             <CadrePill cadre={enquete.cadre} />
             {enquete.premium ? (
-              <span className='inline-flex items-center gap-1 rounded-full border border-[#9a6b12]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+              <span className='inline-flex items-center gap-1 rounded-full border border-[#92600a]/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                 <Lock className='size-3' aria-hidden />
                 Premium
               </span>
@@ -235,7 +235,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-[#e6e6e1] bg-white p-2 sm:grid-cols-2'>
               <TabsTrigger
                 value='formation'
-                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-[#c0392b] data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
+                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-[#991b1b] data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
               >
                 <GraduationCap className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
                 Programme de formation

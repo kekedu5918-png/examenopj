@@ -167,7 +167,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
 
       <SectionTitle
         badge='ÉPREUVE 1'
-        badgeClassName='text-[#c0392b]'
+        badgeClassName='text-[#991b1b]'
         title={plainTitle}
         titleAs='h1'
         subtitle={`${item.groupTitle} — élément légal, matériel et moral de l'infraction.`}

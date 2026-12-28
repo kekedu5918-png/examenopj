@@ -94,19 +94,19 @@ export function FlashcardResult({
           value={know}
           total={total}
           label='cartes maîtrisées'
-          strokeClass='stroke-[#177245]'
+          strokeClass='stroke-[#1b4d3e]'
         />
         <StatCircle
           value={review}
           total={total}
           label='cartes à revoir'
-          strokeClass='stroke-[#9a6b12]'
+          strokeClass='stroke-[#92600a]'
         />
         <StatCircle
           value={dontKnow}
           total={total}
           label='cartes à apprendre'
-          strokeClass='stroke-[#c0392b]'
+          strokeClass='stroke-[#991b1b]'
         />
       </div>
       {retour ? (

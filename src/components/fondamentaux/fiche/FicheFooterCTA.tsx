@@ -34,8 +34,8 @@ export function FicheFooterCTA({ progress, ctas }: FicheFooterCTAProps) {
             aria-valuemax={100}
           >
             <div
-              className='h-full rounded-full bg-ij-accent transition-all duration-300'
-              style={{ width: `${pct}%` }}
+              className='h-full w-full origin-left rounded-full bg-ij-accent transition-transform duration-300'
+              style={{ transform: `scaleX(${pct / 100})` }}
             />
           </div>
         </div>

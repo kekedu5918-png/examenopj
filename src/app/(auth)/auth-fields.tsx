@@ -133,7 +133,7 @@ export function ResendConfirmation({ email, nextPath }: { email: string; nextPat
 
   if (state === 'sent') {
     return (
-      <p role='status' className='text-sm text-[#177245]'>
+      <p role='status' className='text-sm text-[#1b4d3e]'>
         Si un compte en attente de confirmation existe avec cette adresse, un nouveau lien vient
         d’être envoyé. Pense à vérifier tes courriers indésirables.
       </p>
@@ -151,7 +151,7 @@ export function ResendConfirmation({ email, nextPath }: { email: string; nextPat
         {state === 'pending' ? 'Renvoi en cours…' : 'Renvoyer le lien de confirmation'}
       </button>
       {errorText ? (
-        <p role='alert' className='text-sm text-[#c0392b]'>
+        <p role='alert' className='text-sm text-[#991b1b]'>
           {errorText}
         </p>
       ) : null}

@@ -46,8 +46,8 @@ function CategoryItem({ cat }: { cat: CategoryProgressData }) {
 
       <div className='mb-2 h-2 w-full overflow-hidden rounded-full bg-ij-surface'>
         <div
-          className={cn('h-full rounded-full transition-all', style.bar)}
-          style={{ width: `${cat.averagePercent}%` }}
+          className={cn('h-full w-full origin-left rounded-full transition-transform', style.bar)}
+          style={{ transform: `scaleX(${cat.averagePercent / 100})` }}
         />
       </div>
 

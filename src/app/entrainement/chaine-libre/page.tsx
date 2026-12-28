@@ -36,7 +36,7 @@ export default function ChaineLibrePage({
           <Link
             key={s.id}
             href={`/entrainement/chaine-libre?sujet=${s.id}`}
-            className='rounded-full border bg-white px-[10px] py-[5px] text-[11.5px]'
+            className='inline-flex min-h-11 items-center rounded-full border bg-white px-[14px] text-[11.5px]'
             style={
               s.id === sujet.id
                 ? { borderColor: '#1b4d3e', color: '#1b4d3e', fontWeight: 700 }
@@ -48,7 +48,7 @@ export default function ChaineLibrePage({
         ))}
         <Link
           href={`/entrainement/chaine?sujet=${sujet.id}`}
-          className='rounded-full border bg-white px-[10px] py-[5px] text-[11.5px] font-bold'
+          className='inline-flex min-h-11 items-center rounded-full border bg-white px-[14px] text-[11.5px] font-bold'
           style={{ borderColor: '#1b4d3e', color: '#1b4d3e' }}
         >
           Repasser en guidée →

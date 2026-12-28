@@ -1,16 +1,17 @@
 /** @vitest-environment jsdom */
 
 /**
- * Lot cap-9 SEO/SSR — A-S1 (garde-fou).
+ * Garde-fous SSR de /infractions.
  *
- * Régression mesurée le 2026-12-23 (AUDIT-4) : le HTML servi de
- * /infractions ne contenait que « Chargement… » — 0 nom de fiche, 0 lien,
- * 0 Hn — à cause du bailout CSR provoqué par `useSearchParams` dans
- * InfractionsPageClient / ViewToggle, derrière un Suspense.
+ * Régression historique mesurée le 2026-12-23 (AUDIT-4) : le HTML servi
+ * ne contenait que « Chargement… » à cause du bailout CSR provoqué par
+ * `useSearchParams`. Ce risque reste verrouillé ici.
  *
- * Ce test rend la page côté « serveur » (renderToString : aucun effet
- * ne s'exécute, comme le HTML initial) et ÉCHOUE si le sommaire complet
- * n'y figure pas : h1, noms des fiches et liens vers chaque fiche.
+ * Direction A renforcée (2026-12-28) : le rendu initial ne contient
+ * volontairement plus les 168 fiches. Le serveur rend directement la
+ * première fenêtre de 30 fiches, triées par priorité d'examen puis par
+ * ordre du catalogue. Il n'y a donc plus de catalogue complet rendu
+ * puis contracté à l'hydratation (reflux 168 → 30).
  */
 
 import { renderToString } from 'react-dom/server';
@@ -21,15 +22,39 @@ vi.mock('@/features/infractions/actions/infraction-mastery-actions', () => ({
   syncInfractionMasteryAction: vi.fn(async () => ({ mode: 'visitor', ids: [] })),
 }));
 
+import { PRIORITE_ORDER } from '@/data/infractions-public';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
-import { buildInfractionSlugMap, plainInfractionName } from '@/utils/infraction-slug';
+import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
+import { plainInfractionName } from '@/utils/infraction-slug';
+import { toPublicInfractionSummaryCatalog } from '@/utils/public-infractions-catalog';
 
 import InfractionsPage from './page';
 
 describe('/infractions — HTML initial (SSR)', () => {
   const html = renderToString(<InfractionsPage />);
-  const catalog = getInfractionsCatalog();
-  const slugMap = buildInfractionSlugMap(catalog);
+  const rawCatalog = getInfractionsCatalog();
+  const publicCatalog = toPublicInfractionSummaryCatalog(
+    enrichInfractionCatalog(rawCatalog),
+    rawCatalog,
+  );
+  const expectedFirstWindow = [...publicCatalog]
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const pa = PRIORITE_ORDER[a.item.priorite ?? 'secours'];
+      const pb = PRIORITE_ORDER[b.item.priorite ?? 'secours'];
+      return pa === pb ? a.index - b.index : pa - pb;
+    })
+    .slice(0, 30)
+    .map(({ item }) => item);
+  const texte = html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#x27;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
 
   it('ne contient plus le fallback « Chargement… »', () => {
     expect(html).not.toContain('Chargement…');
@@ -39,33 +64,24 @@ describe('/infractions — HTML initial (SSR)', () => {
     expect(html).toMatch(/<h1[^>]*>Infractions<\/h1>/);
   });
 
-  it('contient le nom et le lien de CHACUNE des fiches du catalogue', () => {
-    expect(catalog.length).toBeGreaterThan(100);
-    // Texte visible du HTML : balises retirées, entités décodées — les
-    // noms riches (FlashcardRichText) sont segmentés en <span>/<strong>
-    // dans le HTML brut, ils redeviennent contigus dans le texte.
-    const texte = html
-      .replace(/<[^>]+>/g, '')
-      .replace(/&#x27;/g, "'")
-      .replace(/&apos;/g, "'")
-      .replace(/&quot;/g, '"')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&amp;/g, '&')
-      .replace(/\s+/g, ' ');
-    for (const item of catalog) {
-      const slug = slugMap.get(item.id);
-      expect(slug, `slug manquant pour ${item.id}`).toBeTruthy();
-      expect(html, `lien absent pour ${slug}`).toContain(`href="/infractions/${slug}"`);
-      expect(texte, `nom absent pour ${slug}`).toContain(
+  it('rend directement 30 cartes : les fiches prioritaires d’abord', () => {
+    const cards = html.match(/data-testid="infraction-card"/g) ?? [];
+    expect(cards).toHaveLength(30);
+    expect(expectedFirstWindow).toHaveLength(30);
+    expect(expectedFirstWindow.slice(0, 15).every((item) => (item.priorite ?? 'secours') === 'core')).toBe(true);
+    for (const item of expectedFirstWindow) {
+      expect(html, `lien absent pour ${item.slug}`).toContain(`href="/infractions/${item.slug}"`);
+      expect(texte, `nom absent pour ${item.slug}`).toContain(
         plainInfractionName(item.infraction).replace(/\s+/g, ' '),
       );
     }
   });
 
-  it('contient au moins autant de liens de fiches que de fiches au catalogue', () => {
-    const liens = html.match(/href="\/infractions\/[^"]+"/g) ?? [];
-    expect(liens.length).toBeGreaterThanOrEqual(catalog.length);
+  it('ne rend pas le reste du catalogue dans le HTML initial', () => {
+    const liens = [...html.matchAll(/href="\/infractions\/([^"]+)"/g)].map((match) => match[1]);
+    const uniqueLiens = new Set(liens);
+    expect(uniqueLiens.size).toBe(30);
+    for (const item of expectedFirstWindow) expect(uniqueLiens.has(item.slug)).toBe(true);
   });
 
   it('aucun useSearchParams dans l’arbre de la page (cause du bailout CSR)', async () => {

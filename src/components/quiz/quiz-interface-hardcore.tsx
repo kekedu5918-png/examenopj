@@ -22,7 +22,7 @@ import { cn } from '@/utils/cn';
 
 
 const domainBadge: Record<QuizDomaine, string> = {
-  DPS: 'bg-white text-[#c0392b] border-[#c0392b]/30',
+  DPS: 'bg-white text-[#991b1b] border-[#991b1b]/30',
   DPG: 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/30',
   'Procédure pénale': 'bg-[#e8efe9] text-[#1b4d3e] border-[#1b4d3e]/30',
 };
@@ -127,7 +127,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
   return (
     <div className='mx-auto w-full max-w-2xl px-4 pb-16 pt-4'>
-      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#9a6b12]/25 bg-white px-3 py-2 text-center text-xs text-ij-warning sm:text-sm'>
+      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#92600a]/25 bg-white px-3 py-2 text-center text-xs text-ij-warning sm:text-sm'>
         <Keyboard className='h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
         <span>
           <strong className='text-ij-warning'>Mode hardcore</strong> — pas de QCM : saisissez la réponse puis validez (Ctrl+Entrée ou bouton).
@@ -136,9 +136,9 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
       <div className='mb-6 h-1 w-full overflow-hidden rounded-full bg-[#ffffff]'>
         <motion.div
-          className='h-full rounded-full bg-[#1b4d3e]'
+          className='h-full w-full origin-left rounded-full bg-[#1b4d3e]'
           initial={false}
-          animate={{ width: `${progressPct}%` }}
+          animate={{ scaleX: progressPct / 100 }}
           transition={{ duration: 0.35, ease: [...FLUIDITE_EASE] }}
         />
       </div>
@@ -147,7 +147,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
         <span className='text-[#5f5f64]'>
           Question <span className='font-semibold text-[#111113]'>{index + 1}</span> / {total}
         </span>
-        <span className='inline-flex items-center gap-1.5 text-[#177245]'>
+        <span className='inline-flex items-center gap-1.5 text-[#1b4d3e]'>
           Score :
           <Check className='size-4' strokeWidth={2.5} aria-hidden />
           <span className='font-bold'>{score}</span>
@@ -195,7 +195,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                 placeholder='Ta réponse…'
                 className={cn(
                   'w-full resize-y rounded-xl border bg-[#111113]/30 px-4 py-3 text-base text-[#111113] placeholder:text-[#6b6b70]',
-                  'border-[#e6e6e1] focus:border-[#9a6b12]/40 focus:outline-none focus:ring-2 focus:ring-[#9a6b12]/25',
+                  'border-[#e6e6e1] focus:border-[#92600a]/40 focus:outline-none focus:ring-2 focus:ring-[#92600a]/25',
                   locked && 'cursor-not-allowed opacity-70'
                 )}
                 autoComplete='off'
@@ -218,7 +218,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                 </motion.button>
                 <span className='text-xs text-[#5f5f64]'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
                 {submitError ? (
-                  <span role='alert' className='text-xs font-medium text-[#c0392b]'>{submitError}</span>
+                  <span role='alert' className='text-xs font-medium text-[#991b1b]'>{submitError}</span>
                 ) : null}
               </div>
             </div>
@@ -231,20 +231,20 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                 className={cn(
                   'mt-6 rounded-xl border p-4',
                   lastCorrect
-                    ? 'border-[#177245]/35 bg-white'
-                    : 'border-[#c0392b]/35 bg-white'
+                    ? 'border-[#1b4d3e]/35 bg-white'
+                    : 'border-[#991b1b]/35 bg-white'
                 )}
                 role='status'
                 aria-live='polite'
               >
                 <div className='flex items-start gap-2'>
                   {lastCorrect ? (
-                    <Check className='mt-0.5 h-5 w-5 shrink-0 text-[#177245]' strokeWidth={2.5} />
+                    <Check className='mt-0.5 h-5 w-5 shrink-0 text-[#1b4d3e]' strokeWidth={2.5} />
                   ) : (
-                    <X className='mt-0.5 h-5 w-5 shrink-0 text-[#c0392b]' strokeWidth={2.5} />
+                    <X className='mt-0.5 h-5 w-5 shrink-0 text-[#991b1b]' strokeWidth={2.5} />
                   )}
                   <div className='min-w-0'>
-                    <p className={cn('font-semibold', lastCorrect ? 'text-[#177245]' : 'text-[#c0392b]')}>
+                    <p className={cn('font-semibold', lastCorrect ? 'text-[#1b4d3e]' : 'text-[#991b1b]')}>
                       {lastCorrect ? 'Bonne réponse' : 'Réponse incorrecte'}
                     </p>
                     {!lastCorrect ? (

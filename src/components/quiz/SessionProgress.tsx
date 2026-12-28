@@ -88,7 +88,7 @@ export function SessionProgress({
         <button
           type="button"
           onClick={() => setQuitOpen(true)}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[#1b4d3e]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[#1b4d3e]"
           aria-label="Quitter la session"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden />
@@ -104,9 +104,9 @@ export function SessionProgress({
             aria-label={`Progression ${current} sur ${total}`}
           >
             <motion.div
-              className="h-full rounded-full bg-[#1b4d3e]"
+              className="h-full w-full origin-left rounded-full bg-[#1b4d3e]"
               initial={false}
-              animate={{ width: `${progressPct}%` }}
+              animate={{ scaleX: progressPct / 100 }}
               transition={barTransition}
             />
           </div>
@@ -178,7 +178,7 @@ export function SessionProgress({
             <Zap className="h-3.5 w-3.5" aria-hidden />{xpGained} pts
           </span>
           {answerStreak >= 5 ? (
-            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#177245] md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
+            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-[#1b4d3e] md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
               <Flame className="h-3.5 w-3.5" aria-hidden />{answerStreak} d’affilée
             </span>
           ) : null}
@@ -203,7 +203,7 @@ export function SessionProgress({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-end">
-            <Button type="button" variant="outline" className="border-[#c0392b]/50 text-[#c0392b] hover:bg-white " onClick={handleQuitConfirm}>
+            <Button type="button" variant="outline" className="border-[#991b1b]/50 text-[#991b1b] hover:bg-white " onClick={handleQuitConfirm}>
               Quitter
             </Button>
             <Button type="button" onClick={() => setQuitOpen(false)}>

@@ -119,14 +119,14 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               <button
                 type='button'
                 onClick={onReviewQueue}
-                className='mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#c0392b]/40 bg-white px-6 py-2.5 text-sm font-bold text-[#c0392b]'
+                className='mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#991b1b]/40 bg-white px-6 py-2.5 text-sm font-bold text-[#991b1b]'
               >
                 <RotateCcw className='h-4 w-4' aria-hidden />
                 Revoir mes erreurs · {mistakeQueueCount} question{mistakeQueueCount > 1 ? 's' : ''} en file
               </button>
             ) : null}
             {!poolLoading && poolPreviewLength === 0 ? (
-              <p className='mt-3 text-sm text-[#c0392b]'>Aucune question pour cette sélection : personnalise ci-dessous ou choisis « Tout mélangé ».</p>
+              <p className='mt-3 text-sm text-[#991b1b]'>Aucune question pour cette sélection : personnalise ci-dessous ou choisis « Tout mélangé ».</p>
             ) : null}
           </section>
 

@@ -67,7 +67,7 @@ function ExamTag({ n }: { n: CardExamFocus }) {
     );
   }
   const cls =
-    n === 1 ? 'border-[#c0392b]/35 bg-white text-[#c0392b]' : n === 2 ? 'border-[#9a6b12]/35 bg-white text-ij-warning' : 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]';
+    n === 1 ? 'border-[#991b1b]/35 bg-white text-[#991b1b]' : n === 2 ? 'border-[#92600a]/35 bg-white text-ij-warning' : 'border-[#1b4d3e]/35 bg-[#e8efe9] text-[#1b4d3e]';
   return (
     <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', cls)}>E{n}</span>
   );
@@ -80,7 +80,7 @@ const cardsE1: HubCard[] = [
     title: 'Quiz',
     desc: 'QCM par thème : droit pénal, procédure, ou tout mélangé. Corrigés aussitôt.',
     badge: 'Banque de questions',
-    badgeClass: 'bg-white text-[#c0392b]',
+    badgeClass: 'bg-white text-[#991b1b]',
     exam: 1,
     duration: '≈ 5 min',
   },
@@ -90,7 +90,7 @@ const cardsE1: HubCard[] = [
     title: 'Flashcards',
     desc: 'Les éléments constitutifs des infractions : tu les récites de mémoire, au lieu de les relire.',
     badge: '168 infractions',
-    badgeClass: 'bg-white text-[#c0392b]',
+    badgeClass: 'bg-white text-[#991b1b]',
     exam: 1,
     duration: '≈ 5 min',
   },

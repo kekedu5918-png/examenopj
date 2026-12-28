@@ -47,7 +47,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
         <ul className='mt-3 space-y-2'>
           {complete.faitsCles.map((f) => (
             <li key={f.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-[#111113]'>
-              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#177245]' aria-hidden />
+              <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-[#1b4d3e]' aria-hidden />
               <span>{f}</span>
             </li>
           ))}
@@ -143,7 +143,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
           <ol className='mt-4 space-y-3'>
             {complete.corrige.map((etape, i) => (
               <li key={etape.slice(0, 48)} className='flex gap-3 text-sm leading-relaxed text-[#111113]'>
-                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#177245]'>
+                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#1b4d3e]'>
                   {i + 1}
                 </span>
                 <span>{etape}</span>

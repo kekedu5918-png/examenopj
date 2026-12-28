@@ -50,7 +50,7 @@ const FAMILY_CHIP_LABELS: Record<InfractionFamily, string> = {
 };
 
 const chipBase =
-  'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none';
+  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60 motion-reduce:transition-none';
 
 /**
  * Rangée de puces défilante AVEC indice visible (chantier mobile D2,
@@ -287,7 +287,7 @@ export function InfractionsControlBar({
           <button
             type='button'
             onClick={onReset}
-            className='inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
+            className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4d3e]/60'
           >
             <RotateCcw className='h-3.5 w-3.5' aria-hidden /> Réinitialiser
           </button>

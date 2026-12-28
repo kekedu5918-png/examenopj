@@ -33,11 +33,11 @@ const facetLabel: Record<FlashcardFacet, string> = {
 const facetBadge: Record<FlashcardFacet, { text: string; className: string }> = {
   materiel: {
     text: 'ÉLÉMENT MATÉRIEL',
-    className: 'bg-white text-[#c0392b] border-[#c0392b]/35',
+    className: 'bg-white text-[#991b1b] border-[#991b1b]/35',
   },
   moral: {
     text: 'ÉLÉMENT MORAL',
-    className: 'bg-white text-ij-warning border-[#9a6b12]/35',
+    className: 'bg-white text-ij-warning border-[#92600a]/35',
   },
   materielMoral: {
     text: 'MATÉRIEL + MORAL',
@@ -186,9 +186,9 @@ export function FlashcardInterface({
         <div className='mb-3 flex items-center gap-3'>
           <div className='h-1.5 flex-1 overflow-hidden rounded-full bg-[#ffffff]'>
             <motion.div
-              className='h-full rounded-full bg-[#1b4d3e]'
+              className='h-full w-full origin-left rounded-full bg-[#1b4d3e]'
               initial={false}
-              animate={{ width: `${progressPct}%` }}
+              animate={{ scaleX: progressPct / 100 }}
               transition={{ duration: shouldReduce ? 0 : 0.4, ease: [...FLUIDITE_EASE] }}
             />
           </div>
@@ -206,14 +206,14 @@ export function FlashcardInterface({
             ) : null}
           </div>
           <div className='flex gap-2 text-xs font-semibold'>
-            <span className='flex items-center gap-1 rounded-full border border-[#177245]/20 bg-white px-2.5 py-1 text-[#177245]'>
+            <span className='flex items-center gap-1 rounded-full border border-[#1b4d3e]/20 bg-white px-2.5 py-1 text-[#1b4d3e]'>
               <Check className='size-3' strokeWidth={2.5} aria-hidden />
               {counts.know}
             </span>
-            <span className='flex items-center gap-1 rounded-full border border-[#9a6b12]/20 bg-white px-2.5 py-1 text-ij-warning'>
+            <span className='flex items-center gap-1 rounded-full border border-[#92600a]/20 bg-white px-2.5 py-1 text-ij-warning'>
               ~ {counts.review}
             </span>
-            <span className='flex items-center gap-1 rounded-full border border-[#c0392b]/20 bg-white px-2.5 py-1 text-[#c0392b]'>
+            <span className='flex items-center gap-1 rounded-full border border-[#991b1b]/20 bg-white px-2.5 py-1 text-[#991b1b]'>
               <X className='size-3' strokeWidth={2.5} aria-hidden />
               {counts.dontKnow}
             </span>
@@ -331,29 +331,29 @@ export function FlashcardInterface({
           <button
             type='button'
             onClick={() => onAnswer('dontKnow')}
-            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#c0392b]/20 bg-white py-3.5 text-center transition hover:border-[#c0392b]/40 hover:bg-white motion-safe:active:scale-[0.98]'
+            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#991b1b]/20 bg-white py-3.5 text-center transition hover:border-[#991b1b]/40 hover:bg-white motion-safe:active:scale-[0.98]'
           >
-            <X className='h-5 w-5 text-[#c0392b] transition-transform' aria-hidden />
-            <span className='text-xs font-semibold text-[#c0392b]'>Je ne sais pas</span>
-            <kbd className='hidden rounded border border-[#c0392b]/20 px-1.5 font-mono text-[9px] text-[#c0392b] sm:block'>1</kbd>
+            <X className='h-5 w-5 text-[#991b1b] transition-transform' aria-hidden />
+            <span className='text-xs font-semibold text-[#991b1b]'>Je ne sais pas</span>
+            <kbd className='hidden rounded border border-[#991b1b]/20 px-1.5 font-mono text-[9px] text-[#991b1b] sm:block'>1</kbd>
           </button>
           <button
             type='button'
             onClick={() => onAnswer('review')}
-            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#9a6b12]/20 bg-white py-3.5 text-center transition hover:border-[#9a6b12]/40 hover:bg-white motion-safe:active:scale-[0.98]'
+            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#92600a]/20 bg-white py-3.5 text-center transition hover:border-[#92600a]/40 hover:bg-white motion-safe:active:scale-[0.98]'
           >
             <RotateCw className='h-5 w-5 text-ij-warning transition-transform' aria-hidden />
             <span className='text-xs font-semibold text-ij-warning'>À revoir</span>
-            <kbd className='hidden rounded border border-[#9a6b12]/20 px-1.5 font-mono text-[9px] text-ij-warning sm:block'>2</kbd>
+            <kbd className='hidden rounded border border-[#92600a]/20 px-1.5 font-mono text-[9px] text-ij-warning sm:block'>2</kbd>
           </button>
           <button
             type='button'
             onClick={() => onAnswer('know')}
-            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#177245]/20 bg-white py-3.5 text-center transition hover:border-[#177245]/40 hover:bg-white motion-safe:active:scale-[0.98]'
+            className='group flex flex-col items-center gap-2 rounded-2xl border border-[#1b4d3e]/20 bg-white py-3.5 text-center transition hover:border-[#1b4d3e]/40 hover:bg-white motion-safe:active:scale-[0.98]'
           >
-            <Check className='h-5 w-5 text-[#177245] transition-transform' aria-hidden />
-            <span className='text-xs font-semibold text-[#177245]'>Je sais !</span>
-            <kbd className='hidden rounded border border-[#177245]/20 px-1.5 font-mono text-[9px] text-[#177245] sm:block'>3</kbd>
+            <Check className='h-5 w-5 text-[#1b4d3e] transition-transform' aria-hidden />
+            <span className='text-xs font-semibold text-[#1b4d3e]'>Je sais !</span>
+            <kbd className='hidden rounded border border-[#1b4d3e]/20 px-1.5 font-mono text-[9px] text-[#1b4d3e] sm:block'>3</kbd>
           </button>
         </div>
       </motion.div>

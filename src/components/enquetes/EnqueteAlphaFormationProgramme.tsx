@@ -39,7 +39,7 @@ export function EnqueteAlphaFormationProgramme() {
             <span className='rounded-full border border-[#1b4d3e]/35 bg-[#e8efe9] px-3 py-1 text-[11px] font-semibold text-[#1b4d3e]'>
               DPS / thèmes procédure
             </span>
-            <span className='rounded-full border border-[#9a6b12]/35 bg-white px-3 py-1 text-[11px] font-semibold text-ij-warning'>
+            <span className='rounded-full border border-[#92600a]/35 bg-white px-3 py-1 text-[11px] font-semibold text-ij-warning'>
               Mémo examen
             </span>
           </div>

@@ -41,6 +41,7 @@ export function InfractionCard({ item, ficheHref, focused, reducedMotion, master
   return (
     <Link
       href={ficheHref}
+      prefetch={false}
       id={`infraction-row-${item.id}`}
       data-testid='infraction-card'
       data-reduced-motion={reducedMotion ? 'true' : 'false'}

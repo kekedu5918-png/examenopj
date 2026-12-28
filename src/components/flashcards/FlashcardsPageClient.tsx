@@ -486,7 +486,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
               <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : previewLoading ? 'Lancer la session' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
             </button>
             {launchError ? (
-              <p role='alert' className='mt-3 text-sm font-medium text-[#c0392b]'>{launchError}</p>
+              <p role='alert' className='mt-3 text-sm font-medium text-[#991b1b]'>{launchError}</p>
             ) : null}
             {maxFlashcardsPerDay != null ? (
               <p className='mt-3 text-xs text-[#5f5f64]'>
@@ -616,12 +616,12 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
               )}
               {/* ── Messages d'état ── */}
               {preview != null && sourceCount === 0 ? (
-                <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
+                <p className='rounded-xl border border-[#92600a]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
                   Aucune flashcard pour ce module pour le moment.
                 </p>
               ) : null}
               {preview != null && sourceCount > 0 && playableCount === 0 ? (
-                <p className='rounded-xl border border-[#9a6b12]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
+                <p className='rounded-xl border border-[#92600a]/20 bg-white px-4 py-3 text-sm text-ij-warning'>
                   Aucune carte pour ce mode — essayez &laquo;&nbsp;Tout mélangé&nbsp;&raquo;.
                 </p>
               ) : null}

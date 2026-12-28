@@ -28,8 +28,8 @@ function BadgeItem({ badge }: { badge: BadgeData }) {
           </div>
           <div className='h-1 w-full overflow-hidden rounded-full bg-ij-surface'>
             <div
-              className='h-full rounded-full bg-ij-accent transition-all'
-              style={{ width: `${badge.progressPercent}%` }}
+              className='h-full w-full origin-left rounded-full bg-ij-accent transition-transform'
+              style={{ transform: `scaleX(${badge.progressPercent / 100})` }}
             />
           </div>
         </div>

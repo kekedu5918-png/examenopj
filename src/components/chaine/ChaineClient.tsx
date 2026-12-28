@@ -53,7 +53,7 @@ function Fil({ total, current, resolvedCount, reduced }: { total: number; curren
                     ? { background: GREEN, border: `1.5px solid ${GREEN}`, color: '#fff', boxShadow: '0 0 0 4px rgba(27,77,62,.14)' }
                     : etat === 'resolu'
                       ? { background: '#fff', border: `1.5px solid ${GREEN}`, color: GREEN }
-                      : { background: '#fff', border: '1.5px solid #d5d5cc', color: '#a3a39a' }
+                      : { background: '#fff', border: '1.5px solid #d5d5cc', color: '#5f5f64' }
                 }
               >
                 {etat === 'resolu' ? (
@@ -75,7 +75,7 @@ function Fil({ total, current, resolvedCount, reduced }: { total: number; curren
               <div
                 className='mt-[5px] text-[9.5px] leading-[1.3]'
                 style={{
-                  color: etat === 'a-venir' ? '#a3a39a' : etat === 'resolu' ? GREEN : '#1a1a1a',
+                  color: etat === 'a-venir' ? '#5f5f64' : etat === 'resolu' ? GREEN : '#1a1a1a',
                   fontWeight: etat === 'a-venir' ? 400 : 700,
                 }}
               >
@@ -258,7 +258,7 @@ export function ChaineClient({
               <b>
                 Q{i + 1} — {b.label}
               </b>{' '}
-              <span className='text-[#777]'>
+              <span className='text-ij-text-subtle'>
                 · {b.reference} · {b.ok ? 'réussi' : 'à re-tester'}
               </span>
             </div>
@@ -320,7 +320,7 @@ export function ChaineClient({
               </span>
               <span>
                 <b>{`Q${recaps.length} — ${lastRecap.qualification}`}</b>
-                <span className='text-[#777]'> · {lastRecap.article}</span>
+                <span className='text-ij-text-subtle'> · {lastRecap.article}</span>
               </span>
             </div>
           )}
@@ -357,7 +357,7 @@ export function ChaineClient({
                   <b>Moral</b> — {maillon.exemple.moral}
                 </CheckRow>
               )}
-              <p className='mt-[6px] text-left text-[11.5px] leading-[1.45] text-[#777]'>
+              <p className='mt-[6px] text-left text-[13.5px] leading-[1.5] text-ij-text-subtle'>
                 Éléments donnés, avec leur justification. Reste le légal : la qualification.
               </p>
             </div>
@@ -391,7 +391,7 @@ export function ChaineClient({
                   {opt}
                 </button>
               ))}
-              <p className='mt-2 text-center text-[11.5px] leading-[1.45] text-[#777]'>
+              <p className='mt-2 text-center text-[13.5px] leading-[1.5] text-ij-text-subtle'>
                 Des voisines plausibles — un seul fait, une seule qualification ici.
               </p>
             </div>
@@ -407,7 +407,7 @@ export function ChaineClient({
                   placeholder='Ta qualification, en toutes lettres'
                   className='mt-2 w-full rounded-[10px] border-[1.5px] border-[#d9d9d2] bg-white p-3 text-[14px]'
                 />
-                <p className='mt-2 text-left text-[11.5px] leading-[1.45] text-[#777]'>
+                <p className='mt-2 text-left text-[13.5px] leading-[1.5] text-ij-text-subtle'>
                   Un champ court par fait. Pas de pavé : qualification + article, de tête.
                 </p>
               </div>
@@ -422,7 +422,7 @@ export function ChaineClient({
             </>
           )}
 
-          {erreur && <p className='mt-2 text-[12.5px] text-[#8a2b1d]'>{erreur}</p>}
+          {erreur && <p className='mt-2 text-[12.5px] text-ij-danger'>{erreur}</p>}
           <button
             type='button'
             disabled={mode === 'guidee' ? choix === null : production.trim().length < 3}
@@ -467,7 +467,7 @@ export function ChaineClient({
             </div>
             {corrige.fiche && (
               <div className='mt-2 flex items-center justify-between border-t border-[#eee] pt-2 text-[12.5px]'>
-                <span className='text-[#777]'>La peine ? Dans la fiche :</span>
+                <span className='text-ij-text-subtle'>La peine ? Dans la fiche :</span>
                 <Link
                   href={`/infractions/${slugifyInfractionName(corrige.fiche)}`}
                   className='font-extrabold'

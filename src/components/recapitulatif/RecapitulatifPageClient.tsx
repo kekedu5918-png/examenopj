@@ -65,7 +65,7 @@ function RecapRowMobileCard({
   const pTier = (row.priorite ?? 'secours') as RecapPriorite;
   return (
     <article className='overflow-hidden rounded-2xl border border-[#e6e6e1] bg-white shadow-ij-card ring-1 ring-[#e6e6e1]'>
-      <div className='border-b border-[#e6e6e1] bg-[#177245] px-4 py-3'>
+      <div className='border-b border-[#e6e6e1] bg-[#1b4d3e] px-4 py-3'>
         <div className='flex flex-wrap items-center gap-2'>
           <span
             className={cn(
@@ -91,8 +91,8 @@ function RecapRowMobileCard({
           </div>
         </div>
         <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <div className='rounded-xl border border-[#177245]/20 bg-white px-3 py-2'>
-            <p className='text-[9px] font-bold uppercase tracking-wide text-[#177245]'>Élément matériel</p>
+          <div className='rounded-xl border border-[#1b4d3e]/20 bg-white px-3 py-2'>
+            <p className='text-[9px] font-bold uppercase tracking-wide text-[#1b4d3e]'>Élément matériel</p>
             <div className='mt-1'>
               <RecapBulletCell text={row.materiel} compact={compact} density='compact' />
             </div>
@@ -165,7 +165,7 @@ export function RecapitulatifPageClient({
     >
       <SectionTitle
         badge='SYNTHÈSE'
-        badgeClassName='text-[#177245] print:border print:border-[#e6e6e1]'
+        badgeClassName='text-[#1b4d3e] print:border print:border-[#e6e6e1]'
         title='Récapitulatif'
         titleGradient
         size='display'
@@ -191,7 +191,7 @@ export function RecapitulatifPageClient({
               onClick={() => setFilter(v)}
               className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
                 filter === v
-                  ? 'border-[#177245]/50 bg-white text-[#177245]'
+                  ? 'border-[#1b4d3e]/50 bg-white text-[#1b4d3e]'
                   : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]'
               }`}
             >

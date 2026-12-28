@@ -161,8 +161,8 @@ function ModuleSection({ mod }: { mod: ModuleFullProgress }) {
               aria-label={`Progression du module ${mod.title}`}
             >
               <div
-                className='h-full rounded-full bg-ij-success/90 transition-[width] duration-300 '
-                style={{ width: `${Math.min(100, Math.max(0, mod.completionPercent))}%` }}
+                className='h-full w-full origin-left rounded-full bg-ij-success/90 transition-transform duration-300 '
+                style={{ transform: `scaleX(${Math.min(100, Math.max(0, mod.completionPercent)) / 100})` }}
               />
             </div>
             <p className='text-xs font-medium tabular-nums text-ds-text-muted '>

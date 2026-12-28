@@ -38,7 +38,7 @@ export function CountdownWrittenExamBlock() {
   }
   if (days === 0) {
     return (
-      <p className='relative mt-6 text-lg font-semibold text-emerald-400'>
+      <p className='relative mt-6 text-lg font-semibold text-ij-success'>
         {context.isPlanningAnchor
           ? 'Jour du repère de planification (1er juin) — jour officiel de la session de juin non communiqué'
           : 'Jour J'}

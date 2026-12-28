@@ -229,7 +229,7 @@ function Stage2StrengthsWeaknesses({
     <OnboardingStage step={2} total={4} title='Vos forces et vos points à travailler' subtitle='Cochez tout ce qui vous correspond (plusieurs choix possibles).'>
       <div className='space-y-4'>
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#177245]'>Mes forces</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#1b4d3e]'>Mes forces</p>
           <div className='space-y-2'>
             {STRENGTHS_OPTIONS.map((o) => (
               <CheckItem
@@ -244,7 +244,7 @@ function Stage2StrengthsWeaknesses({
         </div>
 
         <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#c0392b]'>Mes points faibles</p>
+          <p className='mb-2 text-xs font-semibold uppercase tracking-wider text-[#991b1b]'>Mes points faibles</p>
           <div className='space-y-2'>
             {WEAKNESSES_OPTIONS.map((o) => (
               <CheckItem
@@ -418,13 +418,13 @@ function Stage3Diagnostic({
         ) : null}
 
         {loadError ? (
-          <div className='mb-4 rounded-lg border border-[#c0392b]/40 bg-white px-3 py-2 text-sm text-[#c0392b]'>
+          <div className='mb-4 rounded-lg border border-[#991b1b]/40 bg-white px-3 py-2 text-sm text-[#991b1b]'>
             {loadError}
           </div>
         ) : null}
 
         {submitError ? (
-          <div className='mb-4 rounded-lg border border-[#c0392b]/40 bg-white px-3 py-2 text-sm text-[#c0392b]'>
+          <div className='mb-4 rounded-lg border border-[#991b1b]/40 bg-white px-3 py-2 text-sm text-[#991b1b]'>
             {submitError}
           </div>
         ) : null}
@@ -458,8 +458,8 @@ function Stage3Diagnostic({
               className={cn(
                 'w-full rounded-xl border px-4 py-3 text-left text-sm transition-all',
                 !showFeedback && 'border-[#e6e6e1] bg-[#ffffff]/60 text-[#111113] hover:border-[#c9c9c2]',
-                isRight && 'border-[#177245] bg-white text-[#177245]',
-                isWrong && 'border-[#c0392b] bg-white text-[#c0392b]',
+                isRight && 'border-[#1b4d3e] bg-white text-[#1b4d3e]',
+                isWrong && 'border-[#991b1b] bg-white text-[#991b1b]',
                 showFeedback && !isRight && !isWrong && 'border-[#e6e6e1] bg-[#ffffff]/30 text-[#5f5f64]',
               )}
             >
@@ -473,7 +473,7 @@ function Stage3Diagnostic({
         <div
           className={cn(
             'mt-4 rounded-lg p-3 text-sm',
-            isCorrect ? 'bg-white text-[#177245]' : 'bg-white text-ij-warning',
+            isCorrect ? 'bg-white text-[#1b4d3e]' : 'bg-white text-ij-warning',
           )}
         >
           {isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
@@ -503,7 +503,7 @@ function Stage3Diagnostic({
 // ─────────────────────────────────────────────────────────
 const LEVEL_META: Record<string, { color: string; message: string }> = {
   Expert: {
-    color: 'text-[#177245]',
+    color: 'text-[#1b4d3e]',
      message: 'Vous avez déjà de solides bases. Cap sur les cas pratiques avancés.',
   },
   Intermédiaire: {
@@ -515,7 +515,7 @@ const LEVEL_META: Record<string, { color: string; message: string }> = {
      message: 'Le programme vous guide pas à pas, en commençant par les bases.',
   },
   Novice: {
-    color: 'text-[#c0392b]',
+    color: 'text-[#991b1b]',
      message: 'On commence par les bases, une étape à la fois.',
   },
 };
@@ -538,7 +538,7 @@ function Stage4Results({
     <OnboardingScreenShell>
       <div className='w-full max-w-lg space-y-5'>
         {saveWarning ? (
-          <div className='rounded-xl border border-[#9a6b12]/40 bg-white px-4 py-3 text-sm text-ij-warning'>
+          <div className='rounded-xl border border-[#92600a]/40 bg-white px-4 py-3 text-sm text-ij-warning'>
             <p className='font-medium text-ij-warning'>Enregistrement à finaliser</p>
             <p className='mt-1 text-ij-warning'>{saveWarning}</p>
             {onRetrySave ? (
@@ -577,10 +577,10 @@ function Stage4Results({
 
           {result.strengths.length > 0 && (
             <div className='mt-4'>
-              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#177245]'>Points forts</p>
+              <p className='mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#1b4d3e]'>Points forts</p>
               <ul className='space-y-1'>
                 {result.strengths.map((s, i) => (
-                  <li key={i} className='text-sm text-[#177245]'>✓ {s}</li>
+                  <li key={i} className='text-sm text-[#1b4d3e]'>✓ {s}</li>
                 ))}
               </ul>
             </div>

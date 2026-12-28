@@ -70,9 +70,9 @@ export function CadresParcoursHub({ progress }: Props) {
               <div className='flex items-center gap-3'>
                 <div className='h-2 w-40 overflow-hidden rounded-full bg-[#ffffff]'>
                   <motion.div
-                    className='h-full rounded-full bg-[#1b4d3e]'
-                    initial={{ width: 0 }}
-                    animate={{ width: `${pct}%` }}
+                    className='h-full w-full origin-left rounded-full bg-[#1b4d3e]'
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: pct / 100 }}
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </div>
@@ -139,7 +139,7 @@ export function CadresParcoursHub({ progress }: Props) {
                   {!unlocked ? (
                     <Lock className='h-4 w-4 text-[#5f5f64]' aria-label='Verrouillé' />
                   ) : done ? (
-                    <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#177245]'>
+                    <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#1b4d3e]'>
                       OK
                     </span>
                   ) : (

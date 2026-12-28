@@ -67,7 +67,9 @@ describe('a11y — contrastes des tokens texte DA H', () => {
       [/text-\[#5f5f64\]\/\d/, 'text-[#5f5f64]/<opacité>'],
       [/text-\[#1b4d3e\]\/70\b/, 'text-[#1b4d3e]/70'],
       [/placeholder:text-\[#5f5f64\]\/\d/, 'placeholder dilué'],
-      [/text-\[#1a7f4b\]/, 'text-[#1a7f4b] (vert succès à ~4,4:1 sur fond teinté, remplacé par #177245)'],
+      [/text-\[#1a7f4b\]/, 'text-[#1a7f4b] (vert succès à ~4,4:1 sur fond teinté, remplacé par le token #1b4d3e)'],
+      [/text-\[#177245\]/, 'text-[#177245] (ancien vert succès hors charte, remplacé par le token #1b4d3e)'],
+      [/text-\[#c0392b\]/, 'text-[#c0392b] (ancien rouge erreur hors charte, remplacé par le token #991b1b)'],
     ];
     for (const file of listSources('src')) {
       const content = read(file);
@@ -78,9 +80,22 @@ describe('a11y — contrastes des tokens texte DA H', () => {
   });
 });
 
+describe('a11y — palette sémantique unifiée (lot design 10/10, 2026-12-28)', () => {
+  it('aucune couleur de l’ancienne 2ᵉ palette codée en dur ne revient dans les sources', () => {
+    // Ancienne palette hors charte (audit design 2026-12-28, défaut P1) :
+    // succès #177245 → token #1b4d3e, erreur #c0392b → token #991b1b,
+    // alerte #9a6b12 → token #92600a. Toutes variantes (texte, fond, bordure,
+    // opacités) interdites : la correction de charte doit rester globale.
+    const legacy = /#(177245|c0392b|9a6b12)/i;
+    for (const file of listSources('src')) {
+      expect(read(file), `${file} : ancienne palette sémantique`).not.toMatch(legacy);
+    }
+  });
+});
+
 describe('a11y — vert succès texte (11.4)', () => {
-  it('#177245 atteint ≥ 4,5:1 sur blanc et sur les fonds teintés du site', () => {
-    const success: [number, number, number] = [0x17, 0x72, 0x45];
+  it('#1b4d3e (token succès DA H) atteint ≥ 4,5:1 sur blanc et sur les fonds teintés du site', () => {
+    const success: [number, number, number] = [0x1b, 0x4d, 0x3e];
     const backgrounds: [string, [number, number, number]][] = [
       ['blanc #ffffff', [255, 255, 255]],
       ['surface #fffffe', [255, 255, 254]],
@@ -89,7 +104,7 @@ describe('a11y — vert succès texte (11.4)', () => {
       ['fond désactivé #e9ebe7', [233, 235, 231]],
     ];
     for (const [label, bg] of backgrounds) {
-      expect(contrast(success, bg), `#177245 sur ${label}`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(success, bg), `#1b4d3e sur ${label}`).toBeGreaterThanOrEqual(4.5);
     }
     // L'ancien token ne passait pas le fond teinté le plus sombre : preuve du défaut corrigé.
     expect(contrast([0x1a, 0x7f, 0x4b], [240, 240, 236])).toBeLessThan(4.5);
