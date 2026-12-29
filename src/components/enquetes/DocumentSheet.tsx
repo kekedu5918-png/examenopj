@@ -24,18 +24,18 @@ export function DocumentSheet({ pdfHref, children, variant = 'paper', className 
 
   const shell =
     variant === 'paper'
-      ? 'border border-[#111113]/10 bg-[#ffffff] text-[#111113] shadow-ij-card shadow-[#111113]/10'
+      ? 'border border-ij-text/10 bg-ij-surface text-ij-text shadow-ij-card shadow-ij-text/10'
       : variant === 'cream'
-        ? 'border border-ij-warning/15 bg-[#ffffff] text-[#111113] shadow-ij-card shadow-[#111113]/10'
-        : 'border border-[#e6e6e1] bg-[#ffffff] text-[#111113] shadow-ij-card';
+        ? 'border border-ij-warning/15 bg-ij-surface text-ij-text shadow-ij-card shadow-ij-text/10'
+        : 'border border-ij-border bg-ij-surface text-ij-text shadow-ij-card';
 
   return (
     <div ref={wrapRef} className={cn('overflow-hidden rounded-xl', shell, className)}>
-      <div className='flex flex-wrap items-center justify-end gap-2 border-b border-[#111113]/5 bg-[#111113]/[0.03] px-3 py-2'>
+      <div className='flex flex-wrap items-center justify-end gap-2 border-b border-ij-text/5 bg-ij-text/[0.03] px-3 py-2'>
         <button
           type='button'
           onClick={enterFs}
-          className='inline-flex items-center gap-1.5 rounded-lg border border-[#111113]/10 bg-[#ffffff] px-2.5 py-1.5 text-xs font-medium text-[#111113] transition hover:bg-[#111113]/[0.03]'
+          className='inline-flex items-center gap-1.5 rounded-lg border border-ij-text/10 bg-ij-surface px-2.5 py-1.5 text-xs font-medium text-ij-text transition hover:bg-ij-text/[0.03]'
         >
           <Expand className='size-3.5' aria-hidden />
           Plein écran

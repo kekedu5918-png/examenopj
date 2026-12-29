@@ -70,17 +70,17 @@ export function ElementsObligatoiresChecklist({
 
   return (
     <div>
-      <p className='text-xs font-bold uppercase tracking-widest text-[#5f5f64]'>
+      <p className='text-xs font-bold uppercase tracking-widest text-ij-text-subtle'>
         Checklist des éléments obligatoires
       </p>
       <div className='mt-3 overflow-x-auto'>
         <table className='w-full border-collapse text-left text-sm'>
           <thead>
             <tr>
-              <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>
+              <th scope='col' className='border border-ij-border bg-ij-bg px-3 py-2 font-semibold text-ij-text'>
                 Élément
               </th>
-              <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>
+              <th scope='col' className='border border-ij-border bg-ij-bg px-3 py-2 font-semibold text-ij-text'>
                 Présent dans ma copie
               </th>
             </tr>
@@ -88,10 +88,10 @@ export function ElementsObligatoiresChecklist({
           <tbody>
             {elementsObligatoires.map((element) => (
               <tr key={element}>
-                <th scope='row' className='border border-[#e6e6e1] px-3 py-2 align-top font-normal text-[#111113]'>
+                <th scope='row' className='border border-ij-border px-3 py-2 align-top font-normal text-ij-text'>
                   {element}
                 </th>
-                <td className='border border-[#e6e6e1] px-3 py-2 align-top'>
+                <td className='border border-ij-border px-3 py-2 align-top'>
                   <input
                     type='checkbox'
                     aria-label={`Présent dans ma copie : ${element}`}

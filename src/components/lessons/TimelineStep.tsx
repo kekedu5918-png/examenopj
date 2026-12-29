@@ -45,7 +45,7 @@ export function TimelineStep({ steps, className }: TimelineStepProps) {
       className={cn('relative list-none space-y-0 pl-0', className)}
     >
       <span
-        className='absolute left-[15px] top-3 bottom-3 w-px bg-gradient-to-b from-ij-accent-soft via-ds-border to-ij-success/40'
+        className='absolute left-[15px] top-3 bottom-3 w-px bg-gradient-to-b from-ij-accent-soft via-ij-border to-ij-success/40'
         aria-hidden
       />
       {steps.map((step, index) => {
@@ -61,7 +61,7 @@ export function TimelineStep({ steps, className }: TimelineStepProps) {
             <div
               className={cn(
                 'relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold',
-                'border-2 border-ds-border bg-ds-bg-primary text-ds-text-primary shadow-sm',
+                'border-2 border-ij-border bg-ij-bg text-ij-text shadow-sm',
                 only && 'border-ij-accent/60 text-ij-accent ',
                 !only && isFirst && 'border-ij-accent/60 text-ij-accent ',
                 !only && isLast && 'border-ij-success/60 text-ij-success ',
@@ -73,17 +73,17 @@ export function TimelineStep({ steps, className }: TimelineStepProps) {
             </div>
             <div className='min-w-0 flex-1 pt-0.5'>
               <div className='flex flex-wrap items-baseline gap-2'>
-                <h3 className='text-sm font-semibold text-ds-text-primary'>{step.title}</h3>
+                <h3 className='text-sm font-semibold text-ij-text'>{step.title}</h3>
                 {step.duration ? (
-                  <span className='rounded-md bg-ds-bg-elevated px-1.5 py-0.5 text-[10px] font-medium text-ds-text-muted'>
+                  <span className='rounded-md bg-ij-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-ij-text-muted'>
                     {step.duration}
                   </span>
                 ) : null}
                 {step.article ? (
-                  <span className='text-[10px] font-medium text-ds-accent'>{step.article}</span>
+                  <span className='text-[10px] font-medium text-ij-accent'>{step.article}</span>
                 ) : null}
               </div>
-              <p className='mt-1 text-sm leading-relaxed text-ds-text-muted'>{step.description}</p>
+              <p className='mt-1 text-sm leading-relaxed text-ij-text-muted'>{step.description}</p>
             </div>
           </motion.li>
         );

@@ -28,7 +28,7 @@ function CartoucheTable({ cartouches }: { cartouches: CartouchePVData[] }) {
             ))}
           </ul>
           {c.annotations?.length ? (
-            <div className='mt-3 rounded-md border border-ij-accent/30 bg-[#e8efe9] px-2.5 py-2'>
+            <div className='mt-3 rounded-md border border-ij-accent/30 bg-ij-accent-soft px-2.5 py-2'>
               <p className='text-[10px] font-semibold uppercase tracking-wide text-ij-accent'>
                 Note du correcteur (manuscrit)
               </p>

@@ -62,9 +62,9 @@ export function OralRecorder({
   }
 
   return (
-    <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+    <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
       <div className='flex flex-wrap items-center gap-3'>
-        <p className='text-sm font-semibold text-[#111113]'>Minuteur de préparation</p>
+        <p className='text-sm font-semibold text-ij-text'>Minuteur de préparation</p>
         <p className='font-mono text-2xl tabular-nums text-ij-accent' aria-live='off'>
           {mm}:{ss}
         </p>
@@ -81,32 +81,32 @@ export function OralRecorder({
             setEnCours(false);
             setRestant(preparationMinutes * 60);
           }}
-          className='min-h-11 rounded-xl border border-[#e6e6e1] px-4 py-2 text-sm font-semibold text-[#111113] hover:bg-[#f1f1ee]'
+          className='min-h-11 rounded-xl border border-ij-border px-4 py-2 text-sm font-semibold text-ij-text hover:bg-ij-surface-3'
         >
           Réinitialiser
         </button>
       </div>
-      <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
-        <p className='text-sm font-semibold text-[#111113]'>Enregistre ton exposé</p>
+      <div className='mt-4 border-t border-ij-border pt-4'>
+        <p className='text-sm font-semibold text-ij-text'>Enregistre ton exposé</p>
         {supported ? (
           <div className='mt-2 flex flex-wrap items-center gap-3'>
             <button
               type='button'
               onClick={toggleRecording}
-              className='min-h-11 rounded-xl bg-[#111113] px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              className='min-h-11 rounded-xl bg-ij-text px-4 py-2 text-sm font-semibold text-ij-bg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               {recording ? 'Arrêter l’enregistrement' : 'Commencer l’enregistrement'}
             </button>
-            {recording ? <span className='text-sm text-[#b3261e]'>Enregistrement en cours…</span> : null}
+            {recording ? <span className='text-sm text-ij-danger'>Enregistrement en cours…</span> : null}
             {audioUrl ? (
               // eslint-disable-next-line jsx-a11y/media-has-caption
               <audio controls src={audioUrl} className='w-full max-w-md' />
             ) : null}
           </div>
         ) : (
-          <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>{fallbackText}</p>
+          <p className='mt-2 text-sm leading-relaxed text-ij-text-subtle'>{fallbackText}</p>
         )}
-        <p className='mt-2 text-xs text-[#5f5f64]'>
+        <p className='mt-2 text-xs text-ij-text-subtle'>
           L’enregistrement reste sur ton appareil : rien n’est envoyé ni conservé par le site.
         </p>
       </div>

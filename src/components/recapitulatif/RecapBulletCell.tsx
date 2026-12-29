@@ -17,14 +17,14 @@ export function RecapBulletCell({
 }) {
   const parts = splitRecapElements(text);
   if (parts.length === 0) {
-    return <span className='text-[#5f5f64]'>—</span>;
+    return <span className='text-ij-text-subtle'>—</span>;
   }
   const isMicro = density === 'micro';
   const isCompact = compact || density === 'compact' || isMicro;
   return (
     <ul
       className={cn(
-        'list-none text-[#111113]',
+        'list-none text-ij-text',
         // Densité par défaut = lecture (fiches infractions, D4 audit mobile
         // 2026-12-24) : corps à 16 px, standard de lecture mobile. Les
         // densités compact/micro (aperçus, flashcards) restent inchangées.

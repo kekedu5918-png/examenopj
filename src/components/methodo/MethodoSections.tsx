@@ -37,7 +37,7 @@ import { VerrouPremium } from '@/components/methodo/VerrouPremium';
 
 function Familles({ exercice }: { exercice: ExerciceGradue }) {
   return (
-    <p className='text-xs text-[#5f5f64]'>
+    <p className='text-xs text-ij-text-subtle'>
       {exercice.familles.map((f) => FAMILLE_LABELS[f]).join(' · ')} — {exercice.origine}
     </p>
   );
@@ -45,38 +45,38 @@ function Familles({ exercice }: { exercice: ExerciceGradue }) {
 
 export function ExerciceCard({ exercice, fullAccess = false }: { exercice: ExerciceGradue; fullAccess?: boolean }) {
   return (
-    <article className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+    <article className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
-        <h3 className={`${SERIF} text-lg font-bold leading-snug text-[#111113]`}>{exercice.titre}</h3>
-        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-ij-accent'>
+        <h3 className={`${SERIF} text-lg font-bold leading-snug text-ij-text`}>{exercice.titre}</h3>
+        <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-xs font-semibold text-ij-accent'>
           {exercice.dureeMinutes} min
         </span>
       </div>
-      <p className='mt-2 text-sm leading-relaxed text-[#111113]'>{exercice.consigne}</p>
-      <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
-        <strong className='text-[#111113]'>Production attendue :</strong> {exercice.productionAttendue}
+      <p className='mt-2 text-sm leading-relaxed text-ij-text'>{exercice.consigne}</p>
+      <p className='mt-2 text-sm leading-relaxed text-ij-text-subtle'>
+        <strong className='text-ij-text'>Production attendue :</strong> {exercice.productionAttendue}
       </p>
       {fullAccess ? (
-      <details className='mt-3 rounded-xl bg-[#f7f7f5] p-3'>
+      <details className='mt-3 rounded-xl bg-ij-bg p-3'>
         <summary className='cursor-pointer text-sm font-semibold text-ij-accent'>
           Corrigé et grille d’auto-notation (Premium)
         </summary>
         <div className='mt-2 space-y-2'>
           {exercice.corrige.map((p, i) => (
-            <p key={i} className='text-sm leading-relaxed text-[#111113]'>{p}</p>
+            <p key={i} className='text-sm leading-relaxed text-ij-text'>{p}</p>
           ))}
           <ul className='mt-2 space-y-1.5'>
             {exercice.grille.map((g) => (
-              <li key={g.critere} className='text-sm text-[#111113]'>
+              <li key={g.critere} className='text-sm text-ij-text'>
                 <strong>{g.points}/20 — {g.critere}.</strong>{' '}
-                <span className='text-[#5f5f64]'>{g.attendu}</span>
+                <span className='text-ij-text-subtle'>{g.attendu}</span>
               </li>
             ))}
           </ul>
         </div>
       </details>
       ) : (
-        <p className='mt-3 rounded-xl bg-[#f7f7f5] p-3 text-sm text-[#5f5f64]'>
+        <p className='mt-3 rounded-xl bg-ij-bg p-3 text-sm text-ij-text-subtle'>
           Le corrigé et la grille d’auto-notation sont dans le Premium — la consigne, elle, reste en lecture libre.
         </p>
       )}
@@ -90,18 +90,18 @@ export function ExerciceCard({ exercice, fullAccess = false }: { exercice: Exerc
 export function ExercicesGraduesSection({ fullAccess = false }: { fullAccess?: boolean }) {
   return (
     <section aria-label='Exercices de production gradués'>
-      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Exercices gradués</h2>
-      <p className='mt-1 text-sm text-[#5f5f64]'>
+      <h2 className={`${SERIF} text-2xl font-bold text-ij-text`}>Exercices gradués</h2>
+      <p className='mt-1 text-sm text-ij-text-subtle'>
         {TOUS_MICRO.length} micro-exercices (5 à 15 min, à faire un jour de vacation) et {EXERCICES_PARTIELS.length}{' '}
         exercices partiels (30 à 60 min, pour ton premier jour de repos). La consigne se lit gratuitement ; le corrigé et la grille sont en Premium.
       </p>
-      <h3 className={`${SERIF} mt-6 text-xl font-bold text-[#111113]`}>Micro-exercices</h3>
+      <h3 className={`${SERIF} mt-6 text-xl font-bold text-ij-text`}>Micro-exercices</h3>
       <div className='mt-3 grid gap-3'>
         {TOUS_MICRO.map((e) => (
           <ExerciceCard key={e.id} exercice={e} fullAccess={fullAccess} />
         ))}
       </div>
-      <h3 className={`${SERIF} mt-8 text-xl font-bold text-[#111113]`}>Exercices partiels</h3>
+      <h3 className={`${SERIF} mt-8 text-xl font-bold text-ij-text`}>Exercices partiels</h3>
       <div className='mt-3 grid gap-3'>
         {EXERCICES_PARTIELS.map((e) => (
           <ExerciceCard key={e.id} exercice={e} fullAccess={fullAccess} />
@@ -114,27 +114,27 @@ export function ExercicesGraduesSection({ fullAccess = false }: { fullAccess?: b
 function CopieCard({ copie }: { copie: CopieCalibration }) {
   const niveauLabel = { faible: 'Copie faible', moyenne: 'Copie moyenne', bonne: 'Bonne copie' }[copie.niveau];
   return (
-    <article className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+    <article className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
-        <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>{niveauLabel}</h4>
-        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-sm font-bold text-ij-accent'>
+        <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>{niveauLabel}</h4>
+        <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-sm font-bold text-ij-accent'>
           {String(copie.noteIndicative).replace('.', ',')}/20
         </span>
       </div>
-      <p className='mt-1 text-xs italic text-[#5f5f64]'>{ETIQUETTE_COPIES}</p>
+      <p className='mt-1 text-xs italic text-ij-text-subtle'>{ETIQUETTE_COPIES}</p>
       <ul className='mt-3 space-y-1.5'>
         {copie.notation.map((n) => (
-          <li key={n.critere} className='text-sm text-[#111113]'>
+          <li key={n.critere} className='text-sm text-ij-text'>
             <strong>{String(n.points).replace('.', ',')} — {n.critere}.</strong>{' '}
-            <span className='text-[#5f5f64]'>{n.attendu}</span>
+            <span className='text-ij-text-subtle'>{n.attendu}</span>
           </li>
         ))}
       </ul>
       <div className='mt-3 space-y-3'>
         {copie.annotations.map((a, i) => (
-          <blockquote key={i} className='rounded-xl bg-[#f7f7f5] p-3'>
-            <p className='text-sm italic leading-relaxed text-[#111113]'>{a.extrait}</p>
-            <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+          <blockquote key={i} className='rounded-xl bg-ij-bg p-3'>
+            <p className='text-sm italic leading-relaxed text-ij-text'>{a.extrait}</p>
+            <p className='mt-1.5 text-sm leading-relaxed text-ij-text'>
               <strong className='text-ij-accent'>
                 {a.type === 'point-fort' ? 'Point fort' : a.type === 'erreur' ? 'Erreur' : 'Méthode'} —{' '}
                 {FAMILLE_LABELS[a.famille]} :
@@ -142,14 +142,14 @@ function CopieCard({ copie }: { copie: CopieCalibration }) {
               {a.commentaire}
             </p>
             {a.reformulation ? (
-              <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+              <p className='mt-1.5 text-sm leading-relaxed text-ij-text'>
                 <strong>Reformulation attendue :</strong> {a.reformulation}
               </p>
             ) : null}
           </blockquote>
         ))}
       </div>
-      <p className='mt-3 text-sm leading-relaxed text-[#111113]'>{copie.synthese}</p>
+      <p className='mt-3 text-sm leading-relaxed text-ij-text'>{copie.synthese}</p>
     </article>
   );
 }
@@ -168,19 +168,19 @@ export function CopiesCalibrationSection({
 }) {
   return (
     <section aria-label='Copies de calibration'>
-      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Copies de calibration : le même sujet, trois niveaux</h2>
-      <p className='mt-1 text-sm italic text-[#5f5f64]'>{ETIQUETTE_COPIES}</p>
+      <h2 className={`${SERIF} text-2xl font-bold text-ij-text`}>Copies de calibration : le même sujet, trois niveaux</h2>
+      <p className='mt-1 text-sm italic text-ij-text-subtle'>{ETIQUETTE_COPIES}</p>
       {[
         { sujet: SUJET_CALIBRATION_E1, copies: COPIES_CALIBRATION_E1, label: 'Épreuve 1 — droit pénal (3 h, coefficient 2)' },
         { sujet: SUJET_CALIBRATION_E2, copies: COPIES_CALIBRATION_E2, label: 'Épreuve 2 — procédure pénale (4 h, coefficient 3)' },
       ].map(({ sujet, copies, label }) => (
         <div key={sujet.id} className='mt-6'>
-          <h3 className={`${SERIF} text-xl font-bold text-[#111113]`}>{label} : {sujet.titre}</h3>
-          <div className='mt-2 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+          <h3 className={`${SERIF} text-xl font-bold text-ij-text`}>{label} : {sujet.titre}</h3>
+          <div className='mt-2 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
             {sujet.enonce.map((p, i) => (
-              <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113] first:mt-0'>{p}</p>
+              <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text first:mt-0'>{p}</p>
             ))}
-            <ul className='mt-2 list-disc pl-5 text-sm text-[#5f5f64]'>
+            <ul className='mt-2 list-disc pl-5 text-sm text-ij-text-subtle'>
               {sujet.consignes.map((c) => (
                 <li key={c}>{c}</li>
               ))}
@@ -215,30 +215,30 @@ export function CopiesCalibrationSection({
       ))}
 {fullAccess ? (
       <div className='mt-8'>
-        <h3 className={`${SERIF} text-xl font-bold text-[#111113]`}>{COPIE_COMPLETE_E2.titre}</h3>
-        <p className='mt-1 text-sm text-[#5f5f64]'>
+        <h3 className={`${SERIF} text-xl font-bold text-ij-text`}>{COPIE_COMPLETE_E2.titre}</h3>
+        <p className='mt-1 text-sm text-ij-text-subtle'>
           Note indicative reconstruite : {String(COPIE_COMPLETE_E2.noteIndicative).replace('.', ',')}/20 —{' '}
           {COPIE_COMPLETE_E2.dureeReelle}. {COPIE_COMPLETE_E2.volume}
         </p>
-        <div className='mt-3 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-          <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>Articulation ({COPIE_COMPLETE_E2.articulation.length} cartouches)</h4>
+        <div className='mt-3 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+          <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>Articulation ({COPIE_COMPLETE_E2.articulation.length} cartouches)</h4>
           <ol className='mt-2 space-y-2.5'>
             {COPIE_COMPLETE_E2.articulation.map((c) => (
-              <li key={c.numero} className='text-sm leading-relaxed text-[#111113]'>
+              <li key={c.numero} className='text-sm leading-relaxed text-ij-text'>
                 <strong>PV n°{c.numero} — {c.titre}</strong>
                 {c.lignes.map((l, i) => (
-                  <span key={i} className='block pl-3 text-[#5f5f64]'>— {l}</span>
+                  <span key={i} className='block pl-3 text-ij-text-subtle'>— {l}</span>
                 ))}
               </li>
             ))}
           </ol>
-          <h4 className={`${SERIF} mt-6 text-lg font-bold text-[#111113]`}>{COPIE_COMPLETE_E2.pvRedige.titre}</h4>
+          <h4 className={`${SERIF} mt-6 text-lg font-bold text-ij-text`}>{COPIE_COMPLETE_E2.pvRedige.titre}</h4>
           {COPIE_COMPLETE_E2.pvRedige.paragraphes.map((p, i) => (
-            <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
+            <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>{p}</p>
           ))}
-          <h4 className={`${SERIF} mt-6 text-lg font-bold text-[#111113]`}>{COPIE_COMPLETE_E2.rapport.titre}</h4>
+          <h4 className={`${SERIF} mt-6 text-lg font-bold text-ij-text`}>{COPIE_COMPLETE_E2.rapport.titre}</h4>
           {COPIE_COMPLETE_E2.rapport.paragraphes.map((p, i) => (
-            <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
+            <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>{p}</p>
           ))}
         </div>
       </div>
@@ -273,37 +273,37 @@ export function CopieModeleE1Section({
   const suite = COPIE_MODELE_E1.sections.filter((s) => !s.apercuGratuit);
   const renderSection = (s: (typeof COPIE_MODELE_E1.sections)[number]) => (
     <div key={s.id} className='mt-5'>
-      <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>{s.titre}</h4>
+      <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>{s.titre}</h4>
       {s.paragraphes.map((p, i) => (
-        <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
+        <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>{p}</p>
       ))}
-      <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
+      <p className='mt-2 rounded-xl bg-ij-bg p-3 text-sm leading-relaxed text-ij-text'>
         <strong className='text-ij-accent'>Annotation — {s.bareme} :</strong> {s.annotation}
       </p>
     </div>
   );
   return (
     <section aria-label='Modèle de copie épreuve 1 complet' className='mb-12'>
-      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Modèle de copie épreuve 1 complet, annoté sur le barème</h2>
-      <p className='mt-1 text-sm italic text-[#5f5f64]'>{ETIQUETTE_COPIE_MODELE_E1}</p>
-      <p className='mt-2 text-sm text-[#5f5f64]'>
+      <h2 className={`${SERIF} text-2xl font-bold text-ij-text`}>Modèle de copie épreuve 1 complet, annoté sur le barème</h2>
+      <p className='mt-1 text-sm italic text-ij-text-subtle'>{ETIQUETTE_COPIE_MODELE_E1}</p>
+      <p className='mt-2 text-sm text-ij-text-subtle'>
         Une copie entière, du premier mot à la conclusion : ouverture imposée, démonstration infraction par infraction
         (matériel → moral → légal, phrase PRQC), conclusion par personne puis concours. L’ouverture et la première
         démonstration se lisent gratuitement ; la suite est en Premium.
       </p>
-      <div className='mt-4 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-        <h3 className={`${SERIF} text-xl font-bold text-[#111113]`}>{COPIE_MODELE_E1.sujetTitre}</h3>
+      <div className='mt-4 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <h3 className={`${SERIF} text-xl font-bold text-ij-text`}>{COPIE_MODELE_E1.sujetTitre}</h3>
         {COPIE_MODELE_E1.sujet.map((p, i) => (
-          <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
+          <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>{p}</p>
         ))}
-        <h3 className={`${SERIF} mt-6 text-xl font-bold text-[#111113]`}>La copie</h3>
-        <p className='mt-2 text-sm font-semibold leading-relaxed text-[#111113]'>{COPIE_MODELE_E1.ouverture}</p>
+        <h3 className={`${SERIF} mt-6 text-xl font-bold text-ij-text`}>La copie</h3>
+        <p className='mt-2 text-sm font-semibold leading-relaxed text-ij-text'>{COPIE_MODELE_E1.ouverture}</p>
         <ul className='mt-1.5 space-y-1'>
           {COPIE_MODELE_E1.introductionListe.map((l) => (
-            <li key={l} className='text-sm leading-relaxed text-[#111113]'>{l}</li>
+            <li key={l} className='text-sm leading-relaxed text-ij-text'>{l}</li>
           ))}
         </ul>
-        <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
+        <p className='mt-2 rounded-xl bg-ij-bg p-3 text-sm leading-relaxed text-ij-text'>
           <strong className='text-ij-accent'>Annotation — Introduction (1 pt) et présentation (2 pts) :</strong> la phrase
           d’ouverture est reproduite exactement, la liste est numérotée et contextualisée, et chaque développement
           reprend cet ordre — c’est ce qui rend la copie lisible et notée comme « terminée ».
@@ -312,12 +312,12 @@ export function CopieModeleE1Section({
         {fullAccess ? (
           <>
             {suite.map(renderSection)}
-            <h4 className={`${SERIF} mt-6 text-lg font-bold text-[#111113]`}>La copie relue sur le barème de formation (15 / 1 / 2 / 2)</h4>
+            <h4 className={`${SERIF} mt-6 text-lg font-bold text-ij-text`}>La copie relue sur le barème de formation (15 / 1 / 2 / 2)</h4>
             <ul className='mt-2 space-y-1.5'>
               {COPIE_MODELE_E1.notation.map((n) => (
-                <li key={n.critere} className='text-sm text-[#111113]'>
+                <li key={n.critere} className='text-sm text-ij-text'>
                   <strong>{n.points} pts — {n.critere}.</strong>{' '}
-                  <span className='text-[#5f5f64]'>{n.attendu}</span>
+                  <span className='text-ij-text-subtle'>{n.attendu}</span>
                 </li>
               ))}
             </ul>
@@ -349,15 +349,15 @@ export function CopieModeleE1Section({
 export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: boolean }) {
   return (
     <section aria-label='Plan hebdomadaire selon les vacations'>
-      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Plan hebdomadaire : tes vacations d’abord</h2>
-      <p className='mt-1 text-sm text-[#5f5f64]'>
+      <h2 className={`${SERIF} text-2xl font-bold text-ij-text`}>Plan hebdomadaire : tes vacations d’abord</h2>
+      <p className='mt-1 text-sm text-ij-text-subtle'>
         Le planning suit tes vacations, pas l’inverse. Pour chaque cycle et chaque phase, la charge hebdomadaire est plafonnée — et le plafond est affiché.
       </p>
       <div className='mt-3 grid gap-3 sm:grid-cols-2'>
         {ECHEANCES_PLAN.map((e) => (
-          <div key={e.id} className='rounded-2xl border border-[#e6e6e1] bg-white p-4'>
-            <p className={`${SERIF} text-base font-bold text-[#111113]`}>{e.label}</p>
-            <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>{e.detail}</p>
+          <div key={e.id} className='rounded-2xl border border-ij-border bg-white p-4'>
+            <p className={`${SERIF} text-base font-bold text-ij-text`}>{e.label}</p>
+            <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>{e.detail}</p>
           </div>
         ))}
       </div>
@@ -365,22 +365,22 @@ export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: bool
       <>
       {PHASES.map((phase) => (
         <div key={phase.id} className='mt-6'>
-          <h3 className={`${SERIF} text-xl font-bold text-[#111113]`}>{phase.label}</h3>
-          <p className='mt-1 text-sm text-[#5f5f64]'>{phase.regle}</p>
+          <h3 className={`${SERIF} text-xl font-bold text-ij-text`}>{phase.label}</h3>
+          <p className='mt-1 text-sm text-ij-text-subtle'>{phase.regle}</p>
           <div className='mt-3 grid gap-3 lg:grid-cols-3'>
             {CYCLES.map((cycle) => {
               const semaine = genererSemaine(cycle.id, phase.id);
               return (
-                <div key={cycle.id} className='rounded-2xl border border-[#e6e6e1] bg-white p-4'>
-                  <p className={`${SERIF} text-base font-bold text-[#111113]`}>{cycle.label}</p>
+                <div key={cycle.id} className='rounded-2xl border border-ij-border bg-white p-4'>
+                  <p className={`${SERIF} text-base font-bold text-ij-text`}>{cycle.label}</p>
                   <p className='mt-1 text-xs font-semibold uppercase tracking-wide text-ij-accent'>
                     Charge : {semaine.chargeTotaleMinutes} min / plafond {semaine.plafondMinutes} min
                   </p>
                   <ul className='mt-2 space-y-1.5'>
                     {semaine.sessions.map((s, i) => (
-                      <li key={i} className='text-sm leading-relaxed text-[#111113]'>
+                      <li key={i} className='text-sm leading-relaxed text-ij-text'>
                         <strong>{s.jour} — {s.dureeMinutes > 0 ? `${s.dureeMinutes} min` : 'repos'} :</strong>{' '}
-                        <span className='text-[#5f5f64]'>{s.activite}</span>
+                        <span className='text-ij-text-subtle'>{s.activite}</span>
                       </li>
                     ))}
                   </ul>
@@ -390,7 +390,7 @@ export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: bool
           </div>
         </div>
       ))}
-      <ul className='mt-6 list-disc space-y-1 pl-5 text-sm text-[#111113]'>
+      <ul className='mt-6 list-disc space-y-1 pl-5 text-sm text-ij-text'>
         {genererSemaine('jour-repos', 'proche').regles.map((r) => (
           <li key={r}>{r}</li>
         ))}
@@ -421,8 +421,8 @@ export function PlanJournalierSection(props: {
 export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): ReactNode {
   return (
     <section aria-label='Entraînement oral'>
-      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Oral : s’entraîner seul, comme en salle</h2>
-      <p className='mt-1 text-sm text-[#5f5f64]'>
+      <h2 className={`${SERIF} text-2xl font-bold text-ij-text`}>Oral : s’entraîner seul, comme en salle</h2>
+      <p className='mt-1 text-sm text-ij-text-subtle'>
         Tu tires un sujet parmi {SUJETS_ORAL.length}, tu prépares en 40 minutes au minuteur, tu t’enregistres, puis tu te notes avec la grille d’écoute sur 20. En plus : une banque de {BANQUE_QUESTIONS.length} questions types, classées par famille.
       </p>
       <div className='mt-4'>
@@ -432,35 +432,35 @@ export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): R
         <OralEntrainementClient sujets={SUJETS_ORAL} grille={GRILLE_ORAL} fullAccess={fullAccess} />
       </div>
       <div className='mt-4 grid gap-3 lg:grid-cols-2'>
-        <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-          <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>S’enregistrer</h3>
+        <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+          <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>S’enregistrer</h3>
           {PROTOCOLE_ENREGISTREMENT.map((p, i) => (
-            <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>{p}</p>
+            <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>{p}</p>
           ))}
         </div>
-        <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-          <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>{SCRIPT_BINOME.titre}</h3>
-          <ol className='mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#111113]'>
+        <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+          <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>{SCRIPT_BINOME.titre}</h3>
+          <ol className='mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ij-text'>
             {SCRIPT_BINOME.etapes.map((e) => (
               <li key={e}>{e}</li>
             ))}
           </ol>
         </div>
       </div>
-      <div className='mt-4 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-        <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>Banque de questions types, par famille</h3>
+      <div className='mt-4 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>Banque de questions types, par famille</h3>
         <div className='mt-2 grid gap-2'>
           {BANQUE_QUESTIONS.map((q) => (
-            <details key={q.id} className='rounded-xl bg-[#f7f7f5] p-3'>
-              <summary className='cursor-pointer text-sm font-semibold text-[#111113]'>
+            <details key={q.id} className='rounded-xl bg-ij-bg p-3'>
+              <summary className='cursor-pointer text-sm font-semibold text-ij-text'>
                 {FAMILLE_LABELS[q.famille]} — {q.question}
               </summary>
               {fullAccess ? (
-              <p className='mt-1.5 text-sm leading-relaxed text-[#5f5f64]'>
+              <p className='mt-1.5 text-sm leading-relaxed text-ij-text-subtle'>
                 <strong className='text-ij-accent'>Bonne réponse :</strong> {q.attendu}
               </p>
               ) : (
-                <p className='mt-1.5 text-sm text-[#5f5f64]'>Réponse attendue incluse dans le Premium.</p>
+                <p className='mt-1.5 text-sm text-ij-text-subtle'>Réponse attendue incluse dans le Premium.</p>
               )}
             </details>
           ))}

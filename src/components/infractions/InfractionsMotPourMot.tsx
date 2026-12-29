@@ -70,7 +70,7 @@ function SegmentList({
 }) {
   if (segments.length === 0) {
     return (
-      <p className='text-sm italic text-[#6b6b70]'>
+      <p className='text-sm italic text-ij-text-muted'>
         Pas de formulation mot pour mot dans le tableau pour cette fiche : elle ne peut pas être
         notée ici.
       </p>
@@ -91,7 +91,7 @@ function SegmentList({
               </p>
             ) : null}
             {visible ? (
-              <p className='flex gap-2 py-0.5 text-[15px] font-bold leading-snug text-[#111113]'>
+              <p className='flex gap-2 py-0.5 text-[15px] font-bold leading-snug text-ij-text'>
                 <span aria-hidden className='mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ij-accent' />
                 <span className='min-w-0 break-words'>{segment.text}</span>
               </p>
@@ -99,7 +99,7 @@ function SegmentList({
               <div className='py-1' aria-label={`Segment ${i + 1} sur ${segments.length} masqué`}>
                 <div
                   aria-hidden
-                  className='h-4 rounded bg-[#111113]/15'
+                  className='h-4 rounded bg-ij-text/15'
                   style={{ width: `${Math.min(92, 34 + segment.text.length)}%` }}
                 />
               </div>
@@ -313,12 +313,12 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
     <section ref={sectionRef} aria-label='Révision mot pour mot' data-testid='infractions-mot-pour-mot' className='scroll-mt-2'>
       {/* Barre de session compacte (lot A) : la première fiche doit être
           visible sans scroll ; l'explication vit dans un details. */}
-      <div className='mb-3 rounded-2xl border border-[#e6e6e1] bg-white px-3.5 py-3 shadow-ij-card sm:px-4'>
+      <div className='mb-3 rounded-2xl border border-ij-border bg-white px-3.5 py-3 shadow-ij-card sm:px-4'>
         <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
-          <h2 className='[font-family:Georgia,serif] text-lg font-black leading-tight text-[#111113]'>
+          <h2 className='[font-family:Georgia,serif] text-lg font-black leading-tight text-ij-text'>
             Par cœur, mot pour mot
           </h2>
-          <p className='text-sm font-semibold tabular-nums text-[#111113]' aria-live='polite'>
+          <p className='text-sm font-semibold tabular-nums text-ij-text' aria-live='polite'>
             {!scheduleReady ? (
               'Chargement de ta file…'
             ) : (
@@ -351,7 +351,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
               'inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-1.5 py-2 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm',
               !autoTest
                 ? 'bg-ij-accent text-white'
-                : 'border border-ij-accent/40 bg-[#ffffff] text-[#111113]',
+                : 'border border-ij-accent/40 bg-ij-surface text-ij-text',
             )}
           >
             {autoTest ? <Eye className='h-4 w-4' aria-hidden /> : <EyeOff className='h-4 w-4' aria-hidden />}
@@ -361,7 +361,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             type='button'
             aria-label='Mélanger les nouvelles'
             onClick={() => setSeed(Math.floor(Math.random() * 2 ** 31))}
-            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
+            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-ij-border bg-ij-surface px-1.5 py-2 text-[13px] font-bold text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
           >
             <Shuffle className='h-4 w-4' aria-hidden /> Mélanger
           </button>
@@ -370,7 +370,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             aria-pressed={fullList}
             aria-label={fullList ? 'Revenir aux paquets' : 'Tout afficher'}
             onClick={() => setFullList((v) => !v)}
-            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-1.5 py-2 text-[13px] font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
+            className='inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-ij-border bg-ij-surface px-1.5 py-2 text-[13px] font-bold text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm'
           >
             <List className='h-4 w-4' aria-hidden /> {fullList ? 'Paquets' : 'Tout'}
           </button>
@@ -383,14 +383,14 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
               'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:px-4',
               focus
                 ? 'bg-ij-accent text-white'
-                : 'border border-[#e6e6e1] bg-[#ffffff] text-[#111113]',
+                : 'border border-ij-border bg-ij-surface text-ij-text',
             )}
           >
             {focus ? <Minimize2 className='h-4 w-4' aria-hidden /> : <Maximize2 className='h-4 w-4' aria-hidden />}
             {focus ? 'Quitter' : 'Focus'}
           </button>
         </div>
-        <details className='text-sm text-[#5f5f64]'>
+        <details className='text-sm text-ij-text-subtle'>
           <summary className='inline-flex min-h-11 cursor-pointer list-none items-center py-1 font-semibold text-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 [&::-webkit-details-marker]:hidden'>
             Comment ça marche ?
           </summary>
@@ -413,15 +413,15 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
       {focus ? (
         <div
           data-testid='par-coeur-focus-bar'
-          className='sticky top-2 z-30 mb-3 flex min-h-11 flex-nowrap items-center gap-x-3 rounded-2xl border border-[#e6e6e1] bg-white/95 px-4 py-2 shadow-ij-card backdrop-blur'
+          className='sticky top-2 z-30 mb-3 flex min-h-11 flex-nowrap items-center gap-x-3 rounded-2xl border border-ij-border bg-white/95 px-4 py-2 shadow-ij-card backdrop-blur'
         >
-          <span className='min-w-0 truncate text-sm font-bold tabular-nums text-[#111113]'>
+          <span className='min-w-0 truncate text-sm font-bold tabular-nums text-ij-text'>
             Par cœur · {visibleRows.length}/{orderedRows.length} · {masteredHere} maîtrisées
           </span>
           <button
             type='button'
             onClick={toggleFocus}
-            className='ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#e6e6e1] px-3 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-ij-border px-3 py-2 text-sm font-bold text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             <Minimize2 className='h-4 w-4' aria-hidden /> Quitter le focus
           </button>
@@ -429,11 +429,11 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
       ) : null}
 
       {!scheduleReady ? (
-        <p className='rounded-3xl border border-[#e6e6e1] bg-white p-4 text-sm font-semibold text-[#5f5f64]'>
+        <p className='rounded-3xl border border-ij-border bg-white p-4 text-sm font-semibold text-ij-text-subtle'>
           Chargement de votre file à revoir…
         </p>
       ) : rows.length === 0 ? (
-        <p className='rounded-3xl border border-[#e6e6e1] bg-white p-4 text-sm font-semibold text-[#5f5f64]'>
+        <p className='rounded-3xl border border-ij-border bg-white p-4 text-sm font-semibold text-ij-text-subtle'>
           Aucune fiche ne correspond aux filtres actuels.
         </p>
       ) : (
@@ -464,8 +464,8 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                 key={item.id}
                 data-testid='mot-pour-mot-card'
                 className={cn(
-                  'rounded-3xl border bg-[#ffffff] p-4 shadow-ij-card',
-                  mastered ? 'border-ij-success/45' : 'border-[#e6e6e1]',
+                  'rounded-3xl border bg-ij-surface p-4 shadow-ij-card',
+                  mastered ? 'border-ij-success/45' : 'border-ij-border',
                 )}
               >
                 <div className='flex items-start gap-3'>
@@ -475,7 +475,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                       <span className='font-ij-mono text-xs font-bold text-ij-accent'>
                         {shortLegalRef(item.legal)}
                       </span>
-                      <span className='text-xs font-semibold uppercase tracking-wide text-[#6b6b70]'>
+                      <span className='text-xs font-semibold uppercase tracking-wide text-ij-text-muted'>
                         {familyLabel(item)}
                       </span>
                       <span
@@ -483,13 +483,13 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                           'rounded-full px-2 py-0.5 text-xs font-bold',
                           entry && new Date(entry.nextReviewAt).getTime() <= now.getTime()
                             ? 'bg-ij-danger/10 text-ij-danger'
-                            : 'bg-[#f7f7f5] text-[#5f5f64]',
+                            : 'bg-ij-bg text-ij-text-subtle',
                         )}
                       >
                         {dueLabel(entry, now)}
                       </span>
                     </div>
-                    <h3 className='[font-family:Georgia,serif] mt-1 text-[18px] font-bold leading-snug text-[#111113]'>
+                    <h3 className='[font-family:Georgia,serif] mt-1 text-[18px] font-bold leading-snug text-ij-text'>
                       {stripMdBold(item.infraction)}
                     </h3>
                   </div>
@@ -517,7 +517,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                       'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                       mastered
                         ? 'border-ij-success bg-ij-success text-white'
-                        : 'border-[#e6e6e1] bg-[#f7f7f5] text-[#6b6b70]',
+                        : 'border-ij-border bg-ij-bg text-ij-text-muted',
                       checkEnabled && !mastered && 'hover:border-ij-accent/50 hover:text-ij-accent',
                       !checkEnabled && 'cursor-not-allowed opacity-50',
                     )}
@@ -526,14 +526,14 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                   </button>
                 </div>
 
-                <div className='mt-3 border-t border-[#e6e6e1]/70 pt-3'>
+                <div className='mt-3 border-t border-ij-border/70 pt-3'>
                   <SegmentList segments={segments} revealedCount={revealed} autoTest={autoTest} />
                 </div>
 
                 {autoTest && total > 0 ? (
                   <div className='mt-3 space-y-2'>
                     <div
-                      className='h-1.5 overflow-hidden rounded-full bg-[#f7f7f5]'
+                      className='h-1.5 overflow-hidden rounded-full bg-ij-bg'
                       role='progressbar'
                       aria-valuenow={revealed}
                       aria-valuemin={0}
@@ -554,7 +554,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                               new Map(prev).set(item.id, Math.min(total, revealed + 1)),
                             )
                           }
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-accent/40 bg-[#f7f7f5] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-accent/40 bg-ij-bg px-4 py-2 text-sm font-bold text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:flex-none'
                         >
                           <Eye className='h-4 w-4' aria-hidden />
                           Révéler le segment suivant ({revealed}/{total})
@@ -564,7 +564,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                           onClick={() =>
                             setRevealedCounts((prev) => new Map(prev).set(item.id, total))
                           }
-                          className='inline-flex min-h-11 items-center justify-center rounded-2xl px-3 py-2 text-sm font-bold text-[#5f5f64] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+                          className='inline-flex min-h-11 items-center justify-center rounded-2xl px-3 py-2 text-sm font-bold text-ij-text-subtle underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                         >
                           Tout révéler
                         </button>
@@ -575,7 +575,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                         onClick={() =>
                           setRevealedCounts((prev) => new Map(prev).set(item.id, 0))
                         }
-                        className='inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2 text-sm font-bold text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+                        className='inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-ij-border bg-ij-surface px-4 py-2 text-sm font-bold text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
                       >
                         <EyeOff className='h-4 w-4' aria-hidden /> Masquer à nouveau
                       </button>
@@ -607,7 +607,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                       </div>
                     ) : null}
                     {gradeValue && entry ? (
-                      <p className='text-sm font-semibold text-[#5f5f64]' aria-live='polite'>
+                      <p className='text-sm font-semibold text-ij-text-subtle' aria-live='polite'>
                         {gradeValue === 'know'
                           ? 'Maîtrisée pour cette fois.'
                           : gradeValue === 'review'

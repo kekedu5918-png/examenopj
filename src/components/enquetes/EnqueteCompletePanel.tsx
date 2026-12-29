@@ -20,33 +20,33 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
 
   return (
     <div className='space-y-8'>
-      <GlassCard padding='p-6' className='border-ij-accent/20 bg-[#e8efe9]'>
+      <GlassCard padding='p-6' className='border-ij-accent/20 bg-ij-accent-soft'>
         <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
           {sujetLabel}
         </p>
-        <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>Le sujet</h2>
-        <div className='mt-3 space-y-3 text-sm leading-relaxed text-[#111113]'>
+        <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-ij-text'>Le sujet</h2>
+        <div className='mt-3 space-y-3 text-sm leading-relaxed text-ij-text'>
           {complete.scenario.map((p) => (
             <p key={p.slice(0, 48)}>{p}</p>
           ))}
         </div>
-        <p className='mt-4 text-sm text-[#5f5f64]'>
-          <span className='font-semibold text-[#111113]'>Qualification visée : </span>
+        <p className='mt-4 text-sm text-ij-text-subtle'>
+          <span className='font-semibold text-ij-text'>Qualification visée : </span>
           {enquete.qualification}
         </p>
-        <p className='mt-1 text-sm text-[#5f5f64]'>
-          <span className='font-semibold text-[#111113]'>Renvois : </span>
+        <p className='mt-1 text-sm text-ij-text-subtle'>
+          <span className='font-semibold text-ij-text'>Renvois : </span>
           {enquete.articles}
         </p>
       </GlassCard>
 
       <section aria-labelledby='faits-cles'>
-        <h2 id='faits-cles' className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
+        <h2 id='faits-cles' className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>
           Faits clés à ne pas manquer
         </h2>
         <ul className='mt-3 space-y-2'>
           {complete.faitsCles.map((f) => (
-            <li key={f.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-[#111113]'>
+            <li key={f.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-ij-text'>
               <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
               <span>{f}</span>
             </li>
@@ -55,7 +55,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
       </section>
 
       <section aria-labelledby='actes'>
-        <h2 id='actes' className='[font-family:Georgia,serif] flex items-center gap-2 text-lg font-bold text-[#111113]'>
+        <h2 id='actes' className='[font-family:Georgia,serif] flex items-center gap-2 text-lg font-bold text-ij-text'>
           <ListOrdered className='size-5 text-ij-accent' aria-hidden />
           Actes à accomplir, dans l’ordre
         </h2>
@@ -63,18 +63,18 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
           {complete.actes.map((acte, i) => (
             <li key={acte.titre}>
               <GlassCard padding='p-4'>
-                <p className='text-sm font-bold text-[#111113]'>
-                  <span className='mr-2 inline-flex size-6 items-center justify-center rounded-full bg-[#e8efe9] text-xs font-bold text-ij-accent'>
+                <p className='text-sm font-bold text-ij-text'>
+                  <span className='mr-2 inline-flex size-6 items-center justify-center rounded-full bg-ij-accent-soft text-xs font-bold text-ij-accent'>
                     {i + 1}
                   </span>
                   {acte.titre}
                 </p>
-                <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
-                  <span className='font-semibold text-[#111113]'>Cadre et fondement : </span>
+                <p className='mt-2 text-sm leading-relaxed text-ij-text-subtle'>
+                  <span className='font-semibold text-ij-text'>Cadre et fondement : </span>
                   {acte.base}
                 </p>
-                <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
-                  <span className='font-semibold text-[#111113]'>Document à rédiger : </span>
+                <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
+                  <span className='font-semibold text-ij-text'>Document à rédiger : </span>
                   {acte.pvAttendu}
                 </p>
                 <p className='mt-1 flex gap-1.5 text-sm leading-relaxed text-ij-warning'>
@@ -88,7 +88,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
       </section>
 
       <section aria-labelledby='documents-attendus'>
-        <h2 id='documents-attendus' className='[font-family:Georgia,serif] flex items-center gap-2 text-lg font-bold text-[#111113]'>
+        <h2 id='documents-attendus' className='[font-family:Georgia,serif] flex items-center gap-2 text-lg font-bold text-ij-text'>
           <FileText className='size-5 text-ij-accent' aria-hidden />
           Documents attendus au dossier
         </h2>
@@ -96,13 +96,13 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
           {complete.documentsAttendus.map((d) => (
             <li
               key={d.slice(0, 48)}
-              className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-sm text-[#111113]'
+              className='rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'
             >
               {d}
             </li>
           ))}
         </ul>
-        <p className='mt-3 text-sm text-[#5f5f64]'>
+        <p className='mt-3 text-sm text-ij-text-subtle'>
           Rédige chaque procès-verbal dans l’
           <Link href='/entrainement/redaction-pv' className='font-semibold text-ij-accent underline-offset-4 hover:underline'>
             atelier rédaction de PV
@@ -112,12 +112,12 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
       </section>
 
       <section aria-labelledby='pieges'>
-        <h2 id='pieges' className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
+        <h2 id='pieges' className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>
           Pièges et nullités
         </h2>
         <ul className='mt-3 space-y-2'>
           {complete.piegesNullites.map((p) => (
-            <li key={p.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-[#111113]'>
+            <li key={p.slice(0, 48)} className='flex gap-2 text-sm leading-relaxed text-ij-text'>
               <AlertTriangle className='mt-0.5 size-4 shrink-0 text-ij-warning' aria-hidden />
               <span>{p}</span>
             </li>
@@ -127,13 +127,13 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
 
       <section aria-labelledby='corrige'>
         <div className='flex flex-wrap items-center justify-between gap-3'>
-          <h2 id='corrige' className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
+          <h2 id='corrige' className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>
             Corrigé étape par étape
           </h2>
           <button
             type='button'
             onClick={() => setCorrigeVisible((v) => !v)}
-            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:opacity-90'
+            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-ij-bg hover:opacity-90'
           >
             {corrigeVisible ? <EyeOff className='size-4' aria-hidden /> : <Eye className='size-4' aria-hidden />}
             {corrigeVisible ? 'Masquer le corrigé' : 'Révéler le corrigé'}
@@ -142,7 +142,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
         {corrigeVisible ? (
           <ol className='mt-4 space-y-3'>
             {complete.corrige.map((etape, i) => (
-              <li key={etape.slice(0, 48)} className='flex gap-3 text-sm leading-relaxed text-[#111113]'>
+              <li key={etape.slice(0, 48)} className='flex gap-3 text-sm leading-relaxed text-ij-text'>
                 <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-ij-accent'>
                   {i + 1}
                 </span>
@@ -151,7 +151,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
             ))}
           </ol>
         ) : (
-          <p className='mt-3 text-sm text-[#5f5f64]'>
+          <p className='mt-3 text-sm text-ij-text-subtle'>
             Fais d’abord ton articulation complète sur papier, puis révèle le corrigé pour comparer.
           </p>
         )}
@@ -159,7 +159,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
 
       {enquete.liensModules?.length ? (
         <section aria-labelledby='modules-relies'>
-          <h2 id='modules-relies' className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
+          <h2 id='modules-relies' className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>
             Modules reliés
           </h2>
           <ul className='mt-3 flex flex-wrap gap-2'>
@@ -167,7 +167,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
               <li key={m.href}>
                 <Link
                   href={m.href}
-                  className='inline-flex min-h-11 items-center rounded-lg border border-ij-accent/35 bg-[#e8efe9] px-3 py-2 text-sm font-medium text-ij-accent'
+                  className='inline-flex min-h-11 items-center rounded-lg border border-ij-accent/35 bg-ij-accent-soft px-3 py-2 text-sm font-medium text-ij-accent'
                 >
                   {m.label}
                 </Link>

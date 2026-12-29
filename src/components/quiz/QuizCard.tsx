@@ -75,13 +75,13 @@ export function QuizCard({
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-medium text-[#5f5f64]">
+        <div className="flex items-center justify-between text-xs font-medium text-ij-text-subtle">
           <span className="tabular-nums">
             {questionNumber}/{totalQuestions}
           </span>
         </div>
         <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-[#f1f1ee] ring-1 ring-[#e6e6e1]"
+          className="h-1.5 w-full overflow-hidden rounded-full bg-ij-surface-3 ring-1 ring-ij-border"
           role="progressbar"
           aria-valuenow={Math.round(progressPct)}
           aria-valuemin={0}
@@ -102,7 +102,7 @@ export function QuizCard({
       </div>
 
       <div>
-        <p className="[font-family:Georgia,serif] text-[22px] font-normal leading-[1.3] text-[#111113] md:text-[28px]">
+        <p className="[font-family:Georgia,serif] text-[22px] font-normal leading-[1.3] text-ij-text md:text-[28px]">
           {question}
         </p>
       </div>
@@ -127,8 +127,8 @@ export function QuizCard({
               disabled={answered || submitting}
               className={cn(
                 'relative flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-colors md:text-base',
-                'border-[#e6e6e1] bg-white text-[#111113] shadow-ij-card',
-                'hover:border-[#6b6b70]',
+                'border-ij-border bg-white text-ij-text shadow-ij-card',
+                'hover:border-ij-text-muted',
                 !answered && 'cursor-pointer',
                 answered && !isSelected && !isCorrectOption && 'opacity-50',
                 showAsCorrect &&
@@ -143,7 +143,7 @@ export function QuizCard({
                   : { duration: reduceMotion ? 0 : 0.2 }
               }
             >
-              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-[#f1f1ee] text-[13px] font-bold text-[#111113]', showAsCorrect && 'bg-ij-success text-white', showAsWrong && 'bg-ij-danger text-white')}>{String.fromCharCode(65 + index)}</span>
+              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-ij-surface-3 text-[13px] font-bold text-ij-text', showAsCorrect && 'bg-ij-success text-white', showAsWrong && 'bg-ij-danger text-white')}>{String.fromCharCode(65 + index)}</span>
               {showAsCorrect ? (
                 <CheckCircle
                   className="h-5 w-5 shrink-0 text-ij-success "
@@ -163,7 +163,7 @@ export function QuizCard({
         <p role="alert" className="text-sm font-medium text-ij-danger">{submitError}</p>
       ) : null}
       {submitting ? (
-        <p role="status" className="text-sm text-[#5f5f64]">Correction en cours…</p>
+        <p role="status" className="text-sm text-ij-text-subtle">Correction en cours…</p>
       ) : null}
 
       {/*
@@ -185,8 +185,8 @@ export function QuizCard({
             className={cn(
               'overflow-hidden rounded-xl border shadow-sm',
               isCorrectChoice
-                ? 'border-[#e6e6e1] bg-white '
-                : 'border-[#e6e6e1] bg-white ',
+                ? 'border-ij-border bg-white '
+                : 'border-ij-border bg-white ',
             )}
           >
             <div
@@ -199,10 +199,10 @@ export function QuizCard({
             >
               {isCorrectChoice ? 'Bonne réponse.' : 'Pas tout à fait — la bonne réponse est ci-dessus.'}
             </div>
-            <div className="space-y-3 border-t border-[#e6e6e1] bg-white p-4 ">
-              <p className="text-sm leading-relaxed text-[#111113]">{explanation}</p>
+            <div className="space-y-3 border-t border-ij-border bg-white p-4 ">
+              <p className="text-sm leading-relaxed text-ij-text">{explanation}</p>
               {article ? (
-                <span className="inline-flex rounded-md bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-ij-accent">
+                <span className="inline-flex rounded-md bg-ij-accent-soft px-2.5 py-1 text-xs font-semibold text-ij-accent">
                   {article}
                 </span>
               ) : null}

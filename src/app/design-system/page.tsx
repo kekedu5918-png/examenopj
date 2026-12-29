@@ -28,21 +28,37 @@ export const metadata: Metadata = {
 // l'env fourni au serveur par playwright.config.ts arrive trop tard.
 export const dynamic = 'force-dynamic';
 
+/*
+ * Valeurs synchronisées sur globals.css (lot « design — système
+ * complet », 2026-12-28) : cette table documentait une ancienne palette
+ * bleue qui n'existe plus dans le code. Les hex ci-dessous sont le
+ * contenu documentaire de la page — la source de vérité reste
+ * globals.css, et `a11y-guard.test.ts` vérifie la synchronisation.
+ */
 const TOKENS = [
-  { name: '--ij-bg', light: '#F6F7F9', dark: '#F6F7F9', role: 'Fond neutre froid' },
-  { name: '--ij-surface', light: '#FDFCF9', dark: '#FDFCF9', role: 'Cartes / panels' },
-  { name: '--ij-surface-2', light: '#F4F1EA', dark: '#F4F1EA', role: 'Zones soutenues' },
-  { name: '--ij-border', light: '#E2DCD0', dark: '#E2DCD0', role: 'Filets fins' },
-  { name: '--ij-border-strong', light: '#A69C88', dark: '#A69C88', role: 'Séparation forte' },
-  { name: '--ij-text', light: '#0B1220', dark: '#0B1220', role: 'Encre quasi noire (texte)' },
-  { name: '--ij-text-muted', light: '#4A5264', dark: '#4A5264', role: 'Texte secondaire' },
-  { name: '--ij-text-subtle', light: '#606676', dark: '#606676', role: 'Métadonnées' },
-  { name: '--ij-primary', light: '#0B1220', dark: '#0B1220', role: 'Encre primaire / aplats sombres' },
-  { name: '--ij-accent', light: '#1D4ED8', dark: '#1D4ED8', role: 'Accent bleu unique (AA)' },
-  { name: '--ij-accent-soft', light: '#FAE8E4', dark: '#FAE8E4', role: 'Teinte accent claire' },
-  { name: '--ij-success', light: '#15803D', dark: '#15803D', role: 'Validation' },
-  { name: '--ij-warning', light: '#4338CA', dark: '#4338CA', role: 'Alerte' },
+  { name: '--ij-bg', light: '#F7F7F5', dark: '#F7F7F5', role: 'Fond cassé' },
+  { name: '--ij-surface', light: '#FFFFFE', dark: '#FFFFFE', role: 'Cartes / panels' },
+  { name: '--ij-surface-2', light: '#F0F0EC', dark: '#F0F0EC', role: 'Zones soutenues' },
+  { name: '--ij-surface-3', light: '#F1F1EE', dark: '#F1F1EE', role: 'Surface intermédiaire (hover)' },
+  { name: '--ij-border', light: '#E6E6E1', dark: '#E6E6E1', role: 'Filets fins' },
+  { name: '--ij-border-medium', light: '#C9C9C2', dark: '#C9C9C2', role: 'Filets moyens' },
+  { name: '--ij-border-strong', light: '#B8B8B0', dark: '#B8B8B0', role: 'Séparation forte' },
+  { name: '--ij-text', light: '#111113', dark: '#111113', role: 'Encre quasi noire (texte)' },
+  { name: '--ij-text-muted', light: '#6B6B70', dark: '#6B6B70', role: 'Texte secondaire' },
+  { name: '--ij-text-subtle', light: '#5F5F64', dark: '#5F5F64', role: 'Métadonnées' },
+  { name: '--ij-primary', light: '#111113', dark: '#111113', role: 'Encre primaire / aplats sombres' },
+  { name: '--ij-accent', light: '#1B4D3E', dark: '#1B4D3E', role: 'Accent vert bouteille unique (AA)' },
+  { name: '--ij-accent-soft', light: '#E8EFE9', dark: '#E8EFE9', role: 'Teinte accent claire' },
+  { name: '--ij-accent-mid', light: '#4A6A5F', dark: '#4A6A5F', role: 'Accent atténué (sélectionné désactivé)' },
+  { name: '--ij-success', light: '#1B4D3E', dark: '#1B4D3E', role: 'Validation' },
+  { name: '--ij-warning', light: '#92600A', dark: '#92600A', role: 'Alerte' },
+  { name: '--ij-warning-soft', light: '#F3ECD9', dark: '#F3ECD9', role: 'Teinte alerte claire' },
+  { name: '--ij-warning-deep', light: '#7A5B12', dark: '#7A5B12', role: 'Alerte foncée (texte sur teinte)' },
   { name: '--ij-danger', light: '#991B1B', dark: '#991B1B', role: 'Erreur' },
+  { name: '--ij-danger-soft', light: '#F7E8E6', dark: '#F7E8E6', role: 'Teinte erreur claire' },
+  { name: '--ij-danger-deep', light: '#8C2B1F', dark: '#8C2B1F', role: 'Erreur foncée (texte sur teinte)' },
+  { name: '--ij-disabled-bg', light: '#E9EBE7', dark: '#E9EBE7', role: 'Fond désactivé' },
+  { name: '--ij-disabled-text', light: '#3F4A45', dark: '#3F4A45', role: 'Texte désactivé' },
 ] as const;
 
 const SHADOWS = [
@@ -146,9 +162,9 @@ function Mockup({
       </p>
       <div style={{ marginTop: 22, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
         {/*
-          Avec `--ij-accent: #8B6B1F`, le ratio AA standard (≥ 4.5:1) est
-          atteint sur fond clair, donc plus aucune contrainte « large text »
-          sur les CTA accent : tailles UI standard (13-14px) acceptées.
+          `--ij-accent` (#1B4D3E, vert bouteille DA H) atteint le ratio AA
+          standard (≥ 4.5:1) sur fond clair : tailles UI standard
+          (13-14px) acceptées sur les CTA accent.
         */}
         <button
           type='button'
@@ -264,13 +280,13 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <Mockup
-            bg='#F6F7F9'
-            text='#0B1220'
-            muted='#4A5264'
-            border='#E2DCD0'
-            surface='#FDFCF9'
-            accent='#1D4ED8'
-            accentText='#F6F7F9'
+            bg='#F7F7F5'
+            text='#111113'
+            muted='#6B6B70'
+            border='#E6E6E1'
+            surface='#FFFFFE'
+            accent='#1B4D3E'
+            accentText='#F7F7F5'
             scheme='light'
           />
         </section>
@@ -300,13 +316,13 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <Mockup
-            bg='#F6F7F9'
-            text='#0B1220'
-            muted='#4A5264'
-            border='#E2DCD0'
-            surface='#FDFCF9'
-            accent='#1D4ED8'
-            accentText='#F6F7F9'
+            bg='#F7F7F5'
+            text='#111113'
+            muted='#6B6B70'
+            border='#E6E6E1'
+            surface='#FFFFFE'
+            accent='#1B4D3E'
+            accentText='#F7F7F5'
             scheme='dark'
           />
         </section>

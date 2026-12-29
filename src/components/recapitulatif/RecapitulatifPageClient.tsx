@@ -42,7 +42,7 @@ function parseRecapQuery(f?: string): RecapFilter {
 
 function CellPlain({ text, compact }: { text: string; compact?: boolean }) {
   return (
-    <div className={cn('min-w-[180px] max-w-md text-[#111113]', compact ? 'text-xs leading-snug' : 'text-sm')}>
+    <div className={cn('min-w-[180px] max-w-md text-ij-text', compact ? 'text-xs leading-snug' : 'text-sm')}>
       <FlashcardRichText text={text} />
     </div>
   );
@@ -64,8 +64,8 @@ function RecapRowMobileCard({
 }) {
   const pTier = (row.priorite ?? 'secours') as RecapPriorite;
   return (
-    <article className='overflow-hidden rounded-2xl border border-[#e6e6e1] bg-white shadow-ij-card ring-1 ring-[#e6e6e1]'>
-      <div className='border-b border-[#e6e6e1] bg-ij-accent px-4 py-3'>
+    <article className='overflow-hidden rounded-2xl border border-ij-border bg-white shadow-ij-card ring-1 ring-ij-border'>
+      <div className='border-b border-ij-border bg-ij-accent px-4 py-3'>
         <div className='flex flex-wrap items-center gap-2'>
           <span
             className={cn(
@@ -76,7 +76,7 @@ function RecapRowMobileCard({
             {PRIORITE_EXAMEN_BADGE[pTier].label}
           </span>
         </div>
-        <div className='mt-2 text-sm font-semibold leading-snug text-[#111113]'>
+        <div className='mt-2 text-sm font-semibold leading-snug text-ij-text'>
           <FlashcardRichText text={row.infraction} />
         </div>
         {row.noteExamen ? (
@@ -84,7 +84,7 @@ function RecapRowMobileCard({
         ) : null}
       </div>
       <div className='space-y-3 p-4'>
-        <div className='rounded-xl border border-ij-accent/20 bg-[#e8efe9] px-3 py-2 text-xs text-ij-accent'>
+        <div className='rounded-xl border border-ij-accent/20 bg-ij-accent-soft px-3 py-2 text-xs text-ij-accent'>
           <p className='text-[9px] font-bold uppercase tracking-wide text-ij-accent/90'>Élément légal</p>
           <div className='mt-1'>
             <CellPlain text={row.legal} compact={compact} />
@@ -97,7 +97,7 @@ function RecapRowMobileCard({
               <RecapBulletCell text={row.materiel} compact={compact} density='compact' />
             </div>
           </div>
-          <div className='rounded-xl border border-ij-accent/20 bg-[#e8efe9] px-3 py-2'>
+          <div className='rounded-xl border border-ij-accent/20 bg-ij-accent-soft px-3 py-2'>
             <p className='text-[9px] font-bold uppercase tracking-wide text-ij-accent/90'>Élément moral</p>
             <div className='mt-1'>
               <RecapBulletCell text={row.moral} compact={compact} density='compact' />
@@ -161,26 +161,26 @@ export function RecapitulatifPageClient({
       maxWidth='7xl'
       glow={SHELL_GLOW.recapitulatif}
       pad='default'
-      className='print:bg-[#ffffff] print:text-[#111113] print:[&_.text-[#111113]]:!text-[#111113] print:[&_.text-[#111113]]:!text-[#111113] print:[&_.text-[#5f5f64]]:!text-[#111113]'
+      className='print:bg-ij-surface print:text-ij-text print:[&_.text-ij-text]:!text-ij-text print:[&_.text-ij-text]:!text-ij-text print:[&_.text-ij-text-subtle]:!text-ij-text'
     >
       <SectionTitle
         badge='SYNTHÈSE'
-        badgeClassName='text-ij-accent print:border print:border-[#e6e6e1]'
+        badgeClassName='text-ij-accent print:border print:border-ij-border'
         title='Récapitulatif'
         titleGradient
         size='display'
         subtitle="Vue d'ensemble des éléments constitutifs (légal, matériel, moral) — titres condensés"
-        className='mb-8 print:text-[#111113]'
+        className='mb-8 print:text-ij-text'
       />
 
       <GlassCard radius='3xl' topGlow className='mb-8 space-y-4 p-6 print:hidden' padding=''>
-        <p className='text-sm text-[#5f5f64]'>
+        <p className='text-sm text-ij-text-subtle'>
           Filtre par thème du programme. La colonne « Élément légal » est calée sur les rubriques{' '}
-          <strong className='text-[#111113]'>« I – Élément légal »</strong> du référentiel SDCP (réf. juin 2026, version au{' '}
-          <strong className='text-[#111113]'>01/12/2025</strong>).
+          <strong className='text-ij-text'>« I – Élément légal »</strong> du référentiel SDCP (réf. juin 2026, version au{' '}
+          <strong className='text-ij-text'>01/12/2025</strong>).
         </p>
-        <p className='text-sm text-[#5f5f64]'>
-          La vue « Priorité examen » classe <strong className='text-[#111113]'>toutes les lignes</strong> du thème choisi : d’abord
+        <p className='text-sm text-ij-text-subtle'>
+          La vue « Priorité examen » classe <strong className='text-ij-text'>toutes les lignes</strong> du thème choisi : d’abord
           ce qu’il faut maîtriser absolument, puis le très probable, enfin le « à sécuriser » (grille pédagogique, pas statistique d’annales).
         </p>
         <div className='flex flex-wrap gap-2'>
@@ -192,15 +192,15 @@ export function RecapitulatifPageClient({
               className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
                 filter === v
                   ? 'border-ij-accent/50 bg-white text-ij-accent'
-                  : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]'
+                  : 'border-ij-border bg-ij-surface text-ij-text-subtle hover:border-ij-border-medium'
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-        <div className='flex flex-col gap-2 border-t border-[#e6e6e1] pt-4'>
-          <p className='text-xs font-medium text-[#5f5f64]'>Raccourci priorité (filtre les lignes du tableau)</p>
+        <div className='flex flex-col gap-2 border-t border-ij-border pt-4'>
+          <p className='text-xs font-medium text-ij-text-subtle'>Raccourci priorité (filtre les lignes du tableau)</p>
           <div className='flex flex-wrap gap-2'>
             {(
               [
@@ -218,9 +218,9 @@ export function RecapitulatifPageClient({
                   'rounded-xl border px-3 py-2 text-sm font-medium transition',
                   prioriteTier === v
                     ? v === 'all'
-                      ? 'border-[#c9c9c2]/40 bg-[#ffffff] text-[#111113]'
-                      : cn('text-[#111113]', badgeCn, 'border-transparent')
-                    : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]',
+                      ? 'border-ij-border-medium/40 bg-ij-surface text-ij-text'
+                      : cn('text-ij-text', badgeCn, 'border-transparent')
+                    : 'border-ij-border bg-ij-surface text-ij-text-subtle hover:border-ij-border-medium',
                 )}
               >
                 {label}
@@ -228,15 +228,15 @@ export function RecapitulatifPageClient({
             ))}
           </div>
         </div>
-        <div className='flex flex-wrap gap-2 border-t border-[#e6e6e1] pt-4'>
+        <div className='flex flex-wrap gap-2 border-t border-ij-border pt-4'>
           <button
             type='button'
             onClick={() => setVueConcours(false)}
             className={cn(
               'rounded-xl border px-4 py-2 text-sm font-medium transition',
               !vueConcours
-                ? 'border-ij-accent/50 bg-[#e8efe9] text-ij-accent'
-                : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]',
+                ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent'
+                : 'border-ij-border bg-ij-surface text-ij-text-subtle hover:border-ij-border-medium',
             )}
           >
             Toutes les lignes
@@ -247,8 +247,8 @@ export function RecapitulatifPageClient({
             className={cn(
               'rounded-xl border px-4 py-2 text-sm font-medium transition',
               vueConcours
-                ? 'border-ij-accent/50 bg-[#e8efe9] text-ij-accent'
-                : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64] hover:border-[#c9c9c2]',
+                ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent'
+                : 'border-ij-border bg-ij-surface text-ij-text-subtle hover:border-ij-border-medium',
             )}
           >
             Priorité examen (prioritaire → très probable → à sécuriser)
@@ -257,7 +257,7 @@ export function RecapitulatifPageClient({
       </GlassCard>
 
       <div className='mb-4 hidden print:block'>
-        <p className='text-xs text-[#5f5f64]'>
+        <p className='text-xs text-ij-text-subtle'>
           Examen OPJ — récapitulatif {filter === 'all' ? 'complet' : FILTER_OPTIONS.find(([v]) => v === filter)?.[1] ?? ''}
           {vueConcours ? ' — tri priorité examen' : ''}
           {prioriteTier !== 'all' ? ` — ${PRIORITE_EXAMEN_BADGE[prioriteTier].label}` : ''}
@@ -269,7 +269,7 @@ export function RecapitulatifPageClient({
           <div key={section.id} className='space-y-3'>
             <div
               className={cn(
-                'rounded-xl border border-[#e6e6e1] px-4 py-2.5 text-sm font-semibold text-[#111113]',
+                'rounded-xl border border-ij-border px-4 py-2.5 text-sm font-semibold text-ij-text',
                 section.headerClass,
               )}
             >
@@ -285,11 +285,11 @@ export function RecapitulatifPageClient({
         ))}
       </div>
 
-      <div className='hidden overflow-x-auto rounded-2xl border border-[#e6e6e1] bg-[#ffffff]/40 shadow-ij-card ring-1 ring-[#e6e6e1] print:block print:border-[#e6e6e1] print:shadow-none lg:block'>
+      <div className='hidden overflow-x-auto rounded-2xl border border-ij-border bg-ij-surface/40 shadow-ij-card ring-1 ring-ij-border print:block print:border-ij-border print:shadow-none lg:block'>
         <table className='recap-table w-full min-w-[900px] border-collapse text-left print:min-w-0'>
           <thead>
-            <tr className='border-b border-[#e6e6e1] bg-white text-xs uppercase tracking-[0.08em] text-[#5f5f64] print:bg-[#f1f1ee] print:text-[#111113]'>
-              <th className={cn('sticky left-0 z-10 bg-[#ffffff] px-3 py-3 print:static print:bg-[#f1f1ee]')}>
+            <tr className='border-b border-ij-border bg-white text-xs uppercase tracking-[0.08em] text-ij-text-subtle print:bg-ij-surface-3 print:text-ij-text'>
+              <th className={cn('sticky left-0 z-10 bg-ij-surface px-3 py-3 print:static print:bg-ij-surface-3')}>
                 Infraction
               </th>
               <th className='min-w-[100px] px-2 py-3'>Priorité</th>
@@ -301,8 +301,8 @@ export function RecapitulatifPageClient({
           <tbody>
             {sections.map((section: PublicRecapSection) => (
               <Fragment key={section.id}>
-                <tr className={cn(section.headerClass, 'print:!bg-[#f1f1ee] print:!text-[#111113]')}>
-                  <td colSpan={5} className='px-3 py-2 text-sm font-semibold print:text-[#111113]'>
+                <tr className={cn(section.headerClass, 'print:!bg-ij-surface-3 print:!text-ij-text')}>
+                  <td colSpan={5} className='px-3 py-2 text-sm font-semibold print:text-ij-text'>
                     {section.themeLabel}
                     {section.partLabel ? ` — ${section.partLabel}` : ''} — {section.groupTitle}
                   </td>
@@ -313,19 +313,19 @@ export function RecapitulatifPageClient({
                     <tr
                       key={`${section.id}-r-${ri}`}
                       className={cn(
-                        'border-b border-[#e6e6e1] align-top print:border-[#e6e6e1]',
-                        ri % 2 === 0 ? 'bg-[#ffffff] print:bg-[#ffffff]' : 'bg-transparent print:bg-[#f1f1ee]',
+                        'border-b border-ij-border align-top print:border-ij-border',
+                        ri % 2 === 0 ? 'bg-ij-surface print:bg-ij-surface' : 'bg-transparent print:bg-ij-surface-3',
                       )}
                     >
                       <td
                         className={cn(
                           'sticky left-0 z-[1] px-3 py-2 shadow-[2px_0_8px_rgba(17,17,19,0.10)] print:static print:shadow-none',
-                          'bg-[#ffffff] print:bg-inherit',
+                          'bg-ij-surface print:bg-inherit',
                         )}
                       >
                         <CellPlain text={row.infraction} compact={compact} />
                         {row.noteExamen ? (
-                          <p className='mt-1 text-[11px] leading-snug text-[#5f5f64] print:text-[#5f5f64]'>{row.noteExamen}</p>
+                          <p className='mt-1 text-[11px] leading-snug text-ij-text-subtle print:text-ij-text-subtle'>{row.noteExamen}</p>
                         ) : null}
                       </td>
                       <td className='px-2 py-2 align-top'>

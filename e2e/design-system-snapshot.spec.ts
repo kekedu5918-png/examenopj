@@ -45,7 +45,10 @@ test.describe('Design system Papier & encre — page /design-system', () => {
     await expect(page.getByRole('heading', { name: /Ombres douces/i })).toBeVisible();
 
     const swatches = page.getByTestId('ij-swatches-light').locator('> div');
-    await expect(swatches).toHaveCount(14);
+    // 23 rôles ij : 14 d'origine + 9 ajoutés par le lot « design —
+    // système complet » (2026-12-28 : surface-3, border-medium,
+    // accent-mid, disabled ×2, danger soft/deep, warning soft/deep).
+    await expect(swatches).toHaveCount(23);
   });
 
   test('a11y : aucune violation serious/critical sur le DS', async ({ page }) => {

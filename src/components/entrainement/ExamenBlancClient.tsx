@@ -52,15 +52,15 @@ function SujetTimer({ dureeMinutes }: { dureeMinutes: number }) {
   return (
     <div
       data-testid='examen-blanc-timer'
-      className='sticky top-2 z-30 flex flex-wrap items-center gap-3 rounded-xl border border-[#e6e6e1] bg-[#ffffff]/95 px-4 py-3 shadow-ij-card backdrop-blur'
+      className='sticky top-2 z-30 flex flex-wrap items-center gap-3 rounded-xl border border-ij-border bg-ij-surface/95 px-4 py-3 shadow-ij-card backdrop-blur'
     >
-      <span className='inline-flex items-center gap-2 text-sm font-bold text-[#111113]'>
+      <span className='inline-flex items-center gap-2 text-sm font-bold text-ij-text'>
         <Timer className='size-5 text-ij-accent' aria-hidden />
         <span className='tabular-nums' aria-live='polite'>
           {formatClock(remaining)}
         </span>
       </span>
-      <span className='text-[13px] text-[#5f5f64]'>
+      <span className='text-[13px] text-ij-text-subtle'>
         {done ? 'Temps écoulé, pose ton stylo et soumets ta copie.' : `Durée d’épreuve : ${formatClock(total)}`}
       </span>
       <span className='ml-auto flex gap-2'>
@@ -68,7 +68,7 @@ function SujetTimer({ dureeMinutes }: { dureeMinutes: number }) {
           type='button'
           onClick={() => setRunning((r) => !r)}
           disabled={done}
-          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-ij-bg disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
         >
           {running ? <Pause className='size-4' aria-hidden /> : <Play className='size-4' aria-hidden />}
           {running ? 'Pause' : remaining === total ? 'Démarrer' : 'Reprendre'}
@@ -79,7 +79,7 @@ function SujetTimer({ dureeMinutes }: { dureeMinutes: number }) {
             setRunning(false);
             setRemaining(total);
           }}
-          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#e6e6e1] px-3 py-2 text-sm font-semibold text-[#111113]'
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-ij-border px-3 py-2 text-sm font-semibold text-ij-text'
         >
           <RotateCcw className='size-4' aria-hidden />
           Réinitialiser
@@ -88,7 +88,7 @@ function SujetTimer({ dureeMinutes }: { dureeMinutes: number }) {
           type='button'
           aria-pressed={focus}
           onClick={() => setFocus((v) => !v)}
-          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#e6e6e1] px-3 py-2 text-sm font-semibold text-[#111113]'
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-ij-border px-3 py-2 text-sm font-semibold text-ij-text'
         >
           {focus ? <Minimize2 className='size-4' aria-hidden /> : <Maximize2 className='size-4' aria-hidden />}
           {focus ? 'Quitter le focus' : 'Mode focus'}
@@ -304,12 +304,12 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
 
   return (
     <div className='space-y-8'>
-      <GlassCard padding='p-6' className='border-[#e6e6e1] bg-white'>
+      <GlassCard padding='p-6' className='border-ij-border bg-white'>
         <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
           {sujet.epreuve} · coefficient {sujet.coefficient} · sujet fictif d’entraînement
         </p>
-        <h2 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-[#111113]'>{sujet.titre}</h2>
-        <ul className='mt-4 space-y-1.5 text-[15px] leading-relaxed text-[#111113]'>
+        <h2 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-ij-text'>{sujet.titre}</h2>
+        <ul className='mt-4 space-y-1.5 text-[15px] leading-relaxed text-ij-text'>
           {sujet.consignes.map((c) => (
             <li key={c.slice(0, 48)} className='flex gap-2'>
               <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-ij-accent' aria-hidden />
@@ -322,14 +322,14 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
       <SujetTimer dureeMinutes={sujet.dureeMinutes} />
 
       <section aria-labelledby={`sujet-${sujet.id}`}>
-        <h3 id={`sujet-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-[#111113]'>
+        <h3 id={`sujet-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-ij-text'>
           Sujet
         </h3>
         <div className='mt-4 space-y-6'>
           {sujet.sujet.map((bloc) => (
             <div key={bloc.titre}>
               <h4 className='text-sm font-bold uppercase tracking-wide text-ij-accent'>{bloc.titre}</h4>
-              <div className='[font-family:Georgia,serif] mt-2 space-y-3 text-[15.5px] leading-[1.75] text-[#111113]'>
+              <div className='[font-family:Georgia,serif] mt-2 space-y-3 text-[15.5px] leading-[1.75] text-ij-text'>
                 {bloc.paragraphes.map((p) => (
                   <p key={p.slice(0, 48)}>{p}</p>
                 ))}
@@ -340,10 +340,10 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
       </section>
 
       <section aria-labelledby={`redaction-${sujet.id}`}>
-        <h3 id={`redaction-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-[#111113]'>
+        <h3 id={`redaction-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-ij-text'>
           {sujet.juryQuestions ? 'Ta trame d’exposé' : 'Ta copie'}
         </h3>
-        <p className='mt-1 text-sm text-[#5f5f64]'>
+        <p className='mt-1 text-sm text-ij-text-subtle'>
           {sujet.juryQuestions
             ? 'Prépare ton exposé en trois temps : chapeau, déroulé circonstancié, suites. Puis réponds aux questions du jury ci-dessous.'
             : 'Rédige ta copie ici, au minuteur. La grille et le corrigé type ne sont révélés qu’après soumission.'}
@@ -362,9 +362,9 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               ? 'Chapeau : identité, qualification, cadre, saisine…\n\nDéroulé : …\n\nSuites : …'
               : 'Introduction…\n\nI. …\n\nII. …\n\nConclusion…'
           }
-          className='mt-3 w-full rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-[15.5px] leading-relaxed text-[#111113] placeholder:text-[#5f5f64] focus:border-ij-accent focus:outline-none read-only:bg-[#f7f7f5]'
+          className='mt-3 w-full rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-[15.5px] leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-ij-accent focus:outline-none read-only:bg-ij-bg'
         />
-        <p className='mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#5f5f64]' aria-live='polite'>
+        <p className='mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ij-text-subtle' aria-live='polite'>
           <span>
             {wordCount} mot{wordCount > 1 ? 's' : ''}
           </span>
@@ -375,10 +375,10 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
 
       {sujet.juryQuestions ? (
         <section aria-labelledby={`jury-${sujet.id}`}>
-          <h3 id={`jury-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-[#111113]'>
+          <h3 id={`jury-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-ij-text'>
             Simulation jury — questions et relances
           </h3>
-          <p className='mt-1 text-sm text-[#5f5f64]'>
+          <p className='mt-1 text-sm text-ij-text-subtle'>
             Réponds à chaque question à voix haute ou par écrit, puis révèle la relance suivante. Les attendus du
             jury sont révélés après soumission de ta copie.
           </p>
@@ -388,11 +388,11 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               const attendu = correction?.juryAttendus.find((a) => a.id === q.id)?.attendu;
               return (
                 <li key={q.id}>
-                  <GlassCard padding='p-4' className='border-[#e6e6e1] bg-white'>
+                  <GlassCard padding='p-4' className='border-ij-border bg-white'>
                     <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
                       Question {index + 1} · {q.membre}
                     </p>
-                    <p className='[font-family:Georgia,serif] mt-1 text-[15.5px] font-bold leading-relaxed text-[#111113]'>
+                    <p className='[font-family:Georgia,serif] mt-1 text-[15.5px] font-bold leading-relaxed text-ij-text'>
                       {q.question}
                     </p>
                     <label className='sr-only' htmlFor={`jury-reponse-${q.id}`}>
@@ -407,12 +407,12 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                       readOnly={submitted}
                       rows={3}
                       placeholder='Ta réponse, en quelques phrases précises…'
-                      className='mt-3 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-[15px] leading-relaxed text-[#111113] placeholder:text-[#5f5f64] focus:border-ij-accent focus:outline-none read-only:bg-[#f7f7f5]'
+                      className='mt-3 w-full rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-[15px] leading-relaxed text-ij-text placeholder:text-ij-text-subtle focus:border-ij-accent focus:outline-none read-only:bg-ij-bg'
                     />
                     {q.relances.slice(0, revealed).map((relance) => (
                       <p
                         key={relance.slice(0, 48)}
-                        className='mt-3 border-l-2 border-ij-accent pl-3 text-sm leading-relaxed text-[#111113]'
+                        className='mt-3 border-l-2 border-ij-accent pl-3 text-sm leading-relaxed text-ij-text'
                       >
                         <span className='font-bold text-ij-accent'>Relance du {q.membre.toLowerCase()} :</span>{' '}
                         {relance}
@@ -426,14 +426,14 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                             relancesRevelees: { ...copie.relancesRevelees, [q.id]: revealed + 1 },
                           })
                         }
-                        className='mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#e6e6e1] px-3 py-2 text-sm font-semibold text-[#111113]'
+                        className='mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-ij-border px-3 py-2 text-sm font-semibold text-ij-text'
                       >
                         <Eye className='size-4' aria-hidden />
                         Révéler la relance {revealed + 1}
                       </button>
                     ) : null}
                     {attendu ? (
-                      <p className='mt-3 rounded-lg bg-[#e8efe9] px-3 py-2 text-sm leading-relaxed text-[#111113]'>
+                      <p className='mt-3 rounded-lg bg-ij-accent-soft px-3 py-2 text-sm leading-relaxed text-ij-text'>
                         <span className='font-bold text-ij-accent'>Attendu du jury :</span> {attendu}
                       </p>
                     ) : null}
@@ -450,7 +450,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
           Soumission de la copie
         </h3>
         {error ? (
-          <p role='alert' className='mb-3 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-sm text-[#111113]'>
+          <p role='alert' className='mb-3 rounded-lg border border-ij-border bg-ij-surface px-4 py-3 text-sm text-ij-text'>
             {error}
           </p>
         ) : null}
@@ -458,7 +458,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
           <button
             type='button'
             onClick={handleNewAttempt}
-            className='inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-semibold text-[#111113]'
+            className='inline-flex min-h-11 items-center gap-2 rounded-lg border border-ij-border bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text'
           >
             <RotateCcw className='size-4' aria-hidden />
             Reprendre une nouvelle tentative
@@ -466,16 +466,16 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
         ) : confirmSubmit ? (
           <div
       data-testid='examen-blanc-timer'
-      className='sticky top-2 z-30 flex flex-wrap items-center gap-3 rounded-xl border border-[#e6e6e1] bg-[#ffffff]/95 px-4 py-3 shadow-ij-card backdrop-blur'
+      className='sticky top-2 z-30 flex flex-wrap items-center gap-3 rounded-xl border border-ij-border bg-ij-surface/95 px-4 py-3 shadow-ij-card backdrop-blur'
     >
-            <p className='text-sm text-[#111113]'>
+            <p className='text-sm text-ij-text'>
               Soumettre définitivement cette copie et révéler la grille et le corrigé type ?
             </p>
             <span className='ml-auto flex gap-2'>
               <button
                 type='button'
                 onClick={() => setConfirmSubmit(false)}
-                className='inline-flex min-h-11 items-center rounded-lg border border-[#e6e6e1] px-4 py-2.5 text-sm font-semibold text-[#111113]'
+                className='inline-flex min-h-11 items-center rounded-lg border border-ij-border px-4 py-2.5 text-sm font-semibold text-ij-text'
               >
                 Continuer à rédiger
               </button>
@@ -483,7 +483,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                 type='button'
                 onClick={handleSubmit}
                 disabled={submitting}
-                className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+                className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-ij-bg disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
               >
                 <Send className='size-4' aria-hidden />
                 {submitting ? 'Soumission…' : 'Oui, soumettre'}
@@ -494,7 +494,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
           <button
             type='button'
             onClick={() => setConfirmSubmit(true)}
-            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:opacity-90'
+            className='inline-flex min-h-11 items-center gap-2 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-ij-bg hover:opacity-90'
           >
             <Send className='size-4' aria-hidden />
             Soumettre ma copie et révéler le corrigé
@@ -528,11 +528,11 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
             }
           />
           <section aria-labelledby={`grille-${sujet.id}`}>
-            <h3 id={`grille-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-[#111113]'>
+            <h3 id={`grille-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-ij-text'>
               Grille de correction, {totalPoints} points
             </h3>
             {correction.grilleTitre ? (
-              <p className='mt-2 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 text-sm font-semibold text-ij-accent'>
+              <p className='mt-2 rounded-lg border border-ij-border bg-ij-bg px-3 py-2 text-sm font-semibold text-ij-accent'>
                 {correction.grilleTitre}
               </p>
             ) : null}
@@ -540,13 +540,13 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               {correction.grille.map((g) => (
                 <li key={g.critere}>
                   <GlassCard padding='p-4'>
-                    <p className='flex items-baseline justify-between gap-3 text-sm font-bold text-[#111113]'>
+                    <p className='flex items-baseline justify-between gap-3 text-sm font-bold text-ij-text'>
                       <span>{g.critere}</span>
-                      <span className='shrink-0 rounded-full bg-[#e8efe9] px-2.5 py-0.5 text-xs font-bold text-ij-accent'>
+                      <span className='shrink-0 rounded-full bg-ij-accent-soft px-2.5 py-0.5 text-xs font-bold text-ij-accent'>
                         {g.points} pt{g.points > 1 ? 's' : ''}
                       </span>
                     </p>
-                    <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>{g.attendu}</p>
+                    <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>{g.attendu}</p>
                   </GlassCard>
                 </li>
               ))}
@@ -554,28 +554,28 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
           </section>
 
           <section aria-labelledby={`corrige-${sujet.id}`}>
-            <h3 id={`corrige-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-[#111113]'>
+            <h3 id={`corrige-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-ij-text'>
               Corrigé type
             </h3>
             <div className='mt-4 space-y-6'>
               {correction.corrige.map((bloc) => (
                 <div key={bloc.titre}>
                   <h4 className='text-sm font-bold uppercase tracking-wide text-ij-accent'>{bloc.titre}</h4>
-                  <div className='[font-family:Georgia,serif] mt-2 space-y-3 text-[15.5px] leading-[1.75] text-[#111113]'>
+                  <div className='[font-family:Georgia,serif] mt-2 space-y-3 text-[15.5px] leading-[1.75] text-ij-text'>
                     {bloc.paragraphes.map((p) => (
                       <p key={p.slice(0, 48)}>{p}</p>
                     ))}
                   </div>
                   {bloc.tableau ? (
-                    <div className='mt-3 overflow-x-auto rounded-lg border border-[#e6e6e1] bg-white'>
-                      <table className='w-full border-collapse text-left text-[13px] leading-snug text-[#111113]'>
+                    <div className='mt-3 overflow-x-auto rounded-lg border border-ij-border bg-white'>
+                      <table className='w-full border-collapse text-left text-[13px] leading-snug text-ij-text'>
                         <thead>
                           <tr>
                             {bloc.tableau.colonnes.map((c) => (
                               <th
                                 key={c}
                                 scope='col'
-                                className='border-b border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 align-top font-bold text-ij-accent'
+                                className='border-b border-ij-border bg-ij-bg px-3 py-2 align-top font-bold text-ij-accent'
                               >
                                 {c}
                               </th>
@@ -584,7 +584,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                         </thead>
                         <tbody>
                           {bloc.tableau.lignes.map((ligne) => (
-                            <tr key={ligne[0]} className='border-b border-[#e6e6e1] last:border-b-0'>
+                            <tr key={ligne[0]} className='border-b border-ij-border last:border-b-0'>
                               {ligne.map((cellule, i) => (
                                 <td key={i} className={i === 0 ? 'px-3 py-2 align-top font-semibold' : 'px-3 py-2 align-top'}>
                                   {cellule}
@@ -602,44 +602,44 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
           </section>
 
           <section id={`autoeval-${sujet.id}`} aria-labelledby={`autoeval-title-${sujet.id}`} className='scroll-mt-24'>
-            <h3 id={`autoeval-title-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-[#111113]'>
+            <h3 id={`autoeval-title-${sujet.id}`} className='[font-family:Georgia,serif] text-xl font-bold text-ij-text'>
               Auto-évaluation guidée
             </h3>
             <ul className='mt-3 space-y-2'>
               {correction.autoEvaluation.map((q, i) => (
                 <li key={q.slice(0, 48)}>
-                  <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-sm text-[#111113]'>
+                  <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-ij-border bg-ij-surface px-3 py-2.5 text-sm text-ij-text'>
                     <input
                       type='checkbox'
                       checked={Boolean(checked[i])}
                       onChange={(e) => setChecked((prev) => ({ ...prev, [i]: e.target.checked }))}
                       className='mt-0.5 size-5 shrink-0 accent-ij-accent'
                     />
-                    <span className={cn(checked[i] && 'text-[#5f5f64] line-through')}>{q}</span>
+                    <span className={cn(checked[i] && 'text-ij-text-subtle line-through')}>{q}</span>
                   </label>
                 </li>
               ))}
             </ul>
             {correction.grilleControleMethode && correction.grilleControleMethode.length > 0 ? (
               <div className='mt-6'>
-                <h4 className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
+                <h4 className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>
                   Grille de contrôle de la méthode orale
                 </h4>
-                <p className='mt-1 text-sm text-[#5f5f64]'>
+                <p className='mt-1 text-sm text-ij-text-subtle'>
                   En plus de la grille /20 ci-dessus : coche un par un les 8 points du chapeau introductif et les items
                   critiques du canevas de la fiche de formation.
                 </p>
                 <ul className='mt-3 space-y-2'>
                   {correction.grilleControleMethode.map((item) => (
                     <li key={item}>
-                      <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-sm text-[#111113]'>
+                      <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-ij-border bg-ij-surface px-3 py-2.5 text-sm text-ij-text'>
                         <input
                           type='checkbox'
                           checked={Boolean(controleChecked[item])}
                           onChange={(e) => setControleChecked((prev) => ({ ...prev, [item]: e.target.checked }))}
                           className='mt-0.5 size-5 shrink-0 accent-ij-accent'
                         />
-                        <span className={cn(controleChecked[item] && 'text-[#5f5f64] line-through')}>{item}</span>
+                        <span className={cn(controleChecked[item] && 'text-ij-text-subtle line-through')}>{item}</span>
                       </label>
                     </li>
                   ))}
@@ -647,15 +647,15 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               </div>
             ) : null}
             {sujet.id.endsWith('ecrit-1') ? (
-              <div className='mt-4 rounded-xl border border-[#e6e6e1] bg-white px-4 py-3'>
-                <p className='text-sm font-bold text-[#111113]'>Caler ton niveau sur des copies annotées</p>
-                <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+              <div className='mt-4 rounded-xl border border-ij-border bg-white px-4 py-3'>
+                <p className='text-sm font-bold text-ij-text'>Caler ton niveau sur des copies annotées</p>
+                <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
                   Le même sujet d’épreuve 1 rédigé à trois niveaux (copie faible, copie moyenne, bonne copie), avec
                   annotations : compare ta copie ligne à ligne avant de retenter un sujet.
                 </p>
                 <a
                   href='/methodologie/copies-annotees'
-                  className='mt-2 inline-flex min-h-11 items-center rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-[#f7f7f5]'
+                  className='mt-2 inline-flex min-h-11 items-center rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-semibold text-ij-bg'
                 >
                   Voir les copies de calibration annotées
                 </a>
@@ -693,12 +693,12 @@ export function ExamenBlancClient({ jeux, sujets }: Props) {
             className={cn(
               'min-h-11 rounded-xl border px-4 py-3 text-left text-sm font-semibold',
               jeu.id === activeJeu
-                ? 'border-ij-accent/50 bg-[#e8efe9] text-[#111113]'
-                : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64]',
+                ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-text'
+                : 'border-ij-border bg-ij-surface text-ij-text-subtle',
             )}
           >
             {jeu.label} — trois épreuves
-            <span className='mt-0.5 block text-xs font-normal text-[#5f5f64]'>{jeu.description}</span>
+            <span className='mt-0.5 block text-xs font-normal text-ij-text-subtle'>{jeu.description}</span>
           </button>
         ))}
       </div>
@@ -713,12 +713,12 @@ export function ExamenBlancClient({ jeux, sujets }: Props) {
             className={cn(
               'min-h-11 rounded-xl border px-4 py-3 text-left text-sm font-semibold',
               s.id === active?.id
-                ? 'border-ij-accent/50 bg-[#e8efe9] text-[#111113]'
-                : 'border-[#e6e6e1] bg-[#ffffff] text-[#5f5f64]',
+                ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-text'
+                : 'border-ij-border bg-ij-surface text-ij-text-subtle',
             )}
           >
             {s.epreuve}
-            <span className='mt-0.5 block text-xs font-normal text-[#5f5f64]'>
+            <span className='mt-0.5 block text-xs font-normal text-ij-text-subtle'>
               {s.juryQuestions ? 'Préparation 40 min · entretien 20 min' : `${s.dureeMinutes / 60} h`} ·
               coefficient {s.coefficient}
             </span>

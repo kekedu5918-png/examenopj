@@ -13,10 +13,10 @@ const SECTIONS: { key: keyof CorrigeAnnote; label: string; ordered?: boolean }[]
  */
 export function CorrigeAnnotePanel({ corrige }: { corrige: CorrigeAnnote }) {
   return (
-    <details className='group rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4'>
-      <summary className='cursor-pointer list-none text-sm font-semibold text-[#111113] marker:hidden [&::-webkit-details-marker]:hidden'>
+    <details className='group rounded-xl border border-ij-border bg-ij-surface p-4'>
+      <summary className='cursor-pointer list-none text-sm font-semibold text-ij-text marker:hidden [&::-webkit-details-marker]:hidden'>
         Corrigé annoté
-        <span className='ml-2 text-xs font-normal text-[#5f5f64]'>à ouvrir après votre rédaction</span>
+        <span className='ml-2 text-xs font-normal text-ij-text-subtle'>à ouvrir après votre rédaction</span>
         <span aria-hidden className='float-right text-ij-accent transition-transform group-open:rotate-180'>
           ▾
         </span>
@@ -30,7 +30,7 @@ export function CorrigeAnnotePanel({ corrige }: { corrige: CorrigeAnnote }) {
             <section key={key}>
               <h3 className='text-xs font-bold uppercase tracking-wide text-ij-accent'>{label}</h3>
               <List
-                className={`mt-2 space-y-1 pl-5 text-sm leading-relaxed text-[#111113] ${
+                className={`mt-2 space-y-1 pl-5 text-sm leading-relaxed text-ij-text ${
                   ordered ? 'list-decimal' : 'list-disc'
                 }`}
               >

@@ -45,8 +45,8 @@ export default async function ProgressionPage() {
 
   return (
     <AccountDashboardSection>
-      <h1 className='text-2xl font-bold text-ds-text-primary '>Statistiques et progression</h1>
-      <p className='text-ds-text-muted '>Suivi global de votre avancement, série, badges et révisions prioritaires.</p>
+      <h1 className='text-2xl font-bold text-ij-text '>Statistiques et progression</h1>
+      <p className='text-ij-text-muted '>Suivi global de votre avancement, série, badges et révisions prioritaires.</p>
 
       {/* Gamification */}
       <div className='grid gap-4 md:grid-cols-2'>
@@ -63,13 +63,13 @@ export default async function ProgressionPage() {
         <StatCard title='Maîtrisées (score ≥ 4)' value={`${stats.mastered}`} />
       </div>
 
-      <Card className='bg-ds-bg-elevated '>
+      <Card className='bg-ij-surface-2 '>
         <CardHeader>
-          <CardTitle className='text-ds-text-primary '>Score moyen (révisions en base)</CardTitle>
+          <CardTitle className='text-ij-text '>Score moyen (révisions en base)</CardTitle>
         </CardHeader>
         <CardContent>
           <div className='text-4xl font-bold text-ij-accent '>{stats.averageScore.toFixed(2)} / 5</div>
-          <p className='mt-2 text-sm text-ds-text-muted '>
+          <p className='mt-2 text-sm text-ij-text-muted '>
             Basé sur les entrées <code className='rounded bg-ij-surface-2 px-1 text-xs '>user_progress</code>{' '}
             liées aux
             questions et flashcards Supabase. Complète des sessions depuis le dashboard pour enrichir ces indicateurs.
@@ -77,21 +77,21 @@ export default async function ProgressionPage() {
         </CardContent>
       </Card>
 
-      <Card className='bg-ds-bg-elevated '>
+      <Card className='bg-ij-surface-2 '>
         <CardHeader>
-          <CardTitle className='text-ds-text-primary '>Flashcards synchronisées (compte)</CardTitle>
+          <CardTitle className='text-ij-text '>Flashcards synchronisées (compte)</CardTitle>
         </CardHeader>
         <CardContent>
           {flashSummary.totalCards === 0 ? (
-            <p className='text-sm text-ds-text-muted '>
+            <p className='text-sm text-ij-text-muted '>
               Aucune carte enregistrée en base. Révise sur la page{' '}
-              <span className='text-ds-text-primary '>Flashcards</span> en
+              <span className='text-ij-text '>Flashcards</span> en
               étant connecté(e) : chaque réponse est enregistrée (même clé carte + portée qu’en local).
             </p>
           ) : (
-            <div className='space-y-3 text-sm text-ds-text-muted '>
+            <div className='space-y-3 text-sm text-ij-text-muted '>
               <p>
-                <span className='font-semibold text-ds-text-primary '>{flashSummary.totalCards}</span>{' '}
+                <span className='font-semibold text-ij-text '>{flashSummary.totalCards}</span>{' '}
                 cartes classées au total
                 (toutes portées confondues).
               </p>
@@ -119,28 +119,28 @@ export default async function ProgressionPage() {
         </CardContent>
       </Card>
 
-      <Card className='bg-ds-bg-elevated '>
+      <Card className='bg-ij-surface-2 '>
         <CardHeader>
-          <CardTitle className='text-ds-text-primary '>Derniers quiz (compte connecté)</CardTitle>
+          <CardTitle className='text-ij-text '>Derniers quiz (compte connecté)</CardTitle>
         </CardHeader>
         <CardContent>
           {quizAttempts.length === 0 ? (
-            <p className='text-sm text-ds-text-muted '>
+            <p className='text-sm text-ij-text-muted '>
               Aucune session enregistrée pour l’instant. Les parties terminées sur la page{' '}
-              <span className='text-ds-text-primary '>Quiz</span> sont enregistrées ici lorsque tu es connecté(e).
+              <span className='text-ij-text '>Quiz</span> sont enregistrées ici lorsque tu es connecté(e).
             </p>
           ) : (
-            <ul className='space-y-3 text-sm text-ds-text-muted '>
+            <ul className='space-y-3 text-sm text-ij-text-muted '>
               {quizAttempts.map((row) => (
                 <li
                   key={row.id}
-                  className='flex flex-wrap items-baseline justify-between gap-2 border-b border-ds-border pb-3 last:border-0 last:pb-0 '
+                  className='flex flex-wrap items-baseline justify-between gap-2 border-b border-ij-border pb-3 last:border-0 last:pb-0 '
                 >
-                  <span className='font-medium text-ds-text-primary '>{formatQuizMode(row)}</span>
+                  <span className='font-medium text-ij-text '>{formatQuizMode(row)}</span>
                   <span className='tabular-nums text-ij-accent '>
                     {row.score}/{row.total} ({Number(row.percent).toFixed(0)} %)
                   </span>
-                  <span className='w-full text-xs text-ds-text-muted '>
+                  <span className='w-full text-xs text-ij-text-muted '>
                     {row.created_at ? new Date(row.created_at).toLocaleString('fr-FR') : ''}
                   </span>
                 </li>
@@ -155,12 +155,12 @@ export default async function ProgressionPage() {
 
 function StatCard({ title, value }: { title: string; value: string }) {
   return (
-    <Card className='bg-ds-bg-elevated '>
+    <Card className='bg-ij-surface-2 '>
       <CardHeader>
-        <CardTitle className='text-sm font-medium text-ds-text-muted '>{title}</CardTitle>
+        <CardTitle className='text-sm font-medium text-ij-text-muted '>{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className='text-3xl font-bold text-ds-text-primary '>{value}</div>
+        <div className='text-3xl font-bold text-ij-text '>{value}</div>
       </CardContent>
     </Card>
   );

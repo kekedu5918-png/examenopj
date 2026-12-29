@@ -49,7 +49,7 @@ export function ResetPasswordForm() {
 
   if (done) {
     return (
-      <div className='space-y-3 text-sm text-[#111113]' role='status'>
+      <div className='space-y-3 text-sm text-ij-text' role='status'>
         <p className='rounded-md border border-ij-accent/40 bg-white px-3 py-2 text-ij-accent'>
           Mot de passe mis à jour. Vous pouvez reprendre vos révisions.
         </p>
@@ -62,7 +62,7 @@ export function ResetPasswordForm() {
 
   if (ready === false) {
     return (
-      <div className='space-y-3 text-sm text-[#111113]'>
+      <div className='space-y-3 text-sm text-ij-text'>
         <p className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-ij-danger'>
           Ce lien est expiré ou déjà utilisé. Demandez-en un nouveau.
         </p>

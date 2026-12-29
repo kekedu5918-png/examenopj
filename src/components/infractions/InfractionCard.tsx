@@ -52,37 +52,37 @@ export function InfractionCard({ item, ficheHref, focused, reducedMotion, master
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
       aria-label={`Fiche complète : ${plainInfractionName(item.infraction)}`}
       className={cn(
-        'group flex items-center gap-2 rounded-2xl border bg-[#ffffff] px-4 py-3 shadow-ij-card',
+        'group flex items-center gap-2 rounded-2xl border bg-ij-surface px-4 py-3 shadow-ij-card',
         'transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none hover:border-ij-accent/40',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
-        focused ? 'border-ij-accent ring-2 ring-ij-accent/45' : 'border-[#e6e6e1]',
+        focused ? 'border-ij-accent ring-2 ring-ij-accent/45' : 'border-ij-border',
       )}
     >
       <span className='min-w-0 flex-1'>
-        <span className='block [font-family:Georgia,serif] text-[17px] font-bold leading-snug text-[#111113]'>
+        <span className='block [font-family:Georgia,serif] text-[17px] font-bold leading-snug text-ij-text'>
           <FlashcardRichText text={item.infraction} inline />
         </span>
         {item.essentiel ? (
           <span
             data-testid='infraction-card-essentiel'
-            className='mt-1 line-clamp-2 block text-[13px] leading-snug text-[#5f5f64]'
+            className='mt-1 line-clamp-2 block text-[13px] leading-snug text-ij-text-subtle'
           >
             <span className='font-semibold text-ij-accent'>{item.essentiel.etiquette} — </span>
             <FlashcardRichText text={item.essentiel.quoi} inline />
           </span>
         ) : null}
-        <span className='mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#5f5f64]'>
+        <span className='mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-ij-text-subtle'>
           <span>{nature === 'a-verifier' ? 'Nature variable' : NATURE_META[nature].label}</span>
-          <span aria-hidden className='text-[#e6e6e1]'>·</span>
+          <span aria-hidden className='text-ij-border'>·</span>
           <span className='font-ij-mono font-semibold text-ij-accent'>{shortLegalRef(item.legal)}</span>
-          <span aria-hidden className='text-[#e6e6e1]'>·</span>
+          <span aria-hidden className='text-ij-border'>·</span>
           <span className='inline-flex items-center gap-1.5'>
             <PriorityDots item={item} />
-            <span className='font-semibold text-[#111113]'>{priorite.label}</span>
+            <span className='font-semibold text-ij-text'>{priorite.label}</span>
           </span>
           {mastered ? (
             <span className='inline-flex items-center gap-1 font-semibold text-ij-success'>
-              <span aria-hidden className='text-[#e6e6e1]'>·</span>
+              <span aria-hidden className='text-ij-border'>·</span>
               <Check className='h-3.5 w-3.5' aria-hidden />
               Maîtrisée
             </span>

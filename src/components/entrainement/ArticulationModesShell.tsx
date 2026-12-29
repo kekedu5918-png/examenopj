@@ -31,7 +31,7 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre, ref
   return (
     <div className='space-y-8'>
       <nav
-        className='flex flex-wrap gap-2 border-b border-[#e6e6e1] pb-4'
+        className='flex flex-wrap gap-2 border-b border-ij-border pb-4'
         data-print-hide
         aria-label='Modes d’articulation'
       >
@@ -43,8 +43,8 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre, ref
             className={cn(
               'rounded-lg border px-4 py-2 text-left text-sm transition',
               tab === t.id
-                ? 'border-ij-accent bg-[#e8efe9] text-[#111113]'
-                : 'border-transparent text-[#5f5f64] hover:bg-[#f1f1ee] hover:text-[#111113]',
+                ? 'border-ij-accent bg-ij-accent-soft text-ij-text'
+                : 'border-transparent text-ij-text-subtle hover:bg-ij-surface-3 hover:text-ij-text',
             )}
           >
             <span className='block font-semibold'>{t.label}</span>
@@ -66,14 +66,14 @@ export function ArticulationModesShell({ referenceEnqueteId, suggestedTitre, ref
 
 function PremiumTeaser({ label }: { label: string }) {
   return (
-    <div className='rounded-2xl border border-ij-warning/35 bg-[#ffffff] p-8 text-center'>
+    <div className='rounded-2xl border border-ij-warning/35 bg-ij-surface p-8 text-center'>
       <p className='text-xs font-semibold uppercase tracking-widest text-ij-warning'>Premium</p>
-      <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
+      <p className='mt-3 text-sm leading-relaxed text-ij-text-subtle'>
         {label} est réservé à l’offre Premium. L’exercice d’articulation reste en accès libre.
       </p>
       <Link
         href='/pricing'
-        className='mt-6 inline-flex items-center justify-center rounded-xl min-h-11 bg-[#111113] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95'
+        className='mt-6 inline-flex items-center justify-center rounded-xl min-h-11 bg-ij-text px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95'
       >
         Voir les offres et l’essai gratuit
       </Link>

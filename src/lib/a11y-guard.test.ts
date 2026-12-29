@@ -166,3 +166,143 @@ describe('a11y — cibles tactiles et libellés', () => {
     expect(tooltip).not.toContain("aria-label='Fermer'");
   });
 });
+
+describe('palette unifiée — lot « design — système complet » (2026-12-28)', () => {
+  it('aucune classe couleur arbitraire en hex ne subsiste dans les sources', () => {
+    // Avant ce lot : 2 196 classes du type `text-[#111113]`, `bg-[#ffffff]`,
+    // `border-[#e6e6e1]`… recodaient les valeurs des tokens. Toutes ont été
+    // migrées vers les classes ij (échelle neutre + rôles sémantiques).
+    // Seuls les fichiers de test (exclus de listSources) peuvent encore
+    // citer des hex — comme motifs interdits du présent garde-fou.
+    const arbitraryHexClass =
+      /(bg|text|border|ring|from|via|to|fill|stroke|divide|placeholder|caret|accent|decoration|outline|shadow)-\[#[0-9a-fA-F]{3,8}\]/;
+    for (const file of listSources('src')) {
+      expect(read(file), `${file} : classe arbitraire hex`).not.toMatch(arbitraryHexClass);
+    }
+  });
+
+  it('aucune classe ds-* ne subsiste (migration vers les classes ij)', () => {
+    const dsClass = /(bg|text|border|ring|from|via|to|fill|stroke|divide)-ds-/;
+    for (const file of listSources('src')) {
+      expect(read(file), `${file} : classe ds-*`).not.toMatch(dsClass);
+    }
+  });
+
+  it('les anciennes palettes parallèles restent supprimées', () => {
+    const css = read('src/styles/globals.css');
+    // Définitions de variables des palettes legacy (les commentaires de
+    // suppression, qui les citent avec un « * », ne matchent pas ce motif).
+    expect(css).not.toMatch(/--(ds|navy|slate|blue|gold)-[a-z0-9-]+\s*:/);
+    expect(css).not.toMatch(/--card-(bg|border)\s*:/);
+    const config = read('tailwind.config.ts');
+    expect(config).not.toMatch(/^\s+(navy|gold|examen|orde|ds):\s*\{/m);
+  });
+
+  it('le miroir JS complet (sémantique + neutre) reste synchronisé avec globals.css', () => {
+    const tokens = ijTokens();
+    const mirror = read('src/lib/design-tokens.ts');
+    const mapping: Record<string, string> = {
+      accent: 'ij-accent',
+      success: 'ij-success',
+      warning: 'ij-warning',
+      danger: 'ij-danger',
+      accentSoft: 'ij-accent-soft',
+      accentMid: 'ij-accent-mid',
+      warningSoft: 'ij-warning-soft',
+      warningDeep: 'ij-warning-deep',
+      dangerSoft: 'ij-danger-soft',
+      dangerDeep: 'ij-danger-deep',
+      disabledBg: 'ij-disabled-bg',
+      disabledText: 'ij-disabled-text',
+      bg: 'ij-bg',
+      surface: 'ij-surface',
+      surface2: 'ij-surface-2',
+      surface3: 'ij-surface-3',
+      border: 'ij-border',
+      borderMedium: 'ij-border-medium',
+      borderStrong: 'ij-border-strong',
+      text: 'ij-text',
+      textMuted: 'ij-text-muted',
+      textSubtle: 'ij-text-subtle',
+      primary: 'ij-primary',
+    };
+    for (const [key, token] of Object.entries(mapping)) {
+      const m = mirror.match(new RegExp(`\\b${key}:\\s*'#([0-9a-f]{6})'`, 'i'));
+      expect(m, `clé ${key} absente du miroir JS`).not.toBeNull();
+      const hex = m![1];
+      const rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      expect(rgb, `${key} (miroir JS) vs ${token} (globals.css)`).toEqual(tokens.get(token));
+    }
+  });
+
+  it('les variables shadcn restent synchronisées avec les tokens ij (Δ ≤ 1 par canal)', () => {
+    const css = read('src/styles/globals.css');
+    const tokens = ijTokens();
+    const hslVars = new Map<string, [number, number, number]>();
+    for (const m of css.matchAll(/--([a-z-]+):\s*(\d+)\s+(\d+)%\s+(\d+)%;/g)) {
+      if (!hslVars.has(m[1])) hslVars.set(m[1], [Number(m[2]), Number(m[3]), Number(m[4])]);
+    }
+    const hslToRgb = (h: number, s: number, l: number): [number, number, number] => {
+      const sn = s / 100;
+      const ln = l / 100;
+      const c = (1 - Math.abs(2 * ln - 1)) * sn;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = ln - c / 2;
+      let rgb: [number, number, number];
+      if (h < 60) rgb = [c, x, 0];
+      else if (h < 120) rgb = [x, c, 0];
+      else if (h < 180) rgb = [0, c, x];
+      else if (h < 240) rgb = [0, x, c];
+      else if (h < 300) rgb = [x, 0, c];
+      else rgb = [c, 0, x];
+      return [
+        Math.round((rgb[0] + m) * 255),
+        Math.round((rgb[1] + m) * 255),
+        Math.round((rgb[2] + m) * 255),
+      ];
+    };
+    const mapping: Record<string, string> = {
+      background: 'ij-bg',
+      foreground: 'ij-text',
+      muted: 'ij-surface-2',
+      'muted-foreground': 'ij-text-muted',
+      popover: 'ij-surface',
+      'popover-foreground': 'ij-text',
+      border: 'ij-border',
+      input: 'ij-border',
+      card: 'ij-surface',
+      'card-foreground': 'ij-text',
+      primary: 'ij-primary',
+      'primary-foreground': 'ij-bg',
+      secondary: 'ij-surface-2',
+      'secondary-foreground': 'ij-text',
+      accent: 'ij-accent-soft',
+      'accent-foreground': 'ij-text',
+      destructive: 'ij-danger',
+      'destructive-foreground': 'ij-bg',
+      ring: 'ij-accent',
+    };
+    for (const [varName, token] of Object.entries(mapping)) {
+      const hsl = hslVars.get(varName);
+      expect(hsl, `variable shadcn --${varName} introuvable`).toBeDefined();
+      const rgb = hslToRgb(...hsl!);
+      const target = tokens.get(token)!;
+      const deltas = rgb.map((v, i) => Math.abs(v - target[i]));
+      expect(
+        Math.max(...deltas),
+        `--${varName} (rendu ${rgb}) vs ${token} (${target}) : Δ par canal`,
+      ).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('la page design-system documente les mêmes valeurs que globals.css', () => {
+    const tokens = ijTokens();
+    const page = read('src/app/design-system/page.tsx');
+    const entries = [...page.matchAll(/name: '--(ij-[a-z0-9-]+)', light: '#([0-9a-f]{6})'/gi)];
+    expect(entries.length).toBeGreaterThanOrEqual(20);
+    for (const [, name, hex] of entries) {
+      const rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      expect(rgb, `design-system : ${name} documenté ${hex}`).toEqual(tokens.get(name));
+    }
+  });
+});

@@ -33,23 +33,23 @@ export function AccountLearningShortcuts() {
           <Link
             href={href}
             className={cn(
-              'group flex h-full flex-col rounded-xl border border-[#e6e6e1] bg-[#f7f7f5]/70 p-4 transition-all',
-              'hover:border-ij-accent/35 hover:shadow-md hover:shadow-[#111113]/5',
+              'group flex h-full flex-col rounded-xl border border-ij-border bg-ij-bg/70 p-4 transition-all',
+              'hover:border-ij-accent/35 hover:shadow-md hover:shadow-ij-text/5',
               'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ij-accent/60',
               ' ',
             )}
           >
             <span className='flex items-start justify-between gap-2'>
-              <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6e6e1]/80 bg-[#ffffff] text-[#111113]'>
+              <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ij-border/80 bg-ij-surface text-ij-text'>
                 <Icon className='h-[18px] w-[18px]' aria-hidden />
               </span>
               <ArrowUpRight
-                className='h-4 w-4 shrink-0 text-[#5f5f64] opacity-0 transition group-hover:opacity-100'
+                className='h-4 w-4 shrink-0 text-ij-text-subtle opacity-0 transition group-hover:opacity-100'
                 aria-hidden
               />
             </span>
-            <span className='mt-3 block text-sm font-semibold text-[#111113]'>{label}</span>
-            <span className='mt-1 block text-xs leading-snug text-[#5f5f64]'>{hint}</span>
+            <span className='mt-3 block text-sm font-semibold text-ij-text'>{label}</span>
+            <span className='mt-1 block text-xs leading-snug text-ij-text-subtle'>{hint}</span>
           </Link>
         </li>
       ))}

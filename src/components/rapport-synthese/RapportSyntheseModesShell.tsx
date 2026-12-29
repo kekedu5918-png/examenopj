@@ -35,8 +35,8 @@ export function RapportSyntheseModesShell({
             className={cn(
               'rounded-full border px-4 py-2 text-sm font-medium transition',
               mode === m.id
-                ? 'border-ij-accent bg-[#e8efe9] text-[#111113]'
-                : 'border-[#e6e6e1] text-[#5f5f64] hover:border-[#c9c9c2] hover:text-[#111113]',
+                ? 'border-ij-accent bg-ij-accent-soft text-ij-text'
+                : 'border-ij-border text-ij-text-subtle hover:border-ij-border-medium hover:text-ij-text',
             )}
           >
             {m.label}

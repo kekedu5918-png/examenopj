@@ -324,7 +324,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <h1 className='font-ij-serif text-3xl font-bold leading-tight tracking-tight text-ij-accent sm:text-4xl'>
             Infractions
           </h1>
-          <p className='mt-0.5 hidden max-w-2xl text-sm leading-snug text-[#5f5f64] sm:block'>
+          <p className='mt-0.5 hidden max-w-2xl text-sm leading-snug text-ij-text-subtle sm:block'>
             Cherche sans taper les accents, repère les incontournables, ouvre la fiche qu’il te faut.
           </p>
         </div>
@@ -333,12 +333,12 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
             compteur de la page est celui de la zone de contrôles. */}
         {masteredCount > 0 ? (
           <div className='flex min-w-[11rem] flex-1 items-center gap-2 sm:max-w-xs' aria-label='Maîtrise'>
-            <span className='shrink-0 text-sm font-bold text-[#111113]'>Maîtrisées</span>
-            <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f1f1ee]' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
+            <span className='shrink-0 text-sm font-bold text-ij-text'>Maîtrisées</span>
+            <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-ij-surface-3' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
               <div className='h-full w-full origin-left rounded-full bg-ij-success transition-transform duration-500 motion-reduce:transition-none' style={{ transform: `scaleX(${masteredPct / 100})` }} />
             </div>
-            <span className='shrink-0 text-sm font-black tabular-nums text-[#111113]'>
-              {masteredCount}<span className='text-[#5f5f64]'>/{catalog.length}</span> · {masteredPct}%
+            <span className='shrink-0 text-sm font-black tabular-nums text-ij-text'>
+              {masteredCount}<span className='text-ij-text-subtle'>/{catalog.length}</span> · {masteredPct}%
             </span>
           </div>
         ) : null}
@@ -398,7 +398,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <button
             type='button'
             onClick={() => setVisibleCount(filtered.length)}
-            className='inline-flex min-h-11 items-center rounded-full border border-[#e6e6e1] bg-[#ffffff] px-5 py-2.5 text-sm font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='inline-flex min-h-11 items-center rounded-full border border-ij-border bg-ij-surface px-5 py-2.5 text-sm font-semibold text-ij-text-subtle transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Tout afficher ({filtered.length})
           </button>
@@ -406,9 +406,9 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
       ) : null}
 
       {filtered.length === 0 ? (
-        <div className='rounded-3xl border border-dashed border-[#e6e6e1] bg-[#ffffff] px-6 py-14 text-center'>
-          <p className='text-lg font-bold text-[#111113]'>Rien ne correspond à ces filtres</p>
-          <p className='mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5f5f64]'>Essaie un autre mot, un numéro d’article, ou réinitialise les filtres pour revoir les {catalog.length} infractions.</p>
+        <div className='rounded-3xl border border-dashed border-ij-border bg-ij-surface px-6 py-14 text-center'>
+          <p className='text-lg font-bold text-ij-text'>Rien ne correspond à ces filtres</p>
+          <p className='mx-auto mt-2 max-w-md text-sm leading-relaxed text-ij-text-subtle'>Essaie un autre mot, un numéro d’article, ou réinitialise les filtres pour revoir les {catalog.length} infractions.</p>
           <button type='button' onClick={resetFilters} className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
             <RotateCcw className='h-4 w-4' aria-hidden /> Tout réafficher
           </button>

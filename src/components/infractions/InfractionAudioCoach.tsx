@@ -148,24 +148,24 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
   return (
     <div
       className={cn(
-        'rounded-2xl border border-ij-accent/30 bg-[#e8efe9] p-4',
+        'rounded-2xl border border-ij-accent/30 bg-ij-accent-soft p-4',
         className,
       )}
     >
       <div className='flex flex-wrap items-start justify-between gap-3'>
         <div className='flex items-start gap-2'>
-          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e8efe9] text-ij-accent'>
+          <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ij-accent-soft text-ij-accent'>
             <Headphones className='h-4 w-4' aria-hidden />
           </span>
           <div>
             <h3 className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Révision vocale</h3>
-            <p className='mt-1 max-w-md text-[11px] leading-relaxed text-[#6b6b70]'>
-              Séquence unique : <strong className='font-medium text-[#5f5f64]'>légal</strong>, puis{' '}
-              <strong className='font-medium text-[#5f5f64]'>matériel</strong>, puis{' '}
-              <strong className='font-medium text-[#5f5f64]'>moral</strong> — rien d’autre. Pour un ton plus naturel et
-              souple, privilégiez <strong className='font-medium text-[#5f5f64]'>Chrome ou Edge</strong> et une voix{' '}
-              <strong className='font-medium text-[#5f5f64]'>Microsoft / Google française</strong> ou marquée{' '}
-              <strong className='font-medium text-[#5f5f64]'>Neural</strong> dans le menu.
+            <p className='mt-1 max-w-md text-[11px] leading-relaxed text-ij-text-muted'>
+              Séquence unique : <strong className='font-medium text-ij-text-subtle'>légal</strong>, puis{' '}
+              <strong className='font-medium text-ij-text-subtle'>matériel</strong>, puis{' '}
+              <strong className='font-medium text-ij-text-subtle'>moral</strong> — rien d’autre. Pour un ton plus naturel et
+              souple, privilégiez <strong className='font-medium text-ij-text-subtle'>Chrome ou Edge</strong> et une voix{' '}
+              <strong className='font-medium text-ij-text-subtle'>Microsoft / Google française</strong> ou marquée{' '}
+              <strong className='font-medium text-ij-text-subtle'>Neural</strong> dans le menu.
             </p>
           </div>
         </div>
@@ -176,24 +176,24 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
           type='button'
           size='sm'
           variant='secondary'
-          className='gap-1.5 border-ij-accent/30 bg-[#e8efe9] text-ij-accent hover:bg-[#e8efe9]'
+          className='gap-1.5 border-ij-accent/30 bg-ij-accent-soft text-ij-accent hover:bg-ij-accent-soft'
           onClick={() => runFromIndex(0)}
         >
           <Play className='h-3.5 w-3.5' aria-hidden />
           Lire / relancer
         </Button>
-        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-[#e6e6e1]' onClick={pauseResume}>
+        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-ij-border' onClick={pauseResume}>
           <Pause className='h-3.5 w-3.5' aria-hidden />
           Pause / reprendre
         </Button>
-        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-[#e6e6e1]' onClick={stop}>
+        <Button type='button' size='sm' variant='outline' className='gap-1.5 border-ij-border' onClick={stop}>
           <Square className='h-3.5 w-3.5' aria-hidden />
           Stop
         </Button>
-        <label className='ml-1 flex cursor-pointer items-center gap-2 font-ij-sans text-xs text-[#6b6b70]'>
+        <label className='ml-1 flex cursor-pointer items-center gap-2 font-ij-sans text-xs text-ij-text-muted'>
           <input
             type='checkbox'
-            className='rounded border-[#e6e6e1] bg-[#ffffff]'
+            className='rounded border-ij-border bg-ij-surface'
             checked={loop}
             onChange={(e) => setLoop(e.target.checked)}
           />
@@ -203,14 +203,14 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
 
       <div className='mt-4 grid gap-3 sm:grid-cols-2'>
         <div>
-          <label className='text-[10px] font-semibold uppercase tracking-wide text-[#6b6b70]' htmlFor={`${idBase}-voice`}>
+          <label className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted' htmlFor={`${idBase}-voice`}>
             Voix (français)
           </label>
           <select
             id={`${idBase}-voice`}
             value={voiceUri}
             onChange={(e) => setVoiceUri(e.target.value)}
-            className='mt-1 w-full rounded-lg border border-[#e6e6e1] bg-[#f1f1ee]/80 px-2 py-2 font-ij-sans text-xs text-[#111113]'
+            className='mt-1 w-full rounded-lg border border-ij-border bg-ij-surface-3/80 px-2 py-2 font-ij-sans text-xs text-ij-text'
           >
             {voices.length === 0 ? <option value=''>Chargement des voix…</option> : null}
             {voices.map((v) => (
@@ -221,7 +221,7 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
           </select>
         </div>
         <div>
-          <label className='text-[10px] font-semibold uppercase tracking-wide text-[#6b6b70]' htmlFor={`${idBase}-rate`}>
+          <label className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted' htmlFor={`${idBase}-rate`}>
             Débit ({rate.toFixed(2)})
           </label>
           <input
@@ -234,7 +234,7 @@ export function InfractionAudioCoach({ legal, materiel, moral, className }: Prop
             onChange={(e) => setRate(parseFloat(e.target.value))}
             className='mt-2 w-full accent-ij-accent'
           />
-          <p className='mt-1 text-[10px] text-[#6b6b70]'>Un léger débit vers 0,96 reste lisible et moins « robot ».</p>
+          <p className='mt-1 text-[10px] text-ij-text-muted'>Un léger débit vers 0,96 reste lisible et moins « robot ».</p>
         </div>
       </div>
 

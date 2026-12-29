@@ -33,7 +33,7 @@ function mentionForScore(score: number): { text: string; Icon: typeof Trophy; cl
   if (score >= 90) return { text: 'Excellent — niveau examen', Icon: Trophy, className: 'text-ij-accent' };
   if (score >= 70) return { text: 'Très bien', Icon: CheckCircle2, className: 'text-ij-accent' };
   if (score >= 50) return { text: 'En progression', Icon: Target, className: 'text-ij-accent' };
-  return { text: 'Session bouclée — les erreurs sont en file pour être retravaillées', Icon: BookOpen, className: 'text-[#5f5f64]' };
+  return { text: 'Session bouclée — les erreurs sont en file pour être retravaillées', Icon: BookOpen, className: 'text-ij-text-subtle' };
 }
 
 export function SessionComplete({
@@ -82,28 +82,28 @@ export function SessionComplete({
   const MentionIcon = mention.Icon;
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-8 text-center">
-      <p className="[font-family:Georgia,serif] text-6xl font-bold tabular-nums text-[#111113]" aria-live="polite">{displayScore}%</p>
+      <p className="[font-family:Georgia,serif] text-6xl font-bold tabular-nums text-ij-text" aria-live="polite">{displayScore}%</p>
       <p className={cn('mt-3 inline-flex items-center gap-2 text-lg font-bold', mention.className)}>
         <MentionIcon className="h-5 w-5" aria-hidden /> {mention.text}
       </p>
       {isPersonalBest ? (
         <motion.p initial={reduceMotion ? false : { scale: 0.8 }} animate={{ scale: 1 }}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-ij-accent/40 bg-[#e8efe9] px-4 py-1.5 text-sm font-semibold text-ij-accent">
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-ij-accent/40 bg-ij-accent-soft px-4 py-1.5 text-sm font-semibold text-ij-accent">
           <Target className="h-4 w-4" aria-hidden /> Nouveau record sur ce mode
         </motion.p>
       ) : null}
 
       <dl className="mt-6 grid w-full grid-cols-3 gap-2 text-center">
-        <div className="rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-2 py-3">
-          <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#5f5f64]">Bonnes réponses</dt>
+        <div className="rounded-2xl border border-ij-border bg-ij-surface px-2 py-3">
+          <dt className="text-[11px] font-semibold uppercase tracking-wide text-ij-text-subtle">Bonnes réponses</dt>
           <dd className="mt-1 text-lg font-black tabular-nums">{correctAnswers}/{totalQuestions}</dd>
         </div>
-        <div className="rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-2 py-3">
-          <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#5f5f64]">Points de session</dt>
+        <div className="rounded-2xl border border-ij-border bg-ij-surface px-2 py-3">
+          <dt className="text-[11px] font-semibold uppercase tracking-wide text-ij-text-subtle">Points de session</dt>
           <dd className="mt-1 inline-flex items-center gap-1 text-lg font-black tabular-nums text-ij-accent"><Zap className="h-4 w-4" aria-hidden />+{xpGained}</dd>
         </div>
-        <div className="rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-2 py-3">
-          <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#5f5f64]">Vs session précédente</dt>
+        <div className="rounded-2xl border border-ij-border bg-ij-surface px-2 py-3">
+          <dt className="text-[11px] font-semibold uppercase tracking-wide text-ij-text-subtle">Vs session précédente</dt>
           <dd className="mt-1 text-lg font-black tabular-nums">
             {deltaVsPrevious == null ? '—' : (
               <span className={cn('inline-flex items-center gap-1', deltaVsPrevious >= 0 ? 'text-ij-accent' : 'text-ij-danger')}>
@@ -123,14 +123,14 @@ export function SessionComplete({
 
       {hasMistakes ? (
         <div className="mt-6 w-full">
-          <p className="mb-2 text-sm font-semibold text-[#111113]">Points à revoir</p>
+          <p className="mb-2 text-sm font-semibold text-ij-text">Points à revoir</p>
           <ul className="flex flex-wrap justify-center gap-2">
             {mistakeTopics?.map((topic) => (
               <li key={topic} className="rounded-full border border-ij-danger/40 bg-white px-3 py-1 text-xs font-semibold text-ij-danger">{topic}</li>
             ))}
           </ul>
           {mistakesQueued > 0 ? (
-            <p className="mt-3 text-sm text-[#5f5f64]">{mistakesQueued} question{mistakesQueued > 1 ? 's' : ''} ajoutée{mistakesQueued > 1 ? 's' : ''} à ta file d’erreurs.</p>
+            <p className="mt-3 text-sm text-ij-text-subtle">{mistakesQueued} question{mistakesQueued > 1 ? 's' : ''} ajoutée{mistakesQueued > 1 ? 's' : ''} à ta file d’erreurs.</p>
           ) : null}
         </div>
       ) : null}

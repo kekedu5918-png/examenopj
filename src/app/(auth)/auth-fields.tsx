@@ -7,7 +7,7 @@ import { describeAuthError } from '@/app/(auth)/auth-error-message';
 import { Input } from '@/components/ui/input';
 import { createSupabaseBrowserClient } from '@/libs/supabase/supabase-browser';
 
-const labelClass = 'mb-1.5 block text-sm font-medium text-[#111113]';
+const labelClass = 'mb-1.5 block text-sm font-medium text-ij-text';
 
 /** Champ e-mail avec label visible et associé (jamais un simple placeholder). */
 export function EmailField({
@@ -82,13 +82,13 @@ export function PasswordField({
           onClick={() => setVisible((v) => !v)}
           aria-pressed={visible}
           aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-          className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-[#5f5f64] transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
+          className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-ij-text-subtle transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/50'
         >
           {visible ? <EyeOff className='h-5 w-5' aria-hidden /> : <Eye className='h-5 w-5' aria-hidden />}
         </button>
       </div>
       {hint ? (
-        <p id={hintId} className='mt-1.5 text-xs text-[#5f5f64]'>
+        <p id={hintId} className='mt-1.5 text-xs text-ij-text-subtle'>
           {hint}
         </p>
       ) : null}

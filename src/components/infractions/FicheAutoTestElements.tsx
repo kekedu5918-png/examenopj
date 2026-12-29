@@ -56,7 +56,7 @@ export function FicheAutoTestElements({
           >
             À toi : matériel ou moral ?
           </h2>
-          <p className='mt-2 text-base leading-relaxed text-[#5f5f64]'>
+          <p className='mt-2 text-base leading-relaxed text-ij-text-subtle'>
             Tu viens de lire les éléments constitutifs. Pour chaque énoncé, dis s’il relève de
             l’élément matériel ou de l’élément moral — de mémoire, sans remonter. Tes erreurs
             partent dans ton Par cœur, en révision espacée.
@@ -74,7 +74,7 @@ export function FicheAutoTestElements({
           ))}
         </ul>
 
-        <p className='text-sm text-[#5f5f64]' aria-live='polite'>
+        <p className='text-sm text-ij-text-subtle' aria-live='polite'>
           {doneCount} / {items.length} éléments vérifiés
           {errorCount > 0
             ? ' — cette fiche rejoint tes révisions Par cœur.'
@@ -126,17 +126,17 @@ function ElementItem({
   const optionClass = (categorie: 'materiel' | 'moral') => {
     const base =
       'min-h-[44px] rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent disabled:cursor-default';
-    if (!chosen) return `${base} border-[#e3e6e2] bg-white text-[#111113] hover:border-ij-accent/50`;
+    if (!chosen) return `${base} border-ij-border bg-white text-ij-text hover:border-ij-accent/50`;
     if (categorie === item.categorie)
-      return `${base} border-ij-accent bg-[#e8efe9] text-[#111113]`;
+      return `${base} border-ij-accent bg-ij-accent-soft text-ij-text`;
     if (categorie === chosen)
-      return `${base} border-[#8a2f23]/60 bg-[#f6e9e6] text-[#111113]`;
-    return `${base} border-[#e3e6e2] bg-white text-[#5f5f64]`;
+      return `${base} border-ij-danger-deep/60 bg-ij-danger-soft text-ij-text`;
+    return `${base} border-ij-border bg-white text-ij-text-subtle`;
   };
 
   return (
-    <li className='rounded-xl border border-[#e3e6e2] bg-white p-4'>
-      <p className='[font-family:Georgia,serif] text-base font-semibold leading-snug text-[#111113]'>
+    <li className='rounded-xl border border-ij-border bg-white p-4'>
+      <p className='[font-family:Georgia,serif] text-base font-semibold leading-snug text-ij-text'>
         {item.element}
       </p>
       <div className='mt-3 grid grid-cols-2 gap-2'>
@@ -163,7 +163,7 @@ function ElementItem({
         <div
           role='status'
           className={`mt-3 rounded-lg p-3 text-sm leading-relaxed ${
-            isCorrect ? 'bg-[#e8efe9] text-[#111113]' : 'bg-[#f6e9e6] text-[#111113]'
+            isCorrect ? 'bg-ij-accent-soft text-ij-text' : 'bg-ij-danger-soft text-ij-text'
           }`}
         >
           <p>

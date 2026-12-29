@@ -283,10 +283,10 @@ export function Epreuve1Sections() {
 
   const structureBlock = (
     <div id='epreuve1-structure-anchor' className='scroll-mt-24 space-y-4'>
-      <div className='rounded-3xl border border-ds-border bg-ds-bg-secondary/90 p-8 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.12)]'>
+      <div className='rounded-3xl border border-ij-border bg-ij-surface/90 p-8 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.12)]'>
         <div className='mb-4 rounded-lg border-l-4 border-ij-accent bg-ij-accent/5 p-6'>
           <h3 className='font-bold text-ij-accent'>INTRODUCTION</h3>
-          <div className='mt-4 rounded-lg bg-ds-bg-primary p-4 text-sm italic text-ds-text-muted '>
+          <div className='mt-4 rounded-lg bg-ij-bg p-4 text-sm italic text-ij-text-muted '>
             « Dans le thème proposé, il est possible de relever les faits suivants :
             <br />
             1 - [I° contextualisée n°1] (I° simple ou I° simple tentée, pas d&apos;aggravation, contextualisation)
@@ -379,7 +379,7 @@ export function Epreuve1Sections() {
 
         <div className='rounded-lg border-l-4 border-ij-success bg-ij-success/5 p-6'>
           <h3 className='font-bold text-ij-success'>CONCLUSION</h3>
-          <div className='mt-4 rounded-lg bg-ds-bg-primary p-4 text-sm italic text-ds-text-muted '>
+          <div className='mt-4 rounded-lg bg-ij-bg p-4 text-sm italic text-ij-text-muted '>
             « X pourrait être poursuivi comme :
             <br />
             - auteur / coauteur / complice de [I°] aggravée
@@ -455,7 +455,7 @@ export function Epreuve1Sections() {
         <h3 className='text-base font-semibold text-ij-text'>
           Exemple : CA de discrimination (art. 132-76 ou 132-77 CP)
         </h3>
-        <div className='mt-4 rounded-xl bg-ds-bg-primary p-4 text-sm leading-relaxed text-ds-text-primary'>
+        <div className='mt-4 rounded-xl bg-ij-bg p-4 text-sm leading-relaxed text-ij-text'>
           <p>
             « Il s&apos;agit d&apos;une circonstance aggravante générale qui précède l&apos;infraction de{' '}
             <span className='italic text-ij-accent'>[infraction]</span> commise par X.

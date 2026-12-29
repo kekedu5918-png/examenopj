@@ -44,7 +44,7 @@ function OnboardingScreenShell({ children }: { children: ReactNode }) {
   return (
     <InteriorPageShell
       fullBleed
-      bleedBgClassName='bg-[#f7f7f5] '
+      bleedBgClassName='bg-ij-bg '
       maxWidth='full'
       glow={SHELL_GLOW.auth}
       pad='none'
@@ -82,26 +82,26 @@ function OnboardingStage({
                 className={cn(
                   'flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold',
                   i + 1 < step
-                    ? 'bg-ij-accent text-[#f7f7f5]'
+                    ? 'bg-ij-accent text-ij-bg'
                     : i + 1 === step
-                      ? 'bg-ij-accent text-[#f7f7f5] ring-2 ring-ij-accent/40'
-                      : 'bg-[#ffffff] text-[#5f5f64]',
+                      ? 'bg-ij-accent text-ij-bg ring-2 ring-ij-accent/40'
+                      : 'bg-ij-surface text-ij-text-subtle',
                 )}
               >
                 {i + 1 < step ? '✓' : i + 1}
               </div>
               {i < STAGES.length - 1 && (
-                <div className={cn('h-0.5 w-8', i + 1 < step ? 'bg-ij-accent' : 'bg-[#ffffff]')} />
+                <div className={cn('h-0.5 w-8', i + 1 < step ? 'bg-ij-accent' : 'bg-ij-surface')} />
               )}
             </div>
           ))}
         </div>
 
-        <Progress value={(step / total) * 100} className='mb-6 h-1.5 bg-[#ffffff] [&>div]:bg-ij-accent' />
+        <Progress value={(step / total) * 100} className='mb-6 h-1.5 bg-ij-surface [&>div]:bg-ij-accent' />
 
-        <div className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
-          <h1 className='[font-family:Georgia,serif] mb-1 text-2xl font-bold text-[#111113]'>{title}</h1>
-          {subtitle && <p className='mb-5 text-sm text-[#5f5f64]'>{subtitle}</p>}
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-6 shadow-ij-card'>
+          <h1 className='[font-family:Georgia,serif] mb-1 text-2xl font-bold text-ij-text'>{title}</h1>
+          {subtitle && <p className='mb-5 text-sm text-ij-text-subtle'>{subtitle}</p>}
           {children}
         </div>
       </div>
@@ -131,13 +131,13 @@ function Stage1Phase({ onNext }: { onNext: (phase: FormationPhase) => void }) {
             className={cn(
               'w-full rounded-xl border px-4 py-4 text-left transition-all',
               selected === p.id
-                ? 'border-ij-accent bg-[#e8efe9] text-[#111113] ring-1 ring-ij-accent'
-                : 'border-[#e6e6e1] bg-[#ffffff]/60 text-[#111113] hover:border-[#c9c9c2]',
+                ? 'border-ij-accent bg-ij-accent-soft text-ij-text ring-1 ring-ij-accent'
+                : 'border-ij-border bg-ij-surface/60 text-ij-text hover:border-ij-border-medium',
             )}
           >
             <div>
               <p className='font-semibold'>{p.label}</p>
-              <p className='text-xs text-[#5f5f64]'>{p.desc}</p>
+              <p className='text-xs text-ij-text-subtle'>{p.desc}</p>
             </div>
           </button>
         ))}
@@ -187,22 +187,22 @@ function CheckItem({
       className={cn(
         'w-full rounded-xl border px-4 py-3 text-left transition-all',
         checked
-          ? 'border-ij-accent bg-[#e8efe9] text-[#111113]'
-          : 'border-[#e6e6e1] bg-[#ffffff]/50 text-[#111113] hover:border-[#c9c9c2]',
+          ? 'border-ij-accent bg-ij-accent-soft text-ij-text'
+          : 'border-ij-border bg-ij-surface/50 text-ij-text hover:border-ij-border-medium',
       )}
     >
       <div className='flex items-start gap-3'>
         <div
           className={cn(
             'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-bold',
-            checked ? 'border-ij-accent bg-ij-accent text-[#f7f7f5]' : 'border-[#e6e6e1]',
+            checked ? 'border-ij-accent bg-ij-accent text-ij-bg' : 'border-ij-border',
           )}
         >
           {checked ? '✓' : ''}
         </div>
         <div>
           <p className='font-medium text-sm'>{label}</p>
-          <p className='text-xs text-[#5f5f64]'>{desc}</p>
+          <p className='text-xs text-ij-text-subtle'>{desc}</p>
         </div>
       </div>
     </button>
@@ -260,7 +260,7 @@ function Stage2StrengthsWeaknesses({
       </div>
 
       <div className='mt-6 flex gap-3'>
-        <Button variant='outline' className='border-[#e6e6e1] text-[#111113]' onClick={onBack}>
+        <Button variant='outline' className='border-ij-border text-ij-text' onClick={onBack}>
           ← Retour
         </Button>
         <Button
@@ -392,7 +392,7 @@ function Stage3Diagnostic({
         title='Diagnostic — 5 questions'
         subtitle={loadError ?? 'Chargement…'}
       >
-        <div className='h-32 animate-pulse rounded-xl bg-[#f1f1ee]' />
+        <div className='h-32 animate-pulse rounded-xl bg-ij-surface-3' />
       </OnboardingStage>
     );
   }
@@ -407,13 +407,13 @@ function Stage3Diagnostic({
       <div className='relative min-h-[min(70vh,28rem)]'>
         {isSubmitting ? (
           <div
-            className='absolute inset-0 z-30 flex flex-col items-center justify-center rounded-xl bg-[#ffffff] backdrop-blur-[2px]'
+            className='absolute inset-0 z-30 flex flex-col items-center justify-center rounded-xl bg-ij-surface backdrop-blur-[2px]'
             role='status'
             aria-live='polite'
             aria-busy='true'
           >
-            <p className='text-lg font-bold text-[#111113]'>Préparation de votre plan…</p>
-            <p className='mt-2 text-sm text-[#5f5f64]'>Analyse de vos réponses</p>
+            <p className='text-lg font-bold text-ij-text'>Préparation de votre plan…</p>
+            <p className='mt-2 text-sm text-ij-text-subtle'>Analyse de vos réponses</p>
           </div>
         ) : null}
 
@@ -436,13 +436,13 @@ function Stage3Diagnostic({
               key={i}
               className={cn(
                 'h-1.5 flex-1 rounded-full',
-                i < currentQ ? 'bg-ij-accent' : i === currentQ ? 'bg-[#e8efe9]' : 'bg-[#ffffff]',
+                i < currentQ ? 'bg-ij-accent' : i === currentQ ? 'bg-ij-accent-soft' : 'bg-ij-surface',
               )}
             />
           ))}
         </div>
 
-        <p className='text-base font-medium text-[#111113]'>{question.text}</p>
+        <p className='text-base font-medium text-ij-text'>{question.text}</p>
       </div>
 
       <div className='space-y-2'>
@@ -457,10 +457,10 @@ function Stage3Diagnostic({
               onClick={() => handleSelect(opt.id)}
               className={cn(
                 'w-full rounded-xl border px-4 py-3 text-left text-sm transition-all',
-                !showFeedback && 'border-[#e6e6e1] bg-[#ffffff]/60 text-[#111113] hover:border-[#c9c9c2]',
+                !showFeedback && 'border-ij-border bg-ij-surface/60 text-ij-text hover:border-ij-border-medium',
                 isRight && 'border-ij-accent bg-white text-ij-accent',
                 isWrong && 'border-ij-danger bg-white text-ij-danger',
-                showFeedback && !isRight && !isWrong && 'border-[#e6e6e1] bg-[#ffffff]/30 text-[#5f5f64]',
+                showFeedback && !isRight && !isWrong && 'border-ij-border bg-ij-surface/30 text-ij-text-subtle',
               )}
             >
               {opt.text}
@@ -477,13 +477,13 @@ function Stage3Diagnostic({
           )}
         >
           {isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
-          <span className='text-[#111113]'>{feedback?.explanation}</span>
+          <span className='text-ij-text'>{feedback?.explanation}</span>
         </div>
       )}
 
       <div className='mt-5 flex gap-3'>
         {currentQ === 0 && !showFeedback && (
-          <Button variant='outline' className='border-[#e6e6e1] text-[#111113]' onClick={onBack}>
+          <Button variant='outline' className='border-ij-border text-ij-text' onClick={onBack}>
             ← Retour
           </Button>
         )}
@@ -544,7 +544,7 @@ function Stage4Results({
             {onRetrySave ? (
               <Button
                 type='button'
-                className='mt-3 min-h-11 w-full bg-[#111113] text-white hover:bg-[#111113] hover:opacity-95'
+                className='mt-3 min-h-11 w-full bg-ij-text text-white hover:bg-ij-text hover:opacity-95'
                 disabled={isRetrying}
                 onClick={onRetrySave}
               >
@@ -555,25 +555,25 @@ function Stage4Results({
         ) : null}
 
         {/* Résultat */}
-        <div className='rounded-2xl border border-ij-accent/30 bg-[#ffffff] p-6 shadow-ij-card'>
-          <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>
+        <div className='rounded-2xl border border-ij-accent/30 bg-ij-surface p-6 shadow-ij-card'>
+          <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-ij-text'>
             Diagnostic terminé
           </h1>
-          <p className='mt-1 text-sm text-[#5f5f64]'>Votre niveau estimé et votre plan de révision.</p>
+          <p className='mt-1 text-sm text-ij-text-subtle'>Votre niveau estimé et votre plan de révision.</p>
 
           <div className='mt-4 flex items-center gap-4'>
             <div>
-              <p className='text-xs text-[#5f5f64]'>Votre niveau</p>
+              <p className='text-xs text-ij-text-subtle'>Votre niveau</p>
               <p className={`text-xl font-bold ${meta.color}`}>{result.level}</p>
             </div>
-            <div className='h-10 w-px bg-[#e6e6e1]' />
+            <div className='h-10 w-px bg-ij-border' />
             <div>
-              <p className='text-xs text-[#5f5f64]'>Score diagnostic</p>
-              <p className='text-xl font-bold text-[#111113]'>{result.score}/5 ({result.score_percent}%)</p>
+              <p className='text-xs text-ij-text-subtle'>Score diagnostic</p>
+              <p className='text-xl font-bold text-ij-text'>{result.score}/5 ({result.score_percent}%)</p>
             </div>
           </div>
 
-          <p className='mt-3 rounded-lg bg-[#f7f7f5] px-3 py-2 text-sm text-[#111113]'>{meta.message}</p>
+          <p className='mt-3 rounded-lg bg-ij-bg px-3 py-2 text-sm text-ij-text'>{meta.message}</p>
 
           {result.strengths.length > 0 && (
             <div className='mt-4'>
@@ -599,27 +599,27 @@ function Stage4Results({
         </div>
 
         {/* Plan */}
-        <div className='rounded-2xl border border-ij-accent/30 bg-[#ffffff] p-6 shadow-ij-card'>
-          <h2 className='[font-family:Georgia,serif] mb-1 text-lg font-bold text-[#111113]'>Votre plan personnalisé</h2>
-          <p className='mb-4 text-sm text-[#5f5f64]'>
+        <div className='rounded-2xl border border-ij-accent/30 bg-ij-surface p-6 shadow-ij-card'>
+          <h2 className='[font-family:Georgia,serif] mb-1 text-lg font-bold text-ij-text'>Votre plan personnalisé</h2>
+          <p className='mb-4 text-sm text-ij-text-subtle'>
             {result.plan.total_weeks} semaines de plan — examens 2027 — 8 janvier et juin
           </p>
 
           <div className='space-y-3'>
             {result.plan.phases.map((phase) => (
-              <div key={phase.phase_number} className='rounded-xl border border-[#e6e6e1] bg-[#ffffff]/50 p-4'>
+              <div key={phase.phase_number} className='rounded-xl border border-ij-border bg-ij-surface/50 p-4'>
                 <div className='mb-2 flex items-center gap-2'>
-                  <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>
+                  <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>
                     {phase.phase_number}
                   </span>
-                  <p className='font-semibold text-[#111113]'>{phase.name}</p>
-                  <span className='ml-auto text-xs text-[#5f5f64]'>
+                  <p className='font-semibold text-ij-text'>{phase.name}</p>
+                  <span className='ml-auto text-xs text-ij-text-subtle'>
                     {phase.duration_weeks > 0 ? `${phase.duration_weeks} sem.` : 'Adapté'}
                   </span>
                 </div>
                 <ul className='space-y-1'>
                   {phase.topics.map((t) => (
-                    <li key={t.id} className='flex items-start gap-2 text-xs text-[#111113]'>
+                    <li key={t.id} className='flex items-start gap-2 text-xs text-ij-text'>
                       <span className='mt-0.5 text-ij-accent'>•</span>
                       <span>
                         {t.name}
@@ -631,16 +631,16 @@ function Stage4Results({
                     </li>
                   ))}
                 </ul>
-                <p className='mt-2 text-xs text-[#5f5f64]'>{phase.daily_time_minutes} min par jour</p>
+                <p className='mt-2 text-xs text-ij-text-subtle'>{phase.daily_time_minutes} min par jour</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* CTA */}
-        <div className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-5'>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-wider text-[#5f5f64]'>Accès inclus</p>
-          <ul className='mb-4 space-y-1 text-sm text-[#111113]'>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-5'>
+          <p className='mb-1 text-xs font-semibold uppercase tracking-wider text-ij-text-subtle'>Accès inclus</p>
+          <ul className='mb-4 space-y-1 text-sm text-ij-text'>
             <li>✓ 7 jours d&apos;accès complet offerts à l&apos;inscription</li>
             <li>✓ Ensuite : 5 quiz et 5 flashcards par jour en gratuit, illimités en Premium</li>
             <li>✓ Flashcards avec révisions programmées</li>
@@ -654,7 +654,7 @@ function Stage4Results({
           </Button>
           <Button
             variant='outline'
-            className='mt-2 w-full border-[#e6e6e1] text-[#111113]'
+            className='mt-2 w-full border-ij-border text-ij-text'
             onClick={() => router.push('/dashboard/progression')}
           >
             Voir ma progression
@@ -672,28 +672,28 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
   return (
     <OnboardingScreenShell>
       <div className='w-full max-w-lg text-center'>
-        <h1 className='[font-family:Georgia,serif] mb-3 text-3xl font-bold text-[#111113]'>
+        <h1 className='[font-family:Georgia,serif] mb-3 text-3xl font-bold text-ij-text'>
           Bienvenue sur ExamenOPJ
         </h1>
-        <p className='mb-2 text-lg text-[#111113]'>
+        <p className='mb-2 text-lg text-ij-text'>
           Préparez votre examen OPJ avec un plan adapté à votre niveau.
         </p>
-        <p className='mb-8 text-sm text-[#5f5f64]'>
+        <p className='mb-8 text-sm text-ij-text-subtle'>
           Trois étapes pour construire votre plan de révision personnalisé.
         </p>
 
         <div className='mx-auto mb-8 max-w-xs space-y-3'>
-          <div className='flex items-center gap-3 rounded-lg bg-[#ffffff]/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>1</span>
-            <p className='text-sm text-[#111113]'>Votre situation actuelle</p>
+          <div className='flex items-center gap-3 rounded-lg bg-ij-surface/60 px-4 py-3 text-left'>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>1</span>
+            <p className='text-sm text-ij-text'>Votre situation actuelle</p>
           </div>
-          <div className='flex items-center gap-3 rounded-lg bg-[#ffffff]/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>2</span>
-            <p className='text-sm text-[#111113]'>Vos forces et faiblesses</p>
+          <div className='flex items-center gap-3 rounded-lg bg-ij-surface/60 px-4 py-3 text-left'>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>2</span>
+            <p className='text-sm text-ij-text'>Vos forces et faiblesses</p>
           </div>
-          <div className='flex items-center gap-3 rounded-lg bg-[#ffffff]/60 px-4 py-3 text-left'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-[#f7f7f5]'>3</span>
-            <p className='text-sm text-[#111113]'>5 questions diagnostic</p>
+          <div className='flex items-center gap-3 rounded-lg bg-ij-surface/60 px-4 py-3 text-left'>
+            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ij-accent text-xs font-bold text-ij-bg'>3</span>
+            <p className='text-sm text-ij-text'>5 questions diagnostic</p>
           </div>
         </div>
 
@@ -703,7 +703,7 @@ function Stage0Welcome({ onStart }: { onStart: () => void }) {
         >
           Commencer →
         </Button>
-        <p className='mt-3 text-xs text-[#5f5f64]'>Durée estimée : 2 minutes</p>
+        <p className='mt-3 text-xs text-ij-text-subtle'>Durée estimée : 2 minutes</p>
       </div>
     </OnboardingScreenShell>
   );
@@ -820,7 +820,7 @@ export function OnboardingFlow() {
           type='button'
           onClick={handleSkip}
           disabled={skipping}
-          className='inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#5f5f64] underline underline-offset-4 transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 disabled:opacity-50'
+          className='inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-ij-text-subtle underline underline-offset-4 transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50 disabled:opacity-50'
         >
           {skipping ? 'Un instant…' : 'Passer pour l’instant →'}
         </button>

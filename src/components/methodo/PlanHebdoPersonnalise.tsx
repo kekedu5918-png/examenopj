@@ -57,9 +57,9 @@ export function PlanHebdoPersonnalise({
     <>
       <section
         aria-label='Ta session et ta phase'
-        className='mt-8 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'
+        className='mt-8 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'
       >
-        <p className='text-base font-bold text-[#111113]'>
+        <p className='text-base font-bold text-ij-text'>
           {loaded ? (
             <>
               Session visée : {context.displayLabel}
@@ -72,7 +72,7 @@ export function PlanHebdoPersonnalise({
             'Session visée : …'
           )}
         </p>
-        <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+        <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
           Le plan ci-dessous suit cette session et cette phase — les mêmes que ta mission du jour
           et que le compte à rebours du site. En phase Simulations (dernière semaine), le plan
           passe en affûtage : aucune notion nouvelle, comme ta mission.

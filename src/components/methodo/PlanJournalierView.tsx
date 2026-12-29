@@ -22,8 +22,8 @@ export function PlanJournalierView({
 }) {
   return (
     <section aria-label='Plan personnalisé jour par jour' className='mt-10'>
-      <h2 className={`${SERIF} text-2xl font-bold text-[#111113]`}>Ton plan jour par jour — {cycleLabel}</h2>
-      <p className='mt-1 text-sm text-[#5f5f64]'>
+      <h2 className={`${SERIF} text-2xl font-bold text-ij-text`}>Ton plan jour par jour — {cycleLabel}</h2>
+      <p className='mt-1 text-sm text-ij-text-subtle'>
         Voici tes 14 prochains jours, jour par jour, à partir de la semaine type ci-dessus : un micro-exercice les jours de vacation, un partiel à ton premier repos, un sujet entier au grand repos quand la phase le prévoit, et du repos protégé. Charge
         plafonnée à {plan.plafondMinutes} min par semaine calendaire
         {plan.semaines.map((s) => ` · semaine du ${s.semaineDebut} : ${s.totalMinutes}/${s.plafondMinutes} min`).join('')}.
@@ -31,15 +31,15 @@ export function PlanJournalierView({
       {fullAccess ? (
         <ol className='mt-4 grid gap-3'>
           {plan.jours.map((j) => (
-            <li key={j.date} className='rounded-2xl border border-[#e6e6e1] bg-white p-4'>
+            <li key={j.date} className='rounded-2xl border border-ij-border bg-white p-4'>
               <div className='flex flex-wrap items-baseline justify-between gap-2'>
-                <p className={`${SERIF} text-base font-bold capitalize text-[#111113]`}>{j.label}</p>
-                <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-xs font-semibold text-ij-accent'>
+                <p className={`${SERIF} text-base font-bold capitalize text-ij-text`}>{j.label}</p>
+                <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-xs font-semibold text-ij-accent'>
                   {j.dureeMinutes > 0 ? `${j.dureeMinutes} min` : 'repos protégé'}
                   {j.plafonnee ? ' · plafonné' : ''}
                 </span>
               </div>
-              <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>{j.activite}</p>
+              <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>{j.activite}</p>
             </li>
           ))}
         </ol>

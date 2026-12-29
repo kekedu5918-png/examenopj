@@ -80,17 +80,17 @@ function Row({
   const displayedValue = useAnimatedValueText(value);
   return (
     <div className='flex gap-3 py-3 first:pt-0 last:pb-0'>
-      <span className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8efe9] text-ij-accent' aria-hidden>
+      <span className='mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent-soft text-ij-accent' aria-hidden>
         {icon}
       </span>
       <div className='min-w-0'>
-        <p className='text-[15px] leading-snug text-[#111113]'>
+        <p className='text-[15px] leading-snug text-ij-text'>
           <span className='font-semibold'>{label} : </span>
           <span className='font-bold tabular-nums' role='text' aria-label={value}>
             <span aria-hidden='true'>{displayedValue}</span>
           </span>
         </p>
-        <p className='mt-0.5 text-sm leading-relaxed text-[#5f5f64]'>{detail}</p>
+        <p className='mt-0.5 text-sm leading-relaxed text-ij-text-subtle'>{detail}</p>
       </div>
     </div>
   );
@@ -133,7 +133,7 @@ function SectionCount({ value, ariaLabel }: { value: number; ariaLabel: string }
   const displayed = useAnimatedCounter(value);
   return (
     <span
-      className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-bold tabular-nums text-ij-accent'
+      className='rounded-full bg-ij-accent-soft px-2 py-0.5 text-[13px] font-bold tabular-nums text-ij-accent'
       role='text'
       aria-label={ariaLabel}
     >
@@ -260,10 +260,10 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
     <section
       aria-label='Bilan de session et suite'
       data-testid='session-return-panel'
-      className={cn('w-full rounded-2xl border border-[#e6e6e1] bg-white px-5 py-5 text-left shadow-ij-card', className)}
+      className={cn('w-full rounded-2xl border border-ij-border bg-white px-5 py-5 text-left shadow-ij-card', className)}
     >
-      <h2 className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>Ce que cette session change</h2>
-      <div className='mt-3 divide-y divide-[#e6e6e1]'>
+      <h2 className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>Ce que cette session change</h2>
+      <div className='mt-3 divide-y divide-ij-border'>
         <Row
           icon={<CheckCircle2 className='size-4' />}
           label='Sécurisé'
@@ -292,8 +292,8 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
         />
       </div>
       {summary.namedErrors.length > 0 ? (
-        <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
-          <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
+        <div className='mt-4 border-t border-ij-border pt-4'>
+          <p className='flex items-center gap-2 text-[15px] font-semibold text-ij-text'>
             <ListChecks className='size-4 text-ij-accent' aria-hidden />
             Erreurs de cette session, une par une
             <SectionCount
@@ -301,15 +301,15 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
               ariaLabel={`${summary.namedErrors.length} à re-tester`}
             />
           </p>
-          <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+          <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
             Chacune est marquée « à re-tester » : elle ne passera « corrigée » qu’après un re-test
             réussi un autre jour, à froid.
           </p>
           <ul className='mt-3 space-y-2.5'>
             {summary.namedErrors.map((error) => (
-              <li key={error.itemKey} className='rounded-xl bg-[#f7f7f5] px-3.5 py-3'>
-                <p className='text-sm font-medium leading-snug text-[#111113]'>{error.label}</p>
-                <p className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#5f5f64]'>
+              <li key={error.itemKey} className='rounded-xl bg-ij-bg px-3.5 py-3'>
+                <p className='text-sm font-medium leading-snug text-ij-text'>{error.label}</p>
+                <p className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ij-text-subtle'>
                   <span>{error.pointLabel}</span>
                   {error.reference ? <span>· {error.reference}</span> : null}
                   <span className='rounded-full bg-white px-2 py-0.5 font-semibold text-ij-accent ring-1 ring-ij-accent/25'>
@@ -322,8 +322,8 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
         </div>
       ) : null}
       {retest.resolved.length > 0 ? (
-        <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
-          <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
+        <div className='mt-4 border-t border-ij-border pt-4'>
+          <p className='flex items-center gap-2 text-[15px] font-semibold text-ij-text'>
             <CheckCircle2 className='size-4 text-ij-accent' aria-hidden />
             Corrigées à froid
             <SectionCount
@@ -333,29 +333,29 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
           </p>
           <ul className='mt-2 space-y-1.5'>
             {retest.resolved.map((record) => (
-              <li key={record.itemKey} className='text-sm leading-relaxed text-[#111113]'>
+              <li key={record.itemKey} className='text-sm leading-relaxed text-ij-text'>
                 {record.label}{' '}
-                <span className='rounded-full bg-[#e8efe9] px-2 py-0.5 text-[13px] font-semibold text-ij-accent'>
+                <span className='rounded-full bg-ij-accent-soft px-2 py-0.5 text-[13px] font-semibold text-ij-accent'>
                   Corrigée
                 </span>
               </li>
             ))}
           </ul>
-          <p className='mt-1.5 text-sm text-[#5f5f64]'>
+          <p className='mt-1.5 text-sm text-ij-text-subtle'>
             Re-testées aujourd’hui après un échec d’un jour précédent, et réussies sans aide.
           </p>
         </div>
       ) : null}
       {retest.candidate && !retest.decided ? (
-        <div className='mt-4 rounded-xl border border-ij-accent/30 bg-[#f7f7f5] px-4 py-4'>
-          <p className='flex items-center gap-2 text-[15px] font-semibold text-[#111113]'>
+        <div className='mt-4 rounded-xl border border-ij-accent/30 bg-ij-bg px-4 py-4'>
+          <p className='flex items-center gap-2 text-[15px] font-semibold text-ij-text'>
             <Sparkles className='size-4 text-ij-accent' aria-hidden />
             Une session ciblée demain ?
           </p>
-          <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+          <p className='mt-1.5 text-sm leading-relaxed text-ij-text'>
             {retest.candidate.justification}.
           </p>
-          <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+          <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
             Si tu acceptes, elle prend la place d’un bloc de ta mission de demain — rien ne
             s’ajoute, et tes cartes dues gardent la priorité. Aucune heure imposée : elle
             t’attendra au tableau de bord.
@@ -371,7 +371,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
             <button
               type='button'
               onClick={() => decideTomorrow(false)}
-              className='min-h-11 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#111113] ring-1 ring-[#e6e6e1] transition hover:bg-[#f7f7f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              className='min-h-11 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ij-text ring-1 ring-ij-border transition hover:bg-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Non merci
             </button>
@@ -379,7 +379,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
         </div>
       ) : null}
       {retest.decided ? (
-        <p className='mt-4 rounded-xl bg-[#e8efe9] px-4 py-3 text-sm leading-relaxed text-[#111113]'>
+        <p className='mt-4 rounded-xl bg-ij-accent-soft px-4 py-3 text-sm leading-relaxed text-ij-text'>
           {retest.decided === 'accepted'
             ? 'C’est noté : la session ciblée sera dans ta mission de demain, à la place d’un bloc. Tes cartes dues gardent la priorité.'
             : 'C’est noté, sans pénalité : ce point ne te sera pas reproposé pendant 7 jours.'}
@@ -397,7 +397,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
         </button>
       )}
       {nextAction.detail ? (
-        <p className='mt-2 text-center text-sm text-[#5f5f64]'>{nextAction.detail}</p>
+        <p className='mt-2 text-center text-sm text-ij-text-subtle'>{nextAction.detail}</p>
       ) : null}
     </section>
   );

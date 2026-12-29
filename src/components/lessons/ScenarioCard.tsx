@@ -24,7 +24,7 @@ function DifficultyStars({ level }: { level: ScenarioDifficulty }) {
           key={n}
           className={cn(
             'h-3.5 w-3.5',
-            n <= level ? 'fill-ij-warning text-ij-warning' : 'text-ds-border',
+            n <= level ? 'fill-ij-warning text-ij-warning' : 'text-ij-border',
           )}
           aria-hidden
         />
@@ -68,16 +68,16 @@ export function ScenarioCard({
 
       <div className='space-y-3 px-4 py-4'>
         <div>
-          <p className='text-[10px] font-semibold uppercase tracking-wide text-ds-text-muted'>
+          <p className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted'>
             Situation
           </p>
-          <p className='mt-1 text-sm leading-relaxed text-ds-text-primary'>{situation}</p>
+          <p className='mt-1 text-sm leading-relaxed text-ij-text'>{situation}</p>
         </div>
         <div>
-          <p className='text-[10px] font-semibold uppercase tracking-wide text-ds-text-muted'>
+          <p className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted'>
             Question
           </p>
-          <p className='mt-1 text-sm font-medium leading-relaxed text-ds-text-primary'>{question}</p>
+          <p className='mt-1 text-sm font-medium leading-relaxed text-ij-text'>{question}</p>
         </div>
 
         <button
@@ -88,7 +88,7 @@ export function ScenarioCard({
           }}
           aria-expanded={open}
           aria-controls={contentId}
-          className='flex w-full items-center justify-between gap-2 rounded-lg border border-ds-border bg-ds-bg-primary/60 px-3 py-2 text-left text-sm font-medium text-ds-accent transition-colors hover:bg-ds-bg-elevated '
+          className='flex w-full items-center justify-between gap-2 rounded-lg border border-ij-border bg-ij-bg/60 px-3 py-2 text-left text-sm font-medium text-ij-accent transition-colors hover:bg-ij-surface-2 '
         >
           {open ? 'Masquer la correction' : 'Voir la correction'}
           <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -106,7 +106,7 @@ export function ScenarioCard({
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className='overflow-hidden'
             >
-              <div className='rounded-lg border border-ds-border bg-ds-bg-secondary/80 px-3 py-3 text-sm leading-relaxed text-ds-text-primary'>
+              <div className='rounded-lg border border-ij-border bg-ij-surface/80 px-3 py-3 text-sm leading-relaxed text-ij-text'>
                 {answer}
               </div>
 
@@ -131,7 +131,7 @@ export function ScenarioCard({
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className='mt-3 text-center text-xs text-ds-text-muted'
+                  className='mt-3 text-center text-xs text-ij-text-muted'
                 >
                   {selfCheck === 'correct'
                     ? 'Bravo — ancrage mémoriel renforcé.'

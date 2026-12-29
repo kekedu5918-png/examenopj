@@ -16,14 +16,14 @@ export function ContentPremiumOverlay({ title, description, children }: ContentP
       <div aria-hidden className='pointer-events-none max-h-[70vh] select-none overflow-hidden blur-[2px] opacity-[0.22]'>
         {children}
       </div>
-      <div className='absolute inset-0 flex items-center justify-center bg-[#f7f7f5]/85 px-4 py-16'>
-        <div className='max-w-md rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-8 text-center shadow-ij-card'>
+      <div className='absolute inset-0 flex items-center justify-center bg-ij-bg/85 px-4 py-16'>
+        <div className='max-w-md rounded-2xl border border-ij-border bg-ij-surface p-8 text-center shadow-ij-card'>
           <p className='text-xs font-semibold uppercase tracking-widest text-ij-accent'>Premium</p>
-          <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>{title}</h2>
-          <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>{description}</p>
+          <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-ij-text'>{title}</h2>
+          <p className='mt-3 text-sm leading-relaxed text-ij-text-subtle'>{description}</p>
           <Link
             href='/pricing'
-            className='mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95'
+            className='mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-text px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95'
           >
             Voir les offres et l&apos;essai gratuit
           </Link>

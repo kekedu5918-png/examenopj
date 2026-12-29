@@ -54,7 +54,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
             title='Épreuve 1 — la profondeur, en Premium'
             description='La méthode de base DPG/DPS (squelette du devoir, ordre matériel – moral – légal, PRQC, phrases imposées) est gratuite sur la page Méthodologie épreuve 1. Ici, le Premium débloque la profondeur : plans types détaillés, phrases types complètes et exemples annotés.'
           >
-            <div className='min-h-[80vh] bg-ds-bg-primary ' />
+            <div className='min-h-[80vh] bg-ij-bg ' />
           </ContentPremiumOverlay>
         </InteriorPageShell>
       );
@@ -78,7 +78,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
             title='Épreuve 2 — la profondeur, en Premium'
             description='La méthode de base de l’articulation (définition, forme du tableau, règle des qualifications Q, barème) est gratuite sur la page Méthodologie épreuve 2. Ici, le Premium débloque la profondeur : catalogue complet des cartouches modèles, exemples et corrigés complets, rapport de synthèse détaillé.'
           >
-            <div className='min-h-[80vh] bg-ds-bg-primary ' />
+            <div className='min-h-[80vh] bg-ij-bg ' />
           </ContentPremiumOverlay>
         </InteriorPageShell>
       );
@@ -209,7 +209,7 @@ export default async function EpreuveDetailPage({ params }: { params: { slug: st
           title='Épreuve 3 — la profondeur, en Premium'
           description='La méthode de base de l’oral (forme de l’épreuve, trame en 3 temps et aide-mémoire en 5 blocs, découpage des 40 minutes de préparation, conduite pendant les questions) est gratuite ci-dessus et sur la page Méthodologie épreuve 3. Ici, le Premium débloque la profondeur : sujets complets, attendus détaillés et simulation d’entraînement.'
         >
-          <div className='min-h-[80vh] bg-ds-bg-primary ' />
+          <div className='min-h-[80vh] bg-ij-bg ' />
         </ContentPremiumOverlay>
       ) : (
         <Epreuve3Layout wrapWithShell={false} />

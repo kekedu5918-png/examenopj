@@ -12,15 +12,15 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
   const manquantes = items.filter((i) => !i.trouvee).length;
 
   return (
-    <div className='rounded-xl border border-ij-accent/25 bg-[#e8efe9] p-5 print:hidden'>
+    <div className='rounded-xl border border-ij-accent/25 bg-ij-accent-soft p-5 print:hidden'>
       <h3 className='font-display text-sm font-bold uppercase tracking-wide text-ij-accent'>
         Corrigé-type — {titreModele}
       </h3>
-      <p className='mt-2 text-xs text-[#5f5f64]'>
-        Je compare tes <strong className='text-[#111113]'>titres de cartouches</strong> à ceux du modèle, sans tenir compte des majuscules ni des accents.
+      <p className='mt-2 text-xs text-ij-text-subtle'>
+        Je compare tes <strong className='text-ij-text'>titres de cartouches</strong> à ceux du modèle, sans tenir compte des majuscules ni des accents.
         Ce n’est pas une note officielle : c’est un repère pour voir ce que tu as oublié et ce qui est dans le désordre.
       </p>
-      <p className='mt-2 text-sm text-[#111113]'>
+      <p className='mt-2 text-sm text-ij-text'>
         {manquantes === 0 ? (
           <span className='text-ij-accent'>Tous les titres du modèle sont là : beau travail.</span>
         ) : (
@@ -40,7 +40,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
           <li
             key={it.ordreRef}
             className={`flex gap-2 rounded-lg border px-2 py-1.5 ${
-              it.trouvee ? 'border-ij-accent/25 bg-white text-ij-accent' : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113]'
+              it.trouvee ? 'border-ij-accent/25 bg-white text-ij-accent' : 'border-ij-border bg-ij-surface text-ij-text'
             }`}
           >
             <span className='shrink-0 font-mono text-xs opacity-70'>{it.ordreRef}.</span>

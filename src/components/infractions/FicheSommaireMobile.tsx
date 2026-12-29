@@ -135,7 +135,7 @@ export function FicheSommaireMobile({
         <div
           aria-hidden
           data-testid='fiche-sommaire-scroll-hint'
-          className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#f7f7f5] via-[#f7f7f5]/90 to-transparent pl-8 pr-1'
+          className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-ij-bg via-ij-bg/90 to-transparent pl-8 pr-1'
         >
           <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow'>
             <ChevronRight className='h-4 w-4' />

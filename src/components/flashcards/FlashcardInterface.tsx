@@ -19,7 +19,7 @@ import { splitRecapElements } from '@/utils/recap-bullets';
 import { FlashcardRichText } from './flashcard-rich-text';
 import type { FlashcardFacet, PreparedFlashcard } from './types';
 
-const VERSO_TEXT = 'text-[15px] leading-snug tracking-normal text-[#111113] sm:text-base sm:leading-relaxed';
+const VERSO_TEXT = 'text-[15px] leading-snug tracking-normal text-ij-text sm:text-base sm:leading-relaxed';
 
 const flipTransition = { type: 'spring' as const, stiffness: 280, damping: 28 };
 
@@ -41,11 +41,11 @@ const facetBadge: Record<FlashcardFacet, { text: string; className: string }> = 
   },
   materielMoral: {
     text: 'MATÉRIEL + MORAL',
-    className: 'bg-[#e8efe9] text-ij-accent border-ij-accent/35',
+    className: 'bg-ij-accent-soft text-ij-accent border-ij-accent/35',
   },
   legal: {
     text: 'DÉFINITION + CADRE LÉGAL',
-    className: 'bg-[#e8efe9] text-ij-accent border-ij-accent/35',
+    className: 'bg-ij-accent-soft text-ij-accent border-ij-accent/35',
   },
 };
 
@@ -73,12 +73,12 @@ type FlashcardInterfaceProps = {
 };
 
 function VersoContent({ verso }: { verso: FlashcardVersoResponse | null }) {
-  if (!verso) return <p className={`${VERSO_TEXT} text-[#5f5f64]`}>—</p>;
+  if (!verso) return <p className={`${VERSO_TEXT} text-ij-text-subtle`}>—</p>;
   if (verso.richText?.trim()) {
     return (
       <FlashcardRichText
         text={verso.richText}
-        className={`${VERSO_TEXT} [&_p]:mb-2 [&_p]:text-[#111113] [&_strong]:text-[#111113]`}
+        className={`${VERSO_TEXT} [&_p]:mb-2 [&_p]:text-ij-text [&_strong]:text-ij-text`}
       />
     );
   }
@@ -86,14 +86,14 @@ function VersoContent({ verso }: { verso: FlashcardVersoResponse | null }) {
     verso.facet === 'moral'
       ? verso.lines.flatMap((line) => splitRecapElements(line.trim()))
       : verso.lines;
-  if (lines.length === 0) return <p className={`${VERSO_TEXT} text-[#5f5f64]`}>—</p>;
+  if (lines.length === 0) return <p className={`${VERSO_TEXT} text-ij-text-subtle`}>—</p>;
   if (verso.facet === 'moral' && lines.length <= 1) {
-    return <FlashcardRichText text={lines[0]!} className={`${VERSO_TEXT} [&_p]:text-[#111113]`} />;
+    return <FlashcardRichText text={lines[0]!} className={`${VERSO_TEXT} [&_p]:text-ij-text`} />;
   }
   return (
     <ul className='list-none space-y-3'>
       {lines.map((line, i) => (
-        <li key={i} className='flex gap-3 border-b border-[#e6e6e1] pb-3 last:border-b-0 last:pb-0'>
+        <li key={i} className='flex gap-3 border-b border-ij-border pb-3 last:border-b-0 last:pb-0'>
           <span className='mt-0.5 shrink-0 text-lg leading-none text-ij-accent' aria-hidden>•</span>
           <div className={`min-w-0 flex-1 break-words ${VERSO_TEXT}`}>
             <FlashcardRichText text={line} inline />
@@ -166,7 +166,7 @@ export function FlashcardInterface({
 
   const isProcedure = card.domaine === 'Procédure pénale';
   const b = isProcedure
-    ? { text: 'PROCÉDURE', className: 'bg-[#e8efe9] text-ij-accent border-ij-accent/35' }
+    ? { text: 'PROCÉDURE', className: 'bg-ij-accent-soft text-ij-accent border-ij-accent/35' }
     : facetBadge[facet];
   const progressPct = total > 0 ? ((counts.know + counts.review + counts.dontKnow) / total) * 100 : 0;
 
@@ -184,7 +184,7 @@ export function FlashcardInterface({
       <div className='mb-4'>
         {/* Progress bar */}
         <div className='mb-3 flex items-center gap-3'>
-          <div className='h-1.5 flex-1 overflow-hidden rounded-full bg-[#ffffff]'>
+          <div className='h-1.5 flex-1 overflow-hidden rounded-full bg-ij-surface'>
             <motion.div
               className='h-full w-full origin-left rounded-full bg-ij-accent'
               initial={false}
@@ -192,15 +192,15 @@ export function FlashcardInterface({
               transition={{ duration: shouldReduce ? 0 : 0.4, ease: [...FLUIDITE_EASE] }}
             />
           </div>
-          <span className='text-xs font-medium text-[#5f5f64]'>{index + 1}/{total}</span>
+          <span className='text-xs font-medium text-ij-text-subtle'>{index + 1}/{total}</span>
         </div>
 
         {/* Compteurs */}
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-2'>
-            <span className='rounded-full bg-[#ffffff] px-2.5 py-1 text-xs text-[#5f5f64]'>{themeLabel}</span>
+            <span className='rounded-full bg-ij-surface px-2.5 py-1 text-xs text-ij-text-subtle'>{themeLabel}</span>
             {prepared.due ? (
-              <span className='rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2.5 py-1 text-xs font-bold text-ij-accent'>
+              <span className='rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-1 text-xs font-bold text-ij-accent'>
                 À revoir aujourd’hui
               </span>
             ) : null}
@@ -242,36 +242,36 @@ export function FlashcardInterface({
             {/* Fond blanc H */}
             <div className='absolute inset-0 bg-white' />
             {/* Top highlight */}
-            <div className='absolute left-0 right-0 top-0 h-px bg-[#e8efe9]' />
+            <div className='absolute left-0 right-0 top-0 h-px bg-ij-accent-soft' />
             {/* Border */}
-            <div className='absolute inset-0 rounded-3xl ring-1 ring-[#e6e6e1]' />
+            <div className='absolute inset-0 rounded-3xl ring-1 ring-ij-border' />
 
             <div className='relative z-10 flex h-full flex-col p-6'>
               <div className='flex items-start justify-between gap-2'>
-                <span className='rounded-full bg-[#ffffff] px-2.5 py-0.5 text-xs font-semibold text-[#111113]'>{themeLabel}</span>
+                <span className='rounded-full bg-ij-surface px-2.5 py-0.5 text-xs font-semibold text-ij-text'>{themeLabel}</span>
                 <span className={cn('rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wider', b.className)}>
                   {b.text}
                 </span>
               </div>
 
               <div className='flex flex-1 flex-col items-center justify-center gap-5 px-2 py-4'>
-                <h3 className='[font-family:Georgia,serif] text-center text-[26px] font-bold leading-tight tracking-tight text-[#111113]'>{card.nom}</h3>
+                <h3 className='[font-family:Georgia,serif] text-center text-[26px] font-bold leading-tight tracking-tight text-ij-text'>{card.nom}</h3>
 
                 {card.legal?.trim() ? (
-                  <div className='w-full max-w-sm rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-center'>
-                    <p className='text-[10px] font-bold uppercase tracking-widest text-[#5f5f64]'>Cadre légal</p>
-                    <div className='mt-2 max-h-32 overflow-y-auto text-xs leading-relaxed text-[#111113] [-webkit-overflow-scrolling:touch]'>
-                      <FlashcardRichText text={card.legal.trim()} className='[&_em]:text-[#111113] [&_p]:text-[#111113]' />
+                  <div className='w-full max-w-sm rounded-2xl border border-ij-border bg-ij-surface px-4 py-3 text-center'>
+                    <p className='text-[10px] font-bold uppercase tracking-widest text-ij-text-subtle'>Cadre légal</p>
+                    <div className='mt-2 max-h-32 overflow-y-auto text-xs leading-relaxed text-ij-text [-webkit-overflow-scrolling:touch]'>
+                      <FlashcardRichText text={card.legal.trim()} className='[&_em]:text-ij-text [&_p]:text-ij-text' />
                     </div>
                   </div>
                 ) : null}
 
-                <p className='max-w-xs text-center text-sm font-medium text-[#5f5f64]'>
+                <p className='max-w-xs text-center text-sm font-medium text-ij-text-subtle'>
                   {isProcedure ? 'Formulez la réponse de tête, puis retournez la carte.' : `${facetFrontChallenge[facet]} Formulez-la de tête avant de retourner.`}
                 </p>
               </div>
 
-              <div className='flex items-center justify-center gap-2 text-xs text-[#5f5f64]'>
+              <div className='flex items-center justify-center gap-2 text-xs text-ij-text-subtle'>
                 <motion.span
                   animate={shouldReduce ? {} : { opacity: [0.4, 1, 0.4] }}
                   transition={{ duration: 2, repeat: Infinity }}
@@ -283,7 +283,7 @@ export function FlashcardInterface({
                     ? 'Chargement du verso…'
                     : revealError
                       ? revealError
-                      : <>Après avoir formulé : appuyer ou <kbd className='rounded border border-[#e6e6e1] bg-[#ffffff] px-1 font-mono text-[10px]'>Espace</kbd> pour retourner</>}
+                      : <>Après avoir formulé : appuyer ou <kbd className='rounded border border-ij-border bg-ij-surface px-1 font-mono text-[10px]'>Espace</kbd> pour retourner</>}
                 </span>
               </div>
             </div>
@@ -295,8 +295,8 @@ export function FlashcardInterface({
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             <div className='absolute inset-0 bg-white' />
-            <div className='absolute left-0 right-0 top-0 h-[2px] bg-[#e8efe9]' />
-            <div className='absolute inset-0 rounded-3xl ring-1 ring-[#e6e6e1]' />
+            <div className='absolute left-0 right-0 top-0 h-[2px] bg-ij-accent-soft' />
+            <div className='absolute inset-0 rounded-3xl ring-1 ring-ij-border' />
 
             <div className='relative z-10 flex h-full flex-col p-6'>
               <div className='mb-4 flex justify-center'>
@@ -310,7 +310,7 @@ export function FlashcardInterface({
               </div>
 
               {verso?.versoFooter?.trim() ? (
-                <div className='mt-3 shrink-0 border-t border-[#e6e6e1] pt-3 text-center text-xs leading-snug text-[#5f5f64]'>
+                <div className='mt-3 shrink-0 border-t border-ij-border pt-3 text-center text-xs leading-snug text-ij-text-subtle'>
                   <FlashcardRichText text={verso.versoFooter.trim()} className='[&_p]:mb-1 [&_p]:last:mb-0' />
                 </div>
               ) : null}
@@ -326,7 +326,7 @@ export function FlashcardInterface({
         animate={{ opacity: flipped ? 1 : 0, y: flipped ? 0 : 8, pointerEvents: flipped ? 'auto' : 'none' }}
         transition={{ duration: shouldReduce ? 0 : 0.25 }}
       >
-        <p className='mb-3 text-center text-xs text-[#5f5f64]'>Comment ça s&apos;est passé ?</p>
+        <p className='mb-3 text-center text-xs text-ij-text-subtle'>Comment ça s&apos;est passé ?</p>
         <div className='grid grid-cols-3 gap-2.5'>
           <button
             type='button'
@@ -363,7 +363,7 @@ export function FlashcardInterface({
         <button
           type='button'
           onClick={onPrevious}
-          className='inline-flex items-center gap-1.5 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-xs text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113]'
+          className='inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-surface px-3 py-2.5 text-xs text-ij-text-subtle transition hover:bg-ij-surface-3 hover:text-ij-text'
         >
           <ChevronLeft className='size-3.5' aria-hidden />
           Précédente
@@ -371,7 +371,7 @@ export function FlashcardInterface({
         <button
           type='button'
           onClick={onRandom}
-          className='inline-flex items-center gap-1.5 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-xs text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113]'
+          className='inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-surface px-3 py-2.5 text-xs text-ij-text-subtle transition hover:bg-ij-surface-3 hover:text-ij-text'
         >
           <Shuffle className='size-3.5' aria-hidden />
           Aléatoire
@@ -379,7 +379,7 @@ export function FlashcardInterface({
         <button
           type='button'
           onClick={onNext}
-          className='inline-flex items-center gap-1.5 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-xs text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113]'
+          className='inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-surface px-3 py-2.5 text-xs text-ij-text-subtle transition hover:bg-ij-surface-3 hover:text-ij-text'
         >
           Suivante
           <ChevronRight className='size-3.5' aria-hidden />

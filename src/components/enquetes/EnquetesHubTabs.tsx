@@ -32,9 +32,9 @@ const PARCOURS_STYLE: Record<
     step: 'text-ij-danger',
   },
   bravo: {
-    bubble: 'bg-[#e8efe9] border-ij-accent/40 text-ij-accent',
+    bubble: 'bg-ij-accent-soft border-ij-accent/40 text-ij-accent',
     ring: 'ring-ij-accent/30',
-    label: 'bg-[#e8efe9] text-ij-accent border-ij-accent/30',
+    label: 'bg-ij-accent-soft text-ij-accent border-ij-accent/30',
     step: 'text-ij-accent',
   },
   charlie: {
@@ -59,11 +59,11 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
   return (
     <div className='space-y-10'>
       {/* Bulles fil conducteur */}
-      <div className='rounded-3xl border border-[#e6e6e1] bg-white p-6 md:p-8'>
+      <div className='rounded-3xl border border-ij-border bg-white p-6 md:p-8'>
         <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-ij-accent/90'>Parcours de formation — dans l’ordre</p>
-        <p className='mx-auto mt-2 max-w-xl text-center text-sm text-[#111113]'>
-          Fais-les dans l’ordre, comme en formation : <strong className='text-[#111113]'>Alpha</strong>, puis{' '}
-          <strong className='text-[#111113]'>Bravo</strong>, puis <strong className='text-[#111113]'>Charly</strong>. Tu exploreras
+        <p className='mx-auto mt-2 max-w-xl text-center text-sm text-ij-text'>
+          Fais-les dans l’ordre, comme en formation : <strong className='text-ij-text'>Alpha</strong>, puis{' '}
+          <strong className='text-ij-text'>Bravo</strong>, puis <strong className='text-ij-text'>Charly</strong>. Tu exploreras
           le reste du catalogue après.
         </p>
 
@@ -74,7 +74,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
               <Fragment key={e.id}>
                 {i > 0 ? (
                   <ArrowRight
-                    className='hidden h-7 w-7 shrink-0 rotate-90 text-[#5f5f64] md:block md:rotate-0'
+                    className='hidden h-7 w-7 shrink-0 rotate-90 text-ij-text-subtle md:block md:rotate-0'
                     aria-hidden
                   />
                 ) : null}
@@ -94,7 +94,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   </div>
                   <Link
                     href={`/enquetes/${e.id}`}
-                    className='mt-2 inline-flex min-h-11 items-center text-center text-sm font-bold text-[#111113] underline-offset-4 transition hover:text-ij-accent hover:underline'
+                    className='mt-2 inline-flex min-h-11 items-center text-center text-sm font-bold text-ij-text underline-offset-4 transition hover:text-ij-accent hover:underline'
                   >
                     {e.titre.replace(/^Enquête \w+ — /, '')}
                   </Link>
@@ -115,13 +115,13 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
       </div>
 
       {/* Tableau comparatif */}
-      <div className='overflow-x-auto rounded-2xl border border-[#e6e6e1] bg-[#ffffff]'>
+      <div className='overflow-x-auto rounded-2xl border border-ij-border bg-ij-surface'>
         <table className='w-full min-w-[520px] border-collapse text-left text-sm'>
-          <caption className='border-b border-[#e6e6e1] bg-[#e8efe9] px-4 py-3 text-left text-xs font-bold uppercase tracking-widest text-ij-accent'>
+          <caption className='border-b border-ij-border bg-ij-accent-soft px-4 py-3 text-left text-xs font-bold uppercase tracking-widest text-ij-accent'>
             Synthèse rapide — les trois du parcours
           </caption>
           <thead>
-            <tr className='border-b border-[#e6e6e1] text-xs uppercase tracking-wide text-[#111113]'>
+            <tr className='border-b border-ij-border text-xs uppercase tracking-wide text-ij-text'>
               <th className='px-4 py-3 font-semibold'>Enquête</th>
               <th className='px-4 py-3 font-semibold'>Thème</th>
               <th className='px-4 py-3 font-semibold'>Cadre procédural</th>
@@ -133,7 +133,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
             {trio.map((e) => {
               const st = PARCOURS_STYLE[e.id] ?? PARCOURS_STYLE.alpha;
               return (
-                <tr key={e.id} className='border-b border-[#e6e6e1] last:border-0'>
+                <tr key={e.id} className='border-b border-ij-border last:border-0'>
                   <td className='px-4 py-3'>
                     <span
                       className={cn(
@@ -144,8 +144,8 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                       {e.code}
                     </span>
                   </td>
-                  <td className='max-w-[200px] px-4 py-3 text-[#111113]'>{e.themeCourt ?? '—'}</td>
-                  <td className='px-4 py-3 text-[#111113]'>{e.cadre}</td>
+                  <td className='max-w-[200px] px-4 py-3 text-ij-text'>{e.themeCourt ?? '—'}</td>
+                  <td className='px-4 py-3 text-ij-text'>{e.cadre}</td>
                   <td className='px-4 py-3'>
                     {e.premium ? (
                       <span className='rounded-full border border-ij-warning/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
@@ -182,7 +182,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
         </Link>
         <Link
           href='/epreuves/epreuve-2'
-          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
+          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-ij-border bg-ij-surface px-4 py-2.5 font-semibold text-ij-text transition hover:bg-ij-surface-3'
         >
           <ClipboardCheck className='h-4 w-4' aria-hidden />
           Fiche Épreuve 2
@@ -204,7 +204,7 @@ function MemosPanel() {
     },
     {
       title: 'PRQC — Épreuve 1',
-      color: 'border-ij-accent/35 bg-[#e8efe9]',
+      color: 'border-ij-accent/35 bg-ij-accent-soft',
       accent: 'text-ij-accent',
       body: 'Pour qualifier, cite les éléments mot pour mot, depuis le référentiel infractions.',
       href: '/infractions',
@@ -212,7 +212,7 @@ function MemosPanel() {
     },
     {
       title: 'Articulation guidée',
-      color: 'border-ij-accent/35 bg-[#e8efe9]',
+      color: 'border-ij-accent/35 bg-ij-accent-soft',
       accent: 'text-ij-accent',
       body: 'Les modèles d’Alpha et de Bravo, débloqués après validation — puis à toi de jouer en chronométré.',
       href: '/entrainement/articulation',
@@ -242,15 +242,15 @@ function MemosPanel() {
             )}
           >
             <div className='flex items-start gap-3'>
-              <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e6e6e1] bg-[#111113]/20'>
+              <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ij-border bg-ij-text/20'>
                 <Table2 className={cn('h-5 w-5', m.accent)} aria-hidden />
               </span>
               <div className='min-w-0'>
                 <h3 className={cn('font-display text-lg font-bold', m.accent)}>{m.title}</h3>
-                <p className='mt-2 text-sm leading-relaxed text-[#111113]'>{m.body}</p>
+                <p className='mt-2 text-sm leading-relaxed text-ij-text'>{m.body}</p>
                 <Link
                   href={m.href}
-                  className='mt-3 inline-flex min-h-11 items-center gap-1 px-1 text-sm font-semibold text-[#111113] underline-offset-2 hover:underline'
+                  className='mt-3 inline-flex min-h-11 items-center gap-1 px-1 text-sm font-semibold text-ij-text underline-offset-2 hover:underline'
                 >
                   {m.cta}
                   <ArrowRight className='h-4 w-4' aria-hidden />
@@ -281,7 +281,7 @@ function MemosPanel() {
             depuis ton cahier de brouillon.
           </p>
           <p>
-            <Link href='/entrainement/recapitulatif' className='inline-flex min-h-10 items-center px-1 font-semibold text-[#111113] underline'>
+            <Link href='/entrainement/recapitulatif' className='inline-flex min-h-10 items-center px-1 font-semibold text-ij-text underline'>
               Tableau récap
             </Link>{' '}
             pour l’entraînement flash.
@@ -289,7 +289,7 @@ function MemosPanel() {
         </MethodoRappel>
       </div>
 
-      <p className='text-center text-xs text-[#5f5f64]'>
+      <p className='text-center text-xs text-ij-text-subtle'>
         Rappels de méthode :{' '}
         <Link href='/entrainement' className='inline-flex min-h-10 items-center px-1 text-ij-accent underline-offset-2 hover:underline'>
           hub Entraînement
@@ -324,21 +324,21 @@ export function EnquetesHubTabs({ enquetes }: { enquetes: EnqueteMeta[] }) {
               className={cn(
                 'flex flex-1 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition sm:min-w-[160px] sm:flex-initial',
                 active
-                  ? 'border-ij-accent/50 bg-[#e8efe9] shadow-ij-card shadow-[#111113]/10 ring-1 ring-ij-accent/30'
-                  : 'border-[#e6e6e1] bg-[#ffffff] hover:border-[#c9c9c2] hover:bg-[#f1f1ee]',
+                  ? 'border-ij-accent/50 bg-ij-accent-soft shadow-ij-card shadow-ij-text/10 ring-1 ring-ij-accent/30'
+                  : 'border-ij-border bg-ij-surface hover:border-ij-border-medium hover:bg-ij-surface-3',
               )}
             >
               <span
                 className={cn(
                   'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border',
-                  active ? 'border-ij-accent/40 bg-[#e8efe9] text-ij-accent' : 'border-[#e6e6e1] bg-[#111113]/20 text-[#111113]',
+                  active ? 'border-ij-accent/40 bg-ij-accent-soft text-ij-accent' : 'border-ij-border bg-ij-text/20 text-ij-text',
                 )}
               >
                 <Icon className='h-5 w-5' aria-hidden />
               </span>
               <span className='min-w-0'>
-                <span className='block text-sm font-bold text-[#111113]'>{t.label}</span>
-                <span className='text-xs text-[#111113]'>{t.short}</span>
+                <span className='block text-sm font-bold text-ij-text'>{t.label}</span>
+                <span className='text-xs text-ij-text'>{t.short}</span>
               </span>
             </button>
           );
@@ -350,8 +350,8 @@ export function EnquetesHubTabs({ enquetes }: { enquetes: EnqueteMeta[] }) {
         {tab === 'catalogue' ? (
           <div className='space-y-6'>
             <div>
-              <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>Toutes les enquêtes</h2>
-              <p className='mt-2 max-w-2xl text-sm text-[#111113]'>
+              <h2 className='[font-family:Georgia,serif] text-xl font-bold text-ij-text md:text-2xl'>Toutes les enquêtes</h2>
+              <p className='mt-2 max-w-2xl text-sm text-ij-text'>
                 Toutes les planches et les fiches pédagogiques. Utilise les filtres si tu veux ne travailler que la
                 flagrance, le préliminaire ou un changement de cadre.
               </p>

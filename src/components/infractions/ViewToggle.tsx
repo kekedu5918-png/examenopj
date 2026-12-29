@@ -35,7 +35,7 @@ export function ViewToggle({ className, mode, onChange }: Props) {
   return (
     <div
       className={cn(
-        'grid w-full max-w-md grid-cols-3 rounded-full border border-[#e6e6e1] bg-[#ffffff] p-1 sm:inline-flex sm:w-auto',
+        'grid w-full max-w-md grid-cols-3 rounded-full border border-ij-border bg-ij-surface p-1 sm:inline-flex sm:w-auto',
         className,
       )}
       role='tablist'
@@ -52,7 +52,7 @@ export function ViewToggle({ className, mode, onChange }: Props) {
             onClick={() => onChange(id)}
             className={cn(
               'inline-flex min-h-11 items-center justify-center rounded-full px-3 py-2 font-ij-sans text-sm font-semibold transition-colors duration-150 sm:px-4',
-              active ? 'bg-ij-accent text-[#f7f7f5]' : 'text-[#6b6b70] hover:text-[#111113]',
+              active ? 'bg-ij-accent text-ij-bg' : 'text-ij-text-muted hover:text-ij-text',
             )}
           >
             <span aria-hidden className='mr-1.5'>

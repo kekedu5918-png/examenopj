@@ -15,9 +15,9 @@ export default function InfractionsError({
       reset={reset}
       logTag='infractions'
       title='Impossible de charger les infractions'
-      message='La liste des infractions n’a pas pu s’afficher. Réessaie, ou reviens au référentiel complet.'
-      backHref='/infractions'
-      backLabel='Retour au référentiel'
+      message='Le référentiel des infractions n’a pas pu s’afficher. Réessaie, ou poursuis avec les fondamentaux : les cours restent lisibles, sans le référentiel.'
+      backHref='/fondamentaux'
+      backLabel='Lire les fondamentaux'
     />
   );
 }

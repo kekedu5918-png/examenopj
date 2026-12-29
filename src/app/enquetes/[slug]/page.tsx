@@ -65,7 +65,7 @@ function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
 
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
-      <nav className='mb-8 text-sm text-[#5f5f64]'>
+      <nav className='mb-8 text-sm text-ij-text-subtle'>
         <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
           Cours
         </Link>
@@ -74,54 +74,54 @@ function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
           Enquêtes
         </Link>
         <span className='mx-2'>/</span>
-        <span className='text-[#5f5f64]'>{enquete.code}</span>
+        <span className='text-ij-text-subtle'>{enquete.code}</span>
       </nav>
 
-      <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
+      <header className='mb-8 border-b border-ij-border pb-8'>
         {enquete.themeCourt ? (
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
             Parcours enquête — {enquete.themeCourt}
           </p>
         ) : null}
-        <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>{enquete.titre}</h1>
-        <p className='mt-2 text-lg text-[#111113]'>{enquete.cadre}</p>
+        <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-ij-text md:text-4xl'>{enquete.titre}</h1>
+        <p className='mt-2 text-lg text-ij-text'>{enquete.cadre}</p>
         <div className='mt-4 flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1 rounded-full border border-[#e6e6e1] bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#5f5f64]'>
+          <span className='inline-flex items-center gap-1 rounded-full border border-ij-border bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-text-subtle'>
             <Lock className='size-3' aria-hidden />
             Premium
           </span>
-          <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+          <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
             Enquête complète corrigée
           </span>
         </div>
-        <p className='mt-6 max-w-3xl text-sm leading-relaxed text-[#111113]'>{enquete.resume}</p>
+        <p className='mt-6 max-w-3xl text-sm leading-relaxed text-ij-text'>{enquete.resume}</p>
       </header>
 
-      <GlassCard padding='p-6' className='border-[#e6e6e1]'>
+      <GlassCard padding='p-6' className='border-ij-border'>
         <p className='text-xs font-semibold uppercase tracking-widest text-ij-accent'>Premium</p>
-        <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>
+        <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-ij-text'>
           Enquête {enquete.code} — réservée au Premium
         </h2>
-        <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
+        <p className='mt-3 text-sm leading-relaxed text-ij-text-subtle'>
           Cette enquête complète et corrigée est débloquée avec l’offre Premium (abonnement ou Pass annuel). L’enquête
           Alpha reste disponible comme exemple gratuit.
         </p>
-        <ul className='mt-4 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
+        <ul className='mt-4 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-ij-text'>
           {promesses.map((p) => (
             <li key={p}>{p}</li>
           ))}
         </ul>
-        <p className='mt-4 text-sm text-[#5f5f64]'>{OFFRE_ESSAI_LABEL}.</p>
+        <p className='mt-4 text-sm text-ij-text-subtle'>{OFFRE_ESSAI_LABEL}.</p>
         <div className='mt-6 flex flex-wrap gap-3'>
           <Link
             href='/pricing'
-            className='inline-flex items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95'
+            className='inline-flex items-center justify-center rounded-xl bg-ij-text px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95'
           >
             Voir les offres et l&apos;essai gratuit
           </Link>
           <Link
             href='/enquetes/alpha'
-            className='inline-flex items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
+            className='inline-flex items-center justify-center rounded-xl border border-ij-border px-5 py-3 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-3'
           >
             Ouvrir l’enquête Alpha gratuite
           </Link>

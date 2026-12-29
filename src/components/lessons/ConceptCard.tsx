@@ -56,7 +56,7 @@ export function ConceptCard({
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'rounded-xl border border-ds-border bg-ds-bg-secondary/80 p-4 shadow-sm backdrop-blur-sm',
+        'rounded-xl border border-ij-border bg-ij-surface/80 p-4 shadow-sm backdrop-blur-sm',
         'border-l-4',
         borderByColor[c],
         className,
@@ -65,8 +65,8 @@ export function ConceptCard({
       <div className='flex gap-3'>
         <div className={cn('mt-0.5 shrink-0', accentTextByColor[c])}>{renderIcon(icon)}</div>
         <div className='min-w-0 flex-1 space-y-1'>
-          <h3 className='text-base font-semibold leading-snug text-ds-text-primary'>{title}</h3>
-          <p className='line-clamp-2 text-sm leading-relaxed text-ds-text-muted'>{description}</p>
+          <h3 className='text-base font-semibold leading-snug text-ij-text'>{title}</h3>
+          <p className='line-clamp-2 text-sm leading-relaxed text-ij-text-muted'>{description}</p>
           {article ? (
             <p className={cn('text-xs font-medium tabular-nums', accentTextByColor[c])}>{article}</p>
           ) : null}

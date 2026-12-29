@@ -39,16 +39,16 @@ export function CadresParcoursHub({ progress }: Props) {
   return (
     <div className='relative'>
       <div
-        className='pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#e8efe9] blur-[100px]'
+        className='pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-ij-accent-soft blur-[100px]'
         aria-hidden
       />
       <div
-        className='pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#e8efe9] blur-[90px]'
+        className='pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-ij-accent-soft blur-[90px]'
         aria-hidden
       />
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-        <div className='relative overflow-hidden rounded-3xl border border-[#e6e6e1] bg-white p-8 shadow-ij-card ring-1 ring-ij-accent/10'>
+        <div className='relative overflow-hidden rounded-3xl border border-ij-border bg-white p-8 shadow-ij-card ring-1 ring-ij-accent/10'>
           <div
             className='pointer-events-none absolute inset-0 opacity-[0.35]'
             style={{
@@ -58,17 +58,17 @@ export function CadresParcoursHub({ progress }: Props) {
           <div className='relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between'>
             <div>
               <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent/90'>Parcours immersif</p>
-              <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold tracking-tight text-[#111113] md:text-4xl'>
+              <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold tracking-tight text-ij-text md:text-4xl'>
                 Cadres d&apos;enquête
               </h1>
-              <p className='mt-3 max-w-xl text-sm leading-relaxed text-[#5f5f64]'>
+              <p className='mt-3 max-w-xl text-sm leading-relaxed text-ij-text-subtle'>
                 Cinq étapes, trois QCM, une synthèse dorée à débloquer. Progression sauvegardée sur ton compte.
               </p>
             </div>
-            <div className='flex flex-col items-start gap-2 rounded-2xl border border-[#e6e6e1] bg-[#111113]/30 px-5 py-4 md:items-end'>
-              <span className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Progression</span>
+            <div className='flex flex-col items-start gap-2 rounded-2xl border border-ij-border bg-ij-text/30 px-5 py-4 md:items-end'>
+              <span className='text-[10px] font-bold uppercase tracking-wider text-ij-text-subtle'>Progression</span>
               <div className='flex items-center gap-3'>
-                <div className='h-2 w-40 overflow-hidden rounded-full bg-[#ffffff]'>
+                <div className='h-2 w-40 overflow-hidden rounded-full bg-ij-surface'>
                   <motion.div
                     className='h-full w-full origin-left rounded-full bg-ij-accent'
                     initial={{ scaleX: 0 }}
@@ -76,7 +76,7 @@ export function CadresParcoursHub({ progress }: Props) {
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </div>
-                <span className='text-sm font-bold tabular-nums text-[#111113]'>{pct}%</span>
+                <span className='text-sm font-bold tabular-nums text-ij-text'>{pct}%</span>
               </div>
             </div>
           </div>
@@ -113,8 +113,8 @@ export function CadresParcoursHub({ progress }: Props) {
                 className={cn(
                   'group relative block overflow-hidden rounded-2xl border p-5 transition',
                   unlocked
-                    ? 'border-[#e6e6e1] bg-white hover:border-ij-accent/30 hover:shadow-lg hover:shadow-[#111113]/10'
-                    : 'cursor-not-allowed border-[#e6e6e1] bg-[#ffffff] opacity-60',
+                    ? 'border-ij-border bg-white hover:border-ij-accent/30 hover:shadow-lg hover:shadow-ij-text/10'
+                    : 'cursor-not-allowed border-ij-border bg-ij-surface opacity-60',
                   'bg-white',
                 )}
                 onClick={(e) => {
@@ -124,32 +124,32 @@ export function CadresParcoursHub({ progress }: Props) {
                 <div
                   className={cn(
                     'pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-2xl',
-                    unlocked ? 'bg-[#e8efe9]' : 'bg-[#ffffff]',
+                    unlocked ? 'bg-ij-accent-soft' : 'bg-ij-surface',
                   )}
                 />
                 <div className='relative flex items-start justify-between gap-3'>
                   <span
                     className={cn(
-                      'flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e6e6e1] bg-[#111113]/30 text-[#111113] shadow-inner',
+                      'flex h-12 w-12 items-center justify-center rounded-2xl border border-ij-border bg-ij-text/30 text-ij-text shadow-inner',
                       step.glow,
                     )}
                   >
                     <Icon className='h-6 w-6' aria-hidden />
                   </span>
                   {!unlocked ? (
-                    <Lock className='h-4 w-4 text-[#5f5f64]' aria-label='Verrouillé' />
+                    <Lock className='h-4 w-4 text-ij-text-subtle' aria-label='Verrouillé' />
                   ) : done ? (
                     <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-ij-accent'>
                       OK
                     </span>
                   ) : (
-                    <span className='rounded-full bg-[#ffffff] px-2 py-0.5 text-[10px] font-bold uppercase text-[#111113]/80'>
+                    <span className='rounded-full bg-ij-surface px-2 py-0.5 text-[10px] font-bold uppercase text-ij-text/80'>
                       À faire
                     </span>
                   )}
                 </div>
-                <h2 className='[font-family:Georgia,serif] relative mt-4 text-lg font-bold text-[#111113]'>{step.shortTitle}</h2>
-                <p className='relative mt-1 text-sm text-[#111113]/90'>{step.subtitle}</p>
+                <h2 className='[font-family:Georgia,serif] relative mt-4 text-lg font-bold text-ij-text'>{step.shortTitle}</h2>
+                <p className='relative mt-1 text-sm text-ij-text/90'>{step.subtitle}</p>
                 {step.kind === 'synthese' && (
                   <p className='relative mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-ij-warning'>
                     <Sparkles className='h-3.5 w-3.5' />

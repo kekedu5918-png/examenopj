@@ -15,9 +15,9 @@ export default function EnquetesError({
       reset={reset}
       logTag='enquetes'
       title='Impossible de charger les enquêtes'
-      message='Le contenu des enquêtes n’a pas pu s’afficher. Réessaie : si l’erreur vient d’un dossier, la liste complète des enquêtes reste accessible.'
-      backHref='/enquetes'
-      backLabel='Retour à la liste des enquêtes'
+      message='Les dossiers d’enquête n’ont pas pu s’afficher. Réessaie, ou reviens aux épreuves : leur sommaire reste accessible, sans les dossiers.'
+      backHref='/epreuves'
+      backLabel='Retour aux épreuves'
     />
   );
 }

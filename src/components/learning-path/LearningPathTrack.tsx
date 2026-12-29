@@ -81,7 +81,7 @@ function LessonCard({
   }, [state.ok, moduleSlug, le.clientKey, le.slug, le.type, isLastInModule]);
 
   return (
-    <div className='flex flex-wrap items-center gap-2 rounded-lg border border-ds-border bg-ds-bg-primary/80 px-3 py-2 text-sm'>
+    <div className='flex flex-wrap items-center gap-2 rounded-lg border border-ij-border bg-ij-bg/80 px-3 py-2 text-sm'>
         <NodeStatusDot status={le.status} />
         <div className='min-w-0 flex-1'>
           {le.status === 'needs_review' ? (
@@ -99,11 +99,11 @@ function LessonCard({
               ) : null}
             </p>
           ) : null}
-          <p className='font-medium text-ds-text-primary '>{le.title}</p>
+          <p className='font-medium text-ij-text '>{le.title}</p>
           {objective ? (
-            <p className='mt-0.5 text-xs text-ds-text-muted/90 '>{objective}</p>
+            <p className='mt-0.5 text-xs text-ij-text-muted/90 '>{objective}</p>
           ) : null}
-          <p className='text-xs text-ds-text-muted '>
+          <p className='text-xs text-ij-text-muted '>
             {le.type} · {le.estimatedMinutes} min · +{le.xpReward} XP max
           </p>
           {state.error ? <p className='mt-1 text-xs text-ij-danger '>{state.error}</p> : null}
@@ -127,7 +127,7 @@ function LessonCard({
               min={0}
               max={100}
               defaultValue={85}
-              className='w-16 rounded-md border border-ds-border bg-ds-bg-secondary px-2 py-1 text-xs text-ds-text-primary'
+              className='w-16 rounded-md border border-ij-border bg-ij-surface px-2 py-1 text-xs text-ij-text'
             />
             <SubmitScoreButton />
           </form>
@@ -141,19 +141,19 @@ function ModuleSection({ mod }: { mod: ModuleFullProgress }) {
   const lastLessonId = mod.lessons[mod.lessons.length - 1]?.lessonId;
 
   return (
-    <section className='rounded-2xl border border-ds-border bg-ds-bg-secondary/90 p-4'>
+    <section className='rounded-2xl border border-ij-border bg-ij-surface/90 p-4'>
       <header className='mb-4 flex flex-wrap items-center gap-3'>
         <span className='text-2xl' aria-hidden>
           {mod.icon}
         </span>
         <div className='min-w-0 flex-1'>
-          <h2 className='text-lg font-semibold text-ds-text-primary '>{mod.title}</h2>
+          <h2 className='text-lg font-semibold text-ij-text '>{mod.title}</h2>
           {mod.description ? (
-            <p className='text-sm text-ds-text-muted '>{mod.description}</p>
+            <p className='text-sm text-ij-text-muted '>{mod.description}</p>
           ) : null}
           <div className='mt-2 flex flex-wrap items-center gap-3'>
             <div
-              className='relative h-2 min-w-[120px] max-w-[220px] flex-1 overflow-hidden rounded-full bg-ds-bg-primary '
+              className='relative h-2 min-w-[120px] max-w-[220px] flex-1 overflow-hidden rounded-full bg-ij-bg '
               role='progressbar'
               aria-valuenow={mod.completionPercent}
               aria-valuemin={0}
@@ -165,7 +165,7 @@ function ModuleSection({ mod }: { mod: ModuleFullProgress }) {
                 style={{ transform: `scaleX(${Math.min(100, Math.max(0, mod.completionPercent)) / 100})` }}
               />
             </div>
-            <p className='text-xs font-medium tabular-nums text-ds-text-muted '>
+            <p className='text-xs font-medium tabular-nums text-ij-text-muted '>
               {mod.completionPercent} % complété
             </p>
           </div>
@@ -187,7 +187,7 @@ function ModuleSection({ mod }: { mod: ModuleFullProgress }) {
             >
               {idx > 0 ? (
                 <div
-                  className='w-3 shrink-0 self-center border-t-2 border-dashed border-ds-border md:hidden'
+                  className='w-3 shrink-0 self-center border-t-2 border-dashed border-ij-border md:hidden'
                   aria-hidden
                 />
               ) : null}

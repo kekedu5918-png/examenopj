@@ -60,7 +60,7 @@ export function KeyNumber({ number, label, sublabel, color = 'blue', className }
       viewport={{ once: true, margin: '-32px' }}
       transition={{ duration: 0.35 }}
       className={cn(
-        'rounded-2xl border border-ds-border bg-ds-bg-secondary/90 px-6 py-5 text-center shadow-sm',
+        'rounded-2xl border border-ij-border bg-ij-surface/90 px-6 py-5 text-center shadow-sm',
         className,
       )}
     >
@@ -74,8 +74,8 @@ export function KeyNumber({ number, label, sublabel, color = 'blue', className }
       >
         {display}
       </p>
-      <p className='mt-2 text-sm font-medium text-ds-text-primary'>{label}</p>
-      {sublabel ? <p className='mt-1 text-xs text-ds-text-muted'>{sublabel}</p> : null}
+      <p className='mt-2 text-sm font-medium text-ij-text'>{label}</p>
+      {sublabel ? <p className='mt-1 text-xs text-ij-text-muted'>{sublabel}</p> : null}
     </motion.div>
   );
 }

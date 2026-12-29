@@ -68,19 +68,19 @@ export function RuleCard({ type, title, description, condition, article, classNa
         </div>
         <div className='min-w-0 flex-1 space-y-2'>
           <div className='flex flex-wrap items-center gap-2'>
-            <span className='text-[10px] font-semibold uppercase tracking-wide text-ds-text-muted'>
+            <span className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted'>
               {styles.label}
             </span>
             {article ? (
-              <span className='rounded-md bg-ds-bg-elevated px-1.5 py-0.5 text-[10px] font-medium text-ds-text-muted'>
+              <span className='rounded-md bg-ij-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-ij-text-muted'>
                 {article}
               </span>
             ) : null}
           </div>
-          <h3 className='text-sm font-semibold leading-snug text-ds-text-primary'>{title}</h3>
-          <p className='text-sm leading-relaxed text-ds-text-muted'>{description}</p>
+          <h3 className='text-sm font-semibold leading-snug text-ij-text'>{title}</h3>
+          <p className='text-sm leading-relaxed text-ij-text-muted'>{description}</p>
           {condition ? (
-            <p className='rounded-lg border border-ds-border bg-ds-bg-primary/50 px-3 py-2 text-xs italic text-ds-text-primary '>
+            <p className='rounded-lg border border-ij-border bg-ij-bg/50 px-3 py-2 text-xs italic text-ij-text '>
               <span className='font-medium not-italic text-ij-warning '>
                 Condition :{' '}
               </span>

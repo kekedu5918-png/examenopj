@@ -55,7 +55,7 @@ export default function ChaineLibrePage({
           Repasser en guidée →
         </Link>
       </nav>
-      <p className='mb-3 text-[12.5px] leading-[1.5] text-[#666]'>{sujet.intro}</p>
+      <p className='mb-3 text-[12.5px] leading-[1.5] text-ij-text-muted'>{sujet.intro}</p>
       <ChaineClient key={sujet.id} sujet={toChaineSujetLibre(sujet)} mode='libre' />
     </main>
   );

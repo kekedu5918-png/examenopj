@@ -37,7 +37,7 @@ const STATUT_LABEL: Record<CorrectionRapportResult['elements'][number]['statut']
 };
 
 const colClass =
-  'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-[#111113] placeholder:text-[#6b6b70] focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
+  'min-h-[260px] w-full resize-y bg-transparent font-mono text-[11px] leading-relaxed text-ij-text placeholder:text-ij-text-muted focus:border-0 focus:outline-none focus:ring-0 md:min-h-[480px]';
 
 function formatElapsed(totalSec: number): string {
   const h = Math.floor(totalSec / 3600);
@@ -83,11 +83,11 @@ export function RapportSyntheseAtelierClient() {
 
   if (loadError) {
     return (
-      <div className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-8 text-center'>
-        <p className='text-sm font-medium text-[#111113]'>{loadError}</p>
+      <div className='rounded-2xl border border-ij-border bg-ij-surface p-8 text-center'>
+        <p className='text-sm font-medium text-ij-text'>{loadError}</p>
         <Link
           href='/pricing'
-          className='mt-6 inline-flex rounded-lg bg-ij-accent px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] hover:brightness-110'
+          className='mt-6 inline-flex rounded-lg bg-ij-accent px-5 py-2.5 text-sm font-semibold text-ij-bg hover:brightness-110'
         >
           Passer Premium
         </Link>
@@ -98,7 +98,7 @@ export function RapportSyntheseAtelierClient() {
   if (!sujets || sujets.length === 0) {
     return (
       <div
-        className='min-h-[60vh] animate-pulse rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee]'
+        className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface-3'
         aria-label='Chargement de l’atelier rapport de synthèse'
       />
     );
@@ -225,13 +225,13 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
 
   return (
     <div className='grid gap-6 xl:grid-cols-[280px_1fr]'>
-      <aside className='space-y-4 rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-4 xl:sticky xl:top-24 xl:self-start'>
+      <aside className='space-y-4 rounded-2xl border border-ij-border bg-ij-surface p-4 xl:sticky xl:top-24 xl:self-start'>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Chrono continu</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-subtle'>Chrono continu</p>
           <p className='mt-1 font-mono-label text-2xl font-bold tabular-nums text-ij-accent'>{formatElapsed(chrono)}</p>
         </div>
         <div>
-          <label htmlFor='rs-sujet' className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>
+          <label htmlFor='rs-sujet' className='text-[10px] font-bold uppercase tracking-wider text-ij-text-subtle'>
             Sujet
           </label>
           <select
@@ -242,7 +242,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
               setCorrection(null);
               setCorrectionResult(null);
             }}
-            className='mt-2 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-sm text-[#111113]'
+            className='mt-2 w-full rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text'
           >
             {sujets.map((s) => (
               <option key={s.id} value={s.id}>
@@ -252,16 +252,16 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
           </select>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Durée conseillée</p>
-          <p className='mt-1 text-sm text-[#111113]'>{sujet.dureeConseillee} min — {sujet.difficulte}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-subtle'>Durée conseillée</p>
+          <p className='mt-1 text-sm text-ij-text'>{sujet.dureeConseillee} min — {sujet.difficulte}</p>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Contexte</p>
-          <p className='mt-2 max-h-48 overflow-y-auto text-xs leading-relaxed text-[#5f5f64]'>{sujet.contexte}</p>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-subtle'>Contexte</p>
+          <p className='mt-2 max-h-48 overflow-y-auto text-xs leading-relaxed text-ij-text-subtle'>{sujet.contexte}</p>
         </div>
         <div>
-          <p className='text-[10px] font-bold uppercase tracking-wider text-[#5f5f64]'>Structure attendue</p>
-          <ol className='mt-2 list-decimal space-y-1 pl-4 text-[11px] text-[#5f5f64]'>
+          <p className='text-[10px] font-bold uppercase tracking-wider text-ij-text-subtle'>Structure attendue</p>
+          <ol className='mt-2 list-decimal space-y-1 pl-4 text-[11px] text-ij-text-subtle'>
             {sujet.structureAttendue.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -269,15 +269,15 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
         </div>
         {sujet.corrigeAnnote ? <CorrigeAnnotePanel corrige={sujet.corrigeAnnote} /> : null}
         {sujet.corrigeRedige ? (
-          <details className='rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] p-3'>
+          <details className='rounded-xl border border-ij-border bg-ij-bg p-3'>
             <summary className='cursor-pointer text-[11px] font-bold uppercase tracking-wider text-ij-accent'>
               Corrigé rédigé — trame A14_04
             </summary>
-            <p className='mt-2 text-[11px] leading-relaxed text-[#5f5f64]'>
+            <p className='mt-2 text-[11px] leading-relaxed text-ij-text-subtle'>
               Un rapport complet rédigé dans la trame (16 points, phrases types), en complément du corrigé annoté
               ci-dessus. À lire après ta propre rédaction.
             </p>
-            <pre className='mt-3 max-h-[520px] overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-[#111113]'>
+            <pre className='mt-3 max-h-[520px] overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-ij-text'>
               {sujet.corrigeRedige}
             </pre>
           </details>
@@ -286,7 +286,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
 
       <div className='min-w-0'>
         <Tabs value={tab} onValueChange={setTab} className='w-full'>
-          <TabsList className='mb-4 grid h-auto w-full grid-cols-3 gap-1 bg-[#ffffff] p-1'>
+          <TabsList className='mb-4 grid h-auto w-full grid-cols-3 gap-1 bg-ij-surface p-1'>
             <TabsTrigger value='dossier'>Dossier</TabsTrigger>
             <TabsTrigger value='rediger'>Rédiger</TabsTrigger>
             <TabsTrigger value='correction'>Correction</TabsTrigger>
@@ -300,15 +300,15 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                   <AccordionItem
                     key={`${piece.numero}-${i}`}
                     value={`piece-${i}`}
-                    className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-3'
+                    className='rounded-xl border border-ij-border bg-ij-surface px-3'
                   >
-                    <AccordionTrigger className='py-3 text-left text-sm font-semibold text-[#111113] hover:no-underline'>
+                    <AccordionTrigger className='py-3 text-left text-sm font-semibold text-ij-text hover:no-underline'>
                       <span>
                         {piece.numero} —{' '}
-                        <span className='font-normal text-[#5f5f64]'>{piece.type}</span>
+                        <span className='font-normal text-ij-text-subtle'>{piece.type}</span>
                       </span>
                     </AccordionTrigger>
-                    <AccordionContent className='border-t border-[#e6e6e1] pb-4 pt-4'>
+                    <AccordionContent className='border-t border-ij-border pb-4 pt-4'>
                       <ModelePVOfficielLayout modele={modele} />
                     </AccordionContent>
                   </AccordionItem>
@@ -322,7 +322,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                 type='button'
                 variant='outline'
                 size='sm'
-                className='border-[#e6e6e1]'
+                className='border-ij-border'
                 onClick={() =>
                   void navigator.clipboard.writeText(fullRapport).then(
                     () => toast({ title: 'Rapport copié' }),
@@ -335,7 +335,7 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
               <Button
                 type='button'
                 size='sm'
-                className='bg-ij-accent text-[#f7f7f5] hover:bg-ij-accent'
+                className='bg-ij-accent text-ij-bg hover:bg-ij-accent'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >
@@ -365,34 +365,34 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                 }
               />
             </div>
-            {!hydrated ? <p className='mt-2 text-xs text-[#5f5f64]'>Chargement du brouillon…</p> : null}
+            {!hydrated ? <p className='mt-2 text-xs text-ij-text-subtle'>Chargement du brouillon…</p> : null}
           </TabsContent>
           <TabsContent value='correction' className='mt-0'>
-            <div className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4'>
+            <div className='rounded-xl border border-ij-border bg-ij-surface p-4'>
               {!correction && !correctionResult ? (
-                <p className='text-sm text-[#5f5f64]'>
+                <p className='text-sm text-ij-text-subtle'>
                   Lancez une correction depuis l’onglet « Rédiger » ou recliquez ci-dessous.
                 </p>
               ) : correctionResult ? (
                 <div className='space-y-4'>
-                  <p className='text-sm text-[#111113]'>
+                  <p className='text-sm text-ij-text'>
                     <strong>Note indicative : {String(correctionResult.note).replace('.', ',')} / 20</strong>
                   </p>
                   <div className='overflow-x-auto'>
                     <table className='w-full border-collapse text-left text-sm'>
                       <thead>
                         <tr>
-                          <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>Rubrique</th>
-                          <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>Statut</th>
-                          <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>Pièce citée / ce qui manque</th>
+                          <th scope='col' className='border border-ij-border bg-ij-bg px-3 py-2 font-semibold text-ij-text'>Rubrique</th>
+                          <th scope='col' className='border border-ij-border bg-ij-bg px-3 py-2 font-semibold text-ij-text'>Statut</th>
+                          <th scope='col' className='border border-ij-border bg-ij-bg px-3 py-2 font-semibold text-ij-text'>Pièce citée / ce qui manque</th>
                         </tr>
                       </thead>
                       <tbody>
                         {correctionResult.elements.map((el, i) => (
                           <tr key={`${el.intitule}-${i}`}>
-                            <th scope='row' className='border border-[#e6e6e1] px-3 py-2 align-top font-semibold text-[#111113]'>{el.intitule}</th>
-                            <td className='border border-[#e6e6e1] px-3 py-2 align-top text-[#111113]'>{STATUT_LABEL[el.statut]}</td>
-                            <td className='border border-[#e6e6e1] px-3 py-2 align-top leading-relaxed text-[#111113]'>{el.commentaire}</td>
+                            <th scope='row' className='border border-ij-border px-3 py-2 align-top font-semibold text-ij-text'>{el.intitule}</th>
+                            <td className='border border-ij-border px-3 py-2 align-top text-ij-text'>{STATUT_LABEL[el.statut]}</td>
+                            <td className='border border-ij-border px-3 py-2 align-top leading-relaxed text-ij-text'>{el.commentaire}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -401,27 +401,27 @@ function RapportSyntheseAtelierInner({ sujets }: { sujets: SujetRapportAvecPiece
                   {correctionResult.pointsForts.length > 0 ? (
                     <div>
                       <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Points forts</p>
-                      <ul className='mt-1 list-disc space-y-1 pl-5 text-sm text-[#111113]'>
+                      <ul className='mt-1 list-disc space-y-1 pl-5 text-sm text-ij-text'>
                         {correctionResult.pointsForts.map((p, i) => (<li key={i}>{p}</li>))}
                       </ul>
                     </div>
                   ) : null}
                   {correctionResult.pointsAmeliorer.length > 0 ? (
                     <div>
-                      <p className='text-xs font-bold uppercase tracking-wide text-[#111113]'>Points à améliorer</p>
-                      <ul className='mt-1 list-disc space-y-1 pl-5 text-sm text-[#111113]'>
+                      <p className='text-xs font-bold uppercase tracking-wide text-ij-text'>Points à améliorer</p>
+                      <ul className='mt-1 list-disc space-y-1 pl-5 text-sm text-ij-text'>
                         {correctionResult.pointsAmeliorer.map((p, i) => (<li key={i}>{p}</li>))}
                       </ul>
                     </div>
                   ) : null}
-                  <p className='whitespace-pre-wrap text-sm leading-relaxed text-[#111113]'>{correctionResult.commentaireGeneral}</p>
+                  <p className='whitespace-pre-wrap text-sm leading-relaxed text-ij-text'>{correctionResult.commentaireGeneral}</p>
                 </div>
               ) : (
-                <div className='whitespace-pre-wrap text-sm leading-relaxed text-[#111113]'>{correction}</div>
+                <div className='whitespace-pre-wrap text-sm leading-relaxed text-ij-text'>{correction}</div>
               )}
               <Button
                 type='button'
-                className='mt-4 bg-ij-accent text-[#f7f7f5] hover:bg-ij-accent'
+                className='mt-4 bg-ij-accent text-ij-bg hover:bg-ij-accent'
                 disabled={corrLoading || fullRapport.length < 40}
                 onClick={() => void runCorrection()}
               >

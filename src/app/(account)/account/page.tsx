@@ -52,11 +52,11 @@ export default async function AccountPage({
       <Suspense fallback={null}>
         <AccountCheckoutSuccessAnalytics />
       </Suspense>
-      <section className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff]/90 px-4 py-10 ring-1 ring-[#e6e6e1]/80   sm:px-6 sm:py-12'>
-        <h1 className='[font-family:Georgia,serif] text-center text-2xl font-bold tracking-tight text-[#111113] sm:text-3xl'>
+      <section className='rounded-2xl border border-ij-border bg-ij-surface/90 px-4 py-10 ring-1 ring-ij-border/80   sm:px-6 sm:py-12'>
+        <h1 className='[font-family:Georgia,serif] text-center text-2xl font-bold tracking-tight text-ij-text sm:text-3xl'>
           Mon compte
         </h1>
-        <p className='mx-auto mb-10 max-w-lg text-center text-sm leading-relaxed text-[#5f5f64]'>
+        <p className='mx-auto mb-10 max-w-lg text-center text-sm leading-relaxed text-ij-text-subtle'>
           Pilotage de votre préparation : accès pédagogique, communications et facturation — tout au même endroit.
         </p>
 
@@ -69,14 +69,14 @@ export default async function AccountPage({
               Paiement confirmé — bienvenue en Premium
               {purchasedOffer ? ` (${OFFERS[purchasedOffer].name}, ${OFFERS[purchasedOffer].priceLabel})` : ''}
             </h2>
-            <p className='mt-1 text-sm text-[#5f5f64]'>
+            <p className='mt-1 text-sm text-ij-text-subtle'>
               {plan.hasPaidAccess
                 ? 'Votre accès Premium est actif. Voici ce qui est débloqué :'
                 : 'Votre paiement Stripe est bien reçu. L’activation peut prendre quelques secondes le temps de la confirmation Stripe : rechargez cette page si votre formule ci-dessous n’est pas encore à jour. Voici ce qui sera débloqué :'}
             </p>
             <ul className='mt-3 space-y-1.5'>
               {PREMIUM_UNLOCKED_ITEMS.map((item) => (
-                <li key={item} className='flex gap-2 text-sm text-[#111113]'>
+                <li key={item} className='flex gap-2 text-sm text-ij-text'>
                   <Check className='mt-0.5 h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
                   <span>{item}</span>
                 </li>
@@ -140,26 +140,26 @@ export default async function AccountPage({
                     key={line.kind}
                     className='rounded-xl border border-ij-accent/30 bg-white px-4 py-3'
                   >
-                    <p className='flex items-center gap-2 text-sm font-bold text-[#111113]'>
+                    <p className='flex items-center gap-2 text-sm font-bold text-ij-text'>
                       <Check className='h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
                       {line.title}
                     </p>
-                    <p className='mt-1 text-sm text-[#5f5f64]'>{line.detail}</p>
+                    <p className='mt-1 text-sm text-ij-text-subtle'>{line.detail}</p>
                   </div>
                 ))}
                 {plan.passActive && plan.subscriptionActive ? (
-                  <p className='text-sm text-[#5f5f64]'>
+                  <p className='text-sm text-ij-text-subtle'>
                     Vous cumulez un Pass annuel et un abonnement mensuel : l’abonnement fait doublon, vous
                     pouvez le résilier sans perdre l’accès couvert par le Pass.
                   </p>
                 ) : null}
               </div>
             ) : (
-              <div className='space-y-3 text-sm text-[#5f5f64] '>
+              <div className='space-y-3 text-sm text-ij-text-subtle '>
                 <p>
                   Vous êtes sur le plan gratuit : ni Pass annuel, ni abonnement mensuel, ni essai en cours.
                 </p>
-                <p className='text-[#5f5f64] '>
+                <p className='text-ij-text-subtle '>
                   Premium : 4,99&nbsp;€/mois sans engagement, ou Pass annuel 30&nbsp;€ en paiement unique pour
                   12 mois d’accès. Détail sur la page{' '}
                   <Link className='font-medium text-ij-accent underline underline-offset-2 hover:text-ij-accent ' href='/pricing'>

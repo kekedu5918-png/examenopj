@@ -14,13 +14,13 @@
  */
 export function RapportModeleOfficielPanel() {
   return (
-    <div className='space-y-8 text-sm leading-relaxed text-[#111113]'>
-      <p className='text-xs text-[#5f5f64]'>
+    <div className='space-y-8 text-sm leading-relaxed text-ij-text'>
+      <p className='text-xs text-ij-text-subtle'>
         Lecture seule — annotations pédagogiques. Les formules marquées « obligatoire » doivent être recopiées à
         l’identique le jour J. Gabarit vierge : les passages entre crochets sont à adapter au dossier.
       </p>
 
-      <section className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 font-mono text-[11px] text-[#111113] md:p-6 md:text-xs'>
+      <section className='rounded-xl border border-ij-border bg-ij-surface p-4 font-mono text-[11px] text-ij-text md:p-6 md:text-xs'>
         <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-ij-warning'>
           PAGE 1 — En-tête, titre, bloc rédacteur → destinataire
         </p>
@@ -50,7 +50,7 @@ S/couvert de la voie hiérarchique`}
         </pre>
       </section>
 
-      <section className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-4 font-mono text-[11px] text-[#111113] md:p-6 md:text-xs'>
+      <section className='rounded-xl border border-ij-border bg-ij-surface p-4 font-mono text-[11px] text-ij-text md:p-6 md:text-xs'>
         <p className='mb-4 font-sans text-xs font-bold uppercase tracking-wide text-ij-warning'>
           PAGE 1 — Rubriques d’identification de l’affaire
         </p>
@@ -67,8 +67,8 @@ P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Phrase d’accroche (obligatoire, texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-[#111113]'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Phrase d’accroche (obligatoire, texte exact)</h3>
+        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-ij-text'>
           J&apos;ai l&apos;honneur de vous rendre compte des résultats de l&apos;enquête diligentée en [cadre — ex.
           flagrant délit] avec l&apos;assistance des [qualité des agents — ex. gardiens de la paix A et B] du service, et
           pour laquelle vous avez été constamment informé.
@@ -76,16 +76,16 @@ P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « LES FAITS »</h3>
-        <p className='mt-2 text-[#5f5f64]'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Section « LES FAITS »</h3>
+        <p className='mt-2 text-ij-text-subtle'>
           Saisine, faits, victime, lieu : date et heure, identité et qualité de la victime, acte initial. Narration
           factuelle, sans qualification développée.
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « L’ENQUETE »</h3>
-        <p className='mt-2 text-[#5f5f64]'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Section « L’ENQUETE »</h3>
+        <p className='mt-2 text-ij-text-subtle'>
           Récit chronologique et synthétique des actes et de leurs résultats, y compris négatifs, au passé, un
           paragraphe par temps fort : plainte, identification, constatations, voisinage et vidéoprotection,
           interpellation et garde à vue, perquisition et scellés, reconnaissance, audition. Toute mesure prise avec
@@ -94,8 +94,8 @@ P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « CONCLUSION » — qualification (obligatoire, texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-[#111113]'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Section « CONCLUSION » — qualification (obligatoire, texte exact)</h3>
+        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-ij-text'>
           Des éléments rassemblés au cours de cette enquête, il ressort que le nommé [NOM Prénom] pourrait être
           poursuivi pour [qualification complète], faits prévus par les articles […] du code pénal et réprimés par
           l’article […] du code pénal.
@@ -103,40 +103,40 @@ P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>Section « CONCLUSION » — suites (obligatoire, texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-[#111113]'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>Section « CONCLUSION » — suites (obligatoire, texte exact)</h3>
+        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-ij-text'>
           A l’issue de la garde à vue qui s’est déroulée sans incident, et conformément à vos instructions, [NOM
           Prénom] était remis en liberté et convoqué à l’audience du tribunal correctionnel de [ville] en date du
           [date] à [heure] heures.
         </blockquote>
-        <p className='mt-2 text-[#5f5f64]'>Puis la signature : le grade du rédacteur (« Le Brigadier de police »).</p>
+        <p className='mt-2 text-ij-text-subtle'>Puis la signature : le grade du rédacteur (« Le Brigadier de police »).</p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>ETAT CIVIL DES MIS EN CAUSE — modèle</h3>
-        <p className='mt-2 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 font-mono text-[11px] text-[#111113]'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>ETAT CIVIL DES MIS EN CAUSE — modèle</h3>
+        <p className='mt-2 rounded-lg border border-ij-border bg-ij-surface px-3 py-2 font-mono text-[11px] text-ij-text'>
           - [NOM Prénom], né le [date] [âge] à [lieu de naissance] ([département]) de [père] et de [mère],
           [profession], demeurant [adresse complète].
         </p>
       </section>
 
       <section>
-        <h3 className='font-display text-lg font-bold text-[#111113]'>VU ET TRANSMIS — DESTINATAIRES</h3>
-        <p className='mt-2 font-mono text-[11px] text-[#111113]'>
+        <h3 className='font-display text-lg font-bold text-ij-text'>VU ET TRANSMIS — DESTINATAIRES</h3>
+        <p className='mt-2 font-mono text-[11px] text-ij-text'>
           VU ET TRANSMIS
           <br />
           Le Commandant de Police
           <br />
           [Nom du chef de service]
         </p>
-        <ul className='mt-3 list-disc space-y-1 pl-5 text-[#5f5f64]'>
+        <ul className='mt-3 list-disc space-y-1 pl-5 text-ij-text-subtle'>
           <li>Deux exemplaires au parquet de [ville]</li>
           <li>Un exemplaire à la direction territoriale de police judiciaire</li>
           <li>Un exemplaire aux archives du service</li>
         </ul>
       </section>
 
-      <p className='text-xs text-[#5f5f64]'>
+      <p className='text-xs text-ij-text-subtle'>
         Structure calée sur le modèle A14_04_Rapp_synth_1024 — même trame que le support B7_02_RAPP_SYNT_1024
         (affaire VERT / VILLA). Vérifiez les formules exactes sur le support officiel de votre centre de formation.
       </p>

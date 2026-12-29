@@ -34,20 +34,20 @@ function CadreBadge({ cadre }: { cadre: string }) {
   }
   if (prelim && flag) {
     return (
-      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         Flagrance → préliminaire
       </span>
     );
   }
   if (prelim) {
     return (
-      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
         Préliminaire
       </span>
     );
   }
   return (
-    <span className='inline-flex rounded-full border border-[#e6e6e1] bg-[#ffffff] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#111113]'>
+    <span className='inline-flex rounded-full border border-ij-border bg-ij-surface px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-text'>
       {cadre}
     </span>
   );
@@ -80,8 +80,8 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
             className={cn(
               'rounded-xl border px-3 py-2 text-xs font-semibold transition md:text-sm',
               filtre === f.id
-                ? 'border-ij-accent/50 bg-[#e8efe9] text-ij-accent'
-                : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-[#c9c9c2]',
+                ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-accent'
+                : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-border-medium',
             )}
           >
             {f.label}
@@ -90,7 +90,7 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
       </div>
 
       {list.length === 0 ? (
-        <p className='text-sm text-[#5f5f64]'>Aucune enquête ne correspond à ce filtre.</p>
+        <p className='text-sm text-ij-text-subtle'>Aucune enquête ne correspond à ce filtre.</p>
       ) : (
         <ul className='grid gap-6 md:grid-cols-2'>
           {list.map((e) => {
@@ -107,51 +107,51 @@ export function EnqueteHub({ enquetes }: { enquetes: EnqueteMeta[] }) {
                         Premium
                       </span>
                     ) : (
-                      <span className='inline-flex rounded-full border border-[#c9c9c2]/30 bg-[#c9c9c2]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#111113]'>
+                      <span className='inline-flex rounded-full border border-ij-border-medium/30 bg-ij-border-medium/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-text'>
                         Exemple gratuit
                       </span>
                     )}
                     {isPedago ? (
-                      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+                      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
                         Péda
                       </span>
                     ) : null}
                   </div>
                   {e.themeCourt ? (
-                    <p className='mt-2 text-xs font-medium uppercase tracking-wide text-[#5f5f64]'>{e.themeCourt}</p>
+                    <p className='mt-2 text-xs font-medium uppercase tracking-wide text-ij-text-subtle'>{e.themeCourt}</p>
                   ) : null}
-                  <h2 className='[font-family:Georgia,serif] mt-3 text-lg font-bold text-[#111113]'>
+                  <h2 className='[font-family:Georgia,serif] mt-3 text-lg font-bold text-ij-text'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='text-[#111113] hover:text-ij-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+                      className='text-ij-text hover:text-ij-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
                     >
                       {e.titre}
                     </Link>
                   </h2>
-                  <p className='mt-2 line-clamp-3 text-sm text-[#111113]'>{e.resume}</p>
+                  <p className='mt-2 line-clamp-3 text-sm text-ij-text'>{e.resume}</p>
                   {!isPedago ? (
-                    <p className='mt-4 text-xs text-[#5f5f64]'>
+                    <p className='mt-4 text-xs text-ij-text-subtle'>
                       {e.documents.length} document{e.documents.length > 1 ? 's' : ''} (PDF + fac-similé)
                     </p>
                   ) : (
-                    <p className='mt-4 text-xs text-[#5f5f64]'>Fiche thématique + liens modules — planches PDF à compléter</p>
+                    <p className='mt-4 text-xs text-ij-text-subtle'>Fiche thématique + liens modules — planches PDF à compléter</p>
                   )}
                   <div className='mt-4 flex flex-wrap gap-2'>
                     <Link
                       href={`/enquetes/${e.id}`}
-                      className='rounded-lg border border-ij-accent/40 bg-[#e8efe9] px-2.5 py-1 text-[11px] font-semibold text-ij-accent hover:bg-[#e8efe9]'
+                      className='rounded-lg border border-ij-accent/40 bg-ij-accent-soft px-2.5 py-1 text-[11px] font-semibold text-ij-accent hover:bg-ij-accent-soft'
                     >
                       Fiche
                     </Link>
                     <Link
                       href='/epreuves/epreuve-2'
-                      className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-2.5 py-1 text-[11px] text-[#111113] hover:bg-[#f1f1ee]'
+                      className='rounded-lg border border-ij-border bg-ij-surface px-2.5 py-1 text-[11px] text-ij-text hover:bg-ij-surface-3'
                     >
                       Épreuve 2
                     </Link>
                     <Link
                       href={`/entrainement/articulation?ref=${refQ}`}
-                      className='rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-2.5 py-1 text-[11px] text-[#111113] hover:bg-[#f1f1ee]'
+                      className='rounded-lg border border-ij-border bg-ij-surface px-2.5 py-1 text-[11px] text-ij-text hover:bg-ij-surface-3'
                     >
                       Articulation
                     </Link>

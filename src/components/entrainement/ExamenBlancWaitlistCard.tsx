@@ -64,11 +64,11 @@ export function ExamenBlancWaitlistCard({ source = 'examen-blanc', variant = 'ca
   const compact = variant === 'compact';
 
   return (
-    <div className='rounded-[12px] border border-dashed border-[#e6e6e1] bg-[#ffffff] p-6 md:p-8'>
-      <h2 className='[font-family:Georgia,serif] text-xl font-bold text-[#111113] md:text-2xl'>
+    <div className='rounded-[12px] border border-dashed border-ij-border bg-ij-surface p-6 md:p-8'>
+      <h2 className='[font-family:Georgia,serif] text-xl font-bold text-ij-text md:text-2xl'>
         {compact ? 'Examen blanc 2027 — sois prévenu' : 'Examen blanc — Mode chronométré'}
       </h2>
-      <p className='mt-2 text-sm leading-relaxed text-[#5f5f64] md:text-base'>
+      <p className='mt-2 text-sm leading-relaxed text-ij-text-subtle md:text-base'>
         De nouvelles sessions arrivent pour les examens de janvier et juin 2027. Laisse ton e-mail : tu seras prévenu
         à leur ouverture.
       </p>
@@ -85,12 +85,12 @@ export function ExamenBlancWaitlistCard({ source = 'examen-blanc', variant = 'ca
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder='ton@email.fr'
-          className='min-h-11 flex-1 rounded-lg border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-2.5 text-sm text-[#111113] placeholder:text-[#5f5f64] focus:border-ij-accent/40 focus:outline-none focus:ring-2 focus:ring-ij-accent/25'
+          className='min-h-11 flex-1 rounded-lg border border-ij-border bg-ij-bg px-4 py-2.5 text-sm text-ij-text placeholder:text-ij-text-subtle focus:border-ij-accent/40 focus:outline-none focus:ring-2 focus:ring-ij-accent/25'
         />
         <button
           type='submit'
           disabled={status === 'loading'}
-          className='rounded-lg bg-ij-accent px-6 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:bg-ij-accent disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+          className='rounded-lg bg-ij-accent px-6 py-2.5 text-sm font-semibold text-ij-bg transition hover:bg-ij-accent disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
         >
           {status === 'loading' ? 'Envoi…' : 'Me prévenir'}
         </button>
@@ -103,7 +103,7 @@ export function ExamenBlancWaitlistCard({ source = 'examen-blanc', variant = 'ca
           {message}
         </p>
       ) : null}
-      <p className='mt-4 text-xs text-[#5f5f64]'>
+      <p className='mt-4 text-xs text-ij-text-subtle'>
         Un seul e-mail, à l’ouverture des sessions de janvier et juin 2027. Rien d’autre. Ton adresse est conservée
         jusqu’à cet envoi ou jusqu’à ta désinscription — détails dans la{' '}
         <Link href='/politique-de-confidentialite' className='font-semibold underline underline-offset-2'>

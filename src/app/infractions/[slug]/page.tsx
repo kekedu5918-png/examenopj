@@ -146,7 +146,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       {/* D5 (audit mobile 2026-12-24) : le fil d'Ariane ne répète plus le
           titre complet (3 lignes sur les titres longs) — retour
           « Infractions » + famille seulement, sur une ligne. */}
-      <nav aria-label="Fil d'Ariane" className='mb-3 font-ij-sans text-sm text-[#5f5f64]'>
+      <nav aria-label="Fil d'Ariane" className='mb-3 font-ij-sans text-sm text-ij-text-subtle'>
         <Link href='/infractions' className='text-ij-accent hover:underline'>
           Infractions
         </Link>
@@ -156,12 +156,12 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         {familyOption ? (
           <Link
             href={`/infractions?famille=${familyOption.id}`}
-            className='text-[#111113] hover:underline'
+            className='text-ij-text hover:underline'
           >
             {familyOption.label}
           </Link>
         ) : (
-          <span className='text-[#111113]'>{item.groupTitle}</span>
+          <span className='text-ij-text'>{item.groupTitle}</span>
         )}
       </nav>
 
@@ -191,12 +191,12 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         </div>
       ) : null}
 
-      <GlassCard padding='p-6' className={`${essentiel ? 'mt-5 ' : ''}space-y-6 text-base text-[#5f5f64]`}>
+      <GlassCard padding='p-6' className={`${essentiel ? 'mt-5 ' : ''}space-y-6 text-base text-ij-text-subtle`}>
         <section id='element-legal' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
           <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>
             Élément légal
           </h2>
-          <div className='mt-2 text-base text-[#111113]'>
+          <div className='mt-2 text-base text-ij-text'>
             <FlashcardRichText text={item.legal} inline />
           </div>
         </section>
@@ -222,7 +222,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           éléments suit immédiatement leur lecture, avant les peines. */}
       <FicheAutoTestElements infractionId={ficheId} items={elementsTest} />
 
-      <GlassCard padding='p-6' className='mt-5 space-y-6 text-base text-[#5f5f64]'>
+      <GlassCard padding='p-6' className='mt-5 space-y-6 text-base text-ij-text-subtle'>
         {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
           <section id='peines' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
             <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>
@@ -234,30 +234,30 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
                 canonique. Elle n'est répétée ici que si la fiche n'a
                 pas d'essentiel. */}
             {!essentiel && item.peines.peineSimple ? (
-              <p className='mt-2 break-words text-[#111113]'>
+              <p className='mt-2 break-words text-ij-text'>
                 <span className='font-semibold'>Peine simple : </span>
                 {item.peines.peineSimple}
               </p>
             ) : null}
             {item.peines.aggravantes.length > 0 ? (
-              <details className='mt-3 rounded-xl border border-[#e6e6e1] bg-[#f7f7f5]'>
-                <summary className='flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-[#5f5f64] [&::-webkit-details-marker]:hidden'>
+              <details className='mt-3 rounded-xl border border-ij-border bg-ij-bg'>
+                <summary className='flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ij-text-subtle [&::-webkit-details-marker]:hidden'>
                   <span>
                     Circonstances aggravantes ({item.peines.aggravantes.length}) — référence, à
                     consulter, pas par cœur
                   </span>
-                  <span aria-hidden className='shrink-0 text-[#5f5f64]'>
+                  <span aria-hidden className='shrink-0 text-ij-text-subtle'>
                     ▾
                   </span>
                 </summary>
-                <div className='border-t border-[#e6e6e1] px-4 py-3 text-sm'>
+                <div className='border-t border-ij-border px-4 py-3 text-sm'>
                   <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
                 </div>
               </details>
             ) : null}
           </section>
         ) : null}
-        <p className='border-t border-[#e6e6e1] pt-4 text-xs leading-relaxed text-[#5f5f64]'>
+        <p className='border-t border-ij-border pt-4 text-xs leading-relaxed text-ij-text-subtle'>
           {droitVerifieMention(item.peines)}
         </p>
       </GlassCard>
@@ -267,7 +267,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       <p className='mt-8'>
         <Link
           href={`/infractions?inf=${encodeURIComponent(slug)}`}
-          className='inline-flex items-center gap-2 rounded-xl bg-[#e8efe9] px-5 py-3 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/40 transition hover:bg-[#e8efe9]'
+          className='inline-flex items-center gap-2 rounded-xl bg-ij-accent-soft px-5 py-3 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/40 transition hover:bg-ij-accent-soft'
         >
           Ouvrir dans le référentiel interactif
         </Link>

@@ -36,7 +36,7 @@ function CadrePill({ cadre }: { cadre: string }) {
   const transversal = c.includes('transversal');
   if (transversal) {
     return (
-      <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ij-accent'>
+      <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ij-accent'>
         Transversal
       </span>
     );
@@ -46,7 +46,7 @@ function CadrePill({ cadre }: { cadre: string }) {
       className={cn(
         'inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
         mixed
-          ? 'border-ij-accent/35 bg-[#e8efe9] text-ij-accent'
+          ? 'border-ij-accent/35 bg-ij-accent-soft text-ij-accent'
           : 'border-ij-accent/35 bg-white text-ij-accent',
       )}
     >
@@ -93,12 +93,12 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
 
   const docTabsBlock = (
     <Tabs value={tab} onValueChange={setTab} className='w-full'>
-      <TabsList className='mb-6 hidden h-auto w-full min-w-0 flex-wrap justify-start gap-1 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-1.5 md:flex'>
+      <TabsList className='mb-6 hidden h-auto w-full min-w-0 flex-wrap justify-start gap-1 rounded-xl border border-ij-border bg-ij-surface p-1.5 md:flex'>
         {tabs.map((t) => (
           <TabsTrigger
             key={t.id}
             value={t.id}
-            className='rounded-lg px-3 py-2 text-xs font-semibold data-[state=active]:bg-[#e8efe9] data-[state=active]:text-[#111113] md:text-sm'
+            className='rounded-lg px-3 py-2 text-xs font-semibold data-[state=active]:bg-ij-accent-soft data-[state=active]:text-ij-text md:text-sm'
           >
             {t.label}
           </TabsTrigger>
@@ -113,7 +113,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
           id='enquete-doc-select'
           value={tab}
           onChange={(e) => setTab(e.target.value)}
-          className='w-full rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-sm text-[#111113]'
+          className='w-full rounded-xl border border-ij-border bg-ij-surface px-3 py-2.5 text-sm text-ij-text'
         >
           {tabs.map((t) => (
             <option key={t.id} value={t.id}>
@@ -134,7 +134,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
   if (isPedago) {
     return (
       <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
-          <nav className='mb-8 text-sm text-[#5f5f64]'>
+          <nav className='mb-8 text-sm text-ij-text-subtle'>
             <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
               Cours
             </Link>
@@ -143,13 +143,13 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
               Enquêtes
             </Link>
             <span className='mx-2'>/</span>
-            <span className='text-[#5f5f64]'>{enquete.code}</span>
+            <span className='text-ij-text-subtle'>{enquete.code}</span>
           </nav>
 
-          <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
+          <header className='mb-8 border-b border-ij-border pb-8'>
             <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>Parcours enquête — {enquete.themeCourt}</p>
-            <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>{enquete.titre}</h1>
-            <p className='mt-2 text-lg text-[#111113]'>
+            <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-ij-text md:text-4xl'>{enquete.titre}</h1>
+            <p className='mt-2 text-lg text-ij-text'>
               {enquete.cadre}
             </p>
             <div className='mt-4 flex flex-wrap items-center gap-2'>
@@ -160,7 +160,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
                   Premium
                 </span>
               ) : null}
-              <span className='inline-flex rounded-full border border-ij-accent/35 bg-[#e8efe9] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+              <span className='inline-flex rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
                 Enquête complète corrigée
               </span>
             </div>
@@ -173,7 +173,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
 
   return (
     <InteriorPageShell maxWidth='5xl' glow={SHELL_GLOW.coursHub} pad='default'>
-        <nav className='mb-8 text-sm text-[#5f5f64]'>
+        <nav className='mb-8 text-sm text-ij-text-subtle'>
           <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent'>
             Cours
           </Link>
@@ -182,20 +182,20 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             Enquêtes
           </Link>
           <span className='mx-2'>/</span>
-          <span className='text-[#5f5f64]'>{enquete.code}</span>
+          <span className='text-ij-text-subtle'>{enquete.code}</span>
         </nav>
 
-        <header className='mb-8 border-b border-[#e6e6e1] pb-8'>
+        <header className='mb-8 border-b border-ij-border pb-8'>
           <p className='text-xs font-bold uppercase tracking-[0.2em] text-ij-accent'>
             {enquete.id === 'alpha' ? 'Référentiel + planches — Alpha' : 'Planches d’entraînement'}
           </p>
-          <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-[#111113] md:text-4xl'>
+          <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-ij-text md:text-4xl'>
             Enquête {enquete.code}
           </h1>
-          <p className='mt-2 text-lg text-[#111113]'>
+          <p className='mt-2 text-lg text-ij-text'>
             {enquete.qualification}
-            <span className='text-[#5f5f64]'> — </span>
-            <span className='text-[#5f5f64]'>{enquete.cadre}</span>
+            <span className='text-ij-text-subtle'> — </span>
+            <span className='text-ij-text-subtle'>{enquete.cadre}</span>
           </p>
           <div className='mt-4 flex flex-wrap items-center gap-2'>
             <CadrePill cadre={enquete.cadre} />
@@ -206,22 +206,22 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
               </span>
             ) : null}
           </div>
-          <dl className='mt-6 grid gap-3 text-sm text-[#5f5f64] sm:grid-cols-2'>
+          <dl className='mt-6 grid gap-3 text-sm text-ij-text-subtle sm:grid-cols-2'>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>OPJ</dt>
-              <dd className='text-[#111113]'>{enquete.personnages.opj}</dd>
+              <dt className='text-xs uppercase tracking-wide text-ij-text-subtle'>OPJ</dt>
+              <dd className='text-ij-text'>{enquete.personnages.opj}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>Procédure</dt>
-              <dd className='text-[#111113]'>{enquete.procedure}</dd>
+              <dt className='text-xs uppercase tracking-wide text-ij-text-subtle'>Procédure</dt>
+              <dd className='text-ij-text'>{enquete.procedure}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>Date</dt>
-              <dd className='text-[#111113]'>{enquete.date}</dd>
+              <dt className='text-xs uppercase tracking-wide text-ij-text-subtle'>Date</dt>
+              <dd className='text-ij-text'>{enquete.date}</dd>
             </div>
             <div>
-              <dt className='text-xs uppercase tracking-wide text-[#5f5f64]'>Lieu</dt>
-              <dd className='text-[#111113]'>{enquete.lieu}</dd>
+              <dt className='text-xs uppercase tracking-wide text-ij-text-subtle'>Lieu</dt>
+              <dd className='text-ij-text'>{enquete.lieu}</dd>
             </div>
           </dl>
         </header>
@@ -232,17 +232,17 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             onValueChange={(v) => setAlphaView(v as 'formation' | 'planches')}
             className='w-full'
           >
-            <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-[#e6e6e1] bg-white p-2 sm:grid-cols-2'>
+            <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-ij-border bg-white p-2 sm:grid-cols-2'>
               <TabsTrigger
                 value='formation'
-                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-ij-danger data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
+                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-ij-danger data-[state=active]:shadow-lg data-[state=active]:shadow-ij-text/10'
               >
                 <GraduationCap className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
                 Programme de formation
               </TabsTrigger>
               <TabsTrigger
                 value='planches'
-                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-[#e8efe9] data-[state=active]:text-[#111113] data-[state=active]:shadow-lg data-[state=active]:shadow-[#111113]/10'
+                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-ij-accent-soft data-[state=active]:text-ij-text data-[state=active]:shadow-lg data-[state=active]:shadow-ij-text/10'
               >
                 <FileStack className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
                 Planches PDF — sujet & corrigés
@@ -254,7 +254,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             </TabsContent>
 
             <TabsContent value='planches' className='mt-0 outline-none'>
-              <p className='mb-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-3 text-sm text-[#5f5f64]'>
+              <p className='mb-4 rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm text-ij-text-subtle'>
                 Sujet, articulation, PV et rapport : entraîne-toi planche par planche. Pense à chronométrer comme à
                 l’examen.
               </p>
@@ -266,8 +266,8 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
         )}
 
         {complete ? (
-          <section aria-labelledby='couche-pedagogique' className='mt-12 border-t border-[#e6e6e1] pt-10'>
-            <h2 id='couche-pedagogique' className='[font-family:Georgia,serif] mb-6 text-2xl font-bold text-[#111113]'>
+          <section aria-labelledby='couche-pedagogique' className='mt-12 border-t border-ij-border pt-10'>
+            <h2 id='couche-pedagogique' className='[font-family:Georgia,serif] mb-6 text-2xl font-bold text-ij-text'>
               Travailler cette enquête
             </h2>
             <EnqueteCompletePanel enquete={enquete} complete={complete} sujetLabel='Sujet du dossier, relu acte par acte' />

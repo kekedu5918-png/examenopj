@@ -106,7 +106,7 @@ function Fil({ total, current, resolvedCount, reduced }: { total: number; curren
 
 function CheckRow({ children, dim }: { children: React.ReactNode; dim?: boolean }) {
   return (
-    <div className='flex gap-[9px] border-b border-[#eee] py-[7px] text-[13px] last:border-0'>
+    <div className='flex gap-[9px] border-b border-ij-border py-[7px] text-[13px] last:border-0'>
       <div
         className='flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[13px] text-white'
         style={{ background: dim ? '#fff' : GREEN, border: dim ? '1.5px solid #ccc' : undefined, color: dim ? 'transparent' : '#fff' }}
@@ -242,20 +242,20 @@ export function ChaineClient({
     return (
       <div data-testid='chaine-client' data-reduced-motion={reduced ? 'true' : 'false'} className={chaineScreenClassName(reduced)}>
         <h1 className='font-serif text-[26px] font-semibold leading-[1.05]'>Chaîne terminée.</h1>
-        <p className='mt-[6px] text-[13px] leading-[1.45] text-[#666]'>
+        <p className='mt-[6px] text-[13px] leading-[1.45] text-ij-text-muted'>
           {reussis} / {total} maillons réussis sans aide au premier passage. Les maillons ratés sont
           marqués « à re-tester » dans ton registre d’erreurs : ils ne passeront « corrigés » qu’à un
           re-test un autre jour.
         </p>
         <div
-          className={`mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+          className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
           style={chaineRiseStyle(0, reduced)}
         >
           <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
             Bilan de la chaîne
           </div>
           {bilan.map((b, i) => (
-            <div key={i} className='border-b border-[#eee] py-2 text-[13px] last:border-0'>
+            <div key={i} className='border-b border-ij-border py-2 text-[13px] last:border-0'>
               <b>
                 Q{i + 1} — {b.label}
               </b>{' '}
@@ -284,7 +284,7 @@ export function ChaineClient({
         <div className='text-[11px] font-extrabold tracking-[0.08em]' style={{ color: GREEN }}>
           EXAMENOPJ.FR
         </div>
-        <div className='rounded-full border border-[#e5e5e0] bg-white px-2 py-[5px] text-[11px]'>
+        <div className='rounded-full border border-ij-border bg-white px-2 py-[5px] text-[11px]'>
           {mode === 'guidee' ? 'Direction A · Guidée' : 'Direction B · Production libre'}
         </div>
       </div>
@@ -296,7 +296,7 @@ export function ChaineClient({
             : titreMaillonEnCours(current, total)}
       </h1>
       {phase === 'question' && (
-        <p className='mt-[6px] text-[13px] leading-[1.45] text-[#666]'>
+        <p className='mt-[6px] text-[13px] leading-[1.45] text-ij-text-muted'>
           {mode === 'guidee'
             ? 'Un fait après l’autre. Tu qualifies, tu avances.'
             : 'Pas de QCM. Tu produis, puis tu te corriges jalon par jalon.'}
@@ -309,7 +309,7 @@ export function ChaineClient({
           {lastRecap && (
             <div
               data-testid='chaine-recap'
-              className={`mt-3 flex items-center gap-[9px] rounded-xl border border-[#e2e2da] bg-[#f7f7f5] p-[10px_12px] text-[12.5px] ${chaineRiseClassName(reduced)}`}
+              className={`mt-3 flex items-center gap-[9px] rounded-xl border border-ij-border bg-ij-bg p-[10px_12px] text-[12.5px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(0, reduced)}
             >
               <span
@@ -326,7 +326,7 @@ export function ChaineClient({
             </div>
           )}
           <div
-            className={`mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+            className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
             style={chaineRiseStyle(lastRecap ? 1 : 0, reduced)}
           >
             <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -336,7 +336,7 @@ export function ChaineClient({
           </div>
 
           {mode === 'guidee' && current === 0 && maillon.exemple && (
-            <div className='mt-3 rounded-2xl border border-[#e2e2da] bg-[#f7f7f5] p-[14px]'>
+            <div className='mt-3 rounded-2xl border border-ij-border bg-ij-bg p-[14px]'>
               <div className='mb-1 flex items-center justify-between'>
                 <div className='text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
                   Exemple travaillé · Q1
@@ -365,7 +365,7 @@ export function ChaineClient({
           )}
 
           {mode === 'guidee' ? (
-            <div className='mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px]'>
+            <div className='mt-3 rounded-2xl border border-ij-border bg-white p-[14px]'>
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
                 {questionLabel(current)}
               </div>
@@ -398,7 +398,7 @@ export function ChaineClient({
             </div>
           ) : (
             <>
-              <div className='mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px]'>
+              <div className='mt-3 rounded-2xl border border-ij-border bg-white p-[14px]'>
                 <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
                   {productionLabel(current)}
                 </div>
@@ -406,13 +406,13 @@ export function ChaineClient({
                   value={production}
                   onChange={(e) => setProduction(e.target.value)}
                   placeholder='Ta qualification, en toutes lettres'
-                  className='mt-2 w-full rounded-[10px] border-[1.5px] border-[#d9d9d2] bg-white p-3 text-[14px]'
+                  className='mt-2 w-full rounded-[10px] border-[1.5px] border-ij-border-medium bg-white p-3 text-[14px]'
                 />
                 <p className='mt-2 text-left text-[13.5px] leading-[1.5] text-ij-text-subtle'>
                   Un champ court par fait. Pas de pavé : qualification + article, de tête.
                 </p>
               </div>
-              <div className='mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px]'>
+              <div className='mt-3 rounded-2xl border border-ij-border bg-white p-[14px]'>
                 <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
                   Avant de révéler
                 </div>
@@ -440,7 +440,7 @@ export function ChaineClient({
         <div key={`f-${current}`} data-testid='chaine-screen' data-phase='feedback' className={chaineScreenClassName(reduced)}>
           <div
             data-testid='chaine-feedback'
-            className={`mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+            className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
             style={{ borderLeft: `4px solid ${GREEN}`, ...chaineRiseStyle(0, reduced) }}
           >
             <div className='text-[14px] font-extrabold' style={{ color: GREEN }}>
@@ -451,7 +451,7 @@ export function ChaineClient({
             </p>
             <div
               data-testid='chaine-piege'
-              className={`mt-2 rounded-[10px] bg-[#f7f7f5] p-[10px] text-[12.5px] leading-[1.55] ${chaineRiseClassName(reduced)}`}
+              className={`mt-2 rounded-[10px] bg-ij-bg p-[10px] text-[12.5px] leading-[1.55] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(1, reduced)}
             >
               <span className='mb-[3px] block text-[10px] font-extrabold uppercase tracking-[0.1em]' style={{ color: GREEN }}>
@@ -461,13 +461,13 @@ export function ChaineClient({
             </div>
             <div
               data-testid='chaine-prqc'
-              className={`mt-2 rounded-[10px] bg-[#f7f7f5] p-[10px] text-[12.5px] leading-[1.6] ${chaineRiseClassName(reduced)}`}
+              className={`mt-2 rounded-[10px] bg-ij-bg p-[10px] text-[12.5px] leading-[1.6] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(2, reduced)}
             >
               <b style={{ color: GREEN }}>PRQC —</b> {corrige.prqc}
             </div>
             {corrige.fiche && (
-              <div className='mt-2 flex items-center justify-between border-t border-[#eee] pt-2 text-[12.5px]'>
+              <div className='mt-2 flex items-center justify-between border-t border-ij-border pt-2 text-[12.5px]'>
                 <span className='text-ij-text-subtle'>La peine ? Dans la fiche :</span>
                 <Link
                   href={`/infractions/${slugifyInfractionName(corrige.fiche)}`}
@@ -483,7 +483,7 @@ export function ChaineClient({
           {mode === 'guidee' ? (
             <div
               data-testid='chaine-elements'
-              className={`mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+              className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(3, reduced)}
             >
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -496,7 +496,7 @@ export function ChaineClient({
           ) : (
             <div
               data-testid='chaine-elements'
-              className={`mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+              className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(3, reduced)}
             >
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -513,7 +513,7 @@ export function ChaineClient({
                   key={key}
                   type='button'
                   onClick={() => setAutoCoche((s) => ({ ...s, [key]: !s[key] }))}
-                  className='flex w-full gap-[9px] border-b border-[#eee] py-[7px] text-left text-[13px] last:border-0'
+                  className='flex w-full gap-[9px] border-b border-ij-border py-[7px] text-left text-[13px] last:border-0'
                 >
                   <span
                     className='flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[13px]'
@@ -530,7 +530,7 @@ export function ChaineClient({
                   </span>
                 </button>
               ))}
-              <p className='mt-2 border-t border-[#eee] pt-[10px] text-[13.5px]'>
+              <p className='mt-2 border-t border-ij-border pt-[10px] text-[13.5px]'>
                 <b>
                   {autoTotal} / 3 éléments acquis.
                 </b>{' '}
@@ -541,7 +541,7 @@ export function ChaineClient({
 
           {current + 1 < total && (
             <div
-              className={`mt-3 rounded-2xl border border-[#e7e7e2] bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+              className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(4, reduced)}
             >
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>

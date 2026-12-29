@@ -12,7 +12,7 @@ export function ErrorFallbackLayout({
   return (
     <div
       className={cn(
-        'flex min-h-[50vh] flex-col items-center justify-center bg-ds-bg-primary px-4 py-16 text-center',
+        'flex min-h-[50vh] flex-col items-center justify-center bg-ij-bg px-4 py-16 text-center',
         className,
       )}
     >

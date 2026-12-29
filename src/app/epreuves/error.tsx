@@ -15,9 +15,9 @@ export default function EpreuvesError({
       reset={reset}
       logTag='epreuves'
       title='Impossible de charger les épreuves'
-      message='Le contenu des épreuves n’a pas pu s’afficher. Réessaie, ou reviens au sommaire des épreuves.'
-      backHref='/epreuves'
-      backLabel='Retour au sommaire des épreuves'
+      message='Les sujets des épreuves n’ont pas pu s’afficher. Réessaie, ou ouvre la méthodologie : la méthode de chaque épreuve y est expliquée, sans les sujets.'
+      backHref='/methodologie'
+      backLabel='Lire la méthodologie des épreuves'
     />
   );
 }

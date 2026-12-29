@@ -235,27 +235,27 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
           role='dialog'
           aria-modal
           aria-labelledby='draft-title'
-          className='fixed inset-0 z-50 flex items-center justify-center bg-[#111113]/70 p-4'
+          className='fixed inset-0 z-50 flex items-center justify-center bg-ij-text/70 p-4'
         >
-          <div className='max-w-md rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
-            <h2 id='draft-title' className='[font-family:Georgia,serif] text-lg font-bold text-[#111113]'>
+          <div className='max-w-md rounded-2xl border border-ij-border bg-ij-surface p-6 shadow-ij-card'>
+            <h2 id='draft-title' className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>
               Reprendre ton brouillon ?
             </h2>
-            <p className='mt-2 text-sm text-[#5f5f64]'>
+            <p className='mt-2 text-sm text-ij-text-subtle'>
               Une articulation en cours a été enregistrée dans ce navigateur.
             </p>
             <div className='mt-6 flex flex-wrap gap-3'>
               <button
                 type='button'
                 onClick={reprendreBrouillon}
-                className='rounded-lg bg-ij-accent px-4 py-2 text-sm font-semibold text-[#f7f7f5] hover:bg-ij-accent'
+                className='rounded-lg bg-ij-accent px-4 py-2 text-sm font-semibold text-ij-bg hover:bg-ij-accent'
               >
                 Oui, reprendre
               </button>
               <button
                 type='button'
                 onClick={ignorerBrouillon}
-                className='rounded-lg border border-[#e6e6e1] px-4 py-2 text-sm font-medium text-[#111113] hover:bg-[#f1f1ee]'
+                className='rounded-lg border border-ij-border px-4 py-2 text-sm font-medium text-ij-text hover:bg-ij-surface-3'
               >
                 Non, tout effacer
               </button>
@@ -264,12 +264,12 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
         </div>
       ) : null}
 
-      <header className='mb-8 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 text-[#111113]'>
-        <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ij-accent/25 bg-[#e8efe9] text-ij-accent'>
+      <header className='mb-8 rounded-xl border border-ij-border bg-ij-surface p-6 text-ij-text'>
+        <span className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ij-accent/25 bg-ij-accent-soft text-ij-accent'>
           <FileText className='size-5' aria-hidden />
         </span>
-        <h1 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-[#111113]'>Exercice : Articulation de procédure</h1>
-        <p className='mt-3 text-sm leading-relaxed text-[#5f5f64]'>
+        <h1 className='[font-family:Georgia,serif] mt-2 text-2xl font-bold text-ij-text'>Exercice : Articulation de procédure</h1>
+        <p className='mt-3 text-sm leading-relaxed text-ij-text-subtle'>
           Construis ton articulation cartouche par cartouche, comme le jour de l&apos;épreuve : pour chaque
           procès-verbal, donne le titre, le contenu, la date, l&apos;heure et la qualité du rédacteur. La côte se
           numérote toute seule.
@@ -292,11 +292,11 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               value={numeroProcedure}
               onChange={(e) => setNumeroProcedure(e.target.value)}
               placeholder='Ex. : n° 2026/123'
-              className='mt-1 w-full rounded-lg border border-ij-warning/30 bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-ij-warning/70'
+              className='mt-1 w-full rounded-lg border border-ij-warning/30 bg-ij-surface px-3 py-2 text-sm text-ij-text outline-none placeholder:text-ij-text-muted focus:border-ij-warning/70'
             />
           </div>
           <div>
-            <label htmlFor='titre-art' className='text-xs font-semibold uppercase tracking-wide text-[#5f5f64]'>
+            <label htmlFor='titre-art' className='text-xs font-semibold uppercase tracking-wide text-ij-text-subtle'>
               Titre de ton articulation (optionnel)
             </label>
             <input
@@ -304,7 +304,7 @@ export function ArticulationExercice({ referenceEnqueteId, suggestedTitre, refer
               value={titreArticulation}
               onChange={(e) => setTitreArticulation(e.target.value)}
               placeholder='ARTICULATION DE PROCÉDURE — ENQUÊTE « … » n° …'
-              className='mt-1 w-full rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2 text-sm text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-ij-accent/50'
+              className='mt-1 w-full rounded-lg border border-ij-border bg-ij-surface px-3 py-2 text-sm text-ij-text outline-none placeholder:text-ij-text-muted focus:border-ij-accent/50'
             />
           </div>
         </div>

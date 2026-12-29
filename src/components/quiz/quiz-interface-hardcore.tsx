@@ -23,8 +23,8 @@ import { cn } from '@/utils/cn';
 
 const domainBadge: Record<QuizDomaine, string> = {
   DPS: 'bg-white text-ij-danger border-ij-danger/30',
-  DPG: 'bg-[#e8efe9] text-ij-accent border-ij-accent/30',
-  'Procédure pénale': 'bg-[#e8efe9] text-ij-accent border-ij-accent/30',
+  DPG: 'bg-ij-accent-soft text-ij-accent border-ij-accent/30',
+  'Procédure pénale': 'bg-ij-accent-soft text-ij-accent border-ij-accent/30',
 };
 
 type Props = {
@@ -117,7 +117,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
   if (!q || total === 0) {
     return (
-      <GlassCard padding='p-8' className='mx-auto max-w-2xl text-center text-[#5f5f64]'>
+      <GlassCard padding='p-8' className='mx-auto max-w-2xl text-center text-ij-text-subtle'>
         Aucune question pour cette sélection.
       </GlassCard>
     );
@@ -134,7 +134,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
         </span>
       </div>
 
-      <div className='mb-6 h-1 w-full overflow-hidden rounded-full bg-[#ffffff]'>
+      <div className='mb-6 h-1 w-full overflow-hidden rounded-full bg-ij-surface'>
         <motion.div
           className='h-full w-full origin-left rounded-full bg-ij-accent'
           initial={false}
@@ -144,8 +144,8 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
       </div>
 
       <div className='mb-6 flex items-center justify-between text-sm'>
-        <span className='text-[#5f5f64]'>
-          Question <span className='font-semibold text-[#111113]'>{index + 1}</span> / {total}
+        <span className='text-ij-text-subtle'>
+          Question <span className='font-semibold text-ij-text'>{index + 1}</span> / {total}
         </span>
         <span className='inline-flex items-center gap-1.5 text-ij-accent'>
           Score :
@@ -173,7 +173,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
             >
               {themeShortLabel(q.theme)}
             </span>
-            <h2 className='[font-family:Georgia,serif] mt-4 text-xl font-semibold leading-relaxed text-[#111113]'>{q.question}</h2>
+            <h2 className='[font-family:Georgia,serif] mt-4 text-xl font-semibold leading-relaxed text-ij-text'>{q.question}</h2>
 
             <div className='mt-6'>
               <label htmlFor={`hardcore-input-${q.id}`} className='sr-only'>
@@ -194,8 +194,8 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                 }}
                 placeholder='Ta réponse…'
                 className={cn(
-                  'w-full resize-y rounded-xl border bg-[#111113]/30 px-4 py-3 text-base text-[#111113] placeholder:text-[#6b6b70]',
-                  'border-[#e6e6e1] focus:border-ij-warning/40 focus:outline-none focus:ring-2 focus:ring-ij-warning/25',
+                  'w-full resize-y rounded-xl border bg-ij-text/30 px-4 py-3 text-base text-ij-text placeholder:text-ij-text-muted',
+                  'border-ij-border focus:border-ij-warning/40 focus:outline-none focus:ring-2 focus:ring-ij-warning/25',
                   locked && 'cursor-not-allowed opacity-70'
                 )}
                 autoComplete='off'
@@ -211,12 +211,12 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                   className={cn(
                     'rounded-xl px-5 py-2.5 text-sm font-semibold transition-opacity',
-                    'bg-ij-accent text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+                    'bg-ij-accent text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
                   )}
                 >
                   Valider
                 </motion.button>
-                <span className='text-xs text-[#5f5f64]'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
+                <span className='text-xs text-ij-text-subtle'>Astuce : Ctrl+Entrée pour valider rapidement.</span>
                 {submitError ? (
                   <span role='alert' className='text-xs font-medium text-ij-danger'>{submitError}</span>
                 ) : null}
@@ -248,14 +248,14 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                       {lastCorrect ? 'Bonne réponse' : 'Réponse incorrecte'}
                     </p>
                     {!lastCorrect ? (
-                      <p className='mt-2 text-sm leading-relaxed text-[#111113]'>
-                        Réponse attendue : <span className='font-medium text-[#111113]'>{expected}</span>
+                      <p className='mt-2 text-sm leading-relaxed text-ij-text'>
+                        Réponse attendue : <span className='font-medium text-ij-text'>{expected}</span>
                       </p>
                     ) : null}
                   </div>
                 </div>
                 {feedback?.explanation ? (
-                  <p className='mt-4 border-t border-[#e6e6e1] pt-4 text-sm leading-relaxed text-[#5f5f64]'>
+                  <p className='mt-4 border-t border-ij-border pt-4 text-sm leading-relaxed text-ij-text-subtle'>
                     {feedback.explanation}
                   </p>
                 ) : null}

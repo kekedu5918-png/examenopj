@@ -94,7 +94,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
   return (
     <div className={cn('space-y-5', className)}>
       {!hideHeader ? (
-      <div className='relative overflow-hidden rounded-2xl border border-[#e6e6e1] bg-white p-5 shadow-ij-inset sm:p-6'>
+      <div className='relative overflow-hidden rounded-2xl border border-ij-border bg-white p-5 shadow-ij-inset sm:p-6'>
         <div
           className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white blur-3xl'
           aria-hidden
@@ -112,27 +112,27 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
           >
             {badge.label}
           </span>
-          <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.05] px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-[#6b6b70]'>
+          <span className='rounded-lg border border-ij-border bg-ij-text/[0.05] px-2 py-0.5 font-ij-sans text-[10px] font-semibold text-ij-text-muted'>
             {familleBadgeLabel(item)}
             {item.partLabel ? ` · ${item.partLabel}` : ''}
           </span>
         </div>
 
-        <h2 className='[font-family:Georgia,serif] mt-4 text-xl font-bold leading-snug text-[#111113] sm:text-2xl'>
+        <h2 className='[font-family:Georgia,serif] mt-4 text-xl font-bold leading-snug text-ij-text sm:text-2xl'>
           <FlashcardRichText text={item.infraction} inline />
         </h2>
 
-        <p className='mt-2 font-ij-sans text-xs font-medium text-[#6b6b70]'>{item.groupTitle}</p>
+        <p className='mt-2 font-ij-sans text-xs font-medium text-ij-text-muted'>{item.groupTitle}</p>
 
         <div className='mt-4 flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-2 rounded-xl border border-ij-accent/25 bg-[#e8efe9] px-3 py-2 font-ij-mono text-xs text-ij-accent'>
+          <span className='inline-flex items-center gap-2 rounded-xl border border-ij-accent/25 bg-ij-accent-soft px-3 py-2 font-ij-mono text-xs text-ij-accent'>
             <Scale className='h-3.5 w-3.5 shrink-0 text-ij-accent/80' aria-hidden />
             {item.legal}
           </span>
           {peine.label !== PEINE_NON_RENSEIGNEE_LABEL ? (
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-xl border border-[#e6e6e1] bg-[#111113]/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
+                'inline-flex items-center gap-1.5 rounded-xl border border-ij-border bg-ij-text/[0.04] px-3 py-2 font-ij-mono text-xs font-semibold',
                 peineTierTextClass(peine.tier),
               )}
             >
@@ -147,12 +147,12 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
       {(item.tentative || item.complicite) && (
         <div className='flex flex-wrap gap-2'>
           {item.tentative ? (
-            <span className='rounded-xl border border-ij-accent/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-ij-accent'>
+            <span className='rounded-xl border border-ij-accent/35 bg-ij-accent-soft px-3 py-1.5 text-xs font-semibold text-ij-accent'>
               Tentative : {item.tentative}
             </span>
           ) : null}
           {item.complicite ? (
-            <span className='rounded-xl border border-ij-accent/35 bg-[#e8efe9] px-3 py-1.5 text-xs font-semibold text-ij-accent'>
+            <span className='rounded-xl border border-ij-accent/35 bg-ij-accent-soft px-3 py-1.5 text-xs font-semibold text-ij-accent'>
               Complicité : {item.complicite}
             </span>
           ) : null}
@@ -160,7 +160,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
       )}
 
       {item.elementsValides ? (
-        <details className='group rounded-xl border border-ij-accent/20 bg-[#e8efe9]'>
+        <details className='group rounded-xl border border-ij-accent/20 bg-ij-accent-soft'>
           <summary className='cursor-pointer list-none px-3 py-2 text-[11px] font-medium text-ij-accent/90 [&::-webkit-details-marker]:hidden'>
             <span className='inline-flex items-center gap-2'>
               Source
@@ -196,45 +196,45 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
       ) : null}
 
       {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
-        <details className='group rounded-2xl border border-[#e6e6e1] bg-[#111113]/[0.02]'>
+        <details className='group rounded-2xl border border-ij-border bg-ij-text/[0.02]'>
           <summary className='flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden'>
-            <span className='flex min-w-0 items-center gap-2 text-sm font-semibold text-[#5f5f64]'>
+            <span className='flex min-w-0 items-center gap-2 text-sm font-semibold text-ij-text-subtle'>
               <Gavel className='h-4 w-4 shrink-0' aria-hidden />
               Peines et circonstances aggravantes
-              <span className='hidden text-xs font-normal text-[#6b6b70] sm:inline'>référence, pas par cœur</span>
+              <span className='hidden text-xs font-normal text-ij-text-muted sm:inline'>référence, pas par cœur</span>
             </span>
             {/* Déduplication (chantier 3) : la peine simple n'est plus
                 répétée dans l'en-tête du bloc replié — elle reste
                 affichée une fois dans le corps du bloc, ci-dessous. */}
             <span className='flex min-w-0 items-center gap-2'>
-              <span className='text-[#6b6b70] transition group-open:rotate-180' aria-hidden>▼</span>
+              <span className='text-ij-text-muted transition group-open:rotate-180' aria-hidden>▼</span>
             </span>
           </summary>
-          <div className='space-y-3 border-t border-[#e6e6e1] px-4 py-3 text-sm'>
+          <div className='space-y-3 border-t border-ij-border px-4 py-3 text-sm'>
             {item.peines.peineSimple ? (
-              <p className='break-words text-[#111113]'>
+              <p className='break-words text-ij-text'>
                 <span className='font-semibold'>Peine simple : </span>
                 {item.peines.peineSimple}
               </p>
             ) : null}
             {item.peines.aggravantes.length > 0 ? (
-              <div className='text-[#5f5f64]'>
+              <div className='text-ij-text-subtle'>
                 <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
               </div>
             ) : null}
             <div className='flex flex-wrap gap-2 pt-1'>
               {item.peines.tentative !== null ? (
-                <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.04] px-2 py-1 text-xs text-[#5f5f64]'>
+                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-subtle'>
                   Tentative {item.peines.tentative ? 'punissable' : 'non punissable'}
                 </span>
               ) : null}
               {item.peines.complicite ? (
-                <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.04] px-2 py-1 text-xs text-[#5f5f64]'>
+                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-subtle'>
                   Complicité : {item.peines.complicite}
                 </span>
               ) : null}
               {item.peines.immunite ? (
-                <span className='rounded-lg border border-[#e6e6e1] bg-[#111113]/[0.04] px-2 py-1 text-xs text-[#5f5f64]'>
+                <span className='rounded-lg border border-ij-border bg-ij-text/[0.04] px-2 py-1 text-xs text-ij-text-subtle'>
                   Immunité : {item.peines.immunite}
                 </span>
               ) : null}
@@ -243,22 +243,22 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
         </details>
       ) : null}
 
-      <div className='overflow-hidden rounded-2xl border border-[#e6e6e1]/70 bg-white p-4'>
+      <div className='overflow-hidden rounded-2xl border border-ij-border/70 bg-white p-4'>
         <InfractionAudioCoach legal={item.legal} materiel={item.materiel} moral={item.moral} />
       </div>
 
       {item.noteExamen && !hideNote ? (
-        <div className='rounded-xl border border-ij-warning/30 bg-[#111113] px-4 py-3'>
+        <div className='rounded-xl border border-ij-warning/30 bg-ij-text px-4 py-3'>
           <p className='text-[11px] font-semibold uppercase tracking-wide text-ij-warning'>Repère examen</p>
           <p className='mt-1.5 text-sm leading-relaxed text-ij-warning'>{item.noteExamen}</p>
         </div>
       ) : null}
 
-      <div className='rounded-xl border border-[#e6e6e1] bg-[#111113]/[0.02] px-4 py-3 font-ij-sans text-xs leading-relaxed text-[#6b6b70]'>
-        <p className='font-semibold text-[#5f5f64]'>Contrôle qualité</p>
+      <div className='rounded-xl border border-ij-border bg-ij-text/[0.02] px-4 py-3 font-ij-sans text-xs leading-relaxed text-ij-text-muted'>
+        <p className='font-semibold text-ij-text-subtle'>Contrôle qualité</p>
         <p className='mt-1.5'>
-          Valider avec votre <strong className='text-[#111113]'>support officiel de formation</strong> et{' '}
-          <strong className='text-[#111113]'>Légifrance</strong> (textes en vigueur).
+          Valider avec votre <strong className='text-ij-text'>support officiel de formation</strong> et{' '}
+          <strong className='text-ij-text'>Légifrance</strong> (textes en vigueur).
         </p>
         <a
           href={legifranceSearchUrl(item.legal)}
@@ -276,7 +276,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
         {item.flashcardsCat ? (
           <Button
             asChild
-            className='h-11 rounded-xl bg-ij-accent font-ij-sans font-semibold text-[#f7f7f5] shadow-lg shadow-ij-accent/20 hover:opacity-95'
+            className='h-11 rounded-xl bg-ij-accent font-ij-sans font-semibold text-ij-bg shadow-lg shadow-ij-accent/20 hover:opacity-95'
           >
             <Link href={`/flashcards?cat=${item.flashcardsCat}`}>Réviser en flashcards</Link>
           </Button>

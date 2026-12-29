@@ -89,11 +89,11 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
   if (!unlocked) {
     return (
       <div className='rounded-2xl border border-ij-danger/30 bg-white p-8 text-center'>
-        <p className='text-lg font-semibold text-[#111113]'>Étape encore verrouillée</p>
-        <p className='mt-2 text-sm text-[#5f5f64]'>Termine l&apos;étape précédente pour continuer.</p>
+        <p className='text-lg font-semibold text-ij-text'>Étape encore verrouillée</p>
+        <p className='mt-2 text-sm text-ij-text-subtle'>Termine l&apos;étape précédente pour continuer.</p>
         <Link
           href='/entrainement/parcours/cadres-enquetes'
-          className='mt-6 inline-flex rounded-xl bg-[#ffffff] px-5 py-2.5 text-sm font-semibold text-[#111113] hover:bg-[#f1f1ee]'
+          className='mt-6 inline-flex rounded-xl bg-ij-surface px-5 py-2.5 text-sm font-semibold text-ij-text hover:bg-ij-surface-3'
         >
           Retour au parcours
         </Link>
@@ -174,7 +174,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
     <div className='relative'>
       <Link
         href='/entrainement/parcours/cadres-enquetes'
-        className='mb-6 inline-flex items-center gap-2 text-sm font-medium text-[#5f5f64] transition hover:text-[#111113]'
+        className='mb-6 inline-flex items-center gap-2 text-sm font-medium text-ij-text-subtle transition hover:text-ij-text'
       >
         <ArrowLeft className='h-4 w-4' />
         Carte du parcours
@@ -185,19 +185,19 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
         animate={{ opacity: 1, y: 0 }}
         className={cn(
           'relative overflow-hidden rounded-3xl border p-6 md:p-8',
-          'border-[#e6e6e1] bg-white shadow-ij-card ring-1 ring-[#e6e6e1]',
+          'border-ij-border bg-white shadow-ij-card ring-1 ring-ij-border',
           'bg-white'
         )}
       >
         <div className='relative flex flex-wrap items-start justify-between gap-4'>
           <div>
-            <p className='text-xs font-bold uppercase tracking-[0.18em] text-[#111113]/70'>{step.shortTitle}</p>
-            <h1 className='mt-2 text-2xl font-bold text-[#111113] [font-family:Georgia,serif] md:text-3xl'>
+            <p className='text-xs font-bold uppercase tracking-[0.18em] text-ij-text/70'>{step.shortTitle}</p>
+            <h1 className='mt-2 text-2xl font-bold text-ij-text [font-family:Georgia,serif] md:text-3xl'>
               {step.title}
             </h1>
-            <p className='mt-2 max-w-2xl text-sm text-[#111113]/85'>{step.subtitle}</p>
+            <p className='mt-2 max-w-2xl text-sm text-ij-text/85'>{step.subtitle}</p>
           </div>
-          <span className='rounded-full border border-[#e6e6e1] bg-[#111113]/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#111113]/90'>
+          <span className='rounded-full border border-ij-border bg-ij-text/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-text/90'>
             Sauvegardé sur ton compte
           </span>
         </div>
@@ -208,11 +208,11 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08 }}
-          className='rounded-2xl border border-[#e6e6e1] bg-[#ffffff]/85 p-6 shadow-inner shadow-[#111113]/10 backdrop-blur-sm md:p-8'
+          className='rounded-2xl border border-ij-border bg-ij-surface/85 p-6 shadow-inner shadow-ij-text/10 backdrop-blur-sm md:p-8'
         >
           <MarkdownArticle
             markdown={markdown}
-            className='prose  max-w-none prose-headings:font-display prose-h2:text-xl prose-h2:text-ij-accent prose-p:text-[#111113] prose-strong:text-[#111113] prose-li:marker:text-ij-accent'
+            className='prose  max-w-none prose-headings:font-display prose-h2:text-xl prose-h2:text-ij-accent prose-p:text-ij-text prose-strong:text-ij-text prose-li:marker:text-ij-accent'
           />
         </motion.div>
 
@@ -224,13 +224,13 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -12 }}
-                className='rounded-2xl border border-ij-accent/25 bg-white p-5 shadow-lg shadow-[#111113]/10'
+                className='rounded-2xl border border-ij-accent/25 bg-white p-5 shadow-lg shadow-ij-text/10'
               >
                 <div className='flex items-center gap-2 text-ij-accent'>
                   <Zap className='h-5 w-5' />
                   <span className='text-sm font-bold'>Action</span>
                 </div>
-                <p className='mt-3 text-xs leading-relaxed text-[#5f5f64]'>
+                <p className='mt-3 text-xs leading-relaxed text-ij-text-subtle'>
                   {step.kind === 'intro' && 'Valide cette introduction pour débloquer la leçon sur la flagrance.'}
                   {step.kind === 'synthese' && 'Enregistre ta lecture pour garder la synthèse dans ta progression.'}
                   {step.kind === 'lesson' && 'Indique que tu as parcouru la leçon avant le mini-QCM.'}
@@ -239,7 +239,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                   type='button'
                   disabled={pending}
                   onClick={() => onCompleteLesson()}
-                  className='mt-5 w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10 transition hover:opacity-95 disabled:opacity-50'
+                  className='mt-5 w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-ij-bg shadow-lg shadow-ij-text/10 transition hover:opacity-95 disabled:opacity-50'
                 >
                   {pending
                     ? 'Enregistrement…'
@@ -256,16 +256,16 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                className='space-y-4 rounded-2xl border border-ij-accent/30 bg-white p-5 shadow-lg shadow-[#111113]/15'
+                className='space-y-4 rounded-2xl border border-ij-accent/30 bg-white p-5 shadow-lg shadow-ij-text/15'
               >
                 <p className='text-sm font-bold text-ij-accent'>Mini-QCM ({CADRES_QUIZ_PASS_PCT}% pour valider)</p>
                 {quizError && <p className='text-center text-xs text-ij-warning'>{quizError}</p>}
-                {!quiz && !quizError && <p className='text-center text-xs text-[#5f5f64]'>Chargement du QCM…</p>}
+                {!quiz && !quizError && <p className='text-center text-xs text-ij-text-subtle'>Chargement du QCM…</p>}
                 {quiz?.map((q, qi) => {
                   const fb = feedback?.find((f) => f.id === q.id);
                   return (
-                    <div key={q.id} className='rounded-xl border border-[#e6e6e1] bg-[#111113]/30 p-3'>
-                      <p className='text-xs font-medium leading-snug text-[#111113]'>{q.prompt}</p>
+                    <div key={q.id} className='rounded-xl border border-ij-border bg-ij-text/30 p-3'>
+                      <p className='text-xs font-medium leading-snug text-ij-text'>{q.prompt}</p>
                       <div className='mt-2 space-y-1.5'>
                         {q.options.map((opt, oi) => (
                           <label
@@ -273,10 +273,10 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                             className={cn(
                               'flex cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-[11px] transition',
                               fb && fb.correctIndex === oi
-                                ? 'border-ij-accent/60 bg-[#e8efe9] text-[#111113]'
+                                ? 'border-ij-accent/60 bg-ij-accent-soft text-ij-text'
                                 : answers[qi] === oi
-                                ? 'border-ij-accent/50 bg-[#e8efe9] text-[#111113]'
-                                : 'border-transparent hover:bg-[#f1f1ee]'
+                                ? 'border-ij-accent/50 bg-ij-accent-soft text-ij-text'
+                                : 'border-transparent hover:bg-ij-surface-3'
                             )}
                           >
                             <input
@@ -297,7 +297,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                         ))}
                       </div>
                       {fb && (
-                        <p className='mt-2 text-[11px] leading-relaxed text-[#5f5f64]'>
+                        <p className='mt-2 text-[11px] leading-relaxed text-ij-text-subtle'>
                           {fb.isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
                           {fb.explain}
                         </p>
@@ -310,7 +310,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                     type='button'
                     disabled={pending}
                     onClick={() => onSubmitQuiz()}
-                    className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                    className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-ij-bg shadow-lg shadow-ij-text/10'
                   >
                     {pending ? 'Correction…' : 'Valider mes réponses'}
                   </button>
@@ -323,7 +323,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                     <button
                       type='button'
                       onClick={onRetryQuiz}
-                      className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                      className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-ij-bg shadow-lg shadow-ij-text/10'
                     >
                       Recommencer le QCM
                     </button>
@@ -335,7 +335,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                     <button
                       type='button'
                       onClick={() => setPhase('done')}
-                      className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-[#f7f7f5] shadow-lg shadow-[#111113]/10'
+                      className='w-full rounded-xl bg-ij-accent py-3 text-sm font-bold text-ij-bg shadow-lg shadow-ij-text/10'
                     >
                       Continuer
                     </button>
@@ -349,7 +349,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 key='done'
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className='overflow-hidden rounded-2xl border border-ij-accent/35 bg-ij-accent p-6 text-center shadow-lg shadow-[#111113]/15'
+                className='overflow-hidden rounded-2xl border border-ij-accent/35 bg-ij-accent p-6 text-center shadow-lg shadow-ij-text/15'
               >
                 <motion.div
                   initial={{ scale: 0 }}
@@ -363,17 +363,17 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                     <CheckCircle2 className='h-8 w-8' />
                   )}
                 </motion.div>
-                <p className='mt-4 font-display text-lg font-bold text-[#111113]'>
+                <p className='mt-4 font-display text-lg font-bold text-ij-text'>
                   {step.kind === 'synthese' ? 'Parcours terminé' : 'Étape validée'}
                 </p>
-                <p className='mt-1 text-xs text-[#5f5f64]'>
+                <p className='mt-1 text-xs text-ij-text-subtle'>
                   {step.kind === 'synthese'
                     ? 'Tu peux revenir à tout moment sur cette synthèse.'
                     : 'Ta progression est enregistrée sur ton compte.'}
                 </p>
                 <Link
                   href='/entrainement/parcours/cadres-enquetes'
-                  className='mt-6 inline-flex w-full justify-center rounded-xl bg-[#ffffff] py-3 text-sm font-semibold text-[#111113] hover:bg-[#f1f1ee]'
+                  className='mt-6 inline-flex w-full justify-center rounded-xl bg-ij-surface py-3 text-sm font-semibold text-ij-text hover:bg-ij-surface-3'
                 >
                   Retour à la carte
                 </Link>

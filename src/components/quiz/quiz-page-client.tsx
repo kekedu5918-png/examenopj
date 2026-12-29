@@ -434,7 +434,7 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
 
   if (phase === 'quiz') {
     return (
-      <InteriorPageShell fullBleed bleedBgClassName='bg-[#f7f7f5]' maxWidth='full' glow={SHELL_GLOW.quiz} pad='none' innerClassName='pt-0'>
+      <InteriorPageShell fullBleed bleedBgClassName='bg-ij-bg' maxWidth='full' glow={SHELL_GLOW.quiz} pad='none' innerClassName='pt-0'>
         <SessionFocus />
         {(launchConfig?.answerMode ?? answerMode) === 'hardcore' ? (
           <div className='mx-auto max-w-2xl px-4 pt-4'>
@@ -467,7 +467,7 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
       return null;
     }
     return (
-      <InteriorPageShell fullBleed bleedBgClassName='bg-[#f7f7f5]' maxWidth='6xl' glow={SHELL_GLOW.quiz} pad='tight'>
+      <InteriorPageShell fullBleed bleedBgClassName='bg-ij-bg' maxWidth='6xl' glow={SHELL_GLOW.quiz} pad='tight'>
         <SessionFocus />
         <SessionComplete
           score={sessionResult.score}

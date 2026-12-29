@@ -44,18 +44,18 @@ export default async function RedactionPVPage({ searchParams }: Props) {
       {!ok ? (
         <div
           className={cn(
-            'rounded-2xl border border-[#e6e6e1] bg-[#ffffff] p-5 shadow-ij-card sm:p-6',
+            'rounded-2xl border border-ij-border bg-ij-surface p-5 shadow-ij-card sm:p-6',
           )}
         >
           <div className='flex items-start gap-3'>
-            <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8efe9] text-ij-accent'>
+            <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ij-accent-soft text-ij-accent'>
               <Lock className='h-5 w-5' aria-hidden />
             </span>
             <div className='min-w-0'>
-              <h2 className='[font-family:Georgia,serif] text-xl font-bold leading-snug text-[#111113]'>
+              <h2 className='[font-family:Georgia,serif] text-xl font-bold leading-snug text-ij-text'>
                 Aperçu de l’atelier — réservé au Premium
               </h2>
-              <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>
+              <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
                 Tu rédiges un procès-verbal complet à partir d’une mise en situation, puis la
                 correction relève chaque élément obligatoire. Aucun sujet n’est affiché ici :
                 l’aperçu ci-dessous ne montre que la structure de travail.
@@ -69,25 +69,25 @@ export default async function RedactionPVPage({ searchParams }: Props) {
               { titre: '2. Rédaction libre', detail: 'Un espace d’écriture sans distraction, avec un aide-mémoire masqué que tu peux ouvrir si tu bloques.' },
               { titre: '3. Correction IA', detail: 'Une note sur 20, chaque élément vérifié un par un, et des commentaires pour comprendre tes erreurs.' },
             ].map((step) => (
-              <li key={step.titre} className='rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-3'>
-                <p className='font-ij-serif text-base font-bold leading-snug text-[#111113]'>{step.titre}</p>
-                <p className='mt-1 text-sm leading-relaxed text-[#5f5f64]'>{step.detail}</p>
+              <li key={step.titre} className='rounded-2xl border border-ij-border bg-ij-bg px-4 py-3'>
+                <p className='font-ij-serif text-base font-bold leading-snug text-ij-text'>{step.titre}</p>
+                <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>{step.detail}</p>
               </li>
             ))}
           </ol>
 
           <div className='mt-4 grid gap-4 sm:grid-cols-2'>
-            <div className='rounded-2xl border border-dashed border-[#c9c9c2] px-4 py-3'>
-              <h3 className='text-sm font-bold text-[#111113]'>Structure travaillée dans l’atelier</h3>
-              <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
+            <div className='rounded-2xl border border-dashed border-ij-border-medium px-4 py-3'>
+              <h3 className='text-sm font-bold text-ij-text'>Structure travaillée dans l’atelier</h3>
+              <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-ij-text'>
                 <li>Cartouche et formule d’ouverture officielle</li>
                 <li>Mentions obligatoires selon l’acte et le cadre</li>
                 <li>Corps du procès-verbal, puis clôture et signatures</li>
               </ul>
             </div>
-            <div className='rounded-2xl border border-dashed border-[#c9c9c2] px-4 py-3'>
-              <h3 className='text-sm font-bold text-[#111113]'>Ce que la correction te renvoie</h3>
-              <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
+            <div className='rounded-2xl border border-dashed border-ij-border-medium px-4 py-3'>
+              <h3 className='text-sm font-bold text-ij-text'>Ce que la correction te renvoie</h3>
+              <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-ij-text'>
                 <li>Note globale sur 20</li>
                 <li>Éléments présents, manquants ou à corriger, un par un</li>
                 <li>L’historique de tes rédactions, pour voir tes progrès</li>
@@ -95,17 +95,17 @@ export default async function RedactionPVPage({ searchParams }: Props) {
             </div>
           </div>
 
-          <p className='mt-4 text-sm text-[#5f5f64]'>{OFFRE_ESSAI_LABEL}.</p>
+          <p className='mt-4 text-sm text-ij-text-subtle'>{OFFRE_ESSAI_LABEL}.</p>
           <div className='mt-5 flex flex-wrap gap-3'>
             <Link
               href='/pricing'
-              className='inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-accent px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              className='inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-accent px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Voir les offres et l’essai gratuit
             </Link>
             <Link
               href='/entrainement/articulation'
-              className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              className='inline-flex min-h-11 items-center justify-center rounded-xl border border-ij-border px-5 py-3 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               S’entraîner gratuitement : articulation
             </Link>
@@ -113,7 +113,7 @@ export default async function RedactionPVPage({ searchParams }: Props) {
         </div>
       ) : (
         <Suspense
-          fallback={<div className='min-h-[60vh] animate-pulse rounded-2xl border border-[#e6e6e1] bg-[#f1f1ee]' />}
+          fallback={<div className='min-h-[60vh] animate-pulse rounded-2xl border border-ij-border bg-ij-surface-3' />}
         >
           <RedactionPVAtelierClient
             key={`${initialSujetId ?? ''}:${initialModeleSlug ?? ''}`}

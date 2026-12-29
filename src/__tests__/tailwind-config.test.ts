@@ -82,8 +82,11 @@ describe('tailwind.config.ts — exposition tokens Institut Judiciaire', () => {
   });
 
   describe('cohabitation legacy', () => {
-    it('garde colors.ds.* (legacy) défini', () => {
-      expect(colors.ds, 'colors.ds doit rester défini pour la compat Phase 1').toBeDefined();
+    // Lot « design — système complet » (2026-12-28) : la cohabitation
+    // est terminée — plus aucun consommateur des classes ds-*, la map
+    // est retirée de la config et le garde-fou l'interdit à nouveau.
+    it('colors.ds.* (legacy) retiré de la config', () => {
+      expect(colors.ds, 'colors.ds ne doit plus exister : échelle ij unique').toBeUndefined();
     });
 
     it('garde fontFamily.sans (legacy Inter/DM Sans)', () => {

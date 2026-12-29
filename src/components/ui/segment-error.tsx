@@ -18,6 +18,13 @@ import { ErrorFallbackLayout } from '@/components/ui/error-fallback-layout';
  * erreur. Le `message` est donc désormais **obligatoire** : chaque
  * segment décrit ce qui n'a pas pu s'afficher et ce que le retour
  * proposé permet de faire — aucune promesse que la page ne tient pas.
+ *
+ * Lot « design — système complet » (2026-12-28) : les retours ne
+ * bouclent plus sur le segment en erreur — chacun mène à une destination
+ * indépendante des données en échec (hub voisin, accueil, rubrique
+ * sœur) — et les boundaries historiques quiz / flashcards /
+ * fondamentaux, qui avaient leur propre copie, utilisent désormais ce
+ * même composant. L'invariant est verrouillé par segment-error.test.tsx.
  */
 export function SegmentError({
   error,

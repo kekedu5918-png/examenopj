@@ -31,35 +31,17 @@
     --font-inter-tight: 'Inter Tight Variable';
     --font-jetbrains-mono: 'JetBrains Mono Variable';
 
-    /* Palette de référence (hex legacy, alignée sur les tokens --ij-*) */
-    --navy-900: #111113;
-    --navy-800: #1c1c1f;
-    --navy-700: #2b2b2e;
-    --blue-500: #1b4d3e;
-    --blue-400: #27614e;
-    --blue-600: #143c30;
-    --gold-500: #1b4d3e;
-    --gold-400: #27614e;
-    --slate-50: #f7f7f5;
-    --slate-100: #f0f0ec;
-    --slate-200: #e6e6e1;
-    --slate-400: #5f5f64;
-    --slate-600: #6b6b70;
-    --slate-900: #111113;
-    --green-500: #1b4d3e;
-    --red-500: #1b4d3e;
-    --amber-500: #92600a;
-    --card-bg: #fffffe;
-    --card-border: #e6e6e1;
-    --card-shadow: 0 1px 2px rgba(17, 17, 19, 0.05), 0 2px 8px rgba(17, 17, 19, 0.05);
-    --card-shadow-hover: 0 2px 4px rgba(17, 17, 19, 0.06), 0 8px 24px rgba(17, 17, 19, 0.08);
+    /* Lot « design — système complet » (2026-12-28) : l'ancienne
+       « palette de référence » hex (--navy-*, --blue-*, --gold-*,
+       --slate-*, --card-*) a été supprimée — aucun consommateur var()
+       dans le code, et ses valeurs dupliquaient les tokens --ij-*. */
 
     /* shadcn — fond H / encre / accent vert bouteille */
     --background: 60 9% 96%;
     --foreground: 240 6% 7%;
 
     --muted: 60 8% 93%;
-    --muted-foreground: 240 3% 42%;
+    --muted-foreground: 240 2% 43%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 240 6% 7%;
@@ -82,7 +64,7 @@
     --destructive: 0 70% 35%;
     --destructive-foreground: 60 9% 96%;
 
-    --ring: 160 48% 20%;
+    --ring: 163 50% 20%;
 
     --radius: 0.625rem;
   }
@@ -93,7 +75,7 @@
     --foreground: 240 6% 7%;
 
     --muted: 60 8% 93%;
-    --muted-foreground: 240 3% 42%;
+    --muted-foreground: 240 2% 43%;
 
     --accent: 140 18% 92%;
     --accent-foreground: 240 6% 7%;
@@ -116,65 +98,56 @@
     --destructive: 0 70% 35%;
     --destructive-foreground: 60 9% 96%;
 
-    --ring: 160 48% 20%;
+    --ring: 163 50% 20%;
 
     --radius: 0.625rem;
   }
 
-  /*
-   * Tokens sémantiques legacy (--ds-*) — alignés sur la palette H.
-   * Usage actuel : bg-ds-bg-primary, text-ds-text-muted, border-ds-border.
-   */
-  :root {
-    --ds-bg-primary: #f7f7f5;
-    --ds-bg-secondary: #fffffe;
-    --ds-bg-elevated: #f0f0ec;
-    --ds-border: #e6e6e1;
-    --ds-text-primary: #111113;
-    --ds-text-muted: #6b6b70;
-    --ds-accent: #1b4d3e;
-    --ds-success: #1b4d3e;
-    --ds-warning: #92600a;
-    --ex-canvas: var(--ds-bg-primary);
-  }
-  .dark {
-    --ds-bg-primary: #f7f7f5;
-    --ds-bg-secondary: #fffffe;
-    --ds-bg-elevated: #f0f0ec;
-    --ds-border: #e6e6e1;
-    --ds-text-primary: #111113;
-    --ds-text-muted: #6b6b70;
-    --ds-accent: #1b4d3e;
-    --ds-success: #1b4d3e;
-    --ds-warning: #92600a;
-    --ex-canvas: var(--ds-bg-primary);
-  }
 
   /*
+   * Lot « design — système complet » (2026-12-28) : les tokens legacy
+   * --ds-* ont été supprimés — leurs 225 classes (bg-ds-*, text-ds-*…)
+   * ont été migrées vers les classes ij équivalentes (valeurs identiques),
+   * et --ex-canvas n'avait aucun consommateur. Les variables shadcn
+   * ci-dessus sont synchronisées sur les tokens --ij-* (écart de rendu
+   * ≤ 1 par canal, vérifié par le garde-fou palette).
+   *
    * Tokens --ij-* — triplets R G B (espaces) pour l'opacité Tailwind :
    * rgb(var(--ij-*) / <alpha-value>).
    *   bg #F7F7F5 · surface #FFFFFE · surface-2 #F0F0EC
- *   border #E6E6E1 · border-strong #8A99B0
+ *   border #E6E6E1 · border-medium #C9C9C2 · border-strong #B8B8B0
  *   text/primary #111113 · text-muted #6b6b70 · text-subtle #5F5F64
- *   accent #1B4D3E · accent-soft #DBEAFE
+ *   accent #1B4D3E · accent-soft #E8EFE9 · accent-mid #4A6A5F
  *   success #1B4D3E · warning #92600A · danger #991B1B · info #1B4D3E
+ *   surface-3 #F1F1EE · warning-soft #F3ECD9 · warning-deep #7A5B12
+ *   danger-soft #F7E8E6 · danger-deep #8C2B1F
+ *   disabled-bg #E9EBE7 · disabled-text #3F4A45
  * `.dark` reprend la même palette claire.
    */
   :root {
     --ij-bg: 247 247 245;
     --ij-surface: 255 255 254;
     --ij-surface-2: 240 240 236;
+    --ij-surface-3: 241 241 238;
     --ij-border: 230 230 225;
+    --ij-border-medium: 201 201 194;
     --ij-border-strong: 184 184 176;
     --ij-text: 17 17 19;
     --ij-text-muted: 107 107 112;
     --ij-text-subtle: 95 95 100;
+    --ij-disabled-bg: 233 235 231;
+    --ij-disabled-text: 63 74 69;
     --ij-primary: 17 17 19;
     --ij-accent: 27 77 62;
     --ij-accent-soft: 232 239 233;
+    --ij-accent-mid: 74 106 95;
     --ij-success: 27 77 62;
     --ij-warning: 146 96 10;
+    --ij-warning-soft: 243 236 217;
+    --ij-warning-deep: 122 91 18;
     --ij-danger: 153 27 27;
+    --ij-danger-soft: 247 232 230;
+    --ij-danger-deep: 140 43 31;
     --ij-info: 27 77 62;
     --ij-memo: 232 239 233;
     /* Compat anciennes surfaces « glass/glow » : teintes encre/accent très
@@ -191,17 +164,26 @@
     --ij-bg: 247 247 245;
     --ij-surface: 255 255 254;
     --ij-surface-2: 240 240 236;
+    --ij-surface-3: 241 241 238;
     --ij-border: 230 230 225;
+    --ij-border-medium: 201 201 194;
     --ij-border-strong: 184 184 176;
     --ij-text: 17 17 19;
     --ij-text-muted: 107 107 112;
     --ij-text-subtle: 95 95 100;
+    --ij-disabled-bg: 233 235 231;
+    --ij-disabled-text: 63 74 69;
     --ij-primary: 17 17 19;
     --ij-accent: 27 77 62;
     --ij-accent-soft: 232 239 233;
+    --ij-accent-mid: 74 106 95;
     --ij-success: 27 77 62;
     --ij-warning: 146 96 10;
+    --ij-warning-soft: 243 236 217;
+    --ij-warning-deep: 122 91 18;
     --ij-danger: 153 27 27;
+    --ij-danger-soft: 247 232 230;
+    --ij-danger-deep: 140 43 31;
     --ij-info: 27 77 62;
     --ij-memo: 232 239 233;
     --ij-glass-bg: 17 17 19;

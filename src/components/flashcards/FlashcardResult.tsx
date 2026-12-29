@@ -37,7 +37,7 @@ function StatCircle({
   return (
     <div className='flex flex-col items-center gap-2 text-center'>
       <svg width={112} height={112} viewBox='0 0 112 112' className='shrink-0'>
-        <circle cx='56' cy='56' r={r} fill='none' stroke='currentColor' strokeWidth='6' className='text-[#111113]/10' />
+        <circle cx='56' cy='56' r={r} fill='none' stroke='currentColor' strokeWidth='6' className='text-ij-text/10' />
         <circle
           cx='56'
           cy='56'
@@ -54,12 +54,12 @@ function StatCircle({
           y='56'
           textAnchor='middle'
           dominantBaseline='central'
-          className='fill-[#111113] [font-family:Georgia,serif] text-2xl font-bold'
+          className='fill-ij-text [font-family:Georgia,serif] text-2xl font-bold'
         >
           {value}
         </text>
       </svg>
-      <p className='max-w-[140px] text-sm text-[#5f5f64]'>{label}</p>
+      <p className='max-w-[140px] text-sm text-ij-text-subtle'>{label}</p>
     </div>
   );
 }
@@ -86,8 +86,8 @@ export function FlashcardResult({
       transition={{ duration: reduceMotion ? 0 : 0.3, ease: 'easeOut' }}
     >
       <div className='text-center'>
-        <h2 className='[font-family:Georgia,serif] text-2xl font-black text-[#111113]'>Session terminée</h2>
-        <p className='mt-1 text-sm text-[#5f5f64]'>{total} carte{total > 1 ? 's' : ''} révisée{total > 1 ? 's' : ''} · {know} maîtrisée{know > 1 ? 's' : ''} · {review + dontKnow} à retravailler, déjà reprogrammée{review + dontKnow > 1 ? 's' : ''} en répétition espacée.</p>
+        <h2 className='[font-family:Georgia,serif] text-2xl font-black text-ij-text'>Session terminée</h2>
+        <p className='mt-1 text-sm text-ij-text-subtle'>{total} carte{total > 1 ? 's' : ''} révisée{total > 1 ? 's' : ''} · {know} maîtrisée{know > 1 ? 's' : ''} · {review + dontKnow} à retravailler, déjà reprogrammée{review + dontKnow > 1 ? 's' : ''} en répétition espacée.</p>
       </div>
       <div className='flex flex-wrap items-start justify-center gap-8 md:gap-12'>
         <StatCircle
@@ -148,7 +148,7 @@ export function FlashcardResult({
           <button
             type='button'
             onClick={onRestartAll}
-            className='min-h-[52px] rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-6 py-4 text-sm font-medium text-[#111113] transition hover:bg-[#f1f1ee]'
+            className='min-h-[52px] rounded-xl border border-ij-border bg-ij-surface px-6 py-4 text-sm font-medium text-ij-text transition hover:bg-ij-surface-3'
           >
             Recommencer tout
           </button>
@@ -157,7 +157,7 @@ export function FlashcardResult({
           <button
             type='button'
             onClick={onChangeTheme}
-            className='min-h-[52px] rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-6 py-4 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
+            className='min-h-[52px] rounded-xl border border-ij-border bg-ij-surface px-6 py-4 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-3'
           >
             Continuer
           </button>

@@ -74,10 +74,10 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
   return (
     <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.auth} pad='compact' innerClassName='flex min-h-[70vh] items-center justify-center'>
     <div className='w-full max-w-md'>
-      <div className='w-full space-y-4 rounded-xl border border-[#e6e6e1] bg-[#ffffff] p-6 shadow-ij-card'>
-        <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-[#111113]'>Connexion</h1>
+      <div className='w-full space-y-4 rounded-xl border border-ij-border bg-ij-surface p-6 shadow-ij-card'>
+        <h1 className='[font-family:Georgia,serif] text-2xl font-bold text-ij-text'>Connexion</h1>
         {offer ? (
-          <p className='text-sm text-[#5f5f64]'>
+          <p className='text-sm text-ij-text-subtle'>
             Tu as choisi : {OFFERS[offer].name} ({OFFERS[offer].priceLabel} {OFFERS[offer].periodLabel}).
             Connecte-toi, le paiement sécurisé Stripe suivra immédiatement.
           </p>
@@ -97,7 +97,7 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
         ) : null}
         <OAuthSection nextPath={offer ? resumeCheckoutPath(offer) : undefined} />
         <LoginForm nextPath={nextPath} />
-        <p className='text-center text-sm text-[#111113]'>
+        <p className='text-center text-sm text-ij-text'>
           Pas encore de compte ?{' '}
           <Link href={signupPathForOffer(offer)} className='text-ij-accent font-semibold underline underline-offset-2'>
             S&apos;inscrire gratuitement

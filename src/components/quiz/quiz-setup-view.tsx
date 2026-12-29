@@ -53,7 +53,7 @@ const chip = (active: boolean) =>
     'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition',
     active
       ? 'border-ij-accent bg-ij-accent text-white'
-      : 'border-[#e6e6e1] bg-[#ffffff] text-[#111113] hover:border-ij-accent/50',
+      : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-accent/50',
   );
 
 export function QuizSetupView(props: QuizSetupViewProps) {
@@ -75,9 +75,9 @@ export function QuizSetupView(props: QuizSetupViewProps) {
     : `${themeLabel} · ${answerMode === 'hardcore' ? 'Réponse libre' : 'QCM'} · ${poolPreviewLength} question${poolPreviewLength > 1 ? 's' : ''} · ~${minutes} min`;
 
   return (
-    <InteriorPageShell fullBleed bleedBgClassName='bg-[#f7f7f5]' maxWidth='4xl' glow={SHELL_GLOW.quiz} pad='tight'>
-      <h1 className='[font-family:Georgia,serif] text-2xl font-black tracking-tight text-[#111113] sm:text-3xl'>Quiz OPJ</h1>
-      <p className='mt-1 text-sm text-[#5f5f64]'>
+    <InteriorPageShell fullBleed bleedBgClassName='bg-ij-bg' maxWidth='4xl' glow={SHELL_GLOW.quiz} pad='tight'>
+      <h1 className='[font-family:Georgia,serif] text-2xl font-black tracking-tight text-ij-text sm:text-3xl'>Quiz OPJ</h1>
+      <p className='mt-1 text-sm text-ij-text-subtle'>
         Correction immédiate après chaque réponse.
         {streakDays > 0 ? (
           <span className='ml-2 inline-flex items-center gap-1 font-semibold text-ij-accent'>
@@ -95,13 +95,13 @@ export function QuizSetupView(props: QuizSetupViewProps) {
             <div className='mt-4'><FreemiumDailyQuotaProgress used={quizUsedToday} max={maxDailyQuiz} unit='quiz' /></div>
           ) : null}
 
-          <section aria-label='Lancer une session' className='mt-5 rounded-3xl border border-ij-accent/30 bg-[#ffffff] p-5 shadow-ij-card'>
-            <p className='text-sm font-semibold text-[#111113]'>Prêt quand tu l’es</p>
-            <p className='mt-1 text-sm text-[#5f5f64]' aria-live='polite'>{summary}</p>
+          <section aria-label='Lancer une session' className='mt-5 rounded-3xl border border-ij-accent/30 bg-ij-surface p-5 shadow-ij-card'>
+            <p className='text-sm font-semibold text-ij-text'>Prêt quand tu l’es</p>
+            <p className='mt-1 text-sm text-ij-text-subtle' aria-live='polite'>{summary}</p>
             {poolLoading ? (
               <div aria-hidden='true' className='mt-3 space-y-2'>
-                <div className='h-3 animate-pulse rounded bg-[#e6e6e1]' />
-                <div className='h-3 w-2/3 animate-pulse rounded bg-[#e6e6e1]' />
+                <div className='h-3 animate-pulse rounded bg-ij-border' />
+                <div className='h-3 w-2/3 animate-pulse rounded bg-ij-border' />
               </div>
             ) : null}
             {/* État désactivé : jamais d'opacité sur le bouton plein (le texte
@@ -111,7 +111,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               type='button'
               onClick={onLaunch}
               disabled={poolLoading || poolPreviewLength === 0}
-              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white transition enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-[#e9ebe7] disabled:text-[#3f4a45]'
+              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white transition enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
             >
               <Play className='h-5 w-5' aria-hidden /> {poolLoading ? 'Lancer la session' : `Lancer · ~${minutes} min`}
             </button>
@@ -136,16 +136,16 @@ export function QuizSetupView(props: QuizSetupViewProps) {
             type='button'
             aria-expanded={customOpen}
             onClick={() => setCustomOpen((v) => !v)}
-            className='mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-[#e6e6e1] bg-[#ffffff] px-4 py-2.5 text-sm font-bold text-[#111113]'
+            className='mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-ij-border bg-ij-surface px-4 py-2.5 text-sm font-bold text-ij-text'
           >
             <span className='inline-flex items-center gap-2'><Settings2 className='h-4 w-4 text-ij-accent' aria-hidden /> Personnaliser</span>
             <ChevronDown className={cn('h-4 w-4 transition', customOpen && 'rotate-180')} aria-hidden />
           </button>
 
           {customOpen ? (
-            <div className='mt-3 space-y-5 rounded-3xl border border-[#e6e6e1] bg-[#ffffff] p-5'>
+            <div className='mt-3 space-y-5 rounded-3xl border border-ij-border bg-ij-surface p-5'>
               <div>
-                <p className='mb-2 text-xs font-black uppercase tracking-wider text-[#5f5f64]'>Portée</p>
+                <p className='mb-2 text-xs font-black uppercase tracking-wider text-ij-text-subtle'>Portée</p>
                 <div className='flex flex-wrap gap-2' role='tablist' aria-label='Choisir la portée du quiz'>
                   {([
                     { id: 'global' as const, label: 'Tout mélangé' },
@@ -158,7 +158,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
                 {mode === 'module' ? (
                   <label className='mt-3 block'>
                     <span className='sr-only'>Thème du programme</span>
-                    <select value={theme} onChange={(e) => setTheme(Number(e.target.value))} className='min-h-11 w-full rounded-xl border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2.5 text-sm text-[#111113]'>
+                    <select value={theme} onChange={(e) => setTheme(Number(e.target.value))} className='min-h-11 w-full rounded-xl border border-ij-border bg-ij-bg px-3 py-2.5 text-sm text-ij-text'>
                       {themeOptions.map((f) => (<option key={f.numero} value={f.numero}>{f.titre}</option>))}
                     </select>
                   </label>
@@ -173,7 +173,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               </div>
 
               <div>
-                <p className='mb-2 text-xs font-black uppercase tracking-wider text-[#5f5f64]'>Format</p>
+                <p className='mb-2 text-xs font-black uppercase tracking-wider text-ij-text-subtle'>Format</p>
                 <div className='flex flex-wrap gap-2'>
                   <button type='button' aria-pressed={answerMode === 'mcq'} onClick={() => setAnswerMode('mcq')} className={chip(answerMode === 'mcq')}>
                     <ListOrdered className='h-4 w-4' aria-hidden /> QCM (4 choix)
@@ -182,19 +182,19 @@ export function QuizSetupView(props: QuizSetupViewProps) {
                     <Keyboard className='h-4 w-4' aria-hidden /> Réponse libre
                   </button>
                 </div>
-                <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
+                <p className='mt-2 text-sm leading-relaxed text-ij-text-subtle'>
                   L’examen n’est pas en QCM : la réponse libre rapproche l’entraînement de l’écrit et de l’oral. Enchaînez quelques séries QCM pour la couverture, puis les mêmes thèmes en réponse libre.
                 </p>
               </div>
 
               <div>
-                <p className='mb-2 text-xs font-black uppercase tracking-wider text-[#5f5f64]'>Nombre de questions</p>
+                <p className='mb-2 text-xs font-black uppercase tracking-wider text-ij-text-subtle'>Nombre de questions</p>
                 <div className='flex flex-wrap gap-2'>
                   {([10, 20, 30, 'all'] as const).map((n) => {
                     const want = n === 'all' ? 999 : n;
                     const disabled = quizRemainingToday != null && (want > quizRemainingToday || quizRemainingToday === 0);
                     return (
-                      <button key={String(n)} type='button' disabled={disabled} aria-pressed={limit === n} onClick={() => setLimit(n)} className={cn(chip(limit === n), disabled && (limit === n ? 'cursor-not-allowed border-[#4a6a5f] bg-[#4a6a5f]' : 'cursor-not-allowed bg-[#e9ebe7] text-[#3f4a45]'))}>
+                      <button key={String(n)} type='button' disabled={disabled} aria-pressed={limit === n} onClick={() => setLimit(n)} className={cn(chip(limit === n), disabled && (limit === n ? 'cursor-not-allowed border-ij-accent-mid bg-ij-accent-mid' : 'cursor-not-allowed bg-ij-disabled-bg text-ij-disabled-text'))}>
                         {n === 'all' ? 'Toutes' : n}
                       </button>
                     );
@@ -205,7 +205,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
           ) : null}
 
           <p className='mt-5 text-center text-sm'>
-            <Link href='/entrainement' className='inline-flex min-h-11 items-center text-[#5f5f64] hover:text-[#111113]'>← Retour à l’entraînement</Link>
+            <Link href='/entrainement' className='inline-flex min-h-11 items-center text-ij-text-subtle hover:text-ij-text'>← Retour à l’entraînement</Link>
           </p>
         </>
       )}

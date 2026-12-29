@@ -15,7 +15,7 @@ export function PeinesAggravantesList({ aggravantes }: { aggravantes: Aggravante
           className='flex min-w-0 flex-col gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3'
         >
           <span className='min-w-0 break-words'>{a.circonstance}</span>
-          <span className='min-w-0 break-words font-ij-mono text-xs font-semibold text-[#111113] sm:max-w-[55%] sm:text-right'>
+          <span className='min-w-0 break-words font-ij-mono text-xs font-semibold text-ij-text sm:max-w-[55%] sm:text-right'>
             {a.peine}
           </span>
         </li>

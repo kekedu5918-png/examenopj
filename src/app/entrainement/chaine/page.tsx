@@ -54,7 +54,7 @@ export default function ChaineGuideePage({
           Passer en production libre →
         </Link>
       </nav>
-      <p className='mb-3 text-[12.5px] leading-[1.5] text-[#666]'>{sujet.intro}</p>
+      <p className='mb-3 text-[12.5px] leading-[1.5] text-ij-text-muted'>{sujet.intro}</p>
       <ChaineClient key={sujet.id} sujet={sujet} mode='guidee' />
     </main>
   );

@@ -65,7 +65,7 @@ export function InteriorPageShell({
   className,
   innerClassName,
   fullBleed = false,
-  bleedBgClassName = 'bg-ds-bg-primary',
+  bleedBgClassName = 'bg-ij-bg',
 }: InteriorPageShellProps) {
   const glowStyle = GLOW[glow];
 

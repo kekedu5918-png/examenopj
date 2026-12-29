@@ -69,25 +69,25 @@ function RevealItem({
   };
 
   return (
-    <li className='rounded-xl border border-[#e3e6e2] bg-white p-4'>
+    <li className='rounded-xl border border-ij-border bg-white p-4'>
       <p className='flex flex-wrap items-center gap-2'>
-        <span className='inline-flex rounded-full bg-[#e8efe9] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
+        <span className='inline-flex rounded-full bg-ij-accent-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
           {etiquette}
         </span>
-        <span className='[font-family:Georgia,serif] text-base font-semibold text-[#111113]'>
+        <span className='[font-family:Georgia,serif] text-base font-semibold text-ij-text'>
           {titre}
         </span>
       </p>
-      <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>{prompt}</p>
+      <p className='mt-2 text-sm leading-relaxed text-ij-text-subtle'>{prompt}</p>
       {state.revealed ? (
-        <div className='mt-3 rounded-lg bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
+        <div className='mt-3 rounded-lg bg-ij-bg p-3 text-sm leading-relaxed text-ij-text'>
           {richText ? <FlashcardRichText text={reveal} /> : <p>{reveal}</p>}
         </div>
       ) : (
         <button
           type='button'
           onClick={() => setState({ revealed: true, grade: null })}
-          className='mt-3 min-h-[44px] w-full rounded-lg bg-[#e8efe9] px-4 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/40 transition hover:bg-[#dfe9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
+          className='mt-3 min-h-[44px] w-full rounded-lg bg-ij-accent-soft px-4 text-sm font-semibold text-ij-accent ring-1 ring-ij-accent/40 transition hover:bg-ij-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
         >
           Révéler
         </button>
@@ -104,14 +104,14 @@ function RevealItem({
           <button
             type='button'
             onClick={() => grade('dontKnow')}
-            className='min-h-[44px] rounded-lg border border-[#e3e6e2] bg-white px-3 text-sm font-semibold text-[#111113] hover:border-[#8a2f23]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
+            className='min-h-[44px] rounded-lg border border-ij-border bg-white px-3 text-sm font-semibold text-ij-text hover:border-ij-danger-deep/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
           >
             Je ne savais pas
           </button>
         </div>
       ) : null}
       {state.grade ? (
-        <p role='status' className='mt-3 text-sm text-[#5f5f64]'>
+        <p role='status' className='mt-3 text-sm text-ij-text-subtle'>
           {state.grade === 'know'
             ? 'Bien — continue.'
             : 'Noté : ça part en révision espacée, au moment où tu en auras besoin.'}
@@ -153,7 +153,7 @@ export function FicheRestitution({
           >
             Vérifie que tu sais
           </h2>
-          <p className='mt-2 text-base leading-relaxed text-[#5f5f64]'>
+          <p className='mt-2 text-base leading-relaxed text-ij-text-subtle'>
             Réponds de mémoire, avant de relire la fiche : c’est l’effort de restitution qui fait
             retenir. Tes erreurs partent dans ton Par cœur, en révision espacée.
           </p>
@@ -217,7 +217,7 @@ export function FicheRestitution({
           })}
         </ul>
 
-        <p className='text-sm text-[#5f5f64]' aria-live='polite'>
+        <p className='text-sm text-ij-text-subtle' aria-live='polite'>
           {doneCount} / {items.length} vérifiées
           {errorCount > 0
             ? ' — cette fiche rejoint tes révisions Par cœur.'
@@ -282,19 +282,19 @@ function QuizItemWithFiche({
   const done = state.phase === 'done' ? state : null;
 
   return (
-    <li className='rounded-xl border border-[#e3e6e2] bg-white p-4'>
+    <li className='rounded-xl border border-ij-border bg-white p-4'>
       {item.distinction ? (
         <p className='mb-2'>
-          <span className='inline-flex rounded-full bg-[#e8efe9] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
+          <span className='inline-flex rounded-full bg-ij-accent-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
             Question de distinction
           </span>
-          <span className='mt-1 block text-xs leading-relaxed text-[#5f5f64]'>
+          <span className='mt-1 block text-xs leading-relaxed text-ij-text-subtle'>
             Elle confronte cette fiche à une infraction voisine : c’est la distinction qu’elle
             teste.
           </span>
         </p>
       ) : null}
-      <p className='[font-family:Georgia,serif] text-base font-semibold leading-snug text-[#111113]'>
+      <p className='[font-family:Georgia,serif] text-base font-semibold leading-snug text-ij-text'>
         {item.question}
       </p>
       <div className='mt-3 grid gap-2'>
@@ -310,10 +310,10 @@ function QuizItemWithFiche({
               aria-pressed={isChosen}
               className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent ${
                 isCorrect
-                  ? 'border-ij-accent bg-[#e8efe9] text-[#111113]'
+                  ? 'border-ij-accent bg-ij-accent-soft text-ij-text'
                   : isChosen && done && !done.result.isCorrect
-                    ? 'border-[#8a2f23]/60 bg-[#f6e9e6] text-[#111113]'
-                    : 'border-[#e3e6e2] bg-white text-[#111113] hover:border-ij-accent/50'
+                    ? 'border-ij-danger-deep/60 bg-ij-danger-soft text-ij-text'
+                    : 'border-ij-border bg-white text-ij-text hover:border-ij-accent/50'
               } disabled:cursor-default`}
             >
               {option}
@@ -325,7 +325,7 @@ function QuizItemWithFiche({
         <div
           role='status'
           className={`mt-3 rounded-lg p-3 text-sm leading-relaxed ${
-            done.result.isCorrect ? 'bg-[#e8efe9] text-[#111113]' : 'bg-[#f6e9e6] text-[#111113]'
+            done.result.isCorrect ? 'bg-ij-accent-soft text-ij-text' : 'bg-ij-danger-soft text-ij-text'
           }`}
         >
           <p>
@@ -338,7 +338,7 @@ function QuizItemWithFiche({
         </div>
       ) : null}
       {state.phase === 'error' ? (
-        <p role='status' className='mt-3 text-sm text-[#8a2f23]'>
+        <p role='status' className='mt-3 text-sm text-ij-danger-deep'>
           Correction indisponible pour le moment — réessaie dans un instant.
         </p>
       ) : null}

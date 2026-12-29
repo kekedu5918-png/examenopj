@@ -102,22 +102,22 @@ function NavLink({ item, pathname }: { item: Item; pathname: string }) {
       className={cn(
         'group flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
         active
-          ? 'bg-[#e8efe9] text-ij-accent'
-          : 'text-[#5f5f64] hover:bg-[#f1f1ee] hover:text-[#111113]',
+          ? 'bg-ij-accent-soft text-ij-accent'
+          : 'text-ij-text-subtle hover:bg-ij-surface-3 hover:text-ij-text',
       )}
     >
       <Icon
         className={cn(
           'mt-0.5 h-4 w-4 shrink-0',
-          active ? 'text-ij-accent ' : 'text-[#5f5f64] group-hover:text-[#111113]',
+          active ? 'text-ij-accent ' : 'text-ij-text-subtle group-hover:text-ij-text',
         )}
       />
       <div className='min-w-0 flex-1'>
         <p className='font-medium leading-tight'>{item.label}</p>
-        <p className='mt-0.5 text-[11px] leading-tight text-[#5f5f64]'>{item.description}</p>
+        <p className='mt-0.5 text-[11px] leading-tight text-ij-text-subtle'>{item.description}</p>
       </div>
       {item.external ? (
-        <span className='mt-1 text-[10px] uppercase tracking-wider text-[#5f5f64]'>↗</span>
+        <span className='mt-1 text-[10px] uppercase tracking-wider text-ij-text-subtle'>↗</span>
       ) : null}
     </Link>
   );
@@ -139,13 +139,13 @@ export function DashboardSidebar({ className }: { className?: string }) {
       aria-label='Navigation espace membre'
     >
       <nav className='space-y-1'>
-        <p className='px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#5f5f64]'>
+        <p className='px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-ij-text-subtle'>
           Mon espace
         </p>
         {PRIVATE_ITEMS.map((item) => (
           <NavLink key={item.href} item={item} pathname={pathname} />
         ))}
-        <p className='px-3 pb-2 pt-4 text-[11px] font-semibold uppercase tracking-wider text-[#5f5f64]'>
+        <p className='px-3 pb-2 pt-4 text-[11px] font-semibold uppercase tracking-wider text-ij-text-subtle'>
           Accès rapide
         </p>
         {PUBLIC_ITEMS.map((item) => (

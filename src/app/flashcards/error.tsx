@@ -1,37 +1,23 @@
 'use client';
 
-import { useEffect } from 'react';
-import Link from 'next/link';
+import { SegmentError } from '@/components/ui/segment-error';
 
-import { ErrorFallbackLayout } from '@/components/ui/error-fallback-layout';
-
-export default function FlashcardsError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  useEffect(() => {
-    console.error('[flashcards] error:', error);
-  }, [error]);
-
+export default function FlashcardsError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
   return (
-    <ErrorFallbackLayout>
-      <p className='text-sm font-semibold uppercase tracking-wide text-ij-warning '>Erreur</p>
-      <h2 className='[font-family:Georgia,serif] mt-3 text-xl font-bold text-[#111113]'>Les flashcards ne se sont pas chargées</h2>
-      <p className='mt-2 max-w-sm text-sm text-[#5f5f64]'>
-        Une erreur inattendue s&apos;est produite. Ta progression locale est préservée.
-      </p>
-      <div className='mt-6 flex flex-wrap items-center justify-center gap-3'>
-        <button
-          type='button'
-          onClick={() => reset()}
-          className='rounded-xl bg-ij-accent px-5 py-2.5 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-90'
-        >
-          Réessayer
-        </button>
-        <Link
-          href='/entrainement'
-          className='rounded-xl border border-[#e6e6e1] bg-[#ffffff] px-5 py-2.5 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee]'
-        >
-          S&apos;entraîner
-        </Link>
-      </div>
-    </ErrorFallbackLayout>
+    <SegmentError
+      error={error}
+      reset={reset}
+      logTag='flashcards'
+      title='Les flashcards ne se sont pas chargées'
+      message='Une erreur inattendue s’est produite. Ta progression locale est préservée — réessaie, ou retourne au hub pour choisir un autre entraînement.'
+      backHref='/entrainement'
+      backLabel='Retour à l’entraînement'
+    />
   );
 }

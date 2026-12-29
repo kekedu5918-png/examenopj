@@ -79,7 +79,7 @@ export function SessionProgress({
         transition={headerTransition}
         className={cn(
           'sticky top-0 z-50 flex h-12 w-full shrink-0 items-center gap-2 border-b px-2 md:gap-3 md:px-4',
-          'border-[#e6e6e1] bg-[color-mix(in_srgb,#f7f7f5_88%,transparent)] backdrop-blur-md',
+          'border-ij-border bg-[color-mix(in_srgb,#f7f7f5_88%,transparent)] backdrop-blur-md',
           'supports-[backdrop-filter]:bg-[color-mix(in_srgb,#f7f7f5_78%,transparent)]',
           ' ',
           '',
@@ -88,7 +88,7 @@ export function SessionProgress({
         <button
           type="button"
           onClick={() => setQuitOpen(true)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#5f5f64] transition hover:bg-[#f1f1ee] hover:text-[#111113] focus-visible:outline focus-visible:ring-2 focus-visible:ring-ij-accent"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ij-text-subtle transition hover:bg-ij-surface-3 hover:text-ij-text focus-visible:outline focus-visible:ring-2 focus-visible:ring-ij-accent"
           aria-label="Quitter la session"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden />
@@ -96,7 +96,7 @@ export function SessionProgress({
 
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-1">
           <div
-            className="h-1.5 w-full overflow-hidden rounded-full bg-[#f1f1ee] ring-1 ring-[#e6e6e1] "
+            className="h-1.5 w-full overflow-hidden rounded-full bg-ij-surface-3 ring-1 ring-ij-border "
             role="progressbar"
             aria-valuenow={Math.round(progressPct)}
             aria-valuemin={0}
@@ -110,7 +110,7 @@ export function SessionProgress({
               transition={barTransition}
             />
           </div>
-          <p className="text-center text-[10px] font-medium tabular-nums text-[#5f5f64] md:text-xs">
+          <p className="text-center text-[10px] font-medium tabular-nums text-ij-text-subtle md:text-xs">
             {current}/{total}
           </p>
         </div>
@@ -164,7 +164,7 @@ export function SessionProgress({
                       'h-4 w-4 md:h-[18px] md:w-[18px]',
                       full
                         ? 'fill-ij-accent text-ij-accent'
-                        : 'fill-none text-[#5f5f64] opacity-80',
+                        : 'fill-none text-ij-text-subtle opacity-80',
                     )}
                     strokeWidth={full ? 0 : 1.75}
                     aria-hidden
@@ -195,10 +195,10 @@ export function SessionProgress({
       </motion.header>
 
       <Dialog open={quitOpen} onOpenChange={setQuitOpen}>
-        <DialogContent className="border-[#e6e6e1] bg-white text-[#111113] sm:max-w-md [&>button]:hidden">
+        <DialogContent className="border-ij-border bg-white text-ij-text sm:max-w-md [&>button]:hidden">
           <DialogHeader>
             <DialogTitle>Quitter la session ?</DialogTitle>
-            <DialogDescription className="text-[#5f5f64]">
+            <DialogDescription className="text-ij-text-subtle">
               Ta progression de cette session sera perdue.
             </DialogDescription>
           </DialogHeader>

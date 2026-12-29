@@ -87,7 +87,7 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
 
   if (!q || total === 0) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-[#e6e6e1] bg-[#ffffff]/95 p-8 text-center text-[#5f5f64]">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-ij-border bg-ij-surface/95 p-8 text-center text-ij-text-subtle">
         Aucune question pour cette sélection.
       </div>
     );

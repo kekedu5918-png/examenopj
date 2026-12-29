@@ -32,25 +32,25 @@ export function LessonSection({
       className={cn('space-y-6', className)}
       aria-labelledby={`lesson-section-${sectionNumber}-title`}
     >
-      <div className='relative border-b border-ds-border pb-6'>
+      <div className='relative border-b border-ij-border pb-6'>
         <div className='mb-3 flex flex-wrap items-end justify-between gap-3'>
           <div>
-            <p className='text-[10px] font-semibold uppercase tracking-wide text-ds-text-muted'>
+            <p className='text-[10px] font-semibold uppercase tracking-wide text-ij-text-muted'>
               Section {sectionNumber} / {totalSections}
             </p>
             <h2
               id={`lesson-section-${sectionNumber}-title`}
-              className='mt-1 text-xl font-bold tracking-tight text-ds-text-primary sm:text-2xl'
+              className='mt-1 text-xl font-bold tracking-tight text-ij-text sm:text-2xl'
             >
               {title}
             </h2>
             {subtitle ? (
-              <p className='mt-1 max-w-2xl text-sm text-ds-text-muted'>{subtitle}</p>
+              <p className='mt-1 max-w-2xl text-sm text-ij-text-muted'>{subtitle}</p>
             ) : null}
           </div>
         </div>
         <div
-          className='h-1.5 w-full overflow-hidden rounded-full bg-ds-bg-elevated'
+          className='h-1.5 w-full overflow-hidden rounded-full bg-ij-surface-2'
           role='progressbar'
           aria-valuenow={sectionNumber}
           aria-valuemin={1}
@@ -58,7 +58,7 @@ export function LessonSection({
           aria-label={`Progression de la leçon : section ${sectionNumber} sur ${totalSections}`}
         >
           <motion.div
-            className='h-full rounded-full bg-ds-accent'
+            className='h-full rounded-full bg-ij-accent'
             initial={{ width: 0 }}
             whileInView={{ width: `${pct}%` }}
             viewport={{ once: true }}
@@ -69,7 +69,7 @@ export function LessonSection({
 
       <div className='space-y-6'>{children}</div>
 
-      <div className='border-t border-ds-border pt-2' aria-hidden />
+      <div className='border-t border-ij-border pt-2' aria-hidden />
     </motion.section>
   );
 }
@@ -82,7 +82,7 @@ export function ExampleUsage() {
       sectionNumber={2}
       totalSections={5}
     >
-      <p className='text-sm text-ds-text-muted'>
+      <p className='text-sm text-ij-text-muted'>
         (Contenu pédagogique : cartes concept, timeline, etc.)
       </p>
     </LessonSection>

@@ -104,7 +104,7 @@ function HintedScrollRow({
         <div
           aria-hidden
           data-testid='chip-row-scroll-hint'
-          className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#ffffff] via-[#ffffff]/90 to-transparent pl-8'
+          className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-ij-surface via-ij-surface/90 to-transparent pl-8'
         >
           <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow'>
             <ChevronRight className='h-4 w-4' />
@@ -114,7 +114,7 @@ function HintedScrollRow({
     </div>
   );
 }
-const chipIdle = 'border-[#e6e6e1] bg-[#f7f7f5] text-[#5f5f64] hover:text-[#111113]';
+const chipIdle = 'border-ij-border bg-ij-bg text-ij-text-subtle hover:text-ij-text';
 const chipActive = 'border-ij-accent bg-ij-accent text-white';
 
 /**
@@ -162,14 +162,14 @@ export function InfractionsControlBar({
   return (
     <div
       data-testid='infractions-control-bar'
-      className='sticky top-[65px] z-30 mb-3 space-y-1.5 rounded-3xl border border-[#e6e6e1] bg-[#ffffff]/95 p-2 shadow-ij-card backdrop-blur sm:space-y-2 sm:p-2.5'
+      className='sticky top-[65px] z-30 mb-3 space-y-1.5 rounded-3xl border border-ij-border bg-ij-surface/95 p-2 shadow-ij-card backdrop-blur sm:space-y-2 sm:p-2.5'
     >
       <div className='relative'>
         <label htmlFor='inf-search' className='sr-only'>
           Rechercher une infraction, un article ou un thème
         </label>
         <Search
-          className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6b6b70]'
+          className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ij-text-muted'
           aria-hidden
         />
         <input
@@ -181,14 +181,14 @@ export function InfractionsControlBar({
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder='Rechercher : vol, 223-1…'
-          className='min-h-11 w-full rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] py-2.5 pl-12 pr-12 text-base text-[#111113] outline-none placeholder:text-[#6b6b70] focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25 [&::-webkit-search-cancel-button]:hidden'
+          className='min-h-11 w-full rounded-2xl border border-ij-border bg-ij-bg py-2.5 pl-12 pr-12 text-base text-ij-text outline-none placeholder:text-ij-text-muted focus:border-ij-accent focus:ring-2 focus:ring-ij-accent/25 [&::-webkit-search-cancel-button]:hidden'
         />
         {query ? (
           <button
             type='button'
             onClick={() => onQueryChange('')}
             aria-label='Effacer la recherche'
-            className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-2xl text-[#5f5f64] transition-colors hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/60'
+            className='absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-2xl text-ij-text-subtle transition-colors hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ij-accent/60'
           >
             <X className='h-5 w-5' aria-hidden />
           </button>
@@ -292,14 +292,14 @@ export function InfractionsControlBar({
       {viewToggle ? <div className='flex'>{viewToggle}</div> : null}
       </div>
 
-      <div className='flex flex-wrap items-center gap-2 border-t border-[#e6e6e1] pt-2'>
+      <div className='flex flex-wrap items-center gap-2 border-t border-ij-border pt-2'>
         <button
           type='button'
           data-testid='infractions-filters-toggle'
           aria-expanded={filtersOpen}
           aria-controls='infractions-filtres-panel'
           onClick={() => setFiltersOpen((open) => !open)}
-          className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#111113] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:hidden'
+          className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3 py-1.5 text-[13px] font-semibold text-ij-text transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:hidden'
         >
           <SlidersHorizontal className='h-4 w-4' aria-hidden />
           Filtres
@@ -313,21 +313,21 @@ export function InfractionsControlBar({
             aria-hidden
           />
         </button>
-        <p className='ml-auto flex items-center gap-2 text-sm font-semibold text-[#111113]' aria-live='polite'>
+        <p className='ml-auto flex items-center gap-2 text-sm font-semibold text-ij-text' aria-live='polite'>
           <span className='tabular-nums'>
             {visibleCount < filteredCount
               ? `${visibleCount}/${filteredCount} affichées`
               : `${filteredCount} affichée${filteredCount > 1 ? 's' : ''}`}
           </span>
           {query.trim() ? (
-            <span className='font-medium text-[#5f5f64]'>pour « {query.trim()} »</span>
+            <span className='font-medium text-ij-text-subtle'>pour « {query.trim()} »</span>
           ) : null}
         </p>
         {hasActiveFilters ? (
           <button
             type='button'
             onClick={onReset}
-            className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e6e6e1] bg-[#ffffff] px-3 py-1.5 text-[13px] font-semibold text-[#5f5f64] transition hover:text-[#111113] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ij-border bg-ij-surface px-3 py-1.5 text-[13px] font-semibold text-ij-text-subtle transition hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             <RotateCcw className='h-3.5 w-3.5' aria-hidden /> Réinitialiser
           </button>

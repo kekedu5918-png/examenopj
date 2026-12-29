@@ -97,7 +97,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
       />
       <Button
         type='submit'
-        className='min-h-11 w-full bg-ij-accent font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
+        className='min-h-11 w-full bg-ij-accent font-semibold text-ij-bg hover:bg-ij-accent-soft hover:text-ij-text'
         disabled={pending}
       >
         {pending
@@ -106,7 +106,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
             ? `Créer mon compte et continuer — ${OFFERS[offer].name} ${OFFERS[offer].priceLabel}`
             : 'Créer mon compte gratuitement'}
       </Button>
-      <p className='text-sm leading-relaxed text-[#5f5f64]'>
+      <p className='text-sm leading-relaxed text-ij-text-subtle'>
         Après l’envoi, tu recevras un e-mail de confirmation : clique sur son lien pour
         activer ton compte. Tes 7 jours d’accès complet démarrent à cette confirmation,
         pas à l’envoi du formulaire.

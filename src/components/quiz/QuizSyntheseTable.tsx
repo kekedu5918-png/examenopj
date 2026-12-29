@@ -7,16 +7,16 @@ import type { QuizSynthese } from '@/data/types';
  */
 export function QuizSyntheseTable({ synthese }: { synthese: QuizSynthese }) {
   return (
-    <figure className='overflow-hidden rounded-lg border border-[#e6e6e1] bg-white'>
-      <figcaption className='border-b border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 text-xs font-bold uppercase tracking-wide text-ij-accent'>
+    <figure className='overflow-hidden rounded-lg border border-ij-border bg-white'>
+      <figcaption className='border-b border-ij-border bg-ij-bg px-3 py-2 text-xs font-bold uppercase tracking-wide text-ij-accent'>
         {synthese.titre}
       </figcaption>
       <div className='overflow-x-auto'>
-        <table className='w-full border-collapse text-left text-[13px] leading-snug text-[#111113]'>
+        <table className='w-full border-collapse text-left text-[13px] leading-snug text-ij-text'>
           <thead>
             <tr>
               {synthese.colonnes.map((c) => (
-                <th key={c} scope='col' className='border-b border-[#e6e6e1] px-3 py-2 align-top font-bold text-ij-accent'>
+                <th key={c} scope='col' className='border-b border-ij-border px-3 py-2 align-top font-bold text-ij-accent'>
                   {c}
                 </th>
               ))}
@@ -24,7 +24,7 @@ export function QuizSyntheseTable({ synthese }: { synthese: QuizSynthese }) {
           </thead>
           <tbody>
             {synthese.lignes.map((ligne) => (
-              <tr key={ligne[0]} className='border-b border-[#e6e6e1] last:border-b-0'>
+              <tr key={ligne[0]} className='border-b border-ij-border last:border-b-0'>
                 {ligne.map((cellule, i) => (
                   <td key={i} className={i === 0 ? 'px-3 py-2 align-top font-semibold' : 'px-3 py-2 align-top'}>
                     {cellule}

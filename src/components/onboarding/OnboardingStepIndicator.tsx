@@ -49,7 +49,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                   <div
                     className={cn(
                       'h-0.5 flex-1 rounded-full',
-                      currentStep > index ? 'bg-ij-accent' : 'bg-[#e6e6e1] ',
+                      currentStep > index ? 'bg-ij-accent' : 'bg-ij-border ',
                       isFuture && 'opacity-50',
                     )}
                     aria-hidden
@@ -75,7 +75,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                     />
                   ) : (
                     <span
-                      className='block size-5 rounded-full border-2 border-[#c9c9c2] opacity-50 '
+                      className='block size-5 rounded-full border-2 border-ij-border-medium opacity-50 '
                       aria-hidden
                     />
                   )}
@@ -85,7 +85,7 @@ export function OnboardingStepIndicator({ currentStep, totalSteps = 4 }: Onboard
                   <div
                     className={cn(
                       'h-0.5 flex-1 rounded-full',
-                      currentStep > index + 1 ? 'bg-ij-accent' : 'bg-[#e6e6e1] ',
+                      currentStep > index + 1 ? 'bg-ij-accent' : 'bg-ij-border ',
                       isFuture && 'opacity-50',
                     )}
                     aria-hidden

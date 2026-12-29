@@ -68,9 +68,9 @@ export function OralEntrainementClient({
 
   return (
     <div className='space-y-4'>
-      <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+      <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
         <div className='flex flex-wrap items-center justify-between gap-2'>
-          <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>Choisir ou tirer un sujet</h3>
+          <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>Choisir ou tirer un sujet</h3>
           <button
             type='button'
             onClick={tirerAuHasard}
@@ -89,7 +89,7 @@ export function OralEntrainementClient({
               className={
                 s.id === sujet.id
                   ? 'min-h-11 rounded-xl bg-ij-accent px-3 py-2 text-left text-sm font-semibold text-white'
-                  : 'min-h-11 rounded-xl border border-[#e6e6e1] px-3 py-2 text-left text-sm font-semibold text-[#111113] hover:bg-[#f1f1ee]'
+                  : 'min-h-11 rounded-xl border border-ij-border px-3 py-2 text-left text-sm font-semibold text-ij-text hover:bg-ij-surface-3'
               }
             >
               {i + 1}. {s.titre}
@@ -97,35 +97,35 @@ export function OralEntrainementClient({
           ))}
         </div>
 
-        <h4 className={`${SERIF} mt-5 text-lg font-bold text-[#111113]`}>Sujet : {sujet.titre}</h4>
+        <h4 className={`${SERIF} mt-5 text-lg font-bold text-ij-text`}>Sujet : {sujet.titre}</h4>
         {sujet.enonce.map((p, i) => (
-          <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+          <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>
             {p}
           </p>
         ))}
 
-        <div className='mt-4 border-t border-[#e6e6e1] pt-4'>
+        <div className='mt-4 border-t border-ij-border pt-4'>
           {!attendusReveles ? (
             <button
               type='button'
               onClick={() => setAttendusReveles(true)}
-              className='min-h-11 rounded-xl border border-ij-accent/40 px-4 py-2 text-sm font-semibold text-ij-accent hover:bg-[#e8efe9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              className='min-h-11 rounded-xl border border-ij-accent/40 px-4 py-2 text-sm font-semibold text-ij-accent hover:bg-ij-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Préparation terminée — afficher les attendus de ce sujet
             </button>
           ) : fullAccess ? (
             <>
-              <h5 className={`${SERIF} text-base font-bold text-[#111113]`}>
+              <h5 className={`${SERIF} text-base font-bold text-ij-text`}>
                 Attendus de préparation — {sujet.titre}
               </h5>
               <div className='mt-2 overflow-x-auto'>
                 <table className='w-full border-collapse text-left text-sm'>
                   <thead>
                     <tr>
-                      <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>
+                      <th scope='col' className='border border-ij-border bg-ij-bg px-3 py-2 font-semibold text-ij-text'>
                         Critère
                       </th>
-                      <th scope='col' className='border border-[#e6e6e1] bg-[#f7f7f5] px-3 py-2 font-semibold text-[#111113]'>
+                      <th scope='col' className='border border-ij-border bg-ij-bg px-3 py-2 font-semibold text-ij-text'>
                         Attendu pour ce sujet
                       </th>
                     </tr>
@@ -135,10 +135,10 @@ export function OralEntrainementClient({
                       const parsed = parseAttenduPreparation(a, i);
                       return (
                         <tr key={i}>
-                          <th scope='row' className='border border-[#e6e6e1] px-3 py-2 align-top font-semibold text-[#111113]'>
+                          <th scope='row' className='border border-ij-border px-3 py-2 align-top font-semibold text-ij-text'>
                             {parsed.critere}
                           </th>
-                          <td className='border border-[#e6e6e1] px-3 py-2 align-top leading-relaxed text-[#111113]'>
+                          <td className='border border-ij-border px-3 py-2 align-top leading-relaxed text-ij-text'>
                             {parsed.attendu}
                           </td>
                         </tr>
@@ -149,7 +149,7 @@ export function OralEntrainementClient({
               </div>
             </>
           ) : (
-            <p className='rounded-xl bg-[#f7f7f5] p-3 text-sm text-[#5f5f64]'>
+            <p className='rounded-xl bg-ij-bg p-3 text-sm text-ij-text-subtle'>
               Les attendus de préparation de chaque sujet sont dans le Premium — l’énoncé complet, lui, reste en
               lecture libre.
             </p>
@@ -157,44 +157,44 @@ export function OralEntrainementClient({
         </div>
       </div>
 
-      <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-        <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>Grille de contrôle de la méthode — sujet : {sujet.titre}</h3>
-        <p className='mt-1 text-sm text-[#5f5f64]'>
+      <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>Grille de contrôle de la méthode — sujet : {sujet.titre}</h3>
+        <p className='mt-1 text-sm text-ij-text-subtle'>
           En plus de la grille d’écoute /20 : coche un par un les 8 points du chapeau introductif et les items critiques
           du canevas, tels qu’ils figurent dans ton exposé — pas tels que tu aurais voulu les dire.
         </p>
         <ul className='mt-3 space-y-2'>
           {sujet.grilleControleMethode.map((item) => (
             <li key={item}>
-              <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-[#e6e6e1] bg-[#ffffff] px-3 py-2.5 text-sm text-[#111113]'>
+              <label className='flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-ij-border bg-ij-surface px-3 py-2.5 text-sm text-ij-text'>
                 <input
                   type='checkbox'
                   checked={Boolean(controleCoche[item])}
                   onChange={(e) => setControleCoche((prev) => ({ ...prev, [item]: e.target.checked }))}
                   className='mt-0.5 size-5 shrink-0 accent-ij-accent'
                 />
-                <span className={controleCoche[item] ? 'text-[#5f5f64] line-through' : undefined}>{item}</span>
+                <span className={controleCoche[item] ? 'text-ij-text-subtle line-through' : undefined}>{item}</span>
               </label>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-        <h3 className={`${SERIF} text-lg font-bold text-[#111113]`}>
+      <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>
           Grille d’écoute /20 (grille alignée sur la fiche de formation ; barème chiffré reconstruit)
         </h3>
-        <p className='mt-1 text-sm text-[#5f5f64]'>
+        <p className='mt-1 text-sm text-ij-text-subtle'>
           Après ta réécoute, note chaque critère dans son barème : le total se calcule tout seul.
         </p>
         <ul className='mt-3 space-y-2'>
           {grille.map((g) => (
-            <li key={g.critere} className='flex flex-wrap items-center gap-2 text-sm text-[#111113]'>
+            <li key={g.critere} className='flex flex-wrap items-center gap-2 text-sm text-ij-text'>
               <span className='min-w-0 flex-1'>
                 <strong>
                   {g.critere} (/{g.points})
                 </strong>
-                {fullAccess ? <span className='text-[#5f5f64]'> — {g.attendu}</span> : null}
+                {fullAccess ? <span className='text-ij-text-subtle'> — {g.attendu}</span> : null}
               </span>
               <label className='flex items-center gap-1.5'>
                 <span className='sr-only'>Note pour {g.critere}</span>
@@ -214,14 +214,14 @@ export function OralEntrainementClient({
                     });
                   }}
                   aria-label={`Note pour ${g.critere}`}
-                  className='w-20 rounded-lg border border-[#e6e6e1] px-2 py-1.5 text-sm text-[#111113]'
+                  className='w-20 rounded-lg border border-ij-border px-2 py-1.5 text-sm text-ij-text'
                 />
-                <span className='text-[#5f5f64]'>/ {g.points}</span>
+                <span className='text-ij-text-subtle'>/ {g.points}</span>
               </label>
             </li>
           ))}
         </ul>
-        <p className='mt-3 text-sm font-semibold text-[#111113]' aria-live='polite'>
+        <p className='mt-3 text-sm font-semibold text-ij-text' aria-live='polite'>
           Total auto-notation : {String(total).replace('.', ',')} / 20
         </p>
       </div>

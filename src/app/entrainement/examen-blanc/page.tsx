@@ -29,16 +29,16 @@ export const dynamic = 'force-dynamic';
 function ExamenBlancHeader() {
   return (
     <>
-      <nav className='mb-3 text-sm text-[#5f5f64]'>
+      <nav className='mb-3 text-sm text-ij-text-subtle'>
         <Link href='/entrainement' className='text-ij-accent hover:opacity-90'>
           Entraînement
         </Link>
         <span className='mx-2'>/</span>
-        <span className='text-[#111113]'>Examen blanc</span>
+        <span className='text-ij-text'>Examen blanc</span>
       </nav>
       <SectionTitle
         badge='PREMIUM'
-        badgeClassName='bg-[#e8efe9] text-ij-accent'
+        badgeClassName='bg-ij-accent-soft text-ij-accent'
         title='Examen blanc chronométré'
         subtitle='Deux jeux complets de sujets fictifs, au format des trois épreuves. Tu composes au minuteur, ta rédaction est sauvegardée, et la grille sur 20 comme le corrigé type ne s’affichent qu’une fois ta copie rendue. Attention : ce ne sont ni des sujets officiels, ni des annales.'
         size='default'
@@ -62,50 +62,50 @@ function ExamenBlancPremiumTeaser() {
     { label: 'Oral jury simulé', detail: 'Questions et relances · coefficient 1' },
   ];
   return (
-    <GlassCard padding='p-5 sm:p-6' className='border-[#e6e6e1]'>
+    <GlassCard padding='p-5 sm:p-6' className='border-ij-border'>
       <p className='text-xs font-semibold uppercase tracking-widest text-ij-accent'>Premium</p>
-      <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-[#111113]'>
+      <h2 className='[font-family:Georgia,serif] mt-2 text-xl font-bold text-ij-text'>
         Aperçu : deux jeux complets, comme le jour J
       </h2>
-      <p className='mt-2 text-sm leading-relaxed text-[#5f5f64]'>
+      <p className='mt-2 text-sm leading-relaxed text-ij-text-subtle'>
         Pour ouvrir les sujets, les grilles et les corrigés types, il te faut Premium (abonnement ou
         Pass annuel). Les fondamentaux, les infractions et le mode Par cœur restent gratuits.
       </p>
       <ul className='mt-4 grid gap-2.5 sm:grid-cols-3' aria-label='Format des épreuves de l’examen blanc'>
         {formats.map((f) => (
-          <li key={f.label} className='rounded-2xl border border-[#e6e6e1] bg-[#f7f7f5] px-4 py-3'>
-            <p className='font-ij-serif text-base font-bold leading-snug text-[#111113]'>{f.label}</p>
-            <p className='mt-1 text-sm tabular-nums text-[#5f5f64]'>{f.detail}</p>
+          <li key={f.label} className='rounded-2xl border border-ij-border bg-ij-bg px-4 py-3'>
+            <p className='font-ij-serif text-base font-bold leading-snug text-ij-text'>{f.label}</p>
+            <p className='mt-1 text-sm tabular-nums text-ij-text-subtle'>{f.detail}</p>
           </li>
         ))}
       </ul>
       <div className='mt-4 grid gap-4 sm:grid-cols-2'>
         <div>
-          <h3 className='text-sm font-bold text-[#111113]'>Pendant l’épreuve</h3>
-          <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
+          <h3 className='text-sm font-bold text-ij-text'>Pendant l’épreuve</h3>
+          <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-ij-text'>
             <li>Minuteur par épreuve, rédaction sauvegardée sur ton compte et ton appareil</li>
             <li>Pour l’oral, tu passes devant un jury simulé : le magistrat et le commissaire te posent leurs questions et te relancent</li>
           </ul>
         </div>
         <div>
-          <h3 className='text-sm font-bold text-[#111113]'>Après soumission de ta copie</h3>
-          <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-[#111113]'>
+          <h3 className='text-sm font-bold text-ij-text'>Après soumission de ta copie</h3>
+          <ul className='mt-2 list-inside list-disc space-y-1.5 text-sm leading-relaxed text-ij-text'>
             <li>Grille de notation sur 20, critère par critère</li>
             <li>Corrigé type et auto-évaluation pour situer ta copie</li>
           </ul>
         </div>
       </div>
-      <p className='mt-4 text-sm text-[#5f5f64]'>{OFFRE_ESSAI_LABEL}.</p>
+      <p className='mt-4 text-sm text-ij-text-subtle'>{OFFRE_ESSAI_LABEL}.</p>
       <div className='mt-5 flex flex-wrap gap-3'>
         <Link
           href='/pricing'
-          className='inline-flex min-h-11 items-center justify-center rounded-xl bg-[#111113] px-5 py-3 text-sm font-semibold text-[#f7f7f5] transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          className='inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-text px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Voir les offres et l&apos;essai gratuit
         </Link>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e6e6e1] px-5 py-3 text-sm font-semibold text-[#111113] transition hover:bg-[#f1f1ee] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          className='inline-flex min-h-11 items-center justify-center rounded-xl border border-ij-border px-5 py-3 text-sm font-semibold text-ij-text transition hover:bg-ij-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Ouvrir l’enquête Alpha gratuite
         </Link>

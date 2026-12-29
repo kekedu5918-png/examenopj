@@ -14,7 +14,7 @@ export function CopiesAnnoteesSection({ epreuve }: { epreuve: CopieAnnotee['epre
       <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Copie annotée · Premium</p>
       <h2
         id={`copie-annotee-${epreuve}`}
-        className='[font-family:Georgia,serif] mt-2 text-2xl font-bold leading-snug text-[#111113]'
+        className='[font-family:Georgia,serif] mt-2 text-2xl font-bold leading-snug text-ij-text'
       >
         {copie.titre}
       </h2>

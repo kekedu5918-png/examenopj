@@ -38,19 +38,19 @@ export default async function InfractionsPage({ searchParams }: Props) {
 
   return (
     <AccountDashboardSection>
-      <h1 className='text-2xl font-bold text-ds-text-primary '>Mes infractions</h1>
-      <p className='text-ds-text-muted '>Questions issues du référentiel importé en base Supabase.</p>
-      <form className='grid gap-3 rounded-lg border border-ds-border bg-ds-bg-elevated p-4   md:grid-cols-3'>
+      <h1 className='text-2xl font-bold text-ij-text '>Mes infractions</h1>
+      <p className='text-ij-text-muted '>Questions issues du référentiel importé en base Supabase.</p>
+      <form className='grid gap-3 rounded-lg border border-ij-border bg-ij-surface-2 p-4   md:grid-cols-3'>
         <input
           name='q'
           defaultValue={q}
           placeholder='Rechercher une question...'
-          className='rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary'
+          className='rounded-md border border-ij-border bg-ij-bg px-3 py-2 text-sm text-ij-text'
         />
         <select
           name='difficulte'
           defaultValue={difficulte}
-          className='rounded-md border border-ds-border bg-ds-bg-primary px-3 py-2 text-sm text-ds-text-primary'
+          className='rounded-md border border-ij-border bg-ij-bg px-3 py-2 text-sm text-ij-text'
         >
           <option value=''>Toutes difficultes</option>
           <option value='facile'>Facile</option>
@@ -63,20 +63,20 @@ export default async function InfractionsPage({ searchParams }: Props) {
       </form>
       <div className='grid gap-4 md:grid-cols-2'>
         {questions.map((item) => (
-          <Card key={item.id} className='border-l-4 border-ij-accent bg-ds-bg-elevated '>
+          <Card key={item.id} className='border-l-4 border-ij-accent bg-ij-surface-2 '>
             <CardHeader>
-              <CardTitle className='text-ds-text-primary '>{item.question}</CardTitle>
-              <CardDescription className='text-ds-text-muted '>
+              <CardTitle className='text-ij-text '>{item.question}</CardTitle>
+              <CardDescription className='text-ij-text-muted '>
                 Repère : {formatPedagogicalSource(item.source_fascicule)} {item.article_ref ? `— ${item.article_ref}` : ''}
               </CardDescription>
             </CardHeader>
-            <CardContent className='text-sm text-ds-text-primary '>
+            <CardContent className='text-sm text-ij-text '>
             </CardContent>
           </Card>
         ))}
       </div>
-      <div className='flex items-center justify-between rounded-lg border border-ds-border bg-ds-bg-elevated p-4'>
-        <span className='text-sm text-ds-text-muted '>
+      <div className='flex items-center justify-between rounded-lg border border-ij-border bg-ij-surface-2 p-4'>
+        <span className='text-sm text-ij-text-muted '>
           Page {page} / {totalPages} ({total} resultats)
         </span>
         <div className='flex gap-2'>

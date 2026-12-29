@@ -74,29 +74,29 @@ function useCopiesPayload(): CopiesAnnoteesPayload | null {
 function CopieCard({ copie, etiquette }: { copie: CopieCalibration; etiquette: string }) {
   const niveauLabel = { faible: 'Copie faible', moyenne: 'Copie moyenne', bonne: 'Bonne copie' }[copie.niveau];
   return (
-    <article className='rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
+    <article className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
-        <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>{niveauLabel}</h4>
-        <span className='rounded-full bg-[#e8efe9] px-2.5 py-1 text-sm font-bold text-ij-accent'>
+        <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>{niveauLabel}</h4>
+        <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-sm font-bold text-ij-accent'>
           {String(copie.noteIndicative).replace('.', ',')}/20
         </span>
       </div>
-      <p className='mt-1 text-xs italic text-[#5f5f64]'>{etiquette}</p>
+      <p className='mt-1 text-xs italic text-ij-text-subtle'>{etiquette}</p>
       <ul className='mt-3 space-y-1.5'>
         {copie.notation.map((n) => (
-          <li key={n.critere} className='text-sm text-[#111113]'>
+          <li key={n.critere} className='text-sm text-ij-text'>
             <strong>
               {String(n.points).replace('.', ',')} — {n.critere}.
             </strong>{' '}
-            <span className='text-[#5f5f64]'>{n.attendu}</span>
+            <span className='text-ij-text-subtle'>{n.attendu}</span>
           </li>
         ))}
       </ul>
       <div className='mt-3 space-y-3'>
         {copie.annotations.map((a, i) => (
-          <blockquote key={i} className='rounded-xl bg-[#f7f7f5] p-3'>
-            <p className='text-sm italic leading-relaxed text-[#111113]'>{a.extrait}</p>
-            <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+          <blockquote key={i} className='rounded-xl bg-ij-bg p-3'>
+            <p className='text-sm italic leading-relaxed text-ij-text'>{a.extrait}</p>
+            <p className='mt-1.5 text-sm leading-relaxed text-ij-text'>
               <strong className='text-ij-accent'>
                 {a.type === 'point-fort' ? 'Point fort' : a.type === 'erreur' ? 'Erreur' : 'Méthode'} —{' '}
                 {FAMILLE_LABELS[a.famille]} :
@@ -104,14 +104,14 @@ function CopieCard({ copie, etiquette }: { copie: CopieCalibration; etiquette: s
               {a.commentaire}
             </p>
             {a.reformulation ? (
-              <p className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+              <p className='mt-1.5 text-sm leading-relaxed text-ij-text'>
                 <strong>Reformulation attendue :</strong> {a.reformulation}
               </p>
             ) : null}
           </blockquote>
         ))}
       </div>
-      <p className='mt-3 text-sm leading-relaxed text-[#111113]'>{copie.synthese}</p>
+      <p className='mt-3 text-sm leading-relaxed text-ij-text'>{copie.synthese}</p>
     </article>
   );
 }
@@ -124,27 +124,27 @@ export function CopieModeleSuiteUnlock({ children }: { children: ReactNode }) {
     <>
       {payload.copieModeleSuite.map((s) => (
         <div key={s.id} className='mt-5'>
-          <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>{s.titre}</h4>
+          <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>{s.titre}</h4>
           {s.paragraphes.map((p, i) => (
-            <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+            <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>
               {p}
             </p>
           ))}
-          <p className='mt-2 rounded-xl bg-[#f7f7f5] p-3 text-sm leading-relaxed text-[#111113]'>
+          <p className='mt-2 rounded-xl bg-ij-bg p-3 text-sm leading-relaxed text-ij-text'>
             <strong className='text-ij-accent'>Annotation — {s.bareme} :</strong> {s.annotation}
           </p>
         </div>
       ))}
-      <h4 className={`${SERIF} mt-6 text-lg font-bold text-[#111113]`}>
+      <h4 className={`${SERIF} mt-6 text-lg font-bold text-ij-text`}>
         La copie relue sur le barème de formation (15 / 1 / 2 / 2)
       </h4>
       <ul className='mt-2 space-y-1.5'>
         {payload.copieModeleNotation.map((n) => (
-          <li key={n.critere} className='text-sm text-[#111113]'>
+          <li key={n.critere} className='text-sm text-ij-text'>
             <strong>
               {n.points} pts — {n.critere}.
             </strong>{' '}
-            <span className='text-[#5f5f64]'>{n.attendu}</span>
+            <span className='text-ij-text-subtle'>{n.attendu}</span>
           </li>
         ))}
       </ul>
@@ -179,38 +179,38 @@ export function CopieCompleteE2Unlock({ children }: { children: ReactNode }) {
   const copie = payload.copieCompleteE2;
   return (
     <div className='mt-8'>
-      <h3 className={`${SERIF} text-xl font-bold text-[#111113]`}>{copie.titre}</h3>
-      <p className='mt-1 text-sm text-[#5f5f64]'>
+      <h3 className={`${SERIF} text-xl font-bold text-ij-text`}>{copie.titre}</h3>
+      <p className='mt-1 text-sm text-ij-text-subtle'>
         Note indicative reconstruite : {String(copie.noteIndicative).replace('.', ',')}/20 — {copie.dureeReelle}.{' '}
         {copie.volume}
       </p>
-      <div className='mt-3 rounded-2xl border border-[#e6e6e1] bg-white p-4 sm:p-5'>
-        <h4 className={`${SERIF} text-lg font-bold text-[#111113]`}>
+      <div className='mt-3 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>
           Articulation ({copie.articulation.length} cartouches)
         </h4>
         <ol className='mt-2 space-y-2.5'>
           {copie.articulation.map((c) => (
-            <li key={c.numero} className='text-sm leading-relaxed text-[#111113]'>
+            <li key={c.numero} className='text-sm leading-relaxed text-ij-text'>
               <strong>
                 PV n°{c.numero} — {c.titre}
               </strong>
               {c.lignes.map((l, i) => (
-                <span key={i} className='block pl-3 text-[#5f5f64]'>
+                <span key={i} className='block pl-3 text-ij-text-subtle'>
                   — {l}
                 </span>
               ))}
             </li>
           ))}
         </ol>
-        <h4 className={`${SERIF} mt-6 text-lg font-bold text-[#111113]`}>{copie.pvRedige.titre}</h4>
+        <h4 className={`${SERIF} mt-6 text-lg font-bold text-ij-text`}>{copie.pvRedige.titre}</h4>
         {copie.pvRedige.paragraphes.map((p, i) => (
-          <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+          <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>
             {p}
           </p>
         ))}
-        <h4 className={`${SERIF} mt-6 text-lg font-bold text-[#111113]`}>{copie.rapport.titre}</h4>
+        <h4 className={`${SERIF} mt-6 text-lg font-bold text-ij-text`}>{copie.rapport.titre}</h4>
         {copie.rapport.paragraphes.map((p, i) => (
-          <p key={i} className='mt-1.5 text-sm leading-relaxed text-[#111113]'>
+          <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>
             {p}
           </p>
         ))}

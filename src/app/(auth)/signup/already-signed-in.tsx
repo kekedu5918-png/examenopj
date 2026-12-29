@@ -19,7 +19,7 @@ export function AlreadySignedInPanel({ offer = null }: { offer?: OfferId | null 
         {offer ? (
           <Button
             asChild
-            className='w-full bg-ij-accent font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
+            className='w-full bg-ij-accent font-semibold text-ij-bg hover:bg-ij-accent-soft hover:text-ij-text'
           >
             <Link href={resumeCheckoutPath(offer)}>
               Continuer — {OFFERS[offer].name} {OFFERS[offer].priceLabel}
@@ -28,14 +28,14 @@ export function AlreadySignedInPanel({ offer = null }: { offer?: OfferId | null 
         ) : null}
         <Button
           asChild
-          className='w-full bg-ij-accent font-semibold text-[#f7f7f5] hover:bg-[#e8efe9] hover:text-[#111113]'
+          className='w-full bg-ij-accent font-semibold text-ij-bg hover:bg-ij-accent-soft hover:text-ij-text'
         >
           <Link href='/entrainement'>Accéder à l&apos;entraînement</Link>
         </Button>
-        <Button asChild variant='outline' className='w-full border-[#e6e6e1] text-[#111113] hover:bg-[#f1f1ee]'>
+        <Button asChild variant='outline' className='w-full border-ij-border text-ij-text hover:bg-ij-surface-3'>
           <Link href='/pricing'>Choisir une offre Premium</Link>
         </Button>
-        <Button asChild variant='ghost' className='w-full text-[#5f5f64] hover:text-[#111113]'>
+        <Button asChild variant='ghost' className='w-full text-ij-text-subtle hover:text-ij-text'>
           <Link href='/'>Retour à l&apos;accueil</Link>
         </Button>
       </div>

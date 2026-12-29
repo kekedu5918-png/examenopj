@@ -51,64 +51,14 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        /** Échelle encre H (anciennement navy) — gris chauds neutres, aucun bleu. */
-        navy: {
-          50: '#f0f0ec',
-          100: '#e6e6e1',
-          200: '#d8d8d1',
-          300: '#b8b8b0',
-          400: '#5f5f64',
-          500: '#6B6B70',
-          600: '#2b2b2e',
-          700: '#2b2b2e',
-          800: '#1c1c1f',
-          900: '#111113',
-          950: '#0a0a0b',
-        },
-        /** Ancienne échelle gold → échelle accent vert bouteille H (compat). */
-        gold: {
-          300: '#9db8a9',
-          400: '#27614e',
-          500: '#1b4d3e',
-          600: '#143c30',
-        },
-        /** Design system ExamenOPJ — direction H (light-only) + compat historique */
-        examen: {
-          canvas: '#F7F7F5',
-          raised: '#FFFFFF',
-          card: '#FFFFFF',
-          accent: '#1B4D3E',
-          accentHover: '#143C30',
-          premium: '#111113',
-          ink: '#111113',
-          inkMuted: '#6B6B70',
-          success: '#1B4D3E',
-          warning: '#92600A',
-          danger: '#991B1B',
-        },
-        orde: {
-          navy900: '#111113',
-          navy800: '#1C1C1F',
-          navy700: '#2B2B2E',
-          blue500: '#1B4D3E',
-          blue400: '#27614E',
-          blue600: '#143C30',
-          gold500: '#1B4D3E',
-          gold400: '#27614E',
-          slate50: '#F7F7F5',
-          slate900: '#111113',
-        },
-        ds: {
-          'bg-primary': 'var(--ds-bg-primary)',
-          'bg-secondary': 'var(--ds-bg-secondary)',
-          'bg-elevated': 'var(--ds-bg-elevated)',
-          border: 'var(--ds-border)',
-          'text-primary': 'var(--ds-text-primary)',
-          'text-muted': 'var(--ds-text-muted)',
-          accent: 'var(--ds-accent)',
-          success: 'var(--ds-success)',
-          warning: 'var(--ds-warning)',
-        },
+        /*
+         * Lot « design — système complet » (2026-12-28) : les anciennes
+         * échelles parallèles codées en dur (navy, gold, examen, orde) et
+         * la palette ds.* ont été retirées — zéro classe ne les consommait
+         * (navy/gold/examen/orde) ou toutes leurs classes ont été migrées
+         * vers les tokens ij (ds.*). Une seule échelle consommable :
+         * ij.* ci-dessous, adossée aux variables --ij-* de globals.css.
+         */
         /**
          * Phase 1 — Design system « Institut Judiciaire ».
          * Tokens consommables via `bg-ij-bg`, `text-ij-text-muted`,
@@ -120,7 +70,9 @@ const config: Config = {
           bg: 'rgb(var(--ij-bg) / <alpha-value>)',
           surface: 'rgb(var(--ij-surface) / <alpha-value>)',
           'surface-2': 'rgb(var(--ij-surface-2) / <alpha-value>)',
+          'surface-3': 'rgb(var(--ij-surface-3) / <alpha-value>)',
           border: 'rgb(var(--ij-border) / <alpha-value>)',
+          'border-medium': 'rgb(var(--ij-border-medium) / <alpha-value>)',
           'border-strong': 'rgb(var(--ij-border-strong) / <alpha-value>)',
           text: 'rgb(var(--ij-text) / <alpha-value>)',
           'text-muted': 'rgb(var(--ij-text-muted) / <alpha-value>)',
@@ -128,9 +80,16 @@ const config: Config = {
           primary: 'rgb(var(--ij-primary) / <alpha-value>)',
           accent: 'rgb(var(--ij-accent) / <alpha-value>)',
           'accent-soft': 'rgb(var(--ij-accent-soft) / <alpha-value>)',
+          'accent-mid': 'rgb(var(--ij-accent-mid) / <alpha-value>)',
           success: 'rgb(var(--ij-success) / <alpha-value>)',
           warning: 'rgb(var(--ij-warning) / <alpha-value>)',
+          'warning-soft': 'rgb(var(--ij-warning-soft) / <alpha-value>)',
+          'warning-deep': 'rgb(var(--ij-warning-deep) / <alpha-value>)',
           danger: 'rgb(var(--ij-danger) / <alpha-value>)',
+          'danger-soft': 'rgb(var(--ij-danger-soft) / <alpha-value>)',
+          'danger-deep': 'rgb(var(--ij-danger-deep) / <alpha-value>)',
+          'disabled-bg': 'rgb(var(--ij-disabled-bg) / <alpha-value>)',
+          'disabled-text': 'rgb(var(--ij-disabled-text) / <alpha-value>)',
           'aurora-1': 'rgb(var(--ij-aurora-1) / <alpha-value>)',
           'aurora-2': 'rgb(var(--ij-aurora-2) / <alpha-value>)',
           'glass-bg': 'rgb(var(--ij-glass-bg) / <alpha-value>)',

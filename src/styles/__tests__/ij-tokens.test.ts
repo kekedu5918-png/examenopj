@@ -89,17 +89,26 @@ const REQUIRED_TOKENS = [
   '--ij-bg',
   '--ij-surface',
   '--ij-surface-2',
+  '--ij-surface-3',
   '--ij-border',
+  '--ij-border-medium',
   '--ij-border-strong',
   '--ij-text',
   '--ij-text-muted',
   '--ij-text-subtle',
+  '--ij-disabled-bg',
+  '--ij-disabled-text',
   '--ij-primary',
   '--ij-accent',
   '--ij-accent-soft',
+  '--ij-accent-mid',
   '--ij-success',
   '--ij-warning',
+  '--ij-warning-soft',
+  '--ij-warning-deep',
   '--ij-danger',
+  '--ij-danger-soft',
+  '--ij-danger-deep',
 ] as const;
 
 /** Paires texte/fond à valider en mode normal (≥ 4.5). */
@@ -110,6 +119,11 @@ const TEXT_PAIRS: Array<{ fg: string; bg: string; minRatio: number; label: strin
   { fg: '--ij-text-muted', bg: '--ij-bg', minRatio: 4.5, label: 'texte muted sur fond' },
   { fg: '--ij-text-muted', bg: '--ij-surface', minRatio: 4.5, label: 'texte muted sur surface' },
   { fg: '--ij-text-subtle', bg: '--ij-bg', minRatio: 4.5, label: 'texte subtle sur fond' },
+  /* Lot « design — système complet » (2026-12-28) : paires des nouveaux rôles. */
+  { fg: '--ij-danger-deep', bg: '--ij-danger-soft', minRatio: 4.5, label: 'texte danger-deep sur danger-soft' },
+  { fg: '--ij-warning-deep', bg: '--ij-warning-soft', minRatio: 4.5, label: 'texte warning-deep sur warning-soft' },
+  { fg: '--ij-disabled-text', bg: '--ij-disabled-bg', minRatio: 4.5, label: 'texte désactivé sur fond désactivé' },
+  { fg: '--ij-bg', bg: '--ij-accent-mid', minRatio: 4.5, label: 'texte clair sur accent-mid' },
 ];
 
 /**
