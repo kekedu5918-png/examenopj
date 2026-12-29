@@ -35,6 +35,12 @@ export function parseHomeResume(value: unknown): HomeResume | null {
   const weakest = r.weakestTheme as Record<string, unknown> | null;
   return {
     displayName: typeof r.displayName === 'string' ? r.displayName : null,
+    // Boussole du jour J (Lot 1) : champs optionnels — une réponse
+    // antérieure au lot (ou malformée sur ces seuls champs) retombe
+    // sur `null`, jamais sur un rejet de tout l'état de reprise.
+    compassLine: typeof r.compassLine === 'string' ? r.compassLine : null,
+    missionDurationLabel:
+      typeof r.missionDurationLabel === 'string' ? r.missionDurationLabel : null,
     nextAction: {
       label: next.label,
       detail: next.detail,

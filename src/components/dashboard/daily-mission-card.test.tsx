@@ -138,6 +138,41 @@ describe('DailyMissionCard — badge de phase (lot 2)', () => {
     expect(screen.queryByText(/J-0/)).toBeNull();
   });
 
+  it('session de juin (repère de planification) : ligne boussole sans J-x ni phase', () => {
+    const habit = assembleDailyHabit({
+      rows: emptyRows,
+      parisDay: '2026-12-29',
+      hasFullAccess: false,
+      nextLesson: null,
+      examSessionChoice: 'juin-2027',
+    });
+    render(<DailyMissionCard habit={habit} />);
+    expect(
+      screen.getByText(
+        'Session de juin 2027 — repère de planification : 1er juin (jour officiel non communiqué)',
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText(/J-\d+ avant/)).toBeNull();
+    expect(screen.queryByText(/phase Consolider|Phase Simulations/)).toBeNull();
+  });
+
+  it('durée de mission : « ≈ 12 min au total » pour la mission standard de 3 quêtes', () => {
+    render(<DailyMissionCard habit={habitFor('2026-12-18')} />);
+    expect(screen.getByText(/≈ 12 min au total/)).toBeTruthy();
+  });
+
+  it('durée de mission : aucun chiffre supposé pour une mission de 2 quêtes', () => {
+    const habit = habitFor('2026-12-18');
+    const twoQuests: DailyMission = {
+      ...habit.mission,
+      quests: habit.mission.quests.slice(0, 2),
+      completedCount: 0,
+      isComplete: false,
+    };
+    render(<DailyMissionCard habit={{ ...habit, mission: twoQuests }} />);
+    expect(screen.queryByText(/≈ 12 min/)).toBeNull();
+  });
+
   it('sans phase (habit sans date datée) : aucun badge', () => {
     const habit = assembleDailyHabit({
       rows: emptyRows,

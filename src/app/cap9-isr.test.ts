@@ -129,7 +129,26 @@ describe('cap-9 ISR — validation des états personnalisés', () => {
       dueToday: 5,
       weakestTheme: null,
     };
-    expect(parseHomeResume({ resume })).toEqual(resume);
+    // Lot 1 : les champs boussole, optionnels dans la réponse, sont
+    // normalisés à `null` quand ils sont absents (réponse antérieure).
+    expect(parseHomeResume({ resume })).toEqual({
+      ...resume,
+      compassLine: null,
+      missionDurationLabel: null,
+    });
+    expect(
+      parseHomeResume({
+        resume: {
+          ...resume,
+          compassLine: 'Mission du jour · phase Consolider — J-10 avant l’épreuve du 8 janvier',
+          missionDurationLabel: '≈ 12 min au total',
+        },
+      }),
+    ).toEqual({
+      ...resume,
+      compassLine: 'Mission du jour · phase Consolider — J-10 avant l’épreuve du 8 janvier',
+      missionDurationLabel: '≈ 12 min au total',
+    });
     expect(parseHomeResume({ resume: null })).toBeNull();
     expect(parseHomeResume({ resume: { nextAction: { label: 1 } } })).toBeNull();
     expect(parseHomeResume(null)).toBeNull();

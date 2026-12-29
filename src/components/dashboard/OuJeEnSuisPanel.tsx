@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 
 import { useAnimatedCounter } from '@/hooks/use-animated-counter';
 import type { DailyHabit } from '@/lib/daily-habit';
+import { buildExamCompass } from '@/lib/exam-compass';
 import { examSessionTargetPhrase } from '@/lib/exam-session';
 import { computeRetestMetrics, readRetestLedger } from '@/lib/retest';
 
@@ -109,11 +110,24 @@ export function OuJeEnSuisPanel({ habit }: { habit: DailyHabit }) {
         <li className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3'>
           <span className='font-semibold text-ij-text'>Phase</span>
           <span className='text-[15px] text-ij-text-muted'>
-            {habit.examPhase === 'consolider' && habit.daysUntilExam !== null
-              ? `Consolider — J-${habit.daysUntilExam} avant ${examSessionTargetPhrase(habit.examSessionId)}`
-              : habit.examPhase === 'simulations'
-                ? `Simulations — dernière semaine avant ${examSessionTargetPhrase(habit.examSessionId)}`
-                : 'Aucune phase en cours : épreuve datée passée ou session sans date précise.'}
+            {habit.examSessionIsPlanningAnchor
+              ? // Lot 1 (correctif D1 de l'évaluation) : pour juin, la
+                // ligne boussole partagée — aucun J-x calculé sur
+                // l'ancre, aucune phase. Avant ce correctif, ce panneau
+                // affichait « Consolider — J-154 avant ton repère… »,
+                // en contradiction avec le badge de la même page.
+                buildExamCompass({
+                  examPhase: habit.examPhase,
+                  daysUntilExam: habit.daysUntilExam,
+                  examSessionId: habit.examSessionId,
+                  examSessionIsPlanningAnchor: habit.examSessionIsPlanningAnchor,
+                  questsTotal: 0,
+                }).line
+              : habit.examPhase === 'consolider' && habit.daysUntilExam !== null
+                ? `Consolider — J-${habit.daysUntilExam} avant ${examSessionTargetPhrase(habit.examSessionId)}`
+                : habit.examPhase === 'simulations'
+                  ? `Simulations — dernière semaine avant ${examSessionTargetPhrase(habit.examSessionId)}`
+                  : 'Aucune phase en cours : épreuve datée passée ou session sans date précise.'}
           </span>
         </li>
         <li className='py-2'>

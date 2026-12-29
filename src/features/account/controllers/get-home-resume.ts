@@ -1,6 +1,7 @@
 import type { HomeResume } from '@/components/home/home-page-client';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getDailyHabit } from '@/features/habit/get-daily-habit';
+import { buildExamCompass } from '@/lib/exam-compass';
 
 /**
  * Bloc « Reprendre » personnalisé de l'accueil (mission du jour, dues,
@@ -26,8 +27,23 @@ export async function getHomeResume(): Promise<HomeResume | null> {
       session.user.email?.split('@')[0] ||
       null;
 
+    // Boussole du jour J (Lot 1) : même dérivation partagée que le
+    // badge de la carte mission au dashboard — mêmes libellés, mêmes
+    // chiffres, zéro écart entre l'accueil connecté et le dashboard.
+    const compass = buildExamCompass({
+      examPhase: habit.examPhase,
+      daysUntilExam: habit.daysUntilExam,
+      examSessionId: habit.examSessionId,
+      examSessionIsPlanningAnchor: habit.examSessionIsPlanningAnchor,
+      questsTotal: habit.mission.quests.length,
+    });
+
     return {
       displayName,
+      compassLine: compass.line,
+      // Mission déjà terminée : la durée de la mission complète serait
+      // une information périmée (correctif D6, aligné sur la carte).
+      missionDurationLabel: habit.mission.isComplete ? null : compass.missionDurationLabel,
       nextAction: {
         label: habit.nextAction.label,
         detail: habit.nextAction.detail,

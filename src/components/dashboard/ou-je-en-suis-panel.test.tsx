@@ -84,6 +84,27 @@ describe('OuJeEnSuisPanel — lecture seule, compteurs = données sources inject
   beforeEach(() => localStorage.clear());
   afterEach(() => cleanup());
 
+  it('session de juin : ligne repère partagée, aucun J-x calculé sur l’ancre (correctif D1)', () => {
+    const habit = assembleDailyHabit({
+      rows: { journal: [], quizAttempts: [], flashcardReviews: [], mastery: [], lessonProgress: [], xpTotal: null },
+      parisDay: '2026-12-29',
+      hasFullAccess: false,
+      nextLesson: null,
+      examSessionChoice: 'juin-2027',
+    });
+    // L'habit juin porte bien une phase et un J-x calculés sur l'ancre :
+    // c'est l'affichage qui doit les borner, pas la donnée.
+    expect(habit.daysUntilExam).not.toBeNull();
+    render(<OuJeEnSuisPanel habit={habit} />);
+    expect(
+      screen.getByText(
+        'Session de juin 2027 — repère de planification : 1er juin (jour officiel non communiqué)',
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText(/J-\d+ avant ton repère/)).toBeNull();
+    expect(screen.queryByText(/Consolider — J-/)).toBeNull();
+  });
+
   it('chaque compteur affiché égale la donnée source', async () => {
     seedLedger([record('a', 'a-retester'), record('b', 'a-retester'), record('c', 'corrigee')]);
     render(<OuJeEnSuisPanel habit={frozenHabit()} />);

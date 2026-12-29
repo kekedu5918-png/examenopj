@@ -26,6 +26,23 @@ export const AnalyticsEvents = {
   tomorrowSessionAccepted: 'tomorrow_session_accepted',
   tomorrowSessionRefused: 'tomorrow_session_refused',
   tomorrowSessionCompleted: 'tomorrow_session_completed',
+  // Plan « Duolingo / Apple », Lot 0 (mesure) : boucle de mission.
+  // Émis côté client, donc conditionnés au consentement comme tous les
+  // événements PostHog — échantillon partiel, à lire comme tel. La
+  // source fiable des complétions reste le journal d'activité serveur
+  // (kind `mission_quest_completed`) ; ces événements datent la vue et
+  // le démarrage, que le serveur ne voit pas.
+  // ⚠️ Collision de nom assumée et documentée : l'événement PostHog
+  // `mission_quest_completed` n'est PAS le kind du journal serveur du
+  // même nom — ne jamais fusionner les deux sources dans un même
+  // décompte (les complétions se comptent dans le journal, via
+  // /api/admin/mission-metrics ; PostHog ne sert qu'aux vues,
+  // démarrages et observations horodatées).
+  missionViewed: 'mission_viewed',
+  missionQuestStarted: 'mission_quest_started',
+  missionQuestCompleted: 'mission_quest_completed',
+  missionCompleted: 'mission_completed',
+  sessionSummaryViewed: 'session_summary_viewed',
 } as const;
 
 export function track(event: string, properties?: Record<string, unknown>): void {

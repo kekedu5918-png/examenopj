@@ -193,6 +193,15 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
     setRetest({ resolved: applied.resolved, candidate, decided: null });
   }, [summary.sessionId, summary.retestOutcomes, summary.kind]);
 
+  // Lot 0 (mesure) : le bilan de fin de session a été vu — une fois par
+  // montage du panneau, quel que soit le mode qui l'affiche.
+  const summaryViewedRef = useRef(false);
+  useEffect(() => {
+    if (summaryViewedRef.current) return;
+    summaryViewedRef.current = true;
+    track(AnalyticsEvents.sessionSummaryViewed, { kind: summary.kind });
+  }, [summary.kind]);
+
   const decideTomorrow = (accept: boolean) => {
     const candidate = retest.candidate;
     if (!candidate) return;

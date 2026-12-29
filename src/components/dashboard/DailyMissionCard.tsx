@@ -8,7 +8,7 @@ import { ExamSessionPicker } from '@/components/account/ExamSessionPicker';
 import { useAnimatedCounter, usePrefersReducedMotionSafe } from '@/hooks/use-animated-counter';
 import { AnalyticsEvents, track } from '@/lib/analytics/events';
 import type { DailyHabit } from '@/lib/daily-habit';
-import { examSessionTargetPhrase } from '@/lib/exam-session';
+import { buildExamCompass } from '@/lib/exam-compass';
 import {
   applyChaineProgressToMission,
   applyTargetedSessionToMission,
@@ -41,24 +41,13 @@ const DAY_LONG = new Intl.DateTimeFormat('fr-FR', {
 });
 
 /**
- * Badge de phase (lot 2 « parcours candidat ») : libellés figés du plan
- * §2, J-x issu de `habit.daysUntilExam` (même source que la mission).
- * Aucune phase (`examPhase === null`, épreuve passée ou session non
- * datée) → aucun badge, jamais de « J-0 » éternel.
+ * Badge boussole (Lot 1 « Duolingo / Apple ») : dérivation partagée
+ * `buildExamCompass` — mêmes libellés que l'accueil connecté, zéro
+ * écart entre écrans. Janvier : libellés historiques exacts ; juin :
+ * ligne « repère de planification » (elle n'existait pas avant ce
+ * lot : la session de juin n'affichait aucun repère) ; épreuve
+ * passée → aucun badge, jamais de « J-0 » éternel.
  */
-function phaseBadge(habit: DailyHabit): string | null {
-  // Libellés issus de la session visée résolue : pour janvier, les
-  // textes historiques exacts ; pour juin, la formulation « repère de
-  // planification » (jamais une date d'épreuve inventée).
-  const target = examSessionTargetPhrase(habit.examSessionId);
-  if (habit.examPhase === 'simulations') {
-    return `Phase Simulations — dernière semaine avant ${target}`;
-  }
-  if (habit.examPhase === 'consolider' && habit.daysUntilExam !== null) {
-    return `Mission du jour · phase Consolider — J-${habit.daysUntilExam} avant ${target}`;
-  }
-  return null;
-}
 
 /**
  * Doctrine de l'arriéré SM-2 (lot 7) : affichée uniquement quand la
@@ -104,15 +93,29 @@ function QuestRow({
   useEffect(() => {
     const prev = prevStatusRef.current;
     prevStatusRef.current = quest.status;
-    if (prev !== 'done' && quest.status === 'done' && !reducedMotion) {
-      setJustDone(true);
+    if (prev !== 'done' && quest.status === 'done') {
+      // Lot 0 (mesure) : complétion observée pendant l'affichage. La
+      // source fiable des complétions reste le journal serveur ; cet
+      // événement date la transition vue par le candidat.
+      track(AnalyticsEvents.missionQuestCompleted, { kind: quest.kind });
+      if (!reducedMotion) {
+        setJustDone(true);
+      }
     }
-  }, [quest.status, reducedMotion]);
+  }, [quest.status, reducedMotion, quest.kind]);
 
   return (
     <li>
       <Link
         href={quest.href}
+        onClick={() => {
+          // Lot 0 : un démarrage = une quête non terminée qu'on ouvre.
+          // Rouvrir une quête déjà terminée n'est pas un démarrage
+          // (correctif D2 de l'évaluation indépendante).
+          if (quest.status !== 'done') {
+            track(AnalyticsEvents.missionQuestStarted, { kind: quest.kind });
+          }
+        }}
         className={
           isNext
             ? 'group -mx-2 flex min-h-11 items-center gap-3.5 rounded-lg bg-ij-accent-soft px-2 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
@@ -153,8 +156,40 @@ function QuestRow({
 export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
   const { streak } = habit;
   const [mission, setMission] = useState<DailyMission>(habit.mission);
-  const badge = phaseBadge(habit);
+  const compass = buildExamCompass({
+    examPhase: habit.examPhase,
+    daysUntilExam: habit.daysUntilExam,
+    examSessionId: habit.examSessionId,
+    examSessionIsPlanningAnchor: habit.examSessionIsPlanningAnchor,
+    questsTotal: mission.quests.length,
+  });
+  const badge = compass.line;
   const doctrine = dueCapDoctrine(mission);
+
+  // Lot 0 (mesure) : la mission a été vue, avec son état serveur initial.
+  // Si elle est déjà terminée à la vue, `mission_completed` est émis
+  // avec `observed: 'view'` ; s'il se termine pendant l'affichage, avec
+  // `observed: 'transition'` (effet des corrections locales). Dans les
+  // deux cas, c'est un signal d'observation : le décompte de référence
+  // des complétions reste le journal serveur (correctif D2).
+  const viewedRef = useRef(false);
+  useEffect(() => {
+    if (viewedRef.current) return;
+    viewedRef.current = true;
+    track(AnalyticsEvents.missionViewed, {
+      questsDone: habit.mission.completedCount,
+      questsTotal: habit.mission.quests.length,
+      phase: habit.examPhase ?? 'aucune',
+      complete: habit.mission.isComplete,
+    });
+    if (habit.mission.isComplete) {
+      track(AnalyticsEvents.missionCompleted, {
+        questsTotal: habit.mission.quests.length,
+        phase: habit.examPhase ?? 'aucune',
+        observed: 'view',
+      });
+    }
+  }, [habit.mission, habit.examPhase]);
 
   // Corrections locales de la mission serveur, depuis le registre des
   // erreurs de cet appareil (le serveur ne peut pas le lire) :
@@ -187,8 +222,17 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
         });
       }
     }
+    if (next.isComplete && !habit.mission.isComplete) {
+      // Lot 0 (mesure) : la mission vient de se terminer pendant
+      // l'affichage (corrections locales du registre de l'appareil).
+      track(AnalyticsEvents.missionCompleted, {
+        questsTotal: next.quests.length,
+        phase: habit.examPhase ?? 'aucune',
+        observed: 'transition',
+      });
+    }
     if (next !== habit.mission) setMission(next);
-  }, [habit.mission]);
+  }, [habit.mission, habit.examPhase]);
   const nextQuestId = mission.quests.find((q) => q.status === 'todo')?.id ?? null;
   // Compteurs animés (lot « fluidité ») : première valeur affichée telle
   // quelle, défilement uniquement lors d'un changement en cours
@@ -249,6 +293,15 @@ export function DailyMissionCard({ habit }: { habit: DailyHabit }) {
                 {animatedCompletedCount}/{mission.quests.length} quêtes
               </span>
             </span>
+            {compass.missionDurationLabel && !mission.isComplete ? (
+              <span
+                role='text'
+                aria-label={`durée indicative de la mission complète : ${compass.missionDurationLabel}`}
+              >
+                {' · '}
+                <span aria-hidden='true'>{compass.missionDurationLabel}</span>
+              </span>
+            ) : null}
           </p>
           <h2 id='dashboard-mission-title' className='mt-1.5 font-ij-serif text-lg font-bold tracking-tight text-ij-text'>
             {mission.isComplete ? 'Mission terminée, beau travail' : 'Trois gestes, puis c’est terminé'}

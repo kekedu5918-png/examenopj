@@ -108,11 +108,15 @@ export default async function DashboardPage() {
         </div>
       ) : null}
 
-      {habit ? <OuJeEnSuisPanel habit={habit} /> : null}
-
+      {/* Ordre strict du Lot 1 : 1) prochain pas (ci-dessus),
+          2) mission + indice, 3) « Demain », 4) preuves (« Où j'en
+          suis »). Le plan statique d'onboarding reste sous la mission,
+          plus bas dans la page. */}
       {habit ? (
         <TomorrowReturnCard tomorrow={habit.tomorrow} weakestTheme={habit.weakestTheme} />
       ) : null}
+
+      {habit ? <OuJeEnSuisPanel habit={habit} /> : null}
 
       <form action='/infractions' method='get' role='search' className='max-w-xl'>
         <label htmlFor='dashboard-search' className='sr-only'>

@@ -66,6 +66,15 @@ export type InfractionPreviewItem = {
  */
 export type HomeResume = {
   displayName: string | null;
+  /**
+   * Boussole du jour J (Lot 1) : ligne phase / J-x ou repère de
+   * planification, dérivée côté serveur par la même fonction partagée
+   * que le dashboard (`buildExamCompass`). Optionnelle pour tolérer
+   * une réponse d'API antérieure au lot : absente = pas de ligne.
+   */
+  compassLine?: string | null;
+  /** Durée indicative de la mission complète (mission standard de 3 quêtes uniquement). */
+  missionDurationLabel?: string | null;
   nextAction: { label: string; detail: string; href: string; ctaLabel: string };
   questsDone: number;
   questsTotal: number;
@@ -295,7 +304,7 @@ export function HomePageClient({
           badge: 'Reprendre',
           title: resume.nextAction.label,
           detail: resume.nextAction.detail,
-          meta: `Mission du jour : ${resume.questsDone}/${resume.questsTotal} quête${resume.questsTotal > 1 ? 's' : ''} terminée${resume.questsDone > 1 ? 's' : ''}${
+          meta: `Mission du jour : ${resume.questsDone}/${resume.questsTotal} quête${resume.questsTotal > 1 ? 's' : ''} terminée${resume.questsDone > 1 ? 's' : ''}${resume.missionDurationLabel ? ` · ${resume.missionDurationLabel}` : ''}${
             resume.dueToday > 0
               ? ` · ${resume.dueToday} révision${resume.dueToday > 1 ? 's' : ''} due${resume.dueToday > 1 ? 's' : ''} aujourd’hui`
               : ' · aucune révision due aujourd’hui'
@@ -709,12 +718,25 @@ export function HomePageClient({
             t’étais arrêté — ou choisis autre chose, c’est toi qui décides.
           </>
         ) : (
+
           <>
             La <strong className='text-ij-text'>méthode de la formation</strong>, des fiches à
             apprendre <strong className='text-ij-text'>par cœur</strong>, des entraînements corrigés.
           </>
         )}
       </p>
+
+      {/* Boussole du jour J (Lot 1) : pour le visiteur connecté, la
+          même ligne phase / J-x — ou repère de planification — que le
+          badge de la carte mission au dashboard (dérivation serveur
+          partagée, aucun écart possible). Rien pour l'anonyme. */}
+      {resume?.compassLine ? (
+        <p className='home-hero-fade mt-4'>
+          <span className='inline-block rounded-full bg-ij-accent-soft px-3 py-1 text-sm font-semibold text-ij-accent'>
+            {resume.compassLine}
+          </span>
+        </p>
+      ) : null}
     </>
   );
 
