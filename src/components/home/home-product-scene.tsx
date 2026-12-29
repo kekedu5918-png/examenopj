@@ -25,6 +25,23 @@ import { ArrowRight, Check } from 'lucide-react';
  * (les liens de la scène restent atteignables au clavier), état
  * statique propre sous `prefers-reduced-motion` (pas de boucle,
  * mission affichée complète).
+ *
+ * Lot « accueil excellence » (2026-12-29, audit visuel 6,3/10) : les
+ * états courts (chaîne, mission) sont centrés verticalement et enrichis
+ * de leur progression réelle (2/4 maillons, étapes de session) — plus
+ * de blanc mort sous le contenu ; le trait de liaison de la chaîne
+ * n'est vert qu'entre deux maillons résolus (cohérence anti-fuite).
+ *
+ * Lot « accueil maximum » (2026-12-29, évaluation du lot précédent :
+ * 7,1/10) : l'état chaîne montre en plus le maillon en cours et ses
+ * quatre temps réels de qualification (matériel, moral, légal, PRQC —
+ * l'ordre de la méthode, aucun fait du sujet) pour remplir la carte
+ * comme les deux autres états ; le double indicateur d'état (points
+ * décoratifs en tête + pastilles-boutons en bas) est réduit aux seules
+ * pastilles, fonctionnelles ; les segments par cœur gagnent en
+ * lisibilité (corps et chasse) sans changer un mot du mot pour mot ;
+ * le bouton « Réviser en Par cœur » prend le même habit que dans la
+ * fiche (fond accent doux), pour une promesse tenue à l'identique.
  */
 
 export type HomeSceneVol = {
@@ -45,7 +62,7 @@ export type HomeSceneVol = {
 };
 
 const SCENE_DURATION_MS = 4600;
-const SCENE_LABELS = ['La fiche · Le vol', 'S’entraîner · La chaîne', 'Chaque jour · Ta mission'];
+const SCENE_LABELS = ['La fiche · Le vol', 'S’entraîner · La chaîne', 'Ta mission du jour'];
 const DOT_LABELS = ['État 1 : la fiche', 'État 2 : la chaîne', 'État 3 : la mission du jour'];
 
 const MISSION_ROWS = [
@@ -60,18 +77,29 @@ const kickClass = 'text-[11px] font-semibold uppercase tracking-[0.14em] text-ij
 
 function SegmentLine({ segments }: { segments: string[] }) {
   return (
-    <p className='text-[12.5px] leading-snug'>
-      {segments.map((segment, i) => (
-        <span key={segment}>
-          <strong className='font-bold'>{segment}</strong>
-          {i < segments.length - 1 ? ' · ' : ''}
-        </span>
+    // Mot pour mot inchangé ; présentation = celle de la fiche
+    // elle-même : un segment par ligne (cycle 2 — l'évaluation du
+    // cycle 1 a jugé le paragraphe de capitales jointes par « · »
+    // toujours illisible d'un coup d'œil, malgré le corps relevé).
+    <ul className='text-[13.5px] leading-[1.45] [word-spacing:0.08em]'>
+      {segments.map((segment) => (
+        <li key={segment} className='font-bold'>
+          {segment}
+        </li>
       ))}
-    </p>
+    </ul>
   );
 }
 
-export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
+export function HomeProductScene({
+  vol,
+  chaineFait = null,
+}: {
+  vol: HomeSceneVol;
+  /** Fait réel du maillon Q3 d'une vraie chaîne (public, sans corrigé) :
+   *  la substance de la carte maillon de l'état 2 (cycle 2). */
+  chaineFait?: string | null;
+}) {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [missionStep, setMissionStep] = useState(0);
@@ -150,7 +178,7 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
   }, [index, reducedMotion]);
 
   const stateClass = (i: number) =>
-    `home-scene-state p-4 sm:p-5 ${i === index ? 'is-active' : ''} ${i === leaving ? 'is-leaving' : ''}`;
+    `home-scene-state flex h-full flex-col justify-center p-3.5 sm:p-5 ${i === index ? 'is-active' : ''} ${i === leaving ? 'is-leaving' : ''}`;
   const missionScale = missionStep === 0 ? 0.05 : 0.38 + (missionStep - 1) * 0.31;
 
   return (
@@ -169,16 +197,35 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
       }}
       className='overflow-hidden rounded-2xl border border-ij-border bg-ij-surface shadow-ij-elevated'
     >
-      <div className='flex items-center gap-2 border-b border-ij-border px-4 py-2.5' aria-hidden>
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className={`size-2.5 rounded-full ${i === index ? 'bg-ij-accent' : 'bg-ij-border-strong'}`}
-          />
-        ))}
-        <span className='ml-1.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-ij-text-muted'>
+      <div className='flex items-center gap-2 border-b border-ij-border py-1.5 pl-4 pr-2'>
+        {/* Un seul indicateur d'état, et il est fonctionnel : les
+            pastilles-boutons vivent ici, dans la barre de titre. Les
+            points décoratifs du haut et la rangée de pastilles du bas
+            doublaient l'information (évaluation 2026-12-29, P3) — les
+            deux rangées ont fusionné en une seule. */}
+        <span className='min-w-0 flex-1 truncate text-[11px] font-semibold uppercase tracking-[0.13em] text-ij-text-muted'>
           {SCENE_LABELS[index]}
         </span>
+        <div className='flex shrink-0 gap-1'>
+          {DOT_LABELS.map((label, i) => (
+            <button
+              key={label}
+              type='button'
+              aria-label={label}
+              aria-current={i === index || undefined}
+              onClick={() => {
+                goTo(i);
+                setCycleKey((k) => k + 1);
+              }}
+              className={`flex min-h-9 min-w-11 items-center justify-center rounded-full px-2 ${focusRing}`}
+            >
+              <span
+                className={`block h-1.5 w-7 rounded-full ${i === index ? 'bg-ij-accent' : 'bg-ij-border-strong'}`}
+                aria-hidden
+              />
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className='home-scene-body'>
@@ -188,7 +235,7 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
           <h3 className='mt-1 font-ij-serif text-xl font-semibold tracking-tight sm:text-2xl'>
             {vol.title} — {vol.articleLabel}
           </h3>
-          <div className='mt-2.5 rounded-xl border-2 border-ij-accent bg-ij-bg/60 p-3 sm:p-4'>
+          <div className='mt-2 rounded-xl border-2 border-ij-accent bg-ij-bg/60 p-3 sm:p-4'>
             <p className='text-[11px] font-semibold uppercase tracking-[0.15em] text-ij-accent'>
               À savoir par cœur
             </p>
@@ -205,7 +252,7 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
               <SegmentLine segments={vol.moral} />
             </div>
           </div>
-          <div className='mt-2.5 flex gap-1.5'>
+          <div className='mt-2 flex gap-1.5'>
             <Link
               href={vol.autoTestHref}
               tabIndex={index === 0 ? undefined : -1}
@@ -216,7 +263,7 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
             <Link
               href={vol.parCoeurHref}
               tabIndex={index === 0 ? undefined : -1}
-              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-ij-accent px-2 text-center text-[12.5px] font-semibold leading-tight text-ij-accent ${focusRing}`}
+              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-ij-accent/40 bg-ij-accent-soft px-2 text-center text-[12.5px] font-bold leading-tight text-ij-accent ${focusRing}`}
             >
               Réviser en Par cœur
             </Link>
@@ -231,9 +278,9 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
           </h3>
           <div className='mt-3 flex items-start' aria-hidden>
             {[
-              { done: true, bubble: 'check', label: 'Q1 · résolu' },
-              { done: true, bubble: 'check', label: 'Q2 · résolu' },
-              { done: false, bubble: 'Q3', label: 'à toi de qualifier' },
+              { done: true, bubble: 'check', label: 'résolu' },
+              { done: true, bubble: 'check', label: 'résolu' },
+              { done: false, bubble: 'Q3', label: 'à qualifier' },
               { done: false, bubble: 'Q4', label: 'verrouillé' },
             ].map((node, i, arr) => (
               <div key={node.bubble + node.label} className='contents'>
@@ -252,7 +299,7 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
                     )}
                   </div>
                   <small
-                    className={`mt-1.5 block text-xs leading-snug ${
+                    className={`mt-1.5 block whitespace-nowrap text-xs leading-snug ${
                       node.done ? 'font-semibold text-ij-text' : 'text-ij-text-muted'
                     }`}
                   >
@@ -261,24 +308,70 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
                 </div>
                 {i < arr.length - 1 ? (
                   <div
-                    className={`mt-6 h-0.5 w-5 shrink-0 sm:w-7 ${node.done ? 'bg-ij-accent' : 'bg-ij-border-strong'}`}
+                    className={`mt-6 h-0.5 w-5 shrink-0 sm:w-7 ${
+                      // Vert seulement entre deux maillons résolus : un
+                      // trait vert vers Q3 suggérerait un maillon franchi
+                      // qui ne l'est pas (audit visuel 2026-12-29).
+                      node.done && arr[i + 1].done ? 'bg-ij-accent' : 'bg-ij-border-strong'
+                    }`}
                   />
                 ) : null}
               </div>
             ))}
           </div>
-          <p className='mt-3 text-[13px] leading-relaxed text-ij-text-muted'>
-            Les maillons à venir restent masqués — <strong className='text-ij-text'>aucune réponse ne fuit</strong>.
-            Le corrigé complet arrive quand la chaîne est terminée.
+          {/* Le maillon en cours, tel que le produit le présente : le
+              FAIT réel à qualifier (public — c'est la question, pas la
+              réponse), puis ses quatre temps de qualification dans
+              l'ordre de la méthode. Aucun corrigé (anti-fuite). Le fait
+              donne sa substance à la carte : l'évaluation du cycle 1
+              relevait des chips « étiquettes sans contenu ». */}
+          <div className='mt-2 rounded-xl border border-ij-border bg-ij-bg/60 p-2'>
+            <p className='flex items-baseline justify-between gap-3'>
+              <span className='text-[12px] font-bold uppercase tracking-[0.1em] text-ij-text'>
+                Maillon Q3 · à qualifier
+              </span>
+              <span className='text-[11px] font-medium text-ij-text-muted'>4 temps, dans l’ordre</span>
+            </p>
+            {chaineFait ? (
+              <p className='mt-1 font-ij-serif text-[13.5px] font-medium leading-snug text-ij-text'>
+                {chaineFait}
+              </p>
+            ) : null}
+            <ol className='mt-2 flex flex-nowrap items-center gap-1' aria-label='Les quatre temps de qualification d’un maillon'>
+              {['Matériel', 'Moral', 'Légal', 'PRQC'].map((step, i, arr) => (
+                <li key={step} className='contents'>
+                  <span className='whitespace-nowrap rounded-full border border-ij-border-strong bg-ij-surface px-2 py-1 text-[11.5px] font-semibold leading-none'>
+                    {step}
+                  </span>
+                  {i < arr.length - 1 ? (
+                    <ArrowRight className='size-3 shrink-0 text-ij-text-subtle' aria-hidden />
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p className='mt-2 text-[13px] leading-relaxed text-ij-text-muted'>
+            Les maillons à venir restent masqués — <strong className='text-ij-text'>aucune réponse ne fuit</strong>,
+            le corrigé arrive à la fin.
           </p>
-          <Link
-            href='/entrainement/chaine'
-            tabIndex={index === 1 ? undefined : -1}
-            className={`mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
-          >
-            Essayer une chaîne
-            <ArrowRight className='size-4' aria-hidden />
-          </Link>
+          <div className='mt-1 flex flex-wrap items-center gap-x-5'>
+            <Link
+              href='/entrainement/chaine'
+              tabIndex={index === 1 ? undefined : -1}
+              className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
+            >
+              Essayer une chaîne
+              <ArrowRight className='size-4' aria-hidden />
+            </Link>
+            <Link
+              href='/entrainement/chaine-libre'
+              tabIndex={index === 1 ? undefined : -1}
+              className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
+            >
+              La chaîne libre
+              <ArrowRight className='size-4' aria-hidden />
+            </Link>
+          </div>
         </div>
 
         {/* ——— État 3 · La mission du jour (aperçu générique) ——— */}
@@ -323,29 +416,35 @@ export function HomeProductScene({ vol }: { vol: HomeSceneVol }) {
               style={{ transform: `scaleX(${missionScale})`, transformOrigin: 'left' }}
             />
           </div>
+          <p className='mt-2 flex items-baseline justify-between gap-3 text-[12px] font-medium text-ij-text-muted'>
+            <span>
+              {missionStep >= MISSION_ROWS.length ? (
+                <strong className='text-ij-accent'>Session terminée</strong>
+              ) : (
+                <>
+                  Progression :{' '}
+                  <strong className='text-ij-text'>
+                    {missionStep} étape{missionStep > 1 ? 's' : ''} sur 3
+                  </strong>
+                </>
+              )}
+            </span>
+            <span className='whitespace-nowrap'>≈ 12 min au total</span>
+          </p>
+          <p className='mt-1 text-[12px] leading-snug text-ij-text-subtle'>
+            Ta vraie mission se cale sur tes révisions dues du jour.
+          </p>
+          <Link
+            href='/entrainement'
+            tabIndex={index === 2 ? undefined : -1}
+            className={`mt-0.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
+          >
+            Découvrir l’entraînement
+            <ArrowRight className='size-4' aria-hidden />
+          </Link>
         </div>
       </div>
 
-      <div className='flex justify-center gap-2 pb-3.5 pt-1'>
-        {DOT_LABELS.map((label, i) => (
-          <button
-            key={label}
-            type='button'
-            aria-label={label}
-            aria-current={i === index || undefined}
-            onClick={() => {
-              goTo(i);
-              setCycleKey((k) => k + 1);
-            }}
-            className={`h-5 min-w-11 rounded-full px-2 ${focusRing}`}
-          >
-            <span
-              className={`mx-auto block h-1.5 w-7 rounded-full ${i === index ? 'bg-ij-accent' : 'bg-ij-border-strong'}`}
-              aria-hidden
-            />
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

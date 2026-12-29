@@ -2,7 +2,6 @@
 
 import { type PropsWithChildren, Suspense, useEffect } from 'react';
 
-import { CookieConsentBanner } from '@/components/analytics/CookieConsentBanner';
 import { PostHogPageView } from '@/components/analytics/PostHogPageView';
 import { ensurePosthog } from '@/lib/analytics/posthog-init';
 
@@ -31,7 +30,10 @@ export function AnalyticsProviders({ children }: PropsWithChildren) {
       <Suspense fallback={null}>
         <PostHogPageView />
       </Suspense>
-      <CookieConsentBanner />
+      {/* Le panneau de consentement n'est plus rendu ici : depuis le
+          lot « accueil maximum » (2026-12-29), il vit dans le flux de
+          la page (layout racine, entre le contenu et le pied de page)
+          pour ne jamais recouvrir le contenu. Voir CookieConsentBanner. */}
     </>
   );
 }

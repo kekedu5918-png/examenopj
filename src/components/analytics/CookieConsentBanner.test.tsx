@@ -5,29 +5,37 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { requestCookieConsentOpen } from '@/lib/analytics/consent';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-import { CookieConsentBanner } from './CookieConsentBanner';
+import { CookieConsentBanner, CookieConsentBarreHaut } from './CookieConsentBanner';
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
-  delete document.body.dataset.cookieBannerOpen;
 });
 
-describe('CookieConsentBanner mini-barre (correctif 2026-12-21)', () => {
-  it('première visite : mini-barre au-dessus de la nav basse, pastille desktop, boutons ≥ 44 px, réserve posée', () => {
+describe('CookieConsentBanner — bande compacte dans le flux, en début de parcours (cycle 2)', () => {
+  it('première visite : le panneau est présent dès le chargement, sans aucune interaction', () => {
+    render(<CookieConsentBanner />);
+    expect(screen.getByRole('dialog', { name: /Cookies/ })).toBeTruthy();
+  });
+
+  it('le panneau est dans le flux : aucun positionnement fixe, il ne peut rien recouvrir', () => {
     render(<CookieConsentBanner />);
     const banner = screen.getByRole('dialog', { name: /Cookies/ });
-    // Au-dessus de la navigation basse mobile (~5,75 rem + safe-area), jamais dessus.
-    expect(banner.className).toContain('bottom-[calc(5.75rem+env(safe-area-inset-bottom))]');
-    // Desktop : pastille à largeur limitée en bas à droite, plus de bandeau pleine largeur.
-    expect(banner.className).toContain('lg:w-[24rem]');
-    expect(banner.className).not.toContain('lg:inset-x-0');
-    expect(banner.className).not.toContain('lg:bottom-0');
-    for (const name of ['Refuser', 'Accepter']) {
-      expect(screen.getByRole('button', { name }).className).toContain('min-h-11');
+    expect(banner.className).not.toContain('fixed');
+    expect(banner.className).not.toContain('absolute');
+    expect(banner.className).not.toContain('sticky');
+    // Plus de réserve de hauteur posée sur le body : le flux suffit.
+    expect(document.body.dataset.cookieBannerOpen).toBeUndefined();
+  });
+
+  it('Refuser est aussi accessible qu’Accepter : même taille, boutons ≥ 44 px', () => {
+    render(<CookieConsentBanner />);
+    const refuser = screen.getByRole('button', { name: 'Refuser' });
+    const accepter = screen.getByRole('button', { name: 'Accepter' });
+    for (const btn of [refuser, accepter]) {
+      expect(btn.className).toContain('min-h-11');
+      expect(btn.className).toContain('px-4');
     }
-    // La hauteur de la barre est réservée en bas de page (globals.css).
-    expect(document.body.dataset.cookieBannerOpen).toBe('1');
   });
 
   it('texte court, tutoiement, lien « En savoir plus », aucun vouvoiement', () => {
@@ -41,22 +49,21 @@ describe('CookieConsentBanner mini-barre (correctif 2026-12-21)', () => {
     expect(screen.queryByRole('button', { name: /Personnaliser/ })).toBeNull();
   });
 
-  it('refus : choix mémorisé, barre masquée, réserve retirée', () => {
+  it('refus : choix mémorisé et panneau masqué', () => {
     render(<CookieConsentBanner />);
     fireEvent.click(screen.getByRole('button', { name: 'Refuser' }));
     expect(localStorage.getItem('examenopj_analytics_consent')).toBe('denied');
     expect(screen.queryByRole('dialog', { name: /Cookies/ })).toBeNull();
-    expect(document.body.dataset.cookieBannerOpen).toBeUndefined();
   });
 
-  it('acceptation : choix mémorisé et barre masquée', () => {
+  it('acceptation : choix mémorisé et panneau masqué', () => {
     render(<CookieConsentBanner />);
     fireEvent.click(screen.getByRole('button', { name: 'Accepter' }));
     expect(localStorage.getItem('examenopj_analytics_consent')).toBe('granted');
     expect(screen.queryByRole('dialog', { name: /Cookies/ })).toBeNull();
   });
 
-  it('consentement déjà donné : aucune barre', () => {
+  it('consentement déjà donné : aucun panneau', () => {
     localStorage.setItem('examenopj_analytics_consent', 'granted');
     render(<CookieConsentBanner />);
     expect(screen.queryByRole('dialog', { name: /Cookies/ })).toBeNull();
@@ -92,5 +99,26 @@ describe('CookieConsentBanner mini-barre (correctif 2026-12-21)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Accepter' }));
     expect(localStorage.getItem('examenopj_analytics_consent')).toBe('granted');
     expect(screen.queryByRole('dialog', { name: /Cookies/ })).toBeNull();
+  });
+
+  it('variante « hero » (accueil) : une carte dans le flux, mêmes choix', () => {
+    render(<CookieConsentBanner variante='hero' />);
+    const banner = screen.getByRole('dialog', { name: /Cookies/ });
+    expect(banner.className).toContain('rounded-2xl');
+    expect(banner.className).not.toContain('fixed');
+    expect(screen.getByRole('button', { name: 'Refuser' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Accepter' })).toBeTruthy();
+  });
+
+  it('montage layout : la barre est rendue dans son emplacement dédié (retrait sur l’accueil en CSS)', () => {
+    // Le retrait sur l'accueil est une règle CSS de globals.css
+    // (body:has([data-home-light])) : ici on vérifie le contrat DOM —
+    // l'emplacement marqué que la règle cible, et la bande dedans.
+    const { container } = render(<CookieConsentBarreHaut />);
+    const slot = container.querySelector('[data-cookie-barre-slot]');
+    expect(slot).not.toBeNull();
+    const banner = screen.getByRole('dialog', { name: /Cookies/ });
+    expect(banner.className).toContain('border-b');
+    expect(slot?.contains(banner)).toBe(true);
   });
 });

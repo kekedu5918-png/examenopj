@@ -34,7 +34,7 @@ test.describe('Accueil vivant — prefers-reduced-motion', () => {
     ).toBeVisible();
     await expect(page.getByRole('link', { name: /Réviser un thème/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /M’entraîner/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Reprendre où j’en étais/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Ouvrir mon compte gratuit/ })).toBeVisible();
   });
 
   test('scène figée : état fiche lisible, segments réels, lien Par cœur vers le vrai mode', async ({ page }) => {
@@ -74,7 +74,7 @@ test.describe('Accueil vivant — prefers-reduced-motion', () => {
       expect(opacity, `${id} ne doit pas rester masquée en reduced-motion`).toBe('1');
     }
     // Chaîne et /essentiel sont liés depuis l'accueil.
-    await expect(page.getByRole('link', { name: /L’essentiel par thème/ })).toHaveAttribute('href', '/essentiel');
+    await expect(page.getByRole('link', { name: /l’essentiel par thème/i })).toHaveAttribute('href', '/essentiel');
     await expect(page.getByRole('link', { name: /Essayer une chaîne/ }).first()).toHaveAttribute(
       'href',
       '/entrainement/chaine',

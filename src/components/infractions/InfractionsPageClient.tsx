@@ -320,7 +320,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.infractions} pad='tight'>
       <div className='mb-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 sm:mb-3'>
         <div className='min-w-0'>
-          <p className='text-xs font-bold uppercase tracking-[0.14em] text-ij-danger'>Référentiel</p>
+          <p className='text-xs font-bold uppercase tracking-[0.14em] text-ij-accent'>Référentiel</p>
           <h1 className='font-ij-serif text-3xl font-bold leading-tight tracking-tight text-ij-accent sm:text-4xl'>
             Infractions
           </h1>

@@ -255,14 +255,9 @@
     html { scroll-padding-top: 4.5rem; }
   }
   body[data-session-focus='1'] { padding: 0 !important; }
-  /* Mini-barre cookies visible : réserve sa hauteur pour ne recouvrir aucun texte.
-     Mobile : nav basse (5,5rem) + mini-barre (~3,6rem) + marge. */
-  @media (max-width: 1023.98px) {
-    body[data-cookie-banner-open='1'] { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
-  }
-  @media (min-width: 1024px) {
-    body[data-cookie-banner-open='1'] { padding-bottom: 5.5rem; }
-  }
+  /* Le panneau cookies est dans le flux depuis le lot « accueil
+     maximum » (2026-12-29) : plus aucune réserve de hauteur à poser —
+     il pousse le pied de page au lieu de flotter sur le contenu. */
 }
 
 @layer utilities {
@@ -564,6 +559,16 @@ body[data-session-focus='1'] [data-site-header],
 body[data-session-focus='1'] [data-site-footer],
 body[data-session-focus='1'] [data-floating-flashcards],
 body[data-session-focus='1'] [data-cookie-banner] { display: none !important; }
+
+/* Accueil : la barre cookies du layout se retire — la page rend sa
+   propre variante « hero » juste après le hero (un seul panneau
+   visible par page). Retrait en CSS plutôt qu'en JS de route :
+   importer la navigation dans le module du bandeau alourdissait le
+   JS partagé de toutes les pages (+8 Ko mesurés sur le First Load de
+   l'accueil, lot « accueil maximum » cycle 2). La règle suit la
+   navigation cliente toute seule : la marque [data-home-light]
+   disparaît du DOM dès qu'on quitte l'accueil. */
+body:has([data-home-light]) [data-cookie-barre-slot] { display: none; }
 
 /*
  * ─────────────────────────────────────────────────────────────────────────────

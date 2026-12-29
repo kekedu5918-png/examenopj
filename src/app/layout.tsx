@@ -2,6 +2,7 @@ import { PropsWithChildren } from 'react';
 import type { Metadata, Viewport } from 'next';
 
 import { AnalyticsProviders } from '@/components/analytics/AnalyticsProviders';
+import { CookieConsentBarreHaut } from '@/components/analytics/CookieConsentBanner';
 import { FloatingQuickFlashcards } from '@/components/layout/FloatingQuickFlashcards';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
@@ -120,6 +121,13 @@ export default async function RootLayout({ children }: PropsWithChildren) {
                   premier rendu, sans décalage de mise en page (chrome en
                   position fixe / sticky, espace déjà réservé). */}
               <Header />
+              {/* Consentement cookies en tête de page, dans le flux
+                  (lot « accueil maximum », cycle 2, 2026-12-29) :
+                  rencontré dès le premier écran sans jamais rien
+                  recouvrir. Sur l'accueil, le composant se retire —
+                  la page y rend sa propre variante juste après le
+                  hero. */}
+              <CookieConsentBarreHaut />
               <PageTransition>{children}</PageTransition>
               <FloatingQuickFlashcards />
               <Footer />

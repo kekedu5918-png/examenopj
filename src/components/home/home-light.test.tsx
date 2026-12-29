@@ -74,6 +74,11 @@ function renderAnonymous() {
       flashcardsTotal={425}
       infractionPreview={preview}
       sceneVol={sceneVol}
+      sceneQuiz={{
+        question: 'Combien de types de mandats de justice existe-t-il ?',
+        options: ['Trois', 'Cinq', 'Sept', 'Neuf'],
+        domaine: 'Procédure pénale',
+      }}
     />,
   );
 }
@@ -82,8 +87,12 @@ describe('accueil anonyme : promesse, scène produit, portes', () => {
   it('H1-promesse et paragraphe d’accroche', () => {
     renderAnonymous();
     expect(screen.getByRole('heading', { level: 1, name: /L’examen OPJ, révisé dans l’ordre/ })).toBeTruthy();
-    expect(screen.getByText(/méthode enseignée en formation/i)).toBeTruthy();
-    expect(screen.getByText(/Regarde comment ça marche, en vrai/)).toBeTruthy();
+    expect(screen.getByText(/méthode de la formation/i)).toBeTruthy();
+    // Lot « accueil maximum » : la promesse tient en deux lignes —
+    // les sessions de 12 minutes vivent dans la scène (état mission)
+    // et la vignette progression, pas dans le paragraphe d'accroche.
+    expect(screen.queryByText(/en sessions de 12 minutes/)).toBeNull();
+    expect(screen.queryByText(/Regarde comment ça marche/)).toBeNull();
   });
 
   it('scène produit : fiche du Vol, segments Par cœur réels, liens vrais', () => {
@@ -105,11 +114,12 @@ describe('accueil anonyme : promesse, scène produit, portes', () => {
     const autoTest = screen.getByRole('link', { name: /Tester : matériel ou moral/ });
     expect(autoTest.getAttribute('href')).toBe('/infractions/le-vol#auto-test-elements');
 
-    // CTA du hero : commencer par la fiche montrée, ou découvrir.
-    expect(screen.getByRole('link', { name: /Commencer par une fiche/ }).getAttribute('href')).toBe(
+    // CTA du hero : voir la fiche montrée, ou découvrir — libellés
+    // courts pour tenir sur une seule rangée mobile (lot « maximum »).
+    expect(screen.getByRole('link', { name: /Voir une fiche/ }).getAttribute('href')).toBe(
       '/infractions/le-vol',
     );
-    expect(screen.getByRole('link', { name: /Voir les fonctionnalités/ }).getAttribute('href')).toBe('#decouvrir');
+    expect(screen.getByRole('link', { name: /Découvrir/ }).getAttribute('href')).toBe('#decouvrir');
   });
 
   it('3 portes sous la scène, dans l’ordre, un seul primaire visuel', () => {
@@ -121,7 +131,8 @@ describe('accueil anonyme : promesse, scène produit, portes', () => {
     expect(doors[0].getAttribute('href')).toBe('/infractions');
     expect(doors[1].textContent).toContain('M’entraîner');
     expect(doors[1].getAttribute('href')).toBe('/entrainement');
-    expect(doors[2].textContent).toContain('Reprendre où j’en étais');
+    expect(doors[2].textContent).toContain('Ouvrir mon compte gratuit');
+    expect(doors[2].textContent).toContain('Tu reprends où tu t’étais arrêté');
     expect(doors[2].getAttribute('href')).toBe('/inscription');
     const primaires = doors.filter((d) => d.className.includes('border-2'));
     expect(primaires.length).toBe(1);
@@ -137,7 +148,7 @@ describe('accueil anonyme : promesse, scène produit, portes', () => {
     expect(screen.getByRole('heading', { name: /Savoir où tu en es, sans y penser/ })).toBeTruthy();
 
     expect(screen.getByRole('link', { name: /Voir la fiche du vol/ }).getAttribute('href')).toBe('/infractions/le-vol');
-    expect(screen.getByRole('link', { name: /L’essentiel par thème/ }).getAttribute('href')).toBe('/essentiel');
+    expect(screen.getByRole('link', { name: /l’essentiel par thème/ }).getAttribute('href')).toBe('/essentiel');
     const chaineLinks = screen.getAllByRole('link', { name: /Essayer une chaîne/ });
     expect(chaineLinks.length).toBe(1);
     expect(chaineLinks[0].getAttribute('href')).toBe('/entrainement/chaine');
