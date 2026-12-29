@@ -1,3 +1,4 @@
+/** ARCHIVÉ — NON AFFICHÉ : partie du jeu `FICHES` sans aucun consommateur dans le site. Voir l'en-tête d'archive de `./fondamentaux-fiches.ts`. Ne pas corriger comme un contenu visible. */
 import type { Fiche } from './fondamentaux-types';
 
 /** Fiches 1–10 : procédure + début acteurs (source prompt ExamenOPJ V2) */

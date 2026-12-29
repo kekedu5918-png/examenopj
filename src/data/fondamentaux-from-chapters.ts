@@ -1,3 +1,4 @@
+/** ARCHIVÉ — NON AFFICHÉ : fiches dérivées fusionnées dans le jeu `FICHES`, sans aucun consommateur dans le site. Voir l'en-tête d'archive de `./fondamentaux-fiches.ts`. Ne pas corriger comme un contenu visible. */
 import { courseModulePath } from '@/data/fascicules-list';
 import { FONDAMENTAUX_FICHE_CANONIQUE_ID } from '@/data/fondamentaux-canonical-map';
 import { LECONS_INDISPENSABLES_EXAMEN, resolveFasciculeForLesson } from '@/data/fondamentaux-fascicule-bridge';

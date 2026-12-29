@@ -55,11 +55,11 @@ schemaMemo:
       Autorisation: JLD
 essentiel:
   etiquettes: ["Quoi", "Autorisation", "Pouvoirs", "Délai", "Piège"]
-  quoi: "La réquisition demande un acte technique ou une remise ; la commission rogatoire délègue les actes du juge d'instruction."
-  quand: "Flagrance sans autorisation préalable, préliminaire avec autorisation du procureur ; télécoms sur ordonnance du juge des libertés."
-  pouvoirs: "Dans son périmètre, l'officier délégué a les pouvoirs du juge : perquisition, saisies, auditions, réquisitions."
-  delai: "La commission rogatoire fixe un délai d'exécution ; procès-verbaux et scellés transmis au juge à son issue."
-  piege: "Dépasser le périmètre autorisé ou déléguer à un agent seul expose l'acte à la nullité."
+  quoi: "Réquisition : acte technique ou remise demandés ; commission rogatoire : délégation des actes du juge d'instruction."
+  quand: "Flagrance sans autorisation préalable, préliminaire avec autorisation du procureur ; télécoms sur ordonnance du JLD."
+  pouvoirs: "L'officier délégué a les pouvoirs du juge — sauf ses pouvoirs juridictionnels : perquisition, saisies, auditions, réquisitions."
+  delai: "La commission rogatoire fixe un délai d'exécution ; à défaut, procès-verbaux et scellés transmis au juge dans les 8 jours de la fin des opérations."
+  piege: "Dépasser le périmètre autorisé ou déléguer à un agent seul : nullité de l'acte."
 blocs:
   definition: >-
     La réquisition est l'acte par lequel les enquêteurs sollicitent d'un organisme ou d'une personne
@@ -108,11 +108,13 @@ Chaque réquisition doit comporter: (1) l'identification du requérant (OPJ ou, 
 
 ## 9.3 La commission rogatoire, délégation du juge d'instruction
 
-En information judiciaire, le juge d'instruction peut déléguer l'accomplissement d'actes d'instruction à un **OPJ** par commission rogatoire (art. 151 C.P.P.) :
+En information judiciaire, le juge d'instruction peut déléguer l'accomplissement d'actes d'instruction par commission rogatoire (art. 151 C.P.P.). Toute juridiction d'instruction ou de jugement peut la délivrer ; seuls un juge ou un OPJ peuvent la recevoir — APJ et assistants d'enquête ne font que seconder l'OPJ.
 
-- **Périmètre** : les actes demandés sont énumérés ; l'OPJ ne peut ni interroger ni confronter le mis en examen, ni dépasser les actes délégués sans commission rogatoire complémentaire (art. 152 C.P.P.).
-- **Pouvoirs** : dans ce périmètre, l'OPJ dispose des pouvoirs du juge pour les actes délégués (perquisition, saisies, auditions de témoins, réquisitions).
-- **Délai et retour** : la commission rogatoire fixe un délai d'exécution ; les PV et scellés sont transmis au juge à son issue.
+- **Formalisme** : écrite, elle indique la nature de l'infraction objet des poursuites ; elle est datée, signée par le magistrat qui la délivre et revêtue de son sceau (art. 151 al. 2 C.P.P.). Elle peut être générale quant aux actes — jamais quant aux infractions — ou spéciale ; elle est délivrée contre une personne dénommée ou contre X.
+- **Périmètre** : l'OPJ agit dans son ressort ; l'extension à tout le territoire national suppose d'informer le juge, avec mention au procès-verbal (art. 18 C.P.P.). Les actes accomplis doivent se rattacher directement à la répression de l'infraction visée aux poursuites (art. 151 al. 3 C.P.P.) ; dépasser les actes délégués exige une commission rogatoire complémentaire.
+- **Pouvoirs** : dans les limites de la délégation, l'OPJ exerce tous les pouvoirs du juge d'instruction — sauf ses pouvoirs juridictionnels (art. 152 al. 1 C.P.P.) : perquisition, saisies, auditions de témoins, réquisitions.
+- **Interdits** : ni interroger ni confronter une personne mise en examen ; ni entendre les parties civiles ou les témoins assistés sans leur demande ; ni ordonner une expertise, ni délivrer un mandat (art. 152 al. 2 C.P.P.). Tout excès est une voie directe vers la nullité.
+- **Délai et retour** : la commission rogatoire et les procès-verbaux d'exécution sont retournés dans le délai fixé par le juge ; à défaut, ils lui sont transmis dans les huit jours de la fin des opérations (art. 151 al. 4 C.P.P.).
 - **Subdélégation** : impossible à un APJ seul ; seuls les OPJ du service désigné peuvent exécuter.
 
 > **À retenir.** Réquisition = je demande un acte technique dans mon enquête ; commission rogatoire = le juge me délègue ses actes dans son instruction.

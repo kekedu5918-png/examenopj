@@ -1,3 +1,4 @@
+/** ARCHIVÉ — types du jeu `FICHES` NON AFFICHÉ. Voir l'en-tête d'archive de `./fondamentaux-fiches.ts`. */
 export type Categorie = 'procedure' | 'droit-penal' | 'acteurs' | 'juridictions' | 'special';
 
 export interface Regle {

@@ -1,3 +1,4 @@
+/** ARCHIVÉ — NON AFFICHÉ : partie du jeu `FICHES` sans aucun consommateur dans le site. Voir l'en-tête d'archive de `./fondamentaux-fiches.ts`. Ne pas corriger comme un contenu visible. Les corrections sourcées du 2026-12-28 contenues ici (chambre de l'instruction, JAP, 7 synthèses) sont conservées comme référence historique ; leur contenu utile a été porté dans les surfaces visibles (lot « fondamentaux — option B »). */
 import type { Fiche } from './fondamentaux-types';
 
 /** Fiches complémentaires : procédures sensibles, sanctions, acteurs clés, thèmes transverses. */

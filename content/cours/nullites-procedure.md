@@ -80,7 +80,7 @@ plan:
 
 # La nullité des actes de procédure
 
-> Art. 170 à 174, 802 CPP
+> Art. 170 à 174, 206, 802 CPP
 
 ## 16.1 Finalité et distinction
 
@@ -101,6 +101,10 @@ Nullités textuelles (liste non exhaustive): • Perquisitions — art. 56, 56-1
 ## 16.4 Effets de la nullité (art. 174 CPP)
 
 Effet Conséquence Sur la procédure Retrait du dossier et classement au greffe de la CA. Interdiction d'y puiser renseignements Sur les parties Impossibilité pour avocats et magistrats d'utiliser les actes annulés. Poursuites disciplinaires si violation Sur les actes subséquents La chambre de l'instruction décide si l'annulation s'étend à tout ou partie de la procédure ultérieure Purge La chambre de l'instruction purge les nullités. Pas d'appel possible par les parties pour celles qu'elle n'a pas retenues Délais Délictuel: 1 mois si MCI détenu, 3 mois sinon post-175. Forclusion si dépassé Cancellation Actes partiellement annulés: rayés/bâtonnés pour être rendus illisibles. Copie certifiée conforme classée au greffe CA
+
+## 16.5 Qui annule : la chambre de l'instruction, saisie par requête
+
+Au cours de l'instruction, la chambre de l'instruction est saisie par requête aux fins d'examen de la régularité de la procédure : elle annule les actes entachés et, s'il y échet, tout ou partie de la procédure ultérieure (art. 170, 173 et 206 CPP). Elle seule peut annuler : le juge d'instruction ne peut jamais annuler l'un de ses propres actes.
 
 > CLÉ Règle applicable depuis le 30/09/2025: le dernier mémoire déposé par une partie devant la chambre de l'instruction doit récapituler l'ensemble des moyens de nullité. À défaut, ils sont réputés abandonnés. (Art. 198 CPP modifié.) PARTIE IV DROIT PÉNAL GÉNÉRAL Le droit pénal général pose les principes fondamentaux qui gouvernent toute infraction: classification des infractions, application de la loi dans le temps et l'espace, responsabilité pénale, causes d'irresponsabilité, tentative, complicité, coaction, sanctions, récidive, concours. Sans maîtrise de ces principes, aucune qualification pénale rigoureuse n'est possible.
 
