@@ -7,6 +7,7 @@ import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { PriorityDots } from '@/components/infractions/InfractionsTable';
 import type { PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
+import { abbreviateCardSegments } from '@/utils/infraction-display-derive';
 import { plainInfractionName } from '@/utils/infraction-slug';
 import {
   getInfractionNature,
@@ -29,40 +30,79 @@ type Props = {
  * Carte sommaire de la liste (revue générale, chantier 1 — R1) :
  * le nom, la nature (classification), l'article et le repère de
  * priorité — le même système de priorité (points + libellé) que les
- * filtres et le mode Par cœur. La carte entière est le lien vers la
- * fiche complète.
+ * filtres et le mode Par cœur.
  *
- * Lot design « finitions » (2026-12-28) : la carte affiche désormais
- * aussi la **ligne d'essentiel** de la fiche (première ligne de
- * l'essentiel 5 lignes, comme la carte fermée de /essentiel, bornée à
- * 2 lignes visibles) — l'évaluation de la direction A relevait que
- * /infractions restait un sommaire sans contenu d'apprentissage. Le
- * reste du détail (matériel, moral, piège, peine) reste sur la fiche.
+ * Lot design « finitions » (2026-12-28) : la carte affichait la ligne
+ * d'essentiel de la fiche (définition). Lot « Par cœur d'abord »,
+ * direction A validée par Kevin (2026-12-29) : la carte montre
+ * désormais ce que le candidat doit SAVOIR — les segments des éléments
+ * matériel et moral, étiquetés — et un accès direct au Par cœur de
+ * CETTE fiche ; la ligne d'essentiel reste le repli des fiches sans
+ * segment (aucune au catalogue mesuré : 166 complètes, 2 partielles,
+ * 0 sans segment). Le détail complet reste sur la fiche.
+ *
+ * Ajustement validé par Kevin le 2026-12-29 (push groupé) : la carte
+ * affiche les segments ABRÉGÉS (forme courte en minuscules, comme la
+ * prévisualisation validée), dérivés mécaniquement des segments
+ * publics `motPourMot` par `abbreviateCardSegments` — même source
+ * unique que le héros de fiche et le mode Par cœur, qui eux affichent
+ * le mot pour mot complet.
+ *
+ * Structure de liens : la carte n'est plus elle-même un lien (un lien
+ * Par cœur ne peut pas vivre dans un lien). Le lien vers la fiche est
+ * ÉTIRÉ sur toute la carte (`absolute inset-0`), le contenu est en
+ * `pointer-events-none`, et le lien Par cœur, frère positionné
+ * au-dessus, reste cliquable : un tap pour la fiche, un tap pour le
+ * Par cœur ciblé.
  */
 export function InfractionCard({ item, ficheHref, focused, reducedMotion, mastered }: Props) {
   const nature = getInfractionNature(item);
   const priorite = PRIORITE_META[getPriorite(item)];
+  const materiel = abbreviateCardSegments(item.motPourMot?.materiel ?? []);
+  const moral = abbreviateCardSegments(item.motPourMot?.moral ?? []);
+  const hasSegments = materiel.length > 0 || moral.length > 0;
 
   return (
-    <Link
-      href={ficheHref}
-      prefetch={false}
+    <div
       id={`infraction-row-${item.id}`}
       data-testid='infraction-card'
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
-      aria-label={`Fiche complète : ${plainInfractionName(item.infraction)}`}
       className={cn(
-        'group flex items-center gap-2 rounded-2xl border bg-ij-surface px-4 py-3 shadow-ij-card',
+        'group relative flex items-center gap-2 rounded-2xl border bg-ij-surface px-4 py-3 shadow-ij-card',
         'transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none hover:border-ij-accent/40',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
         focused ? 'border-ij-accent ring-2 ring-ij-accent/45' : 'border-ij-border',
       )}
     >
-      <span className='min-w-0 flex-1'>
+      <Link
+        href={ficheHref}
+        prefetch={false}
+        aria-label={`Fiche complète : ${plainInfractionName(item.infraction)}`}
+        className='absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+      />
+      <span className='pointer-events-none relative min-w-0 flex-1'>
         <span className='block [font-family:Georgia,serif] text-[17px] font-bold leading-snug text-ij-text'>
           <FlashcardRichText text={item.infraction} inline />
         </span>
-        {item.essentiel ? (
+        {hasSegments ? (
+          <span data-testid='infraction-card-par-coeur' className='mt-1.5 block space-y-1'>
+            {materiel.length > 0 ? (
+              <span className='block text-[13px] leading-snug'>
+                <span className='font-bold text-ij-accent'>Matériel — </span>
+                <span className='font-semibold text-ij-text [overflow-wrap:anywhere]'>
+                  {materiel.join(' · ')}
+                </span>
+              </span>
+            ) : null}
+            {moral.length > 0 ? (
+              <span className='block text-[13px] leading-snug'>
+                <span className='font-bold text-ij-accent'>Moral — </span>
+                <span className='font-semibold text-ij-text [overflow-wrap:anywhere]'>
+                  {moral.join(' · ')}
+                </span>
+              </span>
+            ) : null}
+          </span>
+        ) : item.essentiel ? (
           <span
             data-testid='infraction-card-essentiel'
             className='mt-1 line-clamp-2 block text-[13px] leading-snug text-ij-text-subtle'
@@ -71,7 +111,18 @@ export function InfractionCard({ item, ficheHref, focused, reducedMotion, master
             <FlashcardRichText text={item.essentiel.quoi} inline />
           </span>
         ) : null}
-        <span className='mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-ij-text-subtle'>
+        <span className='mt-1.5 block'>
+          <Link
+            data-testid='infraction-card-par-coeur-link'
+            href={`/infractions?vue=mot-pour-mot&focus=${encodeURIComponent(item.slug)}`}
+            prefetch={false}
+            aria-label={`Réviser ${plainInfractionName(item.infraction)} en mode Par cœur`}
+            className='pointer-events-auto inline-flex min-h-11 items-center rounded-xl border border-ij-accent/40 bg-ij-accent-soft px-3.5 py-2 text-[13px] font-bold text-ij-accent transition hover:bg-ij-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          >
+            Réviser en Par cœur
+          </Link>
+        </span>
+        <span className='mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-ij-text-subtle'>
           <span>{nature === 'a-verifier' ? 'Nature variable' : NATURE_META[nature].label}</span>
           <span aria-hidden className='text-ij-border'>·</span>
           <span className='font-ij-mono font-semibold text-ij-accent'>{shortLegalRef(item.legal)}</span>
@@ -90,9 +141,9 @@ export function InfractionCard({ item, ficheHref, focused, reducedMotion, master
         </span>
       </span>
       <ChevronRight
-        className='h-5 w-5 shrink-0 text-ij-accent transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none'
+        className='pointer-events-none relative h-5 w-5 shrink-0 text-ij-accent transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none'
         aria-hidden
       />
-    </Link>
+    </div>
   );
 }

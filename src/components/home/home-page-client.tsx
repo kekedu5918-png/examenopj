@@ -1,31 +1,35 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { ExamenBlancWaitlistCard } from '@/components/entrainement/ExamenBlancWaitlistCard';
 import { HomeCounter } from '@/components/home/home-counter';
 import { HomeHeroSessionMark } from '@/components/home/home-hero-session';
+import { HomeProductScene, type HomeSceneVol } from '@/components/home/home-product-scene';
 import { HomeScrollReveal } from '@/components/home/home-scroll-reveal';
 
 /**
- * Accueil « une question, trois portes » (revue générale 2026-12-23,
- * chantier 2 — diagnostic clarté §1, règles R2/R7/R8).
+ * Accueil « vivant » (lot 2026-12-29, direction A validée par Kevin —
+ * audit design & fluidité du même jour, verdict ≈ 4,5/10 pour un
+ * nouveau : le produit n'apparaissait jamais au premier écran).
  *
- * Le premier écran répond à une seule question : « Tu fais quoi, là,
- * maintenant ? » — trois portes maximum, un seul CTA primaire visuel :
- * 1. « Réviser un thème » · 2. « M'entraîner » · 3. « Reprendre ».
- * Connecté : « Reprendre » passe en premier, alimentée par l'état réel
- * lu côté serveur (mission du jour, révisions dues, point faible — voir
- * HomeResume, construit dans src/app/page.tsx depuis getDailyHabit).
- * Sans état de reprise, repli propre sur les deux autres portes et la
- * porte « compte gratuit » (parcours nouveau).
- * Anonyme : parcours « Par où commencer » en 3 étapes juste sous les
- * portes, puis session type, compteurs, méthode en 3 gestes et preuve —
- * sections courtes, en dessous du premier écran.
+ * Visiteur anonyme : le premier écran porte la promesse (« L'examen
+ * OPJ, révisé dans l'ordre. ») puis une **scène produit animée** qui
+ * montre le site en train de fonctionner (fiche et son par cœur, chaîne
+ * anti-fuite, mission qui se coche — voir HomeProductScene). Les trois
+ * portes suivent juste dessous (« Tu sais déjà où tu vas ? »), puis les
+ * **chapitres fonctionnalités** (#decouvrir) qui remplacent les quatre
+ * triades redondantes d'avant (portes, « Par où commencer », session
+ * type, méthode en 3 gestes) : même contenu, une seule fois, avec la
+ * démonstration plutôt que la description. Compteurs (dont les 425
+ * flashcards, remontées de ~2,5 écrans), renvoi tarifs d'une ligne,
+ * waitlist et bande finale d'inscription ferment la page.
  *
- * Les tarifs complets (3 cartes) et la FAQ longue ont quitté l'accueil :
- * ils vivent sur /pricing et dans les données FAQ ; il ne reste ici
- * qu'un renvoi discret d'une ligne vers les tarifs. La recherche n'est
- * plus une porte du hero (elle vit dans la navigation et /recherche).
+ * Visiteur connecté : inchangé — « Content de te revoir. », porte
+ * « Reprendre » en premier alimentée par l'état réel (voir HomeResume),
+ * programme replié dans un <details>. Sa session réelle prime sur la
+ * vitrine.
+ *
  * Direction H : blanc cassé, cartes blanches, serif éditoriale, vert
  * bouteille en accent unique. Aucun chiffre personnel inventé.
  */
@@ -54,7 +58,10 @@ export type HomeResume = {
 export type HomePageClientProps = {
   catalogTotal: number;
   quizTotal: number;
+  flashcardsTotal: number;
   infractionPreview: InfractionPreviewItem[];
+  /** Données réelles de la scène produit (fiche du Vol, segments Par cœur). */
+  sceneVol: HomeSceneVol;
   resume?: HomeResume | null;
   /** Cookie de session `opj-hero-played` présent : le hero est rendu statique. */
   heroIntroPlayed?: boolean;
@@ -80,14 +87,19 @@ type HomeDoor = {
   meta?: string;
   ctaLabel?: string;
   primary?: boolean;
+  /** Lignes compactes façon prévisualisation (portes anonymes sous la scène). */
+  compact?: boolean;
 };
 
 function DoorCard({ door }: { door: HomeDoor }) {
+  const compact = door.compact === true;
   return (
     <Link
       href={door.href}
       data-home-door
-      className={`group block rounded-2xl bg-ij-surface p-4 motion-safe:transition motion-safe:hover:-translate-y-0.5 hover:shadow-ij-elevated sm:p-5 ${
+      className={`group block rounded-2xl bg-ij-surface motion-safe:transition motion-safe:hover:-translate-y-0.5 hover:shadow-ij-elevated ${
+        compact ? 'px-4 py-3 sm:p-5' : 'p-4 sm:p-5'
+      } ${
         door.primary
           ? 'border-2 border-ij-accent'
           : 'border border-ij-border hover:border-ij-border-strong'
@@ -98,10 +110,20 @@ function DoorCard({ door }: { door: HomeDoor }) {
           {door.badge ? (
             <span className='stat-badge mb-2 bg-ij-accent text-white'>{door.badge}</span>
           ) : null}
-          <span className='block font-ij-serif text-xl font-semibold leading-snug tracking-tight sm:text-2xl'>
+          <span
+            className={`block font-ij-serif font-semibold leading-snug tracking-tight ${
+              compact ? 'text-lg sm:text-2xl' : 'text-xl sm:text-2xl'
+            }`}
+          >
             {door.title}
           </span>
-          <span className='mt-1 block text-sm leading-relaxed text-ij-text-muted'>{door.detail}</span>
+          <span
+            className={`mt-1 block text-ij-text-muted ${
+              compact ? 'text-[13px] leading-snug' : 'text-sm leading-relaxed'
+            }`}
+          >
+            {door.detail}
+          </span>
           {door.meta ? (
             <span className='mt-2 block text-sm leading-relaxed text-ij-text-muted'>{door.meta}</span>
           ) : null}
@@ -121,10 +143,24 @@ function DoorCard({ door }: { door: HomeDoor }) {
   );
 }
 
+function ChapterTryLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className={`group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ij-accent ${focusRing}`}
+    >
+      {children}
+      <ArrowRight className='size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5' aria-hidden />
+    </Link>
+  );
+}
+
 export function HomePageClient({
   catalogTotal,
   quizTotal,
+  flashcardsTotal,
   infractionPreview,
+  sceneVol,
   resume = null,
   heroIntroPlayed = false,
 }: HomePageClientProps) {
@@ -152,7 +188,7 @@ export function HomePageClient({
     },
   ];
 
-  // ——— Les trois portes du premier écran ———
+  // ——— Les trois portes ———
   // Connecté : « Reprendre » en premier, alimentée par l’état réel
   // (prochaine action de la mission du jour). Sans état de reprise :
   // les deux portes de contenu + la porte compte gratuit du parcours
@@ -193,18 +229,33 @@ export function HomePageClient({
           detail: 'Fiches et infractions, courtes et directes. Tu cherches, tu lis, tu retiens.',
           href: '/infractions',
           primary: true,
+          compact: true,
         },
         {
           title: 'M’entraîner',
           detail: 'Quiz et cas pratiques corrigés. C’est là que tu vois si tu sais vraiment.',
           href: '/entrainement',
+          compact: true,
         },
         {
           title: 'Reprendre où j’en étais',
           detail: 'Crée ton compte gratuit : le site retient ta place et tes révisions dues.',
           href: '/inscription',
+          compact: true,
         },
       ];
+
+  const doorsNav = (
+    <nav aria-label='Que veux-tu faire maintenant ?' data-home-doors className='max-w-2xl'>
+      <ul className='flex flex-col gap-2.5 sm:gap-3'>
+        {doors.map((door) => (
+          <li key={door.title}>
+            <DoorCard door={door} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 
   const countersBand = (
     <div className='mx-auto max-w-6xl px-4 sm:px-6'>
@@ -216,6 +267,7 @@ export function HomePageClient({
           { value: catalogTotal as number | null, label: 'infractions' },
           { value: 46 as number | null, label: 'fiches fondamentaux' },
           { value: quizTotal as number | null, label: 'questions' },
+          { value: flashcardsTotal as number | null, label: 'flashcards' },
           { value: null, label: 'épreuves' },
         ].map((counter) => (
           <div key={counter.label} className='flex items-baseline gap-1.5'>
@@ -231,7 +283,7 @@ export function HomePageClient({
 
   const preuveSection = (
     <>
-{/* ——— Preuve de ce qu’on révise ——— */}
+{/* ——— Preuve de ce qu’on révise (visiteur connecté, bloc replié) ——— */}
       <section aria-labelledby='home-preuve-title' className='mx-auto max-w-6xl px-4 py-1.5 sm:px-6 md:py-6'>
         <p className={`${monoLabel} text-ij-accent`}>Ce que tu révises</p>
         <h2 id='home-preuve-title' className='mt-1 font-ij-serif text-[1.65rem] font-semibold tracking-tight sm:mt-1.5 sm:text-4xl'>
@@ -296,12 +348,134 @@ export function HomePageClient({
     </section>
   );
 
+  // ——— Chapitres fonctionnalités (anonyme) ———
+  // Ils remplacent « Par où commencer », la session type et la méthode
+  // en 3 gestes : chaque fonctionnalité est montrée ou décrite une
+  // seule fois, avec un lien d’essai réel — dont la chaîne et
+  // /essentiel, absents de l’accueil avant ce lot (audit du 2026-12-29).
+  const chapitres = !resume ? (
+    <div id='decouvrir' className='mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6'>
+      <section aria-labelledby='home-chap-fiches-title' data-home-reveal className='pt-6 sm:pt-8'>
+        <p className={`${monoLabel} text-ij-accent`}>01 · Les fiches</p>
+        <h2 id='home-chap-fiches-title' className='mt-1.5 font-ij-serif text-2xl font-semibold tracking-tight sm:text-4xl'>
+          L’essentiel d’abord, le par cœur en tête
+        </h2>
+        <p className='mt-2 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
+          {formatCount(catalogTotal)} fiches infractions et 46 fiches fondamentaux. Chaque fiche
+          commence par l’essentiel en 5 lignes, puis le bloc « À savoir par cœur » : les éléments
+          matériel et moral, mot pour mot, tels qu’ils tombent le jour J.
+        </p>
+        <div className='mt-3 max-w-2xl rounded-2xl border border-ij-border bg-ij-surface p-3.5 sm:p-5'>
+          {[
+            { label: 'Essentiel en 5 lignes', value: 'Quoi · Quand · Pouvoirs · Délai · Piège' },
+            { label: 'Éléments constitutifs', value: 'matériel et moral, fidèles à la formation' },
+            { label: 'Auto-test intégré', value: '« matériel ou moral ? » sur chaque fiche' },
+          ].map((row, i) => (
+            <div
+              key={row.label}
+              className={`flex items-baseline justify-between gap-4 py-1.5 text-sm ${i > 0 ? 'border-t border-dashed border-ij-border' : ''}`}
+            >
+              <strong className='font-semibold'>{row.label}</strong>
+              <span className='text-right text-ij-text-muted'>{row.value}</span>
+            </div>
+          ))}
+          <p className='mt-2 rounded-lg border border-dashed border-ij-border-strong px-3 py-2 text-[13px] leading-relaxed text-ij-text-subtle'>
+            Peines et circonstances aggravantes : en référence repliée, à consulter — pas à apprendre par cœur.
+          </p>
+        </div>
+        <div className='mt-2 flex flex-wrap gap-x-6'>
+          <ChapterTryLink href={sceneVol.ficheHref}>Voir la fiche du vol</ChapterTryLink>
+          <ChapterTryLink href='/essentiel'>L’essentiel par thème</ChapterTryLink>
+        </div>
+      </section>
+
+      <section aria-labelledby='home-chap-chaine-title' data-home-reveal className='pt-6 sm:pt-8'>
+        <p className={`${monoLabel} text-ij-accent`}>02 · La chaîne de qualification</p>
+        <h2 id='home-chap-chaine-title' className='mt-1.5 font-ij-serif text-2xl font-semibold tracking-tight sm:text-4xl'>
+          Qualifier un sujet, comme à l’épreuve 1
+        </h2>
+        <p className='mt-2 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
+          Un mini-sujet de faits, découpé en maillons. Tu qualifies chaque fait dans l’ordre —
+          matériel, moral, légal, PRQC — et le corrigé ne se dévoile qu’à la fin. C’est le geste
+          central de l’examen, entraîné pour de vrai.
+        </p>
+        <div className='mt-2'>
+          <ChapterTryLink href='/entrainement/chaine'>Essayer une chaîne</ChapterTryLink>
+        </div>
+      </section>
+
+      <section aria-labelledby='home-chap-quiz-title' data-home-reveal className='pt-6 sm:pt-8'>
+        <p className={`${monoLabel} text-ij-accent`}>03 · Quiz, cartes, examen blanc</p>
+        <h2 id='home-chap-quiz-title' className='mt-1.5 font-ij-serif text-2xl font-semibold tracking-tight sm:text-4xl'>
+          Te tester sans deviner
+        </h2>
+        <p className='mt-2 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
+          {formatCount(quizTotal)} questions corrigées et {formatCount(flashcardsTotal)} flashcards.
+          Les mauvaises réponses sont plausibles — jamais devinables. Si tu te trompes, la fiche
+          liée te dit exactement où. Et deux jeux d’examen blanc, en conditions réelles, corrigés
+          après soumission.
+        </p>
+        <div className='mt-2'>
+          <ChapterTryLink href='/entrainement/quiz'>Lancer un quiz</ChapterTryLink>
+        </div>
+      </section>
+
+      <section aria-labelledby='home-chap-progression-title' data-home-reveal className='pt-6 sm:pt-8'>
+        <p className={`${monoLabel} text-ij-accent`}>04 · Ta progression</p>
+        <h2 id='home-chap-progression-title' className='mt-1.5 font-ij-serif text-2xl font-semibold tracking-tight sm:text-4xl'>
+          Savoir où tu en es, sans y penser
+        </h2>
+        <p className='mt-2 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
+          Avec un compte gratuit : ta mission du jour se cale sur tes révisions dues (rappels
+          espacés), ton tableau de bord montre tes points faibles, et la session choisie —
+          8 janvier ou juin 2027 — règle le rythme. Douze minutes par jour suffisent à avancer.
+        </p>
+        <div className='mt-2'>
+          <ChapterTryLink href='/inscription'>Créer mon compte gratuit</ChapterTryLink>
+        </div>
+      </section>
+
+      <p className='pt-5 text-sm leading-relaxed text-ij-text-muted'>
+        <Link href='/methodologie' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>
+          Voir la méthodologie
+        </Link>
+        {' · '}
+        <Link href='/a-propos' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>
+          Qui crée ce contenu ?
+        </Link>
+      </p>
+    </div>
+  ) : null;
+
+  const bandeFinale = !resume ? (
+    <section aria-labelledby='home-final-title' className='mx-auto max-w-6xl px-4 pb-8 sm:px-6'>
+      <div data-home-reveal className='rounded-2xl bg-ij-accent px-5 py-5 text-white sm:p-8'>
+        <h2 id='home-final-title' className='font-ij-serif text-2xl font-semibold tracking-tight sm:text-3xl'>
+          Ta prochaine vacation finit quand ?
+        </h2>
+        <p className='mt-2 max-w-2xl leading-relaxed text-white/85'>
+          Crée ton compte gratuit, choisis ta session — 8 janvier ou juin 2027 — et fais ta
+          première mission de 12 minutes aujourd’hui.
+        </p>
+        <Link
+          href='/inscription'
+          className='mt-4 inline-flex min-h-12 items-center rounded-xl bg-white px-5 font-semibold text-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ij-accent'
+        >
+          Commencer gratuitement
+        </Link>
+      </div>
+    </section>
+  ) : null;
+
   return (
     <div data-home-light className='bg-ij-bg font-ij-sans text-ij-text'>
       <HomeHeroSessionMark />
       <HomeScrollReveal />
 
-      {/* ——— Écran 1 · Une question, trois portes ———
+      {/* ——— Écran 1 ———
+          Anonyme : la promesse, la scène produit animée, les CTA.
+          Connecté : « Content de te revoir. » et les portes, dont
+          « Reprendre » alimentée par l’état réel.
           La révélation ligne par ligne du titre ne joue qu’une fois par
           session (classe home-hero-static si cookie présent). */}
       <section
@@ -317,7 +491,7 @@ export function HomePageClient({
 
         <h1
           id='home-hero-title'
-          aria-label={resume ? 'Content de te revoir.' : 'Tu fais quoi, là, maintenant ?'}
+          aria-label={resume ? 'Content de te revoir.' : 'L’examen OPJ, révisé dans l’ordre.'}
           className='mt-5 max-w-[18ch] font-ij-serif text-[clamp(2.3rem,7.2vw,4rem)] font-semibold leading-[1.08] tracking-[-0.012em] sm:mt-6'
         >
           {resume ? (
@@ -327,11 +501,11 @@ export function HomePageClient({
           ) : (
             <>
               <span className='home-hero-line' aria-hidden='true'>
-                <span>Tu fais quoi,</span>
+                <span>L’examen OPJ,</span>
               </span>
               <span className='home-hero-line home-hero-line--2' aria-hidden='true'>
                 <span>
-                  là, <span className='italic text-ij-accent'>maintenant ?</span>
+                  révisé <span className='italic text-ij-accent'>dans l’ordre.</span>
                 </span>
               </span>
             </>
@@ -346,156 +520,52 @@ export function HomePageClient({
             </>
           ) : (
             <>
-              L’examen OPJ, révisé dans l’ordre : <strong className='text-ij-text'>la méthode enseignée en
-              formation</strong>, des fiches courtes et des entraînements, en sessions de 12 minutes
-              entre deux vacations. Trois portes, choisis-en une.
+              La <strong className='text-ij-text'>méthode enseignée en formation</strong>, des
+              fiches courtes dont tu apprends les éléments{' '}
+              <strong className='text-ij-text'>par cœur</strong>, et des entraînements corrigés —
+              en sessions de 12 minutes entre deux vacations. Regarde comment ça marche, en vrai :
             </>
           )}
         </p>
 
-        <nav aria-label='Que veux-tu faire maintenant ?' data-home-doors className='home-hero-fade home-hero-fade--late mt-5 max-w-2xl sm:mt-7'>
-          <ul className='flex flex-col gap-2.5 sm:gap-3'>
-            {doors.map((door) => (
-              <li key={door.title}>
-                <DoorCard door={door} />
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {!resume ? (
+          <div className='home-hero-fade home-hero-fade--late mt-4 max-w-2xl sm:mt-6'>
+            <HomeProductScene vol={sceneVol} />
+            <div className='mt-3 flex flex-wrap gap-2.5'>
+              <Link
+                href={sceneVol.ficheHref}
+                className={`inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 font-semibold text-white ${focusRing}`}
+              >
+                Commencer par une fiche
+                <ArrowRight className='size-4' aria-hidden />
+              </Link>
+              <Link
+                href='#decouvrir'
+                className={`inline-flex min-h-12 items-center rounded-xl border border-ij-border-strong bg-ij-surface px-5 font-semibold text-ij-text ${focusRing}`}
+              >
+                Voir les fonctionnalités
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className='home-hero-fade home-hero-fade--late mt-5 sm:mt-7'>{doorsNav}</div>
+        )}
       </section>
 
-      {/* ——— Nouveau · Par où commencer, en 3 étapes courtes ——— */}
+      {/* ——— Portes (anonyme) : juste sous la scène, accès direct
+          conservé pour les habitués ——— */}
       {!resume ? (
-        <section aria-labelledby='home-commencer-title' className='mx-auto max-w-6xl px-4 pt-5 sm:px-6 sm:pt-8'>
-          <h2 id='home-commencer-title' className='font-ij-serif text-[1.65rem] font-semibold tracking-tight sm:text-4xl'>
-            Par où commencer
+        <section aria-labelledby='home-doors-title' className='mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-9'>
+          <h2 id='home-doors-title' className='font-ij-serif text-2xl font-semibold tracking-tight sm:text-4xl'>
+            Tu sais déjà où tu vas ?
           </h2>
-          <ol className='mt-3 max-w-2xl sm:mt-4'>
-            {[
-              {
-                titre: 'Lis la méthode, une fois',
-                detail: 'Articulation, qualification, procédure : 20 minutes qui changent toutes tes copies.',
-                href: '/methodologie',
-              },
-              {
-                titre: 'Apprends les fiches qui tombent souvent',
-                detail: 'Vol, violences, escroquerie, stupéfiants : commence par là, pas par la première page.',
-                href: '/infractions',
-              },
-              {
-                titre: 'Teste-toi tout de suite',
-                detail: 'Un quiz après chaque thème. Si tu te trompes, la fiche te dit exactement où.',
-                href: '/entrainement/quiz',
-              },
-            ].map((step, i) => (
-              <li key={step.titre}>
-                <Link href={step.href} className={`group flex min-h-11 items-start gap-3 rounded-lg py-2 ${focusRing}`}>
-                  <span
-                    className='flex size-7 shrink-0 items-center justify-center rounded-full border border-ij-border font-ij-serif text-sm font-bold text-ij-accent'
-                    aria-hidden
-                  >
-                    {i + 1}
-                  </span>
-                  <span className='min-w-0 leading-snug'>
-                    <span className='block font-semibold'>{step.titre}</span>
-                    <span className='mt-0.5 block text-sm leading-relaxed text-ij-text-muted'>{step.detail}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <div className='mt-3'>{doorsNav}</div>
         </section>
       ) : null}
 
-      {/* ——— Anonyme · Aperçu d’une session type ———
-          Présentée comme un aperçu, aucun état personnel affiché (pas de
-          cartes « dues » ni de progression pour quelqu’un sans compte).
-          Masquée pour un visiteur connecté : sa porte « Reprendre »
-          ci-dessus porte déjà sa session réelle. */}
-      {!resume ? (
-        <div className='mx-auto max-w-6xl px-4 pb-1.5 pt-3 sm:px-6 sm:pt-5 md:pb-6'>
-          <section data-home-reveal className='h-card p-3.5 sm:p-5' aria-labelledby='home-mission-title'>
-            <p className='h-eyebrow'>Aperçu · Voici une session type · environ 12 min</p>
-            <h2 id='home-mission-title' className='mt-1 text-lg font-bold tracking-tight sm:mt-1.5 sm:text-xl'>
-              Trois étapes, et ta session est faite
-            </h2>
-            <ol className='mt-2 divide-y divide-ij-border'>
-              {[
-                { titre: 'Quiz', detail: '5 questions corrigées', href: '/entrainement/quiz' },
-                { titre: 'Cartes', detail: 'revoir quelques définitions', href: '/entrainement/flashcards' },
-                { titre: 'Par cœur', detail: 'une définition à apprendre mot pour mot', href: '/infractions' },
-              ].map((item, i) => (
-                <li key={item.titre}>
-                  <Link href={item.href} className={`group flex min-h-11 items-center gap-3 rounded-lg py-1 ${focusRing}`}>
-                    <span
-                      className='flex size-7 shrink-0 items-center justify-center rounded-full border border-ij-border font-ij-serif text-sm font-bold text-ij-accent'
-                      aria-hidden
-                    >
-                      {i + 1}
-                    </span>
-                    <span className='min-w-0 flex-1 leading-snug'>
-                      <span className='font-semibold'>{item.titre}</span>
-                      <span className='text-ij-text-muted'> — {item.detail}</span>
-                    </span>
-                    <ArrowRight
-                      className='size-4 shrink-0 text-ij-text-subtle motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5'
-                      aria-hidden
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <p className='mt-2 text-[13px] leading-relaxed text-ij-text-muted'>
-              Tu peux l’essayer sans compte. Avec un compte, ça devient ta mission du jour, calée sur ce que tu dois revoir.
-            </p>
-          </section>
-        </div>
-      ) : null}
+      {chapitres}
 
-      {countersBand}
-
-      {/* ——— Nouveau · La méthode en 3 gestes numérotés ——— */}
-      {!resume ? (
-        <section aria-labelledby='home-methode-title' className='mx-auto max-w-6xl px-4 py-1.5 sm:px-6 md:py-5'>
-          <p className={`${monoLabel} text-ij-accent`}>Pour qui · la méthode</p>
-          <h2 id='home-methode-title' className='mt-1 font-ij-serif text-[1.65rem] font-semibold tracking-tight sm:mt-1.5 sm:text-4xl'>
-            La méthode de la formation, où que tu la suives
-          </h2>
-          <p className='mt-1.5 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
-            Que tu prépares l’OPJ en présentiel, en distanciel ou tout seul, tu avances avec trois gestes, dans l’ordre :
-          </p>
-          <ol className='mt-3 border-t border-ij-border sm:mt-5'>
-            {[
-              { titre: 'Comprendre', detail: 'Tu commences par l’essentiel en 5 lignes, en haut de chaque fiche.' },
-              { titre: 'Retenir', detail: 'Tu apprends par cœur, avec des rappels espacés.' },
-              { titre: 'Rendre', detail: 'Tu t’entraînes à rédiger, avec des corrections.' },
-            ].map((geste, i) => (
-              <li
-                key={geste.titre}
-                data-home-reveal
-                className='grid grid-cols-[3.25rem_1fr] items-baseline gap-x-3 border-b border-ij-border px-1.5 py-4 motion-safe:transition-colors hover:bg-ij-surface/60 sm:grid-cols-[6.875rem_1fr_1.2fr] sm:gap-x-7 sm:px-2.5 sm:py-7'
-              >
-                <span aria-hidden='true' className='font-ij-serif text-2xl font-semibold leading-none text-ij-accent sm:text-[1.9rem]'>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className='font-ij-serif text-xl font-semibold leading-tight sm:text-[1.7rem]'>{geste.titre}</span>
-                <span className='col-start-2 mt-1 text-[15px] leading-relaxed text-ij-text-muted sm:col-start-auto sm:mt-0 sm:text-base'>
-                  <strong className='font-semibold text-ij-text'>{geste.detail}</strong>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <p className='mt-1.5 text-sm leading-relaxed text-ij-text-muted'>
-            <Link href='/methodologie' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>
-              Voir la méthodologie
-            </Link>
-            {' · '}
-            <Link href='/a-propos' className={`font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}>
-              Qui crée ce contenu ?
-            </Link>
-          </p>
-        </section>
-      ) : null}
+      <div className='pt-5 sm:pt-6'>{countersBand}</div>
 
       {resume ? (
         <details className='group mx-auto max-w-6xl px-4 sm:px-6'>
@@ -506,20 +576,19 @@ export function HomePageClient({
           </summary>
           {preuveSection}
         </details>
-      ) : (
-        preuveSection
-      )}
+      ) : null}
 
       {tarifsEtConfiance}
 
-      {/* ——— Capture e-mail (cap-9 A-C1/1.3) : SOUS le premier écran, les
-          trois portes restent intactes. Variante compacte de la waitlist,
-          promesse janvier + juin 2027, source « accueil ». ——— */}
+      {/* ——— Capture e-mail (cap-9 A-C1/1.3) : promesse janvier + juin
+          2027, source « accueil ». ——— */}
       <section aria-label='Être prévenu des sessions d’examen blanc' className='mx-auto max-w-6xl px-4 pb-6 sm:px-6'>
         <div className='max-w-2xl'>
           <ExamenBlancWaitlistCard source='accueil' variant='compact' />
         </div>
       </section>
+
+      {bandeFinale}
     </div>
   );
 }

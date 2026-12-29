@@ -14,6 +14,7 @@ import {
   parCoeurCardId,
   type ParCoeurSchedule,
   parseParCoeurLocalPayload,
+  pinFocusedFirst,
   sanitizeParCoeurSchedule,
   seededRandom,
 } from './par-coeur-queue';
@@ -23,6 +24,27 @@ const now = new Date('2026-12-20T10:00:00');
 function entry(nextReviewAt: string, extra: Partial<ParCoeurSchedule[string]> = {}) {
   return { easeFactor: 2.5, intervalDays: 1, nextReviewAt, ...extra };
 }
+
+describe('lien profond Par cœur (direction A, 2026-12-29)', () => {
+  const rows = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
+
+  it('épingle la fiche ciblée en tête, sans changer l’ordre du reste', () => {
+    expect(pinFocusedFirst(rows, 'c').map((r) => r.id)).toEqual(['c', 'a', 'b', 'd']);
+  });
+
+  it('fiche déjà en tête, id inconnu ou absent : file inchangée', () => {
+    expect(pinFocusedFirst(rows, 'a').map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(pinFocusedFirst(rows, 'inconnu').map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(pinFocusedFirst(rows, null).map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(pinFocusedFirst(rows, undefined).map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('ne mute pas la file d’origine', () => {
+    const before = [...rows];
+    pinFocusedFirst(rows, 'd');
+    expect(rows).toEqual(before);
+  });
+});
 
 describe('SM-2 Par cœur (même scheduler que les flashcards)', () => {
   it('know allonge 1 j puis 6 j puis davantage, dontKnow réinitialise à 1 j', () => {

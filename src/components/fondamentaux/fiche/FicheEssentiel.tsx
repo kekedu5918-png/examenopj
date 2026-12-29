@@ -6,9 +6,20 @@ import type { FicheEssentiel as EssentielData } from '@/lib/fondamentaux/fiche-f
 
 export type FicheEssentielProps = {
   essentiel: EssentielData;
+  /**
+   * Lignes à afficher (défaut : les cinq). Les fiches infractions du lot
+   * « Par cœur d'abord » (2026-12-29) n'en gardent que trois : la ligne
+   * « Éléments » est reprise, étiquetée et segmentée, par le bloc
+   * « À savoir par cœur » en tête de fiche, et la ligne « Peine » part
+   * dans le bloc de référence replié — ni l'une ni l'autre ne doivent
+   * être dupliquées dans l'essentiel.
+   */
+  cles?: readonly EssentielCle[];
 };
 
 const CLES = ['quoi', 'quand', 'pouvoirs', 'delai', 'piege'] as const;
+
+type EssentielCle = (typeof CLES)[number];
 
 /** Étiquettes de repli si une fiche n'en déclare pas (les 46 fiches en ont). */
 const ETIQUETTES_DEFAUT = ['Quoi', 'Repère', 'À retenir', 'Chiffres', 'Piège'] as const;
@@ -46,8 +57,11 @@ export function surlignerReperes(texte: string): ReactNode[] {
  * La ligne Piège porte l'ancre #fiche-pieges : pas de bloc Piège doublon.
  * L'ancre #fiche-essentiel est portée par le panneau onglet (FichePremium).
  */
-export function FicheEssentiel({ essentiel }: FicheEssentielProps) {
+export function FicheEssentiel({ essentiel, cles }: FicheEssentielProps) {
   const etiquettes = essentiel.etiquettes ?? ETIQUETTES_DEFAUT;
+  const clesAffichees = CLES.map((cle, i) => ({ cle, i })).filter(
+    ({ cle }) => !cles || cles.includes(cle),
+  );
   return (
     <section
       aria-label="L'essentiel"
@@ -56,7 +70,7 @@ export function FicheEssentiel({ essentiel }: FicheEssentielProps) {
     >
       <h2 className='text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>L’essentiel</h2>
       <dl className='mt-2.5 space-y-2'>
-        {CLES.map((cle, i) => (
+        {clesAffichees.map(({ cle, i }) => (
           <div
             key={cle}
             id={cle === 'piege' ? 'fiche-pieges' : undefined}

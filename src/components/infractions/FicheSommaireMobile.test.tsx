@@ -20,10 +20,11 @@ describe('FicheSommaireMobile — accès anticipé à l’auto-test (chantier 6)
     render(<FicheSommaireMobile items={ITEMS} highlightId='verifie-que-tu-sais' />);
     const nav = screen.getByRole('navigation', { name: 'Sommaire de la fiche' });
     // L'épinglage et le masquage desktop sont portés par l'enveloppe sticky
-    // (elle porte aussi l'indice de défilement, D3) ; la barre elle-même
+    // (grand-parente depuis le lot Par cœur d'abord : la rangée flex
+    // intercale la flèche HORS de la zone défilante) ; la barre elle-même
     // reste la zone défilante.
-    expect(nav.parentElement?.className).toContain('sticky');
-    expect(nav.parentElement?.className).toContain('lg:hidden');
+    expect(nav.parentElement?.parentElement?.className).toContain('sticky');
+    expect(nav.parentElement?.parentElement?.className).toContain('lg:hidden');
     expect(nav.className).toContain('overflow-x-auto');
     for (const item of ITEMS) {
       const lien = screen.getByRole('link', { name: item.label });
@@ -33,7 +34,26 @@ describe('FicheSommaireMobile — accès anticipé à l’auto-test (chantier 6)
     }
   });
 
-  it('D3 : indice de défilement visible tant que des rubriques restent hors écran', () => {
+  it('Par cœur d’abord : la flèche ne masque aucun chip (hors zone défilante, pas de fondu)', () => {
+    render(<FicheSommaireMobile items={ITEMS} highlightId='verifie-que-tu-sais' />);
+    const nav = screen.getByRole('navigation', { name: 'Sommaire de la fiche' });
+    Object.defineProperty(nav, 'scrollWidth', { value: 964, configurable: true });
+    Object.defineProperty(nav, 'clientWidth', { value: 390, configurable: true });
+    fireEvent(window, new Event('resize'));
+    const hint = screen.getByTestId('fiche-sommaire-scroll-hint');
+    // La flèche est une sœur de la barre, pas un calque par-dessus.
+    expect(nav.contains(hint)).toBe(false);
+    expect(hint.className).not.toContain('absolute');
+    expect(hint.className).not.toContain('gradient');
+    // Correctif M2 : plus de snap — il recalaît la barre et annulait le
+    // centrage du chip actif demandé au scrollTo.
+    expect(nav.className).not.toContain('snap-x');
+    for (const item of ITEMS) {
+      expect(screen.getByRole('link', { name: item.label }).className).not.toContain('snap-start');
+    }
+  });
+
+  it('D3 + M2 : indice visible tant qu’il reste du défilement, emplacement fixe sans micro-saut', () => {
     render(<FicheSommaireMobile items={ITEMS} highlightId='verifie-que-tu-sais' />);
     const nav = screen.getByRole('navigation', { name: 'Sommaire de la fiche' });
     // jsdom ne connaît pas la géométrie : on simule une rangée de 964 px
@@ -41,11 +61,17 @@ describe('FicheSommaireMobile — accès anticipé à l’auto-test (chantier 6)
     Object.defineProperty(nav, 'scrollWidth', { value: 964, configurable: true });
     Object.defineProperty(nav, 'clientWidth', { value: 390, configurable: true });
     fireEvent(window, new Event('resize'));
-    expect(screen.getByTestId('fiche-sommaire-scroll-hint')).toBeTruthy();
-    // En fin de rangée, l'indice disparaît.
+    const hint = screen.getByTestId('fiche-sommaire-scroll-hint');
+    // L'emplacement est toujours monté, à largeur fixe : la barre ne
+    // change pas de largeur quand la flèche s'éteint.
+    expect(hint.className).toContain('w-8');
+    expect(hint.querySelector('span')?.className).not.toContain('invisible');
+    // En fin de rangée, la flèche devient invisible — sans démontage.
     Object.defineProperty(nav, 'scrollLeft', { value: 574, configurable: true });
     fireEvent.scroll(nav);
-    expect(screen.queryByTestId('fiche-sommaire-scroll-hint')).toBeNull();
+    const hintApres = screen.getByTestId('fiche-sommaire-scroll-hint');
+    expect(hintApres.className).toContain('w-8');
+    expect(hintApres.querySelector('span')?.className).toContain('invisible');
   });
 
   it('le chip « Vérifie que tu sais » est mis en avant (accent) dès le premier écran', () => {

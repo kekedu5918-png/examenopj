@@ -128,6 +128,26 @@ export function buildParCoeurQueue<T extends QueueItem>(
   return { due, fresh: freshOrdered, later, ordered: [...due, ...freshOrdered, ...later] };
 }
 
+/**
+ * Lien profond « Réviser en Par cœur » (fiche et cartes, direction A
+ * 2026-12-29) : la fiche ciblée par `?focus=<slug>` est épinglée EN
+ * TÊTE de la file, sans changer l'ordre du reste — le candidat révise
+ * d'abord la fiche d'où il vient, puis la file SM-2 reprend son cours.
+ * Id inconnu ou absent : la file est renvoyée telle quelle.
+ */
+export function pinFocusedFirst<T extends { id: string }>(
+  ordered: readonly T[],
+  focusId: string | null | undefined,
+): T[] {
+  if (!focusId) return [...ordered];
+  const index = ordered.findIndex((row) => row.id === focusId);
+  if (index <= 0) return [...ordered];
+  const out = [...ordered];
+  const [focused] = out.splice(index, 1);
+  out.unshift(focused!);
+  return out;
+}
+
 /* ── Révélation par segments et maîtrise ─────────────────────────────── */
 
 /**

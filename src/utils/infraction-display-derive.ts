@@ -18,6 +18,48 @@ export function classifyMoral(moral: string): MoralKind {
   return 'intentionnel';
 }
 
+/**
+ * Forme courte d'un segment « mot pour mot » pour les cartes de liste
+ * (direction A, ajustement validé par Kevin le 2026-12-29 : cartes
+ * abrégées comme la prévisualisation, mot pour mot complet réservé à
+ * la fiche et au mode Par cœur). Dérivation purement mécanique depuis
+ * le segment public — la source de données ne change pas :
+ * minuscules, incise entre deux virgules retirée (ex. « , MÊME
+ * MOMENTANÉMENT, »), proposition relative finale coupée quand le
+ * segment reste long. L'inventaire des segments est conservé à
+ * l'identique (même nombre, même ordre) : un test de garde compare la
+ * forme carte à la source unique (héros + Par cœur) sur les 168 fiches.
+ */
+export function abbreviateCardSegment(segment: string): string {
+  let s = stripMdBold(segment).replace(/\s+/g, ' ').trim();
+  // Incise : exactement deux virgules et un segment intercalé court,
+  // sans conjonction — sinon c'est une énumération, on n'y touche pas.
+  const commaIdx = [...s].reduce<number[]>((acc, ch, i) => (ch === ',' ? [...acc, i] : acc), []);
+  if (commaIdx.length === 2) {
+    const [first, last] = commaIdx as [number, number];
+    const incise = s.slice(first + 1, last).trim();
+    if (incise.length > 0 && incise.length <= 24 && !/\b(ET|OU)\b/.test(incise)) {
+      s = `${s.slice(0, first)} ${s.slice(last + 1)}`.replace(/\s+/g, ' ').trim();
+    }
+  }
+  // Relative finale : seulement si le segment reste long et que la
+  // tête conservée reste substantielle.
+  if (s.length > 56) {
+    const rel = s.search(/\s(qui|que|dont|où)\s/i);
+    if (rel >= 18) s = s.slice(0, rel).trim();
+  }
+  // Dernier recours : troncature au mot près, jamais en plein mot.
+  if (s.length > 76) {
+    const cut = s.lastIndexOf(' ', 74);
+    if (cut >= 18) s = `${s.slice(0, cut)}…`;
+  }
+  return s.toLocaleLowerCase('fr-FR').replace(/[;.]\s*$/, '');
+}
+
+export function abbreviateCardSegments(segments: string[]): string[] {
+  return segments.map(abbreviateCardSegment);
+}
+
 export function condenseMaterielKeys(materiel: string): string {
   const raw = stripMdBold(materiel);
   const parts = raw

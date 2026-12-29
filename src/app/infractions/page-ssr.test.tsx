@@ -22,10 +22,10 @@ vi.mock('@/features/infractions/actions/infraction-mastery-actions', () => ({
   syncInfractionMasteryAction: vi.fn(async () => ({ mode: 'visitor', ids: [] })),
 }));
 
-import { INFRACTIONS_ESSENTIEL } from '@/data/infractions-essentiel';
 import { PRIORITE_ORDER } from '@/data/infractions-public';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { enrichInfractionCatalog } from '@/utils/enrich-infractions-catalog';
+import { abbreviateCardSegment } from '@/utils/infraction-display-derive';
 import { plainInfractionName } from '@/utils/infraction-slug';
 import { toPublicInfractionSummaryCatalog } from '@/utils/public-infractions-catalog';
 
@@ -78,18 +78,31 @@ describe('/infractions — HTML initial (SSR)', () => {
     }
   });
 
-  it('chaque carte de la première fenêtre affiche sa ligne d’essentiel (finitions design)', () => {
-    const lines = html.match(/data-testid="infraction-card-essentiel"/g) ?? [];
-    expect(lines).toHaveLength(30);
+  it('chaque carte de la première fenêtre affiche ses segments par cœur et son accès Par cœur (direction A)', () => {
+    const blocks = html.match(/data-testid="infraction-card-par-coeur"/g) ?? [];
+    expect(blocks).toHaveLength(30);
+    const links = html.match(/data-testid="infraction-card-par-coeur-link"/g) ?? [];
+    expect(links).toHaveLength(30);
     for (const item of expectedFirstWindow) {
-      const essentiel = INFRACTIONS_ESSENTIEL[item.id];
-      expect(essentiel, `essentiel manquant pour ${item.id}`).toBeTruthy();
-      expect(texte).toContain(essentiel!.quoi.slice(0, 40).replace(/\s+/g, ' '));
+      // Segments de la fiche, étiquetés sur la carte en forme abrégée
+      // (ajustement cartes abrégées du 2026-12-29 : dérivation mécanique
+      // des segments mot pour mot, gardée par infraction-card-segments).
+      const segments = [...(item.motPourMot?.materiel ?? []), ...(item.motPourMot?.moral ?? [])];
+      expect(segments.length, `segments manquants pour ${item.id}`).toBeGreaterThan(0);
+      expect(texte).toContain(abbreviateCardSegment(segments[0]!).replace(/\s+/g, ' '));
+      // Lien profond Par cœur ciblé sur cette fiche.
+      expect(html).toContain(
+        `href="/infractions?vue=mot-pour-mot&amp;focus=${item.slug}"`,
+      );
     }
+    // La ligne d'essentiel (définition) a cédé la place sur les cartes.
+    expect(html.match(/data-testid="infraction-card-essentiel"/g) ?? []).toHaveLength(0);
   });
 
   it('ne rend pas le reste du catalogue dans le HTML initial', () => {
-    const liens = [...html.matchAll(/href="\/infractions\/([^"]+)"/g)].map((match) => match[1]);
+    const liens = [...html.matchAll(/href="\/infractions\/([^"]+)"/g)]
+      .map((match) => match[1]!)
+      .filter((capture) => !capture.startsWith('?'));
     const uniqueLiens = new Set(liens);
     expect(uniqueLiens.size).toBe(30);
     for (const item of expectedFirstWindow) expect(uniqueLiens.has(item.slug)).toBe(true);

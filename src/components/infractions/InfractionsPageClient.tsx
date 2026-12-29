@@ -498,7 +498,7 @@ function InfractionsViewBody({
       {vue === 'tableau' ? <InfractionsTable rows={filtered} onOpenInListe={openInListe} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} /> : null}
 
       {vue === 'mot-pour-mot' ? (
-        <InfractionsMotPourMot rows={filtered} coverageRows={catalog} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} />
+        <InfractionsMotPourMot rows={filtered} coverageRows={catalog} maitriseReady={maitriseReady} hasMaitrise={hasMaitrise} toggleMaitrise={toggleMaitrise} focusId={focusId} />
       ) : null}
 
       {vue === 'liste' ? (

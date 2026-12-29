@@ -15,6 +15,7 @@ import {
   type ParCoeurGrade,
   type ParCoeurSchedule,
   parseParCoeurLocalPayload,
+  pinFocusedFirst,
   seededRandom,
 } from '@/components/infractions/par-coeur-queue';
 import { SessionReturnPanel } from '@/components/session/SessionReturnPanel';
@@ -38,6 +39,12 @@ type Props = {
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
   toggleMaitrise: (id: string) => void;
+  /**
+   * Lien profond « Réviser en Par cœur » (fiche et cartes de liste,
+   * direction A 2026-12-29) : l'id de la fiche ciblée par
+   * `?focus=<slug>`, épinglée en tête de file. Null hors lien profond.
+   */
+  focusId?: string | null;
 };
 
 type SyncMode = 'pending' | 'visitor' | 'account' | 'unavailable';
@@ -122,7 +129,7 @@ function SegmentList({
  * Planning synchronisé au compte si connecté, sinon gardé sur l'appareil
  * et affiché comme tel. Téléphone d'abord, aucun défilement horizontal.
  */
-export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMaitrise, toggleMaitrise }: Props) {
+export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMaitrise, toggleMaitrise, focusId }: Props) {
   const [autoTest, setAutoTest] = useState(true);
   const [revealedCounts, setRevealedCounts] = useState<Map<string, number>>(new Map());
   const [graded, setGraded] = useState<Map<string, ParCoeurGrade>>(new Map());
@@ -223,8 +230,9 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
       .filter((r): r is PublicInfractionSummaryItem => Boolean(r));
     // Fiches apparues entre deux calculs (filtre) : à la fin, jamais perdues.
     const seen = new Set(ordered.map((r) => r.id));
-    return [...ordered, ...rows.filter((r) => !seen.has(r.id))];
-  }, [rows, orderedIds]);
+    // Lien profond : la fiche d'où vient le candidat ouvre la file.
+    return pinFocusedFirst([...ordered, ...rows.filter((r) => !seen.has(r.id))], focusId);
+  }, [rows, orderedIds, focusId]);
 
   const visibleRows = fullList ? orderedRows : orderedRows.slice(0, packCount * PACK);
   const coverage = useMemo(() => motPourMotCoverage(coverageRows), [coverageRows]);

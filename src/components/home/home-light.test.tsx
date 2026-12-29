@@ -1,19 +1,22 @@
 /** @vitest-environment jsdom */
 
 /**
- * Accueil « une question, trois portes » (revue générale 2026-12-23,
- * chantier 2 — diagnostic clarté §1, règles R2/R7/R8).
+ * Accueil « vivant » (lot 2026-12-29, direction A — audit design &
+ * fluidité du même jour).
  * Garde-fous verrouillés ici :
- * - premier écran : ≤ 3 portes, un seul CTA primaire visuel ;
- * - connecté : « Reprendre » en premier, alimentée par l’état réel ;
- * - tarifs complets (3 cartes) et FAQ longue absents de l’accueil —
- *   il ne reste qu’un renvoi d’une ligne vers /pricing ;
- * - liens « Voir la méthodologie · Qui crée ce contenu ? » en un seul
- *   exemplaire ;
- * - sections de valeur conservées en dessous : session type en 12 min,
- *   compteurs réels, méthode en 3 gestes, preuve.
- * La FAQ n’est plus montée sur l’accueil (page.tsx) ; son composant et
- * l’index SEO replié gardent leurs tests propres ci-dessous.
+ * - anonyme : la promesse en H1, puis la scène produit animée (fiche du
+ *   Vol, segments Par cœur réels, lien « Par cœur » vers le vrai mode
+ *   /infractions?vue=mot-pour-mot — jamais /infractions seul) ;
+ * - les 3 portes conservées sous la scène, un seul primaire visuel ;
+ * - chapitres fonctionnalités : chaîne et /essentiel liés depuis
+ *   l'accueil (absents avant ce lot) ;
+ * - les quatre triades redondantes ont disparu (« Par où commencer »,
+ *   session type, méthode en 3 gestes, preuve en cartes pour l'anonyme) ;
+ * - tarifs complets et FAQ longue absents : un renvoi d'une ligne ;
+ * - compteurs réels, flashcards comprises ;
+ * - connecté : « Reprendre » en premier, aucune scène ni chapitre.
+ * La FAQ n'est pas montée sur l'accueil (page.tsx) ; son composant et
+ * l'index SEO replié gardent leurs tests propres ci-dessous.
  */
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -21,6 +24,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { HomeFaqSection } from '@/components/home/home-faq-section';
 import { HomeInfractionsSeoIndex } from '@/components/home/home-infractions-seo-index';
 import { HomePageClient, type HomeResume } from '@/components/home/home-page-client';
+import type { HomeSceneVol } from '@/components/home/home-product-scene';
 import { cleanup, render, screen, within } from '@testing-library/react';
 
 afterEach(() => cleanup());
@@ -30,6 +34,19 @@ const preview = [
   { id: 'vol', infraction: 'Le vol', familleLabel: 'Contre les biens' },
   { id: 'escroquerie', infraction: "L'escroquerie", familleLabel: 'Contre les biens' },
 ];
+
+const sceneVol: HomeSceneVol = {
+  title: 'Le vol',
+  articleLabel: 'art. 311-1 C.P.',
+  ficheHref: '/infractions/le-vol',
+  autoTestHref: '/infractions/le-vol#auto-test-elements',
+  parCoeurHref: '/infractions?vue=mot-pour-mot',
+  materiel: ['LA SOUSTRACTION', 'LA CHOSE', 'D’AUTRUI'],
+  moral: [
+    'CONSCIENCE DE SOUSTRAIRE UNE CHOSE QUI NE LUI APPARTIENT PAS',
+    'VOLONTÉ DE SE COMPORTER, MÊME MOMENTANÉMENT, EN MAÎTRE DE LA CHOSE',
+  ],
+};
 
 const resumeKevin: HomeResume = {
   displayName: 'Kevin',
@@ -49,15 +66,55 @@ function doorsOf(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>('[data-home-door]'));
 }
 
-describe('accueil : premier écran, une question et trois portes maximum', () => {
-  it('anonyme : la question, 3 portes dans l’ordre, un seul primaire visuel', () => {
-    const { container } = render(
-      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />,
+function renderAnonymous() {
+  return render(
+    <HomePageClient
+      catalogTotal={168}
+      quizTotal={252}
+      flashcardsTotal={425}
+      infractionPreview={preview}
+      sceneVol={sceneVol}
+    />,
+  );
+}
+
+describe('accueil anonyme : promesse, scène produit, portes', () => {
+  it('H1-promesse et paragraphe d’accroche', () => {
+    renderAnonymous();
+    expect(screen.getByRole('heading', { level: 1, name: /L’examen OPJ, révisé dans l’ordre/ })).toBeTruthy();
+    expect(screen.getByText(/méthode enseignée en formation/i)).toBeTruthy();
+    expect(screen.getByText(/Regarde comment ça marche, en vrai/)).toBeTruthy();
+  });
+
+  it('scène produit : fiche du Vol, segments Par cœur réels, liens vrais', () => {
+    const { container } = renderAnonymous();
+    const scene = container.querySelector('[data-home-scene]');
+    expect(scene).not.toBeNull();
+    const sceneText = scene?.textContent ?? '';
+    expect(sceneText).toContain('À savoir par cœur');
+    expect(sceneText).toContain('LA SOUSTRACTION');
+    expect(sceneText).toContain('CONSCIENCE DE SOUSTRAIRE UNE CHOSE QUI NE LUI APPARTIENT PAS');
+    // État chaîne : schéma anti-fuite, maillons Qn et états seulement.
+    expect(sceneText).toContain('aucune réponse ne fuit');
+    // État mission : les trois étapes génériques de la session type.
+    expect(sceneText).toContain('Trois étapes, et ta session est faite');
+
+    // Le lien « Par cœur » mène au vrai mode Par cœur, pas à /infractions.
+    const parCoeur = screen.getByRole('link', { name: /Réviser en Par cœur/ });
+    expect(parCoeur.getAttribute('href')).toBe('/infractions?vue=mot-pour-mot');
+    const autoTest = screen.getByRole('link', { name: /Tester : matériel ou moral/ });
+    expect(autoTest.getAttribute('href')).toBe('/infractions/le-vol#auto-test-elements');
+
+    // CTA du hero : commencer par la fiche montrée, ou découvrir.
+    expect(screen.getByRole('link', { name: /Commencer par une fiche/ }).getAttribute('href')).toBe(
+      '/infractions/le-vol',
     );
+    expect(screen.getByRole('link', { name: /Voir les fonctionnalités/ }).getAttribute('href')).toBe('#decouvrir');
+  });
 
-    expect(screen.getByRole('heading', { level: 1, name: /Tu fais quoi, là, maintenant/ })).toBeTruthy();
-    expect(screen.getByText(/méthode enseignée en/i)).toBeTruthy();
-
+  it('3 portes sous la scène, dans l’ordre, un seul primaire visuel', () => {
+    const { container } = renderAnonymous();
+    expect(screen.getByRole('heading', { name: /Tu sais déjà où tu vas/ })).toBeTruthy();
     const doors = doorsOf(container);
     expect(doors.length).toBe(3);
     expect(doors[0].textContent).toContain('Réviser un thème');
@@ -66,109 +123,118 @@ describe('accueil : premier écran, une question et trois portes maximum', () =>
     expect(doors[1].getAttribute('href')).toBe('/entrainement');
     expect(doors[2].textContent).toContain('Reprendre où j’en étais');
     expect(doors[2].getAttribute('href')).toBe('/inscription');
-
-    // Un seul CTA primaire visuel : la première porte, bordure accent doublée.
     const primaires = doors.filter((d) => d.className.includes('border-2'));
     expect(primaires.length).toBe(1);
     expect(primaires[0]).toBe(doors[0]);
-
-    // Les anciennes portes concurrentes du hero ont disparu.
-    expect(screen.queryByRole('link', { name: 'Commencer gratuitement' })).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Voir une fiche' })).toBeNull();
     expect(screen.queryByLabelText(/Rechercher une infraction/)).toBeNull();
   });
 
-  it('anonyme : parcours « Par où commencer » en 3 étapes, sous les portes', () => {
-    render(<HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />);
-    expect(screen.getByRole('heading', { name: 'Par où commencer' })).toBeTruthy();
-    expect(screen.getByText(/Lis la méthode, une fois/)).toBeTruthy();
-    expect(screen.getByText(/Apprends les fiches qui tombent souvent/)).toBeTruthy();
-    expect(screen.getByText(/Teste-toi tout de suite/)).toBeTruthy();
+  it('chapitres fonctionnalités : chaîne et /essentiel enfin liés depuis l’accueil', () => {
+    const { container } = renderAnonymous();
+    expect(screen.getByRole('heading', { name: /L’essentiel d’abord, le par cœur en tête/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Qualifier un sujet, comme à l’épreuve 1/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Te tester sans deviner/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Savoir où tu en es, sans y penser/ })).toBeTruthy();
+
+    expect(screen.getByRole('link', { name: /Voir la fiche du vol/ }).getAttribute('href')).toBe('/infractions/le-vol');
+    expect(screen.getByRole('link', { name: /L’essentiel par thème/ }).getAttribute('href')).toBe('/essentiel');
+    const chaineLinks = screen.getAllByRole('link', { name: /Essayer une chaîne/ });
+    expect(chaineLinks.length).toBe(1);
+    expect(chaineLinks[0].getAttribute('href')).toBe('/entrainement/chaine');
+    // La scène porte le même lien dans son état « chaîne » (masqué aux
+    // lecteurs tant que l’état n’est pas actif, présent dans le DOM).
+    expect(container.querySelector('[data-home-scene] a[href="/entrainement/chaine"]')).not.toBeNull();
+    expect(screen.getByRole('link', { name: /Lancer un quiz/ }).getAttribute('href')).toBe('/entrainement/quiz');
+    expect(screen.getByRole('link', { name: /Créer mon compte gratuit/ }).getAttribute('href')).toBe('/inscription');
   });
 
-  it('tarifs complets et FAQ longue absents : un seul renvoi d’une ligne vers /pricing', () => {
-    const { container } = render(
-      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />,
-    );
-    const texte = container.textContent ?? '';
-    // Pas de cartes tarifaires détaillées (puces d’offres, badge, détail repliable).
-    expect(screen.queryByText('Recommandé')).toBeNull();
-    expect(screen.queryByText(/Tout le détail de l’offre/)).toBeNull();
-    expect(screen.queryByRole('heading', { name: /Gratuit d’abord, Premium ensuite/ })).toBeNull();
-    expect(texte).not.toContain('Ateliers PV et rapport, enquêtes, examen blanc');
-    // Un unique lien tarifs, dans une ligne discrète.
-    const liensTarifs = screen.getAllByRole('link', { name: /Voir les tarifs/ });
-    expect(liensTarifs.length).toBe(1);
-    expect(liensTarifs[0].getAttribute('href')).toBe('/pricing');
-    expect(screen.getByText(/Premium 4,99 €\/mois ou Pass annuel 30 €/)).toBeTruthy();
-    // Pas de FAQ dans l’accueil.
-    expect(screen.queryByText(/Questions fréquentes/)).toBeNull();
-    // La confiance reste, en texte court, sans bouton.
-    expect(screen.getByText(/Plateforme indépendante/)).toBeTruthy();
+  it('les triades redondantes ont disparu', () => {
+    renderAnonymous();
+    expect(screen.queryByRole('heading', { name: 'Par où commencer' })).toBeNull();
+    expect(screen.queryByText(/Voici une session type/)).toBeNull();
+    expect(screen.queryByRole('heading', { name: /La méthode de la formation, où que tu la suives/ })).toBeNull();
+    expect(screen.queryByText('Comprendre')).toBeNull();
+    expect(screen.queryByText('Retenir')).toBeNull();
+    // La preuve en cartes ne subsiste que pour le visiteur connecté.
+    expect(screen.queryByText(/Comparatifs directs/)).toBeNull();
   });
 
-  it('liens méthodologie / à-propos : une seule occurrence chacun', () => {
-    render(<HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />);
-    expect(screen.getAllByRole('link', { name: /Voir la méthodologie/ }).length).toBe(1);
-    expect(screen.getAllByRole('link', { name: /Qui crée ce contenu/ }).length).toBe(1);
-  });
-
-  it('visiteur anonyme : session présentée comme un aperçu, aucun faux état personnel', () => {
-    const { container } = render(
-      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />,
-    );
-    const texte = container.textContent ?? '';
-    expect(screen.getByText(/Voici une session type/)).toBeTruthy();
-    expect(texte).not.toContain('Mission du jour');
-    expect(texte).not.toContain('Cartes dues');
-    expect(texte).not.toContain('à réviser aujourd’hui');
-    expect(texte).not.toContain('Indice décomposé');
-    expect(texte).not.toContain('série repos protégé');
-    expect(texte).not.toContain('Maîtrisées 0/168');
-  });
-
-  it('sections de valeur conservées : preuve, compteurs, méthode en 3 gestes numérotés', () => {
-    const { container } = render(
-      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} />,
-    );
-    expect(screen.getByRole('heading', { name: /L’essentiel d’abord/ })).toBeTruthy();
-    expect(screen.getByText(/Essentiel en 5 lignes/)).toBeTruthy();
-    expect(screen.getByText(/Comparatifs directs/)).toBeTruthy();
-    expect(screen.getByText('01')).toBeTruthy();
-    expect(screen.getByText('02')).toBeTruthy();
-    expect(screen.getByText('03')).toBeTruthy();
-    expect(screen.getByText('Comprendre')).toBeTruthy();
-    expect(screen.getByText('Retenir')).toBeTruthy();
-    expect(screen.getByText('Rendre')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: /La méthode de la formation, où que tu la suives/ })).toBeTruthy();
-    // Compteurs : la valeur finale est rendue d’emblée (aucun masquage
-    // avant hydratation), l’animation n’est qu’une amélioration.
+  it('compteurs réels, flashcards comprises, bande finale unique', () => {
+    const { container } = renderAnonymous();
     const chiffres = container.querySelector('[aria-label="Le programme en chiffres"]');
     expect(chiffres?.textContent).toContain('168');
     expect(chiffres?.textContent).toContain('46');
-    expect(chiffres?.textContent).toContain('253');
+    expect(chiffres?.textContent).toContain('252');
+    expect(chiffres?.textContent).toContain('425');
+    const commencer = screen.getAllByRole('link', { name: 'Commencer gratuitement' });
+    expect(commencer.length).toBe(1);
+    expect(commencer[0].getAttribute('href')).toBe('/inscription');
     // Première visite de session : pas de classe statique, l’animation CSS joue.
     expect(container.querySelector('section[aria-labelledby="home-hero-title"]')?.className).not.toContain(
       'home-hero-static',
     );
   });
 
-  it('refonte Terminal : hero statique si l’animation a déjà joué dans la session', () => {
+  it('tarifs complets et FAQ longue absents : un seul renvoi d’une ligne vers /pricing', () => {
+    const { container } = renderAnonymous();
+    const texte = container.textContent ?? '';
+    expect(screen.queryByText('Recommandé')).toBeNull();
+    expect(screen.queryByText(/Tout le détail de l’offre/)).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Gratuit d’abord, Premium ensuite/ })).toBeNull();
+    expect(texte).not.toContain('Ateliers PV et rapport, enquêtes, examen blanc');
+    const liensTarifs = screen.getAllByRole('link', { name: /Voir les tarifs/ });
+    expect(liensTarifs.length).toBe(1);
+    expect(liensTarifs[0].getAttribute('href')).toBe('/pricing');
+    expect(screen.getByText(/Premium 4,99 €\/mois ou Pass annuel 30 €/)).toBeTruthy();
+    expect(screen.queryByText(/Questions fréquentes/)).toBeNull();
+    expect(screen.getByText(/Plateforme indépendante/)).toBeTruthy();
+  });
+
+  it('liens méthodologie / à-propos : une seule occurrence chacun', () => {
+    renderAnonymous();
+    expect(screen.getAllByRole('link', { name: /Voir la méthodologie/ }).length).toBe(1);
+    expect(screen.getAllByRole('link', { name: /Qui crée ce contenu/ }).length).toBe(1);
+  });
+
+  it('visiteur anonyme : aucun faux état personnel', () => {
+    const { container } = renderAnonymous();
+    const texte = container.textContent ?? '';
+    expect(texte).not.toContain('Mission du jour :');
+    expect(texte).not.toContain('Cartes dues');
+    expect(texte).not.toContain('Indice décomposé');
+    expect(texte).not.toContain('série repos protégé');
+    expect(texte).not.toContain('Maîtrisées 0/168');
+  });
+
+  it('hero statique si l’animation a déjà joué dans la session', () => {
     const { container } = render(
-      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} heroIntroPlayed />,
+      <HomePageClient
+        catalogTotal={168}
+        quizTotal={252}
+        flashcardsTotal={425}
+        infractionPreview={preview}
+        sceneVol={sceneVol}
+        heroIntroPlayed
+      />,
     );
     expect(container.querySelector('section[aria-labelledby="home-hero-title"]')?.className).toContain(
       'home-hero-static',
     );
-    // Le titre reste intégralement présent dans le DOM dans les deux cas.
-    expect(screen.getByRole('heading', { level: 1, name: /Tu fais quoi, là, maintenant/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: /L’examen OPJ, révisé dans l’ordre/ })).toBeTruthy();
   });
 });
 
 describe('accueil connecté : « Reprendre » en premier, alimentée par l’état réel', () => {
   it('3 portes, Reprendre première et primaire, données de reprise réelles affichées', () => {
     const { container } = render(
-      <HomePageClient catalogTotal={168} quizTotal={253} infractionPreview={preview} resume={resumeKevin} />,
+      <HomePageClient
+        catalogTotal={168}
+        quizTotal={252}
+        flashcardsTotal={425}
+        infractionPreview={preview}
+        sceneVol={sceneVol}
+        resume={resumeKevin}
+      />,
     );
 
     expect(screen.getByRole('heading', { level: 1, name: /Content de te revoir/ })).toBeTruthy();
@@ -193,10 +259,10 @@ describe('accueil connecté : « Reprendre » en premier, alimentée par l’ét
     expect(primaires.length).toBe(1);
     expect(primaires[0]).toBe(doors[0]);
 
-    // Pas de parcours nouveau ni d’aperçu anonyme pour un connecté.
-    expect(screen.queryByRole('heading', { name: 'Par où commencer' })).toBeNull();
+    // Pas de vitrine nouveau pour un connecté : ni scène, ni chapitres.
+    expect(container.querySelector('[data-home-scene]')).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Tu sais déjà où tu vas/ })).toBeNull();
     expect(screen.queryByText(/Voici une session type/)).toBeNull();
-    expect(screen.queryByText(/La méthode de la formation, où que tu la suives/)).toBeNull();
     // Programme présent mais replié derrière un <details> fermé.
     const sommaire = screen.getByText(/Découvrir le programme/);
     const details = sommaire.closest('details');
@@ -211,8 +277,10 @@ describe('accueil connecté : « Reprendre » en premier, alimentée par l’ét
     const { container } = render(
       <HomePageClient
         catalogTotal={168}
-        quizTotal={253}
+        quizTotal={252}
+        flashcardsTotal={425}
         infractionPreview={preview}
+        sceneVol={sceneVol}
         resume={{ ...resumeKevin, displayName: null }}
       />,
     );

@@ -2,9 +2,13 @@ import type { Metadata } from 'next';
 
 import { HomeInfractionsSeoIndex } from '@/components/home/home-infractions-seo-index';
 import { HomePagePersonalized } from '@/components/home/home-page-personalized';
+import type { HomeSceneVol } from '@/components/home/home-product-scene';
+import { flashcardsData } from '@/data/flashcards-data';
 import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { quizQuestions } from '@/data/quiz-questions';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
+import { buildInfractionSlugMap } from '@/utils/infraction-slug';
+import { getMotPourMot } from '@/utils/mot-pour-mot';
 import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
@@ -32,15 +36,18 @@ export const metadata: Metadata = {
  * - le cookie `opj-hero-played` (animation du hero déjà vue) : posé et
  *   lu côté client uniquement, il ne touche plus au rendu serveur.
  *
- * Accueil « une question, trois portes » (revue générale 2026-12-23,
- * chantier 2) : visiteur connecté → porte « Reprendre » en premier dès
- * l'état personnalisé chargé ; visiteur anonyme → portes « Réviser un
- * thème » / « M'entraîner » / compte gratuit, puis « Par où commencer ».
+ * Accueil « vivant » (lot 2026-12-29, direction A) : visiteur connecté
+ * → porte « Reprendre » en premier dès l'état personnalisé chargé ;
+ * visiteur anonyme → promesse, scène produit animée (fiche du Vol et
+ * ses segments Par cœur, calculés ici depuis le catalogue public —
+ * même source que le mode Par cœur), portes, puis chapitres
+ * fonctionnalités.
  */
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const catalog = toPublicInfractionsCatalog(getInfractionsCatalog());
+  const rawCatalog = getInfractionsCatalog();
+  const catalog = toPublicInfractionsCatalog(rawCatalog);
   const infractionPreview = catalog.slice(0, 12).map((i) => {
     const fam = i.family;
     const familleLabel = INFRACTION_FAMILY_OPTIONS.find((o) => o.id === fam)?.label ?? 'Référentiel';
@@ -51,12 +58,30 @@ export default async function HomePage() {
     };
   });
 
+  // Scène produit : la fiche du Vol, segments du mode Par cœur inclus.
+  // Les segments viennent de `getMotPourMot` sur l'item public complet —
+  // exactement ce que /infractions?vue=mot-pour-mot fait réviser.
+  const volItem = catalog.find((i) => i.id === 'f02-vol-r0');
+  const volSlug = buildInfractionSlugMap(rawCatalog).get('f02-vol-r0') ?? 'le-vol';
+  const volMotPourMot = volItem ? getMotPourMot(volItem) : null;
+  const sceneVol: HomeSceneVol = {
+    title: 'Le vol',
+    articleLabel: 'art. 311-1 C.P.',
+    ficheHref: `/infractions/${volSlug}`,
+    autoTestHref: `/infractions/${volSlug}#auto-test-elements`,
+    parCoeurHref: '/infractions?vue=mot-pour-mot',
+    materiel: volMotPourMot?.materiel ?? [],
+    moral: volMotPourMot?.moral ?? [],
+  };
+
   return (
     <>
       <HomePagePersonalized
         catalogTotal={catalog.length}
         quizTotal={quizQuestions.length}
+        flashcardsTotal={flashcardsData.length}
         infractionPreview={infractionPreview}
+        sceneVol={sceneVol}
       />
       <HomeInfractionsSeoIndex catalog={catalog} />
     </>

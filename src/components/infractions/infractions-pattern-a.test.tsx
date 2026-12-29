@@ -61,33 +61,42 @@ describe('hub familles (entrée)', () => {
   });
 });
 
-describe('carte infraction (sommaire + ligne d’essentiel)', () => {
-  it('la carte entière est le lien vers la fiche : nom, nature, article, priorité', () => {
+describe('carte infraction (sommaire + segments par cœur, direction A)', () => {
+  it('le lien étiré mène à la fiche : nom, nature, article, priorité', () => {
     render(
       <InfractionCard item={item} ficheHref='/infractions/vol' focused={false} reducedMotion={false} mastered={false} />,
     );
     const card = screen.getByTestId('infraction-card');
-    expect(card.tagName).toBe('A');
-    expect(card.getAttribute('href')).toBe('/infractions/vol');
+    // La carte n'est plus elle-même un lien (le lien Par cœur ne peut
+    // pas vivre dans un lien) : le lien fiche est étiré sur la carte.
+    const ficheLink = within(card).getByRole('link', { name: /Fiche complète/ });
+    expect(ficheLink.getAttribute('href')).toBe('/infractions/vol');
     expect(within(card).getByText(/Le vol/)).toBeTruthy();
     expect(within(card).getByText('Délit')).toBeTruthy();
     expect(within(card).getByText(/311-1/)).toBeTruthy();
     expect(within(card).getByText('Incontournable')).toBeTruthy();
-    // Finitions design : la ligne d'essentiel est visible sans clic.
-    expect(within(card).getByTestId('infraction-card-essentiel')).toBeTruthy();
-    expect(within(card).getByText(/Soustraction frauduleuse de la chose d’autrui/)).toBeTruthy();
+    // Direction A : les segments à savoir par cœur sont visibles sans clic,
+    // en forme abrégée (ajustement cartes abrégées du 2026-12-29) — le mot
+    // pour mot complet reste sur la fiche et dans le mode Par cœur.
+    expect(within(card).getByTestId('infraction-card-par-coeur')).toBeTruthy();
+    expect(within(card).getByText(/la soustraction/)).toBeTruthy();
+    expect(within(card).getByText(/conscience de soustraire/)).toBeTruthy();
+    expect(within(card).getByText(/Matériel —/)).toBeTruthy();
+    expect(within(card).getByText(/Moral —/)).toBeTruthy();
+    // La ligne d'essentiel (définition) a cédé la place aux segments.
+    expect(within(card).queryByTestId('infraction-card-essentiel')).toBeNull();
+    expect(within(card).queryByText(/Soustraction frauduleuse de la chose d’autrui/)).toBeNull();
   });
 
-  it('contenu borné à la ligne d’essentiel : ni matériel, ni moral, ni piège, ni peine, aucune action', () => {
+  it('accès Par cœur par fiche en 1 tap ; ni piège, ni peine sur la carte', () => {
     render(
       <InfractionCard item={item} ficheHref='/infractions/vol' focused={false} reducedMotion={false} mastered={false} />,
     );
     const card = screen.getByTestId('infraction-card');
-    // Segments mot pour mot (matériel et moral) absents du sommaire.
-    expect(within(card).queryByText(/LA SOUSTRACTION/)).toBeNull();
-    expect(within(card).queryByText(/CONSCIENCE DE SOUSTRAIRE/)).toBeNull();
-    expect(within(card).queryByText(/Matériel/)).toBeNull();
-    expect(within(card).queryByText(/Moral/)).toBeNull();
+    // Lien profond Par cœur ciblé sur cette fiche.
+    const parCoeur = within(card).getByTestId('infraction-card-par-coeur-link');
+    expect(parCoeur.getAttribute('href')).toBe('/infractions?vue=mot-pour-mot&focus=vol');
+    expect(parCoeur.textContent).toContain('Réviser en Par cœur');
     // Piège / repère détaillé absent.
     expect(within(card).queryByText(/la soustraction suppose un déplacement/)).toBeNull();
     expect(within(card).queryByText(/Piège/)).toBeNull();
@@ -98,7 +107,6 @@ describe('carte infraction (sommaire + ligne d’essentiel)', () => {
     expect(within(card).queryByRole('button')).toBeNull();
     expect(within(card).queryByText(/Ouvrir le détail/)).toBeNull();
     expect(within(card).queryByText(/Je maîtrise/)).toBeNull();
-    expect(within(card).queryByText(/Fiche complète/)).toBeNull();
     expect(within(card).queryByTestId('infraction-card-open')).toBeNull();
     expect(within(card).queryByTestId('infraction-fiche-link')).toBeNull();
   });

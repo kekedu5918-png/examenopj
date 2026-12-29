@@ -348,6 +348,37 @@
     .home-hero-line > span, .home-hero-fade { animation: none; }
   }
 
+  /* Scène produit animée de l'accueil (lot « accueil vivant » 2026-12-29,
+     direction A validée par Kevin). Trois états empilés dans la même
+     cellule de grille : la hauteur du conteneur est celle de l'état le
+     plus grand, donc aucun décalage de mise en page (CLS 0) au changement
+     d'état. Seuls transform/opacity animent ; `visibility` retire les
+     états inactifs du parcours de tabulation une fois la transition
+     finie. En reduced-motion : aucune transition, l'état actif est figé
+     (la boucle est aussi désactivée côté composant). */
+  .home-scene-body { display: grid; }
+  .home-scene-state {
+    grid-area: 1 / 1;
+    opacity: 0; visibility: hidden; transform: translateX(26px);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 0.8, 0.28, 1),
+      transform 0.55s cubic-bezier(0.22, 0.8, 0.28, 1),
+      visibility 0s linear 0.55s;
+    pointer-events: none;
+  }
+  .home-scene-state.is-active {
+    opacity: 1; visibility: visible; transform: none;
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 0.8, 0.28, 1),
+      transform 0.55s cubic-bezier(0.22, 0.8, 0.28, 1),
+      visibility 0s;
+    pointer-events: auto;
+  }
+  .home-scene-state.is-leaving { transform: translateX(-26px); }
+  @media (prefers-reduced-motion: reduce) {
+    .home-scene-state { transition: none; }
+  }
+
   /* Apparition douce au scroll de l'accueil : l'état masqué n'est posé
      que par le JS après hydratation (classe .home-reveal-pending ajoutée
      aux seuls éléments hors écran). Sans JS, avant hydratation et en

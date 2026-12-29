@@ -10,9 +10,12 @@ export type FicheSommaireItem = { id: string; label: string };
 /**
  * Sommaire mobile de la fiche infraction (chantier 6, revue générale
  * 2026-12-23) : barre de sections sticky sous l'en-tête mobile (~61 px),
- * rendue juste après le titre — donc visible dès le premier écran — et
- * présente pendant tout le défilement de la fiche. Masquée dès lg, où le
- * PageSommaire latéral (sticky) prend le relais.
+ * présente pendant tout le défilement de la fiche. Depuis le lot
+ * « Par cœur d'abord » (2026-12-29), elle est rendue APRÈS le bloc
+ * héros « À savoir par cœur » (qui ouvre la fiche) ; elle reste dans
+ * le premier écran sur les fiches mesurées et redevient sticky au
+ * défilement. Masquée dès lg, où le PageSommaire latéral (sticky)
+ * prend le relais.
  *
  * Raison d'être : l'auto-test était enfoui au 3e écran (2 413 px
  * mesurés) et le premier écran n'offrait aucune action. Depuis le
@@ -39,10 +42,28 @@ export function FicheSommaireMobile({
 
   // D3 (audit mobile 2026-12-24) : la rangée fait 964 px pour 390 px
   // d'écran et la scrollbar est masquée — sans indice, 3 rubriques sur 6
-  // étaient invisibles à l'arrivée. Un fondu + une flèche signalent le
-  // défilement restant et disparaissent en fin de rangée. Le retour à la
-  // ligne a été écarté : il triplerait la hauteur de cette barre épinglée
-  // pendant tout le défilement de la fiche.
+  // étaient invisibles à l'arrivée. Une flèche signale le défilement
+  // restant et disparaît en fin de rangée. Le retour à la ligne a été
+  // écarté : il triplerait la hauteur de cette barre épinglée pendant
+  // tout le défilement de la fiche.
+  //
+  // Lot « Par cœur d'abord » (2026-12-29) : le fondu qui portait la
+  // flèche MASQUAIT le texte du chip à moitié visible (« Élément
+  // matérie… » lu par Kevin et par le diagnostic). La flèche vit
+  // désormais HORS de la zone défilante (aucun chip n'est jamais
+  // recouvert ni masqué). Limite assumée et documentée : au repos, le
+  // chip au bord droit de la fenêtre peut être coupé PAR LE BORD de
+  // l'écran — c'est l'indice visuel standard d'une rangée défilante ;
+  // chaque libellé est entièrement atteignable par le défilement de
+  // la barre, et le chip actif est centré par le `scrollTo` ci-dessous.
+  //
+  // Correctif M2 (évaluation du 2026-12-29) : le `snap-mandatory`
+  // initial recalaît la barre sur un bord de chip après chaque
+  // `scrollTo` — le centrage du chip actif était de fait annulé. Le
+  // snap est retiré : le centrage est réel. Et l'emplacement de la
+  // flèche est TOUJOURS monté, à largeur fixe : seule sa visibilité
+  // bascule, la barre ne s'élargit plus d'un coup en fin de rangée
+  // (micro-saut supprimé).
   const updateScrollHint = () => {
     const nav = navRef.current;
     if (nav) setCanScrollRight(nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4);
@@ -89,11 +110,12 @@ export function FicheSommaireMobile({
   if (items.length < 2) return null;
   return (
     <div className='sticky top-[61px] z-40 -mx-4 mb-4 bg-ij-bg/95 backdrop-blur sm:-mx-6 lg:hidden'>
+      <div className='flex items-center'>
       <nav
         ref={navRef}
         aria-label='Sommaire de la fiche'
         onScroll={updateScrollHint}
-        className='flex gap-2 overflow-x-auto px-4 py-2 pr-10 [-ms-overflow-style:none] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:px-6 sm:pr-12'
+        className='flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:px-6'
       >
       {items.map((item) => {
         const active = activeId === item.id;
@@ -131,17 +153,24 @@ export function FicheSommaireMobile({
         );
       })}
       </nav>
-      {canScrollRight ? (
-        <div
-          aria-hidden
-          data-testid='fiche-sommaire-scroll-hint'
-          className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-ij-bg via-ij-bg/90 to-transparent pl-8 pr-1'
+      {/* Emplacement à largeur fixe, toujours monté (correctif M2) :
+          la flèche devient invisible en fin de rangée sans changer la
+          largeur de la barre — aucun micro-saut de mise en page. */}
+      <div
+        aria-hidden
+        data-testid='fiche-sommaire-scroll-hint'
+        className='flex w-8 shrink-0 items-center pr-2'
+      >
+        <span
+          className={cn(
+            'flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow transition-opacity',
+            canScrollRight ? 'opacity-100' : 'invisible opacity-0',
+          )}
         >
-          <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow'>
-            <ChevronRight className='h-4 w-4' />
-          </span>
-        </div>
-      ) : null}
+          <ChevronRight className='h-4 w-4' />
+        </span>
+      </div>
+      </div>
     </div>
   );
 }

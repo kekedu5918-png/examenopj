@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
 import { FicheEssentiel } from '@/components/fondamentaux/fiche/FicheEssentiel';
 import { FicheAutoTestElements } from '@/components/infractions/FicheAutoTestElements';
+import { FicheParCoeurHero } from '@/components/infractions/FicheParCoeurHero';
 import { FicheRestitution } from '@/components/infractions/FicheRestitution';
 import { FicheSommaireMobile } from '@/components/infractions/FicheSommaireMobile';
 import { PeinesAggravantesList } from '@/components/infractions/PeinesAggravantesList';
@@ -26,7 +27,7 @@ import {
   plainInfractionName,
   resolveInfractionSlug,
 } from '@/utils/infraction-slug';
-import { FAMILY_BY_THEME } from '@/utils/public-infractions-catalog';
+import { FAMILY_BY_THEME, toPublicInfractionItem } from '@/utils/public-infractions-catalog';
 import { infractionSeoDescription, infractionSeoTitle } from '@/utils/seo-description';
 import { openGraphForPage } from '@/utils/seo-metadata';
 import { getSiteUrl } from '@/utils/site-url';
@@ -73,9 +74,27 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
   // Auto-test précoce (chantier 3) : discrimination matériel/moral sur
   // les éléments réels de la fiche, juste après leur lecture.
   const elementsTest = buildElementsRestitutionFiche(item);
+  // Segments mot pour mot du bloc « À savoir par cœur » (direction A,
+  // 2026-12-29) : SOURCE UNIQUE — le héros consomme le `motPourMot`
+  // PUBLIC, exactement celui des cartes de liste et du mode Par cœur
+  // (`toPublicInfractionItem`, extraction depuis le catalogue BRUT).
+  // Le lot initial extrayait les segments de la fiche ENRICHIE : sur
+  // 13 fiches (dont le Vol), le héros affichait d'autres segments que
+  // le Par cœur — le candidat apprenait une formulation et s'en faisait
+  // tester une autre (écart B1 de l'évaluation du 2026-12-29, corrigé).
+  // L'unicité des trois chemins est verrouillée fiche par fiche par
+  // `infractions-segments-garde.test.ts`. Aucun contenu réécrit.
+  // Couverture mesurée : 166 fiches complètes (matériel + moral),
+  // 2 partielles, 0 sans segment.
+  const rawItem = getInfractionsCatalog().find((i) => i.id === ficheId);
+  const parCoeurSegments = toPublicInfractionItem(item, rawItem).motPourMot;
+  const hasParCoeurHero =
+    parCoeurSegments.materiel.length > 0 || parCoeurSegments.moral.length > 0;
+
   // Sommaire unique de la fiche, partagé par la barre mobile sticky
   // (premier écran, chantier 6) et le sommaire latéral desktop.
   const sommaireItems = [
+    ...(hasParCoeurHero ? [{ id: 'a-savoir-par-coeur', label: 'À savoir par cœur' }] : []),
     ...(essentiel ? [{ id: 'fiche-essentiel', label: 'Essentiel' }] : []),
     { id: 'element-legal', label: 'Élément légal' },
     { id: 'element-materiel', label: 'Élément matériel' },
@@ -174,20 +193,43 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         className='mb-5 [&>span]:hidden [&>h1]:text-2xl [&>h1]:leading-snug sm:[&>h1]:text-4xl'
       />
 
+      {/* Direction A (2026-12-29) : le bloc « À savoir par cœur » ouvre
+          la fiche, dans le premier écran — les deux éléments étiquetés,
+          en segments restituables, avec les deux actions de révision.
+          Le sommaire met donc ce bloc en avant ; l'auto-test reste
+          atteignable en un tap depuis le bloc lui-même. */}
+      <div className={hasParCoeurHero ? 'mb-4' : undefined}>
+        <FicheParCoeurHero
+          materielSegments={parCoeurSegments.materiel}
+          moralSegments={parCoeurSegments.moral}
+          parCoeurHref={`/infractions?vue=mot-pour-mot&focus=${encodeURIComponent(slug)}`}
+          hasAutoTest={elementsTest.length > 0}
+        />
+      </div>
+
       <FicheSommaireMobile
         items={sommaireItems}
         highlightId={
-          elementsTest.length > 0
-            ? 'auto-test-elements'
-            : restitution.length > 0
-              ? 'verifie-que-tu-sais'
-              : undefined
+          hasParCoeurHero
+            ? 'a-savoir-par-coeur'
+            : elementsTest.length > 0
+              ? 'auto-test-elements'
+              : restitution.length > 0
+                ? 'verifie-que-tu-sais'
+                : undefined
         }
       />
 
       {essentiel ? (
         <div id='fiche-essentiel' className='scroll-mt-[7.75rem] lg:scroll-mt-24 [&>section]:mt-0'>
-          <FicheEssentiel essentiel={essentiel} />
+          {/* Avec le bloc par cœur, l'essentiel ne garde que Définition,
+              Tentative et Repère : la ligne « Éléments » est reprise par
+              le bloc (étiquetée, segmentée) et la ligne « Peine » part
+              dans le bloc de référence replié — aucun doublon. */}
+          <FicheEssentiel
+            essentiel={essentiel}
+            cles={hasParCoeurHero ? ['quoi', 'delai', 'piege'] : undefined}
+          />
         </div>
       ) : null}
 
@@ -225,36 +267,46 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
       <GlassCard padding='p-6' className='mt-5 space-y-6 text-base text-ij-text-subtle'>
         {item.peines && (item.peines.peineSimple || item.peines.aggravantes.length > 0) ? (
           <section id='peines' className='scroll-mt-[7.75rem] lg:scroll-mt-24'>
-            <h2 className='[font-family:Georgia,serif] text-base font-bold uppercase leading-snug tracking-wide text-ij-accent'>
-              Peines et circonstances aggravantes
-            </h2>
-            {/* Déduplication (chantier 3) : la peine simple n'apparaît
-                qu'UNE fois dans le corps de la fiche — dans l'essentiel
-                en tête de page (ligne « Peine »), son emplacement
-                canonique. Elle n'est répétée ici que si la fiche n'a
-                pas d'essentiel. */}
-            {!essentiel && item.peines.peineSimple ? (
-              <p className='mt-2 break-words text-ij-text'>
-                <span className='font-semibold'>Peine simple : </span>
-                {item.peines.peineSimple}
-              </p>
-            ) : null}
-            {item.peines.aggravantes.length > 0 ? (
-              <details className='mt-3 rounded-xl border border-ij-border bg-ij-bg'>
-                <summary className='flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ij-text-subtle [&::-webkit-details-marker]:hidden'>
-                  <span>
-                    Circonstances aggravantes ({item.peines.aggravantes.length}) — référence, à
-                    consulter, pas par cœur
-                  </span>
-                  <span aria-hidden className='shrink-0 text-ij-text-subtle'>
-                    ▾
-                  </span>
-                </summary>
-                <div className='border-t border-ij-border px-4 py-3 text-sm'>
-                  <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
-                </div>
-              </details>
-            ) : null}
+            {/* Direction A (2026-12-29), règle de Kevin : les peines ne
+                sont PAS à apprendre par cœur — elles sortent du premier
+                écran et vivent dans un bloc de référence REPLIÉ, peine
+                simple et circonstances aggravantes ensemble, comme la
+                prévisualisation validée. La peine simple n'apparaît
+                qu'ici (une seule fois dans la fiche) : l'essentiel ne
+                la porte plus quand le bloc par cœur est présent.
+                Contenu inchangé, seule la place change. */}
+            <details className='rounded-xl border border-ij-border bg-ij-bg'>
+              <summary className='flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ij-text-subtle [&::-webkit-details-marker]:hidden'>
+                <span>
+                  Peine et circonstances aggravantes
+                  {item.peines.aggravantes.length > 0
+                    ? ` (${item.peines.aggravantes.length})`
+                    : ''}{' '}
+                  — référence, pas par cœur
+                </span>
+                <span aria-hidden className='shrink-0 text-ij-text-subtle'>
+                  ▾
+                </span>
+              </summary>
+              <div className='border-t border-ij-border px-4 py-3'>
+                {item.peines.peineSimple ? (
+                  <p className='break-words text-ij-text'>
+                    <span className='font-semibold'>Peine simple : </span>
+                    {item.peines.peineSimple}
+                  </p>
+                ) : null}
+                {item.peines.aggravantes.length > 0 ? (
+                  <div className={item.peines.peineSimple ? 'mt-3' : undefined}>
+                    <h3 className='text-sm font-semibold text-ij-text'>
+                      Circonstances aggravantes ({item.peines.aggravantes.length})
+                    </h3>
+                    <div className='mt-2 text-sm'>
+                      <PeinesAggravantesList aggravantes={item.peines.aggravantes} />
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </details>
           </section>
         ) : null}
         <p className='border-t border-ij-border pt-4 text-xs leading-relaxed text-ij-text-subtle'>
