@@ -417,7 +417,6 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
       score: pct,
       correctAnswers: correct,
       totalQuestions: total,
-      xpGained: correct * 10,
       mistakeTopics: [],
       mistakeIds,
     });
@@ -473,7 +472,6 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
           score={sessionResult.score}
           totalQuestions={sessionResult.totalQuestions}
           correctAnswers={sessionResult.correctAnswers}
-          xpGained={sessionResult.xpGained}
           streakAfter={streakDays}
           isPersonalBest={lastQuizPersonalBest}
           mistakeTopics={sessionResult.mistakeTopics}

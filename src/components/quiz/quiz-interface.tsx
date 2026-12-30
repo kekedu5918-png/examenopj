@@ -18,7 +18,6 @@ export type QuizMcqSessionResult = {
   score: number;
   correctAnswers: number;
   totalQuestions: number;
-  xpGained: number;
   mistakeTopics: string[];
   mistakeIds?: string[];
 };
@@ -38,8 +37,6 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
   const reduceMotion = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
-  const [lives, setLives] = useState(3);
-  const [xpGained, setXpGained] = useState(0);
   const [mistakeTopics, setMistakeTopics] = useState<string[]>([]);
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
   const [answerStreak, setAnswerStreak] = useState(0);
@@ -53,19 +50,18 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
     if (!q) return;
 
     const newCorrect = correctCount + (isCorrect ? 1 : 0);
-    const newXp = xpGained + (isCorrect ? 10 : 0);
     const newMistakes =
       !isCorrect && !mistakeTopics.includes(q.domaine)
         ? [...mistakeTopics, q.domaine]
         : mistakeTopics;
 
     setCorrectCount(newCorrect);
-    setXpGained(newXp);
     setAnswerStreak((v) => (isCorrect ? v + 1 : 0));
     const newMistakeIds = !isCorrect && !mistakeIds.includes(q.id) ? [...mistakeIds, q.id] : mistakeIds;
     if (!isCorrect) setMistakeIds(newMistakeIds);
     if (!isCorrect) {
-      setLives((l) => Math.max(0, l - 1));
+      // Zéro punition : une erreur alimente la file d'erreurs et le
+      // re-test différé ; elle ne retire rien et n'arrête pas la session.
       setMistakeTopics(newMistakes);
     }
 
@@ -75,7 +71,6 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
         score,
         correctAnswers: newCorrect,
         totalQuestions: total,
-        xpGained: newXp,
         mistakeTopics: newMistakes,
         mistakeIds: newMistakeIds,
       });
@@ -98,8 +93,7 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
       <SessionProgress
         current={index + 1}
         total={total}
-        lives={lives}
-        xpGained={xpGained}
+        correctCount={correctCount}
         streak={streak}
         answerStreak={answerStreak}
         onQuit={onQuit}
@@ -124,8 +118,6 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
           <QuizCard
             question={q.question}
             options={q.options}
-            questionNumber={index + 1}
-            totalQuestions={total}
             onSubmit={(selectedIndex) =>
               submitQuizAnswer({ sessionToken, questionId: q.id, selectedIndex })
             }

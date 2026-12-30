@@ -34,8 +34,6 @@ function renderCard(onAnswer = vi.fn()) {
     <QuizCard
       question="Question de test ?"
       options={['Réponse A', 'Réponse B']}
-      questionNumber={1}
-      totalQuestions={2}
       onSubmit={onSubmit}
       onAnswer={onAnswer}
     />,
@@ -64,9 +62,11 @@ describe('QuizCard — feedback fluide sans délai d’interaction', () => {
     expect(onAnswer).toHaveBeenCalledWith(true, 0);
   });
 
-  it('aria du feedback inchangé : libellés et progression toujours présents', async () => {
+  it('aria du feedback inchangé ; aucune barre dans la carte (barre unique dans SessionProgress)', async () => {
     renderCard();
-    expect(screen.getByRole('progressbar').getAttribute('aria-label')).toBe('Question 1 sur 2');
+    // Lot 2 : la progression ne s'affiche qu'une fois, dans l'en-tête de
+    // session — QuizCard ne rend plus ni barre ni compteur.
+    expect(screen.queryByRole('progressbar')).toBeNull();
     expect(screen.getByRole('group', { name: 'Choix de réponse' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Réponse B/ }));
     await waitFor(() => expect(screen.getByTestId('quiz-feedback')).toBeTruthy());

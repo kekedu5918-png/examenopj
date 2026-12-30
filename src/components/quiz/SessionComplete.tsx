@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { BookOpen, CheckCircle2, Flame, RotateCcw, Target, TrendingDown, TrendingUp, Trophy, Zap } from 'lucide-react';
+import { BookOpen, CheckCircle2, Flame, RotateCcw, Target, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 
 import { SessionReturnPanel } from '@/components/session/SessionReturnPanel';
 import { Button } from '@/components/ui/button';
@@ -14,7 +14,6 @@ export interface SessionCompleteProps {
   score: number;
   totalQuestions: number;
   correctAnswers: number;
-  xpGained: number;
   streakAfter: number;
   isPersonalBest: boolean;
   mistakeTopics?: string[];
@@ -37,7 +36,7 @@ function mentionForScore(score: number): { text: string; Icon: typeof Trophy; cl
 }
 
 export function SessionComplete({
-  score, totalQuestions, correctAnswers, xpGained, streakAfter,
+  score, totalQuestions, correctAnswers, streakAfter,
   isPersonalBest, mistakeTopics, deltaVsPrevious = null, mistakesQueued = 0,
   retour, reviewBlockedByQuota = false, onContinue, onReviewMistakes,
 }: SessionCompleteProps) {
@@ -93,14 +92,16 @@ export function SessionComplete({
         </motion.p>
       ) : null}
 
-      <dl className="mt-6 grid w-full grid-cols-3 gap-2 text-center">
+      {/*
+        Pas de « points de session » ici : le compteur local (+10 par bonne
+        réponse) était une seconde monnaie, déconnectée de l'XP réel —
+        calculé et crédité côté serveur (règles `XP_RULES.quizSession`) et
+        lisible au dashboard / page progression. Source unique (Lot 2).
+      */}
+      <dl className="mt-6 grid w-full grid-cols-2 gap-2 text-center">
         <div className="rounded-2xl border border-ij-border bg-ij-surface px-2 py-3">
           <dt className="text-[11px] font-semibold uppercase tracking-wide text-ij-text-subtle">Bonnes réponses</dt>
           <dd className="mt-1 text-lg font-black tabular-nums">{correctAnswers}/{totalQuestions}</dd>
-        </div>
-        <div className="rounded-2xl border border-ij-border bg-ij-surface px-2 py-3">
-          <dt className="text-[11px] font-semibold uppercase tracking-wide text-ij-text-subtle">Points de session</dt>
-          <dd className="mt-1 inline-flex items-center gap-1 text-lg font-black tabular-nums text-ij-accent"><Zap className="h-4 w-4" aria-hidden />+{xpGained}</dd>
         </div>
         <div className="rounded-2xl border border-ij-border bg-ij-surface px-2 py-3">
           <dt className="text-[11px] font-semibold uppercase tracking-wide text-ij-text-subtle">Vs session précédente</dt>
@@ -108,7 +109,7 @@ export function SessionComplete({
             {deltaVsPrevious == null ? '—' : (
               <span className={cn('inline-flex items-center gap-1', deltaVsPrevious >= 0 ? 'text-ij-accent' : 'text-ij-danger')}>
                 {deltaVsPrevious >= 0 ? <TrendingUp className="h-4 w-4" aria-hidden /> : <TrendingDown className="h-4 w-4" aria-hidden />}
-                {deltaVsPrevious > 0 ? '+' : ''}{deltaVsPrevious} pts
+                {deltaVsPrevious > 0 ? '+' : ''}{deltaVsPrevious} %
               </span>
             )}
           </dd>
@@ -154,7 +155,7 @@ export function SessionComplete({
                   }
               : {
                   label: 'Choisir la prochaine session',
-                  detail: 'Points de session : ils comptent pour cette session uniquement et ne se cumulent pas.',
+                  detail: 'Aucune erreur sur cette session : rien à retravailler, ta progression est enregistrée.',
                   onClick: onContinue,
                 }
           }

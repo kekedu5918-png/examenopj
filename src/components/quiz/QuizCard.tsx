@@ -18,8 +18,6 @@ import { cn } from '@/utils/cn';
 export interface QuizCardProps {
   question: string;
   options: string[];
-  questionNumber: number;
-  totalQuestions: number;
   /**
    * Correction serveur : la bonne réponse et l'explication ne sont
    * connues du client qu'après l'envoi du choix.
@@ -31,8 +29,6 @@ export interface QuizCardProps {
 export function QuizCard({
   question,
   options,
-  questionNumber,
-  totalQuestions,
   onSubmit,
   onAnswer,
 }: QuizCardProps) {
@@ -47,8 +43,6 @@ export function QuizCard({
   const article = feedback?.article ?? undefined;
 
   const isCorrectChoice = answered && feedback.isCorrect;
-  const progressPct =
-    totalQuestions > 0 ? Math.min(100, (questionNumber / totalQuestions) * 100) : 0;
 
   async function handleOptionClick(index: number) {
     if (answered || submitting) return;
@@ -74,33 +68,11 @@ export function QuizCard({
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-medium text-ij-text-subtle">
-          <span className="tabular-nums">
-            {questionNumber}/{totalQuestions}
-          </span>
-        </div>
-        <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-ij-surface-3 ring-1 ring-ij-border"
-          role="progressbar"
-          aria-valuenow={Math.round(progressPct)}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`Question ${questionNumber} sur ${totalQuestions}`}
-        >
-          <motion.div
-            className="h-full w-full origin-left rounded-full bg-ij-accent"
-            initial={false}
-            animate={{ scaleX: progressPct / 100 }}
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : { type: 'spring', stiffness: 120, damping: 22, mass: 0.8 }
-            }
-          />
-        </div>
-      </div>
-
+      {/*
+        Pas de barre ni de compteur ici : la progression de session
+        s'affiche une seule fois, dans l'en-tête `SessionProgress`
+        (barre unique — Lot 2, zéro punition / source unique).
+      */}
       <div>
         <p className="[font-family:Georgia,serif] text-[22px] font-normal leading-[1.3] text-ij-text md:text-[28px]">
           {question}

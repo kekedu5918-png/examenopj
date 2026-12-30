@@ -35,11 +35,17 @@ export function FreemiumDailyQuotaProgress({
         ))}
       </div>
       <p className='text-center text-sm font-medium text-ij-text'>{label}</p>
+      {/*
+        Un libellé par état : le compteur ci-dessus décrit l'état gratuit
+        actuel ; l'illimité est attribué nommément à l'accès complet, pour
+        ne plus lire « 0 / 5 » et « illimité » comme un même état.
+      */}
       <p className='text-center text-xs text-ij-text-subtle'>
+        Avec l’
         <Link href='/pricing' className='font-semibold text-ij-accent underline-offset-2 hover:underline'>
-          Accès complet
+          accès complet
         </Link>{' '}
-        : illimité.
+        : {unit === 'quiz' ? 'questions' : 'flashcards'} illimitées, sans compteur.
       </p>
     </div>
   );

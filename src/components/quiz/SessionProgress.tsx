@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, Flame, Heart, Zap } from 'lucide-react';
+import { ArrowLeft, Check, Flame } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -18,25 +18,26 @@ import { cn } from '@/utils/cn';
 export interface SessionProgressProps {
   current: number;
   total: number;
-  lives: number;
-  xpGained: number;
+  /** Bonnes réponses depuis le début de la session (score de session, en réponses — pas une monnaie). */
+  correctCount: number;
   streak: number;
   answerStreak?: number;
   onQuit: () => void;
 }
 
-function usePrevious<T>(value: T): T | undefined {
-  const ref = useRef<T | undefined>(undefined);
-  const prev = ref.current;
-  ref.current = value;
-  return prev;
-}
-
+/**
+ * En-tête de session de quiz — zéro punition (Lot 2 du plan Duolingo/Apple).
+ *
+ * Une seule barre de progression (celle-ci), le score de session en bonnes
+ * réponses et la série. Aucune vie, aucun cœur, aucun compteur de points
+ * local : l'XP réel est calculé et crédité côté serveur (règles
+ * `XP_RULES.quizSession` via `recordQuizHabit`) et se lit au dashboard et
+ * sur la page progression — jamais en double ici.
+ */
 export function SessionProgress({
   current,
   total,
-  lives,
-  xpGained,
+  correctCount,
   streak,
   answerStreak = 0,
   onQuit,
@@ -44,26 +45,13 @@ export function SessionProgress({
   const reduceMotion = useReducedMotion();
   const [quitOpen, setQuitOpen] = useState(false);
 
-  const livesClamped = Math.min(3, Math.max(0, Math.floor(lives)));
-  const prevLives = usePrevious(livesClamped);
-  const [shakeKey, setShakeKey] = useState(0);
-
   const progressPct = total > 0 ? Math.min(100, (current / total) * 100) : 0;
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    if (prevLives === undefined) return;
-    if (livesClamped < prevLives) {
-      setShakeKey((k) => k + 1);
-    }
-  }, [livesClamped, prevLives, reduceMotion]);
 
   const easeOut = [0.22, 1, 0.36, 1] as const;
   const headerTransition = reduceMotion ? { duration: 0 } : { duration: 0.3, ease: easeOut };
   const barTransition = reduceMotion
     ? { duration: 0 }
     : { type: 'spring' as const, stiffness: 120, damping: 22, mass: 0.85 };
-  const shakeTransition = reduceMotion ? { duration: 0 } : { duration: 0.45, ease: easeOut };
 
   function handleQuitConfirm() {
     setQuitOpen(false);
@@ -115,67 +103,14 @@ export function SessionProgress({
           </p>
         </div>
 
-        <motion.div
-          key={shakeKey}
-          initial={false}
-          animate={
-            reduceMotion
-              ? { x: 0 }
-              : {
-                  x: [0, -5, 5, -4, 4, -2, 2, 0],
-                }
-          }
-          transition={shakeTransition}
-          className="flex shrink-0 items-center gap-2 md:gap-3"
-        >
-          <div
-            className="flex items-center gap-0.5"
+        <div className="flex shrink-0 items-center gap-2 md:gap-3">
+          <span
+            className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-ij-accent md:text-xs"
             role="img"
-            aria-label={`${livesClamped} vie${livesClamped > 1 ? 's' : ''} sur 3`}
+            aria-label={`${correctCount} bonne${correctCount > 1 ? 's' : ''} réponse${correctCount > 1 ? 's' : ''} dans cette session`}
           >
-            {[0, 1, 2].map((i) => {
-              const full = i < livesClamped;
-              const wasFull = prevLives !== undefined && i < prevLives;
-              const justLost =
-                prevLives !== undefined && wasFull && !full && i === prevLives - 1;
-
-              return (
-                <motion.span
-                  key={i}
-                  initial={false}
-                  animate={
-                    reduceMotion
-                      ? { scale: 1, opacity: full ? 1 : 0.35 }
-                      : justLost
-                        ? { scale: [1, 0, 0], opacity: [1, 0, 0] }
-                        : { scale: full ? 1 : 0.85, opacity: full ? 1 : 0.35 }
-                  }
-                  transition={
-                    reduceMotion
-                      ? { duration: 0 }
-                      : justLost
-                        ? { duration: 0.35, times: [0, 0.55, 1], ease: 'easeInOut' }
-                        : { type: 'spring', stiffness: 420, damping: 28 }
-                  }
-                  className="inline-flex"
-                >
-                  <Heart
-                    className={cn(
-                      'h-4 w-4 md:h-[18px] md:w-[18px]',
-                      full
-                        ? 'fill-ij-accent text-ij-accent'
-                        : 'fill-none text-ij-text-subtle opacity-80',
-                    )}
-                    strokeWidth={full ? 0 : 1.75}
-                    aria-hidden
-                  />
-                </motion.span>
-              );
-            })}
-          </div>
-
-          <span className="inline-flex items-center gap-0.5 font-mono text-[11px] font-semibold tabular-nums text-ij-accent md:text-xs" role="img" aria-label={`${xpGained} points de session, non cumulés`}>
-            <Zap className="h-3.5 w-3.5" aria-hidden />{xpGained} pts
+            <Check className="h-3.5 w-3.5" aria-hidden />
+            {correctCount}
           </span>
           {answerStreak >= 5 ? (
             <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold tabular-nums text-ij-success md:text-xs" role="img" aria-label={`${answerStreak} bonnes réponses d'affilée`}>
@@ -191,7 +126,7 @@ export function SessionProgress({
               <Flame className="inline h-3.5 w-3.5" aria-hidden />{streak}
             </span>
           ) : null}
-        </motion.div>
+        </div>
       </motion.header>
 
       <Dialog open={quitOpen} onOpenChange={setQuitOpen}>

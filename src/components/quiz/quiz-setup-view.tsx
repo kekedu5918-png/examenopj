@@ -106,12 +106,18 @@ export function QuizSetupView(props: QuizSetupViewProps) {
             ) : null}
             {/* État désactivé : jamais d'opacité sur le bouton plein (le texte
                 blanc sur vert délavé tombait à 2,08:1) — fond gris-vert clair
-                et texte #3f4a45, lisibles (~7,5:1) et clairement inactifs. */}
+                et texte #3f4a45, lisibles (~7,5:1) et clairement inactifs.
+                Les couleurs lisibles sont portées par l'état de BASE et le
+                look accent par les variantes `enabled:` — jamais l'inverse :
+                le contraste de l'état désactivé ne dépend ainsi d'aucune
+                surcharge de variante. Le blanc-sur-presque-blanc mesuré par
+                la CI du head e64f1f74 (1,02:1 sur ce bouton désactivé)
+                devient structurellement impossible. */}
             <button
               type='button'
               onClick={onLaunch}
               disabled={poolLoading || poolPreviewLength === 0}
-              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white transition enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
+              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-disabled-bg px-6 py-3.5 text-base font-bold text-ij-disabled-text transition enabled:bg-ij-accent enabled:text-white enabled:hover:opacity-95 disabled:cursor-not-allowed'
             >
               <Play className='h-5 w-5' aria-hidden /> {poolLoading ? 'Lancer la session' : `Lancer · ~${minutes} min`}
             </button>
