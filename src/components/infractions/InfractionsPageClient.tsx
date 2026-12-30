@@ -8,14 +8,23 @@ import {
   useRef,
   useState,
 } from 'react';
+import Link from 'next/link';
 import { RotateCcw } from 'lucide-react';
 
 import { ContentReviewStrip } from '@/components/content/ContentReviewStrip';
+import {
+  deriveFicheProgression,
+  type FicheProgressionState,
+  shouldShowProgression,
+  summarizeProgression,
+} from '@/components/infractions/fiche-progression';
 import { InfractionCard } from '@/components/infractions/InfractionCard';
 import { InfractionsControlBar } from '@/components/infractions/InfractionsControlBar';
 import { InfractionsMotPourMot } from '@/components/infractions/InfractionsMotPourMot';
+import { InfractionsProgressionSummary } from '@/components/infractions/InfractionsProgressionSummary';
 import { InfractionsTable } from '@/components/infractions/InfractionsTable';
 import { useInfractionMaitrise } from '@/components/infractions/use-infraction-maitrise';
+import { useParCoeurProgression } from '@/components/infractions/use-par-coeur-progression';
 import { type InfractionsViewMode, parseInfractionsVue, ViewToggle } from '@/components/infractions/ViewToggle';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
@@ -112,6 +121,27 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
   const debouncedQuery = useDebouncedValue(query, 150);
   const shouldReduceMotion = usePrefersReducedMotion();
   const maitrise = useInfractionMaitrise();
+  // Progression Par cœur (preuves différées SM-2) : le planning n'est
+  // exposé que pour un compte connecté confirmé ; sinon aucun état.
+  const parCoeurProgression = useParCoeurProgression();
+  const progressionSummary = useMemo(
+    () =>
+      parCoeurProgression.accountSchedule
+        ? summarizeProgression(
+            catalog.map((i) => i.id),
+            parCoeurProgression.accountSchedule,
+          )
+        : null,
+    [catalog, parCoeurProgression.accountSchedule],
+  );
+  const showProgression = shouldShowProgression(parCoeurProgression.status, progressionSummary);
+  const getProgression = useMemo(() => {
+    if (!showProgression || !parCoeurProgression.accountSchedule) {
+      return (_id: string): FicheProgressionState | null => null;
+    }
+    const schedule = parCoeurProgression.accountSchedule;
+    return (id: string): FicheProgressionState | null => deriveFicheProgression(schedule[id]);
+  }, [showProgression, parCoeurProgression.accountSchedule]);
 
   const slugMap = useMemo(() => new Map(catalog.map((i) => [i.id, i.slug])), [catalog]);
   // Liens profonds : ?focus=<slug> (vue Tableau, recherche) et l'ancien
@@ -329,17 +359,50 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           </p>
         </div>
         {/* Progression personnelle seulement si elle existe : un visiteur
-            qui n’a encore rien coché ne voit aucun compteur ici — le seul
-            compteur de la page est celui de la zone de contrôles. */}
-        {masteredCount > 0 ? (
-          <div className='flex min-w-[11rem] flex-1 items-center gap-2 sm:max-w-xs' aria-label='Maîtrise'>
-            <span className='shrink-0 text-sm font-bold text-ij-text'>Maîtrisées</span>
-            <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-ij-surface-3' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
-              <div className='h-full w-full origin-left rounded-full bg-ij-success transition-transform duration-500 motion-reduce:transition-none' style={{ transform: `scaleX(${masteredPct / 100})` }} />
-            </div>
-            <span className='shrink-0 text-sm font-black tabular-nums text-ij-text'>
-              {masteredCount}<span className='text-ij-text-subtle'>/{catalog.length}</span> · {masteredPct}%
-            </span>
+            qui n’a encore rien travaillé ne voit aucun compteur ici — le
+            seul compteur de la page est celui de la zone de contrôles.
+            Lot « progression visible » (2026-12-30) : le compteur Par
+            cœur (preuves différées SM-2) s'affiche dès qu'un compte
+            connecté a travaillé au moins une fiche ; le visiteur
+            anonyme reçoit à la place l'invitation à se connecter. */}
+        {showProgression || masteredCount > 0 || parCoeurProgression.status === 'visitor' ? (
+          <div
+            className={
+              // Avec le compteur d'ensemble, la zone passe en pleine
+              // largeur sous le titre sur mobile (évaluation du lot,
+              // D2 : à côté du titre, le libellé était coupé et le bloc
+              // flottait au-dessus) ; dès `sm`, elle retrouve la colonne
+              // latérale historique, comme la barre « Maîtrisées » seule.
+              showProgression
+                ? 'flex min-w-[11rem] flex-1 basis-full flex-col gap-2 sm:basis-auto sm:max-w-xs'
+                : 'flex min-w-[11rem] flex-1 flex-col gap-2 sm:max-w-xs'
+            }
+          >
+            {showProgression && progressionSummary ? (
+              <InfractionsProgressionSummary summary={progressionSummary} />
+            ) : null}
+            {parCoeurProgression.status === 'visitor' ? (
+              <p className='text-xs leading-snug text-ij-text-subtle'>
+                <Link
+                  href='/connexion'
+                  className='font-semibold text-ij-accent underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+                >
+                  Connecte-toi
+                </Link>{' '}
+                pour suivre ta progression fiche par fiche.
+              </p>
+            ) : null}
+            {masteredCount > 0 ? (
+              <div className='flex items-center gap-2' aria-label='Maîtrise'>
+                <span className='shrink-0 text-sm font-bold text-ij-text'>Maîtrisées</span>
+                <div className='h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-ij-surface-3' role='progressbar' aria-valuenow={masteredPct} aria-valuemin={0} aria-valuemax={100} aria-label='Infractions maîtrisées'>
+                  <div className='h-full w-full origin-left rounded-full bg-ij-success transition-transform duration-500 motion-reduce:transition-none' style={{ transform: `scaleX(${masteredPct / 100})` }} />
+                </div>
+                <span className='shrink-0 text-sm font-black tabular-nums text-ij-text'>
+                  {masteredCount}<span className='text-ij-text-subtle'>/{catalog.length}</span> · {masteredPct}%
+                </span>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -382,6 +445,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         maitriseReady={maitrise.ready}
         hasMaitrise={maitrise.has}
         toggleMaitrise={maitrise.toggle}
+        getProgression={getProgression}
       />
 
       <ContentReviewStrip className='mt-6 hidden md:block' />
@@ -425,6 +489,7 @@ function InfractionsListView({
   slugMap,
   shouldReduceMotion,
   hasMaitrise,
+  getProgression,
 }: {
   filtered: PublicInfractionSummaryItem[];
   focusId: string | null;
@@ -432,6 +497,7 @@ function InfractionsListView({
   slugMap: Map<string, string>;
   shouldReduceMotion: boolean;
   hasMaitrise: (id: string) => boolean;
+  getProgression: (id: string) => FicheProgressionState | null;
 }) {
   useEffect(() => {
     if (!focusId) return;
@@ -462,6 +528,7 @@ function InfractionsListView({
           focused={focusId === item.id}
           reducedMotion={shouldReduceMotion}
           mastered={hasMaitrise(item.id)}
+          progression={getProgression(item.id)}
         />
       ))}
     </div>
@@ -480,6 +547,7 @@ function InfractionsViewBody({
   maitriseReady,
   hasMaitrise,
   toggleMaitrise,
+  getProgression,
 }: {
   vue: InfractionsViewMode;
   filtered: PublicInfractionSummaryItem[];
@@ -492,6 +560,7 @@ function InfractionsViewBody({
   maitriseReady: boolean;
   hasMaitrise: (id: string) => boolean;
   toggleMaitrise: (id: string) => void;
+  getProgression: (id: string) => FicheProgressionState | null;
 }) {
   return (
     <>
@@ -509,6 +578,7 @@ function InfractionsViewBody({
           slugMap={slugMap}
           shouldReduceMotion={shouldReduceMotion}
           hasMaitrise={hasMaitrise}
+          getProgression={getProgression}
         />
       ) : null}
     </>

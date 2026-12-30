@@ -41,6 +41,16 @@ test.describe('/infractions — contrôles uniques + cartes sommaires', () => {
     await expect(ficheLink).toHaveAttribute('href', /^\/infractions\/[a-z0-9-]+$/);
   });
 
+  test('visiteur anonyme : aucun état de progression inventé (lot progression visible)', async ({ page }) => {
+    await gotoInfractions(page);
+    await expect(page.getByTestId('infraction-card').first()).toBeVisible({ timeout: 30_000 });
+    // L'état de progression n'existe que pour un compte connecté avec
+    // des données SM-2 réelles : en anonyme, ni puce d'état sur les
+    // cartes, ni compteur d'ensemble — la liste reste celle d'avant.
+    await expect(page.getByTestId('infraction-card-progression')).toHaveCount(0);
+    await expect(page.getByTestId('infractions-progression-summary')).toHaveCount(0);
+  });
+
   test('axe : pas de violation serious/critical', async ({ page }) => {
     await gotoInfractions(page);
     await expectNoSeriousA11yViolations(page, '/infractions');

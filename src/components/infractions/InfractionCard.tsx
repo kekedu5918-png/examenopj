@@ -1,9 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { Check, ChevronRight } from 'lucide-react';
+import { Check, ChevronRight, Circle, CircleDot, RotateCcw } from 'lucide-react';
 
 import { FlashcardRichText } from '@/components/flashcards/flashcard-rich-text';
+import {
+  FICHE_PROGRESSION_LABEL,
+  type FicheProgressionState,
+} from '@/components/infractions/fiche-progression';
 import { PriorityDots } from '@/components/infractions/InfractionsTable';
 import type { PublicInfractionSummaryItem } from '@/data/infractions-public';
 import { cn } from '@/utils/cn';
@@ -24,6 +28,27 @@ type Props = {
   focused: boolean;
   reducedMotion: boolean;
   mastered: boolean;
+  /**
+   * État de progression fondé sur les preuves différées (SM-2 Par
+   * cœur) — lot « progression visible dans la liste » (2026-12-30).
+   * `null`/absent = aucun état affiché : visiteur anonyme, compte sans
+   * donnée, ou synchronisation indisponible. On ne montre que du réel.
+   */
+  progression?: FicheProgressionState | null;
+};
+
+const PROGRESSION_ICON: Record<FicheProgressionState, typeof Check> = {
+  ancree: Check,
+  'a-retester': RotateCcw,
+  'en-cours': CircleDot,
+  'jamais-ouverte': Circle,
+};
+
+const PROGRESSION_CLASS: Record<FicheProgressionState, string> = {
+  ancree: 'text-ij-success',
+  'a-retester': 'text-ij-warning-deep',
+  'en-cours': 'text-ij-accent',
+  'jamais-ouverte': 'text-ij-text-subtle',
 };
 
 /**
@@ -55,7 +80,7 @@ type Props = {
  * au-dessus, reste cliquable : un tap pour la fiche, un tap pour le
  * Par cœur ciblé.
  */
-export function InfractionCard({ item, ficheHref, focused, reducedMotion, mastered }: Props) {
+export function InfractionCard({ item, ficheHref, focused, reducedMotion, mastered, progression }: Props) {
   const nature = getInfractionNature(item);
   const priorite = PRIORITE_META[getPriorite(item)];
   const materiel = abbreviateCardSegments(item.motPourMot?.materiel ?? []);
@@ -131,7 +156,29 @@ export function InfractionCard({ item, ficheHref, focused, reducedMotion, master
             <PriorityDots item={item} />
             <span className='font-semibold text-ij-text'>{priorite.label}</span>
           </span>
-          {mastered ? (
+          {progression ? (
+            <span
+              data-testid='infraction-card-progression'
+              data-state={progression}
+              className={`inline-flex items-center gap-1 font-semibold ${PROGRESSION_CLASS[progression]}`}
+            >
+              <span aria-hidden className='text-ij-border'>·</span>
+              {(() => {
+                const Icon = PROGRESSION_ICON[progression];
+                return <Icon className='h-3.5 w-3.5' aria-hidden />;
+              })()}
+              {FICHE_PROGRESSION_LABEL[progression]}
+            </span>
+          ) : null}
+          {/* Quand l'état de progression (preuves SM-2) est affiché, il
+              est la seule voix de progression de la carte : la coche
+              déclarative « Maîtrisée » ne s'y ajoute pas — « Jamais
+              ouverte » et « Maîtrisée » ne doivent jamais se contredire
+              sur la même carte (évaluation du lot, D1). La coche reste
+              affichée dès qu'aucun état n'est montré, et son compteur
+              d'en-tête ainsi que ses bascules (Tableau, Par cœur) sont
+              inchangés. */}
+          {mastered && !progression ? (
             <span className='inline-flex items-center gap-1 font-semibold text-ij-success'>
               <span aria-hidden className='text-ij-border'>·</span>
               <Check className='h-3.5 w-3.5' aria-hidden />
