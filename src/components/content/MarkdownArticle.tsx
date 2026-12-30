@@ -18,6 +18,22 @@ type HastNode = {
   children?: HastNode[];
 };
 
+/**
+ * Ancre de section d'un titre de fiche (lot exceptionnel 2026-12-30) :
+ * minuscules, décomposition NFD sans diacritiques, toute suite de
+ * caractères hors [a-z0-9] devient un seul '-', '-' de bord retirés.
+ * C'est le format que la banque quiz Fondamentaux référence dans
+ * `ficheSection` (lien « Revoir la fiche » après réponse).
+ */
+export function headingAnchorId(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 function nodeText(node: HastNode | undefined): string {
   if (!node) return '';
   if (node.type === 'text') return node.value ?? '';
@@ -64,6 +80,20 @@ function markdownTable(node: HastNode | undefined) {
 
 const components: Components = {
   table: ({ node }) => markdownTable(node as HastNode | undefined),
+  // Ancres de section pour le lien « Revoir la fiche » du quiz
+  // Fondamentaux : seul l'attribut `id` est ajouté, aucun changement
+  // de rendu (les styles prose ciblent les éléments h2/h3 eux-mêmes).
+  // h1 inclus : deux fiches (infractions numériques, session 2026) n'ont
+  // que leur titre H1 comme section adressable.
+  h1: ({ node, children }) => (
+    <h1 id={headingAnchorId(nodeText(node as HastNode | undefined))}>{children}</h1>
+  ),
+  h2: ({ node, children }) => (
+    <h2 id={headingAnchorId(nodeText(node as HastNode | undefined))}>{children}</h2>
+  ),
+  h3: ({ node, children }) => (
+    <h3 id={headingAnchorId(nodeText(node as HastNode | undefined))}>{children}</h3>
+  ),
 };
 
 export function MarkdownArticle({ markdown, className }: Props) {

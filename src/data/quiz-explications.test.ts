@@ -4,7 +4,9 @@ import { quizQuestions } from '@/data/quiz-questions';
 
 describe('explications du quiz', () => {
   it('chaque question servie a une explication non vide', () => {
-    expect(quizQuestions.length).toBe(252);
+    // 252 questions historiques + 359 de la banque Fondamentaux (lot
+    // exceptionnel, 2026-12-30), toutes conservées par le filtre cadre légal.
+    expect(quizQuestions.length).toBe(611);
     const sans = quizQuestions.filter((q) => !q.explication?.trim());
     expect(sans.map((q) => q.id)).toEqual([]);
   });

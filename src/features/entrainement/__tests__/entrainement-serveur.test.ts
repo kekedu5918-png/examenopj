@@ -416,12 +416,18 @@ describe('distribution sans réponse avant réponse', () => {
 
 describe('rééquilibrage des thèmes', () => {
   it('chaque thème du quiz compte au moins 10 questions après renfort', () => {
+    // Depuis le lot exceptionnel (2026-12-30), la banque Fondamentaux ajoute
+    // les 46 chapitres du programme dans un espace de numérotation distinct
+    // (theme = 100 + chapitre de la fiche, voir themes-public.ts) : 61 thèmes
+    // au total. Les 15 thèmes historiques gardent leur plancher de
+    // 10 questions ; les chapitres fondamentaux portent au minimum les
+    // questions de leur fiche (≥ 5).
     const counts = countByTheme(quizQuestions);
-    expect(counts).toHaveLength(15);
+    expect(counts).toHaveLength(61);
     for (const { numero, count } of counts) {
-      expect(count, `thème ${numero}`).toBeGreaterThanOrEqual(10);
+      expect(count, `thème ${numero}`).toBeGreaterThanOrEqual(numero <= 15 ? 10 : 5);
     }
-    expect(quizQuestions).toHaveLength(252);
+    expect(quizQuestions).toHaveLength(611);
   });
 
   it('flashcards : aucun thème du programme sans carte', () => {

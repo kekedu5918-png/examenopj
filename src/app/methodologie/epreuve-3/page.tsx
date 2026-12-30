@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 import { OralSection } from '@/components/methodo/MethodoSections';
-import { DecoupageTemps, MethodoPage, Triptyque } from '@/components/methodologie/MethodoUi';
+import { BaremeVisuel, DecoupageTemps, FriseMethode, MethodoPage, Triptyque } from '@/components/methodologie/MethodoUi';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { getContentAccess } from '@/features/access/get-content-access';
-import { DECOUPAGE_ORAL_PREP } from '@/features/methodologie/data';
+import { DECOUPAGE_ORAL_PREP, GRILLES } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Méthode oral OPJ — préparation 40 min découpée, exposé en 3 temps | ExamenOPJ';
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   ...openGraphForPage('/methodologie/epreuve-3', title, description),
 };
 
+const GRILLE_ORAL = GRILLES.find((g) => g.id === 'oral') ?? GRILLES[0];
+
 export default async function MethodoEpreuve3Page() {
   const access = await getContentAccess();
   return (
@@ -29,6 +31,21 @@ export default async function MethodoEpreuve3Page() {
       title='Oral : rendre compte à un magistrat, en 20 minutes'
       subtitle='Simulation de compte rendu téléphonique — 40 min de préparation + 20 min d’épreuve, coefficient 1 (officiel). Coefficient faible, mais une note inférieure ou égale à 5 reste éliminatoire.'
     >
+      <FriseMethode
+        titre='L’exposé, en 3 temps : la trame officielle'
+        etapes={[
+          { titre: 'Chapeau introductif', detail: 'Qui je suis, service, affaire — environ 20 secondes.' },
+          {
+            titre: 'Déroulé circonstancié',
+            detail: 'Flèche temporelle : faits chronologiques, qualifications avec articles, actes accomplis et état de l’enquête.',
+          },
+          {
+            titre: 'Suites judiciaires envisageables',
+            detail: 'Demandes et suites proposées : tu proposes, le magistrat décide.',
+          },
+        ]}
+      />
+
       <Triptyque
         regle={
           <>
@@ -61,6 +78,8 @@ export default async function MethodoEpreuve3Page() {
       />
 
       <DecoupageTemps segments={DECOUPAGE_ORAL_PREP} titre='Les 40 minutes de préparation, découpées' />
+
+      <BaremeVisuel grille={GRILLE_ORAL} titre='La grille oral, en un coup d’œil' />
 
       <GlassCard className='mt-10 p-5 md:p-6' padding='p-0'>
         <h2 className='font-display text-xl font-bold text-ij-text'>S’entraîner à l’oral quand on est seul</h2>

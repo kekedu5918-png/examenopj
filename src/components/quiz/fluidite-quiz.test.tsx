@@ -26,6 +26,8 @@ const ANSWER: QuizAnswerResponse = {
   explanation: 'Explication de la correction.',
   article: 'Art. 78-2 CPP',
   synthese: null,
+  fondamentalSlug: null,
+  ficheSection: null,
 };
 
 function renderCard(onAnswer = vi.fn()) {

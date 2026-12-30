@@ -7,7 +7,7 @@ import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { scrollTopInstant,SessionFocus } from '@/components/session/SessionFocus';
 import { useToast } from '@/components/ui/use-toast';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import { publicThemes, themeShortLabel } from '@/data/themes-public';
+import { publicThemes, themeMeta, themeShortLabel } from '@/data/themes-public';
 import { mirrorServerQuota } from '@/features/access/daily-quota-client';
 import type { ContentAccessSnapshot } from '@/features/access/get-content-access';
 import {
@@ -94,7 +94,7 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
   const themeOptions = useMemo(() => {
     return themeNums
       .map((n) => {
-        const meta = publicThemes.find((f) => f.numero === n);
+        const meta = themeMeta(n);
         return { numero: n, titre: meta?.titre ?? 'Thème du programme' };
       })
       .filter(Boolean);
@@ -335,8 +335,7 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
           itemKey: q.id,
           itemLabel: q.question,
           pointKey: `quiz-theme:${q.theme}`,
-          pointLabel:
-            publicThemes.find((t) => t.numero === q.theme)?.titre ?? themeShortLabel(q.theme),
+          pointLabel: themeMeta(q.theme)?.titre ?? themeShortLabel(q.theme),
         })),
       }),
     );

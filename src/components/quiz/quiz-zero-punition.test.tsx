@@ -23,6 +23,8 @@ vi.mock('@/features/entrainement/client', () => ({
     explanation: 'Explication de la correction.',
     article: 'Art. 1 CPP',
     synthese: null,
+    fondamentalSlug: null,
+    ficheSection: null,
   })),
 }));
 

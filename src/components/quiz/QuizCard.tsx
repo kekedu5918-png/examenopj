@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle, XCircle } from 'lucide-react';
 
@@ -10,6 +10,7 @@ import {
   fluiditeFeedbackTransition,
 } from '@/components/entrainement/fluidite-motion';
 import { QuizSyntheseTable } from '@/components/quiz/QuizSyntheseTable';
+import { RevoirLaFicheLink } from '@/components/quiz/RevoirLaFicheLink';
 import { Button } from '@/components/ui/button';
 import type { QuizAnswerResponse } from '@/features/entrainement/types';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
@@ -38,6 +39,24 @@ export function QuizCard({
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const answered = feedback !== null;
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+
+  // Le feedback naît sous la ligne de flottaison (audit général
+  // 2026-12-30) : dès qu'il s'affiche — et seulement à ce moment-là,
+  // jamais avant la réponse — on l'amène doucement dans le champ
+  // visuel, sans déplacer l'écran plus que nécessaire.
+  useEffect(() => {
+    if (!feedback) return;
+    const node = feedbackRef.current;
+    if (!node) return;
+    const raf = requestAnimationFrame(() => {
+      node.scrollIntoView?.({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [feedback, reduceMotion]);
   const correctIndex = feedback?.correctIndex ?? -1;
   const explanation = feedback?.explanation ?? '';
   const article = feedback?.article ?? undefined;
@@ -148,6 +167,7 @@ export function QuizCard({
         {answered && selectedIndex !== null ? (
           <motion.div
             key="feedback"
+            ref={feedbackRef}
             data-testid="quiz-feedback"
             data-reduced-motion={reduceMotion ? 'true' : 'false'}
             initial={fluiditeFeedbackEnter(!!reduceMotion)}
@@ -179,6 +199,12 @@ export function QuizCard({
                 </span>
               ) : null}
               {feedback?.synthese ? <QuizSyntheseTable synthese={feedback.synthese} /> : null}
+              {feedback ? (
+                <RevoirLaFicheLink
+                  fondamentalSlug={feedback.fondamentalSlug}
+                  ficheSection={feedback.ficheSection}
+                />
+              ) : null}
               <Button type="button" className="min-h-[52px] w-full" onClick={handleContinue}>
                 Continuer →
               </Button>

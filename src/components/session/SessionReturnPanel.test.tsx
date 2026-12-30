@@ -99,6 +99,25 @@ describe('SessionReturnPanel — boucle retour lot A', () => {
     expect(screen.getByText(/connectez-vous pour retrouver mission/)).toBeTruthy();
     expect(screen.queryByText(/quêtes du jour/)).toBeNull();
   });
+
+  it('action serveur qui ne se résout jamais : le plafond d’attente bascule sur l’état honnête', async () => {
+    progressMock.mockReturnValue(new Promise(() => {}));
+    render(
+      <SessionReturnPanel
+        summary={summary}
+        nextAction={{ label: 'Continuer', href: '/entrainement/quiz' }}
+      />,
+    );
+    await act(async () => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(screen.getByText('Lecture du compte…')).toBeTruthy();
+    await act(async () => {
+      vi.advanceTimersByTime(8000);
+    });
+    expect(screen.getByText('Sur cet appareil')).toBeTruthy();
+    expect(screen.queryByText('Lecture du compte…')).toBeNull();
+  });
 });
 
 describe('SessionReturnPanel — plan sincère (erreurs nommées, session de demain)', () => {

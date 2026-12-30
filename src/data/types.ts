@@ -94,4 +94,21 @@ export type QuizQuestion = {
   enqueteCode?: QuizEnqueteCode;
   /** Lien vers rubrique fondamentaux (`/fondamentaux/[id]`). */
   fondamentalSlug?: string;
+  /**
+   * Slug de la notion précise testée par la question (banque
+   * Fondamentaux). Sert à la règle de distribution des sessions :
+   * une même session ne contient jamais deux questions portant la
+   * même `notion` (voir `dedupeByNotion` dans
+   * `features/entrainement/selection.ts`). Les questions historiques
+   * sans notion ne sont pas contraintes par cette règle.
+   */
+  notion?: string;
+  /**
+   * Ancre de section dans la fiche liée par `fondamentalSlug`
+   * (`/fondamentaux/{fondamentalSlug}#{ficheSection}`), au format
+   * généré par `MarkdownArticle` pour les titres h2/h3 de la fiche.
+   * Révélée au client uniquement après réponse, via le DTO de
+   * correction.
+   */
+  ficheSection?: string;
 };

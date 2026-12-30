@@ -13,6 +13,7 @@ import {
   fluiditeSlideTransition,
 } from '@/components/entrainement/fluidite-motion';
 import { QuizSyntheseTable } from '@/components/quiz/QuizSyntheseTable';
+import { RevoirLaFicheLink } from '@/components/quiz/RevoirLaFicheLink';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { themeShortLabel } from '@/data/themes-public';
 import { submitQuizAnswer } from '@/features/entrainement/client';
@@ -44,6 +45,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
   const [feedback, setFeedback] = useState<QuizAnswerResponse | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
   const advanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const answeringRef = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -66,6 +68,19 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
       inputRef.current?.focus();
     }
   }, [locked, index]);
+
+  // Feedback sous la ligne de flottaison (audit général 2026-12-30) :
+  // dès la correction affichée — jamais avant la réponse — on l'amène
+  // doucement dans le champ visuel, au plus près.
+  useEffect(() => {
+    if (!feedback) return;
+    const node = feedbackRef.current;
+    if (!node) return;
+    const raf = requestAnimationFrame(() => {
+      node.scrollIntoView?.({ behavior: shouldReduce ? 'auto' : 'smooth', block: 'nearest' });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [feedback, shouldReduce]);
 
   const progressPct = total > 0 ? ((index + (locked ? 1 : 0)) / total) * 100 : 0;
 
@@ -225,6 +240,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
             {locked && lastCorrect !== null ? (
               <motion.div
+                ref={feedbackRef}
                 initial={fluiditeFeedbackEnter(!!shouldReduce)}
                 animate={{ opacity: 1, y: 0 }}
                 transition={fluiditeFeedbackTransition(!!shouldReduce)}
@@ -262,6 +278,14 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                 {feedback?.synthese ? (
                   <div className='mt-4'>
                     <QuizSyntheseTable synthese={feedback.synthese} />
+                  </div>
+                ) : null}
+                {feedback ? (
+                  <div className='mt-4'>
+                    <RevoirLaFicheLink
+                      fondamentalSlug={feedback.fondamentalSlug}
+                      ficheSection={feedback.ficheSection}
+                    />
                   </div>
                 ) : null}
               </motion.div>

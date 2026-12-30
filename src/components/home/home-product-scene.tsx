@@ -266,14 +266,14 @@ export function HomeProductScene({
             <Link
               href={vol.autoTestHref}
               tabIndex={index === 0 ? undefined : -1}
-              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-ij-accent px-2 text-center text-[12.5px] font-semibold leading-tight text-white ${focusRing}`}
+              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-ij-accent px-2 text-center text-[12.5px] font-semibold leading-tight text-white text-balance motion-safe:transition hover:bg-ij-accent/90 ${focusRing}`}
             >
               Tester : matériel ou moral ?
             </Link>
             <Link
               href={vol.parCoeurHref}
               tabIndex={index === 0 ? undefined : -1}
-              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-ij-accent/40 bg-ij-accent-soft px-2 text-center text-[12.5px] font-bold leading-tight text-ij-accent ${focusRing}`}
+              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-ij-accent/40 bg-ij-accent-soft px-2 text-center text-[12.5px] font-bold leading-tight text-ij-accent text-balance motion-safe:transition hover:border-ij-accent/70 ${focusRing}`}
             >
               Réviser en Par cœur
             </Link>
@@ -368,18 +368,18 @@ export function HomeProductScene({
             <Link
               href='/entrainement/chaine'
               tabIndex={index === 1 ? undefined : -1}
-              className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
+              className={`group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}
             >
               Essayer une chaîne
-              <ArrowRight className='size-4' aria-hidden />
+              <ArrowRight className='size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5' aria-hidden />
             </Link>
             <Link
               href='/entrainement/chaine-libre'
               tabIndex={index === 1 ? undefined : -1}
-              className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
+              className={`group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}
             >
               La chaîne libre
-              <ArrowRight className='size-4' aria-hidden />
+              <ArrowRight className='size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5' aria-hidden />
             </Link>
           </div>
         </div>
@@ -447,10 +447,10 @@ export function HomeProductScene({
           <Link
             href='/entrainement'
             tabIndex={index === 2 ? undefined : -1}
-            className={`mt-0.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
+            className={`group mt-0.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}
           >
             Découvrir l’entraînement
-            <ArrowRight className='size-4' aria-hidden />
+            <ArrowRight className='size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5' aria-hidden />
           </Link>
         </div>
       </div>

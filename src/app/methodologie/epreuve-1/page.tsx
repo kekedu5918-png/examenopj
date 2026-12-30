@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
-import { DecoupageTemps, MethodoPage, Triptyque } from '@/components/methodologie/MethodoUi';
+import { BaremeVisuel, DecoupageTemps, FriseMethode, MethodoPage, Triptyque } from '@/components/methodologie/MethodoUi';
 import { GlassCard } from '@/components/ui/GlassCard';
-import { DECOUPAGE_E1 } from '@/features/methodologie/data';
+import { DECOUPAGE_E1, GRILLES } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Méthode épreuve 1 OPJ — ouverture, PRQC, découpage des 3 h | ExamenOPJ';
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   ...openGraphForPage('/methodologie/epreuve-1', title, description),
 };
 
+const GRILLE_E1 = GRILLES.find((g) => g.id === 'e1') ?? GRILLES[0];
+
 export default function MethodoEpreuve1Page() {
   return (
     <MethodoPage
@@ -26,6 +28,33 @@ export default function MethodoEpreuve1Page() {
       title='Épreuve 1 : qualifier, dans l’ordre, en 3 heures'
       subtitle='Droit pénal général et spécial — 3 h, coefficient 2 (officiel). Un développement par infraction : matériel, moral, légal — la phrase légale se contrôle par PRQC.'
     >
+      <FriseMethode
+        titre='La copie, en un coup d’œil : ouverture, un développement par infraction, conclusion'
+        etapes={[
+          {
+            titre: 'Ouverture',
+            detail: '« Dans le thème proposé, il est possible de relever les faits suivants : » puis la liste numérotée des infractions simples et contextualisées.',
+          },
+          {
+            titre: 'Élément matériel',
+            detail: 'Contextualisé : les éléments du thème sont les éléments constitutifs ; la tentative s’y démontre (commencement d’exécution et absence de désistement volontaire).',
+          },
+          { titre: 'Élément moral', detail: 'Contextualisé : conscience et volonté.' },
+          {
+            titre: 'Élément légal — PRQC',
+            detail: '« Ces faits prévus par l’article — et réprimés par l’article —, constituent [qualification] qui est un(e) [classification] » : Prévu – Réprimé – Qualification – Classification.',
+          },
+          {
+            titre: 'Aggravantes, participation, irresponsabilité',
+            detail: 'Par infraction, après le développement : circonstances aggravantes, degré de participation, causes d’irresponsabilité ou d’atténuation.',
+          },
+          {
+            titre: 'Conclusion par personne',
+            detail: '« X pourrait être poursuivi comme : … », avec le concours d’infractions s’il y a lieu.',
+          },
+        ]}
+      />
+
       <Triptyque
         regle={
           <>
@@ -65,6 +94,8 @@ export default function MethodoEpreuve1Page() {
       />
 
       <DecoupageTemps segments={DECOUPAGE_E1} titre='Découpage des 3 heures, minute par minute' />
+
+      <BaremeVisuel grille={GRILLE_E1} titre='Le barème de formation, en un coup d’œil' />
 
       <GlassCard className='mt-10 p-5 md:p-6' padding='p-0'>
         <h2 className='font-display text-xl font-bold text-ij-text'>Les erreurs qui reviennent, épreuve 1</h2>

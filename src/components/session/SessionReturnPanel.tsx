@@ -222,6 +222,20 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
 
   useEffect(() => {
     let cancelled = false;
+    // Plafond d'attente (audit général 2026-12-30) : les transitions
+    // ci-dessous n'ont lieu que si l'action serveur se résout ou
+    // échoue. Si elle ne se résout jamais (appel pendant indéfiniment
+    // côté réseau / file d'actions), un visiteur anonyme restait
+    // bloqué sur « Lecture du compte… » alors que l'action lui répond
+    // `null` par construction. Au-delà du plafond, on bascule sur
+    // l'état honnête « Sur cet appareil » — aucun chiffre inventé, et
+    // un compte connecté dont la lecture aboutit avant le plafond
+    // n'est pas affecté.
+    const deadline = window.setTimeout(() => {
+      if (!cancelled) {
+        setProgressState((prev) => (prev === 'loading' ? 'unavailable' : prev));
+      }
+    }, 8000);
     // L'enregistrement de la session part en arrière-plan côté écrans
     // existants : une première lecture, puis une seconde différée pour
     // laisser le journal du compte absorber la session qui vient de finir.
@@ -247,6 +261,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
     timers.push(window.setTimeout(() => load(0), 600));
     return () => {
       cancelled = true;
+      window.clearTimeout(deadline);
       timers.forEach((t) => window.clearTimeout(t));
     };
   }, [summary.kind]);

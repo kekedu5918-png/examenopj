@@ -50,6 +50,17 @@ import { HomeScrollReveal } from '@/components/home/home-scroll-reveal';
  *
  * Direction H : blanc cassé, cartes blanches, serif éditoriale, vert
  * bouteille en accent unique. Aucun chiffre personnel inventé.
+ *
+ * Lot « exceptionnel » (2026-12-30, passe d'excellence visuelle) :
+ * polish mesurable sans refonte — échelle unique des titres H2
+ * mobiles (1,35 rem, chapitres 03/04 alignés), rythme vertical mobile
+ * des chapitres harmonisé à pt-4 (chapitre 01 +4 px, chapitre 02
+ * −4 px, hauteur totale inchangée), ombre douce ij-soft sur portes et
+ * vignettes (même profondeur que la scène), états hover sur les CTA
+ * primaires et les pieds de vignettes, liens d'essai soulignés au
+ * survol. Aucun espacement du premier écran touché : la marge des
+ * boutons cookies au-dessus de la navigation basse (lot chrome
+ * partagé, e2e/chrome-partage.spec.ts) est préservée.
  */
 
 export type InfractionPreviewItem = {
@@ -163,7 +174,7 @@ function DoorCard({ door }: { door: HomeDoor }) {
     <Link
       href={door.href}
       data-home-door
-      className={`group block rounded-2xl bg-ij-surface motion-safe:transition motion-safe:hover:-translate-y-0.5 hover:shadow-ij-elevated ${
+      className={`group block rounded-2xl bg-ij-surface shadow-ij-soft motion-safe:transition motion-safe:hover:-translate-y-0.5 hover:shadow-ij-elevated ${
         compact ? 'px-4 py-2 sm:p-5' : 'p-4 sm:p-5'
       } ${
         door.primary
@@ -213,7 +224,7 @@ function ChapterTryLink({ href, children }: { href: string; children: ReactNode 
   return (
     <Link
       href={href}
-      className={`group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ij-accent ${focusRing}`}
+      className={`group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ij-accent hover:underline hover:underline-offset-4 ${focusRing}`}
     >
       {children}
       <ArrowRight className='size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5' aria-hidden />
@@ -240,14 +251,14 @@ function ChapterVignette({
   children: ReactNode;
 }) {
   return (
-    <div className='overflow-hidden rounded-2xl border border-ij-border bg-ij-surface'>
+    <div className='overflow-hidden rounded-2xl border border-ij-border bg-ij-surface shadow-ij-soft'>
       <div className='p-3 sm:p-4'>
         <p className={`${monoLabel} text-ij-accent`}>{label}</p>
         {children}
       </div>
       <Link
         href={href}
-        className={`group flex min-h-11 items-center gap-1.5 border-t border-ij-border bg-ij-bg/50 px-3.5 py-2 text-sm font-semibold text-ij-accent sm:px-4 ${focusRing}`}
+        className={`group flex min-h-11 items-center gap-1.5 border-t border-ij-border bg-ij-bg/50 px-3.5 py-2 text-sm font-semibold text-ij-accent motion-safe:transition-colors hover:bg-ij-accent-soft/60 sm:px-4 ${focusRing}`}
       >
         {cta}
         <ArrowRight className='size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5' aria-hidden />
@@ -501,7 +512,7 @@ export function HomePageClient({
 
   const chapitres = !resume ? (
     <div id='decouvrir' className='mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6'>
-      <section aria-labelledby='home-chap-fiches-title' data-home-reveal className='pt-3 sm:pt-9 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12'>
+      <section aria-labelledby='home-chap-fiches-title' data-home-reveal className='pt-4 sm:pt-9 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12'>
         <div>
           <p className={`${monoLabel} text-ij-accent`}>01 · Les fiches</p>
           <h2 id='home-chap-fiches-title' className='mt-1.5 text-balance font-ij-serif text-[1.35rem] font-semibold leading-snug tracking-tight sm:text-4xl'>
@@ -547,7 +558,7 @@ export function HomePageClient({
         </div>
       </section>
 
-      <section aria-labelledby='home-chap-chaine-title' data-home-reveal className='pt-5 sm:pt-10'>
+      <section aria-labelledby='home-chap-chaine-title' data-home-reveal className='pt-4 sm:pt-10'>
         <p className={`${monoLabel} text-ij-accent`}>02 · La chaîne de qualification</p>
         <h2 id='home-chap-chaine-title' className='mt-1.5 text-balance font-ij-serif text-[1.35rem] font-semibold leading-snug tracking-tight sm:text-4xl'>
           Qualifier un sujet, comme à l’épreuve 1
@@ -565,7 +576,7 @@ export function HomePageClient({
       <section aria-labelledby='home-chap-quiz-title' data-home-reveal className='pt-4 sm:pt-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12'>
         <div>
           <p className={`${monoLabel} text-ij-accent`}>03 · Quiz, cartes, examen blanc</p>
-          <h2 id='home-chap-quiz-title' className='mt-1.5 text-balance font-ij-serif text-2xl font-semibold tracking-tight sm:text-4xl'>
+          <h2 id='home-chap-quiz-title' className='mt-1.5 text-balance font-ij-serif text-[1.35rem] font-semibold leading-snug tracking-tight sm:text-4xl'>
             Te tester sans deviner
           </h2>
           <p className='mt-2 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
@@ -622,7 +633,7 @@ export function HomePageClient({
       <section aria-labelledby='home-chap-progression-title' data-home-reveal className='pt-4 sm:pt-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12'>
         <div className='lg:order-2'>
           <p className={`${monoLabel} text-ij-accent`}>04 · Ta progression</p>
-          <h2 id='home-chap-progression-title' className='mt-1.5 text-balance font-ij-serif text-2xl font-semibold tracking-tight sm:text-4xl'>
+          <h2 id='home-chap-progression-title' className='mt-1.5 text-balance font-ij-serif text-[1.35rem] font-semibold leading-snug tracking-tight sm:text-4xl'>
             Savoir où tu en es, sans y penser
           </h2>
           <p className='mt-2 max-w-2xl text-[15px] leading-relaxed text-ij-text-muted'>
@@ -630,7 +641,7 @@ export function HomePageClient({
           </p>
           <Link
             href='/inscription'
-            className={`mt-3 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 font-semibold text-white ${focusRing}`}
+            className={`mt-3 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 font-semibold text-white motion-safe:transition hover:bg-ij-accent/90 hover:shadow-ij-elevated ${focusRing}`}
           >
             Créer mon compte gratuit
             <ArrowRight className='size-4' aria-hidden />
@@ -769,14 +780,14 @@ export function HomePageClient({
             <div className='home-hero-fade home-hero-fade--late mt-0.5 flex flex-nowrap gap-2.5 sm:mt-1 lg:col-start-1 lg:row-start-2'>
               <Link
                 href={sceneVol.ficheHref}
-                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-ij-accent px-4 font-semibold text-white sm:px-5 ${focusRing}`}
+                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-ij-accent px-4 font-semibold text-white motion-safe:transition hover:bg-ij-accent/90 hover:shadow-ij-elevated sm:px-5 ${focusRing}`}
               >
                 Voir une fiche
                 <ArrowRight className='size-4' aria-hidden />
               </Link>
               <Link
                 href='#decouvrir'
-                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl border border-ij-border-strong bg-ij-surface px-4 font-semibold text-ij-text sm:px-5 ${focusRing}`}
+                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl border border-ij-border-strong bg-ij-surface px-4 font-semibold text-ij-text motion-safe:transition hover:shadow-ij-soft sm:px-5 ${focusRing}`}
               >
                 Découvrir
                 <ArrowRight className='size-4' aria-hidden />
@@ -811,7 +822,7 @@ export function HomePageClient({
           {/* Titre visible et compact (cycle 2 : l'évaluation du
               cycle 1 a relevé un H2 à 1 px, invisible — la section
               démarrait sans intitulé). */}
-          <h2 id='home-doors-title' className='font-ij-serif text-[1.3rem] font-semibold leading-snug tracking-tight sm:text-4xl'>
+          <h2 id='home-doors-title' className='font-ij-serif text-[1.35rem] font-semibold leading-snug tracking-tight sm:text-4xl'>
             Tu sais déjà où tu vas ?
           </h2>
           {renderDoorsNav(true)}

@@ -79,13 +79,22 @@ describe('examen blanc — barèmes raccordés', () => {
 });
 
 describe('quiz — corrections du lot', () => {
-  it('252 questions, aucun doublon sur l’article de l’état de nécessité', () => {
-    expect(quizQuestions).toHaveLength(252);
+  it('611 questions, aucun doublon sur l’article de l’état de nécessité', () => {
+    // 252 questions historiques + 359 de la banque Fondamentaux (lot
+    // exceptionnel, 2026-12-30).
+    expect(quizQuestions).toHaveLength(611);
     const ids = quizQuestions.map((q) => q.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).not.toContain('f09-q-112');
     const necessite = quizQuestions.filter((q) => /état de nécessité/i.test(q.question));
-    expect(necessite.map((q) => q.id)).toEqual(['f09-06']);
+    // Historiquement une seule question (f09-06, son article). La banque
+    // Fondamentaux (lot exceptionnel, 2026-12-30) ajoute une question sur les
+    // conditions de l'état de nécessité (fiche causes d'irresponsabilité) :
+    // angle distinct, pas un doublon — on verrouille l'absence de doublon de
+    // formulation plutôt que l'unicité du sujet.
+    expect(necessite.map((q) => q.id)).toContain('f09-06');
+    const formulations = necessite.map((q) => q.question.trim().toLowerCase());
+    expect(new Set(formulations).size).toBe(formulations.length);
   });
 
   it('aucune explication-coquille : toutes les explications font au moins 80 caractères', () => {

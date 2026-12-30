@@ -14,7 +14,7 @@ import { expect, test } from './fixtures';
  *   fonctionnalités (#decouvrir), qui lient enfin la chaîne et
  *   /essentiel depuis l'accueil ;
  * - le lien « Par cœur » pointe le vrai mode : /infractions?vue=mot-pour-mot ;
- * - compteurs : 168 / 46 / 252 / 425 (flashcards remontées dans la bande) ;
+ * - compteurs : 168 / 46 / 611 / 425 (flashcards remontées dans la bande) ;
  * - la mécanique de révélation du hero (home-hero-rise, cookie
  *   opj-hero-played, classe home-hero-static) subsiste sur le nouveau H1.
  *
@@ -92,9 +92,9 @@ test.describe('Accueil vivant — prefers-reduced-motion', () => {
     expect(animationName, 'aucune animation de révélation en reduced-motion').toBe('none');
     const chiffres = page.locator('[aria-label="Le programme en chiffres"]');
     await expect(chiffres).toContainText('168');
-    // 252 = quizQuestions.length, 425 = flashcardsData.length, passés
+    // 611 = quizQuestions.length (252 historiques + 359 banque Fondamentaux, lot exceptionnel), 425 = flashcardsData.length, passés
     // par src/app/page.tsx. Ne pas importer les banques ici.
-    await expect(chiffres).toContainText('252');
+    await expect(chiffres).toContainText('611');
     await expect(chiffres).toContainText('425');
   });
 });
@@ -176,7 +176,7 @@ test.describe('Accueil vivant — animation du hero et de la scène', () => {
     await chiffres.scrollIntoViewIfNeeded();
     await expect(chiffres).toContainText('168');
     await expect(chiffres).toContainText('46');
-    await expect(chiffres).toContainText('252');
+    await expect(chiffres).toContainText('611');
     await expect(chiffres).toContainText('425');
 
     const revealItem = page.locator('section[aria-labelledby="home-chap-fiches-title"][data-home-reveal]');

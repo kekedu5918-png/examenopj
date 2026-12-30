@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { cleanup, render } from '@testing-library/react';
 
-import { MarkdownArticle } from './MarkdownArticle';
+import { headingAnchorId, MarkdownArticle } from './MarkdownArticle';
 
 /** Les 5 fiches fondamentaux dont le corps contient des tableaux markdown. */
 const FICHES_TABLEAUX = [
@@ -57,5 +57,24 @@ describe('MarkdownArticle — tableaux sur le pattern cartes mobile', () => {
       expect(container.textContent).toContain(ref);
     }
     expect(container.textContent).toContain("Réclamation faite de l'intérieur de la maison");
+  });
+});
+
+describe('MarkdownArticle — ancres de titres h2/h3 (lien « Revoir la fiche » du quiz)', () => {
+  afterEach(() => cleanup());
+
+  it('slugification exacte : minuscules, sans diacritiques, suites non [a-z0-9] → un seul tiret', () => {
+    expect(headingAnchorId('16.1 Finalité et distinction')).toBe('16-1-finalite-et-distinction');
+    expect(headingAnchorId('L’élément matériel : définition !')).toBe('l-element-materiel-definition');
+    expect(headingAnchorId('  -- Déjà--vu -- ')).toBe('deja-vu');
+    expect(headingAnchorId('Garde à vue (art. 63)')).toBe('garde-a-vue-art-63');
+  });
+
+  it('les titres h2 et h3 rendus portent l’id attendu, le texte est inchangé', () => {
+    const md = ['## 16.1 Finalité et distinction', '', 'Texte.', '', '### Nullité textuelle'].join('\n');
+    const { container } = render(<MarkdownArticle markdown={md} />);
+    expect(container.querySelector('h2')?.id).toBe('16-1-finalite-et-distinction');
+    expect(container.querySelector('h2')?.textContent).toBe('16.1 Finalité et distinction');
+    expect(container.querySelector('h3')?.id).toBe('nullite-textuelle');
   });
 });

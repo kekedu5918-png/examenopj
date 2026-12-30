@@ -4,9 +4,9 @@ import { ArticulationDefinitionForme } from '@/components/epreuves/epreuve-2/art
 import { ArticulationTableExample } from '@/components/epreuves/epreuve-2/articulation-table-example';
 import { QualificationFaitsBlock } from '@/components/epreuves/epreuve-2/qualification-faits-block';
 import { MethodoRappel } from '@/components/methodo/MethodoRappel';
-import { DecoupageTemps, MethodoPage, Triptyque } from '@/components/methodologie/MethodoUi';
+import { BaremeVisuel, DecoupageTemps, FriseMethode, MethodoPage, Triptyque } from '@/components/methodologie/MethodoUi';
 import { GlassCard } from '@/components/ui/GlassCard';
-import { DECOUPAGE_E2, REPLI_E2 } from '@/features/methodologie/data';
+import { DECOUPAGE_E2, GRILLES, REPLI_E2 } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 const title = 'Méthode épreuve 2 OPJ — articulation, PV, rapport, découpage des 4 h | ExamenOPJ';
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   ...openGraphForPage('/methodologie/epreuve-2', title, description),
 };
 
+const GRILLE_E2 = GRILLES.find((g) => g.id === 'e2') ?? GRILLES[0];
+
 export default function MethodoEpreuve2Page() {
   return (
     <MethodoPage
@@ -30,6 +32,27 @@ export default function MethodoEpreuve2Page() {
       title='Épreuve 2 : l’épreuve qui fait la réussite'
       subtitle='Procédure pénale — 4 h, coefficient 3 (officiel) : la moitié des points de l’examen. Sécurise l’articulation d’abord ; ne la sacrifie jamais pour un PV.'
     >
+      <FriseMethode
+        titre='Trois rédactions, un ordre — et où sont les points'
+        etapes={[
+          {
+            titre: 'Articulation',
+            badge: '12 pts',
+            detail: 'Tous les PV, numérotés : une cartouche = numéro, date, heure, qualité (OPJ/APJ), titre en capitales, tirets télégraphiques. Chronologie stricte.',
+          },
+          {
+            titre: 'PV rédigés',
+            badge: '4 pts',
+            detail: 'Les PV rédigés demandés par la consigne — jamais au prix de l’articulation.',
+          },
+          {
+            titre: 'Rapport de synthèse',
+            badge: '4 pts',
+            detail: 'Forme fixe à mémoriser, puis faits → enquête → conclusion qualifiée. Il synthétise ; il ne récite pas l’articulation.',
+          },
+        ]}
+      />
+
       <Triptyque
         regle={
           <>
@@ -96,6 +119,8 @@ export default function MethodoEpreuve2Page() {
       </GlassCard>
 
       <DecoupageTemps segments={DECOUPAGE_E2} titre='Découpage des 4 heures, minute par minute' />
+
+      <BaremeVisuel grille={GRILLE_E2} titre='Le barème, en un coup d’œil : 12 / 4 / 4' />
 
       <MethodoRappel title='Règle de repli — à connaître par cœur' variant='warn' className='mt-8'>
         <p>{REPLI_E2}</p>

@@ -13,6 +13,10 @@ import { quizQuestionsF05 } from '@/data/quiz-questions-f05';
 import { quizQuestionsF06 } from '@/data/quiz-questions-f06';
 import { quizQuestionsF07 } from '@/data/quiz-questions-f07';
 import { quizQuestionsFasciculesTheorie } from '@/data/quiz-questions-fascicules-theorie';
+import { quizQuestionsFondamentauxG1 } from '@/data/quiz-questions-fondamentaux-g1';
+import { quizQuestionsFondamentauxG2 } from '@/data/quiz-questions-fondamentaux-g2';
+import { quizQuestionsFondamentauxG3 } from '@/data/quiz-questions-fondamentaux-g3';
+import { quizQuestionsFondamentauxG4 } from '@/data/quiz-questions-fondamentaux-g4';
 import { quizQuestionsOpjSupplement } from '@/data/quiz-questions-opj-supplement';
 import { quizQuestionsRenfort } from '@/data/quiz-questions-renfort';
 import { SYNTHESE_APPEL_OPPOSITION, SYNTHESE_MANDATS, SYNTHESE_PERQUISITIONS, SYNTHESE_PRESCRIPTIONS, SYNTHESE_TENTATIVE } from '@/data/quiz-syntheses';
@@ -21,6 +25,14 @@ import { type QuizQuestion } from '@/data/types';
 import 'server-only';
 
 const quizQuestionsRaw: QuizQuestion[] = [
+  // Banque Fondamentaux (lot exceptionnel 2026-12-30) : questions par
+  // fiche `/fondamentaux/*`, `theme` = numéro de chapitre (jusqu'à 46),
+  // chacune portant `fondamentalSlug`, `ficheSection` et `notion`.
+  ...quizQuestionsFondamentauxG1,
+  ...quizQuestionsFondamentauxG2,
+  ...quizQuestionsFondamentauxG3,
+  ...quizQuestionsFondamentauxG4,
+
   ...quizQuestionsF01P1,
 
   ...quizQuestionsOpjSupplement,

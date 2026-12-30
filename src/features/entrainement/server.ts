@@ -16,7 +16,7 @@ import { getSupabaseAdminClient, hasSupabaseAdminKey } from '@/libs/supabase/sup
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { isHardcoreAnswerCorrect } from './hardcore-match';
-import { balancedByTheme, countByTheme, type Rng, shuffleWith } from './selection';
+import { balancedByTheme, countByTheme, dedupeByNotion, type Rng, shuffleWith } from './selection';
 import {
   decodeSessionToken,
   encodeSessionToken,
@@ -343,6 +343,12 @@ export async function createQuizSession(
     pool = balancedByTheme(bank, Number.MAX_SAFE_INTEGER, deps.rng);
   }
 
+  // Règle de distribution par notion : jamais deux questions de même
+  // `notion` dans une session (banque Fondamentaux). Appliquée sur le
+  // pool ordonné, avant le plafond de quota et la découpe de session,
+  // pour que les unités réservées correspondent aux questions servies.
+  pool = dedupeByNotion(pool);
+
   const requested = input.limit === 'all' ? pool.length : input.limit;
   let count = Math.min(requested, pool.length);
   let usedAfter = 0;
@@ -481,6 +487,8 @@ export function gradeQuizAnswer(
     explanation: question.explication ?? '',
     article: question.article ?? null,
     synthese: question.synthese ?? null,
+    fondamentalSlug: question.fondamentalSlug ?? null,
+    ficheSection: question.ficheSection ?? null,
   };
 }
 

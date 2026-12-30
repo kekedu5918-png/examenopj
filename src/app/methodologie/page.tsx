@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CalendarRange, ClipboardList, Compass, FileWarning, Landmark, PenLine, ScrollText, Timer } from 'lucide-react';
 
-import { MethodoPage, OfficielReconstruit } from '@/components/methodologie/MethodoUi';
+import { FriseMethode, MethodoPage, OfficielReconstruit } from '@/components/methodologie/MethodoUi';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { PARCOURS_ETAPES } from '@/features/methodologie/data';
 import { openGraphForPage } from '@/utils/seo-metadata';
@@ -131,6 +131,18 @@ export default function MethodologieHubPage() {
           Voir la méthode épreuve 1 complète <ArrowRight className='size-4' aria-hidden />
         </Link>
       </GlassCard>
+
+      <FriseMethode
+        titre='L’enchaînement à ancrer, toutes épreuves confondues'
+        etapes={[
+          { titre: 'Épreuve 1 — Ouverture', detail: 'La phrase type, puis la liste numérotée des infractions.' },
+          { titre: 'Épreuve 1 — Matériel, moral, légal', detail: 'Un développement par infraction ; la phrase légale se contrôle par PRQC.' },
+          { titre: 'Épreuve 1 — Conclusion par personne', detail: 'Après aggravantes et degré de participation.' },
+          { titre: 'Épreuve 2 — Articulation', detail: 'Tous les PV, numérotés, en chronologie stricte.' },
+          { titre: 'Épreuve 2 — PV rédigés, puis rapport', detail: 'Le rapport de synthèse clôt la copie : faits → enquête → conclusion qualifiée.' },
+          { titre: 'Oral — 3 temps', detail: 'Chapeau introductif → déroulé circonstancié → suites judiciaires envisageables.' },
+        ]}
+      />
 
       <OfficielReconstruit />
 

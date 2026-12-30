@@ -62,6 +62,27 @@ export function balancedByTheme<T extends { theme: number }>(
   return out;
 }
 
+/**
+ * Règle de distribution par notion (banque Fondamentaux, lot
+ * exceptionnel 2026-12-30) : une même session ne contient jamais deux
+ * questions portant la même `notion`. Le pool est parcouru dans son
+ * ordre de sélection (déjà mélangé / stratifié) et seule la première
+ * occurrence de chaque notion est conservée ; les questions sans
+ * notion (banque historique) ne sont jamais bloquées par cette règle.
+ * Fonction pure, appliquée par `createQuizSession` sur le pool final,
+ * quel que soit le mode (global, domaine, module, file d'erreurs).
+ */
+export function dedupeByNotion<T extends { notion?: string }>(pool: readonly T[]): T[] {
+  const seen = new Set<string>();
+  return pool.filter((item) => {
+    const notion = item.notion?.trim();
+    if (!notion) return true;
+    if (seen.has(notion)) return false;
+    seen.add(notion);
+    return true;
+  });
+}
+
 /** Compteurs par thème, triés par numéro (affichage couverture/setup). */
 export function countByTheme<T extends { theme: number }>(
   pool: readonly T[],

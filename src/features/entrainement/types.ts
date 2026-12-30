@@ -70,6 +70,14 @@ export type QuizAnswerResponse = {
   article: string | null;
   /** Tableau de synthèse du cluster comparatif, le cas échéant (révélé après réponse). */
   synthese: import('@/data/types').QuizSynthese | null;
+  /**
+   * Fiche fondamentaux à revoir (`/fondamentaux/{fondamentalSlug}`),
+   * révélée uniquement après réponse, comme l'explication ; `null`
+   * quand la question n'est rattachée à aucune fiche.
+   */
+  fondamentalSlug: string | null;
+  /** Ancre de section dans la fiche liée, le cas échéant (révélée après réponse). */
+  ficheSection: string | null;
 };
 
 /**

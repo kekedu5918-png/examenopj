@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
-import type { SegmentTemps } from '@/features/methodologie/data';
+import type { Grille, SegmentTemps } from '@/features/methodologie/data';
 import { cn } from '@/utils/cn';
 
 export const METHODO_SOUS_PAGES: readonly { href: string; label: string }[] = [
@@ -181,6 +181,96 @@ export function Triptyque({
   );
 }
 
+/**
+ * Frise de la méthode : l'enchaînement des étapes d'une épreuve, visible d'un
+ * coup d'œil dès le premier écran. Présentation uniquement : les libellés sont
+ * des repères d'interface, le contenu normatif reste dans les blocs de règle.
+ */
+export type EtapeMethode = { titre: string; detail?: string; badge?: string };
+
+export function FriseMethode({
+  titre,
+  etapes,
+  className,
+}: {
+  titre: string;
+  etapes: readonly EtapeMethode[];
+  className?: string;
+}) {
+  return (
+    <section aria-label={titre} data-testid='frise-methode' className={cn('mb-8', className)}>
+      <h2 className='font-display text-xl font-bold text-ij-text md:text-2xl'>{titre}</h2>
+      <ol className='mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+        {etapes.map((e, i) => (
+          <li key={e.titre}>
+            <GlassCard className='h-full p-4' padding='p-0'>
+              <div className='flex items-center gap-3'>
+                <span
+                  aria-hidden
+                  className='flex size-9 shrink-0 items-center justify-center rounded-full bg-ij-accent font-display text-base font-bold text-white'
+                >
+                  {i + 1}
+                </span>
+                <h3 className='font-display text-base font-bold leading-snug text-ij-text'>{e.titre}</h3>
+                {e.badge ? (
+                  <span className='ml-auto shrink-0 rounded-lg bg-ij-accent-soft px-2.5 py-1 font-ij-mono text-xs font-bold text-ij-accent'>
+                    {e.badge}
+                  </span>
+                ) : null}
+              </div>
+              {e.detail ? <p className='mt-2.5 text-sm leading-relaxed text-ij-text-muted'>{e.detail}</p> : null}
+            </GlassCard>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/**
+ * Barème en blocs visuels : un bloc par critère de la grille existante, points
+ * en évidence et barre proportionnelle (sur 20). Les chaînes affichées sont
+ * celles de `GRILLES` (features/methodologie/data), inchangées.
+ */
+export function BaremeVisuel({ grille, titre }: { grille: Grille; titre: string }) {
+  const total = grille.criteres.reduce((acc, c) => acc + c.max, 0);
+  return (
+    <section aria-label={titre} data-testid='bareme-visuel' className='mt-10'>
+      <h2 className='font-display text-2xl font-bold text-ij-text'>{titre}</h2>
+      <p className='mt-1 text-sm text-ij-text-muted'>
+        {grille.titre} — {grille.duree}. Total : {total} points sur 20.
+      </p>
+      {/* Barre récapitulative : la part de chaque critère dans la note. */}
+      <div aria-hidden className='mt-4 flex h-3 gap-0.5 overflow-hidden rounded-full'>
+        {grille.criteres.map((c) => (
+          <span key={c.label} className='h-full bg-ij-accent' style={{ width: `${(c.max / total) * 100}%`, opacity: 0.45 + (c.max / total) * 0.55 }} />
+        ))}
+      </div>
+      <ul className='mt-4 grid gap-3 md:grid-cols-2'>
+        {grille.criteres.map((c) => (
+          <li key={c.label}>
+            <GlassCard className='h-full p-4' padding='p-0'>
+              <div className='flex items-baseline justify-between gap-3'>
+                <h3 className='font-semibold leading-snug text-ij-text'>{c.label}</h3>
+                <span className='shrink-0 rounded-lg bg-ij-accent px-2.5 py-1 font-ij-mono text-sm font-bold text-white'>
+                  {c.max} pts
+                </span>
+              </div>
+              <div aria-hidden className='mt-3 h-2 overflow-hidden rounded-full bg-ij-surface-2'>
+                <div className='h-full rounded-full bg-ij-accent' style={{ width: `${(c.max / 20) * 100}%` }} />
+              </div>
+              <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>{c.aide}</p>
+            </GlassCard>
+          </li>
+        ))}
+      </ul>
+      <p className='mt-4 rounded-xl border border-ij-border bg-ij-surface px-4 py-3 text-sm leading-relaxed text-ij-text-muted'>
+        {grille.plafond}
+      </p>
+    </section>
+  );
+}
+
 /** Découpage minute par minute d’une épreuve (recommandation pédagogique étiquetée). */
 export function DecoupageTemps({ segments, titre }: { segments: readonly SegmentTemps[]; titre: string }) {
   const total = segments.reduce((acc, s) => acc + (s.finMin - s.debutMin), 0);
@@ -190,10 +280,28 @@ export function DecoupageTemps({ segments, titre }: { segments: readonly Segment
       <p className='mt-1 text-sm text-ij-text-muted'>
         Notre découpage recommandé (reconstruit, pas officiel). Total : {total} minutes.
       </p>
-      <ol className='mt-5 space-y-3'>
-        {segments.map((s) => (
-          <li key={s.plage}>
-            <GlassCard className='flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:gap-5' padding='p-0'>
+      {/* Frise proportionnelle : la part de chaque phase dans le temps total. */}
+      <div aria-hidden className='mt-4 flex gap-0.5 overflow-hidden rounded-xl'>
+        {segments.map((s, i) => (
+          <span
+            key={s.plage}
+            className='flex min-h-9 items-center justify-center bg-ij-accent px-1 font-ij-mono text-[11px] font-bold text-white sm:text-xs'
+            style={{ width: `${((s.finMin - s.debutMin) / total) * 100}%`, opacity: 0.55 + (i / Math.max(segments.length - 1, 1)) * 0.45 }}
+          >
+            <span className='hidden truncate md:inline'>{s.plage}</span>
+          </span>
+        ))}
+      </div>
+      <ol className='relative mt-5 space-y-3 before:absolute before:bottom-5 before:left-[19px] before:top-5 before:w-px before:bg-ij-accent/30'>
+        {segments.map((s, i) => (
+          <li key={s.plage} className='relative flex gap-3 sm:gap-4'>
+            <span
+              aria-hidden
+              className='z-10 flex size-10 shrink-0 items-center justify-center rounded-full bg-ij-accent font-display text-base font-bold text-white'
+            >
+              {i + 1}
+            </span>
+            <GlassCard className='flex flex-1 flex-col gap-2 p-4 sm:flex-row sm:items-start sm:gap-5' padding='p-0'>
               <span className='shrink-0 rounded-lg bg-ij-accent-soft px-3 py-1.5 font-ij-mono text-sm font-bold text-ij-accent'>
                 {s.plage}
               </span>
