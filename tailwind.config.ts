@@ -99,6 +99,33 @@ const config: Config = {
           info: 'rgb(var(--ij-info) / <alpha-value>)',
           memo: 'rgb(var(--ij-memo) / <alpha-value>)',
         },
+        /*
+         * Lot 1 refonte FRÉQUENCE (2026-12-30) — tokens du système nuit,
+         * adossés aux variables --fq-* de `src/styles/frequence.css`
+         * (triplets RGB, opacité Tailwind via rgb(var(...) / <alpha-value>)).
+         * Consommés par les primitives FRÉQUENCE (marque, en-tête) et, aux
+         * lots surfaces, par les pages basculées. Aucune page publique ne
+         * les consomme encore au Lot 1.
+         */
+        fq: {
+          n0: 'rgb(var(--fq-n0) / <alpha-value>)',
+          n1: 'rgb(var(--fq-n1) / <alpha-value>)',
+          n2: 'rgb(var(--fq-n2) / <alpha-value>)',
+          n3: 'rgb(var(--fq-n3) / <alpha-value>)',
+          mission: 'rgb(var(--fq-mission) / <alpha-value>)',
+          paper: 'rgb(var(--fq-paper) / <alpha-value>)',
+          'paper-ink': 'rgb(var(--fq-paper-ink) / <alpha-value>)',
+          encre: 'rgb(var(--fq-encre) / <alpha-value>)',
+          gyro: 'rgb(var(--fq-gyro) / <alpha-value>)',
+          brassard: 'rgb(var(--fq-brassard) / <alpha-value>)',
+          'brassard-ink': 'rgb(var(--fq-brassard-ink) / <alpha-value>)',
+          rouge: 'rgb(var(--fq-rouge) / <alpha-value>)',
+          ink: 'rgb(var(--fq-ink) / <alpha-value>)',
+          text: 'rgb(var(--fq-text) / <alpha-value>)',
+          'text-2': 'rgb(var(--fq-text-2) / <alpha-value>)',
+          'text-3': 'rgb(var(--fq-text-3) / <alpha-value>)',
+          line: 'rgb(var(--fq-line) / <alpha-value>)',
+        },
       },
       boxShadow: {
         'ex-card': '0 1px 2px rgba(17,17,19,0.04)',
@@ -114,6 +141,8 @@ const config: Config = {
         'ij-card': '0 1px 3px rgba(17, 17, 19, 0.06)',
         'ij-elevated': '0 4px 16px rgba(17, 17, 19, 0.08)',
         'ij-inset': 'inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+        /** FRÉQUENCE — la seule ombre autorisée du système : le document papier. */
+        'fq-paper': '0 24px 60px rgba(0, 0, 0, 0.55)',
       },
       borderRadius: {
         lg: `var(--radius)`,
@@ -137,6 +166,9 @@ const config: Config = {
           'sans-serif',
         ],
         'ij-mono': ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
+        /** FRÉQUENCE — voix « affiche » et voix « radio » (tokens --fq-font-*). */
+        'fq-display': ['var(--fq-font-display)', 'system-ui', 'sans-serif'],
+        'fq-mono': ['var(--fq-font-mono)', 'ui-monospace', 'monospace'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

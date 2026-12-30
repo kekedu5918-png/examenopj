@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { FrequenceHeader } from '@/components/layout/FrequenceHeader';
+import { FrequenceMark, FrequenceSerigraphie } from '@/components/layout/FrequenceMark';
+import { FQ_HEX } from '@/lib/frequence';
+
 /**
  * Page interne — Design system « Papier & encre » (light-only).
  *
@@ -65,6 +69,35 @@ const SHADOWS = [
   { name: 'shadow-ij-soft', label: 'Soft' },
   { name: 'shadow-ij-card', label: 'Card' },
   { name: 'shadow-ij-elevated', label: 'Elevated' },
+] as const;
+
+/*
+ * FRÉQUENCE (Lot 1 de la refonte, 2026-12-30) : valeurs synchronisées
+ * sur `src/lib/frequence.ts` (`FQ_HEX`, source unique recoupée avec les
+ * triplets `--fq-*` de `src/styles/frequence.css` par
+ * `fq-tokens.test.ts`). Les clés ci-dessous ne reprennent volontairement
+ * pas le format `name: '--ij-…', light:` documenté plus haut : ce sont
+ * des tokens d’un autre système, la garde `a11y-guard.test.ts` ne
+ * doit pas les comparer à globals.css.
+ */
+const FQ_TOKENS = [
+  { token: '--fq-n0', hex: FQ_HEX.n0, role: 'Fond nuit — palier 0' },
+  { token: '--fq-n1', hex: FQ_HEX.n1, role: 'Fond nuit — palier 1 (chrome, en-tête)' },
+  { token: '--fq-n2', hex: FQ_HEX.n2, role: 'Fond nuit — palier 2 (tuile marque, panneaux)' },
+  { token: '--fq-n3', hex: FQ_HEX.n3, role: 'Fond nuit — palier 3 (surfaces neutres)' },
+  { token: '--fq-mission', hex: FQ_HEX.mission, role: 'Panneau mission (un seul par écran)' },
+  { token: '--fq-paper', hex: FQ_HEX.paper, role: 'Papier document (fiches)' },
+  { token: '--fq-paper-ink', hex: FQ_HEX.paperInk, role: 'Encre du papier' },
+  { token: '--fq-encre', hex: FQ_HEX.encre, role: 'Bleu d’encre sur papier' },
+  { token: '--fq-gyro', hex: FQ_HEX.gyro, role: 'Gyro — action primaire unique' },
+  { token: '--fq-brassard', hex: FQ_HEX.brassard, role: 'Brassard — « par cœur », rationné (≤ 3 %)' },
+  { token: '--fq-brassard-ink', hex: FQ_HEX.brassardInk, role: 'Encre sur brassard' },
+  { token: '--fq-rouge', hex: FQ_HEX.rouge, role: 'Rouge du filet sérigraphie' },
+  { token: '--fq-ink', hex: FQ_HEX.ink, role: 'Encre sur gyro (texte du primaire)' },
+  { token: '--fq-text', hex: FQ_HEX.text, role: 'Texte principal sur nuit' },
+  { token: '--fq-text-2', hex: FQ_HEX.text2, role: 'Texte secondaire sur nuit' },
+  { token: '--fq-text-3', hex: FQ_HEX.text3, role: 'Métadonnées sur nuit' },
+  { token: '--fq-line', hex: FQ_HEX.text, role: 'Filets sur nuit (texte à 8 % / 16 %)' },
 ] as const;
 
 /**
@@ -407,6 +440,135 @@ export default function DesignSystemPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section
+          aria-labelledby='frequence-systeme'
+          style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid rgb(var(--ij-border))' }}
+        >
+          <h2
+            id='frequence-systeme'
+            className='font-ij-display'
+            style={{ fontSize: 24, fontWeight: 600, margin: '0 0 12px' }}
+          >
+            FRÉQUENCE — système nuit
+          </h2>
+          <p
+            className='font-ij-sans'
+            style={{
+              color: 'rgb(var(--ij-text-muted))',
+              maxWidth: 720,
+              lineHeight: 1.55,
+              fontSize: 15,
+              margin: '0 0 16px',
+            }}
+          >
+            Lot 1 de la refonte : tokens <code className='font-ij-mono'>--fq-*</code>, marque et
+            primitives d&apos;en-tête à primaire unique, construites et testées mais non montées
+            sur les pages publiques. Contrastes du bloc ci-dessous vérifiés AA sur leur fond
+            (texte 18,8:1, text-2 9,9:1, text-3 5,18:1 sur N0/N1 ; encre sur brassard 6,82:1 ;
+            encre sur gyro 7,37:1 — jamais de blanc sur gyro).
+          </p>
+
+          <div className='bg-fq-n0' style={{ borderRadius: 16, padding: '28px 32px' }}>
+            <FrequenceSerigraphie />
+            <h3 className='fq-display text-fq-text' style={{ fontSize: 26, margin: '20px 0 0' }}>
+              La révision prend le service
+            </h3>
+            <p className='fq-mono text-fq-text-3' style={{ fontSize: 11, margin: '8px 0 0' }}>
+              Filet sérigraphie 5 px — gyro → blanc → rouge
+            </p>
+
+            <h4 className='fq-mono text-fq-text-2' style={{ fontSize: 12, margin: '32px 0 12px' }}>
+              Tokens --fq-*
+            </h4>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr>
+                    <th scope='col' className='fq-mono text-fq-text-3' style={{ fontSize: 11, textAlign: 'left', padding: '6px 12px 6px 0' }}>
+                      Token
+                    </th>
+                    <th scope='col' className='fq-mono text-fq-text-3' style={{ fontSize: 11, textAlign: 'left', padding: '6px 12px' }}>
+                      Hex
+                    </th>
+                    <th scope='col' className='fq-mono text-fq-text-3' style={{ fontSize: 11, textAlign: 'left', padding: '6px 0 6px 12px' }}>
+                      Rôle
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {FQ_TOKENS.map((t) => (
+                    <tr key={t.token} style={{ borderTop: '1px solid rgb(var(--fq-line) / 0.08)' }}>
+                      <td className='fq-mono text-fq-text' style={{ fontSize: 12, padding: '8px 12px 8px 0', whiteSpace: 'nowrap' }}>
+                        {t.token}
+                      </td>
+                      <td className='fq-mono text-fq-text-2' style={{ fontSize: 12, padding: '8px 12px', whiteSpace: 'nowrap' }}>
+                        {t.hex}
+                      </td>
+                      <td className='text-fq-text-2' style={{ fontSize: 13, padding: '8px 0 8px 12px' }}>
+                        {t.role}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h4 className='fq-mono text-fq-text-2' style={{ fontSize: 12, margin: '32px 0 12px' }}>
+              Marque — trois tailles
+            </h4>
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 28, flexWrap: 'wrap' }}>
+              {[
+                { size: 56, label: '56 px' },
+                { size: 32, label: '32 px' },
+                { size: 20, label: '20 px' },
+              ].map((m) => (
+                <figure key={m.size} style={{ margin: 0, textAlign: 'center' }}>
+                  <FrequenceMark size={m.size} />
+                  <figcaption className='fq-mono text-fq-text-3' style={{ fontSize: 10, marginTop: 8 }}>
+                    {m.label}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <h4 className='fq-mono text-fq-text-2' style={{ fontSize: 12, margin: '32px 0 12px' }}>
+              Étiquette brassard — emploi verrouillé n° 1
+            </h4>
+            <span className='fq-brassard-tag'>À savoir par cœur</span>
+
+            <h4 className='fq-mono text-fq-text-2' style={{ fontSize: 12, margin: '32px 0 12px' }}>
+              Panneau papier — fiche
+            </h4>
+            <div className='fq-paper' style={{ padding: 24, maxWidth: 560 }}>
+              <p className='fq-mono' style={{ fontSize: 11, margin: 0 }}>
+                art. 311-1 CP — Le vol
+              </p>
+              <p style={{ fontSize: 14.5, lineHeight: 1.6, margin: '10px 0 0' }}>
+                Le document se lit sur papier, enchâssé dans le chrome nuit : c&apos;est la seule
+                surface claire du système, et la seule ombre autorisée.
+              </p>
+            </div>
+
+            <h4 className='fq-mono text-fq-text-2' style={{ fontSize: 12, margin: '32px 0 12px' }}>
+              En-tête — démonstration, état neutre (anonyme)
+            </h4>
+            <div style={{ border: '1px solid rgb(var(--fq-line) / 0.16)', borderRadius: 12, overflow: 'hidden' }}>
+              <FrequenceHeader
+                homeHref='/'
+                isLoggedIn={false}
+                primaryHref='/entrainement/quiz'
+                primaryLabel='Prendre le service'
+                navItems={[
+                  { href: '/infractions', label: 'Infractions' },
+                  { href: '/fondamentaux', label: 'Fondamentaux' },
+                  { href: '/entrainement/quiz', label: 'Quiz' },
+                  { href: '/entrainement/flashcards', label: 'Flashcards' },
+                ]}
+              />
+            </div>
           </div>
         </section>
       </div>

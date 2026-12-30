@@ -1,0 +1,201 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ * FRÉQUENCE — design-système pérenne (Lot 1 de la refonte, 2026-12-30).
+ * « La révision prend le service » : chrome nuit en paliers, gyro
+ * #4D9FFF en action primaire unique (texte encre dessus, jamais blanc —
+ * le blanc sur gyro vaut 2,72:1, illisible, interdit), brassard #FF6A00
+ * rationné (≤ 3 %, trois emplois verrouillés : étiquette « À savoir par
+ * cœur » des fiches, nœud Par cœur du parcours, tampon de fin de
+ * session), fiches lues sur papier #F7F3EC.
+ *
+ * Ce fichier est la forme durable de la couche jetable du prototype
+ * (`frequence.css` scopé `.fq-night-vars`, worktree prototype) : les
+ * tokens vivent ici, en `:root`, comme ceux de la DA H dans
+ * `globals.css`, et sont consommés par les classes Tailwind `fq-*`
+ * (tailwind.config.ts) et les primitives `fq-*` ci-dessous. Au Lot 1,
+ * aucune page publique ne consomme encore ces tokens : ils ne changent
+ * l'apparence d'aucune route. Les lots surfaces (3, 5, 7) monteront les
+ * composants au fil de la bascule.
+ *
+ * CSS plan, sans `@layer` : Tailwind refuse `@layer` dans un fichier
+ * sans directive `@tailwind` correspondante (échec de build constaté
+ * au Lot 1) — le préfixe `fq-` rend les collisions impossibles.
+ *
+ * Valeurs verrouillées par `src/styles/__tests__/fq-tokens.test.ts`
+ * (contrastes des couples officiels, cohérence avec `src/lib/frequence.ts`).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+:root {
+  /* Paliers nuit — jamais de noir pur. Élévation par paliers et
+     filets (texte à 8 % / 16 %), pas par ombres. */
+  --fq-n0: 5 8 14;
+  --fq-n1: 10 15 22;
+  --fq-n2: 16 24 37;
+  --fq-n3: 24 34 51;
+  --fq-mission: 10 30 60;
+
+  /* Papier document (fiches) et ses encres. */
+  --fq-paper: 247 243 236;
+  --fq-paper-ink: 19 25 32;
+  --fq-encre: 27 95 217;
+
+  /* Accents verrouillés : gyro (action) et brassard (par cœur). */
+  --fq-gyro: 77 159 255;
+  --fq-brassard: 255 106 0;
+  --fq-brassard-ink: 10 12 16;
+  --fq-rouge: 232 56 42;
+
+  /* Encres sur nuit. */
+  --fq-ink: 5 8 14;
+  --fq-text: 245 248 252;
+  --fq-text-2: 169 184 202;
+  --fq-text-3: 113 131 155;
+  --fq-line: 245 248 252;
+
+  /* Voix typographiques — fontes déjà chargées par la voie Fontsource
+     du projet (layout.tsx) : aucun chargement nouveau. */
+  --fq-font-display: var(--font-inter-tight);
+  --fq-font-mono: var(--font-jetbrains-mono);
+
+  /* Grille et mouvement (le système de mouvement complet est le Lot 2 ;
+     seuls la courbe unique et les transitions des primitives vivent ici). */
+  --fq-header-height: 3.5rem;
+  --fq-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Voix « affiche » : titres et chiffres du chrome nuit. */
+.fq-display {
+  font-family: var(--fq-font-display), system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* Voix « radio » : toute métadonnée (timecodes, relevés, canaux). */
+.fq-mono {
+  font-family: var(--fq-font-mono), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Filet sérigraphie 5 px, en tête d'écran : gyro → blanc → rouge. */
+.fq-serigraphie {
+  height: 5px;
+  background: linear-gradient(
+    100deg,
+    rgb(var(--fq-gyro)) 0%,
+    rgb(var(--fq-gyro)) 52%,
+    rgb(var(--fq-text)) 52%,
+    rgb(var(--fq-text)) 82%,
+    rgb(var(--fq-rouge)) 82%,
+    rgb(var(--fq-rouge)) 100%
+  );
+}
+
+/* Panneaux par paliers : le fond monte, le filet reste. */
+.fq-panel {
+  background: rgb(var(--fq-n1));
+  border: 1px solid rgb(var(--fq-line) / 0.08);
+  border-radius: 16px;
+}
+.fq-panel-2 {
+  background: rgb(var(--fq-n2));
+  border: 1px solid rgb(var(--fq-line) / 0.08);
+  border-radius: 14px;
+}
+.fq-panel-mission {
+  background: rgb(var(--fq-mission));
+  border: 1px solid rgb(var(--fq-line) / 0.16);
+  border-radius: 16px;
+}
+
+/* Action primaire unique : gyro, texte encre — jamais blanc (2,72:1). */
+.fq-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 12px;
+  background: rgb(var(--fq-gyro));
+  color: rgb(var(--fq-ink));
+  font-weight: 800;
+  font-size: 0.95rem;
+  transition:
+    transform 180ms var(--fq-ease),
+    opacity 180ms var(--fq-ease);
+}
+.fq-btn-primary:hover {
+  opacity: 0.92;
+}
+.fq-btn-primary:active {
+  transform: scale(0.98);
+}
+.fq-btn-primary:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Action neutre : surface N3, texte principal, filet 16 %. */
+.fq-btn-neutral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  background: rgb(var(--fq-n3));
+  border: 1px solid rgb(var(--fq-line) / 0.16);
+  color: rgb(var(--fq-text));
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition:
+    transform 180ms var(--fq-ease),
+    background 180ms var(--fq-ease);
+}
+.fq-btn-neutral:active {
+  transform: scale(0.98);
+}
+.fq-btn-neutral:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Étiquette brassard — emploi verrouillé n° 1 : « À savoir par cœur ». */
+.fq-brassard-tag {
+  display: inline-block;
+  background: rgb(var(--fq-brassard));
+  color: rgb(var(--fq-brassard-ink));
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+}
+
+/* Panneau papier de la fiche, enchâssé dans le chrome nuit : seule
+   ombre autorisée du système, halo de lampe statique en tête. */
+.fq-paper {
+  background: rgb(var(--fq-paper));
+  color: rgb(var(--fq-paper-ink));
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  position: relative;
+  overflow: hidden;
+}
+.fq-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 140px;
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    rgba(255, 214, 150, 0.35) 0%,
+    rgba(255, 214, 150, 0) 70%
+  );
+  pointer-events: none;
+}

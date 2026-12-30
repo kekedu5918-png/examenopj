@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 import { APP_NAME, APP_TAGLINE } from '@/constants/site';
+import { FQ_HEX } from '@/lib/frequence';
 
 export const runtime = 'edge';
 
@@ -9,13 +10,12 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 /**
- * Image de partage générée au build (route `/opengraph-image`),
- * servie par toutes les pages depuis le lot correctif ancre +
- * icônes (2026-12-30) : `OG_IMAGE_PATH` y pointe, en remplacement de
- * l'ancien PNG statique bleu nuit hors DA. DA H stricte : fond blanc
- * cassé `#f7f7f5`, marque « e » vert bouteille `#1b4d3e` (même motif
- * que le favicon), texte encre, accent vert unique — plus aucun bleu
- * (l'ancien dessin portait `#1D4ED8` en dur).
+ * Image de partage générée au build (route `/opengraph-image`) —
+ * FRÉQUENCE (Lot 1) : fond nuit N0, filet sérigraphie en tête (gyro /
+ * texte / rouge), tuile de marque nuit N2 à bande gyro inclinée et
+ * point brassard, « OPJ » en gyro. Remplace la DA H (fond blanc cassé,
+ * « e » et accent vert bouteille) — plus aucun bleu roi, plus aucun
+ * vert bouteille dans le dessin.
  */
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -26,51 +26,84 @@ export default function OpenGraphImage() {
           width: '100%',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'flex-start',
-          justifyContent: 'center',
-          background: '#f7f7f5',
-          padding: 72,
+          background: FQ_HEX.n0,
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 112,
-            height: 112,
-            borderRadius: 24,
-            background: '#1b4d3e',
-            marginBottom: 40,
-          }}
-        >
-          <span style={{ fontSize: 84, fontWeight: 800, color: '#f7f7f5', lineHeight: 1 }}>e</span>
+        <div style={{ display: 'flex', width: '100%', height: 12 }}>
+          <div style={{ width: '52%', height: '100%', background: FQ_HEX.gyro }} />
+          <div style={{ width: '30%', height: '100%', background: FQ_HEX.text }} />
+          <div style={{ width: '18%', height: '100%', background: FQ_HEX.rouge }} />
         </div>
         <div
           style={{
             display: 'flex',
-            alignItems: 'baseline',
-            gap: 12,
-            marginBottom: 24,
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            justifyContent: 'center',
+            flex: 1,
+            padding: 72,
           }}
         >
-          <span style={{ fontSize: 64, fontWeight: 800, color: '#111113', letterSpacing: '-0.03em' }}>EXAMEN</span>
-          <span style={{ fontSize: 64, fontWeight: 800, color: '#1b4d3e', letterSpacing: '-0.03em' }}>OPJ</span>
-          <span
+          <div
             style={{
-              fontSize: 22,
-              fontWeight: 700,
-              color: '#1b4d3e',
-              border: '2px solid #1b4d3e',
-              borderRadius: 8,
-              padding: '6px 14px',
+              display: 'flex',
+              position: 'relative',
+              overflow: 'hidden',
+              width: 112,
+              height: 112,
+              borderRadius: 24,
+              background: FQ_HEX.n2,
+              marginBottom: 40,
             }}
           >
-            2027
-          </span>
+            <div
+              style={{
+                position: 'absolute',
+                left: -20,
+                top: 44,
+                width: 152,
+                height: 19,
+                background: FQ_HEX.gyro,
+                transform: 'rotate(-18deg)',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                right: 15,
+                bottom: 15,
+                width: 13,
+                height: 13,
+                borderRadius: '50%',
+                background: FQ_HEX.brassard,
+              }}
+            />
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: 14,
+              marginBottom: 24,
+            }}
+          >
+            <span style={{ fontSize: 72, fontWeight: 900, color: FQ_HEX.text, letterSpacing: '-0.03em' }}>EXAMEN</span>
+            <span style={{ fontSize: 72, fontWeight: 900, color: FQ_HEX.gyro, letterSpacing: '-0.03em' }}>OPJ</span>
+          </div>
+          <div style={{ fontSize: 34, color: FQ_HEX.text2, maxWidth: 920, lineHeight: 1.35 }}>{APP_TAGLINE}</div>
+          <div
+            style={{
+              marginTop: 48,
+              fontSize: 22,
+              color: FQ_HEX.text3,
+              fontWeight: 600,
+              letterSpacing: '0.18em',
+              textTransform: 'uppercase',
+            }}
+          >
+            Canal 01 · Cours · Quiz · Flashcards · Méthodologie
+          </div>
         </div>
-        <div style={{ fontSize: 34, color: '#5f5f64', maxWidth: 920, lineHeight: 1.35 }}>{APP_TAGLINE}</div>
-        <div style={{ marginTop: 48, fontSize: 26, color: '#1b4d3e', fontWeight: 600 }}>Cours · Quiz · Flashcards · Méthodologie</div>
       </div>
     ),
     { ...size }

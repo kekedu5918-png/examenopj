@@ -1,18 +1,20 @@
 /**
  * Régénère toutes les icônes servies par le site depuis les sources maîtres
- * de la marque « C v2 » (« e » serif blanc cassé #f7f7f5 sur fond vert
- * bouteille #1b4d3e, coche de validation dans l'œil) :
+ * de la marque FRÉQUENCE (Lot 1) : tuile nuit N2 #101825, bande gyro
+ * #4D9FFF inclinée −18°, liseré brassard #FF6A00 et point « en service »
+ * brassard — hex repris en littéraux de `src/lib/frequence.ts` (FQ_HEX) :
  *
  *   - scripts/icon-source/favicon.svg       → maître (grands formats)
  *   - scripts/icon-source/favicon-small.svg → variante optique petit format
- *                                             (glyphe agrandi, sans coche,
- *                                             utilisée pour 16 et 32 px)
+ *                                             (bandes plus épaisses, point
+ *                                             plus gros, utilisée pour
+ *                                             16 et 32 px)
  *
  * Sorties (toutes générées, aucune n'est versionnée — voir .gitignore) :
  *   - public/icons/icon-192x192.png      (192, maître)
  *   - public/icons/icon-512x512.png      (512, maître)
  *   - public/icons/icon-512-maskable.png (512, maître réduit à ~80 % centré
- *                                         sur fond #1b4d3e plein)
+ *                                         sur fond nuit N2 #101825 plein)
  *   - public/apple-touch-icon.png        (180, maître)
  *   - public/icons/icon-32.png           (32, variante optique)
  *   - public/icons/icon-16.png           (16, variante optique)
@@ -43,8 +45,8 @@ const root = path.join(__dirname, '..');
 const masterSvg = path.join(__dirname, 'icon-source', 'favicon.svg');
 const smallSvg = path.join(__dirname, 'icon-source', 'favicon-small.svg');
 
-const BG = '#1b4d3e';
-const bgRgb = { r: 0x1b, g: 0x4d, b: 0x3e, alpha: 1 };
+const BG = '#101825';
+const bgRgb = { r: 0x10, g: 0x18, b: 0x25, alpha: 1 };
 
 for (const src of [masterSvg, smallSvg]) {
   if (!fs.existsSync(src)) {
@@ -63,8 +65,8 @@ async function render(svgBuf, size, outPath) {
 }
 
 async function renderIcoBuffer(svgBuf, size) {
-  // Entrées ICO aplaties sur le fond vert bouteille (pas de canal alpha,
-  // comme le favicon.ico d'origine) : le glyphe couvre tout le canevas.
+  // Entrées ICO aplaties sur le fond nuit N2 (pas de canal alpha,
+  // comme le favicon.ico d'origine) : le motif couvre tout le canevas.
   return sharp(svgBuf, { density: 384 })
     .resize(size, size)
     .flatten({ background: BG })
@@ -82,7 +84,7 @@ await render(smallBuf, 32, path.join(root, 'public', 'icons', 'icon-32.png'));
 await render(smallBuf, 16, path.join(root, 'public', 'icons', 'icon-16.png'));
 
 // Maskable : le dessin du maître réduit à ~80 % (410/512), centré sur un
-// canevas 512 au fond vert bouteille plein, pour rester dans la zone de
+// canevas 512 au fond nuit N2 plein, pour rester dans la zone de
 // sécurité des masques adaptatifs.
 const inner = await sharp(masterBuf, { density: 384 }).resize(410, 410).png().toBuffer();
 await sharp({
@@ -91,7 +93,7 @@ await sharp({
   .composite([{ input: inner, left: 51, top: 51 }])
   .png()
   .toFile(path.join(root, 'public', 'icons', 'icon-512-maskable.png'));
-console.log(`✓ public/icons/icon-512-maskable.png (512×512, glyphe à 80 % sur fond ${BG})`);
+console.log(`✓ public/icons/icon-512-maskable.png (512×512, motif à 80 % sur fond ${BG})`);
 
 // favicon.ico : conteneur ICO classique (en-tête ICONDIR + une entrée
 // ICONDIRENTRY par taille), chaque entrée embarquant un rendu PNG complet
@@ -123,4 +125,4 @@ const icoBuf = Buffer.concat([header, ...entryHeaders, ...icoEntries.map((e) => 
 await fs.promises.writeFile(path.join(root, 'public', 'favicon.ico'), icoBuf);
 console.log(`✓ public/favicon.ico (ICO ${icoEntries.map((e) => e.size).join('/')}, ${icoBuf.length} octets)`);
 
-console.log('Icônes C v2 régénérées depuis scripts/icon-source/.');
+console.log('Icônes FRÉQUENCE régénérées depuis scripts/icon-source/.');

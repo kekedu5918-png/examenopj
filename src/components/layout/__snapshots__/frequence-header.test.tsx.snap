@@ -1,0 +1,161 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FrequenceHeader — primaire unique > snapshot de l’en-tête 1`] = `
+<header
+  data-frequence-header="true"
+  data-logged-in="false"
+>
+  <div
+    aria-hidden="true"
+    class="fq-serigraphie"
+  />
+  <div
+    class="flex h-14 items-center gap-4 border-b border-fq-line/10 bg-fq-n1 px-4 sm:px-6"
+  >
+    <a
+      aria-label="ExamenOPJ — accueil"
+      class="flex min-h-11 items-center gap-2.5 "
+      href="/"
+    >
+      <svg
+        aria-hidden="true"
+        class="shrink-0"
+        focusable="false"
+        height="32"
+        viewBox="0 0 120 120"
+        width="32"
+      >
+        <rect
+          fill="#101825"
+          height="116"
+          rx="26"
+          stroke="#F5F8FC"
+          stroke-opacity="0.16"
+          stroke-width="2"
+          width="116"
+          x="2"
+          y="2"
+        />
+        <g
+          transform="rotate(-18 60 60)"
+        >
+          <rect
+            fill="#4D9FFF"
+            height="17"
+            width="140"
+            x="-10"
+            y="46"
+          />
+          <rect
+            fill="#FF6A00"
+            height="6"
+            width="86"
+            x="-10"
+            y="70"
+          />
+        </g>
+        <circle
+          cx="92"
+          cy="90"
+          fill="#FF6A00"
+          r="7"
+        />
+      </svg>
+      <span
+        class="fq-display text-lg text-fq-text"
+      >
+        EXAMEN
+        <span
+          class="text-fq-gyro"
+        >
+          OPJ
+        </span>
+      </span>
+      <span
+        class="fq-mono hidden text-[10px] text-fq-text-3 sm:inline"
+      >
+        Fréquence
+      </span>
+    </a>
+    <p
+      class="fq-mono ml-2 hidden items-center gap-2 text-[10px] text-fq-text-2 md:flex"
+    >
+      <span
+        aria-hidden="true"
+        class="inline-block h-1.5 w-1.5 rounded-full bg-fq-gyro"
+      />
+      En service · Canal 01
+    </p>
+    <nav
+      aria-label="Navigation principale"
+      class="ml-auto hidden items-center gap-1 lg:flex"
+    >
+      <a
+        class="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-fq-text-2"
+        href="/infractions"
+      >
+        Infractions
+      </a>
+      <a
+        class="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-fq-text-2"
+        href="/fondamentaux"
+      >
+        Fondamentaux
+      </a>
+    </nav>
+    <a
+      class="fq-btn-primary min-h-11 px-4 text-sm lg:ml-2"
+      href="/entrainement/quiz"
+    >
+      Prendre le service
+    </a>
+  </div>
+</header>
+`;
+
+exports[`FrequenceMark — symbole de marque > snapshot de la marque 1`] = `
+<svg
+  aria-hidden="true"
+  class="shrink-0"
+  focusable="false"
+  height="32"
+  viewBox="0 0 120 120"
+  width="32"
+>
+  <rect
+    fill="#101825"
+    height="116"
+    rx="26"
+    stroke="#F5F8FC"
+    stroke-opacity="0.16"
+    stroke-width="2"
+    width="116"
+    x="2"
+    y="2"
+  />
+  <g
+    transform="rotate(-18 60 60)"
+  >
+    <rect
+      fill="#4D9FFF"
+      height="17"
+      width="140"
+      x="-10"
+      y="46"
+    />
+    <rect
+      fill="#FF6A00"
+      height="6"
+      width="86"
+      x="-10"
+      y="70"
+    />
+  </g>
+  <circle
+    cx="92"
+    cy="90"
+    fill="#FF6A00"
+    r="7"
+  />
+</svg>
+`;

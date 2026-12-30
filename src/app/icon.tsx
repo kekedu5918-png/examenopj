@@ -1,18 +1,19 @@
 import { ImageResponse } from 'next/og';
 
+import { FQ_HEX } from '@/lib/frequence';
+
 export const runtime = 'edge';
 
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
 /**
- * Icône générée au build (route `/icon`) — DA H, même motif que le
- * favicon déclaré (`public/icons/icon-192x192.png`, prouvé au pixel :
- * ~71 % de vert bouteille, 0 % de bleu) : fond vert bouteille
- * `#1b4d3e`, « e » blanc cassé `#f7f7f5`. L'ancien dessin bleu roi
- * `#1D4ED8` sur fond `#F6F7F9` était hors DA, et la route était
- * retombée en 404 en production (audit du 2026-12-30 au soir) —
- * dessin et route sont rétablis par le lot correctif ancre + icônes.
+ * Icône générée au build (route `/icon`) — FRÉQUENCE (Lot 1), même
+ * motif que le favicon déclaré (`public/icons/icon-192x192.png`) :
+ * tuile nuit N2, bande gyro inclinée −18° et point brassard
+ * « en service ». Remplace la DA H (fond vert bouteille, « e » blanc
+ * cassé). À 32 px, le motif est simplifié aux proportions
+ * optiques de la variante petit format : bande + point, sans liseré.
  */
 export default function Icon() {
   return new ImageResponse(
@@ -22,12 +23,33 @@ export default function Icon() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: '#1b4d3e',
+          position: 'relative',
+          overflow: 'hidden',
+          background: FQ_HEX.n2,
         }}
       >
-        <span style={{ fontSize: 29, fontWeight: 800, color: '#f7f7f5', lineHeight: 1 }}>e</span>
+        <div
+          style={{
+            position: 'absolute',
+            left: -12,
+            top: 12,
+            width: 56,
+            height: 7,
+            background: FQ_HEX.gyro,
+            transform: 'rotate(-18deg)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            right: 4,
+            bottom: 4,
+            width: 7,
+            height: 7,
+            borderRadius: '50%',
+            background: FQ_HEX.brassard,
+          }}
+        />
       </div>
     ),
     { ...size },
