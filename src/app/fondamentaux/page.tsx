@@ -6,6 +6,7 @@ import { ResumeReadingCard } from '@/components/fondamentaux/ReadingProgress';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { themeShortLabel } from '@/data/fascicules-list';
+import { GAV_SECTIONS } from '@/data/gav-audition-libre';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { SYNTHESES_THEMES } from '@/data/syntheses-registry';
 import { getCourseSummaries, type PublicCourseSummary } from '@/lib/content/courses';
@@ -98,8 +99,14 @@ export default async function FondamentauxPage() {
             slug: 'garde-a-vue-audition-libre',
             titre: 'Garde à vue et audition libre',
             description: 'Placement, durées, droits, cas des mineurs — et un auto-test pour préparer l’oral.',
+            sections: GAV_SECTIONS.map((s) => ({ id: s.id, titre: s.titre })),
           },
-          ...SYNTHESES_THEMES.map((t) => ({ slug: t.slug, titre: t.titre, description: t.description })),
+          ...SYNTHESES_THEMES.map((t) => ({
+            slug: t.slug,
+            titre: t.titre,
+            description: t.description,
+            sections: t.sections.map((s) => ({ id: s.id, titre: s.titre })),
+          })),
         ]}
       />
     </InteriorPageShell>

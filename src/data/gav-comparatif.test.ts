@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { GAV_COMPARATIF_GAV_AL } from './gav-audition-libre';
+import { GAV_COMPARATIF_GAV_AL, GAV_SECTIONS } from './gav-audition-libre';
 
 /**
  * Comparatif garde à vue / audition libre — critères complets sourcés
@@ -50,8 +50,18 @@ describe('Comparatif garde à vue / audition libre', () => {
       path.join(process.cwd(), 'src/app/fondamentaux/garde-a-vue-audition-libre/page.tsx'),
       'utf8',
     );
-    expect(page).toContain("{ id: 'comparatif', label: 'Comparer' }");
-    expect(page.indexOf("id='comparatif'")).toBeLessThan(page.indexOf("id='placement'"));
+    // Lot « Synthèses au gabarit chapitres » : le sommaire vit dans la
+    // donnée unique GAV_SECTIONS (data), dont la première entrée reste
+    // le comparatif ; dans la page, la section comparatif est rendue
+    // avant l'accordéon qui porte le module placement. L'invariant
+    // testé (comparatif tôt + ancre au sommaire) est inchangé.
+    expect(GAV_SECTIONS[0]).toEqual({
+      id: 'comparatif',
+      label: 'Comparer',
+      titre: 'Le comparatif d’abord : garde à vue ou audition libre',
+    });
+    expect(page).toContain("id='comparatif'");
+    expect(page.indexOf("id='comparatif'")).toBeLessThan(page.indexOf('<SyntheseAccordion'));
     // import + plein écran depuis la donnée unique ; le comparateur inline
     // (direction C, lot apprentissage actif) lit GAV_CRITERES, dérivé de la
     // même donnée et verrouillé par gav-comparateur.test.ts.

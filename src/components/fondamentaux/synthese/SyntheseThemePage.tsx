@@ -1,21 +1,60 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { ComparatifTable } from '@/components/content/ComparatifTable';
 import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
+import { SyntheseAccordion } from '@/components/fondamentaux/synthese/SyntheseAccordion';
 import { SyntheseAutoTest } from '@/components/fondamentaux/synthese/SyntheseAutoTest';
+import { SyntheseEssentiel } from '@/components/fondamentaux/synthese/SyntheseEssentiel';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { PageSommaire } from '@/components/layout/PageSommaire';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
-import type { SyntheseTheme } from '@/data/syntheses-types';
+import type { SyntheseSection, SyntheseTheme } from '@/data/syntheses-types';
 
 function Tableau({ colonnes, lignes }: { colonnes: string[]; lignes: string[][] }) {
   return <ComparatifTable colonnes={colonnes} lignes={lignes} />;
 }
 
 /**
- * Page synthèse thématique générique : essentiel d'abord, modules courts,
- * tableaux en cartes empilées sur mobile, auto-test en fin de page.
+ * Détail d'une section, rendu dans l'accordéon du plan détaillé :
+ * points, tableau et pièges — verbatim, dans le même ordre et les
+ * mêmes habillages que l'ancien déroulé. La phrase d'essentiel de la
+ * section vit dans le bloc Synthèse en tête de page (une seule fois).
+ */
+function SectionDetail({ section }: { section: SyntheseSection }) {
+  return (
+    <div className='space-y-4 pt-2'>
+      <ul className='list-disc space-y-2 pl-5 text-sm leading-relaxed text-ij-text-muted'>
+        {section.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      {section.tableau ? (
+        <Tableau colonnes={section.tableau.colonnes} lignes={section.tableau.lignes} />
+      ) : null}
+      {section.pieges?.length ? (
+        <ul className='space-y-2'>
+          {section.pieges.map((p) => (
+            <li
+              key={p}
+              className='rounded-xl border border-ij-warning/40 bg-ij-surface p-4 text-sm leading-relaxed text-ij-text'
+            >
+              {p}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Page synthèse thématique générique, au gabarit des fiches chapitres :
+ * essentiel en tête (une carte par section, phrases des données),
+ * sections en accordéons fermés dans un plan détaillé, tableaux en
+ * cartes empilées sur mobile, auto-test en fin de page. Aucun texte
+ * de contenu ne change : seul le contenant est converti.
  */
 export function SyntheseThemePage({
   theme,
@@ -25,7 +64,7 @@ export function SyntheseThemePage({
   theme: SyntheseTheme;
   badge: string;
   /** Bloc additionnel éventuel (grille filtrable) après les sections. */
-  children?: React.ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.fondamentaux} pad='tight'>
@@ -72,34 +111,28 @@ export function SyntheseThemePage({
         </a>
       </nav>
 
-      <div className='mt-8 space-y-10'>
-        {theme.sections.map((section, index) => (
-          <section key={section.id} id={section.id} className='scroll-mt-32 space-y-4'>
-            <h2 className='font-ij-display text-2xl font-semibold tracking-tight text-ij-text'>
-              {index + 1}. {section.titre}
-            </h2>
-            <p className='leading-relaxed text-ij-text'>{section.essentiel}</p>
-            <ul className='list-disc space-y-2 pl-5 text-sm leading-relaxed text-ij-text-muted'>
-              {section.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            {section.tableau ? <Tableau colonnes={section.tableau.colonnes} lignes={section.tableau.lignes} /> : null}
-            {section.pieges?.length ? (
-              <ul className='space-y-2'>
-                {section.pieges.map((p) => (
-                  <li
-                    key={p}
-                    className='rounded-xl border border-ij-warning/40 bg-ij-surface p-4 text-sm leading-relaxed text-ij-text'
-                  >
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        ))}
+      <SyntheseEssentiel
+        items={theme.sections.map((s) => ({ id: s.id, titre: s.titre, essentiel: s.essentiel }))}
+      />
 
+      <section aria-labelledby='synthese-plan-title' className='mt-10'>
+        <h2
+          id='synthese-plan-title'
+          className='font-ij-display text-2xl font-semibold tracking-tight text-ij-text'
+        >
+          Plan détaillé
+        </h2>
+        <SyntheseAccordion
+          className='mt-4'
+          items={theme.sections.map((section, index) => ({
+            id: section.id,
+            title: `${index + 1}. ${section.titre}`,
+            content: <SectionDetail section={section} />,
+          }))}
+        />
+      </section>
+
+      <div className='mt-10 space-y-10'>
         {children}
 
         <section id='auto-test' className='scroll-mt-32 space-y-4'>
@@ -142,6 +175,7 @@ export function SyntheseThemePage({
       </div>
       <PageSommaire
         items={[
+          { id: 'synthese-essentiel', label: 'Synthèse' },
           ...theme.sections.map((sec) => ({ id: sec.id, label: sec.titre })),
           { id: 'auto-test', label: 'Auto-test' },
         ]}

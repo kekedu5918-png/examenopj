@@ -11,7 +11,7 @@ export type PageSommaireItem = {
   indent?: boolean;
 };
 
-/** Événement écouté par FicheAccordion pour ouvrir la section ciblée. */
+/** Événement écouté par les accordéons (FicheAccordion, SyntheseAccordion) pour ouvrir la section ciblée. */
 export const OPEN_ACCORDION_EVENT = 'opj:open-accordion';
 
 /**
@@ -62,11 +62,13 @@ export function PageSommaire({
                   aria-current={active ? 'true' : undefined}
                   onClick={() => {
                     setActiveId(item.id);
-                    if (item.id.startsWith('fiche-section-')) {
-                      window.dispatchEvent(
-                        new CustomEvent(OPEN_ACCORDION_EVENT, { detail: item.id }),
-                      );
-                    }
+                    // Tout accordéon de la page peut écouter cet événement
+                    // (FicheAccordion pour `fiche-section-*`, SyntheseAccordion
+                    // pour les ids de sections des synthèses) ; les autres
+                    // ancres l'ignorent.
+                    window.dispatchEvent(
+                      new CustomEvent(OPEN_ACCORDION_EVENT, { detail: item.id }),
+                    );
                   }}
                   className={cn(
                     'flex min-h-11 items-center rounded-lg px-2.5 py-2 text-sm leading-snug transition-colors hover:bg-ij-surface-2 hover:text-ij-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',

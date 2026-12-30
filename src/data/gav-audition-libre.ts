@@ -458,6 +458,23 @@ export const GAV_LIMITES = [
   'Défèrement et alternatives aux poursuites : mentions seulement, à compléter avec les fiches cadres d’enquête et action publique.',
 ] as const;
 
+/**
+ * Sections de la page synthèse, source unique : sommaires de la page
+ * (mobile et desktop), bloc Essentiel et indexation par la recherche
+ * du hub. `label` = libellé court des sommaires ; `titre` = titre de
+ * module affiché sur la page, verbatim.
+ */
+export const GAV_SECTIONS = [
+  { id: 'comparatif', label: 'Comparer', titre: 'Le comparatif d’abord : garde à vue ou audition libre' },
+  { id: 'placement', label: 'Placement', titre: '1. Placement : les conditions qui font tout' },
+  { id: 'durees', label: 'Durées', titre: '2. Durées et prolongations par régime' },
+  { id: 'droits', label: 'Droits', titre: '3. Les droits, un par un' },
+  { id: 'mineurs', label: 'Mineurs', titre: '4. Mineurs : trois tranches, trois régimes' },
+  { id: 'audition-libre', label: 'Audition libre', titre: '5. Audition libre : libre, donc sans contrainte' },
+  { id: 'pieges', label: 'Pièges d’oral', titre: '6. Pièges d’oral' },
+  { id: 'auto-test', label: 'Auto-test', titre: '7. Auto-test : délais et seuils par cœur' },
+] as const;
+
 export const GAV_LIENS = [
   { href: '/fondamentaux/garde-a-vue', label: 'Fiche fondamentaux — La garde à vue' },
   { href: '/fondamentaux/auditions', label: 'Fiche fondamentaux — Auditions et statuts' },

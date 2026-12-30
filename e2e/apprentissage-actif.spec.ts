@@ -92,6 +92,11 @@ test.describe('apprentissage actif — comparateur GAV / audition libre (directi
   });
 
   test('frise des délais : changer de régime met à jour le plafond affiché', async ({ page }) => {
+    // Lot « Synthèses au gabarit chapitres » : le module Durées est en
+    // accordéon fermé par défaut (comme les sections des chapitres) —
+    // on l'ouvre avant d'exercer la frise, dont le comportement testé
+    // (changement de régime → plafond mis à jour) est inchangé.
+    await page.getByRole('button', { name: /Durées et prolongations/ }).click();
     const frise = page.getByTestId('gav-frise-delais');
     await expect(frise.getByText(/plafond 48 h/)).toBeVisible();
     await frise.getByRole('button', { name: 'Terrorisme (706-73 11°)' }).click();

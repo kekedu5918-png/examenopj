@@ -9,7 +9,75 @@ import type { PublicCourseSummary } from '@/lib/content/courses';
 import { cn } from '@/utils/cn';
 import { normalizeForSearch } from '@/utils/search-normalize';
 
-export type SyntheseSummary = { slug: string; titre: string; description: string };
+export type SyntheseSummary = {
+  slug: string;
+  titre: string;
+  description: string;
+  /** Sections de la synthèse (ancres de la page), pour la recherche par section. */
+  sections?: Array<{ id: string; titre: string }>;
+};
+
+export type SectionResult = {
+  href: string;
+  parentTitre: string;
+  sectionTitre: string;
+};
+
+export const SECTION_RESULTS_MAX = 12;
+
+/**
+ * Les titres de sections du corpus markdown utilisent l'apostrophe
+ * droite (') quand les claviers mobiles saisissent l'apostrophe
+ * typographique (’) : sans unification, « chambre de l'instruction »
+ * tapé sur téléphone ne correspondrait à aucun titre. Unification
+ * locale à cette recherche (normalizeForSearch, partagée, ne la fait pas).
+ */
+function normalizeSectionSearch(s: string): string {
+  return normalizeForSearch(s).replace(/[’‘]/g, "'");
+}
+
+/**
+ * Recherche par section (lot « Synthèses au gabarit chapitres ») : la
+ * recherche du hub n'indexait que les titres de fiches — une section
+ * précise (§3.6 « La chambre de l'instruction »…) était introuvable.
+ * Même règle d'appariement que les fiches (la requête normalisée,
+ * entière, contenue dans le titre normalisé). Les résultats portent
+ * l'ancre profonde de la section : à l'arrivée, l'accordéon ciblé
+ * s'ouvre (fiches chapitres comme synthèses).
+ */
+export function matchSections(
+  query: string,
+  fiches: PublicCourseSummary[],
+  syntheses: SyntheseSummary[],
+  basePath: string,
+): { results: SectionResult[]; total: number } {
+  const s = normalizeSectionSearch(query);
+  if (!s) return { results: [], total: 0 };
+  const all: SectionResult[] = [];
+  for (const fiche of fiches) {
+    for (const section of fiche.sections ?? []) {
+      if (normalizeSectionSearch(section.title).includes(s)) {
+        all.push({
+          href: `${basePath}/${fiche.slug}#${section.id}`,
+          parentTitre: fiche.title,
+          sectionTitre: section.title,
+        });
+      }
+    }
+  }
+  for (const synthese of syntheses) {
+    for (const section of synthese.sections ?? []) {
+      if (normalizeSectionSearch(section.titre).includes(s)) {
+        all.push({
+          href: `${basePath}/${synthese.slug}#${section.id}`,
+          parentTitre: synthese.titre,
+          sectionTitre: section.titre,
+        });
+      }
+    }
+  }
+  return { results: all.slice(0, SECTION_RESULTS_MAX), total: all.length };
+}
 
 type Props = {
   items: PublicCourseSummary[];
@@ -121,6 +189,12 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
     );
   }, [uniqueSyntheses, debouncedQ]);
 
+  /** Sections dont le titre contient la recherche : liens profonds vers l'accordéon ouvert. */
+  const sectionSearch = useMemo(
+    () => matchSections(debouncedQ, uniqueItems, uniqueSyntheses, basePath),
+    [debouncedQ, uniqueItems, uniqueSyntheses, basePath],
+  );
+
   useEffect(() => {
     setVisibleCount(FONDAMENTAUX_PAGE_SIZE);
   }, [debouncedQ, partieFilter]);
@@ -221,6 +295,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
                 {uniqueSyntheses.length > 0
                   ? ` · ${filteredSyntheses.length} / ${uniqueSyntheses.length} synthèses`
                   : ''}
+                {sectionSearch.total > 0 ? ` · ${sectionSearch.total} section${sectionSearch.total > 1 ? 's' : ''}` : ''}
                 {q.trim() ? ` pour « ${q.trim()} »` : ''}
               </span>
             </p>
@@ -254,6 +329,36 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
           ))}
         </div>
       </div>
+
+      {/* Sections d'abord : une correspondance de section est la réponse la plus
+          précise à une recherche (ancre profonde) ; la rendre après la liste
+          des fiches, sous un compteur à zéro, la ferait manquer (évaluation
+          du lot synthèses, 2026-12-30). */}
+      {sectionSearch.total > 0 ? (
+        <section aria-label='Sections correspondantes' data-testid='fondamentaux-sections' className='scroll-mt-32 lg:scroll-mt-24'>
+          <h2 className='text-xl font-bold tracking-tight text-ij-text sm:text-2xl'>Sections</h2>
+          <p className='mt-1 text-[15px] leading-relaxed text-ij-text-muted'>
+            {sectionSearch.total} section{sectionSearch.total > 1 ? 's' : ''} pour « {q.trim()} » — lien
+            direct : la section s’ouvre à l’arrivée sur la fiche.
+            {sectionSearch.total > sectionSearch.results.length
+              ? ` (${sectionSearch.results.length} premières affichées, affine ta recherche pour les autres.)`
+              : ''}
+          </p>
+          <div className='mt-3 grid gap-3 sm:grid-cols-2'>
+            {sectionSearch.results.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                data-testid='fondamentaux-section-result'
+                className='h-card flex min-h-[44px] flex-col justify-center px-4 py-4 sm:px-5 transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              >
+                <span className='h-eyebrow'>Section — {r.parentTitre}</span>
+                <span className='mt-1.5 font-ij-serif text-lg font-bold leading-snug text-ij-text'>{r.sectionTitre}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section id='fondamentaux-fiches' aria-labelledby='fondamentaux-fiches-title' className='scroll-mt-32 lg:scroll-mt-24'>
         <div className='flex flex-wrap items-baseline justify-between gap-2'>
@@ -399,6 +504,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
         </div>
       ) : null}
 
+
       {filteredSyntheses.length > 0 ? (
         <section id='fondamentaux-syntheses' aria-label='Fiches synthèse' data-testid='fondamentaux-syntheses' className='scroll-mt-32 lg:scroll-mt-24'>
           <h2 className='text-xl font-bold sm:text-2xl tracking-tight text-ij-text'>Synthèses par thème</h2>
@@ -428,7 +534,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
           Aucune fiche ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'} — les synthèses ci-dessous, si.
         </p>
       ) : null}
-      {filtered.length === 0 && filteredSyntheses.length === 0 ? (
+      {filtered.length === 0 && filteredSyntheses.length === 0 && sectionSearch.total === 0 ? (
         <div className='rounded-2xl border border-dashed border-ij-border bg-ij-surface px-6 py-10 text-center' role='status'>
           <p className='font-ij-sans font-bold text-ij-text'>
             Aucune fiche ni synthèse ne correspond{q.trim() ? ` à « ${q.trim()} »` : ' au filtre'}

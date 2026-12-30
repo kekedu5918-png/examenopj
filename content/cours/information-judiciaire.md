@@ -125,13 +125,25 @@ Statut Article Conditions Régime Témoin Art. 101 CPP Obligation de comparaîtr
 
 ## 3.5 Clôture de l'instruction (art. 175 et suiv.)
 
-Décision Effet Ordonnance de renvoi Si charges suffisantes en matière délictuelle. Saisit le tribunal correctionnel Ordonnance de mise en accusation Art. 181 CPP — Matière criminelle. Saisit la cour d'assises ou la CCD. Couvre les vices de procédure (sauf cas limités) Ordonnance de non-lieu Art. 177 CPP — Absence de charges suffisantes ou causes d'irresponsabilité pénale Délais 1 mois si MCI détenu, 3 mois sinon pour soulever nullités post-175 CPP
+| Décision | Effet |
+|---|---|
+| Ordonnance de renvoi | Si charges suffisantes en matière délictuelle. Saisit le tribunal correctionnel |
+| Ordonnance de mise en accusation | Art. 181 CPP — Matière criminelle. Saisit la cour d'assises ou la CCD. Couvre les vices de procédure (sauf cas limités) |
+| Ordonnance de non-lieu | Art. 177 CPP — Absence de charges suffisantes ou causes d'irresponsabilité pénale |
+| Délais | 1 mois si MCI détenu, 3 mois sinon pour soulever nullités post-175 CPP |
 
 ## 3.6 La chambre de l'instruction, juridiction du second degré
 
 > Art. 191 à 221-3 CPP Juridiction d'instruction du second degré : elle contrôle la régularité de l'information, juge les appels des ordonnances et peut annuler les actes — ce que le juge d'instruction ne peut jamais faire lui-même.
 
-Aspect Règle Composition Au moins une chambre par cour d'appel : un président et deux conseillers ; les fonctions du ministère public sont assurées par le procureur général (art. 191 CPP) Recours contre ses arrêts Pourvoi en cassation seulement Appels des ordonnances Elle connaît, par voie de requête directe ou d'appel, des ordonnances du juge d'instruction et du juge des libertés et de la détention ; elle peut confirmer, infirmer ou annuler l'acte litigieux (art. 185-186 CPP) Nullités Saisie par requête au cours de l'instruction, elle examine la régularité de la procédure soumise : elle annule les actes entachés et, s'il y échet, tout ou partie de la procédure ultérieure (art. 170, 173 et 206 CPP) Détention provisoire En cas de détention provisoire datant de 3 mois, une audience publique de contrôle de l'ensemble de la procédure peut intervenir : mise en liberté, nullité d'actes, évocation, co-saisine possibles (art. 221-3 CPP) Révision et évocation La révision s'exerce lorsque le juge d'instruction n'est plus en charge de l'affaire, essentiellement par un supplément d'information ; l'évocation, pendant que l'information est encore en cours, dessaisit le juge en totalité ou partiellement. Si elle n'évoque pas, elle peut laisser le juge initial poursuivre ou confier l'affaire à un autre juge d'instruction — sans pouvoir lui donner de directives (art. 205 et 207 CPP)
+| Aspect | Règle |
+|---|---|
+| Composition | Au moins une chambre par cour d'appel : un président et deux conseillers ; les fonctions du ministère public sont assurées par le procureur général (art. 191 CPP) |
+| Recours contre ses arrêts | Pourvoi en cassation seulement |
+| Appels des ordonnances | Elle connaît, par voie de requête directe ou d'appel, des ordonnances du juge d'instruction et du juge des libertés et de la détention ; elle peut confirmer, infirmer ou annuler l'acte litigieux (art. 185-186 CPP) |
+| Nullités | Saisie par requête au cours de l'instruction, elle examine la régularité de la procédure soumise : elle annule les actes entachés et, s'il y échet, tout ou partie de la procédure ultérieure (art. 170, 173 et 206 CPP) |
+| Détention provisoire | En cas de détention provisoire datant de 3 mois, une audience publique de contrôle de l'ensemble de la procédure peut intervenir : mise en liberté, nullité d'actes, évocation, co-saisine possibles (art. 221-3 CPP) |
+| Révision et évocation | La révision s'exerce lorsque le juge d'instruction n'est plus en charge de l'affaire, essentiellement par un supplément d'information ; l'évocation, pendant que l'information est encore en cours, dessaisit le juge en totalité ou partiellement. Si elle n'évoque pas, elle peut laisser le juge initial poursuivre ou confier l'affaire à un autre juge d'instruction — sans pouvoir lui donner de directives (art. 205 et 207 CPP) |
 
 ## Rédiger en épreuve 2 — l'OPJ exécute, le juge d'instruction décide
 

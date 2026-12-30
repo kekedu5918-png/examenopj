@@ -4,7 +4,12 @@ import {
   isPublicTag,
 } from '@/lib/content/course-plan-meta';
 import { listMarkdownBasenames, readMarkdownFile, slugFromBasename } from '@/lib/content/markdown';
-import { essentielSchema, type FicheEssentiel } from '@/lib/fondamentaux/fiche-frontmatter-v3';
+import {
+  essentielSchema,
+  type FicheEssentiel,
+  parseFicheFrontmatterV3,
+} from '@/lib/fondamentaux/fiche-frontmatter-v3';
+import { splitMarkdownByH2, stripLeadingH1 } from '@/lib/fondamentaux/split-markdown-h2';
 
 /** Forme publique envoyée au navigateur : aucun code interne de support. */
 export type PublicCourseSummary = Omit<CourseSummary, 'fasciculeTag'> & { themeLabel?: string };
@@ -27,6 +32,14 @@ export type CourseSummary = {
   loi2025?: boolean;
   /** Essentiel 5 lignes du frontmatter V3, repris tel quel (vue « L'essentiel par thème »). */
   essentiel?: FicheEssentiel;
+  /**
+   * Sections H2 de la fiche (fiches V3 uniquement : ce sont les
+   * accordéons du plan détaillé). `id` = ancre complète de l'accordéon
+   * (`fiche-section-…`), pour les liens profonds et l'indexation des
+   * sections par la recherche du hub — titres verbatim, rien d'autre
+   * que le sommaire déjà visible sur la fiche.
+   */
+  sections?: Array<{ id: string; title: string }>;
 };
 
 const PARTIE_ROMAIN_TO_INDEX: Readonly<Record<string, number>> = {
@@ -91,6 +104,15 @@ export async function getCourseSummaries(): Promise<CourseSummary[]> {
     const loi2025 = parseLoi2025(data);
     const essentielParsed = essentielSchema.safeParse(data.essentiel);
     const essentiel = essentielParsed.success ? essentielParsed.data : undefined;
+    // Sections indexables : seulement si la fiche est au format V3
+    // (même condition que le rendu en accordéons de la page fiche —
+    // une fiche legacy n'a pas d'ancre `fiche-section-…` à cibler).
+    const sections = parseFicheFrontmatterV3(data).success
+      ? splitMarkdownByH2(stripLeadingH1(content)).map((s) => ({
+          id: `fiche-section-${s.id}`,
+          title: s.title,
+        }))
+      : undefined;
     const dureeLectureMinutes = estimateReadingMinutes(data, content);
     const fasciculeTag = extractFasciculeTag(tags);
 
@@ -106,6 +128,7 @@ export async function getCourseSummaries(): Promise<CourseSummary[]> {
       chapitre,
       loi2025,
       essentiel,
+      sections,
     });
   }
   return out.sort((a, b) => {

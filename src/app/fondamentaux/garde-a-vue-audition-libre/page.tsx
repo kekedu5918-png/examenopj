@@ -8,6 +8,8 @@ import { GavComparateur } from '@/components/fondamentaux/gav/GavComparateur';
 import { GavFriseDelais } from '@/components/fondamentaux/gav/GavFriseDelais';
 import { GavMobileSommaire } from '@/components/fondamentaux/gav/GavMobileSommaire';
 import { ReadingProgressTracker } from '@/components/fondamentaux/ReadingProgress';
+import { SyntheseAccordion } from '@/components/fondamentaux/synthese/SyntheseAccordion';
+import { SyntheseEssentiel } from '@/components/fondamentaux/synthese/SyntheseEssentiel';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { PageSommaire } from '@/components/layout/PageSommaire';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -28,6 +30,7 @@ import {
   GAV_OBJECTIFS_62_2,
   GAV_PIEGES,
   GAV_PLACEMENT,
+  GAV_SECTIONS,
   GAV_SOURCE,
   GAV_STATS,
   GAV_TIMELINE,
@@ -96,6 +99,11 @@ function Badge({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Titre de module verbatim (GAV_SECTIONS), pour les déclencheurs du plan détaillé. */
+function titreModule(id: string): string {
+  return GAV_SECTIONS.find((s) => s.id === id)?.titre ?? id;
+}
+
 export default function GavAuditionLibrePage() {
   return (
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.fondamentaux} pad='tight'>
@@ -129,21 +137,28 @@ export default function GavAuditionLibrePage() {
         ))}
       </div>
 
-      <GavMobileSommaire
+      <GavMobileSommaire items={GAV_SECTIONS.map((s) => ({ id: s.id, label: s.label }))} />
+
+      {/* Essentiel en tête, au gabarit des fiches chapitres : une carte
+          par module. La phrase d'un module n'apparaît qu'à un endroit :
+          dans sa carte si le module est replié dans le plan détaillé,
+          dans le module lui-même s'il reste visible (comparatif). Les
+          modules sans phrase d'essentiel dans les données (durées,
+          droits, mineurs, pièges) valent sommaire : aucun texte inventé. */}
+      <SyntheseEssentiel
         items={[
-          { id: 'comparatif', label: 'Comparer' },
-          { id: 'placement', label: 'Placement' },
-          { id: 'durees', label: 'Durées' },
-          { id: 'droits', label: 'Droits' },
-          { id: 'mineurs', label: 'Mineurs' },
-          { id: 'audition-libre', label: 'Audition libre' },
-          { id: 'pieges', label: 'Pièges d’oral' },
-          { id: 'auto-test', label: 'Auto-test' },
+          { id: 'comparatif', titre: 'Comparer' },
+          { id: 'placement', titre: 'Placement', essentiel: GAV_PLACEMENT.essentiel },
+          { id: 'durees', titre: 'Durées' },
+          { id: 'droits', titre: 'Droits' },
+          { id: 'mineurs', titre: 'Mineurs' },
+          { id: 'audition-libre', titre: 'Audition libre', essentiel: GAV_AUDITION_LIBRE.essentiel },
+          { id: 'pieges', titre: 'Pièges d’oral' },
         ]}
       />
 
-      <div className='mt-8 space-y-10'>
-        <Module id='comparatif' titre='Le comparatif d’abord : garde à vue ou audition libre'>
+      <div className='mt-10 space-y-10'>
+        <Module id='comparatif' titre={titreModule('comparatif')}>
           <p className='leading-relaxed text-ij-text-muted'>
             Tous les critères qui distinguent les deux statuts, avant le détail module par module :
             contrainte, autorité, droits, enregistrement, mineurs, bascule et nullité.
@@ -161,133 +176,173 @@ export default function GavAuditionLibrePage() {
           />
         </Module>
 
-        <Module id='placement' titre='1. Placement : les conditions qui font tout'>
-          <p className='leading-relaxed text-ij-text'>{GAV_PLACEMENT.essentiel}</p>
-          <ul className='list-disc space-y-2 pl-5 text-ij-text-muted'>
-            {GAV_PLACEMENT.conditions.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-          <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
-            <h3 className='font-semibold text-ij-text'>Les 6 objectifs de l’art. 62-2 — un seul suffit</h3>
-            <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text-muted'>
-              {GAV_OBJECTIFS_62_2.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ol>
-          </div>
-          <details className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
-            <summary className='min-h-[44px] cursor-pointer font-semibold text-ij-text'>
-              Avis au magistrat, point de départ, cas limites
-            </summary>
-            <div className='mt-3 space-y-3 text-sm leading-relaxed text-ij-text-muted'>
-              <p>{GAV_PLACEMENT.avisMagistrat}</p>
-              <p>{GAV_PLACEMENT.pointDepart}</p>
-              <ul className='list-disc space-y-2 pl-5'>
-                {GAV_PLACEMENT.casLimites.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
-          </details>
-        </Module>
+        <section aria-labelledby='gav-plan-title'>
+          <h2
+            id='gav-plan-title'
+            className='font-ij-display text-2xl font-semibold tracking-tight text-ij-text'
+          >
+            Plan détaillé
+          </h2>
+          <SyntheseAccordion
+            className='mt-4'
+            items={[
+              {
+                id: 'placement',
+                title: titreModule('placement'),
+                content: (
+                  <div className='space-y-4 pt-2'>
+                    <ul className='list-disc space-y-2 pl-5 text-ij-text-muted'>
+                      {GAV_PLACEMENT.conditions.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                    <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
+                      <h3 className='font-semibold text-ij-text'>Les 6 objectifs de l’art. 62-2 — un seul suffit</h3>
+                      <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text-muted'>
+                        {GAV_OBJECTIFS_62_2.map((o) => (
+                          <li key={o}>{o}</li>
+                        ))}
+                      </ol>
+                    </div>
+                    <details className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
+                      <summary className='min-h-[44px] cursor-pointer font-semibold text-ij-text'>
+                        Avis au magistrat, point de départ, cas limites
+                      </summary>
+                      <div className='mt-3 space-y-3 text-sm leading-relaxed text-ij-text-muted'>
+                        <p>{GAV_PLACEMENT.avisMagistrat}</p>
+                        <p>{GAV_PLACEMENT.pointDepart}</p>
+                        <ul className='list-disc space-y-2 pl-5'>
+                          {GAV_PLACEMENT.casLimites.map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </details>
+                  </div>
+                ),
+              },
+              {
+                id: 'durees',
+                title: titreModule('durees'),
+                content: (
+                  <div className='space-y-4 pt-2'>
+                    <ol className='space-y-3'>
+                      {GAV_TIMELINE.map((t) => (
+                        <li
+                          key={t.moment}
+                          className='flex gap-3 rounded-xl border border-ij-border/50 bg-ij-surface p-4'
+                        >
+                          <span className='shrink-0 font-ij-display font-semibold text-ij-accent'>
+                            {t.moment}
+                          </span>
+                          <span className='text-sm leading-relaxed text-ij-text-muted'>{t.texte}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <GavFriseDelais regimes={GAV_REGIMES_FRISE} />
+                    <Table titre='Plafond, autorité, condition' rows={GAV_DUREES} />
+                  </div>
+                ),
+              },
+              {
+                id: 'droits',
+                title: titreModule('droits'),
+                content: (
+                  <div className='space-y-4 pt-2'>
+                    <div className='space-y-3'>
+                      {GAV_DROITS.map((d) => (
+                        <article
+                          key={d.droit}
+                          className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'
+                        >
+                          <div className='flex flex-wrap items-center gap-2'>
+                            <h3 className='font-semibold text-ij-text'>{d.droit}</h3>
+                            <Badge>Art. {d.article}</Badge>
+                          </div>
+                          <p className='mt-2 text-sm leading-relaxed text-ij-text'>{d.essentiel}</p>
+                          <div className='mt-3 flex flex-wrap gap-2'>
+                            <Badge>Délai : {d.delai}</Badge>
+                            <Badge>Autorité : {d.autorite}</Badge>
+                            {d.sanction !== '—' ? <Badge>Sanction : {d.sanction}</Badge> : null}
+                          </div>
+                          <details className='mt-2'>
+                            <summary className='flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-ij-accent'>
+                              Détail et exceptions
+                            </summary>
+                            <p className='pb-2 text-sm leading-relaxed text-ij-text-muted'>{d.detail}</p>
+                          </details>
+                        </article>
+                      ))}
+                    </div>
+                    <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
+                      <h3 className='font-semibold text-ij-text'>Contrôle, fin de mesure, fouille</h3>
+                      <ul className='mt-3 list-disc space-y-2 pl-5 text-sm text-ij-text-muted'>
+                        {GAV_CONTROLE.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                        {GAV_FOUILLE.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
+                      <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>{GAV_FAITS_DISTINCTS}</p>
+                      <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{GAV_MAJEUR_PROTEGE}</p>
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                id: 'mineurs',
+                title: titreModule('mineurs'),
+                content: (
+                  <div className='space-y-4 pt-2'>
+                    <Table titre='Retenue et garde à vue du mineur' rows={GAV_MINEURS} />
+                    <ul className='list-disc space-y-2 pl-5 text-sm text-ij-text-muted'>
+                      {GAV_MINEURS_DETAIL.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+              },
+              {
+                id: 'audition-libre',
+                title: titreModule('audition-libre'),
+                content: (
+                  <div className='space-y-4 pt-2'>
+                    <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
+                      <h3 className='font-semibold text-ij-text'>Droits notifiés avant l’audition (art. 61-1)</h3>
+                      <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text-muted'>
+                        {GAV_AUDITION_LIBRE.droits.map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </ol>
+                    </div>
+                    <p className='text-sm leading-relaxed text-ij-text-muted'>{GAV_AUDITION_LIBRE.avocat}</p>
+                    <p className='text-sm leading-relaxed text-ij-text-muted'>{GAV_AUDITION_LIBRE.bascule}</p>
+                  </div>
+                ),
+              },
+              {
+                id: 'pieges',
+                title: titreModule('pieges'),
+                content: (
+                  <ul className='space-y-2 pt-2'>
+                    {GAV_PIEGES.map((p) => (
+                      <li
+                        key={p}
+                        className='rounded-xl border border-ij-warning/40 bg-ij-surface p-4 text-sm leading-relaxed text-ij-text'
+                      >
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+            ]}
+          />
+        </section>
 
-        <Module id='durees' titre='2. Durées et prolongations par régime'>
-          <ol className='space-y-3'>
-            {GAV_TIMELINE.map((t) => (
-              <li
-                key={t.moment}
-                className='flex gap-3 rounded-xl border border-ij-border/50 bg-ij-surface p-4'
-              >
-                <span className='shrink-0 font-ij-display font-semibold text-ij-accent'>
-                  {t.moment}
-                </span>
-                <span className='text-sm leading-relaxed text-ij-text-muted'>{t.texte}</span>
-              </li>
-            ))}
-          </ol>
-          <GavFriseDelais regimes={GAV_REGIMES_FRISE} />
-          <Table titre='Plafond, autorité, condition' rows={GAV_DUREES} />
-        </Module>
-
-        <Module id='droits' titre='3. Les droits, un par un'>
-          <div className='space-y-3'>
-            {GAV_DROITS.map((d) => (
-              <article
-                key={d.droit}
-                className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'
-              >
-                <div className='flex flex-wrap items-center gap-2'>
-                  <h3 className='font-semibold text-ij-text'>{d.droit}</h3>
-                  <Badge>Art. {d.article}</Badge>
-                </div>
-                <p className='mt-2 text-sm leading-relaxed text-ij-text'>{d.essentiel}</p>
-                <div className='mt-3 flex flex-wrap gap-2'>
-                  <Badge>Délai : {d.delai}</Badge>
-                  <Badge>Autorité : {d.autorite}</Badge>
-                  {d.sanction !== '—' ? <Badge>Sanction : {d.sanction}</Badge> : null}
-                </div>
-                <details className='mt-2'>
-                  <summary className='flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-ij-accent'>
-                    Détail et exceptions
-                  </summary>
-                  <p className='pb-2 text-sm leading-relaxed text-ij-text-muted'>{d.detail}</p>
-                </details>
-              </article>
-            ))}
-          </div>
-          <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
-            <h3 className='font-semibold text-ij-text'>Contrôle, fin de mesure, fouille</h3>
-            <ul className='mt-3 list-disc space-y-2 pl-5 text-sm text-ij-text-muted'>
-              {GAV_CONTROLE.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-              {GAV_FOUILLE.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-            <p className='mt-3 text-sm leading-relaxed text-ij-text-muted'>{GAV_FAITS_DISTINCTS}</p>
-            <p className='mt-2 text-sm leading-relaxed text-ij-text-muted'>{GAV_MAJEUR_PROTEGE}</p>
-          </div>
-        </Module>
-
-        <Module id='mineurs' titre='4. Mineurs : trois tranches, trois régimes'>
-          <Table titre='Retenue et garde à vue du mineur' rows={GAV_MINEURS} />
-          <ul className='list-disc space-y-2 pl-5 text-sm text-ij-text-muted'>
-            {GAV_MINEURS_DETAIL.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </Module>
-
-        <Module id='audition-libre' titre='5. Audition libre : libre, donc sans contrainte'>
-          <p className='leading-relaxed text-ij-text'>{GAV_AUDITION_LIBRE.essentiel}</p>
-          <div className='rounded-xl border border-ij-border/50 bg-ij-surface p-4'>
-            <h3 className='font-semibold text-ij-text'>Droits notifiés avant l’audition (art. 61-1)</h3>
-            <ol className='mt-3 list-decimal space-y-2 pl-5 text-sm text-ij-text-muted'>
-              {GAV_AUDITION_LIBRE.droits.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ol>
-          </div>
-          <p className='text-sm leading-relaxed text-ij-text-muted'>{GAV_AUDITION_LIBRE.avocat}</p>
-          <p className='text-sm leading-relaxed text-ij-text-muted'>{GAV_AUDITION_LIBRE.bascule}</p>
-        </Module>
-
-        <Module id='pieges' titre='6. Pièges d’oral'>
-          <ul className='space-y-2'>
-            {GAV_PIEGES.map((p) => (
-              <li
-                key={p}
-                className='rounded-xl border border-ij-warning/40 bg-ij-surface p-4 text-sm leading-relaxed text-ij-text'
-              >
-                {p}
-              </li>
-            ))}
-          </ul>
-        </Module>
-
-        <Module id='auto-test' titre='7. Auto-test : délais et seuils par cœur'>
+        <Module id='auto-test' titre={titreModule('auto-test')}>
           <GavAutoTest />
         </Module>
 
@@ -320,16 +375,7 @@ export default function GavAuditionLibrePage() {
       </div>
       </div>
       <PageSommaire
-        items={[
-          { id: 'comparatif', label: 'Comparer' },
-          { id: 'placement', label: 'Placement' },
-          { id: 'durees', label: 'Durées' },
-          { id: 'droits', label: 'Droits' },
-          { id: 'mineurs', label: 'Mineurs' },
-          { id: 'audition-libre', label: 'Audition libre' },
-          { id: 'pieges', label: 'Pièges d’oral' },
-          { id: 'auto-test', label: 'Auto-test' },
-        ]}
+        items={GAV_SECTIONS.map((s) => ({ id: s.id, label: s.label }))}
       />
       </div>
     </InteriorPageShell>
