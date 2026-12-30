@@ -3,6 +3,8 @@
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+import { sectionAnchorSlug } from '@/lib/fiche-section-anchor';
+
 import { ComparatifTable } from './ComparatifTable';
 
 type Props = {
@@ -19,19 +21,15 @@ type HastNode = {
 };
 
 /**
- * Ancre de section d'un titre de fiche (lot exceptionnel 2026-12-30) :
- * minuscules, décomposition NFD sans diacritiques, toute suite de
- * caractères hors [a-z0-9] devient un seul '-', '-' de bord retirés.
- * C'est le format que la banque quiz Fondamentaux référence dans
- * `ficheSection` (lien « Revoir la fiche » après réponse).
+ * Ancre de section d'un titre de fiche : le slug canonique de
+ * `sectionAnchorSlug` (source de vérité unique, voir
+ * `src/lib/fiche-section-anchor.ts`). C'est le format que la banque
+ * quiz Fondamentaux référence dans `ficheSection` (lien « Revoir la
+ * fiche » après réponse) et que les accordéons des fiches résolvent
+ * à l'arrivée.
  */
 export function headingAnchorId(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+  return sectionAnchorSlug(text);
 }
 
 function nodeText(node: HastNode | undefined): string {

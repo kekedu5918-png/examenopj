@@ -105,10 +105,15 @@ export type QuizQuestion = {
   notion?: string;
   /**
    * Ancre de section dans la fiche liée par `fondamentalSlug`
-   * (`/fondamentaux/{fondamentalSlug}#{ficheSection}`), au format
-   * généré par `MarkdownArticle` pour les titres h2/h3 de la fiche.
-   * Révélée au client uniquement après réponse, via le DTO de
-   * correction.
+   * (`/fondamentaux/{fondamentalSlug}#{ficheSection}`) : le slug
+   * canonique du titre de la section, calculé par `sectionAnchorSlug`
+   * (source de vérité unique, `src/lib/fiche-section-anchor.ts`).
+   * À l'arrivée, les accordéons des fiches (cours et synthèses) et
+   * les ancres natives de `MarkdownArticle` (fiches legacy) résolvent
+   * ce slug vers la section, l'ouvrent et y défilent — résolution
+   * verrouillée par `src/data/quiz-fiche-ancres.test.ts` et par
+   * l'E2E `e2e/quiz-revoir-fiche.spec.ts`. Révélée au client
+   * uniquement après réponse, via le DTO de correction.
    */
   ficheSection?: string;
 };

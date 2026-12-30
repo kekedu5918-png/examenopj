@@ -4,6 +4,7 @@ import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
 
 import { OPEN_ACCORDION_EVENT } from '@/components/layout/PageSommaire';
+import { ficheSectionDomId, resolveFicheSectionId } from '@/lib/fiche-section-anchor';
 import { cn } from '@/utils/cn';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 
@@ -20,17 +21,18 @@ export type FicheAccordionProps = {
 export function FicheAccordion({ items }: FicheAccordionProps) {
   const [openValue, setOpenValue] = React.useState<string>('');
 
-  // Ancre sommaire / lien partagé vers une section : ouvrir l'accordéon
+  // Ancre sommaire / lien partagé / « Revoir la fiche » du quiz :
+  // résoudre le hash vers la section (source de vérité unique
+  // `resolveFicheSectionId` : id DOM préfixé, slug canonique du titre
+  // — le format de la banque quiz — ou id nu), ouvrir l'accordéon
   // ciblé, puis laisser l'ancre (scroll-mt) positionner la lecture.
   React.useEffect(() => {
     const openFromId = (domId: string) => {
-      const prefix = 'fiche-section-';
-      if (!domId.startsWith(prefix)) return;
-      const value = domId.slice(prefix.length);
-      if (!items.some((item) => item.id === value)) return;
+      const value = resolveFicheSectionId(domId, items);
+      if (!value) return;
       setOpenValue(value);
       window.setTimeout(() => {
-        document.getElementById(domId)?.scrollIntoView({ block: 'start' });
+        document.getElementById(ficheSectionDomId(value))?.scrollIntoView({ block: 'start' });
       }, 60);
     };
     const onHash = () => openFromId(window.location.hash.slice(1));
@@ -56,7 +58,7 @@ export function FicheAccordion({ items }: FicheAccordionProps) {
         <AccordionPrimitive.Item
           key={item.id}
           value={item.id}
-          id={`fiche-section-${item.id}`}
+          id={ficheSectionDomId(item.id)}
           className='scroll-mt-32 rounded-xl border border-ij-border/40 bg-ij-surface/40'
           data-testid={`fiche-accordion-item-${item.id}`}
         >

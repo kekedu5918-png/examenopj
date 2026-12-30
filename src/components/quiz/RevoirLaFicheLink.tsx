@@ -9,7 +9,13 @@ import type { QuizAnswerResponse } from '@/features/entrainement/types';
  * donc uniquement après la réponse du candidat — le slug et l'ancre
  * de section ne transitent jamais dans le DTO de session. Cible la
  * fiche fondamentaux de la question, ancrée sur la section testée
- * quand la banque en fournit une.
+ * quand la banque en fournit une : `ficheSection` est le slug
+ * canonique du titre de section (`sectionAnchorSlug`,
+ * `src/lib/fiche-section-anchor.ts`), résolu à l'arrivée par les
+ * accordéons de la fiche (ouverture + défilement), jamais un id DOM
+ * interne — l'ancien format d'id rendu (`fiche-section-h2-…`) avait
+ * rendu ce lien inopérant (audit du 2026-12-30 au soir, corrigé par
+ * le lot correctif ancre + icônes).
  */
 export function RevoirLaFicheLink({
   fondamentalSlug,

@@ -2,8 +2,14 @@ import type { Metadata } from 'next';
 
 import { getSiteUrl } from '@/utils/site-url';
 
-/** Image Open Graph unique (1200×630, `public/og-image.png`). */
-export const OG_IMAGE_PATH = '/og-image.png';
+/**
+ * Image Open Graph unique (1200×630) : la route générée au build
+ * `src/app/opengraph-image.tsx`, en DA H (vert bouteille sur blanc
+ * cassé). Depuis le lot correctif ancre + icônes (2026-12-30), elle
+ * remplace l'ancien PNG statique `public/og-image.png` (fond bleu
+ * nuit hors DA) que toutes les pages déclaraient jusqu'ici.
+ */
+export const OG_IMAGE_PATH = '/opengraph-image';
 
 export function openGraphForPage(
   path: string,

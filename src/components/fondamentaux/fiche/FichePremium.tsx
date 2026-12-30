@@ -136,6 +136,8 @@ export function FichePremium({
     : accordionMarkdownItems?.length
     ? accordionMarkdownItems
     : undefined;
+  const resolvedAccordionRef = useRef(resolvedAccordion);
+  resolvedAccordionRef.current = resolvedAccordion;
 
   /** Haut de la zone onglets+panneaux, en coordonnées document. */
   const hautZone = useCallback(() => {
@@ -207,7 +209,7 @@ export function FichePremium({
         }
         return;
       }
-      const onglet = ongletPourAncre(ancre);
+      const onglet = ongletPourAncre(ancre, resolvedAccordionRef.current);
       if (!onglet) return;
       if (onglet !== actifRef.current) {
         scrollParOnglet.current[actifRef.current] = window.scrollY;

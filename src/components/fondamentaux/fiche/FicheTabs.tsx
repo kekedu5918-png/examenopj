@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Maximize2, Minimize2 } from 'lucide-react';
 
 import { useSessionFocus } from '@/hooks/use-session-focus';
+import { resolveFicheSectionId } from '@/lib/fiche-section-anchor';
 import { cn } from '@/utils/cn';
 
 /**
@@ -32,10 +33,17 @@ export const FICHE_ONGLETS: ReadonlyArray<{
  * Ancre (avec ou sans « # ») → onglet qui contient la section visée.
  * Les anciennes ancres (schéma, pièges, cours, comparatif des cadres,
  * sections du plan) restent valables : elles ouvrent le bon panneau.
+ * Quand les sections de la fiche sont fournies, le slug canonique
+ * d'une section (format `ficheSection` de la banque quiz, lien
+ * « Revoir la fiche ») ouvre aussi le panneau Essentiel qui la porte.
  */
-export function ongletPourAncre(ancre: string): FicheOngletId | null {
+export function ongletPourAncre(
+  ancre: string,
+  sections?: ReadonlyArray<{ id: string; title: string }>,
+): FicheOngletId | null {
   const id = ancre.replace(/^#/, '');
   if (!id) return null;
+  if (sections?.length && resolveFicheSectionId(id, sections)) return 'essentiel';
   if (id === 'auto-test') return 'auto-test';
   if (id === 'fiche-comparer' || id === 'fiche-schema' || id === 'comparatif-cadres' || id === 'comparatif-perquisition') {
     return 'comparer';

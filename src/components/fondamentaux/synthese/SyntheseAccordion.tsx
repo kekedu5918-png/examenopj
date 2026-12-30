@@ -4,6 +4,7 @@ import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
 
 import { OPEN_ACCORDION_EVENT } from '@/components/layout/PageSommaire';
+import { resolveFicheSectionId } from '@/lib/fiche-section-anchor';
 import { cn } from '@/utils/cn';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 
@@ -33,10 +34,15 @@ export function SyntheseAccordion({ items, className }: SyntheseAccordionProps) 
 
   React.useEffect(() => {
     const openFromId = (domId: string) => {
-      if (!items.some((item) => item.id === domId)) return;
-      setOpenValue(domId);
+      // Résolution partagée (`resolveFicheSectionId`) : id propre de
+      // la section, ou slug canonique de son titre — le format que la
+      // banque quiz stocke dans `ficheSection` (« Revoir la fiche »),
+      // y compris sans la numérotation « N. » préfixée à l'affichage.
+      const value = resolveFicheSectionId(domId, items);
+      if (!value) return;
+      setOpenValue(value);
       window.setTimeout(() => {
-        document.getElementById(domId)?.scrollIntoView({ block: 'start' });
+        document.getElementById(value)?.scrollIntoView({ block: 'start' });
       }, 60);
     };
     const onHash = () => openFromId(window.location.hash.slice(1));

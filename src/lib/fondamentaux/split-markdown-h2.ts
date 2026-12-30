@@ -1,3 +1,5 @@
+import { sectionAnchorSlug } from '@/lib/fiche-section-anchor';
+
 /**
  * Découpe un markdown en sections pour accordéons (tout bloc avant le premier ## + chaque ##).
  *
@@ -30,8 +32,10 @@ export function splitMarkdownByH2(markdown: string): Array<{ id: string; title: 
     .slice(0, matches[0].index!)
     .replace(/^#\s[^\n]*$/mu, '')
     .trim();
+  const usedIds = new Set<string>();
   if (head) {
     out.push({ id: 'intro', title: 'Introduction et repères', bodyMd: head });
+    usedIds.add('intro');
   }
 
   for (let i = 0; i < matches.length; i++) {
@@ -39,15 +43,18 @@ export function splitMarkdownByH2(markdown: string): Array<{ id: string; title: 
     const start = matches[i].index! + matches[i][0].length;
     const end = i + 1 < matches.length ? matches[i + 1].index! : trimmed.length;
     const bodyMd = trimmed.slice(start, end).trim();
-    const slug =
-      title
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
-        .slice(0, 48) || `section-${i}`;
-    out.push({ id: `h2-${i}-${slug}`, title, bodyMd });
+    // Id de section = slug canonique du titre (source de vérité
+    // unique, `src/lib/fiche-section-anchor.ts`) : c'est ce format
+    // que la banque quiz référence dans `ficheSection`, et l'id DOM
+    // rendu par l'accordéon est `fiche-section-<id>`. Un titre répété
+    // dans la même fiche reçoit un suffixe -2, -3…
+    const baseSlug = sectionAnchorSlug(title) || `section-${i}`;
+    let id = baseSlug;
+    for (let n = 2; usedIds.has(id); n++) {
+      id = `${baseSlug}-${n}`;
+    }
+    usedIds.add(id);
+    out.push({ id, title, bodyMd });
   }
 
   return out;
