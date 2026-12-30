@@ -115,7 +115,7 @@ export function FicheSommaireMobile({
         ref={navRef}
         aria-label='Sommaire de la fiche'
         onScroll={updateScrollHint}
-        className='flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:px-6'
+        className='flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 py-1.5 [-ms-overflow-style:none] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:px-6 sm:py-2'
       >
       {items.map((item) => {
         const active = activeId === item.id;

@@ -132,13 +132,13 @@ export function CookieConsentBanner({ variante = 'barre' }: { variante?: Variant
     // dès le premier écran, elle ne couvre ni la scène (au-dessus) ni
     // les portes (poussées dessous).
     return (
-      <div className='mx-auto max-w-6xl px-4 pt-3 sm:px-6'>
+      <div className='mx-auto max-w-6xl px-4 pt-1 sm:px-6 sm:pt-3'>
         <section
           ref={bandRef}
           role='dialog'
           data-cookie-banner
           aria-label='Cookies et mesure d’audience'
-          className='flex items-center gap-3 rounded-2xl border border-ij-border bg-ij-surface px-3.5 py-2'
+          className='flex items-center gap-3 rounded-2xl border border-ij-border bg-ij-surface px-3.5 py-1.5'
         >
           {contenu}
         </section>

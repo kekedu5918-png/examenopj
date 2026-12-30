@@ -198,7 +198,11 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
           en segments restituables, avec les deux actions de révision.
           Le sommaire met donc ce bloc en avant ; l'auto-test reste
           atteignable en un tap depuis le bloc lui-même. */}
-      <div className={hasParCoeurHero ? 'mb-4' : undefined}>
+      {/* Lot « chrome partagé » (2026-12-30) : l'écart sous le bloc
+          est réduit sur mobile (mb-2) pour dégager le sommaire de la
+          bande de navigation basse au chargement ; rythme d'origine
+          dès sm. */}
+      <div className={hasParCoeurHero ? 'mb-2 sm:mb-4' : undefined}>
         <FicheParCoeurHero
           materielSegments={parCoeurSegments.materiel}
           moralSegments={parCoeurSegments.moral}

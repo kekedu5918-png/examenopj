@@ -177,8 +177,18 @@ export function HomeProductScene({
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [index, reducedMotion]);
 
+  // Lot « chrome partagé » (2026-12-30) : espacements mobiles de la
+  // scène resserrés d'un cran (barre de titre, padding des états,
+  // carte de l'état 1) — avec ceux du hero, la carte cookies rendue
+  // juste sous le hero remonte de 34 px mesurés et ses boutons
+  // deviennent entiers au-dessus de la navigation basse au
+  // chargement. Amendement « cran de sécurité » (2026-12-30) :
+  // un cran de plus sur la barre de titre et le padding des états
+  // pour garder une marge positive en safe-area réelle (~92 px de
+  // bande) — voir home-page-client.tsx. À partir de sm, les valeurs
+  // d'origine sont inchangées.
   const stateClass = (i: number) =>
-    `home-scene-state flex h-full flex-col justify-center p-3.5 sm:p-5 ${i === index ? 'is-active' : ''} ${i === leaving ? 'is-leaving' : ''}`;
+    `home-scene-state flex h-full flex-col justify-center p-2 sm:p-5 ${i === index ? 'is-active' : ''} ${i === leaving ? 'is-leaving' : ''}`;
   const missionScale = missionStep === 0 ? 0.05 : 0.38 + (missionStep - 1) * 0.31;
 
   return (
@@ -197,7 +207,7 @@ export function HomeProductScene({
       }}
       className='overflow-hidden rounded-2xl border border-ij-border bg-ij-surface shadow-ij-elevated'
     >
-      <div className='flex items-center gap-2 border-b border-ij-border py-1.5 pl-4 pr-2'>
+      <div className='flex items-center gap-2 border-b border-ij-border py-0.5 pl-4 pr-2 sm:py-1.5'>
         {/* Un seul indicateur d'état, et il est fonctionnel : les
             pastilles-boutons vivent ici, dans la barre de titre. Les
             points décoratifs du haut et la rangée de pastilles du bas
@@ -235,7 +245,7 @@ export function HomeProductScene({
           <h3 className='mt-1 font-ij-serif text-xl font-semibold tracking-tight sm:text-2xl'>
             {vol.title} — {vol.articleLabel}
           </h3>
-          <div className='mt-2 rounded-xl border-2 border-ij-accent bg-ij-bg/60 p-3 sm:p-4'>
+          <div className='mt-1.5 rounded-xl border-2 border-ij-accent bg-ij-bg/60 p-2.5 sm:mt-2 sm:p-4'>
             <p className='text-[11px] font-semibold uppercase tracking-[0.15em] text-ij-accent'>
               À savoir par cœur
             </p>
@@ -252,7 +262,7 @@ export function HomeProductScene({
               <SegmentLine segments={vol.moral} />
             </div>
           </div>
-          <div className='mt-2 flex gap-1.5'>
+          <div className='mt-1.5 flex gap-1.5 sm:mt-2'>
             <Link
               href={vol.autoTestHref}
               tabIndex={index === 0 ? undefined : -1}

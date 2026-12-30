@@ -686,7 +686,7 @@ export function HomePageClient({
       <h1
         id='home-hero-title'
         aria-label={resume ? 'Content de te revoir.' : 'L’examen OPJ, révisé dans l’ordre.'}
-        className='mt-3 max-w-[18ch] font-ij-serif text-[clamp(2.3rem,7.2vw,4rem)] font-semibold leading-[1.08] tracking-[-0.012em] sm:mt-5'
+        className='mt-1.5 max-w-[18ch] font-ij-serif text-[clamp(2.3rem,7.2vw,4rem)] font-semibold leading-[1.08] tracking-[-0.012em] sm:mt-5'
       >
         {resume ? (
           <span className='home-hero-line' aria-hidden='true'>
@@ -711,7 +711,7 @@ export function HomePageClient({
         )}
       </h1>
 
-      <p className='home-hero-fade mt-2 max-w-xl text-[15px] leading-relaxed text-ij-text-muted sm:text-lg'>
+      <p className='home-hero-fade mt-1.5 max-w-xl text-[15px] leading-relaxed text-ij-text-muted sm:mt-2 sm:text-lg'>
         {resume ? (
           <>
             {resume.displayName ? `Bon retour, ${resume.displayName}. ` : ''}On reprend là où tu
@@ -753,7 +753,7 @@ export function HomePageClient({
           session (classe home-hero-static si cookie présent). */}
       <section
         aria-labelledby='home-hero-title'
-        className={`mx-auto max-w-6xl px-4 pt-2 sm:px-6 sm:pt-6 ${heroIntroPlayed ? 'home-hero-static' : ''}`}
+        className={`mx-auto max-w-6xl px-4 pt-0 sm:px-6 sm:pt-6 ${heroIntroPlayed ? 'home-hero-static' : ''}`}
       >
         {resume ? (
           <>
@@ -763,10 +763,10 @@ export function HomePageClient({
         ) : (
           <div className='lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12'>
             <div className='lg:col-start-1 lg:row-start-1'>{heroIntro}</div>
-            <div className='home-hero-fade home-hero-fade--late mt-3 max-w-2xl lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:max-w-none'>
+            <div className='home-hero-fade home-hero-fade--late mt-1 max-w-2xl sm:mt-3 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:max-w-none'>
               <HomeProductScene vol={sceneVol} chaineFait={sceneChaineFait} />
             </div>
-            <div className='home-hero-fade home-hero-fade--late mt-1 flex flex-nowrap gap-2.5 lg:col-start-1 lg:row-start-2'>
+            <div className='home-hero-fade home-hero-fade--late mt-0.5 flex flex-nowrap gap-2.5 sm:mt-1 lg:col-start-1 lg:row-start-2'>
               <Link
                 href={sceneVol.ficheHref}
                 className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-ij-accent px-4 font-semibold text-white sm:px-5 ${focusRing}`}
@@ -789,7 +789,19 @@ export function HomePageClient({
       {/* ——— Consentement (anonyme et connecté) : la variante « hero »
           du panneau cookies, dans le flux juste après le hero —
           rencontrée dès le premier écran, sans rien recouvrir
-          (cycle 2). ——— */}
+          (cycle 2). Lot « chrome partagé » (2026-12-30) : les
+          espacements mobiles du hero et de la scène sont resserrés
+          pour que les boutons de cette carte soient ENTIERS
+          au-dessus de la navigation basse flottante dès le
+          chargement — mesurés masqués de 25 px sur 44 avant le lot
+          (audit général du 2026-12-30), dégagement de 9 px après.
+          Amendement « cran de sécurité » (2026-12-30, validé par
+          Kevin) : compaction mobile supplémentaire du premier écran
+          (titre, promesse, scène, rangée CTA, carte cookies) pour que
+          la marge tienne aussi sur iPhone réel, où la safe-area porte
+          la bande de la navigation à ~92 px — dégagement mesuré après
+          amendement : ~31 px en 390×844 émulé (safe-area 0), soit
+          ~+9 px de marge en conditions réelles simulées. ——— */}
       <CookieConsentBanner variante='hero' />
 
       {/* ——— Portes (anonyme) : juste sous la scène, accès direct
