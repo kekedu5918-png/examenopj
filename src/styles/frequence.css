@@ -58,10 +58,19 @@
   --fq-font-display: var(--font-inter-tight);
   --fq-font-mono: var(--font-jetbrains-mono);
 
-  /* Grille et mouvement (le système de mouvement complet est le Lot 2 ;
-     seuls la courbe unique et les transitions des primitives vivent ici). */
+  /* Grille et mouvement : courbe unique et durées en tokens (le
+     système de mouvement complet — keyframes, primitives, budget —
+     vit en fin de fichier, section « Mouvement », Lot 2). */
   --fq-header-height: 3.5rem;
   --fq-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fq-dur-fade: 150ms;
+  --fq-dur-page: 240ms;
+  --fq-dur-press: 180ms;
+  --fq-dur-stamp: 350ms;
+  --fq-dur-rise: 500ms;
+  --fq-dur-bar: 550ms;
+  --fq-dur-sweep: 900ms;
+  --fq-dur-count: 900ms;
 }
 
 /* Voix « affiche » : titres et chiffres du chrome nuit. */
@@ -198,4 +207,192 @@
     rgba(255, 214, 150, 0) 70%
   );
   pointer-events: none;
+}
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Mouvement — Lot 2 de la refonte (2026-12-30).
+ *
+ * Le système de mouvement complet, en primitives CSS consommées par les
+ * composants partagés au fil des lots surfaces (3 à 7) : transition de
+ * page, montée en cascade, pose du filet, balayage gyro unique, tampon,
+ * barres du relevé, point REC, compteurs (composant React
+ * `FrequenceCounter`). Au Lot 2, ces primitives sont prouvées sur la
+ * page interne `/design-system` ; aucune page publique ne les consomme
+ * encore — l'apparence publique est inchangée.
+ *
+ * Budget (source : `FQ_MOTION` dans `src/lib/frequence.ts`, vérifié par
+ * `src/styles/__tests__/fq-motion.test.ts`) : keyframes limitées à
+ * `transform`/`opacity` — aucune ombre ni aucun flou animés ; un seul
+ * mouvement d'accent par écran (le balayage) ; aucune boucle hors le
+ * point REC, en session uniquement. `prefers-reduced-motion` : fondus
+ * ≤ 150 ms, tout le reste supprimé (bloc en fin de section).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+@keyframes fq-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fq-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fq-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes fq-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Point REC : seule boucle du système, en session uniquement. */
+@keyframes fq-rec-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes fq-sweep {
+  from {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(160%) skewX(-18deg);
+  }
+}
+
+/* Transition de page : entrée du contenu à chaque navigation.
+   Primitive portée par les layouts au fil des lots surfaces. */
+.fq-page-enter {
+  animation: fq-page-in var(--fq-dur-page) var(--fq-ease) both;
+}
+
+/* Montée en cascade courte des écrans : poser `--fq-i` (rang) sur
+   chaque élément ; le décalage reste court (60 ms par rang). */
+.fq-rise {
+  animation: fq-rise var(--fq-dur-rise) var(--fq-ease) both;
+  animation-delay: calc(var(--fq-i, 0) * 60ms);
+}
+
+/* Tampon de fin de session — emploi brassard verrouillé n° 3. */
+.fq-stamp {
+  display: inline-block;
+  border: 3px solid rgb(var(--fq-brassard));
+  color: rgb(var(--fq-brassard));
+  font-family: var(--fq-font-display), system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  transform: rotate(-4deg);
+  animation: fq-stamp-in var(--fq-dur-stamp) var(--fq-ease) both;
+}
+
+/* Barres du relevé de semaine : pousse verticale depuis la base. */
+.fq-week-bar {
+  transform-origin: bottom center;
+  animation: fq-bar-grow var(--fq-dur-bar) var(--fq-ease) both;
+  animation-delay: calc(var(--fq-i, 0) * 60ms);
+}
+
+/* Point « en service » / REC : seule boucle autorisée, en session. */
+.fq-rec-dot {
+  animation: fq-rec-blink 1.2s steps(1) infinite;
+}
+
+/* Balayage gyro : le seul mouvement d'accent du système. L'hôte clippe
+   une bande gyro inclinée qui traverse une fois, puis disparaît
+   (animation unique, remplissage both, hôte revenu à son état). */
+.fq-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.fq-sweep::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--fq-gyro) / 0) 0%,
+    rgb(var(--fq-gyro) / 0.22) 50%,
+    rgb(var(--fq-gyro) / 0) 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  animation: fq-sweep var(--fq-dur-sweep) var(--fq-ease) both;
+  pointer-events: none;
+}
+
+/*
+ * Reduced-motion du système : fondus ≤ 150 ms, tout le reste supprimé.
+ * (Le bloc global en tête de `globals.css` écrase en outre toute
+ * animation à 0,01 ms — ce bloc-ci énonce la règle du système et la
+ * tiendrait seul si le bloc global évoluait.)
+ */
+@media (prefers-reduced-motion: reduce) {
+  .fq-page-enter,
+  .fq-rise,
+  .fq-week-bar,
+  .fq-stamp {
+    animation: fq-fade var(--fq-dur-fade) ease both;
+  }
+  .fq-rec-dot {
+    animation: none;
+  }
+  .fq-sweep::after {
+    animation: none;
+    display: none;
+  }
+  .fq-btn-primary,
+  .fq-btn-neutral {
+    transition: opacity var(--fq-dur-fade) ease;
+  }
+  .fq-btn-primary:active,
+  .fq-btn-neutral:active {
+    transform: none;
+  }
 }

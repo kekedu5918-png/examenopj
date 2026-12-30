@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { FrequenceMotionDemo } from '@/components/frequence/FrequenceMotionDemo';
 import { FrequenceHeader } from '@/components/layout/FrequenceHeader';
 import { FrequenceMark, FrequenceSerigraphie } from '@/components/layout/FrequenceMark';
-import { FQ_HEX } from '@/lib/frequence';
+import { FQ_HEX, FQ_MOTION } from '@/lib/frequence';
 
 /**
  * Page interne — Design system « Papier & encre » (light-only).
@@ -98,6 +99,22 @@ const FQ_TOKENS = [
   { token: '--fq-text-2', hex: FQ_HEX.text2, role: 'Texte secondaire sur nuit' },
   { token: '--fq-text-3', hex: FQ_HEX.text3, role: 'Métadonnées sur nuit' },
   { token: '--fq-line', hex: FQ_HEX.text, role: 'Filets sur nuit (texte à 8 % / 16 %)' },
+] as const;
+
+/*
+ * Mouvement FRÉQUENCE (Lot 2 de la refonte, 2026-12-30) : durées lues
+ * depuis `FQ_MOTION` (`src/lib/frequence.ts`), recoupées avec les
+ * tokens `--fq-dur-*` de `frequence.css` par `fq-motion.test.ts`.
+ */
+const FQ_DURATIONS = [
+  { token: '--fq-dur-fade', ms: FQ_MOTION.durations.fade, role: 'Fondu résiduel (reduced-motion)' },
+  { token: '--fq-dur-page', ms: FQ_MOTION.durations.page, role: 'Transition de page (entrée)' },
+  { token: '--fq-dur-press', ms: FQ_MOTION.durations.press, role: 'Pression des boutons' },
+  { token: '--fq-dur-stamp', ms: FQ_MOTION.durations.stamp, role: 'Tampon de fin de session' },
+  { token: '--fq-dur-rise', ms: FQ_MOTION.durations.rise, role: 'Montée en cascade des écrans' },
+  { token: '--fq-dur-bar', ms: FQ_MOTION.durations.bar, role: 'Barres du relevé de semaine' },
+  { token: '--fq-dur-sweep', ms: FQ_MOTION.durations.sweep, role: 'Balayage gyro (accent unique)' },
+  { token: '--fq-dur-count', ms: FQ_MOTION.durations.count, role: 'Compteurs (bilans, synthèses)' },
 ] as const;
 
 /**
@@ -569,6 +586,41 @@ export default function DesignSystemPage() {
                 ]}
               />
             </div>
+
+            <h3 className='fq-display text-fq-text' style={{ fontSize: 22, margin: '40px 0 0' }}>
+              Mouvement — système complet (Lot 2)
+            </h3>
+            <p className='text-fq-text-2' style={{ fontSize: 14, lineHeight: 1.55, maxWidth: 720, margin: '8px 0 4px' }}>
+              Courbe unique <code className='fq-mono' style={{ fontSize: 12 }}>{FQ_MOTION.ease}</code>,
+              keyframes limitées à transform/opacity, un seul mouvement d’accent (le balayage gyro),
+              une seule boucle (le point REC, en session). Reduced-motion : fondus ≤ 150 ms, tout le
+              reste supprimé. Primitives prouvées ici ; les lots surfaces (3 à 7) les consommeront.
+            </p>
+
+            <h4 className='fq-mono text-fq-text-2' style={{ fontSize: 12, margin: '24px 0 12px' }}>
+              Durées --fq-dur-*
+            </h4>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <tbody>
+                  {FQ_DURATIONS.map((d) => (
+                    <tr key={d.token} style={{ borderTop: '1px solid rgb(var(--fq-line) / 0.08)' }}>
+                      <td className='fq-mono text-fq-text' style={{ fontSize: 12, padding: '8px 12px 8px 0', whiteSpace: 'nowrap' }}>
+                        {d.token}
+                      </td>
+                      <td className='fq-mono text-fq-text-2' style={{ fontSize: 12, padding: '8px 12px', whiteSpace: 'nowrap' }}>
+                        {d.ms} ms
+                      </td>
+                      <td className='text-fq-text-2' style={{ fontSize: 13, padding: '8px 0 8px 12px' }}>
+                        {d.role}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <FrequenceMotionDemo />
           </div>
         </section>
       </div>

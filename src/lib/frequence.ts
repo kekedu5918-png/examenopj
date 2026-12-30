@@ -93,3 +93,57 @@ export const FQ_FORBIDDEN_PAIR = {
   expected: 2.72,
   label: 'blanc sur gyro — INTERDIT',
 } as const;
+
+/**
+ * Système de mouvement FRÉQUENCE (Lot 2 de la refonte, 2026-12-30).
+ *
+ * Une seule courbe, des durées en tokens, des keyframes limitées à
+ * `transform`/`opacity` : ces constantes sont la source lue par les
+ * composants (compteur) et par la page `/design-system` ; les tokens
+ * CSS correspondants vivent dans `src/styles/frequence.css`
+ * (`--fq-dur-*`, `--fq-ease`) et `src/styles/__tests__/fq-motion.test.ts`
+ * vérifie que les deux formes restent identiques.
+ *
+ * Budget de performance, écrit et mesurable (plan de refonte, Lot 2) :
+ * - aucune ombre ni aucun flou animés — les keyframes ne déclarent que
+ *   `transform` et `opacity` (vérifié par le test de garde) ;
+ * - un seul mouvement d'accent par écran (le balayage gyro `fq-sweep`) ;
+ * - aucune boucle, hors le point REC `fq-rec-blink`, en session
+ *   uniquement (vérifié par le test de garde : c'est le seul keyframe
+ *   consommé en `infinite`) ;
+ * - `prefers-reduced-motion` : fondus ≤ 150 ms, tout le reste supprimé
+ *   (bloc dédié en fin de `frequence.css`, mesuré en E2E).
+ */
+export const FQ_MOTION = {
+  /** Courbe unique du système — identique au token CSS `--fq-ease`. */
+  ease: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+  /** Durées en millisecondes — identiques aux tokens CSS `--fq-dur-*`. */
+  durations: {
+    /** Fondu résiduel autorisé en reduced-motion. */
+    fade: 150,
+    /** Transition de page (entrée). */
+    page: 240,
+    /** Pression des boutons du système. */
+    press: 180,
+    /** Tampon de fin de session (entrée). */
+    stamp: 350,
+    /** Montée en cascade des écrans (par élément, décalage --fq-i). */
+    rise: 500,
+    /** Pousse des barres du relevé de semaine. */
+    bar: 550,
+    /** Balayage gyro unique (mouvement d'accent). */
+    sweep: 900,
+    /** Montée des compteurs (bilans et synthèses uniquement). */
+    count: 900,
+  },
+  /** Propriétés seules animables par les keyframes du système. */
+  keyframeProperties: ['transform', 'opacity'],
+  /** Seule boucle autorisée : le point REC, en session uniquement. */
+  loopKeyframes: ['fq-rec-blink'],
+  /** Plafond des fondus en `prefers-reduced-motion`. */
+  reducedMotionFadeMs: 150,
+  /** Un seul mouvement d'accent (balayage gyro) par écran. */
+  accentMotionsParEcran: 1,
+} as const;
+
+export type FqMotionDuration = keyof typeof FQ_MOTION.durations;
