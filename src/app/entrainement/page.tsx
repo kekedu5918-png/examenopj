@@ -16,17 +16,28 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { HubGestes } from '@/components/entrainement/hub-gestes';
+import { HubToday } from '@/components/entrainement/hub-today';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { SHELL_GLOW } from '@/constants/interior-shell-glow';
+import { CHAINES_SUJETS } from '@/data/chaine/chaine-sujets';
 import { EXAM_SHORT_LABEL, type ExamNumber } from '@/data/exam-competency-map';
-import { cn } from '@/utils/cn';
+import { INFRACTIONS_ESSENTIEL } from '@/data/infractions-essentiel';
+import { getInfractionsCatalog } from '@/data/recapitulatif-data';
+import { getCourseSummaries } from '@/lib/content/courses';
+import { buildInfractionsThemeSections, countEntries } from '@/lib/essentiel-theme';
+import { buildInfractionSlugMap } from '@/utils/infraction-slug';
+import { getMotPourMot } from '@/utils/mot-pour-mot';
+import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 // Contenu public identique pour tous les visiteurs (aucune lecture de
 // session ni de droit d'accès côté serveur sur cette page ; le chrome
-// personnalisé est isolé derrière Suspense dans le layout) : ISR 1 h.
+// personnalisé est isolé derrière Suspense dans le layout, et le bloc
+// « Aujourd'hui » lit l'état de reprise côté client via
+// /api/home-state, comme l'accueil) : ISR 1 h.
 export const revalidate = 3600;
 type CardExamFocus = ExamNumber | 'transversal';
 
@@ -43,7 +54,6 @@ export const metadata: Metadata = {
   ...openGraphForPage('/entrainement', entTitle, entDescription),
 };
 
-const iconClass = 'size-6 shrink-0 text-ij-accent';
 const stroke = 1.75;
 
 type HubCard = {
@@ -52,24 +62,24 @@ type HubCard = {
   title: string;
   desc: string;
   badge: string | null;
-  badgeClass?: string;
   exam: CardExamFocus;
   /** Durée indicative d’une session, affichée sur la carte. */
   duration: string;
 };
 
+/**
+ * Étiquette d'épreuve : un seul style, le vert de la DA. Le rouge et
+ * l'orange qui coloraient E1 / E2 faisaient du hub un second système
+ * d'accents (audit comparatif 2026-12-29) — le rouge reste réservé à
+ * la priorité d'examen, qui vit sur la liste des infractions.
+ * L'information est portée par le texte (E1, E2, E3), pas la couleur.
+ */
 function ExamTag({ n }: { n: CardExamFocus }) {
-  if (n === 'transversal') {
-    return (
-      <span className='rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
-        E1–E3
-      </span>
-    );
-  }
-  const cls =
-    n === 1 ? 'border-ij-danger/35 bg-white text-ij-danger' : n === 2 ? 'border-ij-warning/35 bg-white text-ij-warning' : 'border-ij-accent/35 bg-ij-accent-soft text-ij-accent';
+  const label = n === 'transversal' ? 'E1–E3' : `E${n}`;
   return (
-    <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', cls)}>E{n}</span>
+    <span className='rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+      {label}
+    </span>
   );
 }
 
@@ -80,7 +90,6 @@ const cardsE1: HubCard[] = [
     title: 'Quiz',
     desc: 'QCM par thème : droit pénal, procédure, ou tout mélangé. Corrigés aussitôt.',
     badge: 'Banque de questions',
-    badgeClass: 'bg-white text-ij-danger',
     exam: 1,
     duration: '≈ 5 min',
   },
@@ -90,7 +99,6 @@ const cardsE1: HubCard[] = [
     title: 'Flashcards',
     desc: 'Les éléments constitutifs des infractions : tu les récites de mémoire, au lieu de les relire.',
     badge: '168 infractions',
-    badgeClass: 'bg-white text-ij-danger',
     exam: 1,
     duration: '≈ 5 min',
   },
@@ -98,7 +106,7 @@ const cardsE1: HubCard[] = [
     href: '/entrainement/recapitulatif',
     Icon: BarChart3,
     title: 'Tableau récapitulatif',
-    desc: 'Toutes les infractions côte à côte : élément légal, matériel, moral. Pratique pour comparer deux infractions voisines avant de te lancer sur un sujet.',
+    desc: 'Toutes les infractions côte à côte : légal, matériel, moral — pour comparer deux infractions voisines.',
     badge: null,
     exam: 1,
     duration: '≈ 10 min',
@@ -112,7 +120,6 @@ const cardsE2: HubCard[] = [
     title: 'Articulation de procédure',
     desc: 'Tu enchaînes les cartouches d’une enquête, dans l’ordre, sans en oublier une.',
     badge: 'Cartouches',
-    badgeClass: 'bg-white text-ij-warning',
     exam: 2,
     duration: '≈ 15 min',
   },
@@ -122,7 +129,6 @@ const cardsE2: HubCard[] = [
     title: 'Atelier rédaction PV',
     desc: 'Tu rédiges un PV dans les formes, mentions obligatoires comprises. La correction IA est en Premium.',
     badge: 'IA',
-    badgeClass: 'bg-ij-accent-soft text-ij-accent',
     exam: 2,
     duration: '≈ 20 min',
   },
@@ -139,9 +145,8 @@ const cardsE2: HubCard[] = [
     href: '/entrainement/rapport-synthese',
     Icon: FileText,
     title: 'Rapport de synthèse',
-    desc: 'Tu synthétises un dossier pour le parquet : les faits, l’enquête, ta conclusion — le tout au minuteur.',
+    desc: 'Tu synthétises un dossier pour le parquet — faits, enquête, conclusion — au minuteur.',
     badge: 'IA',
-    badgeClass: 'bg-ij-accent-soft text-ij-accent',
     exam: 2,
     duration: '≈ 25 min',
   },
@@ -152,7 +157,7 @@ const cardsE3: HubCard[] = [
     href: '/epreuves/epreuve-3',
     Icon: Mic,
     title: 'Méthode Épreuve 3',
-    desc: 'Le compte rendu au magistrat : la trame en 3 temps, l’aide-mémoire en 5 blocs, et les questions qui reviennent.',
+    desc: 'La trame du compte rendu en 3 temps, l’aide-mémoire en 5 blocs, les questions qui reviennent.',
     badge: null,
     exam: 3,
     duration: '≈ 10 min',
@@ -173,9 +178,8 @@ const cardsTransversal: HubCard[] = [
     href: '/entrainement/examen-blanc',
     Icon: Timer,
     title: 'Examen blanc chronométré',
-    desc: 'Deux jeux de sujets fictifs, au minuteur, copie sauvegardée. Corrigé seulement après soumission (Premium).',
+    desc: 'Sujets fictifs au minuteur, copie sauvegardée, corrigé après soumission (Premium).',
     badge: 'Premium',
-    badgeClass: 'bg-white text-ij-warning',
     exam: 'transversal',
     duration: '3 h + 4 h + oral',
   },
@@ -183,9 +187,8 @@ const cardsTransversal: HubCard[] = [
     href: '/entrainement/parcours/cadres-enquetes',
     Icon: Route,
     title: 'Parcours cadres d’enquête',
-    desc: 'Flagrance, garde à vue, préliminaire : des leçons courtes, des QCM, et une synthèse à débloquer avec ton compte.',
+    desc: 'Cadres d’enquête en leçons courtes : flagrance, garde à vue, préliminaire — QCM et synthèse.',
     badge: 'Parcours',
-    badgeClass: 'bg-white text-ij-warning',
     exam: 'transversal',
     duration: '≈ 10 min par leçon',
   },
@@ -202,7 +205,7 @@ const cardsTransversal: HubCard[] = [
     href: '/fondamentaux',
     Icon: BookOpen,
     title: 'Fondamentaux',
-    desc: '46 fiches de procédure : cadres, garde à vue, perquisitions — l’essentiel en 5 lignes, le détail dessous.',
+    desc: '46 fiches : cadres, garde à vue, perquisitions — l’essentiel en 5 lignes, le détail dessous.',
     badge: null,
     exam: 'transversal',
     duration: '≈ 10 min par fiche',
@@ -211,7 +214,7 @@ const cardsTransversal: HubCard[] = [
 
 function CardGrid({ items }: { items: HubCard[] }) {
   return (
-    <div className='grid gap-3 sm:gap-4 md:grid-cols-2'>
+    <div className='grid gap-2 sm:gap-4 md:grid-cols-2'>
       {items.map((c) => {
         const { Icon } = c;
         return (
@@ -220,21 +223,31 @@ function CardGrid({ items }: { items: HubCard[] }) {
             href={c.href}
             className='group block focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
           >
-            <GlassCard padding='p-4' radius='3xl' topGlow className='h-full transition hover:border-ij-accent/25'>
-              <div className='flex items-start justify-between gap-3'>
-                <Icon className={iconClass} strokeWidth={stroke} aria-hidden />
-                <div className='flex shrink-0 flex-wrap items-center justify-end gap-1'>
-                  <ExamTag n={c.exam} />
-                  {c.badge ? (
-                    <span className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-semibold', c.badgeClass)}>{c.badge}</span>
-                  ) : null}
-                </div>
+            {/* Carte de catalogue compacte (Lot 3) : icône et titre sur
+                la même ligne, étiquettes à droite. Le récit (Aujourd'hui,
+                les gestes) porte la page ; le catalogue redevient un
+                catalogue — dense, scannable, sans hauteur perdue. C'est
+                aussi ce qui compense les trois entrées ajoutées :
+                la hauteur totale du hub n'augmente pas. */}
+            <GlassCard padding='p-3.5' radius='3xl' topGlow className='h-full transition hover:border-ij-accent/25'>
+              <div className='flex items-center gap-2.5'>
+                <Icon className='size-5 shrink-0 text-ij-accent' strokeWidth={stroke} aria-hidden />
+                <h3 className='min-w-0 flex-1 font-sans text-base font-extrabold tracking-tight text-ij-text'>
+                  {c.title}
+                </h3>
+                <ExamTag n={c.exam} />
               </div>
-              <h3 className='mt-2 font-sans text-lg font-extrabold tracking-tight text-ij-text'>{c.title}</h3>
-              <p className='mt-1 text-sm leading-snug text-ij-text-subtle'>{c.desc}</p>
-              <p className='mt-2.5 flex items-baseline justify-between gap-3'>
+              <p className='mt-1.5 text-[13.5px] leading-snug text-ij-text-subtle'>{c.desc}</p>
+              <p className='mt-2 flex items-baseline justify-between gap-3'>
                 <span className='text-sm font-semibold text-ij-accent'>Ouvrir →</span>
-                <span className='text-xs font-medium tabular-nums text-ij-text-subtle'>{c.duration}</span>
+                <span className='flex items-baseline gap-2'>
+                  {c.badge ? (
+                    <span className='rounded-full bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-semibold text-ij-accent'>
+                      {c.badge}
+                    </span>
+                  ) : null}
+                  <span className='text-xs font-medium tabular-nums text-ij-text-subtle'>{c.duration}</span>
+                </span>
               </p>
             </GlassCard>
           </Link>
@@ -263,13 +276,74 @@ function SectionBlock({
           {title}
         </h2>
       </div>
-      <p className='mb-4 max-w-3xl text-sm text-ij-text-subtle'>{subtitle}</p>
+      <p className='mb-3 max-w-3xl text-sm text-ij-text-subtle'>{subtitle}</p>
       {children}
     </section>
   );
 }
 
-export default function EntrainementHubPage() {
+/**
+ * Fragments réels des « trois gestes », calculés depuis les mêmes
+ * sources que les pages montrées (catalogue public et `getMotPourMot`
+ * pour le Par cœur, sujets publics de chaîne pour le fait du maillon,
+ * sections de /essentiel pour les thèmes) — aucune recopie, aucun
+ * chiffre inventé.
+ */
+async function buildHubGestesProps() {
+  const rawCatalog = getInfractionsCatalog();
+  const catalog = toPublicInfractionsCatalog(rawCatalog);
+
+  // Fiche du fragment Par cœur : l'empoisonnement — segments courts et
+  // complets (matériel + moral), et une fiche que la scène de l'accueil
+  // ne montre pas déjà (elle montre le Vol, sa vignette le Meurtre).
+  // Repli : la première fiche du catalogue dont le Par cœur tient en
+  // 6 segments courts au plus.
+  const candidats = catalog
+    .map((item) => ({ item, mpm: getMotPourMot(item) }))
+    .filter(
+      (c) =>
+        c.mpm &&
+        c.mpm.materiel.length > 0 &&
+        c.mpm.moral.length > 0 &&
+        c.mpm.materiel.length + c.mpm.moral.length <= 6 &&
+        [...c.mpm.materiel, ...c.mpm.moral].every((s) => s.length <= 60),
+    );
+  const choisi =
+    candidats.find((c) => c.item.id === 'f01-p1-r2') ?? candidats.find((c) => c.item.id !== 'f02-vol-r0') ?? candidats[0];
+  const parCoeur = {
+    titre: choisi ? choisi.item.infraction.replace(/\*\*/g, '').trim() : '',
+    // L'article vient du champ légal de la fiche elle-même
+    // (« Art. 221-5 C.P. — définit et réprime… »), jamais d'une copie.
+    article: choisi ? (choisi.item.legal.split('—')[0]?.trim() ?? '') : '',
+    materiel: choisi?.mpm?.materiel ?? [],
+    moral: choisi?.mpm?.moral ?? [],
+  };
+
+  // Fait du maillon Q3 : même dérivation que la scène de l'accueil —
+  // le fait le plus court parmi les vraies chaînes (la question posée
+  // au candidat, publique ; le corrigé ne quitte jamais le serveur).
+  const q3Faits = CHAINES_SUJETS.flatMap((s) => s.maillons.filter((m) => m.id === 'q3').map((m) => m.faits));
+  const chaineFait = q3Faits.length > 0 ? q3Faits.reduce((a, b) => (a.length <= b.length ? a : b)) : null;
+
+  // Thèmes de /essentiel : les vraies sections infractions et le
+  // total réel des cartes (infractions + fondamentaux).
+  const slugById = buildInfractionSlugMap(rawCatalog);
+  const infractionsSections = buildInfractionsThemeSections(rawCatalog, INFRACTIONS_ESSENTIEL, slugById);
+  const fondamentauxTotal = (await getCourseSummaries()).length;
+  const essentiel = {
+    total: countEntries(infractionsSections) + fondamentauxTotal,
+    // Deux thèmes montrés (les plus gros) : le fragment donne la
+    // grammaire de la page — thème, compteur — sans l'allonger ;
+    // les autres thèmes sont à un tap, sur /essentiel.
+    themes: infractionsSections.slice(0, 2).map((s) => ({ titre: s.titre, count: s.entries.length })),
+  };
+
+  return { parCoeur, chaineFait, essentiel };
+}
+
+export default async function EntrainementHubPage() {
+  const gestes = await buildHubGestesProps();
+
   return (
     <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.entrainement} pad='default'>
       <SectionTitle
@@ -279,50 +353,25 @@ export default function EntrainementHubPage() {
         titleAs='h1'
         titleGradient
         size='display'
-        subtitle='Classés par épreuve. Tu débutes ? Fais la session « Commence ici », puis choisis ton épreuve.'
-        className='mb-8'
+        subtitle='Aujourd’hui d’abord : ta session en ≈ 12 minutes, puis le catalogue par épreuve.'
+        className='mb-5'
       />
 
-      <section className='mb-10 rounded-2xl border border-ij-accent/30 bg-ij-surface p-4 shadow-ij-card sm:p-5' aria-labelledby='ent-commence-ici'>
-        <h2 id='ent-commence-ici' className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-ij-text'>
-          Commence ici
-        </h2>
-        <p className='mt-1 text-sm text-ij-text-subtle'>
-          Une première session complète, une vingtaine de minutes, dans cet ordre :
-        </p>
-        <ol className='mt-3 grid gap-2 md:grid-cols-3'>
-          {[
-            { href: '/entrainement/quiz', label: '1. Quiz du jour', detail: '5 questions corrigées, pour voir où tu en es.', duration: '≈ 5 min' },
-            { href: '/fondamentaux', label: '2. Une fiche', detail: 'L’essentiel en 5 lignes, puis le détail si besoin.', duration: '≈ 10 min' },
-            { href: '/entrainement/flashcards', label: '3. Cartes', detail: 'Quelques définitions, à restituer de mémoire.', duration: '≈ 5 min' },
-          ].map((step) => (
-            <li key={step.href}>
-              <Link
-                href={step.href}
-                className='block h-full rounded-xl border border-ij-border bg-ij-bg px-3 py-2.5 transition hover:border-ij-accent/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
-              >
-                <span className='flex items-baseline justify-between gap-2'>
-                  <span className='font-semibold text-ij-text'>{step.label}</span>
-                  <span className='text-xs font-medium tabular-nums text-ij-text-subtle'>{step.duration}</span>
-                </span>
-                <span className='mt-0.5 block text-[13px] leading-snug text-ij-text-subtle'>{step.detail}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-        <p className='mt-3 border-t border-ij-border pt-2.5 text-[13px] leading-snug text-ij-text-subtle'>
-          <strong className='text-ij-text'>Légende :</strong>{' '}
-          <strong className='text-ij-text'>E1</strong> = écrit 1, droit pénal (un thème à qualifier) ·{' '}
-          <strong className='text-ij-text'>E2</strong> = écrit 2, procédure (un dossier à traiter) ·{' '}
-          <strong className='text-ij-text'>E3</strong> = l’oral. Le jour J, seuls les codes sont autorisés, aux trois épreuves.
-        </p>
-      </section>
+      <HubToday />
 
-      <div className='space-y-10'>
+      <HubGestes parCoeur={gestes.parCoeur} chaineFait={gestes.chaineFait} essentiel={gestes.essentiel} />
+
+      <div className='space-y-6'>
+        <p className='max-w-3xl text-[13px] leading-snug text-ij-text-subtle'>
+          <strong className='text-ij-text'>Légende :</strong>{' '}
+          <strong className='text-ij-text'>E1</strong> = écrit 1 · <strong className='text-ij-text'>E2</strong> = écrit
+          2 · <strong className='text-ij-text'>E3</strong> = oral. Jour J : codes seuls autorisés.
+        </p>
+
         <SectionBlock
           examNum={1}
           title={EXAM_SHORT_LABEL[1]}
-          subtitle='Un thème, des infractions à démontrer : matériel, moral, légal. Les peines se vérifient dans le code, pas de mémoire.'
+          subtitle='Un thème, des infractions à démontrer : matériel, moral, légal — les peines se vérifient dans le code.'
         >
           <CardGrid items={cardsE1} />
         </SectionBlock>
@@ -338,30 +387,18 @@ export default function EntrainementHubPage() {
         <SectionBlock
           examNum={3}
           title={EXAM_SHORT_LABEL[3]}
-          subtitle='Rendre compte à un magistrat en 20 minutes : chapeau, faits, qualifications, demandes. Puis répondre à ses questions.'
+          subtitle='Rendre compte à un magistrat en 20 minutes, puis répondre à ses questions.'
         >
           <CardGrid items={cardsE3} />
         </SectionBlock>
 
-        <section className='border-t border-ij-border pt-8' aria-labelledby='ent-transversal'>
+        <section className='border-t border-ij-border pt-4' aria-labelledby='ent-transversal'>
           <h2 id='ent-transversal' className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-ij-text md:text-2xl'>
             Transversal
           </h2>
-          <p className='mt-2 mb-4 max-w-3xl text-sm text-ij-text-subtle'>
-            Ce qui sert aux trois épreuves : sujets entiers, parcours, fiches.
-          </p>
+          <p className='mt-2 mb-3 max-w-3xl text-sm text-ij-text-subtle'>Ce qui sert aux trois épreuves.</p>
           <CardGrid items={cardsTransversal} />
         </section>
-
-        <p className='text-center text-sm text-ij-text-subtle'>
-          <Link href='/fondamentaux' className='inline-flex min-h-10 items-center px-1 font-medium text-ij-accent/90 underline-offset-2 hover:text-ij-accent hover:underline'>
-            Fiches fondamentaux
-          </Link>
-          {' · '}
-          <Link href='/epreuves' className='inline-flex min-h-10 items-center px-1 font-medium text-ij-accent/90 underline-offset-2 hover:text-ij-accent hover:underline'>
-            Détail des trois épreuves
-          </Link>
-        </p>
       </div>
     </InteriorPageShell>
   );
