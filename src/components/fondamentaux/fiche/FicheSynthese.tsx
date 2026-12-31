@@ -34,11 +34,47 @@ export function PastilleGenre({ genre }: { genre: SyntheseGenre }) {
 }
 
 /**
+ * Largeur d'un bloc libellé de frise, en % de la largeur de la frise
+ * (w-24 ≈ 96 px, soit ~30 % sur mobile 390 px ; 34 % garde une marge
+ * pour les écrans plus étroits).
+ */
+const FRISE_BLOC_PCT = 34;
+/** Hauteur d'une rangée de libellés (libellé + légende jusqu'à 3 lignes). */
+const FRISE_RANG_REM = 4.75;
+
+/**
+ * Rangée (0 ou 1) de chaque libellé : les points restent à l'échelle
+ * linéaire vraie, mais quand deux blocs se chevaucheraient (repères
+ * proches sur l'échelle — 0 h et 24 h d'une frise GAV à 144 h sont à
+ * 17 % l'un de l'autre), le second libellé descend d'une rangée au
+ * lieu d'écraser le premier (audit 2026-12-31, point 5 : « Dé0h4
+ * heures renouvelables 1 fois » illisible). Attribution gloutonne
+ * dans l'ordre des points ; si les deux rangées chevauchent, la
+ * moins mauvaise gagne.
+ */
+function friseRangs(pcts: readonly number[]): number[] {
+  const fins = [-Infinity, -Infinity];
+  return pcts.map((pct) => {
+    const debut = pct === 0 ? 0 : pct === 100 ? 100 - FRISE_BLOC_PCT / 2 : pct - FRISE_BLOC_PCT / 2;
+    const fin = debut + (pct === 0 || pct === 100 ? FRISE_BLOC_PCT / 2 : FRISE_BLOC_PCT);
+    let rang = 0;
+    if (debut < fins[0]) rang = 1;
+    if (rang === 1 && debut < fins[1] && fins[0] - debut < fins[1] - debut) rang = 0;
+    fins[rang] = Math.max(fins[rang], fin);
+    return rang;
+  });
+}
+
+/**
  * Frise des délais à échelle linéaire vraie : chaque repère est placé à
  * `heures / max × 100 %` de la largeur (comme la frise du comparateur
- * GAV validée) — aucun intervalle égal artificiel.
+ * GAV validée) — aucun intervalle égal artificiel. Les libellés, eux,
+ * sont décalés sur deux rangées quand ils se chevaucheraient.
  */
 function FriseDelais({ frise }: { frise: NonNullable<SyntheseFiche['frise']> }) {
+  const pcts = frise.reperes.map((repere) => friseSynthesePourcent(repere.heures, frise.maxHeures));
+  const rangs = friseRangs(pcts);
+  const rangeesUtilisees = Math.max(...rangs) + 1;
   return (
     <div
       className='mt-3 rounded-xl border border-ij-border bg-ij-surface px-4 pb-3 pt-3.5'
@@ -47,10 +83,14 @@ function FriseDelais({ frise }: { frise: NonNullable<SyntheseFiche['frise']> }) 
       <h3 className='text-xs font-semibold uppercase tracking-wide text-ij-text-muted'>
         La frise des délais — à l’échelle des heures
       </h3>
-      <div className='relative mx-1 mb-1 mt-6 h-14'>
+      <div
+        className='relative mx-1 mb-1 mt-6'
+        style={{ height: `${1 + rangeesUtilisees * FRISE_RANG_REM}rem` }}
+      >
         <div aria-hidden className='absolute left-0 right-0 top-[5px] h-0.5 bg-ij-border' />
-        {frise.reperes.map((repere) => {
-          const pct = friseSynthesePourcent(repere.heures, frise.maxHeures);
+        {frise.reperes.map((repere, i) => {
+          const pct = pcts[i]!;
+          const rang = rangs[i]!;
           return (
             <div
               key={repere.heures}
@@ -62,6 +102,7 @@ function FriseDelais({ frise }: { frise: NonNullable<SyntheseFiche['frise']> }) 
               }}
               data-repere-heures={repere.heures}
               data-repere-pourcent={pct}
+              data-repere-rang={rang}
             >
               <div
                 aria-hidden
@@ -78,6 +119,7 @@ function FriseDelais({ frise }: { frise: NonNullable<SyntheseFiche['frise']> }) 
                   'mt-1.5 text-xs leading-tight text-ij-text-muted',
                   pct === 0 ? 'text-left' : pct === 100 ? 'text-right' : 'text-center',
                 )}
+                style={rang > 0 ? { marginTop: `${rang * FRISE_RANG_REM}rem` } : undefined}
               >
                 <span className='block text-sm font-bold tabular-nums text-ij-text'>{repere.label}</span>
                 <span className='mt-0.5 block'>{repere.legende}</span>

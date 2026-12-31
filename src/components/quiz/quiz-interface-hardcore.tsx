@@ -32,7 +32,12 @@ type Props = {
   questions: QuizQuestionDTO[];
   /** Jeton signé de la session distribuée par le serveur. */
   sessionToken: string;
-  onComplete: (correct: number, total: number, mistakeIds: string[]) => void;
+  onComplete: (
+    correct: number,
+    total: number,
+    mistakeIds: string[],
+    mistakeReviews: Record<string, { fondamentalSlug: string; ficheSection: string | null }>,
+  ) => void;
 };
 
 export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: Props) {
@@ -45,6 +50,9 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
   const [feedback, setFeedback] = useState<QuizAnswerResponse | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
+  const [mistakeReviews, setMistakeReviews] = useState<
+    Record<string, { fondamentalSlug: string; ficheSection: string | null }>
+  >({});
   const feedbackRef = useRef<HTMLDivElement | null>(null);
   const advanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const answeringRef = useRef(false);
@@ -84,7 +92,11 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
   const progressPct = total > 0 ? ((index + (locked ? 1 : 0)) / total) * 100 : 0;
 
-  function advance(ok: boolean, nextMistakeIds: string[]) {
+  function advance(
+    ok: boolean,
+    nextMistakeIds: string[],
+    nextMistakeReviews: Record<string, { fondamentalSlug: string; ficheSection: string | null }>,
+  ) {
     setScore((prev) => {
       const newScore = prev + (ok ? 1 : 0);
       clearAdvance();
@@ -92,7 +104,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
         advanceRef.current = null;
         answeringRef.current = false;
         if (isLast) {
-          onComplete(newScore, total, nextMistakeIds);
+          onComplete(newScore, total, nextMistakeIds, nextMistakeReviews);
         } else {
           setIndex((i) => i + 1);
           setInput('');
@@ -122,7 +134,18 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
       setLastCorrect(result.isCorrect);
       const nextMistakeIds = result.isCorrect ? mistakeIds : [...mistakeIds, q.id];
       if (!result.isCorrect) setMistakeIds(nextMistakeIds);
-      advance(result.isCorrect, nextMistakeIds);
+      const nextMistakeReviews =
+        !result.isCorrect && result.fondamentalSlug
+          ? {
+              ...mistakeReviews,
+              [q.id]: {
+                fondamentalSlug: result.fondamentalSlug,
+                ficheSection: result.ficheSection,
+              },
+            }
+          : mistakeReviews;
+      if (!result.isCorrect && result.fondamentalSlug) setMistakeReviews(nextMistakeReviews);
+      advance(result.isCorrect, nextMistakeIds, nextMistakeReviews);
     } catch {
       answeringRef.current = false;
       setLocked(false);

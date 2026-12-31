@@ -49,6 +49,16 @@ export type SessionReturnSummary = {
   sessionId?: string;
 };
 
+/**
+ * Lien « Revoir la fiche » attaché à un item de session (quiz) :
+ * fiche fondamentaux + ancre de section exacte quand la banque la
+ * fournit. Révélé après réponse seulement, comme l'explication.
+ */
+export type SessionItemReview = {
+  fondamentalSlug: string;
+  ficheSection?: string | null;
+};
+
 /** Une erreur de session nommée, telle qu'affichée dans le bilan. */
 export type NamedSessionError = {
   itemKey: string;
@@ -59,6 +69,8 @@ export type NamedSessionError = {
   pointLabel: string;
   /** Article / cadre légal quand la donnée existe. */
   reference?: string;
+  /** Lien fiche de l'erreur, quand la source le connaît (quiz). */
+  review?: SessionItemReview;
 };
 
 export type DueTomorrowCount = {
@@ -106,6 +118,8 @@ export type ThemeOutcome = {
   /** Point stable de rattachement (clé + libellé), pour le re-test et le chantier 2. */
   pointKey?: string;
   pointLabel?: string;
+  /** Lien « Revoir la fiche » de l'item, quand la source le connaît (quiz). */
+  review?: SessionItemReview;
 };
 
 /**
@@ -141,6 +155,7 @@ function deriveItemTracking(
         themeLabel: outcome.themeLabel,
         pointLabel,
         ...(outcome.reference ? { reference: outcome.reference } : {}),
+        ...(outcome.review ? { review: outcome.review } : {}),
       });
     }
   }
@@ -212,7 +227,7 @@ function tomorrowLine(
   }
   return {
     value: `${dues.dueByTomorrow} ${plural(dues.dueByTomorrow, unit.singular, unit.plural)}`,
-    detail: `${parts.join(' · ')}. Reprenez-les à froid, avant toute nouvelle session.`,
+    detail: `${parts.join(' · ')}. Reprends-les à froid, avant toute nouvelle session.`,
   };
 }
 
@@ -253,7 +268,7 @@ export function buildQuizReturn(input: {
       mistakeQueueCount > 0
         ? {
             value: `${mistakeQueueCount} question${mistakeQueueCount > 1 ? 's' : ''}`,
-            detail: `En file d’erreurs. Reprenez-${mistakeQueueCount > 1 ? 'les' : 'la'} demain, à froid, avant toute nouvelle session.`,
+            detail: `En file d’erreurs. Reprends-${mistakeQueueCount > 1 ? 'les' : 'la'} demain, à froid, avant toute nouvelle session.`,
           }
         : {
             value: 'Rien en file',
@@ -291,7 +306,7 @@ export function buildFlashcardsReturn(input: {
     tomorrow: tomorrowLine(
       dues,
       { singular: 'carte', plural: 'cartes' },
-      'Aucune carte due demain dans votre planning : les prochaines échéances sont plus loin.',
+      'Aucune carte due demain dans ton planning : les prochaines échéances sont plus loin.',
     ),
     weakPoint: weakPointLine(input.outcomes, 'non maîtrisées'),
   };
@@ -322,7 +337,7 @@ export function buildParCoeurReturn(input: {
     tomorrow: tomorrowLine(
       dues,
       { singular: 'définition', plural: 'définitions' },
-      'Aucune définition due demain dans votre file : les prochaines échéances sont plus loin.',
+      'Aucune définition due demain dans ta file : les prochaines échéances sont plus loin.',
     ),
     weakPoint: weakPointLine(input.outcomes, 'non récitées juste'),
   };
@@ -350,14 +365,14 @@ export function buildExamenBlancReturn(input: {
     retestOutcomes: [],
     secured: {
       value: 'Copie soumise',
-      detail: `${input.wordCount} mot${input.wordCount > 1 ? 's' : ''} rédigés, corrigé et grille de ${input.totalPoints} points débloqués. Auto-évaluation : ${input.autoEvalChecked}/${input.autoEvalTotal} points validés par vous-même.`,
+      detail: `${input.wordCount} mot${input.wordCount > 1 ? 's' : ''} rédigés, corrigé et grille de ${input.totalPoints} points débloqués. Auto-évaluation : ${input.autoEvalChecked}/${input.autoEvalTotal} points validés par toi-même.`,
     },
     tomorrow:
       unchecked > 0
         ? {
             value: `${unchecked} point${unchecked > 1 ? 's' : ''} à reprendre`,
             detail:
-              'Aucune révision automatique n’est programmée pour un examen blanc. Demain, reprenez ces points d’auto-évaluation à froid, corrigé fermé, puis vérifiez.',
+              'Aucune révision automatique n’est programmée pour un examen blanc. Demain, reprends ces points d’auto-évaluation à froid, corrigé fermé, puis vérifie.',
           }
         : {
             value: 'Auto-évaluation bouclée',

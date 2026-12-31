@@ -215,7 +215,13 @@ export function extraireFriseDelais(delai: string): SyntheseFrise | null {
       const fin = idx + 1 < matches.length ? matches[idx + 1]!.index ?? clause.length : clause.length;
       const segment = clause
         .slice(debut, fin)
-        .replace(/^[\s,;et]+/i, '')
+        // Séparateurs en tête : ponctuation, plus le mot « et » entier
+        // quand il relie deux repères. Jamais de classe [et] : elle
+        // mangeait le « e » initial de « en criminalité organisée »
+        // (légende du repère 144 h de la frise GAV rendue « n
+        // criminalité… », constaté au lot correctif immédiat
+        // 2026-12-31, point 5).
+        .replace(/^[\s,;]+(?:et[\s,;]+)?/i, '')
         .replace(/[\s,;.]+$/, '')
         .trim();
       const legendeBrute = segment || clause;

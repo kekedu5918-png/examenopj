@@ -18,7 +18,6 @@ import {
   questionLabel,
   titreMaillonEnCours,
 } from '@/lib/chaine/labels';
-import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 import { parisDayId } from '@/lib/habit';
 import {
   applySessionOutcomes,
@@ -35,7 +34,21 @@ type Phase = 'question' | 'feedback';
 
 type CorrigeResponse = { correct: boolean | null; corrige: ChaineCorrigeMaillon };
 
-const GREEN = SEMANTIC_COLORS.accent;
+/**
+ * Couleurs de la chaîne : tokens FRÉQUENCE du scope courant, jamais de
+ * palette codée en dur (lot correctif immédiat 2026-12-31, audit
+ * point 1 : le vert DA H #1B4D3E et les fonds clairs rendaient le haut
+ * de page illisible en nuit — H1 à 1,01:1). Le texte posé sur l'accent
+ * gyro est `ij-bg` (7,4:1) ; le blanc sur gyro ne vaut que 2,7:1.
+ */
+const ACCENT = 'rgb(var(--ij-accent))';
+const ACCENT_HALO = 'rgb(var(--ij-accent) / 0.14)';
+const ON_ACCENT = 'rgb(var(--ij-bg))';
+const SURFACE = 'rgb(var(--ij-surface))';
+const BORDER_MEDIUM = 'rgb(var(--ij-border-medium))';
+const BORDER_SOFT = 'rgb(var(--ij-border))';
+const TEXT_MAIN = 'rgb(var(--ij-text))';
+const TEXT_SUBTLE = 'rgb(var(--ij-text-subtle))';
 
 function Fil({ total, current, resolvedCount, reduced }: { total: number; current: number; resolvedCount: number; reduced: boolean }) {
   return (
@@ -51,10 +64,10 @@ function Fil({ total, current, resolvedCount, reduced }: { total: number; curren
                 className='chaine-node-dot mx-auto flex h-[26px] w-[26px] items-center justify-center rounded-full text-[10.5px] font-extrabold'
                 style={
                   etat === 'en-cours'
-                    ? { background: GREEN, border: `1.5px solid ${GREEN}`, color: '#fff', boxShadow: '0 0 0 4px rgba(27,77,62,.14)' }
+                    ? { background: ACCENT, border: `1.5px solid ${ACCENT}`, color: ON_ACCENT, boxShadow: `0 0 0 4px ${ACCENT_HALO}` }
                     : etat === 'resolu'
-                      ? { background: '#fff', border: `1.5px solid ${GREEN}`, color: GREEN }
-                      : { background: '#fff', border: '1.5px solid #d5d5cc', color: '#5f5f64' }
+                      ? { background: SURFACE, border: `1.5px solid ${ACCENT}`, color: ACCENT }
+                      : { background: SURFACE, border: `1.5px solid ${BORDER_MEDIUM}`, color: TEXT_SUBTLE }
                 }
               >
                 {etat === 'resolu' ? (
@@ -76,7 +89,7 @@ function Fil({ total, current, resolvedCount, reduced }: { total: number; curren
               <div
                 className='mt-[5px] text-[9.5px] leading-[1.3]'
                 style={{
-                  color: etat === 'a-venir' ? '#5f5f64' : etat === 'resolu' ? GREEN : '#1a1a1a',
+                  color: etat === 'a-venir' ? TEXT_SUBTLE : etat === 'resolu' ? ACCENT : TEXT_MAIN,
                   fontWeight: etat === 'a-venir' ? 400 : 700,
                 }}
               >
@@ -88,12 +101,12 @@ function Fil({ total, current, resolvedCount, reduced }: { total: number; curren
               </div>
             </div>
             {i < total - 1 && (
-              <div className='mt-[13px] h-[2px] flex-1 overflow-hidden rounded' style={{ background: '#e0e0d8' }}>
+              <div className='mt-[13px] h-[2px] flex-1 overflow-hidden rounded' style={{ background: BORDER_SOFT }}>
                 <span
                   data-testid='chaine-segment'
                   data-filled={i < resolvedCount ? 'true' : 'false'}
                   className='chaine-segment-fill h-full'
-                  style={{ background: GREEN }}
+                  style={{ background: ACCENT }}
                 />
               </div>
             )}
@@ -108,8 +121,8 @@ function CheckRow({ children, dim }: { children: React.ReactNode; dim?: boolean 
   return (
     <div className='flex gap-[9px] border-b border-ij-border py-[7px] text-[13px] last:border-0'>
       <div
-        className='flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[13px] text-white'
-        style={{ background: dim ? '#fff' : GREEN, border: dim ? '1.5px solid #ccc' : undefined, color: dim ? 'transparent' : '#fff' }}
+        className='flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[13px]'
+        style={{ background: dim ? SURFACE : ACCENT, border: dim ? `1.5px solid ${BORDER_MEDIUM}` : undefined, color: dim ? 'transparent' : ON_ACCENT }}
       >
         ✓
       </div>
@@ -251,7 +264,7 @@ export function ChaineClient({
           className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
           style={chaineRiseStyle(0, reduced)}
         >
-          <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+          <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
             Bilan de la chaîne
           </div>
           {bilan.map((b, i) => (
@@ -267,8 +280,8 @@ export function ChaineClient({
         </div>
         <Link
           href={mode === 'guidee' ? '/entrainement/chaine' : '/entrainement/chaine-libre'}
-          className='mt-3 block rounded-xl p-[13px] text-center text-[14px] font-bold text-white'
-          style={{ background: GREEN }}
+          className='mt-3 block rounded-xl p-[13px] text-center text-[14px] font-bold text-ij-bg'
+          style={{ background: ACCENT }}
         >
           Choisir un autre sujet
         </Link>
@@ -281,7 +294,7 @@ export function ChaineClient({
   return (
     <div data-testid='chaine-client' data-reduced-motion={reduced ? 'true' : 'false'}>
       <div className='flex items-center justify-between'>
-        <div className='text-[11px] font-extrabold tracking-[0.08em]' style={{ color: GREEN }}>
+        <div className='text-[11px] font-extrabold tracking-[0.08em]' style={{ color: ACCENT }}>
           EXAMENOPJ.FR
         </div>
         <div className='rounded-full border border-ij-border bg-ij-surface px-2 py-[5px] text-[11px]'>
@@ -313,8 +326,8 @@ export function ChaineClient({
               style={chaineRiseStyle(0, reduced)}
             >
               <span
-                className='flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[13px] text-white'
-                style={{ background: GREEN }}
+                className='flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[13px]'
+                style={{ background: ACCENT, color: ON_ACCENT }}
                 aria-hidden='true'
               >
                 ✓
@@ -329,7 +342,7 @@ export function ChaineClient({
             className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
             style={chaineRiseStyle(lastRecap ? 1 : 0, reduced)}
           >
-            <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+            <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
               {`Fait ${current + 1}`}
             </div>
             <p className='text-[13.5px] leading-[1.55]'>{maillon.faits}</p>
@@ -338,12 +351,12 @@ export function ChaineClient({
           {mode === 'guidee' && current === 0 && maillon.exemple && (
             <div className='mt-3 rounded-2xl border border-ij-border bg-ij-bg p-[14px]'>
               <div className='mb-1 flex items-center justify-between'>
-                <div className='text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+                <div className='text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
                   Exemple travaillé · Q1
                 </div>
                 <div
                   className='rounded-full px-[9px] py-[3px] text-[10px] font-extrabold'
-                  style={{ border: `1.5px solid ${GREEN}`, color: GREEN }}
+                  style={{ border: `1.5px solid ${ACCENT}`, color: ACCENT }}
                 >
                   Résolu ✓
                 </div>
@@ -366,7 +379,7 @@ export function ChaineClient({
 
           {mode === 'guidee' ? (
             <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px]'>
-              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
                 {questionLabel(current)}
               </div>
               {(options ?? []).map((opt, i) => (
@@ -377,16 +390,16 @@ export function ChaineClient({
                   className='chaine-opt mt-2 flex w-full items-center gap-[9px] rounded-xl border bg-ij-surface p-[11px_12px] text-left text-[13.5px]'
                   style={
                     choix === i
-                      ? { border: `2px solid ${GREEN}`, fontWeight: 700 }
-                      : { border: '1px solid #e2e2dc' }
+                      ? { border: `2px solid ${ACCENT}`, fontWeight: 700 }
+                      : { border: `1px solid ${BORDER_SOFT}` }
                   }
                 >
                   <span
                     className='chaine-radio h-[18px] w-[18px] shrink-0 rounded-full'
                     style={{
-                      border: `2px solid ${choix === i ? GREEN : '#ccc'}`,
-                      background: choix === i ? GREEN : '#fff',
-                      boxShadow: choix === i ? 'inset 0 0 0 3px #fff' : undefined,
+                      border: `2px solid ${choix === i ? ACCENT : BORDER_MEDIUM}`,
+                      background: choix === i ? ACCENT : SURFACE,
+                      boxShadow: choix === i ? `inset 0 0 0 3px ${SURFACE}` : undefined,
                     }}
                   />
                   {opt}
@@ -399,7 +412,7 @@ export function ChaineClient({
           ) : (
             <>
               <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px]'>
-                <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+                <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
                   {productionLabel(current)}
                 </div>
                 <input
@@ -413,7 +426,7 @@ export function ChaineClient({
                 </p>
               </div>
               <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px]'>
-                <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+                <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
                   Avant de révéler
                 </div>
                 <CheckRow dim>J’ai l’élément <b>matériel</b> en tête</CheckRow>
@@ -428,8 +441,8 @@ export function ChaineClient({
             type='button'
             disabled={mode === 'guidee' ? choix === null : production.trim().length < 3}
             onClick={reveler}
-            className='chaine-btn mt-3 w-full rounded-xl p-[13px] text-[14px] font-bold text-white disabled:opacity-40'
-            style={{ background: GREEN }}
+            className='chaine-btn mt-3 w-full rounded-xl p-[13px] text-[14px] font-bold text-ij-bg disabled:opacity-40'
+            style={{ background: ACCENT }}
           >
             {mode === 'guidee' ? 'Valider ce maillon →' : boutonReveler(current)}
           </button>
@@ -441,9 +454,9 @@ export function ChaineClient({
           <div
             data-testid='chaine-feedback'
             className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
-            style={{ borderLeft: `4px solid ${GREEN}`, ...chaineRiseStyle(0, reduced) }}
+            style={{ borderLeft: `4px solid ${ACCENT}`, ...chaineRiseStyle(0, reduced) }}
           >
-            <div className='text-[14px] font-extrabold' style={{ color: GREEN }}>
+            <div className='text-[14px] font-extrabold' style={{ color: ACCENT }}>
               {mode === 'guidee' ? `${correct ? '✓' : '✗'} ${corrige.qualification}` : corrige.qualification}
             </div>
             <p className='mt-[6px] text-[13px] leading-[1.55]'>
@@ -454,7 +467,7 @@ export function ChaineClient({
               className={`mt-2 rounded-[10px] bg-ij-bg p-[10px] text-[12.5px] leading-[1.55] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(1, reduced)}
             >
-              <span className='mb-[3px] block text-[10px] font-extrabold uppercase tracking-[0.1em]' style={{ color: GREEN }}>
+              <span className='mb-[3px] block text-[10px] font-extrabold uppercase tracking-[0.1em]' style={{ color: ACCENT }}>
                 Piège écarté — {corrige.distracteurPrincipal}
               </span>
               {corrige.refutation}
@@ -464,7 +477,7 @@ export function ChaineClient({
               className={`mt-2 rounded-[10px] bg-ij-bg p-[10px] text-[12.5px] leading-[1.6] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(2, reduced)}
             >
-              <b style={{ color: GREEN }}>PRQC —</b> {corrige.prqc}
+              <b style={{ color: ACCENT }}>PRQC —</b> {corrige.prqc}
             </div>
             {corrige.fiche && (
               <div className='mt-2 flex items-center justify-between border-t border-ij-border pt-2 text-[12.5px]'>
@@ -472,7 +485,7 @@ export function ChaineClient({
                 <Link
                   href={`/infractions/${slugifyInfractionName(corrige.fiche)}`}
                   className='font-extrabold'
-                  style={{ color: GREEN }}
+                  style={{ color: ACCENT }}
                 >
                   Voir la fiche →
                 </Link>
@@ -486,7 +499,7 @@ export function ChaineClient({
               className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(3, reduced)}
             >
-              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
                 Éléments à retenir
               </div>
               <CheckRow><b>Matériel</b>&nbsp;— {corrige.materiel}</CheckRow>
@@ -499,7 +512,7 @@ export function ChaineClient({
               className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(3, reduced)}
             >
-              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
                 Ton auto-contrôle
               </div>
               {(
@@ -519,8 +532,8 @@ export function ChaineClient({
                     className='flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[13px]'
                     style={
                       autoCoche[key]
-                        ? { background: GREEN, color: '#fff' }
-                        : { background: '#fff', border: '1.5px solid #ccc', color: 'transparent' }
+                        ? { background: ACCENT, color: ON_ACCENT }
+                        : { background: SURFACE, border: `1.5px solid ${BORDER_MEDIUM}`, color: 'transparent' }
                     }
                   >
                     ✓
@@ -544,7 +557,7 @@ export function ChaineClient({
               className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(4, reduced)}
             >
-              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
+              <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: ACCENT }}>
                 {apercuSuivantLabel(current + 1)}
               </div>
               <p className='text-[13.5px] leading-[1.55]'>{sujet.maillons[current + 1].faits}</p>
@@ -555,8 +568,8 @@ export function ChaineClient({
             <button
               type='button'
               onClick={() => suivant(correct === true)}
-              className='chaine-btn mt-3 w-full rounded-xl p-[13px] text-[14px] font-bold text-white'
-              style={{ background: GREEN }}
+              className='chaine-btn mt-3 w-full rounded-xl p-[13px] text-[14px] font-bold text-ij-bg'
+              style={{ background: ACCENT }}
             >
               {current + 1 < total ? boutonSuivant(current + 1) : 'Voir le bilan →'}
             </button>
@@ -565,8 +578,8 @@ export function ChaineClient({
               <button
                 type='button'
                 onClick={() => suivant(autoTotal === 3)}
-                className='mt-3 w-full rounded-xl p-[13px] text-[14px] font-bold text-white'
-                style={{ background: GREEN }}
+                className='mt-3 w-full rounded-xl p-[13px] text-[14px] font-bold text-ij-bg'
+                style={{ background: ACCENT }}
               >
                 {current + 1 < total ? `Continuer vers Q${current + 2} →` : 'Voir le bilan →'}
               </button>
@@ -574,7 +587,7 @@ export function ChaineClient({
                 type='button'
                 onClick={refaire}
                 className='mt-2 w-full rounded-xl border bg-ij-surface p-[13px] text-[14px] font-bold'
-                style={{ borderColor: GREEN, color: GREEN }}
+                style={{ borderColor: ACCENT, color: ACCENT }}
               >
                 Refaire ce jalon
               </button>

@@ -61,7 +61,7 @@ describe('QuizCard — feedback fluide sans délai d’interaction', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continuer/ }));
     // Enchaînement synchrone : onAnswer est appelé dès le clic.
     expect(onAnswer).toHaveBeenCalledTimes(1);
-    expect(onAnswer).toHaveBeenCalledWith(true, 0);
+    expect(onAnswer).toHaveBeenCalledWith(true, 0, { fondamentalSlug: null, ficheSection: null });
   });
 
   it('aria du feedback inchangé ; aucune barre dans la carte (barre unique dans SessionProgress)', async () => {

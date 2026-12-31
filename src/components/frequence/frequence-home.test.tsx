@@ -43,7 +43,7 @@ function quest(partial: Partial<MissionQuest>): MissionQuest {
     id: '2026-12-30:quiz_global',
     kind: 'quiz_global',
     label: 'Quiz global du jour',
-    detail: '5 questions, correction immédiate',
+    detail: 'Correction immédiate',
     href: '/entrainement/quiz',
     target: 5,
     progress: 0,

@@ -268,7 +268,9 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
     if (input.weakestTheme && input.weakestTheme.bestPercent < 80) {
       return quest(parisDay, 'quiz_weak_theme', {
         label: `Renforcer : ${input.weakestTheme.titre}`,
-        detail: `Votre record sur ce thème : ${Math.round(input.weakestTheme.bestPercent)} % · ${quizRemaining} questions`,
+        // Même duplication que quiz_global : le compte est déjà porté
+        // par la cible de la quête, pas par le détail.
+        detail: `Votre record sur ce thème : ${Math.round(input.weakestTheme.bestPercent)} %`,
         href: `/entrainement/quiz?mode=module&f=${input.weakestTheme.numero}`,
         target: quizRemaining,
         rawProgress: input.doneToday.quizQuestions,
@@ -277,7 +279,11 @@ export function buildDailyMission(input: DailyMissionInput): DailyMission {
     }
     return quest(parisDay, 'quiz_global', {
       label: 'Quiz global du jour',
-      detail: `${quizRemaining} questions, correction immédiate`,
+      // Le compte est porté par la cible de la quête (rendu « détail ·
+      // cible unité » sur l'accueil) : le répéter ici produisait
+      // « 5 questions, correction immédiate · 5 questions » (audit
+      // 2026-12-31, point 7).
+      detail: 'Correction immédiate',
       href: '/entrainement/quiz',
       target: quizRemaining,
       rawProgress: input.doneToday.quizQuestions,

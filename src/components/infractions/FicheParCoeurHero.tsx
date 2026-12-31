@@ -21,13 +21,18 @@ import Link from 'next/link';
  * Par cœur), jamais réécrits.
  *
  * Rythme vertical mobile resserré (lot « chrome partagé »,
- * 2026-12-30) : sur téléphone, les espacements internes du bloc sont
+ * 2026-12-30, puis lot correctif immédiat 2026-12-31, audit
+ * point 2) : sur téléphone, les espacements internes du bloc sont
  * réduits d'un cran (lignes de segments, intertitres, bas de carte)
  * pour que les boutons du bloc et le sommaire qui suit restent
  * au-dessus de la bande de la navigation basse flottante au
  * chargement (mesures avant : boutons à 7 px sous la nav en première
  * visite, chips du sommaire à 22 px en visite avec consentement
- * mémorisé, viewport 390×844). À partir de sm, le rythme d'origine
+ * mémorisé, viewport 390×844 ; re-mesuré le 2026-12-31 : boutons
+ * encore 23 px (viol) et 29 px (violation de domicile) sous le haut
+ * de la nav, d'où un cran supplémentaire — segments à 3 px,
+ * intertitres et marges réduits, panneau papier et bloc titre de la
+ * page resserrés dans la même passe). À partir de sm, le rythme d'origine
  * est inchangé.
  */
 export function FicheParCoeurHero({
@@ -63,20 +68,20 @@ export function FicheParCoeurHero({
           Épreuve 1
         </span>
       </div>
-      <p className='mt-1.5 text-[13px] leading-snug text-ij-text-subtle'>
+      <p className='mt-1 text-[13px] leading-snug text-ij-text-subtle'>
         Les éléments constitutifs — c’est ce que la copie doit restituer.
       </p>
 
       {materielSegments.length > 0 ? (
         <>
-          <h3 className='mt-2.5 [font-family:Georgia,serif] text-sm font-bold uppercase leading-snug tracking-wide text-ij-accent sm:mt-3.5'>
+          <h3 className='mt-2 [font-family:Georgia,serif] text-sm font-bold uppercase leading-snug tracking-wide text-ij-accent sm:mt-3.5'>
             Élément matériel
           </h3>
           <ul className='mt-1'>
             {materielSegments.map((segment) => (
               <li
                 key={segment}
-                className='flex gap-2 border-t border-dashed border-ij-border py-[5px] first:border-t-0 sm:py-[7px]'
+                className='flex gap-2 border-t border-dashed border-ij-border py-[3px] first:border-t-0 sm:py-[7px]'
               >
                 <span aria-hidden className='font-bold text-ij-accent'>
                   •
@@ -90,14 +95,14 @@ export function FicheParCoeurHero({
 
       {moralSegments.length > 0 ? (
         <>
-          <h3 className='mt-2.5 [font-family:Georgia,serif] text-sm font-bold uppercase leading-snug tracking-wide text-ij-accent sm:mt-3.5'>
+          <h3 className='mt-2 [font-family:Georgia,serif] text-sm font-bold uppercase leading-snug tracking-wide text-ij-accent sm:mt-3.5'>
             Élément moral
           </h3>
           <ul className='mt-1'>
             {moralSegments.map((segment) => (
               <li
                 key={segment}
-                className='flex gap-2 border-t border-dashed border-ij-border py-[5px] first:border-t-0 sm:py-[7px]'
+                className='flex gap-2 border-t border-dashed border-ij-border py-[3px] first:border-t-0 sm:py-[7px]'
               >
                 <span aria-hidden className='font-bold text-ij-accent'>
                   •
@@ -109,7 +114,7 @@ export function FicheParCoeurHero({
         </>
       ) : null}
 
-      <div className='mt-3 flex gap-2.5 sm:mt-4'>
+      <div className='mt-2.5 flex gap-2.5 sm:mt-4'>
         {hasAutoTest ? (
           <a
             href='#auto-test-elements'

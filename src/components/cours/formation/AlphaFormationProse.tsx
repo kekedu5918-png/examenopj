@@ -61,15 +61,29 @@ export function FormationTable({
   headers,
   rows,
   className,
+  fit,
 }: {
   caption?: string;
   headers: string[];
   rows: string[][];
   className?: string;
+  /**
+   * `fit` : le tableau tient dans sa carte dès le mobile — pas de
+   * largeur minimale de 520 px, les libellés se replient au lieu
+   * d'être tronqués hors champ (audit 2026-12-31, point 6 : tableau
+   * de pilotage Alpha illisible, fenêtre utile de 218 px sur 520).
+   * À réserver aux tableaux à peu de colonnes courtes.
+   */
+  fit?: boolean;
 }) {
   return (
     <div className={cn('mt-4 overflow-x-auto rounded-xl border border-ij-border bg-ij-text/20', className)}>
-      <table className='w-full min-w-[520px] border-collapse text-left text-xs md:min-w-0 md:text-sm'>
+      <table
+        className={cn(
+          'w-full border-collapse text-left text-xs md:text-sm',
+          fit ? 'min-w-0' : 'min-w-[520px] md:min-w-0',
+        )}
+      >
         {caption ? <caption className='border-b border-ij-border bg-ij-surface px-3 py-2 text-left text-[11px] font-semibold text-ij-text-muted'>{caption}</caption> : null}
         <thead>
           <tr className='border-b border-ij-border bg-ij-surface'>

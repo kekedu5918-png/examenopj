@@ -81,6 +81,35 @@ describe('SessionReturnPanel — boucle retour lot A', () => {
     expect(screen.getByRole('button', { name: /Revoir mes erreurs/ })).toBeTruthy();
   });
 
+  it('erreur nommée avec lien fiche : « Revoir la fiche » rendu avec l’ancre exacte (audit point 3)', async () => {
+    progressMock.mockResolvedValue(null);
+    const avecLien = buildQuizReturn({
+      correct: 1,
+      total: 2,
+      mistakeQueueCount: 1,
+      outcomes: [
+        {
+          themeLabel: 'Procédure',
+          ok: false,
+          itemKey: 'q-1',
+          itemLabel: 'La durée maximale initiale de la garde à vue est de :',
+          pointKey: 'quiz-theme:12',
+          pointLabel: 'Garde à vue',
+          review: { fondamentalSlug: 'garde-a-vue', ficheSection: 'durees' },
+        },
+        { themeLabel: 'Procédure', ok: true, itemKey: 'q-2', itemLabel: 'Question réussie' },
+      ],
+    });
+    render(
+      <SessionReturnPanel
+        summary={avecLien}
+        nextAction={{ label: 'Continuer', href: '/entrainement/quiz' }}
+      />,
+    );
+    const lien = screen.getByRole('link', { name: /Revoir la fiche/ });
+    expect(lien.getAttribute('href')).toBe('/fondamentaux/garde-a-vue#durees');
+  });
+
   it('visiteur : état honnête, aucun chiffre de compte inventé', async () => {
     progressMock.mockResolvedValue(null);
     render(
@@ -96,7 +125,7 @@ describe('SessionReturnPanel — boucle retour lot A', () => {
       vi.advanceTimersByTime(2600);
     });
     expect(screen.getByText('Sur cet appareil')).toBeTruthy();
-    expect(screen.getByText(/connectez-vous pour retrouver mission/)).toBeTruthy();
+    expect(screen.getByText(/connecte-toi pour retrouver mission/)).toBeTruthy();
     expect(screen.queryByText(/quêtes du jour/)).toBeNull();
   });
 

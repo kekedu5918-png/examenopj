@@ -73,6 +73,17 @@ const ESSENTIAL_LINKS = [
   { href: '/cgv', label: 'CGV' },
 ];
 
+/**
+ * Dégagement navigation basse (mobile) : la réserve historique sur
+ * `body` (padding-bottom, globals.css) est inopérante — `body` a une
+ * hauteur définie (100 %) et le contenu déborde, le padding reste donc
+ * au bas de la boîte du body au lieu de suivre le contenu (audit
+ * 2026-12-31, point 2 : dernière ligne du pied de page sous la nav de
+ * 28 à 59 px selon les pages). La réserve vit dans le pied de page
+ * lui-même (classe `pb-[calc(5.5rem+…)]` ci-dessous, neutralisée en
+ * bureau où la nav basse n'existe pas) : la dernière ligne reste
+ * au-dessus de la nav dans tous les cas de figure.
+ */
 export function Footer() {
   const pathname = usePathname();
 
@@ -82,7 +93,7 @@ export function Footer() {
   // serveur — aucun lien perdu pour les moteurs ni pour l'utilisateur.
   if (pathname === '/') {
     return (
-      <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface'>
+      <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'>
         <div className='relative mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-6'>
           <div className='flex flex-wrap items-start justify-between gap-x-6 gap-y-3'>
             <div>
@@ -142,7 +153,7 @@ export function Footer() {
   }
 
   return (
-    <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface'>
+    <footer data-site-footer className='relative mt-auto border-t border-ij-border bg-ij-surface pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'>
       <div className='relative mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12'>
         <div className='mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end'>
           <div>

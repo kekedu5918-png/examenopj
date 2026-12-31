@@ -113,6 +113,49 @@ describe('Greffe C — FicheSynthese', () => {
     // Linéarité : le ratio pct/heures est constant (aucun intervalle égal artificiel).
     expect(pctParHeures.get(96)! / 96).toBeCloseTo(pctParHeures.get(24)! / 24, 6);
   });
+
+  it('frise : les libellés qui se chevaucheraient descendent en rangée basse (audit point 5)', () => {
+    const synthese: SyntheseFiche = {
+      noeuds: deriveSynthese(FICHE_V3_DEMO_DATA, SECTIONS_TEST)!.noeuds,
+      frise: {
+        maxHeures: 144,
+        reperes: [
+          { heures: 0, label: '0 h', legende: 'Début', genre: 'par-coeur' },
+          { heures: 24, label: '24 h', legende: 'Droit commun', genre: 'par-coeur' },
+          { heures: 96, label: '96 h', legende: 'Criminalité organisée', genre: 'reference' },
+          { heures: 144, label: '144 h', legende: 'Terrorisme', genre: 'reference' },
+        ],
+      },
+    };
+    render(<FicheSynthese synthese={synthese} />);
+    const frise = screen.getByTestId('fiche-synthese-frise');
+    const rangParHeures = new Map(
+      [...frise.querySelectorAll('[data-repere-heures]')].map((el) => [
+        Number(el.getAttribute('data-repere-heures')),
+        Number(el.getAttribute('data-repere-rang')),
+      ]),
+    );
+    // 0 h et 24 h sont à 17 % l'un de l'autre : rangées différentes.
+    expect(rangParHeures.get(0)).toBe(0);
+    expect(rangParHeures.get(24)).toBe(1);
+    // 96 h est loin de 0 h : rangée haute libre.
+    expect(rangParHeures.get(96)).toBe(0);
+    // Aucune paire de libellés de la même rangée ne se chevauche.
+    const blocs = [...frise.querySelectorAll('[data-repere-heures]')].map((el) => {
+      const pct = Number(el.getAttribute('data-repere-pourcent'));
+      const rang = Number(el.getAttribute('data-repere-rang'));
+      const debut = pct === 0 ? 0 : pct === 100 ? 83 : pct - 17;
+      const fin = debut + (pct === 0 || pct === 100 ? 17 : 34);
+      return { rang, debut, fin };
+    });
+    for (let i = 0; i < blocs.length; i++) {
+      for (let j = i + 1; j < blocs.length; j++) {
+        if (blocs[i]!.rang !== blocs[j]!.rang) continue;
+        const chevauche = blocs[i]!.debut < blocs[j]!.fin && blocs[j]!.debut < blocs[i]!.fin;
+        expect(chevauche).toBe(false);
+      }
+    }
+  });
 });
 
 describe('Greffe C — intégration FichePremium (remplacement, pas empilement)', () => {

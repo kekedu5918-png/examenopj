@@ -17,6 +17,7 @@ import { quizQuestionsFondamentauxG1 } from '@/data/quiz-questions-fondamentaux-
 import { quizQuestionsFondamentauxG2 } from '@/data/quiz-questions-fondamentaux-g2';
 import { quizQuestionsFondamentauxG3 } from '@/data/quiz-questions-fondamentaux-g3';
 import { quizQuestionsFondamentauxG4 } from '@/data/quiz-questions-fondamentaux-g4';
+import { QUIZ_QUESTIONS_HISTORIQUES_LIENS } from '@/data/quiz-questions-historiques-liens';
 import { quizQuestionsOpjSupplement } from '@/data/quiz-questions-opj-supplement';
 import { quizQuestionsRenfort } from '@/data/quiz-questions-renfort';
 import { SYNTHESE_APPEL_OPPOSITION, SYNTHESE_MANDATS, SYNTHESE_PERQUISITIONS, SYNTHESE_PRESCRIPTIONS, SYNTHESE_TENTATIVE } from '@/data/quiz-syntheses';
@@ -1157,8 +1158,25 @@ const quizQuestionsCoursSynth: QuizQuestion[] = [
   },
 ];
 
-export const quizQuestions: QuizQuestion[] = [
+/**
+ * Rattachement des questions historiques (lot correctif immédiat
+ * 2026-12-31, audit points 4 et 8) : toute question sans
+ * `fondamentalSlug` reçoit le slug et la `notion` de la table
+ * `QUIZ_QUESTIONS_HISTORIQUES_LIENS`. Les questions déjà rattachées
+ * (banque Fondamentaux) ne sont jamais réécrites.
+ */
+function rattacherQuestionsHistoriques(questions: QuizQuestion[]): QuizQuestion[] {
+  return questions.map((question) => {
+    if (question.fondamentalSlug) return question;
+    const lien = QUIZ_QUESTIONS_HISTORIQUES_LIENS[question.id];
+    return lien
+      ? { ...question, fondamentalSlug: lien.fondamentalSlug, notion: lien.notion }
+      : question;
+  });
+}
+
+export const quizQuestions: QuizQuestion[] = rattacherQuestionsHistoriques([
   ...excludeCadreLegalQuizQuestions(quizQuestionsRaw),
   ...quizQuestionsCoursSynth,
   ...quizQuestionsRenfort,
-];
+]);

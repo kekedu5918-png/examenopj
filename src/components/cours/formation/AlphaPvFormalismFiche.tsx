@@ -693,6 +693,7 @@ export function AlphaPvFormalismFiche() {
       <div className='rounded-2xl border border-ij-border bg-gradient-to-br from-ij-surface-2/80 to-ij-text/40 p-5'>
         <FormationH3 className='!mt-0'>Tableau de pilotage — 12 chapitres</FormationH3>
         <FormationTable
+          fit
           caption='Couverture synthétique'
           headers={['#', 'Thème', 'Statut']}
           rows={[

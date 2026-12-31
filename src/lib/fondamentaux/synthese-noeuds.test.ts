@@ -94,6 +94,20 @@ describe('Greffe C — frise des délais à échelle linéaire vraie', () => {
     ).toBeNull();
   });
 
+  it('légendes : le séparateur ne mange jamais la première lettre du segment', () => {
+    // Régression lot correctif immédiat 2026-12-31 : la classe [et] de
+    // l'ancienne expression de nettoyage transformait « en criminalité
+    // organisée » en « n criminalité organisée » sur le repère 144 h.
+    const frise = extraireFriseDelais(
+      '24 heures renouvelables 1 fois en droit commun ; 96 heures en criminalité organisée, 144 heures en terrorisme.',
+    );
+    expect(frise).not.toBeNull();
+    const legendes = new Map(frise!.reperes.map((r) => [r.heures, r.legende]));
+    expect(legendes.get(144)).toBe('en criminalité organisée, 144 heures en terrorisme');
+    expect(legendes.get(96)).toBe('96 heures en criminalité organisée');
+    expect(legendes.get(24)).toContain('renouvelables');
+  });
+
   it('conversion jours → heures sur la même échelle linéaire', () => {
     const frise = extraireFriseDelais('8 jours en droit commun ; 16 jours après prolongation autorisée.');
     expect(frise).not.toBeNull();

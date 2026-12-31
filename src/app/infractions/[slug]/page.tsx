@@ -166,7 +166,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
             (tokens + fond papier). Le panneau définitif (halo, ombre,
             étiquette) reste le Lot 5 ; le sommaire latéral, lui, est du
             chrome : il reste en nuit, hors du panneau. */}
-        <div data-fq-paper className='fq-paper-scope min-w-0 rounded-2xl px-4 pb-5 pt-2 sm:px-6 sm:py-6'>
+        <div data-fq-paper className='fq-paper-scope min-w-0 rounded-2xl px-4 pb-5 pt-1 sm:px-6 sm:py-6'>
       {/* D5 (audit mobile 2026-12-24) : le fil d'Ariane ne répète plus le
           titre complet (3 lignes sur les titres longs) — retour
           « Infractions » + famille seulement, sur une ligne. */}
@@ -195,7 +195,7 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         title={plainTitle}
         titleAs='h1'
         subtitle={`${item.groupTitle} — élément légal, matériel et moral de l'infraction.`}
-        className='mb-5 [&>span]:hidden [&>h1]:text-2xl [&>h1]:leading-snug sm:[&>h1]:text-4xl'
+        className='mb-3 [&>span]:hidden sm:mb-5 [&>h1]:text-2xl [&>h1]:leading-snug sm:[&>h1]:text-4xl'
       />
 
       {/* Direction A (2026-12-29) : le bloc « À savoir par cœur » ouvre

@@ -12,6 +12,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 
+import { RevoirLaFicheLink } from '@/components/quiz/RevoirLaFicheLink';
 import {
   getSessionReturnProgressAction,
   type SessionReturnProgress,
@@ -270,11 +271,11 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
     progressState === 'ready' && progress
       ? progressionLine(progress, summary.kind)
       : progressState === 'loading'
-        ? { value: 'Lecture du compte…', detail: 'Mission du jour, indice et série, depuis vos données réelles.' }
+        ? { value: 'Lecture du compte…', detail: 'Mission du jour, indice et série, depuis tes données réelles.' }
         : {
             value: 'Sur cet appareil',
             detail:
-              'Progression du compte non affichée : connectez-vous pour retrouver mission du jour, indice de préparation et série d’un appareil à l’autre.',
+              'Progression du compte non affichée : connecte-toi pour retrouver mission du jour, indice de préparation et série d’un appareil à l’autre.',
           };
 
   const actionClass =
@@ -340,6 +341,14 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
                     À re-tester
                   </span>
                 </p>
+                {error.review ? (
+                  <div className='mt-2.5'>
+                    <RevoirLaFicheLink
+                      fondamentalSlug={error.review.fondamentalSlug}
+                      ficheSection={error.review.ficheSection ?? null}
+                    />
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>

@@ -3,7 +3,6 @@ import Link from 'next/link';
 
 import { ChaineClient } from '@/components/chaine/ChaineClient';
 import { CHAINES_SUJETS, getChaineSujet, toChaineSujetLibre } from '@/data/chaine/chaine-sujets';
-import { SEMANTIC_COLORS } from '@/lib/design-tokens';
 import { openGraphForPage } from '@/utils/seo-metadata';
 
 export const metadata: Metadata = {
@@ -31,7 +30,7 @@ export default function ChaineLibrePage({
 }) {
   const sujet = (searchParams.sujet && getChaineSujet(searchParams.sujet)) || CHAINES_SUJETS[0];
   return (
-    <main className='mx-auto w-full max-w-[430px] px-4 py-[18px]' style={{ background: '#f7f7f5' }}>
+    <main className='mx-auto w-full max-w-[430px] px-4 py-[18px]'>
       <nav className='mb-3 flex flex-wrap gap-2' aria-label='Sujets de chaîne'>
         {CHAINES_SUJETS.map((s, i) => (
           <Link
@@ -40,8 +39,8 @@ export default function ChaineLibrePage({
             className='inline-flex min-h-11 items-center rounded-full border bg-ij-surface px-[14px] text-[11.5px]'
             style={
               s.id === sujet.id
-                ? { borderColor: SEMANTIC_COLORS.accent, color: SEMANTIC_COLORS.accent, fontWeight: 700 }
-                : { borderColor: '#e5e5e0' }
+                ? { borderColor: 'rgb(var(--ij-accent))', color: 'rgb(var(--ij-accent))', fontWeight: 700 }
+                : { borderColor: 'rgb(var(--ij-border))' }
             }
           >
             Sujet {i + 1}
@@ -50,7 +49,7 @@ export default function ChaineLibrePage({
         <Link
           href={`/entrainement/chaine?sujet=${sujet.id}`}
           className='inline-flex min-h-11 items-center rounded-full border bg-ij-surface px-[14px] text-[11.5px] font-bold'
-          style={{ borderColor: SEMANTIC_COLORS.accent, color: SEMANTIC_COLORS.accent }}
+          style={{ borderColor: 'rgb(var(--ij-accent))', color: 'rgb(var(--ij-accent))' }}
         >
           Repasser en guidée →
         </Link>

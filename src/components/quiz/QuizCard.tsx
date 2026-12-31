@@ -24,7 +24,17 @@ export interface QuizCardProps {
    * connues du client qu'après l'envoi du choix.
    */
   onSubmit: (selectedIndex: number) => Promise<QuizAnswerResponse>;
-  onAnswer: (isCorrect: boolean, selectedIndex: number) => void;
+  /**
+   * Le 3e argument transmet les champs lien du feedback (fiche +
+   * ancre, révélés après réponse) : le bilan de fin de session s'en
+   * sert pour rendre chaque erreur actionnable (lot correctif
+   * immédiat 2026-12-31, audit point 3).
+   */
+  onAnswer: (
+    isCorrect: boolean,
+    selectedIndex: number,
+    review: Pick<QuizAnswerResponse, 'fondamentalSlug' | 'ficheSection'>,
+  ) => void;
 }
 
 export function QuizCard({
@@ -80,7 +90,10 @@ export function QuizCard({
 
   function handleContinue() {
     if (selectedIndex === null || !feedback) return;
-    onAnswer(feedback.isCorrect, selectedIndex);
+    onAnswer(feedback.isCorrect, selectedIndex, {
+      fondamentalSlug: feedback.fondamentalSlug,
+      ficheSection: feedback.ficheSection,
+    });
   }
 
   const popKeyframes = reduceMotion ? { scale: 1 } : { scale: [1, 1.05, 1] };

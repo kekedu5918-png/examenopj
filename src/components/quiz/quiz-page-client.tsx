@@ -336,6 +336,12 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
           itemLabel: q.question,
           pointKey: `quiz-theme:${q.theme}`,
           pointLabel: themeMeta(q.theme)?.titre ?? themeShortLabel(q.theme),
+          // Lien « Revoir la fiche » de l'erreur, collecté depuis les
+          // feedbacks de correction (audit 2026-12-31, point 3) : le
+          // bilan le rend sur l'erreur nommée, ancre exacte comprise.
+          ...(result.mistakeReviews?.[q.id]
+            ? { review: result.mistakeReviews[q.id] }
+            : {}),
         })),
       }),
     );
@@ -410,7 +416,12 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
     finalizeQuizSession(result);
   }
 
-  function handleHardcoreComplete(correct: number, total: number, mistakeIds: string[]) {
+  function handleHardcoreComplete(
+    correct: number,
+    total: number,
+    mistakeIds: string[],
+    mistakeReviews: Record<string, { fondamentalSlug: string; ficheSection: string | null }>,
+  ) {
     const pct = total > 0 ? (correct / total) * 100 : 0;
     finalizeQuizSession({
       score: pct,
@@ -418,6 +429,7 @@ export function QuizPageClient({ initialAccess, exempleQuestion }: QuizPageClien
       totalQuestions: total,
       mistakeTopics: [],
       mistakeIds,
+      mistakeReviews,
     });
   }
 

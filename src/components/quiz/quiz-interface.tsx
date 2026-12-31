@@ -10,8 +10,14 @@ import {
 import { QuizCard } from '@/components/quiz/QuizCard';
 import { SessionProgress } from '@/components/quiz/SessionProgress';
 import { submitQuizAnswer } from '@/features/entrainement/client';
-import type { QuizQuestionDTO } from '@/features/entrainement/types';
+import type { QuizAnswerResponse, QuizQuestionDTO } from '@/features/entrainement/types';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
+
+/** Lien « Revoir la fiche » d'une question, révélé après réponse. */
+export type QuizMistakeReview = {
+  fondamentalSlug: string;
+  ficheSection: string | null;
+};
 
 /** Résultat de session QCM — passé au parent à la dernière question. */
 export type QuizMcqSessionResult = {
@@ -20,6 +26,14 @@ export type QuizMcqSessionResult = {
   totalQuestions: number;
   mistakeTopics: string[];
   mistakeIds?: string[];
+  /**
+   * Liens fiche des erreurs de la session (clé = id de question),
+   * collectés depuis les feedbacks de correction — jamais depuis le
+   * DTO de session, qui ne les contient pas. Le bilan s'en sert pour
+   * afficher « Revoir la fiche » sur chaque erreur nommée (lot
+   * correctif immédiat 2026-12-31, audit point 3).
+   */
+  mistakeReviews?: Record<string, QuizMistakeReview>;
 };
 
 type QuizInterfaceProps = {
@@ -39,6 +53,7 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
   const [correctCount, setCorrectCount] = useState(0);
   const [mistakeTopics, setMistakeTopics] = useState<string[]>([]);
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
+  const [mistakeReviews, setMistakeReviews] = useState<Record<string, QuizMistakeReview>>({});
   const [answerStreak, setAnswerStreak] = useState(0);
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); }, [index]);
 
@@ -46,7 +61,11 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
   const q = questions[index];
   const isLast = index >= total - 1;
 
-  function handleCardAnswer(isCorrect: boolean, _selectedIndex: number) {
+  function handleCardAnswer(
+    isCorrect: boolean,
+    _selectedIndex: number,
+    review: Pick<QuizAnswerResponse, 'fondamentalSlug' | 'ficheSection'>,
+  ) {
     if (!q) return;
 
     const newCorrect = correctCount + (isCorrect ? 1 : 0);
@@ -59,6 +78,17 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
     setAnswerStreak((v) => (isCorrect ? v + 1 : 0));
     const newMistakeIds = !isCorrect && !mistakeIds.includes(q.id) ? [...mistakeIds, q.id] : mistakeIds;
     if (!isCorrect) setMistakeIds(newMistakeIds);
+    const newMistakeReviews =
+      !isCorrect && review.fondamentalSlug
+        ? {
+            ...mistakeReviews,
+            [q.id]: {
+              fondamentalSlug: review.fondamentalSlug,
+              ficheSection: review.ficheSection,
+            },
+          }
+        : mistakeReviews;
+    if (!isCorrect && review.fondamentalSlug) setMistakeReviews(newMistakeReviews);
     if (!isCorrect) {
       // Zéro punition : une erreur alimente la file d'erreurs et le
       // re-test différé ; elle ne retire rien et n'arrête pas la session.
@@ -73,6 +103,7 @@ export function QuizInterface({ questions, sessionToken, onComplete, onQuit, str
         totalQuestions: total,
         mistakeTopics: newMistakes,
         mistakeIds: newMistakeIds,
+        mistakeReviews: newMistakeReviews,
       });
       return;
     }
