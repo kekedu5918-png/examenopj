@@ -27,8 +27,13 @@ async function boite(page: import('@playwright/test').Page, locator: import('@pl
 baseTest.describe('Chrome partagé — première visite (sans consentement mémorisé)', () => {
   baseTest.use({ viewport: MOBILE });
 
-  baseTest('accueil : les boutons du panneau cookies sont entiers au-dessus de la navigation basse', async ({ page }) => {
-    await page.goto('/');
+  baseTest('page DA H (pricing) : les boutons du panneau cookies sont entiers au-dessus de la navigation basse', async ({ page }) => {
+    // L'accueil a basculé FRÉQUENCE au Lot 3 de la refonte : plus de
+    // navigation basse flottante là-bas, et le panneau cookies y est
+    // la variante « frequence » dans le flux. Le risque d'origine
+    // (boutons masqués par la nav basse) se verrouille donc sur une
+    // page DA H où barre cookies et navigation basse coexistent.
+    await page.goto('/pricing');
     const nav = page.locator('nav[aria-label="Navigation rapide"]');
     await expect(nav).toBeVisible();
     const navBox = await boite(page, nav);

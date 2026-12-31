@@ -110,6 +110,20 @@ describe('CookieConsentBanner — bande compacte dans le flux, en début de parc
     expect(screen.getByRole('button', { name: 'Accepter' })).toBeTruthy();
   });
 
+  it('variante « frequence » (Lot 3) : panneau nuit dans le flux, Accepter en contour gyro — jamais un second primaire plein', () => {
+    render(<CookieConsentBanner variante='frequence' />);
+    const banner = screen.getByRole('dialog', { name: /Cookies/ });
+    expect(banner.className).toContain('fq-panel-2');
+    expect(banner.className).not.toContain('fixed');
+    const accepter = screen.getByRole('button', { name: 'Accepter' });
+    // Contour gyro (bordure + texte), pas de fond gyro plein : le seul
+    // primaire plein d'une surface FRÉQUENCE reste celui de l'en-tête.
+    expect(accepter.className).toContain('border-fq-gyro');
+    expect(accepter.className).toContain('text-fq-gyro');
+    expect(accepter.className).not.toContain('bg-fq-gyro');
+    expect(screen.getByRole('button', { name: 'Refuser' })).toBeTruthy();
+  });
+
   it('montage layout : la barre est rendue dans son emplacement dédié (retrait sur l’accueil en CSS)', () => {
     // Le retrait sur l'accueil est une règle CSS de globals.css
     // (body:has([data-home-light])) : ici on vérifie le contrat DOM —

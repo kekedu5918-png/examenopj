@@ -72,6 +72,13 @@ export type ActivityWeekDay = {
   parisDay: string;
   active: boolean;
   isToday: boolean;
+  /**
+   * Nombre d'actions réelles du journal ce jour-là (lignes hors
+   * réservations de quota) — la hauteur des barres du relevé de
+   * semaine FRÉQUENCE (Lot 3 de la refonte). `active` vaut exactement
+   * `actions > 0` : même filtre, aucune seconde source.
+   */
+  actions: number;
 };
 
 export type DailyHabit = {
@@ -441,9 +448,18 @@ export function assembleDailyHabit(input: {
       };
 
   const activeDays = new Set(realActivityDays(rows.journal));
+  const actionsByDay = new Map<string, number>();
+  for (const row of realJournal) {
+    actionsByDay.set(row.paris_day, (actionsByDay.get(row.paris_day) ?? 0) + 1);
+  }
   const activityWeek: ActivityWeekDay[] = Array.from({ length: 7 }, (_, i) => {
     const day = addDaysToDayId(parisDay, i - 6);
-    return { parisDay: day, active: activeDays.has(day), isToday: day === parisDay };
+    return {
+      parisDay: day,
+      active: activeDays.has(day),
+      isToday: day === parisDay,
+      actions: actionsByDay.get(day) ?? 0,
+    };
   });
 
   return {

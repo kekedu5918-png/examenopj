@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
 
+import { FrequenceHomeShell } from '@/components/frequence/FrequenceHomeShell';
 import { HomeInfractionsSeoIndex } from '@/components/home/home-infractions-seo-index';
-import { HomePagePersonalized } from '@/components/home/home-page-personalized';
 import type { HomeSceneVol } from '@/components/home/home-product-scene';
 import { CHAINES_SUJETS } from '@/data/chaine/chaine-sujets';
+import { EXAM_SHORT_LABEL } from '@/data/exam-competency-map';
 import { flashcardsData } from '@/data/flashcards-data';
-import { INFRACTION_FAMILY_OPTIONS } from '@/data/infractions-family-filter';
 import { quizQuestions } from '@/data/quiz-questions';
 import { getInfractionsCatalog } from '@/data/recapitulatif-data';
 import { getCourseSummaries } from '@/lib/content/courses';
+import { getExamPhaseForParisDay } from '@/lib/exam-phase';
+import { resolveExamSession } from '@/lib/exam-session';
+import { parisDayId } from '@/lib/habit';
+import { buildDailyMission } from '@/lib/mission';
+import { READINESS_TOTALS } from '@/lib/readiness';
 import { buildInfractionSlugMap } from '@/utils/infraction-slug';
 import { getMotPourMot } from '@/utils/mot-pour-mot';
 import { toPublicInfractionsCatalog } from '@/utils/public-infractions-catalog';
@@ -32,18 +37,19 @@ export const metadata: Metadata = {
  * anti-fuite du lot.
  *
  * Ce qui forçait le dynamique, et où il vit désormais :
- * - la session + l'habitude du jour (bloc « Reprendre ») : calculés par
- *   `/api/home-state` (`private, no-store`) et appliqués côté client
- *   par `HomePagePersonalized`, comme l'en-tête depuis le lot cache ;
- * - le cookie `opj-hero-played` (animation du hero déjà vue) : posé et
- *   lu côté client uniquement, il ne touche plus au rendu serveur.
+ * - la session + l'habitude du jour : calculées par `/api/home-state`
+ *   (`private, no-store`) et appliquées côté client par
+ *   `FrequenceHomeShell`, comme l'en-tête depuis le lot cache ;
+ * - le cookie `opj-hero-played` de l'ancien accueil : disparu avec
+ *   lui (la révélation FRÉQUENCE ne dépend d'aucun cookie).
  *
- * Accueil « vivant » (lot 2026-12-29, direction A) : visiteur connecté
- * → porte « Reprendre » en premier dès l'état personnalisé chargé ;
- * visiteur anonyme → promesse, scène produit animée (fiche du Vol et
- * ses segments Par cœur, calculés ici depuis le catalogue public —
- * même source que le mode Par cœur), portes, puis chapitres
- * fonctionnalités.
+ * Accueil FRÉQUENCE (Lot 3 de la refonte, 2026-12-30) : visiteur
+ * anonyme → héros, barre de commande sur le vrai moteur de
+ * recherche, parcours du jour (mission STANDARD composée par le vrai
+ * `buildDailyMission`, progression 0), carte fiche du Vol, relevé de
+ * semaine en invitation (aucune donnée personnelle à montrer),
+ * compteurs réels ; visiteur connecté → dès l'état personnalisé
+ * chargé, sa vraie mission et son vrai relevé remplacent la vitrine.
  */
 export const revalidate = 3600;
 
@@ -51,24 +57,17 @@ export default async function HomePage() {
   // Nombre réel de fiches fondamentaux (cours markdown du hub) : le
   // compteur de l'accueil le lit ici au lieu de le figer en dur
   // (audit visuel 2026-12-29, point technique P3).
-  const fondamentauxTotal = (await getCourseSummaries()).length;
+  const courseSummaries = await getCourseSummaries();
+  const fondamentauxTotal = courseSummaries.length;
   const rawCatalog = getInfractionsCatalog();
   const catalog = toPublicInfractionsCatalog(rawCatalog);
-  const infractionPreview = catalog.slice(0, 12).map((i) => {
-    const fam = i.family;
-    const familleLabel = INFRACTION_FAMILY_OPTIONS.find((o) => o.id === fam)?.label ?? 'Référentiel';
-    return {
-      id: i.id,
-      infraction: i.infraction,
-      familleLabel,
-    };
-  });
+  const slugMap = buildInfractionSlugMap(rawCatalog);
 
   // Scène produit : la fiche du Vol, segments du mode Par cœur inclus.
   // Les segments viennent de `getMotPourMot` sur l'item public complet —
   // exactement ce que /infractions?vue=mot-pour-mot fait réviser.
   const volItem = catalog.find((i) => i.id === 'f02-vol-r0');
-  const volSlug = buildInfractionSlugMap(rawCatalog).get('f02-vol-r0') ?? 'le-vol';
+  const volSlug = slugMap.get('f02-vol-r0') ?? 'le-vol';
   const volMotPourMot = volItem ? getMotPourMot(volItem) : null;
   const sceneVol: HomeSceneVol = {
     title: 'Le vol',
@@ -80,68 +79,71 @@ export default async function HomePage() {
     moral: volMotPourMot?.moral ?? [],
   };
 
-  // Vignette du chapitre « Quiz » (lot « accueil maximum ») : une vraie
-  // question du quiz, choisie courte pour tenir dans une carte de
-  // démonstration. Seuls l'énoncé, les réponses et le domaine sont
-  // transmis — jamais l'index de la bonne réponse : le corrigé reste
-  // dans le quiz, après soumission, comme partout sur le site.
-  const sceneQuizQuestion = quizQuestions.find(
-    (q) =>
-      q.question.length <= 100 &&
-      q.options.length === 4 &&
-      q.options.every((o) => o.length <= 30),
-  );
-  const sceneQuiz = sceneQuizQuestion
-    ? {
-        question: sceneQuizQuestion.question.replace(/\*\*/g, ''),
-        options: sceneQuizQuestion.options.map((o) => o.replace(/\*\*/g, '')),
-        domaine: sceneQuizQuestion.domaine,
-      }
-    : null;
-
-  // Vignette du chapitre 01 (cycle 2) : l'auto-test d'une fiche AUTRE
-  // que le Vol — la scène démontre déjà le Vol, la vignette varie la
-  // preuve. Première fiche du catalogue (hors Vol) dont les segments
-  // Par cœur existent ; le segment montré est son plus long segment
-  // matériel, mot pour mot, comme l'auto-test de sa fiche.
-  const slugMap = buildInfractionSlugMap(rawCatalog);
-  const autoTestItem = catalog.find((i) => {
-    if (i.id === 'f02-vol-r0') return false;
-    const mpm = getMotPourMot(i);
-    return mpm !== null && mpm.materiel.length > 0;
+  // Parcours anonyme : la MISSION STANDARD du jour, composée par le
+  // vrai moteur avec des entrées vides (aucune donnée personnelle
+  // pour un anonyme) : quêtes réelles du jour, progression 0, phase
+  // résolue comme pour un candidat sans choix explicite de session.
+  // Le dénominateur des définitions est celui du moteur côté compte
+  // (READINESS_TOTALS : 168 fiches) — même source que la mission
+  // connectée, pour que les deux écrans racontent la même mission.
+  const now = new Date();
+  const parisDay = parisDayId(now);
+  const resolvedSession = resolveExamSession(null, now);
+  const examPhase = getExamPhaseForParisDay(parisDay, resolvedSession.effectiveDate);
+  const mission = buildDailyMission({
+    parisDay,
+    examPhase,
+    hasFullAccess: false,
+    dueCards: [],
+    mistakeCount: 0,
+    weakestTheme: null,
+    masteredDefinitions: 0,
+    totalDefinitions: READINESS_TOTALS.definitions,
+    usedToday: { quizQuestions: 0, flashcards: 0 },
+    doneToday: {
+      quizQuestions: 0,
+      flashcardsReviewed: 0,
+      definitionsMastered: 0,
+      lessonsCompleted: 0,
+    },
+    nextLesson: null,
+    chaineDisponible: CHAINES_SUJETS.length > 0,
   });
-  const autoTestMpm = autoTestItem ? getMotPourMot(autoTestItem) : null;
-  const sceneAutoTest =
-    autoTestItem && autoTestMpm
-      ? {
-          title: autoTestItem.infraction.replace(/\*\*/g, '').trim(),
-          ficheHref: `/infractions/${slugMap.get(autoTestItem.id) ?? ''}`,
-          autoTestHref: `/infractions/${slugMap.get(autoTestItem.id) ?? ''}#auto-test-elements`,
-          segment: autoTestMpm.materiel.reduce((a, b) => (a.length >= b.length ? a : b)),
-        }
-      : null;
 
-  // Carte maillon de l'état 2 de la scène (cycle 2) : le fait réel du
-  // maillon Q3 le plus court parmi les vraies chaînes — c'est la
-  // question posée au candidat (publique), jamais le corrigé.
-  const q3Faits = CHAINES_SUJETS.flatMap((s) =>
-    s.maillons.filter((m) => m.id === 'q3').map((m) => m.faits),
-  );
-  const sceneChaineFait =
-    q3Faits.length > 0 ? q3Faits.reduce((a, b) => (a.length <= b.length ? a : b)) : null;
+  // Index léger de la barre de commande : mêmes champs que la
+  // recherche publique, corps matériel/moral omis (le moteur retombe
+  // sur titre + légal + groupe, comme un premier niveau de recherche).
+  const searchInfractions = rawCatalog.map((i) => ({
+    id: i.id,
+    infraction: i.infraction,
+    legal: i.legal,
+    groupTitle: i.groupTitle,
+    materiel: '',
+    moral: '',
+  }));
+  const searchFondamentaux = courseSummaries.map((c) => ({
+    slug: c.slug,
+    title: c.title,
+    description: c.description,
+    tags: c.tags ?? [],
+  }));
+  const slugById: Record<string, string> = {};
+  for (const [id, slug] of slugMap) slugById[id] = slug;
 
   return (
     <>
-      <HomePagePersonalized
+      <FrequenceHomeShell
         catalogTotal={catalog.length}
         fondamentauxTotal={fondamentauxTotal}
         quizTotal={quizQuestions.length}
         flashcardsTotal={flashcardsData.length}
-        infractionPreview={infractionPreview}
+        epreuvesTotal={Object.keys(EXAM_SHORT_LABEL).length}
+        missionQuests={mission.quests}
+        missionDurationLabel={null}
         sceneVol={sceneVol}
-        sceneQuiz={sceneQuiz}
-        sceneAutoTest={sceneAutoTest}
-        sceneChaineFait={sceneChaineFait}
+        searchInfractions={searchInfractions}
+        searchFondamentaux={searchFondamentaux}
+        slugById={slugById}
       />
       <HomeInfractionsSeoIndex catalog={catalog} />
     </>

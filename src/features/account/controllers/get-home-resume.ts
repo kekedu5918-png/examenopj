@@ -2,25 +2,38 @@ import type { HomeResume } from '@/components/home/home-page-client';
 import { getSession } from '@/features/account/controllers/get-session';
 import { getDailyHabit } from '@/features/habit/get-daily-habit';
 import { buildExamCompass } from '@/lib/exam-compass';
+import {
+  buildFrequenceHomeState,
+  type FrequenceHomeState,
+} from '@/lib/frequence-home-state';
+
+export type HomeStatePayload = {
+  resume: HomeResume | null;
+  frequence: FrequenceHomeState | null;
+};
 
 /**
- * Bloc « Reprendre » personnalisé de l'accueil (mission du jour, dues,
- * point faible), calculé pour le visiteur connecté.
+ * États personnalisés de l'accueil (bloc « Reprendre » de l'ancien
+ * accueil et du hub, état FRÉQUENCE du Lot 3 de la refonte), calculés
+ * pour le visiteur connecté.
  *
  * C'était exactement le calcul de l'ancienne page d'accueil serveur ;
  * il ne doit plus être exécuté pendant le rendu de `/` (il lit la
  * session et forçait `private, no-store` sur la page la plus visitée).
  * Il n'est appelé que par `/api/home-state`, dont la réponse est
- * `private, no-store`. Tout échec de lecture retombe sur `null`
- * (vitrine anonyme), jamais d'erreur — comportement historique conservé.
+ * `private, no-store`. Les deux états partagent UN seul calcul
+ * d'habitude du jour (mission, série, relevé) : mêmes sources, mêmes
+ * chiffres, zéro écart entre les surfaces. Tout échec de lecture
+ * retombe sur `null` (vitrine anonyme), jamais d'erreur — comportement
+ * historique conservé.
  */
-export async function getHomeResume(): Promise<HomeResume | null> {
+export async function getHomeState(): Promise<HomeStatePayload> {
   try {
     const session = await getSession();
-    if (!session) return null;
+    if (!session) return { resume: null, frequence: null };
 
     const habit = await getDailyHabit(session.user.id, null).catch(() => null);
-    if (!habit) return null;
+    if (!habit) return { resume: null, frequence: null };
 
     const displayName =
       (session.user.user_metadata as { full_name?: string } | null)?.full_name?.trim() ||
@@ -38,7 +51,7 @@ export async function getHomeResume(): Promise<HomeResume | null> {
       questsTotal: habit.mission.quests.length,
     });
 
-    return {
+    const resume: HomeResume = {
       displayName,
       compassLine: compass.line,
       // Mission déjà terminée : la durée de la mission complète serait
@@ -61,7 +74,14 @@ export async function getHomeResume(): Promise<HomeResume | null> {
           }
         : null,
     };
+
+    return { resume, frequence: buildFrequenceHomeState(habit, displayName) };
   } catch {
-    return null;
+    return { resume: null, frequence: null };
   }
+}
+
+/** Bloc « Reprendre » seul (compatibilité des appelants historiques). */
+export async function getHomeResume(): Promise<HomeResume | null> {
+  return (await getHomeState()).resume;
 }

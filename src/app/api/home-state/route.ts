@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 
-import { getHomeResume } from '@/features/account/controllers/get-home-resume';
+import { getHomeState } from '@/features/account/controllers/get-home-resume';
 
 /**
- * État personnalisé de l'accueil (bloc « Reprendre » du visiteur
- * connecté), chargé côté client après le premier rendu.
+ * États personnalisés de l'accueil (bloc « Reprendre » et état
+ * FRÉQUENCE du visiteur connecté), chargés côté client après le
+ * premier rendu.
  *
  * STRICTEMENT personnel : `private, no-store`, jamais mis en cache.
  * C'est ce qui permet au HTML de `/` d'être, lui, public et cacheable
@@ -14,9 +15,9 @@ import { getHomeResume } from '@/features/account/controllers/get-home-resume';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const resume = await getHomeResume();
+  const { resume, frequence } = await getHomeState();
   return NextResponse.json(
-    { resume },
+    { resume, frequence },
     {
       headers: {
         'Cache-Control': 'private, no-store, max-age=0, must-revalidate',

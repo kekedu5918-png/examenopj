@@ -13,8 +13,10 @@ import { expect, test } from './fixtures';
  *      mode réduit émulé, dans le périmètre des primitives FRÉQUENCE,
  *      0 animation au-delà d'un fondu de 150 ms — et les compteurs
  *      affichent leur valeur finale immédiatement.
- *   3. Aucune bascule publique : les classes de mouvement FRÉQUENCE ne
- *      sont montées sur aucune page publique dans ce lot.
+ *   3. Aucune bascule publique hors lots surfaces : les classes de
+ *      mouvement FRÉQUENCE ne sont montées que sur les surfaces
+ *      basculées (l'accueil et le hub depuis le Lot 3) — les pages
+ *      encore en DA H n'en portent aucune.
  */
 
 const FQ_ANIMATED_SELECTOR =
@@ -86,14 +88,35 @@ test.describe('FRÉQUENCE — mouvement (Lot 2)', () => {
     expect(offenders, JSON.stringify(offenders)).toEqual([]);
   });
 
-  test('aucune primitive de mouvement FRÉQUENCE sur les pages publiques', async ({ page }) => {
-    for (const path of ['/', '/pricing', '/infractions']) {
+  test('aucune primitive de mouvement FRÉQUENCE sur les pages encore en DA H', async ({ page }) => {
+    // L'accueil et le hub ont basculé au Lot 3 (ils montent
+    // légitimement ces primitives) ; /pricing et /infractions
+    // attendent leurs lots (7 et 5) et ne doivent rien porter.
+    for (const path of ['/pricing', '/infractions']) {
       await page.goto(path);
       const count = await page.evaluate(
         (selector) => document.querySelectorAll(selector).length,
         FQ_ANIMATED_SELECTOR,
       );
-      expect(count, `${path} ne doit monter aucune primitive fq-* au Lot 2`).toBe(0);
+      expect(count, `${path} ne doit monter aucune primitive fq-* avant son lot`).toBe(0);
     }
+  });
+
+  test('l’accueil basculé monte les primitives de mouvement (Lot 3)', async ({ page }) => {
+    await page.goto('/');
+    const count = await page.evaluate(
+      (selector) => document.querySelectorAll(selector).length,
+      FQ_ANIMATED_SELECTOR,
+    );
+    expect(count, 'l’accueil FRÉQUENCE doit monter ses primitives fq-*').toBeGreaterThan(0);
+  });
+
+  test('accueil FRÉQUENCE : fond de page N0, body soudé à la colonne', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-frequence-surface]')).toBeAttached();
+    expect(
+      await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+      'le body entier prend le palier N0 sur une surface FRÉQUENCE (règle body:has de globals.css)',
+    ).toBe('rgb(5, 8, 14)');
   });
 });

@@ -8,7 +8,7 @@ import { cn } from '@/utils/cn';
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface';
 
-type Variante = 'barre' | 'hero';
+type Variante = 'barre' | 'hero' | 'frequence';
 
 /**
  * Consentement cookies — bandeau compact **dans le flux**, rencontré
@@ -126,6 +126,50 @@ export function CookieConsentBanner({ variante = 'barre' }: { variante?: Variant
       </div>
     </>
   );
+
+  if (variante === 'frequence') {
+    // Surfaces FRÉQUENCE (accueil et hub depuis le Lot 3 de la
+    // refonte) : même panneau, même choix, mêmes effets — habillage
+    // nuit du système, dans le flux juste après le héros. La barre du
+    // layout se retire sur ces surfaces (marque `data-frequence-surface`,
+    // règle dans globals.css) : un seul panneau visible par page.
+    return (
+      <section
+        ref={bandRef}
+        role='dialog'
+        data-cookie-banner
+        aria-label='Cookies et mesure d’audience'
+        className='fq-panel-2 flex flex-wrap items-center gap-3 px-4 py-2.5'
+      >
+        <p className='min-w-0 flex-1 text-[13px] leading-snug text-fq-text'>
+          Cookies d’audience : seulement avec ton accord.{' '}
+          <a
+            href='/mentions-legales'
+            className='whitespace-nowrap font-semibold text-fq-gyro underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fq-gyro/60'
+          >
+            En savoir plus
+          </a>
+        </p>
+        <div className='flex shrink-0 gap-1.5'>
+          <button
+            ref={refuseRef}
+            type='button'
+            className='min-h-11 rounded-full border border-fq-line/20 bg-fq-n3 px-4 py-2 text-sm font-semibold text-fq-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fq-gyro/60'
+            onClick={() => choose('denied')}
+          >
+            Refuser
+          </button>
+          <button
+            type='button'
+            className='min-h-11 rounded-full border border-fq-gyro px-4 py-2 text-sm font-semibold text-fq-gyro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fq-gyro/60'
+            onClick={() => choose('granted')}
+          >
+            Accepter
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   if (variante === 'hero') {
     // Accueil : carte dans le flux, juste après le hero — rencontrée

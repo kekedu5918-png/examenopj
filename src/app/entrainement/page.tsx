@@ -16,12 +16,9 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { CookieConsentBanner } from '@/components/analytics/CookieConsentBanner';
 import { HubGestes } from '@/components/entrainement/hub-gestes';
 import { HubToday } from '@/components/entrainement/hub-today';
-import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { SectionTitle } from '@/components/ui/SectionTitle';
-import { SHELL_GLOW } from '@/constants/interior-shell-glow';
 import { CHAINES_SUJETS } from '@/data/chaine/chaine-sujets';
 import { EXAM_SHORT_LABEL, type ExamNumber } from '@/data/exam-competency-map';
 import { INFRACTIONS_ESSENTIEL } from '@/data/infractions-essentiel';
@@ -68,16 +65,17 @@ type HubCard = {
 };
 
 /**
- * Étiquette d'épreuve : un seul style, le vert de la DA. Le rouge et
- * l'orange qui coloraient E1 / E2 faisaient du hub un second système
- * d'accents (audit comparatif 2026-12-29) — le rouge reste réservé à
- * la priorité d'examen, qui vit sur la liste des infractions.
+ * Étiquette d'épreuve : un seul style, la voix radio du système
+ * FRÉQUENCE (Lot 3 de la refonte). Le rouge et l'orange qui
+ * coloraient E1 / E2 faisaient du hub un second système d'accents
+ * (audit comparatif 2026-12-29) — le rouge reste réservé à la
+ * priorité d'examen, qui vit sur la liste des infractions.
  * L'information est portée par le texte (E1, E2, E3), pas la couleur.
  */
 function ExamTag({ n }: { n: CardExamFocus }) {
   const label = n === 'transversal' ? 'E1–E3' : `E${n}`;
   return (
-    <span className='rounded-full border border-ij-accent/35 bg-ij-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-accent'>
+    <span className='fq-mono rounded-full border border-fq-line/20 px-2 py-0.5 text-[9px] text-fq-text-2'>
       {label}
     </span>
   );
@@ -214,14 +212,14 @@ const cardsTransversal: HubCard[] = [
 
 function CardGrid({ items }: { items: HubCard[] }) {
   return (
-    <div className='grid gap-2 sm:gap-4 md:grid-cols-2'>
+    <div className='grid gap-2 sm:gap-3 md:grid-cols-2'>
       {items.map((c) => {
         const { Icon } = c;
         return (
           <Link
             key={c.href}
             href={c.href}
-            className='group block focus:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+            className='fq-panel group block p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-fq-gyro/60'
           >
             {/* Carte de catalogue compacte (Lot 3) : icône et titre sur
                 la même ligne, étiquettes à droite. Le récit (Aujourd'hui,
@@ -229,27 +227,25 @@ function CardGrid({ items }: { items: HubCard[] }) {
                 catalogue — dense, scannable, sans hauteur perdue. C'est
                 aussi ce qui compense les trois entrées ajoutées :
                 la hauteur totale du hub n'augmente pas. */}
-            <GlassCard padding='p-3.5' radius='3xl' topGlow className='h-full transition hover:border-ij-accent/25'>
-              <div className='flex items-center gap-2.5'>
-                <Icon className='size-5 shrink-0 text-ij-accent' strokeWidth={stroke} aria-hidden />
-                <h3 className='min-w-0 flex-1 font-sans text-base font-extrabold tracking-tight text-ij-text'>
-                  {c.title}
-                </h3>
-                <ExamTag n={c.exam} />
-              </div>
-              <p className='mt-1.5 text-[13.5px] leading-snug text-ij-text-subtle'>{c.desc}</p>
-              <p className='mt-2 flex items-baseline justify-between gap-3'>
-                <span className='text-sm font-semibold text-ij-accent'>Ouvrir →</span>
-                <span className='flex items-baseline gap-2'>
-                  {c.badge ? (
-                    <span className='rounded-full bg-ij-accent-soft px-2.5 py-0.5 text-[10px] font-semibold text-ij-accent'>
-                      {c.badge}
-                    </span>
-                  ) : null}
-                  <span className='text-xs font-medium tabular-nums text-ij-text-subtle'>{c.duration}</span>
-                </span>
-              </p>
-            </GlassCard>
+            <div className='flex items-center gap-2.5'>
+              <Icon className='size-5 shrink-0 text-fq-gyro' strokeWidth={stroke} aria-hidden />
+              <h3 className='min-w-0 flex-1 text-base font-extrabold tracking-tight text-fq-text'>
+                {c.title}
+              </h3>
+              <ExamTag n={c.exam} />
+            </div>
+            <p className='mt-1.5 text-[13.5px] leading-snug text-fq-text-2'>{c.desc}</p>
+            <p className='mt-2 flex items-baseline justify-between gap-3'>
+              <span className='text-sm font-semibold text-fq-gyro'>Ouvrir →</span>
+              <span className='flex items-baseline gap-2'>
+                {c.badge ? (
+                  <span className='fq-mono rounded-full border border-fq-line/20 px-2.5 py-0.5 text-[9px] text-fq-text-2'>
+                    {c.badge}
+                  </span>
+                ) : null}
+                <span className='text-xs font-medium tabular-nums text-fq-text-3'>{c.duration}</span>
+              </span>
+            </p>
           </Link>
         );
       })}
@@ -272,11 +268,11 @@ function SectionBlock({
     <section className='scroll-mt-24' aria-labelledby={`ent-${examNum}`}>
       <div className='mb-3 flex flex-wrap items-baseline gap-3'>
         <ExamTag n={examNum} />
-        <h2 id={`ent-${examNum}`} className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-ij-text md:text-2xl'>
+        <h2 id={`ent-${examNum}`} className='fq-display text-[26px] text-fq-text'>
           {title}
         </h2>
       </div>
-      <p className='mb-3 max-w-3xl text-sm text-ij-text-subtle'>{subtitle}</p>
+      <p className='mb-3 max-w-3xl text-sm text-fq-text-2'>{subtitle}</p>
       {children}
     </section>
   );
@@ -345,61 +341,66 @@ export default async function EntrainementHubPage() {
   const gestes = await buildHubGestesProps();
 
   return (
-    <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.entrainement} pad='default'>
-      <SectionTitle
-        badge='RÉVISION'
-        badgeClassName='text-ij-accent'
-        title='Entraînement'
-        titleAs='h1'
-        titleGradient
-        size='display'
-        subtitle='Aujourd’hui d’abord : ta session en ≈ 12 minutes, puis le catalogue par épreuve.'
-        className='mb-5'
-      />
+    <main data-frequence-surface className='fq-page-enter bg-fq-n0 text-fq-text'>
+      <div className='mx-auto w-full max-w-6xl px-4 pb-20 pt-8 sm:px-6'>
+        <header>
+          <p className='fq-mono text-[10px] text-fq-gyro'>Révision · Canal 01</p>
+          <h1 className='fq-display mt-3 text-[39px] text-fq-text sm:text-[58px]'>Entraînement</h1>
+          <p className='mt-4 max-w-2xl text-base leading-relaxed text-fq-text-2'>
+            Aujourd’hui d’abord : ta session en ≈ 12 minutes, puis le catalogue par épreuve.
+          </p>
+        </header>
 
-      <HubToday />
+        {/* Consentement cookies : variante FRÉQUENCE, dans le flux
+            (la barre du layout se retire sur les surfaces FRÉQUENCE). */}
+        <div className='mt-6'>
+          <CookieConsentBanner variante='frequence' />
+        </div>
 
-      <HubGestes parCoeur={gestes.parCoeur} chaineFait={gestes.chaineFait} essentiel={gestes.essentiel} />
+        <HubToday />
 
-      <div className='space-y-6'>
-        <p className='max-w-3xl text-[13px] leading-snug text-ij-text-subtle'>
-          <strong className='text-ij-text'>Légende :</strong>{' '}
-          <strong className='text-ij-text'>E1</strong> = écrit 1 · <strong className='text-ij-text'>E2</strong> = écrit
-          2 · <strong className='text-ij-text'>E3</strong> = oral. Jour J : codes seuls autorisés.
-        </p>
+        <HubGestes parCoeur={gestes.parCoeur} chaineFait={gestes.chaineFait} essentiel={gestes.essentiel} />
 
-        <SectionBlock
-          examNum={1}
-          title={EXAM_SHORT_LABEL[1]}
-          subtitle='Un thème, des infractions à démontrer : matériel, moral, légal — les peines se vérifient dans le code.'
-        >
-          <CardGrid items={cardsE1} />
-        </SectionBlock>
+        <div className='mt-10 space-y-8'>
+          <p className='max-w-3xl text-[13px] leading-snug text-fq-text-2'>
+            <strong className='text-fq-text'>Légende :</strong>{' '}
+            <strong className='text-fq-text'>E1</strong> = écrit 1 · <strong className='text-fq-text'>E2</strong> = écrit
+            2 · <strong className='text-fq-text'>E3</strong> = oral. Jour J : codes seuls autorisés.
+          </p>
 
-        <SectionBlock
-          examNum={2}
-          title={EXAM_SHORT_LABEL[2]}
-          subtitle='Un dossier, des actes à enchaîner : articulation, PV demandés, rapport. Codes ouverts, comme le jour J.'
-        >
-          <CardGrid items={cardsE2} />
-        </SectionBlock>
+          <SectionBlock
+            examNum={1}
+            title={EXAM_SHORT_LABEL[1]}
+            subtitle='Un thème, des infractions à démontrer : matériel, moral, légal — les peines se vérifient dans le code.'
+          >
+            <CardGrid items={cardsE1} />
+          </SectionBlock>
 
-        <SectionBlock
-          examNum={3}
-          title={EXAM_SHORT_LABEL[3]}
-          subtitle='Rendre compte à un magistrat en 20 minutes, puis répondre à ses questions.'
-        >
-          <CardGrid items={cardsE3} />
-        </SectionBlock>
+          <SectionBlock
+            examNum={2}
+            title={EXAM_SHORT_LABEL[2]}
+            subtitle='Un dossier, des actes à enchaîner : articulation, PV demandés, rapport. Codes ouverts, comme le jour J.'
+          >
+            <CardGrid items={cardsE2} />
+          </SectionBlock>
 
-        <section className='border-t border-ij-border pt-4' aria-labelledby='ent-transversal'>
-          <h2 id='ent-transversal' className='[font-family:Georgia,serif] text-xl font-extrabold tracking-tight text-ij-text md:text-2xl'>
-            Transversal
-          </h2>
-          <p className='mt-2 mb-3 max-w-3xl text-sm text-ij-text-subtle'>Ce qui sert aux trois épreuves.</p>
-          <CardGrid items={cardsTransversal} />
-        </section>
+          <SectionBlock
+            examNum={3}
+            title={EXAM_SHORT_LABEL[3]}
+            subtitle='Rendre compte à un magistrat en 20 minutes, puis répondre à ses questions.'
+          >
+            <CardGrid items={cardsE3} />
+          </SectionBlock>
+
+          <section className='border-t border-fq-line/10 pt-5' aria-labelledby='ent-transversal'>
+            <h2 id='ent-transversal' className='fq-display text-[26px] text-fq-text'>
+              Transversal
+            </h2>
+            <p className='mt-2 mb-3 max-w-3xl text-sm text-fq-text-2'>Ce qui sert aux trois épreuves.</p>
+            <CardGrid items={cardsTransversal} />
+          </section>
+        </div>
       </div>
-    </InteriorPageShell>
+    </main>
   );
 }

@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { parseHomeResume } from '@/components/home/home-page-personalized';
 import { NEUTRAL_PRICING_STATE, parsePricingState } from '@/features/pricing/pricing-state';
+import { parseHomeResume } from '@/lib/home-resume-parse';
 
 /**
  * Lot cap-9-2 — ISR étendu aux pages de contenu.

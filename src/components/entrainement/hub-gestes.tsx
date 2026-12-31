@@ -29,6 +29,11 @@ import type { ReactNode } from 'react';
  * destination), avec son format réel : durée quand le produit en
  * annonce une (Par cœur ≈ 3 min, grammaire de la mission), format
  * sinon — aucun chiffre inventé.
+ *
+ * Refonte FRÉQUENCE (Lot 3, 2026-12-30) : chapitres en panneaux nuit,
+ * et le fragment Par cœur devient un vrai panneau papier du système
+ * (fond papier, encre, étiquette brassard) — la fiche se lit sur
+ * papier dans le chrome nuit, ici comme sur sa page (Lot 5).
  */
 
 export type HubGestesProps = {
@@ -45,15 +50,14 @@ export type HubGestesProps = {
   };
 };
 
-const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
-const kickClass = 'text-[10px] font-semibold uppercase tracking-[0.13em] text-ij-accent';
+const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fq-gyro/60';
+const kickClass = 'fq-mono text-[9px] text-fq-gyro';
 
 function SegmentLines({ segments }: { segments: string[] }) {
   return (
     <ul className='text-[12px] leading-[1.32] [word-spacing:0.06em]'>
       {segments.map((segment) => (
-        <li key={segment} className='font-bold text-ij-text'>
+        <li key={segment} className='font-bold text-fq-paper-ink'>
           {segment}
         </li>
       ))}
@@ -77,7 +81,7 @@ function GestureChapter({
   cta: { href: string; label: string };
 }) {
   return (
-    <div className='px-3.5 py-2.5 sm:px-4'>
+    <div className='px-4 py-3.5'>
       {/* Titre et CTA sur la même rangée (la cible tactile de 44 px
           porte la rangée) ; la durée passe sur la ligne de description.
           C'est la compacité qui permet aux trois gestes de tenir dans
@@ -85,36 +89,36 @@ function GestureChapter({
       <div className='flex items-center justify-between gap-3'>
         <div className='min-w-0'>
           <p className={kickClass}>{kick}</p>
-          <h3 className='font-ij-serif text-[17px] font-semibold leading-tight tracking-tight text-ij-text'>
+          <h3 className='mt-1 font-fq-display text-[19px] font-extrabold leading-tight tracking-tight text-fq-text'>
             {title}
           </h3>
         </div>
         <Link
           href={cta.href}
-          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-ij-accent ${focusRing}`}
+          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-fq-gyro ${focusRing}`}
         >
           {cta.label}
           <ArrowRight className='size-4' aria-hidden />
         </Link>
       </div>
-      <p className='mt-0.5 flex items-baseline justify-between gap-3 text-[13px] leading-snug text-ij-text-subtle'>
+      <p className='mt-1 flex items-baseline justify-between gap-3 text-[13px] leading-snug text-fq-text-2'>
         <span>{desc}</span>
-        <span className='whitespace-nowrap text-xs font-medium tabular-nums'>{footerLeft}</span>
+        <span className='whitespace-nowrap text-xs font-medium tabular-nums text-fq-text-3'>{footerLeft}</span>
       </p>
-      <div className='mt-2'>{children}</div>
+      <div className='mt-2.5'>{children}</div>
     </div>
   );
 }
 
 export function HubGestes({ parCoeur, chaineFait, essentiel }: HubGestesProps) {
   return (
-    <section aria-labelledby='hub-gestes' className='mb-5'>
-      <h2 id='hub-gestes' className='mb-3 font-ij-serif text-xl font-extrabold tracking-tight text-ij-text md:text-2xl'>
+    <section aria-labelledby='hub-gestes' className='mt-10'>
+      <h2 id='hub-gestes' className='fq-display mb-3 text-[26px] text-fq-text'>
         Les trois gestes
       </h2>
 
-      <div className='divide-y divide-ij-border rounded-2xl border border-ij-border bg-ij-surface shadow-ij-card lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0'>
-        {/* ——— Par cœur : le bloc d'une vraie fiche ——— */}
+      <div className='fq-panel divide-y divide-fq-line/10 lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0'>
+        {/* ——— Par cœur : le bloc d'une vraie fiche, sur papier ——— */}
         <GestureChapter
           kick='Écrit 1 · Définitions'
           title='Le Par cœur'
@@ -128,26 +132,18 @@ export function HubGestes({ parCoeur, chaineFait, essentiel }: HubGestesProps) {
               étroite du hub, les segments gardent toute la largeur et
               tiennent en une ligne la plupart du temps. Le mot pour
               mot, lui, ne change pas. */}
-          <div className='rounded-lg border-2 border-ij-accent bg-ij-surface p-2.5'>
-            <p className='font-ij-serif text-[14px] font-semibold leading-snug text-ij-text'>
+          <div className='fq-paper p-3'>
+            <p className='text-[14px] font-bold leading-snug text-fq-paper-ink'>
               {parCoeur.titre} — {parCoeur.article}
             </p>
-            <div className='mt-1.5'>
-              <p className='text-[10px] font-semibold uppercase tracking-[0.15em] text-ij-accent'>
-                À savoir par cœur
-              </p>
-              <p className='mt-1.5'>
-                <span className='rounded bg-ij-accent px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white'>
-                  Matériel
-                </span>
-              </p>
+            <div className='mt-2'>
+              <span className='fq-brassard-tag text-[9px]'>À savoir par cœur</span>
+              <p className='fq-mono mt-2.5 text-[9px] text-fq-encre'>Matériel</p>
               <div className='mt-1'>
                 <SegmentLines segments={parCoeur.materiel} />
               </div>
-              <p className='mt-1.5 border-t border-dashed border-ij-border pt-1.5'>
-                <span className='rounded bg-ij-accent-mid px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white'>
-                  Moral
-                </span>
+              <p className='fq-mono mt-2 border-t border-dashed border-fq-paper-ink/25 pt-2 text-[9px] text-fq-encre'>
+                Moral
               </p>
               <div className='mt-1'>
                 <SegmentLines segments={parCoeur.moral} />
@@ -164,21 +160,23 @@ export function HubGestes({ parCoeur, chaineFait, essentiel }: HubGestesProps) {
           footerLeft='6 micro-sujets'
           cta={{ href: '/entrainement/chaine', label: 'Essayer une chaîne' }}
         >
-          <div className='rounded-xl border border-ij-border bg-ij-bg/60 p-2.5'>
+          <div className='fq-panel-2 p-3'>
             <div className='flex items-start' aria-hidden>
               {[
-                { done: true, bubble: 'check', label: 'résolu' },
-                { done: true, bubble: 'check', label: 'résolu' },
-                { done: false, bubble: 'Q3', label: 'à qualifier' },
-                { done: false, bubble: 'Q4', label: 'verrouillé' },
+                { done: true, current: false, bubble: 'check', label: 'résolu' },
+                { done: true, current: false, bubble: 'check', label: 'résolu' },
+                { done: false, current: true, bubble: 'Q3', label: 'à qualifier' },
+                { done: false, current: false, bubble: 'Q4', label: 'verrouillé' },
               ].map((node, i, arr) => (
                 <div key={node.bubble + node.label + i} className='contents'>
                   <div className='flex-1 text-center'>
                     <div
-                      className={`mx-auto flex size-8 items-center justify-center rounded-full border-2 font-ij-serif text-[12px] font-bold ${
+                      className={`mx-auto flex size-8 items-center justify-center rounded-full border-2 text-[12px] font-bold ${
                         node.done
-                          ? 'border-ij-accent bg-ij-accent text-white'
-                          : 'border-ij-border-strong bg-ij-surface text-ij-text-muted'
+                          ? 'border-fq-gyro bg-fq-gyro text-fq-ink'
+                          : node.current
+                            ? 'border-fq-gyro bg-fq-n3 text-fq-gyro'
+                            : 'border-fq-line/20 bg-fq-n2 text-fq-text-3'
                       }`}
                     >
                       {node.bubble === 'check' ? (
@@ -189,7 +187,7 @@ export function HubGestes({ parCoeur, chaineFait, essentiel }: HubGestesProps) {
                     </div>
                     <small
                       className={`mt-1 block whitespace-nowrap text-[11px] leading-snug ${
-                        node.done ? 'font-semibold text-ij-text' : 'text-ij-text-muted'
+                        node.done ? 'font-semibold text-fq-text' : 'text-fq-text-3'
                       }`}
                     >
                       {node.label}
@@ -198,21 +196,19 @@ export function HubGestes({ parCoeur, chaineFait, essentiel }: HubGestesProps) {
                   {i < arr.length - 1 ? (
                     <div
                       className={`mt-[15px] h-0.5 w-4 shrink-0 ${
-                        // Vert seulement entre deux maillons résolus :
+                        // Gyro seulement entre deux maillons résolus :
                         // même règle anti-fuite que la scène de l'accueil.
-                        node.done && arr[i + 1].done ? 'bg-ij-accent' : 'bg-ij-border-strong'
+                        node.done && arr[i + 1].done ? 'bg-fq-gyro' : 'bg-fq-line/15'
                       }`}
                     />
                   ) : null}
                 </div>
               ))}
             </div>
-            <div className='mt-2 rounded-lg border border-ij-border bg-ij-surface p-2'>
-              <p className='text-[11px] font-bold uppercase tracking-[0.1em] text-ij-text'>
-                Maillon Q3 · à qualifier
-              </p>
+            <div className='mt-2 rounded-lg border border-fq-line/10 bg-fq-n1 p-2'>
+              <p className='fq-mono text-[10px] text-fq-text'>Maillon Q3 · à qualifier</p>
               {chaineFait ? (
-                <p className='mt-1 font-ij-serif text-[13px] font-medium leading-snug text-ij-text'>{chaineFait}</p>
+                <p className='mt-1 text-[13px] font-medium leading-snug text-fq-text'>{chaineFait}</p>
               ) : null}
               <ol
                 className='mt-2 flex flex-nowrap items-center gap-1'
@@ -220,11 +216,11 @@ export function HubGestes({ parCoeur, chaineFait, essentiel }: HubGestesProps) {
               >
                 {['Matériel', 'Moral', 'Légal', 'PRQC'].map((step, i, arr) => (
                   <li key={step} className='contents'>
-                    <span className='whitespace-nowrap rounded-full border border-ij-border-strong bg-ij-bg px-2 py-0.5 text-[11px] font-semibold leading-none'>
+                    <span className='whitespace-nowrap rounded-full border border-fq-line/20 bg-fq-n2 px-2 py-0.5 text-[11px] font-semibold leading-none text-fq-text-2'>
                       {step}
                     </span>
                     {i < arr.length - 1 ? (
-                      <ArrowRight className='size-3 shrink-0 text-ij-text-subtle' aria-hidden />
+                      <ArrowRight className='size-3 shrink-0 text-fq-text-3' aria-hidden />
                     ) : null}
                   </li>
                 ))}
@@ -241,18 +237,18 @@ export function HubGestes({ parCoeur, chaineFait, essentiel }: HubGestesProps) {
           footerLeft={`${essentiel.total} cartes`}
           cta={{ href: '/essentiel', label: "Lire l'essentiel" }}
         >
-          <div className='rounded-xl border border-ij-border bg-ij-bg/60 p-2.5'>
-            <ul className='divide-y divide-ij-border'>
+          <div className='fq-panel-2 p-3'>
+            <ul className='divide-y divide-fq-line/10'>
               {essentiel.themes.map((theme) => (
                 <li key={theme.titre} className='flex items-baseline justify-between gap-3 py-1.5 first:pt-0 last:pb-0'>
-                  <span className='min-w-0 text-[13px] font-medium leading-snug text-ij-text'>{theme.titre}</span>
-                  <span className='whitespace-nowrap text-xs font-semibold tabular-nums text-ij-accent'>
+                  <span className='min-w-0 text-[13px] font-medium leading-snug text-fq-text'>{theme.titre}</span>
+                  <span className='whitespace-nowrap text-xs font-semibold tabular-nums text-fq-gyro'>
                     {theme.count} fiches
                   </span>
                 </li>
               ))}
             </ul>
-            <p className='mt-2 border-t border-dashed border-ij-border pt-2 text-[12px] leading-snug text-ij-text-subtle'>
+            <p className='mt-2 border-t border-dashed border-fq-line/10 pt-2 text-[12px] leading-snug text-fq-text-3'>
               … et les fondamentaux, rangés par partie du programme.
             </p>
           </div>

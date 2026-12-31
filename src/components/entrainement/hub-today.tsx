@@ -28,6 +28,11 @@ import { parseHomeResume } from '@/lib/home-resume-parse';
  * Un seul CTA primaire dans les deux états : commencer (anonyme) ou
  * l'action de la mission (connecté). Les autres gestes restent des
  * liens de ligne, pas des boutons concurrents.
+ *
+ * Refonte FRÉQUENCE (Lot 3, 2026-12-30) : le bloc devient le panneau
+ * mission du hub — c'est le seul de l'écran, comme le système
+ * l'exige — et son CTA passe en neutre : l'action primaire gyro de
+ * l'écran appartient à l'en-tête FRÉQUENCE monté sur le hub.
  */
 
 const SESSION_STEPS = [
@@ -37,7 +42,7 @@ const SESSION_STEPS = [
 ] as const;
 
 const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fq-gyro/60';
 
 /** Même formule que la ligne « mission » de l'accueil connecté (Lot 1) :
  *  mêmes chiffres, même phrase, zéro écart entre les deux écrans. */
@@ -72,63 +77,66 @@ export function HubToday() {
   }, []);
 
   return (
-    <section aria-labelledby='hub-aujourdhui' className='mb-6'>
-      <div className='rounded-2xl border border-ij-accent/30 bg-ij-surface p-3.5 shadow-ij-card sm:p-5'>
-        <p className='text-[11px] font-semibold uppercase tracking-[0.14em] text-ij-accent'>
+    <section aria-labelledby='hub-aujourdhui' className='mt-8'>
+      <div className='fq-panel-mission p-4 sm:p-5'>
+        <p className='fq-mono text-[10px] text-fq-gyro'>
           {resume?.compassLine ?? 'Aujourd’hui'}
         </p>
         <h2
           id='hub-aujourdhui'
-          className='mt-1 font-ij-serif text-xl font-extrabold tracking-tight text-ij-text sm:text-2xl'
+          className='fq-display mt-2 text-2xl text-fq-text sm:text-3xl'
         >
           {resume ? resume.nextAction.label : 'Ta session du jour, en ≈ 12 minutes'}
         </h2>
 
         {resume ? (
           <>
-            <p className='mt-1 text-sm leading-snug text-ij-text-subtle'>{resume.nextAction.detail}</p>
-            <p className='mt-2 text-[13px] font-medium leading-snug text-ij-text-subtle'>{missionMetaLine(resume)}</p>
+            <p className='mt-1.5 text-sm leading-snug text-fq-text-2'>{resume.nextAction.detail}</p>
+            <p className='mt-2 text-[13px] font-medium leading-snug text-fq-text-2'>{missionMetaLine(resume)}</p>
             {/* Le ctaLabel de la mission se termine déjà par « → »
                 (libellés de daily-habit) : aucune icône flèche en plus —
                 l'audit du 2026-12-29 a relevé une double flèche sur
                 l'accueil connecté, on ne la reproduit pas ici. */}
             <Link
               href={resume.nextAction.href}
-              className={`mt-3 inline-flex min-h-11 items-center rounded-lg bg-ij-accent px-4 text-sm font-semibold text-white ${focusRing}`}
+              className={`fq-btn-neutral mt-4 min-h-11 px-4 text-sm ${focusRing}`}
             >
               {resume.nextAction.ctaLabel}
             </Link>
           </>
         ) : (
           <>
-            <ol className='mt-3 divide-y divide-ij-border border-y border-ij-border'>
+            <ol className='mt-3 divide-y divide-fq-line/10 border-y border-fq-line/10'>
               {SESSION_STEPS.map((step, i) => (
                 <li key={step.href}>
                   <Link
                     href={step.href}
-                    className={`flex min-h-11 items-baseline gap-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60`}
+                    className={`flex min-h-11 items-baseline gap-3 py-2 ${focusRing}`}
                   >
-                    <span className='text-[13px] font-bold tabular-nums text-ij-accent'>{i + 1}</span>
+                    <span className='text-[13px] font-bold tabular-nums text-fq-gyro'>{i + 1}</span>
                     <span className='min-w-0 flex-1 leading-snug'>
-                      <span className='font-semibold text-ij-text'>{step.titre}</span>
-                      <span className='text-ij-text-subtle'> — {step.detail}</span>
+                      <span className='font-semibold text-fq-text'>{step.titre}</span>
+                      <span className='text-fq-text-2'> — {step.detail}</span>
                     </span>
-                    <span className='whitespace-nowrap text-xs font-medium tabular-nums text-ij-text-subtle'>
+                    {/* Encre secondaire, pas tertiaire : sur le
+                        panneau mission, la tertiaire tombe à 4,28:1
+                        (mesuré par axe, sous le seuil AA). */}
+                    <span className='whitespace-nowrap text-xs font-medium tabular-nums text-fq-text-2'>
                       {step.time}
                     </span>
                   </Link>
                 </li>
               ))}
             </ol>
-            <div className='mt-3 flex flex-wrap items-center gap-x-4 gap-y-2'>
+            <div className='mt-4 flex flex-wrap items-center gap-x-4 gap-y-2'>
               <Link
                 href='/entrainement/quiz'
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-ij-accent px-4 text-sm font-semibold text-white ${focusRing}`}
+                className={`fq-btn-neutral min-h-11 px-4 text-sm ${focusRing}`}
               >
                 Commencer par le quiz
                 <ArrowRight className='size-4' aria-hidden />
               </Link>
-              <p className='text-[13px] leading-snug text-ij-text-subtle'>
+              <p className='text-[13px] leading-snug text-fq-text-2'>
                 Connecté, elle devient ta vraie mission du jour.
               </p>
             </div>

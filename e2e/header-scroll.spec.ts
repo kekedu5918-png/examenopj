@@ -6,11 +6,16 @@ import { expect, test } from './fixtures';
  * barre supérieure sticky + navigation basse en mobile. On vérifie qu'après
  * un scroll profond, la navigation principale est toujours visible et
  * utilisable, dans les deux formats.
+ *
+ * Lot 3 FRÉQUENCE : l'accueil a basculé sur l'en-tête FRÉQUENCE ; le
+ * contrat DA H est vérifié sur /pricing, surface DA H inchangée (le
+ * comportement au scroll de l'en-tête FRÉQUENCE est couvert par les
+ * specs accueil/hub du Lot 3).
  */
 test.describe('Header DA H — navigation toujours accessible au scroll', () => {
   test('desktop : sidebar fixe visible après scroll', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
+    await page.goto('/pricing');
 
     const sidebar = page.locator('aside[aria-label="Navigation principale"]');
     await expect(sidebar).toBeVisible();
@@ -25,7 +30,9 @@ test.describe('Header DA H — navigation toujours accessible au scroll', () => 
 
   test('mobile : barre supérieure sticky visible après scroll', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/');
+    // Page DA H de la barre basse : le libellé exact « Menu » n'existe
+    // que lorsqu'un onglet de la barre est actif (SiteHeaderClient).
+    await page.goto('/infractions');
 
     const header = page.locator('header[aria-label="Navigation principale"]');
     await expect(header).toBeVisible();

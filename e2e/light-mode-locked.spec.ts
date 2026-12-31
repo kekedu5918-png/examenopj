@@ -17,7 +17,9 @@ test.describe('Mode clair DA H verrouillé', () => {
   });
 
   const pages: { name: string; path: string }[] = [
-    { name: 'home', path: '/' },
+    // Lot 3 FRÉQUENCE : l'accueil a quitté DA H (thème unique noir
+    // confirmé par Kevin le 2026-12-30) — son fond N0 est verrouillé
+    // par frequence-motion.spec.ts, plus par cette liste DA H.
     { name: 'fondamentaux', path: '/fondamentaux' },
     { name: 'espace-gratuit', path: '/espace-gratuit' },
     { name: 'articulation', path: '/entrainement/articulation' },

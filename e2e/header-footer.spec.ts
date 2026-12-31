@@ -10,8 +10,11 @@ async function expectNoSeriousA11yViolations(page: import('@playwright/test').Pa
 }
 
 test.describe('Header et footer (landmarks, a11y, viewports)', () => {
-  test('accueil : navigation DA H + footer visibles', async ({ page }) => {
-    await page.goto('/');
+  test('page DA H (pricing) : navigation DA H + footer visibles', async ({ page }) => {
+    // L'accueil et le hub ont basculé FRÉQUENCE au Lot 3 de la
+    // refonte : le chrome DA H se vérifie désormais sur une page non
+    // encore basculée (/pricing, Lot 7).
+    await page.goto('/pricing');
     // DA H desktop : le chrome est une sidebar fixe (le wrapper
     // [data-site-header] n'a pas de boîte propre, ses enfants sont fixes).
     await expect(page.locator('[data-site-header]')).toBeAttached();
@@ -19,6 +22,18 @@ test.describe('Header et footer (landmarks, a11y, viewports)', () => {
     const footer = page.locator('[data-site-footer]');
     await footer.scrollIntoViewIfNeeded();
     await expect(footer).toBeVisible();
+  });
+
+  test('accueil et hub : en-tête FRÉQUENCE monté, un seul primaire (Lot 3)', async ({ page }) => {
+    for (const path of ['/', '/entrainement']) {
+      await page.goto(path);
+      const header = page.locator('[data-frequence-header]');
+      await expect(header).toBeAttached();
+      await expect(page.locator('[data-site-header]')).toHaveCount(0);
+      // Un seul primaire gyro dans l'en-tête, et c'est un lien plein.
+      await expect(header.locator('.fq-btn-primary')).toHaveCount(1);
+      await expect(header.getByRole('link', { name: 'Prendre le service' })).toBeVisible();
+    }
   });
 
   test('accueil : aucune violation axe serious/critical (wcag2aa)', async ({ page }) => {
@@ -41,7 +56,10 @@ test.describe('Header et footer (landmarks, a11y, viewports)', () => {
   // Intention conservée : la navigation reste ouvrable en mobile.
   test('mobile 375px : bouton « Menu » de la barre basse présent et ouvre la navigation', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/');
+    // Page DA H de la barre basse : le libellé exact « Menu » n'existe
+    // que lorsqu'un onglet de la barre est actif ; hors barre, le bouton
+    // porte « Menu (page actuelle dans le menu) » (SiteHeaderClient).
+    await page.goto('/infractions');
     const menuButton = page
       .locator('nav[aria-label="Navigation rapide"]')
       .getByRole('button', { name: 'Menu', exact: true });
@@ -53,7 +71,7 @@ test.describe('Header et footer (landmarks, a11y, viewports)', () => {
 
   test('desktop 1280px : navigation « Menu » présente', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
+    await page.goto('/pricing');
     await expect(page.getByRole('navigation', { name: 'Menu' })).toBeVisible();
   });
 });

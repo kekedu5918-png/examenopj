@@ -570,6 +570,20 @@ body[data-session-focus='1'] [data-cookie-banner] { display: none !important; }
    disparaît du DOM dès qu'on quitte l'accueil. */
 body:has([data-home-light]) [data-cookie-barre-slot] { display: none; }
 
+/* Surfaces FRÉQUENCE (Lot 3 de la refonte : accueil, hub) : même
+   retrait, même raison — la surface rend sa propre variante
+   « frequence » du panneau, un seul panneau visible par page. La
+   marque [data-frequence-surface] est portée par la racine de la
+   surface basculée ; elle disparaît du DOM dès qu'on la quitte. */
+body:has([data-frequence-surface]) [data-cookie-barre-slot] { display: none; }
+
+/* Surfaces FRÉQUENCE : sur bureau, la colonne centrée du layout
+   laisserait voir le fond clair du body autour de la surface nuit
+   (constaté sur capture 1440px du Lot 3). Le body entier prend le
+   palier N0 dès qu'une surface FRÉQUENCE est montée : en-tête et
+   colonne se soudent, aucun liseré clair. */
+body:has([data-frequence-surface]) { background: #05080e; }
+
 /*
  * ─────────────────────────────────────────────────────────────────────────────
  * Planchers design C (2026-12-20) — finitions P2.
