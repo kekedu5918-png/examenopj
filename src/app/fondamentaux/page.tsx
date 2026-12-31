@@ -65,7 +65,7 @@ export default async function FondamentauxPage() {
           navigation ni sur /infractions, pour ne pas dupliquer l'accès. */}
       <Link
         href='/essentiel'
-        className='mb-3 flex min-h-11 items-center justify-between gap-3 rounded-xl border border-ij-accent/40 bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:mb-4'
+        className='mb-3 flex min-h-11 items-center justify-between gap-3 rounded-xl border border-ij-accent/40 bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:mb-4'
       >
         <span>
           L’essentiel par thème — lecture rapide des {getInfractionsCatalog().length} infractions et des{' '}

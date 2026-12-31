@@ -23,7 +23,7 @@ import { cn } from '@/utils/cn';
 
 
 const domainBadge: Record<QuizDomaine, string> = {
-  DPS: 'bg-white text-ij-danger border-ij-danger/30',
+  DPS: 'bg-ij-surface text-ij-danger border-ij-danger/30',
   DPG: 'bg-ij-accent-soft text-ij-accent border-ij-accent/30',
   'Procédure pénale': 'bg-ij-accent-soft text-ij-accent border-ij-accent/30',
 };
@@ -142,7 +142,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
 
   return (
     <div className='mx-auto w-full max-w-2xl px-4 pb-16 pt-4'>
-      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-ij-warning/25 bg-white px-3 py-2 text-center text-xs text-ij-warning sm:text-sm'>
+      <div className='mb-4 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-ij-warning/25 bg-ij-surface px-3 py-2 text-center text-xs text-ij-warning sm:text-sm'>
         <Keyboard className='h-4 w-4 shrink-0 text-ij-warning' aria-hidden />
         <span>
           <strong className='text-ij-warning'>Mode hardcore</strong> — pas de QCM : saisissez la réponse puis validez (Ctrl+Entrée ou bouton).
@@ -226,7 +226,7 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                   className={cn(
                     'rounded-xl px-5 py-2.5 text-sm font-semibold transition-opacity',
-                    'bg-ij-accent text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
+                    'bg-ij-accent text-ij-bg enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
                   )}
                 >
                   Valider
@@ -247,8 +247,8 @@ export function QuizInterfaceHardcore({ questions, sessionToken, onComplete }: P
                 className={cn(
                   'mt-6 rounded-xl border p-4',
                   lastCorrect
-                    ? 'border-ij-accent/35 bg-white'
-                    : 'border-ij-danger/35 bg-white'
+                    ? 'border-ij-accent/35 bg-ij-surface'
+                    : 'border-ij-danger/35 bg-ij-surface'
                 )}
                 role='status'
                 aria-live='polite'

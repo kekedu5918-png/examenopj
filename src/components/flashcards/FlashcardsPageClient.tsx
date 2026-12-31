@@ -475,14 +475,14 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
               </>
             )}
             {dueCounts.due > 0 ? (
-              <button type='button' onClick={handleStartDue} className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white hover:opacity-95'>
+              <button type='button' onClick={handleStartDue} className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-ij-bg hover:opacity-95'>
                 <RotateCcw className='h-5 w-5' aria-hidden /> Réviser ce qui est dû · {dueSessionSize} carte{dueSessionSize > 1 ? 's' : ''}
               </button>
             ) : null}
             <button type='button' disabled={playableCount === 0 || flashRemainingToday === 0 || launching || !preview} onClick={handleStart}
               className={dueCounts.due > 0
                 ? 'mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-ij-accent/40 px-6 py-2.5 text-sm font-bold text-ij-accent disabled:cursor-not-allowed disabled:border-ij-border disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'
-                : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'}>
+                : 'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-ij-bg enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:bg-ij-disabled-bg disabled:text-ij-disabled-text'}>
               <Play className='h-5 w-5' aria-hidden /> {launching ? 'Lancement…' : previewLoading ? 'Lancer la session' : `Lancer · ${sessionSize} carte${sessionSize > 1 ? 's' : ''} · ~${Math.max(1, Math.ceil(sessionSize * 0.4))} min`}
             </button>
             {launchError ? (
@@ -502,7 +502,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
           </button>
           {customOpen ? (<>
           {/* Main config card */}
-          <div className='relative overflow-hidden rounded-2xl border border-ij-border bg-white p-6 shadow-ij-card md:p-8'>
+          <div className='relative overflow-hidden rounded-2xl border border-ij-border bg-ij-surface p-6 shadow-ij-card md:p-8'>
             
 
             <div className='relative space-y-8'>
@@ -603,7 +603,7 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
                             : 'border-ij-border bg-ij-surface text-ij-text-subtle hover:border-ij-border-medium hover:bg-ij-surface-3',
                         )}
                       >
-                        {isActive && <div className='absolute inset-x-0 top-0 h-px bg-white opacity-40' />}
+                        {isActive && <div className='absolute inset-x-0 top-0 h-px bg-ij-surface opacity-40' />}
                         <Icon className={cn('h-5 w-5 shrink-0', isActive ? m.activeIcon : 'text-ij-text-subtle')} strokeWidth={1.75} />
                         <span className='text-sm font-bold leading-tight'>{m.label}</span>
                         <span className={cn('text-[10px] leading-snug', isActive ? 'opacity-70' : 'text-ij-text-subtle')}>{m.desc}</span>
@@ -616,12 +616,12 @@ export function FlashcardsPageClient({ initialAccess, exempleCarte }: Flashcards
               )}
               {/* ── Messages d'état ── */}
               {preview != null && sourceCount === 0 ? (
-                <p className='rounded-xl border border-ij-warning/20 bg-white px-4 py-3 text-sm text-ij-warning'>
+                <p className='rounded-xl border border-ij-warning/20 bg-ij-surface px-4 py-3 text-sm text-ij-warning'>
                   Aucune flashcard pour ce module pour le moment.
                 </p>
               ) : null}
               {preview != null && sourceCount > 0 && playableCount === 0 ? (
-                <p className='rounded-xl border border-ij-warning/20 bg-white px-4 py-3 text-sm text-ij-warning'>
+                <p className='rounded-xl border border-ij-warning/20 bg-ij-surface px-4 py-3 text-sm text-ij-warning'>
                   Aucune carte pour ce mode — essayez &laquo;&nbsp;Tout mélangé&nbsp;&raquo;.
                 </p>
               ) : null}

@@ -396,3 +396,234 @@
     transform: none;
   }
 }
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Cohérence chrome — Lot 3 bis de la refonte (2026-12-31).
+ *
+ * Kevin, après le Lot 3 : « il n'y a que la première page qui est noir.
+ * Tout le reste ne suit pas. » Le plan étalait la bascule du chrome sur
+ * les lots 4 à 7 ; ce lot l'applique partout, tout de suite, sans toucher
+ * aux mécanismes (bodycam du quiz = Lot 4, fiches = Lot 5, commande
+ * globale = Lot 6).
+ *
+ * Le site est tokenisé de bout en bout (`--ij-*` + variables shadcn) :
+ * le chrome et les surfaces consomment des variables, pas des hex. La
+ * cohérence se joue donc au niveau du système de tokens, en trois
+ * scopes emboîtés :
+ *
+ *   `.fq-night`       — posé sur <html> et <body> (layout racine) : les
+ *                       tokens DA H sont redéfinis aux valeurs FRÉQUENCE
+ *                       (paliers nuit, gyro en accent/primaire, filets en
+ *                       mélanges de l'encre claire). Tout ce qui consomme
+ *                       les tokens — en-tête, pied de page, cartes,
+ *                       boutons, formulaires, états — bascule d'un bloc,
+ *                       sans repeinture composant par composant.
+ *   `.fq-paper-scope` — posé sur le panneau document des fiches : les
+ *                       mêmes tokens redéfinis à la palette papier
+ *                       (fond `--fq-paper`, encre `--fq-paper-ink`,
+ *                       accent encre bleue). La couche document reste
+ *                       claire dans le chrome nuit — c'est le système
+ *                       (Lot 5 la dessinera en panneau définitif).
+ *   `.fq-light-scope` — posé par le layout des pages internes
+ *                       `/design-system` : restaure les valeurs DA H
+ *                       d'origine pour leur sous-arbre, car ces pages
+ *                       DOCUMENTENT la DA H (leurs échantillons doivent
+ *                       rester vrais). Exception écrite du lot.
+ *
+ * Les couples de contraste de chaque scope sont verrouillés par
+ * `src/styles/__tests__/fq-chrome-scopes.test.ts` (AA ≥ 4.5 texte,
+ * ≥ 3 UI), comme `ij-tokens.test.ts` verrouille la DA H.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+.fq-night {
+  color-scheme: dark;
+
+  /* Paliers nuit : bg = N0, surfaces = N1/N2/N3. */
+  --ij-bg: 5 8 14;
+  --ij-surface: 10 15 22;
+  --ij-surface-2: 16 24 37;
+  --ij-surface-3: 24 34 51;
+  /* Filets : mélanges de l'encre claire sur nuit (≈ ligne 12 % / 22 % /
+     34 % sur N0) — les variantes /alpha des utilitaires restent des
+     atténuations de ces filets. */
+  --ij-border: 35 44 59;
+  --ij-border-medium: 58 72 92;
+  --ij-border-strong: 84 102 124;
+  /* Encres du système : texte, secondaire (9,9:1 sur N0), tertiaire
+     (éclairci d'un cran par rapport à `--fq-text-3` pour tenir AA
+     ≥ 4,5 aussi sur les cartes N2, où le tertiaire porte des
+     mentions — vérifié par `fq-chrome-scopes.test.ts`). */
+  --ij-text: 245 248 252;
+  --ij-text-muted: 169 184 202;
+  --ij-text-subtle: 126 144 168;
+  --ij-disabled-bg: 24 34 51;
+  --ij-disabled-text: 141 158 180;
+  /* Primaire et accent = gyro unique. Le texte posé dessus par les
+     paires historiques (text-ij-bg) devient l'encre nuit : encre sur
+     gyro = 7,4:1, la règle du système (jamais de blanc sur gyro). */
+  --ij-primary: 77 159 255;
+  --ij-accent: 77 159 255;
+  --ij-accent-soft: 10 30 60;
+  --ij-accent-mid: 110 158 216;
+  /* Sémantiques relues pour la nuit (AA sur N0/N1 vérifiés par test). */
+  --ij-success: 74 222 128;
+  --ij-warning: 251 191 36;
+  --ij-warning-soft: 46 36 10;
+  --ij-warning-deep: 253 224 130;
+  --ij-danger: 248 113 113;
+  --ij-danger-soft: 52 16 14;
+  --ij-danger-deep: 254 202 202;
+  --ij-info: 77 159 255;
+  --ij-memo: 10 30 60;
+  --ij-glass-bg: 245 248 252;
+  --ij-glass-border: 245 248 252;
+  --ij-glow-accent: 77 159 255;
+  --ij-glow-cyan: 24 34 51;
+  --ij-aurora-1: 10 30 60;
+  --ij-aurora-2: 16 24 37;
+  --ij-focus-ring: rgba(77, 159, 255, 0.55);
+
+  /* shadcn — mêmes paliers, forme HSL. */
+  --background: 216 47% 4%;
+  --foreground: 210 40% 97%;
+  --muted: 216 41% 10%;
+  --muted-foreground: 214 22% 73%;
+  --popover: 216 38% 6%;
+  --popover-foreground: 210 40% 97%;
+  --border: 216 25% 20%;
+  --input: 216 25% 20%;
+  --card: 216 38% 6%;
+  --card-foreground: 210 40% 97%;
+  --primary: 212 100% 65%;
+  --primary-foreground: 216 47% 4%;
+  --secondary: 218 36% 15%;
+  --secondary-foreground: 210 40% 97%;
+  --accent: 217 71% 14%;
+  --accent-foreground: 210 40% 97%;
+  --destructive: 4 81% 54%;
+  --destructive-foreground: 210 40% 97%;
+  --ring: 212 100% 65%;
+}
+
+.fq-paper-scope {
+  color-scheme: light;
+
+  /* Couche document : papier et encres du système FRÉQUENCE. */
+  --ij-bg: 247 243 236;
+  --ij-surface: 255 253 248;
+  --ij-surface-2: 240 234 222;
+  --ij-surface-3: 233 226 211;
+  --ij-border: 224 216 200;
+  --ij-border-medium: 198 188 168;
+  --ij-border-strong: 168 156 132;
+  --ij-text: 19 25 32;
+  --ij-text-muted: 84 94 106;
+  --ij-text-subtle: 100 110 122;
+  --ij-disabled-bg: 233 229 220;
+  --ij-disabled-text: 84 94 106;
+  --ij-primary: 19 25 32;
+  /* Accent document = bleu d'encre (5,15:1 sur papier, planche). */
+  --ij-accent: 27 95 217;
+  --ij-accent-soft: 226 234 248;
+  --ij-accent-mid: 64 116 196;
+  --ij-success: 27 107 62;
+  --ij-warning: 146 96 10;
+  --ij-warning-soft: 243 236 217;
+  --ij-warning-deep: 122 91 18;
+  --ij-danger: 153 27 27;
+  --ij-danger-soft: 247 232 230;
+  --ij-danger-deep: 140 43 31;
+  --ij-info: 27 95 217;
+  --ij-memo: 226 234 248;
+  --ij-glass-bg: 19 25 32;
+  --ij-glass-border: 19 25 32;
+  --ij-glow-accent: 27 95 217;
+  --ij-glow-cyan: 240 234 222;
+  --ij-aurora-1: 226 234 248;
+  --ij-aurora-2: 240 234 222;
+  --ij-focus-ring: rgba(27, 95, 217, 0.45);
+
+  /* shadcn — valeurs claires d'origine (globals.css :root). */
+  --background: 60 9% 96%;
+  --foreground: 240 6% 7%;
+  --muted: 60 8% 93%;
+  --muted-foreground: 240 2% 43%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 7%;
+  --border: 60 10% 89%;
+  --input: 60 10% 89%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 7%;
+  --primary: 240 6% 7%;
+  --primary-foreground: 60 9% 96%;
+  --secondary: 60 8% 93%;
+  --secondary-foreground: 240 6% 7%;
+  --accent: 140 18% 92%;
+  --accent-foreground: 240 6% 7%;
+  --destructive: 0 70% 35%;
+  --destructive-foreground: 60 9% 96%;
+  --ring: 163 50% 20%;
+
+  background: rgb(var(--fq-paper));
+  color: rgb(var(--fq-paper-ink));
+}
+
+/* Pages internes /design-system : la DA H documentée reste la DA H. */
+.fq-light-scope {
+  color-scheme: light;
+
+  --ij-bg: 247 247 245;
+  --ij-surface: 255 255 254;
+  --ij-surface-2: 240 240 236;
+  --ij-surface-3: 241 241 238;
+  --ij-border: 230 230 225;
+  --ij-border-medium: 201 201 194;
+  --ij-border-strong: 184 184 176;
+  --ij-text: 17 17 19;
+  --ij-text-muted: 107 107 112;
+  --ij-text-subtle: 95 95 100;
+  --ij-disabled-bg: 233 235 231;
+  --ij-disabled-text: 63 74 69;
+  --ij-primary: 17 17 19;
+  --ij-accent: 27 77 62;
+  --ij-accent-soft: 232 239 233;
+  --ij-accent-mid: 74 106 95;
+  --ij-success: 27 77 62;
+  --ij-warning: 146 96 10;
+  --ij-warning-soft: 243 236 217;
+  --ij-warning-deep: 122 91 18;
+  --ij-danger: 153 27 27;
+  --ij-danger-soft: 247 232 230;
+  --ij-danger-deep: 140 43 31;
+  --ij-info: 27 77 62;
+  --ij-memo: 232 239 233;
+  --ij-glass-bg: 17 17 19;
+  --ij-glass-border: 17 17 19;
+  --ij-glow-accent: 27 77 62;
+  --ij-glow-cyan: 240 240 236;
+  --ij-aurora-1: 232 239 233;
+  --ij-aurora-2: 240 240 236;
+  --ij-focus-ring: rgba(27, 77, 62, 0.45);
+
+  --background: 60 9% 96%;
+  --foreground: 240 6% 7%;
+  --muted: 60 8% 93%;
+  --muted-foreground: 240 2% 43%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 7%;
+  --border: 60 10% 89%;
+  --input: 60 10% 89%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 7%;
+  --primary: 240 6% 7%;
+  --primary-foreground: 60 9% 96%;
+  --secondary: 60 8% 93%;
+  --secondary-foreground: 240 6% 7%;
+  --accent: 140 18% 92%;
+  --accent-foreground: 240 6% 7%;
+  --destructive: 0 70% 35%;
+  --destructive-foreground: 60 9% 96%;
+  --ring: 163 50% 20%;
+}

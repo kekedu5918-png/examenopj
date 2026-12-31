@@ -18,7 +18,7 @@ import { cn } from '@/utils/cn';
 export function EnqueteAlphaFormationProgramme() {
   return (
     <section
-      className='relative mb-10 overflow-hidden rounded-3xl border border-ij-accent/30 bg-white p-5 shadow-ij-card shadow-ij-text/10 md:p-8'
+      className='relative mb-10 overflow-hidden rounded-3xl border border-ij-accent/30 bg-ij-surface p-5 shadow-ij-card shadow-ij-text/10 md:p-8'
       aria-labelledby='alpha-formation-title'
     >
       <div
@@ -39,7 +39,7 @@ export function EnqueteAlphaFormationProgramme() {
             <span className='rounded-full border border-ij-accent/35 bg-ij-accent-soft px-3 py-1 text-[11px] font-semibold text-ij-accent'>
               DPS / thèmes procédure
             </span>
-            <span className='rounded-full border border-ij-warning/35 bg-white px-3 py-1 text-[11px] font-semibold text-ij-warning'>
+            <span className='rounded-full border border-ij-warning/35 bg-ij-surface px-3 py-1 text-[11px] font-semibold text-ij-warning'>
               Mémo examen
             </span>
           </div>

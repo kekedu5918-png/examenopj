@@ -7,7 +7,7 @@ import { type OfferId, OFFERS, resumeCheckoutPath } from '@/features/pricing/off
 export function AlreadySignedInPanel({ offer = null }: { offer?: OfferId | null }) {
   return (
     <div className='space-y-4'>
-      <div className='rounded-md border border-ij-warning/30 bg-white px-3 py-2 text-sm text-ij-warning'>
+      <div className='rounded-md border border-ij-warning/30 bg-ij-surface px-3 py-2 text-sm text-ij-warning'>
         <p className='font-medium'>Tu es déjà connecté.</p>
         <p className='mt-1 text-ij-warning'>
           L&apos;essai de 7 jours concerne la création d&apos;un nouveau compte. En accès gratuit, tu as accès aux fiches de cours,

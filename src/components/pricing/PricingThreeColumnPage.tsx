@@ -105,7 +105,7 @@ export function PricingThreeColumnPage({
         <>
           <Link
             href='/dashboard'
-            className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-ij-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Aller à mon espace
             <ArrowRight className='h-4 w-4' aria-hidden />
@@ -123,7 +123,7 @@ export function PricingThreeColumnPage({
           type='button'
           disabled={pending}
           onClick={() => checkout(offer)}
-          className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 disabled:cursor-not-allowed disabled:opacity-60'
+          className='mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ij-accent py-3.5 text-sm font-bold text-ij-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 disabled:cursor-not-allowed disabled:opacity-60'
         >
           {pending
             ? 'Redirection…'
@@ -304,7 +304,7 @@ export function PricingThreeColumnPage({
         </section>
 
         <section className='relative flex flex-col rounded-2xl border-2 border-ij-accent bg-ij-surface p-6 shadow-ij-card md:p-8'>
-          <span className='mb-3 self-start rounded-full bg-ij-accent px-3 py-1 text-xs font-bold text-white'>
+          <span className='mb-3 self-start rounded-full bg-ij-accent px-3 py-1 text-xs font-bold text-ij-bg'>
             Couvre les deux sessions 2027
           </span>
           <p className='text-xs font-bold uppercase tracking-widest text-ij-text-muted'>Pass annuel</p>

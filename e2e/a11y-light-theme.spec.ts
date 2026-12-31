@@ -4,8 +4,9 @@ import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 /**
  * A11y — parcours représentatifs (sans auth) avec un ancien
- * `localStorage.theme = 'dark'` : la DA H est claire verrouillée
- * (light-only), axe juge donc le rendu clair réel de ces URLs.
+ * `localStorage.theme = 'dark'` : depuis le Lot 3 bis, le thème
+ * unique est la nuit FRÉQUENCE — axe juge le rendu nuit réel de
+ * ces URLs (le nom du fichier est historique).
  */
 async function expectNoSeriousA11yViolations(page: import('@playwright/test').Page, path: string) {
   await waitForAnimationsSettled(page);
@@ -27,7 +28,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test.describe('A11y — pages clés (préférence dark héritée, rendu clair DA H verrouillé)', () => {
+test.describe('A11y — pages clés (préférence dark héritée, rendu nuit FRÉQUENCE)', () => {
   test('connexion', async ({ page }) => {
     await page.goto('/login');
     await expect(page.locator('body')).toBeVisible();

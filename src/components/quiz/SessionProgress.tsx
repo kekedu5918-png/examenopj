@@ -130,7 +130,7 @@ export function SessionProgress({
       </motion.header>
 
       <Dialog open={quitOpen} onOpenChange={setQuitOpen}>
-        <DialogContent className="border-ij-border bg-white text-ij-text sm:max-w-md [&>button]:hidden">
+        <DialogContent className="border-ij-border bg-ij-surface text-ij-text sm:max-w-md [&>button]:hidden">
           <DialogHeader>
             <DialogTitle>Quitter la session ?</DialogTitle>
             <DialogDescription className="text-ij-text-subtle">
@@ -138,7 +138,7 @@ export function SessionProgress({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-end">
-            <Button type="button" variant="outline" className="border-ij-danger/50 text-ij-danger hover:bg-white " onClick={handleQuitConfirm}>
+            <Button type="button" variant="outline" className="border-ij-danger/50 text-ij-danger hover:bg-ij-surface " onClick={handleQuitConfirm}>
               Quitter
             </Button>
             <Button type="button" onClick={() => setQuitOpen(false)}>

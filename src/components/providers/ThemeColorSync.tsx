@@ -4,9 +4,9 @@ import { useEffect } from 'react';
 
 import { useTheme } from '@/components/providers/ThemeProvider';
 
-const LIGHT = '#F6F7F9';
-/** Light-only : même couleur papier quel que soit l'ancien thème stocké. */
-const DARK = '#F6F7F9';
+const LIGHT = '#05080E';
+/** Thème unique FRÉQUENCE (Lot 3 bis) : N0, quel que soit l'ancien thème stocké. */
+const DARK = '#05080E';
 
 /**
  * Aligne la balise meta theme-color avec le thème choisi (localStorage),

@@ -161,7 +161,12 @@ export default function InfractionSlugPage({ params }: { params: { slug: string 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className='lg:grid lg:grid-cols-[minmax(0,42rem)_13rem] lg:justify-center lg:gap-8 xl:gap-10'>
-        <div className='min-w-0'>
+        {/* Couche document (Lot 3 bis) : la fiche se lit sur papier dans
+            le chrome nuit — scope papier sur la colonne de lecture
+            (tokens + fond papier). Le panneau définitif (halo, ombre,
+            étiquette) reste le Lot 5 ; le sommaire latéral, lui, est du
+            chrome : il reste en nuit, hors du panneau. */}
+        <div data-fq-paper className='fq-paper-scope min-w-0 rounded-2xl px-4 pb-5 pt-2 sm:px-6 sm:py-6'>
       {/* D5 (audit mobile 2026-12-24) : le fil d'Ariane ne répète plus le
           titre complet (3 lignes sur les titres longs) — retour
           « Infractions » + famille seulement, sur une ligne. */}

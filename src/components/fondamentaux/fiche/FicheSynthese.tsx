@@ -23,7 +23,7 @@ export type FicheSyntheseProps = {
  */
 export function PastilleGenre({ genre }: { genre: SyntheseGenre }) {
   return genre === 'par-coeur' ? (
-    <span className='inline-flex shrink-0 items-center rounded-full bg-ij-accent px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white'>
+    <span className='inline-flex shrink-0 items-center rounded-full bg-ij-accent px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-ij-bg'>
       Par cœur
     </span>
   ) : (
@@ -112,7 +112,7 @@ export function FicheSynthese({ synthese }: FicheSyntheseProps) {
         </div>
         <a
           href='#auto-test'
-          className='inline-flex min-h-11 items-center rounded-full border border-ij-accent px-4 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          className='inline-flex min-h-11 items-center rounded-full border border-ij-accent px-4 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Vérifie que tu sais →
         </a>

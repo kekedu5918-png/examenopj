@@ -62,7 +62,7 @@ export function OralRecorder({
   }
 
   return (
-    <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+    <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
       <div className='flex flex-wrap items-center gap-3'>
         <p className='text-sm font-semibold text-ij-text'>Minuteur de préparation</p>
         <p className='font-mono text-2xl tabular-nums text-ij-accent' aria-live='off'>
@@ -71,7 +71,7 @@ export function OralRecorder({
         <button
           type='button'
           onClick={() => setEnCours((v) => !v)}
-          className='min-h-11 rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          className='min-h-11 rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-ij-bg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           {enCours ? 'Pause' : 'Lancer'}
         </button>

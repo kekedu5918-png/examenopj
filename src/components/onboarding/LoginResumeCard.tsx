@@ -9,7 +9,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
   if (!resume.showResume) return null;
 
   return (
-    <Card className='border border-ij-accent/30 bg-white shadow-ij-card'>
+    <Card className='border border-ij-accent/30 bg-ij-surface shadow-ij-card'>
       <CardHeader className='pb-3'>
         <CardTitle className='text-ij-text'>
           {resume.userName ? `Bon retour, ${resume.userName}` : 'Bon retour'}
@@ -49,7 +49,7 @@ export function LoginResumeCard({ resume }: { resume: LoginResumeData }) {
 
         {/* Série : repos protégé, sans culpabilisation */}
         {resume.streak.willBreak && resume.streak.current > 0 && (
-          <div className='rounded-xl border border-ij-warning/30 bg-white p-3'>
+          <div className='rounded-xl border border-ij-warning/30 bg-ij-surface p-3'>
             <p className='text-sm font-semibold text-ij-warning'>
               Série de {resume.streak.current} jour{resume.streak.current > 1 ? 's' : ''}, repos protégé.
             </p>

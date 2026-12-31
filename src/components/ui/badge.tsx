@@ -9,8 +9,8 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: 'border-ij-border bg-ij-surface-2 text-ij-text',
-        secondary: 'border-transparent bg-ij-primary text-white',
-        destructive: 'border-transparent bg-ij-danger text-white',
+        secondary: 'border-transparent bg-ij-primary text-ij-bg',
+        destructive: 'border-transparent bg-ij-danger text-ij-bg',
         outline: 'border-ij-border-strong text-ij-text',
         examen: 'border-ij-border bg-ij-surface text-ij-text',
         examenSuccess: 'border-ij-success/40 bg-ij-success/10 text-ij-success',

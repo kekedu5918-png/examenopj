@@ -88,7 +88,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
 
   if (!unlocked) {
     return (
-      <div className='rounded-2xl border border-ij-danger/30 bg-white p-8 text-center'>
+      <div className='rounded-2xl border border-ij-danger/30 bg-ij-surface p-8 text-center'>
         <p className='text-lg font-semibold text-ij-text'>Étape encore verrouillée</p>
         <p className='mt-2 text-sm text-ij-text-subtle'>Termine l&apos;étape précédente pour continuer.</p>
         <Link
@@ -185,8 +185,8 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
         animate={{ opacity: 1, y: 0 }}
         className={cn(
           'relative overflow-hidden rounded-3xl border p-6 md:p-8',
-          'border-ij-border bg-white shadow-ij-card ring-1 ring-ij-border',
-          'bg-white'
+          'border-ij-border bg-ij-surface shadow-ij-card ring-1 ring-ij-border',
+          'bg-ij-surface'
         )}
       >
         <div className='relative flex flex-wrap items-start justify-between gap-4'>
@@ -224,7 +224,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -12 }}
-                className='rounded-2xl border border-ij-accent/25 bg-white p-5 shadow-lg shadow-ij-text/10'
+                className='rounded-2xl border border-ij-accent/25 bg-ij-surface p-5 shadow-lg shadow-ij-text/10'
               >
                 <div className='flex items-center gap-2 text-ij-accent'>
                   <Zap className='h-5 w-5' />
@@ -256,7 +256,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                className='space-y-4 rounded-2xl border border-ij-accent/30 bg-white p-5 shadow-lg shadow-ij-text/15'
+                className='space-y-4 rounded-2xl border border-ij-accent/30 bg-ij-surface p-5 shadow-lg shadow-ij-text/15'
               >
                 <p className='text-sm font-bold text-ij-accent'>Mini-QCM ({CADRES_QUIZ_PASS_PCT}% pour valider)</p>
                 {quizError && <p className='text-center text-xs text-ij-warning'>{quizError}</p>}
@@ -355,7 +355,7 @@ export function CadresStepExperience({ step, markdown, progress }: Props) {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                  className='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-ij-accent'
+                  className='mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ij-surface text-ij-accent'
                 >
                   {step.kind === 'synthese' ? (
                     <PartyPopper className='h-8 w-8' />

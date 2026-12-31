@@ -167,14 +167,14 @@ export function FlashCard({
           >
             <button
               type="button"
-              className="flex-1 rounded-xl border border-ij-accent/40 bg-white py-3 text-sm font-semibold text-ij-accent transition hover:bg-white "
+              className="flex-1 rounded-xl border border-ij-accent/40 bg-ij-surface py-3 text-sm font-semibold text-ij-accent transition hover:bg-ij-surface "
               onClick={handleKnew}
             >
               ✓ Je savais
             </button>
             <button
               type="button"
-              className="flex-1 rounded-xl border border-ij-danger/40 bg-white py-3 text-sm font-semibold text-ij-danger transition hover:bg-white "
+              className="flex-1 rounded-xl border border-ij-danger/40 bg-ij-surface py-3 text-sm font-semibold text-ij-danger transition hover:bg-ij-surface "
               onClick={handleDidntKnow}
             >
               ✗ À revoir

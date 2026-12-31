@@ -48,7 +48,7 @@ export function CadresParcoursHub({ progress }: Props) {
       />
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-        <div className='relative overflow-hidden rounded-3xl border border-ij-border bg-white p-8 shadow-ij-card ring-1 ring-ij-accent/10'>
+        <div className='relative overflow-hidden rounded-3xl border border-ij-border bg-ij-surface p-8 shadow-ij-card ring-1 ring-ij-accent/10'>
           <div
             className='pointer-events-none absolute inset-0 opacity-[0.35]'
             style={{
@@ -103,7 +103,7 @@ export function CadresParcoursHub({ progress }: Props) {
             <motion.li key={step.slug} variants={item} className='relative'>
               <div
                 className={cn(
-                  'absolute -left-1 top-8 hidden h-px w-4 bg-white xl:block',
+                  'absolute -left-1 top-8 hidden h-px w-4 bg-ij-surface xl:block',
                   i === 0 && 'hidden',
                 )}
               />
@@ -113,9 +113,9 @@ export function CadresParcoursHub({ progress }: Props) {
                 className={cn(
                   'group relative block overflow-hidden rounded-2xl border p-5 transition',
                   unlocked
-                    ? 'border-ij-border bg-white hover:border-ij-accent/30 hover:shadow-lg hover:shadow-ij-text/10'
+                    ? 'border-ij-border bg-ij-surface hover:border-ij-accent/30 hover:shadow-lg hover:shadow-ij-text/10'
                     : 'cursor-not-allowed border-ij-border bg-ij-surface opacity-60',
-                  'bg-white',
+                  'bg-ij-surface',
                 )}
                 onClick={(e) => {
                   if (!unlocked) e.preventDefault();
@@ -139,7 +139,7 @@ export function CadresParcoursHub({ progress }: Props) {
                   {!unlocked ? (
                     <Lock className='h-4 w-4 text-ij-text-subtle' aria-label='Verrouillé' />
                   ) : done ? (
-                    <span className='rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-ij-accent'>
+                    <span className='rounded-full bg-ij-surface px-2 py-0.5 text-[10px] font-bold uppercase text-ij-accent'>
                       OK
                     </span>
                   ) : (

@@ -55,7 +55,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
       {errorText ? (
         <div
           role='alert'
-          className='space-y-2 rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'
+          className='space-y-2 rounded-md border border-ij-danger/40 bg-ij-surface px-3 py-2 text-sm text-ij-danger'
         >
           <p>
             {errorText}{' '}

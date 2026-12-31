@@ -1,11 +1,15 @@
 import { expect, test, waitForAnimationsSettled } from './fixtures';
 
 /**
- * DA H claire verrouillée (light-only) : même avec `localStorage.theme =
- * 'dark'` hérité d'une ancienne visite, `<html>` ne doit pas porter `.dark`
- * et le fond reste le blanc cassé DA H (ThemeProvider normalise en 'light').
+ * Thème unique nuit FRÉQUENCE verrouillé (Lot 3 bis, 2026-12-31 ;
+ * décision de Kevin du 2026-12-30). Ce fichier verrouillait la DA H
+ * claire ; le verrouillage est désormais inverse : quelle que soit la
+ * préférence héritée (`localStorage.theme`), les surfaces publiques
+ * rendent le fond nuit N0 du système, et `<html>` porte le scope
+ * `.fq-night`. Exception écrite : /design-system (pages internes)
+ * garde la DA H via `.fq-light-scope`.
  */
-test.describe('Mode clair DA H verrouillé', () => {
+test.describe('Thème nuit FRÉQUENCE verrouillé', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       try {
@@ -17,38 +21,38 @@ test.describe('Mode clair DA H verrouillé', () => {
   });
 
   const pages: { name: string; path: string }[] = [
-    // Lot 3 FRÉQUENCE : l'accueil a quitté DA H (thème unique noir
-    // confirmé par Kevin le 2026-12-30) — son fond N0 est verrouillé
-    // par frequence-motion.spec.ts, plus par cette liste DA H.
+    { name: 'accueil', path: '/' },
     { name: 'fondamentaux', path: '/fondamentaux' },
     { name: 'espace-gratuit', path: '/espace-gratuit' },
     { name: 'articulation', path: '/entrainement/articulation' },
+    { name: 'pricing', path: '/pricing' },
+    { name: 'infractions', path: '/infractions' },
   ];
 
   for (const { name, path } of pages) {
-    test(`${path} — clair verrouillé + capture`, async ({ page }, testInfo) => {
+    test(`${path} — nuit verrouillée + capture`, async ({ page }, testInfo) => {
       const response = await page.goto(path);
       expect(response?.ok(), `${path} doit répondre OK`).toBeTruthy();
       expect(
-        await page.evaluate(() => document.documentElement.classList.contains('dark')),
-        'document.documentElement ne doit pas porter la classe dark malgré localStorage.theme=dark',
-      ).toBe(false);
+        await page.evaluate(() => document.documentElement.classList.contains('fq-night')),
+        'document.documentElement doit porter le scope .fq-night',
+      ).toBe(true);
       expect(
         await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
-        'fond blanc cassé DA H',
-      ).toBe('rgb(247, 247, 245)');
+        'fond nuit N0 FRÉQUENCE',
+      ).toBe('rgb(5, 8, 14)');
       await waitForAnimationsSettled(page);
       // Pas de baseline PNG committée : les snapshots binaires ne peuvent
-      // pas être mis à jour via le connecteur GitHub et périmaient à chaque
-      // évolution DA. La capture est jointe au rapport, et les assertions
-      // DOM ci-dessus (clair verrouillé, fond DA H) restent le contrôle.
+      // pas être mis à jour via le connecteur GitHub. La capture est
+      // jointe au rapport, et les assertions DOM ci-dessus restent le
+      // contrôle.
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
         ),
         'aucun débordement horizontal',
       ).toBe(true);
-      await testInfo.attach(`light-locked-${name}`, {
+      await testInfo.attach(`night-locked-${name}`, {
         body: await page.screenshot({ fullPage: true }),
         contentType: 'image/png',
       });

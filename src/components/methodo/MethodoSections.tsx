@@ -45,7 +45,7 @@ function Familles({ exercice }: { exercice: ExerciceGradue }) {
 
 export function ExerciceCard({ exercice, fullAccess = false }: { exercice: ExerciceGradue; fullAccess?: boolean }) {
   return (
-    <article className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+    <article className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
         <h3 className={`${SERIF} text-lg font-bold leading-snug text-ij-text`}>{exercice.titre}</h3>
         <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-xs font-semibold text-ij-accent'>
@@ -114,7 +114,7 @@ export function ExercicesGraduesSection({ fullAccess = false }: { fullAccess?: b
 function CopieCard({ copie }: { copie: CopieCalibration }) {
   const niveauLabel = { faible: 'Copie faible', moyenne: 'Copie moyenne', bonne: 'Bonne copie' }[copie.niveau];
   return (
-    <article className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+    <article className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
         <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>{niveauLabel}</h4>
         <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-sm font-bold text-ij-accent'>
@@ -176,7 +176,7 @@ export function CopiesCalibrationSection({
       ].map(({ sujet, copies, label }) => (
         <div key={sujet.id} className='mt-6'>
           <h3 className={`${SERIF} text-xl font-bold text-ij-text`}>{label} : {sujet.titre}</h3>
-          <div className='mt-2 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+          <div className='mt-2 rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
             {sujet.enonce.map((p, i) => (
               <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text first:mt-0'>{p}</p>
             ))}
@@ -220,7 +220,7 @@ export function CopiesCalibrationSection({
           Note indicative reconstruite : {String(COPIE_COMPLETE_E2.noteIndicative).replace('.', ',')}/20 —{' '}
           {COPIE_COMPLETE_E2.dureeReelle}. {COPIE_COMPLETE_E2.volume}
         </p>
-        <div className='mt-3 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
           <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>Articulation ({COPIE_COMPLETE_E2.articulation.length} cartouches)</h4>
           <ol className='mt-2 space-y-2.5'>
             {COPIE_COMPLETE_E2.articulation.map((c) => (
@@ -291,7 +291,7 @@ export function CopieModeleE1Section({
         (matériel → moral → légal, phrase PRQC), conclusion par personne puis concours. L’ouverture et la première
         démonstration se lisent gratuitement ; la suite est en Premium.
       </p>
-      <div className='mt-4 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+      <div className='mt-4 rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
         <h3 className={`${SERIF} text-xl font-bold text-ij-text`}>{COPIE_MODELE_E1.sujetTitre}</h3>
         {COPIE_MODELE_E1.sujet.map((p, i) => (
           <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>{p}</p>
@@ -355,7 +355,7 @@ export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: bool
       </p>
       <div className='mt-3 grid gap-3 sm:grid-cols-2'>
         {ECHEANCES_PLAN.map((e) => (
-          <div key={e.id} className='rounded-2xl border border-ij-border bg-white p-4'>
+          <div key={e.id} className='rounded-2xl border border-ij-border bg-ij-surface p-4'>
             <p className={`${SERIF} text-base font-bold text-ij-text`}>{e.label}</p>
             <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>{e.detail}</p>
           </div>
@@ -371,7 +371,7 @@ export function PlanVacationsSection({ fullAccess = false }: { fullAccess?: bool
             {CYCLES.map((cycle) => {
               const semaine = genererSemaine(cycle.id, phase.id);
               return (
-                <div key={cycle.id} className='rounded-2xl border border-ij-border bg-white p-4'>
+                <div key={cycle.id} className='rounded-2xl border border-ij-border bg-ij-surface p-4'>
                   <p className={`${SERIF} text-base font-bold text-ij-text`}>{cycle.label}</p>
                   <p className='mt-1 text-xs font-semibold uppercase tracking-wide text-ij-accent'>
                     Charge : {semaine.chargeTotaleMinutes} min / plafond {semaine.plafondMinutes} min
@@ -432,13 +432,13 @@ export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): R
         <OralEntrainementClient sujets={SUJETS_ORAL} grille={GRILLE_ORAL} fullAccess={fullAccess} />
       </div>
       <div className='mt-4 grid gap-3 lg:grid-cols-2'>
-        <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
           <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>S’enregistrer</h3>
           {PROTOCOLE_ENREGISTREMENT.map((p, i) => (
             <p key={i} className='mt-1.5 text-sm leading-relaxed text-ij-text'>{p}</p>
           ))}
         </div>
-        <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+        <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
           <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>{SCRIPT_BINOME.titre}</h3>
           <ol className='mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ij-text'>
             {SCRIPT_BINOME.etapes.map((e) => (
@@ -447,7 +447,7 @@ export function OralSection({ fullAccess = false }: { fullAccess?: boolean }): R
           </ol>
         </div>
       </div>
-      <div className='mt-4 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+      <div className='mt-4 rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
         <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>Banque de questions types, par famille</h3>
         <div className='mt-2 grid gap-2'>
           {BANQUE_QUESTIONS.map((q) => (

@@ -62,7 +62,7 @@ function SectionShell({
         : 'border-ij-border bg-ij-surface-2/60';
   const iconBg =
     accent === 'emerald'
-      ? 'bg-ij-accent text-white'
+      ? 'bg-ij-accent text-ij-bg'
       : accent === 'sky'
         ? 'bg-ij-accent-soft text-ij-accent'
         : 'bg-ij-surface-2 text-ij-text';
@@ -94,13 +94,13 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
   return (
     <div className={cn('space-y-5', className)}>
       {!hideHeader ? (
-      <div className='relative overflow-hidden rounded-2xl border border-ij-border bg-white p-5 shadow-ij-inset sm:p-6'>
+      <div className='relative overflow-hidden rounded-2xl border border-ij-border bg-ij-surface p-5 shadow-ij-inset sm:p-6'>
         <div
-          className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white blur-3xl'
+          className='pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-ij-surface blur-3xl'
           aria-hidden
         />
         <div className='relative flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1.5 rounded-full border border-ij-warning/25 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+          <span className='inline-flex items-center gap-1.5 rounded-full border border-ij-warning/25 bg-ij-surface px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
             <Sparkles className='h-3.5 w-3.5' aria-hidden />
             Fiche express
           </span>
@@ -243,7 +243,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
         </details>
       ) : null}
 
-      <div className='overflow-hidden rounded-2xl border border-ij-border/70 bg-white p-4'>
+      <div className='overflow-hidden rounded-2xl border border-ij-border/70 bg-ij-surface p-4'>
         <InfractionAudioCoach legal={item.legal} materiel={item.materiel} moral={item.moral} />
       </div>
 
@@ -284,7 +284,7 @@ export function InfractionDetailContent({ item, className, hideHeader, hideNote,
         <Button
           asChild
           variant='outline'
-          className='h-11 rounded-xl border-ij-accent/40 bg-white text-ij-accent hover:bg-ij-accent-soft'
+          className='h-11 rounded-xl border-ij-accent/40 bg-ij-surface text-ij-accent hover:bg-ij-accent-soft'
         >
           <Link href={`/entrainement/recapitulatif?f=${item.recapParam}`}>Tableau récapitulatif</Link>
         </Button>

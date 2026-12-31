@@ -126,16 +126,16 @@ function ElementItem({
   const optionClass = (categorie: 'materiel' | 'moral') => {
     const base =
       'min-h-[44px] rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent disabled:cursor-default';
-    if (!chosen) return `${base} border-ij-border bg-white text-ij-text hover:border-ij-accent/50`;
+    if (!chosen) return `${base} border-ij-border bg-ij-surface text-ij-text hover:border-ij-accent/50`;
     if (categorie === item.categorie)
       return `${base} border-ij-accent bg-ij-accent-soft text-ij-text`;
     if (categorie === chosen)
       return `${base} border-ij-danger-deep/60 bg-ij-danger-soft text-ij-text`;
-    return `${base} border-ij-border bg-white text-ij-text-subtle`;
+    return `${base} border-ij-border bg-ij-surface text-ij-text-subtle`;
   };
 
   return (
-    <li className='rounded-xl border border-ij-border bg-white p-4'>
+    <li className='rounded-xl border border-ij-border bg-ij-surface p-4'>
       <p className='[font-family:Georgia,serif] text-base font-semibold leading-snug text-ij-text'>
         {item.element}
       </p>

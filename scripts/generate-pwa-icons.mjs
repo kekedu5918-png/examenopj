@@ -1,8 +1,10 @@
 /**
  * Régénère toutes les icônes servies par le site depuis les sources maîtres
- * de la marque FRÉQUENCE (Lot 1) : tuile nuit N2 #101825, bande gyro
- * #4D9FFF inclinée −18°, liseré brassard #FF6A00 et point « en service »
- * brassard — hex repris en littéraux de `src/lib/frequence.ts` (FQ_HEX) :
+ * de la marque FRÉQUENCE (Lot 1 ; recoloration direction B au Lot 3 bis,
+ * décision de Kevin du 2026-12-31) : tuile nuit N2 #101825, bande inclinée
+ * −18° au filet sérigraphie (gyro #4D9FFF → blanc #F5F8FC → rouge
+ * #E8382A, arrêts 52 % / 82 %), liseré et point « en service » au rouge
+ * système — hex repris en littéraux de `src/lib/frequence.ts` (FQ_HEX) :
  *
  *   - scripts/icon-source/favicon.svg       → maître (grands formats)
  *   - scripts/icon-source/favicon-small.svg → variante optique petit format

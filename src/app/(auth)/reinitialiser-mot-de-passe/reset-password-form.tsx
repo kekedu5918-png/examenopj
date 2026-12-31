@@ -50,7 +50,7 @@ export function ResetPasswordForm() {
   if (done) {
     return (
       <div className='space-y-3 text-sm text-ij-text' role='status'>
-        <p className='rounded-md border border-ij-accent/40 bg-white px-3 py-2 text-ij-accent'>
+        <p className='rounded-md border border-ij-accent/40 bg-ij-surface px-3 py-2 text-ij-accent'>
           Mot de passe mis à jour. Vous pouvez reprendre vos révisions.
         </p>
         <Button asChild className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent'>
@@ -63,7 +63,7 @@ export function ResetPasswordForm() {
   if (ready === false) {
     return (
       <div className='space-y-3 text-sm text-ij-text'>
-        <p className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-ij-danger'>
+        <p className='rounded-md border border-ij-danger/40 bg-ij-surface px-3 py-2 text-ij-danger'>
           Ce lien est expiré ou déjà utilisé. Demandez-en un nouveau.
         </p>
         <Button asChild className='min-h-11 w-full bg-ij-accent hover:bg-ij-accent'>
@@ -78,7 +78,7 @@ export function ResetPasswordForm() {
       {errorText ? (
         <p
           role='alert'
-          className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'
+          className='rounded-md border border-ij-danger/40 bg-ij-surface px-3 py-2 text-sm text-ij-danger'
         >
           {errorText}
         </p>

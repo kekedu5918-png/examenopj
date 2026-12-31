@@ -118,14 +118,14 @@ export function QuizCard({
               disabled={answered || submitting}
               className={cn(
                 'relative flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-colors md:text-base',
-                'border-ij-border bg-white text-ij-text shadow-ij-card',
+                'border-ij-border bg-ij-surface text-ij-text shadow-ij-card',
                 'hover:border-ij-text-muted',
                 !answered && 'cursor-pointer',
                 answered && !isSelected && !isCorrectOption && 'opacity-50',
                 showAsCorrect &&
-                  'border-ij-success bg-white',
+                  'border-ij-success bg-ij-surface',
                 showAsWrong &&
-                  'border-ij-danger bg-white',
+                  'border-ij-danger bg-ij-surface',
               )}
               animate={showCorrectSpring && !reduceMotion ? popKeyframes : { scale: 1 }}
               transition={
@@ -134,7 +134,7 @@ export function QuizCard({
                   : { duration: reduceMotion ? 0 : 0.2 }
               }
             >
-              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-ij-surface-3 text-[13px] font-bold text-ij-text', showAsCorrect && 'bg-ij-success text-white', showAsWrong && 'bg-ij-danger text-white')}>{String.fromCharCode(65 + index)}</span>
+              <span aria-hidden className={cn('grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[9px] bg-ij-surface-3 text-[13px] font-bold text-ij-text', showAsCorrect && 'bg-ij-success text-ij-bg', showAsWrong && 'bg-ij-danger text-ij-bg')}>{String.fromCharCode(65 + index)}</span>
               {showAsCorrect ? (
                 <CheckCircle
                   className="h-5 w-5 shrink-0 text-ij-success "
@@ -177,21 +177,21 @@ export function QuizCard({
             className={cn(
               'overflow-hidden rounded-xl border shadow-sm',
               isCorrectChoice
-                ? 'border-ij-border bg-white '
-                : 'border-ij-border bg-white ',
+                ? 'border-ij-border bg-ij-surface '
+                : 'border-ij-border bg-ij-surface ',
             )}
           >
             <div
               className={cn(
                 'px-4 py-3 text-sm font-semibold',
                 isCorrectChoice
-                  ? '[font-family:Georgia,serif] bg-white text-ij-success '
-                  : '[font-family:Georgia,serif] bg-white text-ij-danger ',
+                  ? '[font-family:Georgia,serif] bg-ij-surface text-ij-success '
+                  : '[font-family:Georgia,serif] bg-ij-surface text-ij-danger ',
               )}
             >
               {isCorrectChoice ? 'Bonne réponse.' : 'Pas tout à fait — la bonne réponse est ci-dessus.'}
             </div>
-            <div className="space-y-3 border-t border-ij-border bg-white p-4 ">
+            <div className="space-y-3 border-t border-ij-border bg-ij-surface p-4 ">
               <p className="text-sm leading-relaxed text-ij-text">{explanation}</p>
               {article ? (
                 <span className="inline-flex rounded-md bg-ij-accent-soft px-2.5 py-1 text-xs font-semibold text-ij-accent">

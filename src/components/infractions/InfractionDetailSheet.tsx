@@ -359,7 +359,7 @@ export function InfractionDetailSheet({
               <Link
                 href={ficheHref}
                 data-testid='infraction-sheet-fiche-link'
-                className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ij-accent px-5 py-3 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none'
+                className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ij-accent px-5 py-3 text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none'
               >
                 Fiche complète
                 <ArrowUpRight className='h-4 w-4' aria-hidden />

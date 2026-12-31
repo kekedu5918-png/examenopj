@@ -185,7 +185,7 @@ function DoorCard({ door }: { door: HomeDoor }) {
       <span className='flex items-start justify-between gap-3'>
         <span className='min-w-0'>
           {door.badge ? (
-            <span className='stat-badge mb-2 bg-ij-accent text-white'>{door.badge}</span>
+            <span className='stat-badge mb-2 bg-ij-accent text-ij-bg'>{door.badge}</span>
           ) : null}
           <span
             className={`block font-ij-serif font-semibold leading-snug tracking-tight ${
@@ -641,7 +641,7 @@ export function HomePageClient({
           </p>
           <Link
             href='/inscription'
-            className={`mt-3 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 font-semibold text-white motion-safe:transition hover:bg-ij-accent/90 hover:shadow-ij-elevated ${focusRing}`}
+            className={`mt-3 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 font-semibold text-ij-bg motion-safe:transition hover:bg-ij-accent/90 hover:shadow-ij-elevated ${focusRing}`}
           >
             Créer mon compte gratuit
             <ArrowRight className='size-4' aria-hidden />
@@ -780,7 +780,7 @@ export function HomePageClient({
             <div className='home-hero-fade home-hero-fade--late mt-0.5 flex flex-nowrap gap-2.5 sm:mt-1 lg:col-start-1 lg:row-start-2'>
               <Link
                 href={sceneVol.ficheHref}
-                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-ij-accent px-4 font-semibold text-white motion-safe:transition hover:bg-ij-accent/90 hover:shadow-ij-elevated sm:px-5 ${focusRing}`}
+                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl bg-ij-accent px-4 font-semibold text-ij-bg motion-safe:transition hover:bg-ij-accent/90 hover:shadow-ij-elevated sm:px-5 ${focusRing}`}
               >
                 Voir une fiche
                 <ArrowRight className='size-4' aria-hidden />

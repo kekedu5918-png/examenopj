@@ -278,13 +278,13 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
           };
 
   const actionClass =
-    'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60';
+    'mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-ij-accent px-6 py-3.5 text-base font-bold text-ij-bg transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60';
 
   return (
     <section
       aria-label='Bilan de session et suite'
       data-testid='session-return-panel'
-      className={cn('w-full rounded-2xl border border-ij-border bg-white px-5 py-5 text-left shadow-ij-card', className)}
+      className={cn('w-full rounded-2xl border border-ij-border bg-ij-surface px-5 py-5 text-left shadow-ij-card', className)}
     >
       <h2 className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>Ce que cette session change</h2>
       <div className='mt-3 divide-y divide-ij-border'>
@@ -336,7 +336,7 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
                 <p className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ij-text-subtle'>
                   <span>{error.pointLabel}</span>
                   {error.reference ? <span>· {error.reference}</span> : null}
-                  <span className='rounded-full bg-white px-2 py-0.5 font-semibold text-ij-accent ring-1 ring-ij-accent/25'>
+                  <span className='rounded-full bg-ij-surface px-2 py-0.5 font-semibold text-ij-accent ring-1 ring-ij-accent/25'>
                     À re-tester
                   </span>
                 </p>
@@ -388,14 +388,14 @@ export function SessionReturnPanel({ summary, nextAction, className }: Props) {
             <button
               type='button'
               onClick={() => decideTomorrow(true)}
-              className='min-h-11 rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              className='min-h-11 rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-bold text-ij-bg transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Oui, demain
             </button>
             <button
               type='button'
               onClick={() => decideTomorrow(false)}
-              className='min-h-11 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ij-text ring-1 ring-ij-border transition hover:bg-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+              className='min-h-11 rounded-xl bg-ij-surface px-4 py-2.5 text-sm font-semibold text-ij-text ring-1 ring-ij-border transition hover:bg-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
             >
               Non merci
             </button>

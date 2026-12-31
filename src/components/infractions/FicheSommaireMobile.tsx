@@ -109,7 +109,7 @@ export function FicheSommaireMobile({
 
   if (items.length < 2) return null;
   return (
-    <div className='sticky top-[61px] z-40 -mx-4 mb-4 bg-ij-bg/95 backdrop-blur sm:-mx-6 lg:hidden'>
+    <div className='sticky top-0 z-40 -mx-4 mb-4 bg-ij-bg/95 backdrop-blur sm:-mx-6 lg:hidden'>
       <div className='flex items-center'>
       <nav
         ref={navRef}
@@ -142,7 +142,7 @@ export function FicheSommaireMobile({
             className={cn(
               'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent',
               active
-                ? 'border-ij-accent bg-ij-accent text-white'
+                ? 'border-ij-accent bg-ij-accent text-ij-bg'
                 : highlighted
                   ? 'border-ij-accent bg-ij-accent-soft text-ij-accent'
                   : 'border-ij-border bg-ij-surface text-ij-text',
@@ -163,7 +163,7 @@ export function FicheSommaireMobile({
       >
         <span
           className={cn(
-            'flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow transition-opacity',
+            'flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-ij-bg shadow transition-opacity',
             canScrollRight ? 'opacity-100' : 'invisible opacity-0',
           )}
         >

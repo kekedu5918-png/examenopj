@@ -36,7 +36,7 @@ export default function ChaineGuideePage({
           <Link
             key={s.id}
             href={`/entrainement/chaine?sujet=${s.id}`}
-            className='inline-flex min-h-11 items-center rounded-full border bg-white px-[14px] text-[11.5px]'
+            className='inline-flex min-h-11 items-center rounded-full border bg-ij-surface px-[14px] text-[11.5px]'
             style={
               s.id === sujet.id
                 ? { borderColor: SEMANTIC_COLORS.accent, color: SEMANTIC_COLORS.accent, fontWeight: 700 }
@@ -48,7 +48,7 @@ export default function ChaineGuideePage({
         ))}
         <Link
           href={`/entrainement/chaine-libre?sujet=${sujet.id}`}
-          className='inline-flex min-h-11 items-center rounded-full border bg-white px-[14px] text-[11.5px] font-bold'
+          className='inline-flex min-h-11 items-center rounded-full border bg-ij-surface px-[14px] text-[11.5px] font-bold'
           style={{ borderColor: SEMANTIC_COLORS.accent, color: SEMANTIC_COLORS.accent }}
         >
           Passer en production libre →

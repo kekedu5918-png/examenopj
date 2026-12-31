@@ -57,7 +57,7 @@ export function PlanHebdoPersonnalise({
     <>
       <section
         aria-label='Ta session et ta phase'
-        className='mt-8 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'
+        className='mt-8 rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'
       >
         <p className='text-base font-bold text-ij-text'>
           {loaded ? (

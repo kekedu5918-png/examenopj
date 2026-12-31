@@ -418,13 +418,13 @@ function Stage3Diagnostic({
         ) : null}
 
         {loadError ? (
-          <div className='mb-4 rounded-lg border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'>
+          <div className='mb-4 rounded-lg border border-ij-danger/40 bg-ij-surface px-3 py-2 text-sm text-ij-danger'>
             {loadError}
           </div>
         ) : null}
 
         {submitError ? (
-          <div className='mb-4 rounded-lg border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'>
+          <div className='mb-4 rounded-lg border border-ij-danger/40 bg-ij-surface px-3 py-2 text-sm text-ij-danger'>
             {submitError}
           </div>
         ) : null}
@@ -458,8 +458,8 @@ function Stage3Diagnostic({
               className={cn(
                 'w-full rounded-xl border px-4 py-3 text-left text-sm transition-all',
                 !showFeedback && 'border-ij-border bg-ij-surface/60 text-ij-text hover:border-ij-border-medium',
-                isRight && 'border-ij-accent bg-white text-ij-accent',
-                isWrong && 'border-ij-danger bg-white text-ij-danger',
+                isRight && 'border-ij-accent bg-ij-surface text-ij-accent',
+                isWrong && 'border-ij-danger bg-ij-surface text-ij-danger',
                 showFeedback && !isRight && !isWrong && 'border-ij-border bg-ij-surface/30 text-ij-text-subtle',
               )}
             >
@@ -473,7 +473,7 @@ function Stage3Diagnostic({
         <div
           className={cn(
             'mt-4 rounded-lg p-3 text-sm',
-            isCorrect ? 'bg-white text-ij-accent' : 'bg-white text-ij-warning',
+            isCorrect ? 'bg-ij-surface text-ij-accent' : 'bg-ij-surface text-ij-warning',
           )}
         >
           {isCorrect ? 'Bonne réponse. ' : 'Pas tout à fait. '}
@@ -538,13 +538,13 @@ function Stage4Results({
     <OnboardingScreenShell>
       <div className='w-full max-w-lg space-y-5'>
         {saveWarning ? (
-          <div className='rounded-xl border border-ij-warning/40 bg-white px-4 py-3 text-sm text-ij-warning'>
+          <div className='rounded-xl border border-ij-warning/40 bg-ij-surface px-4 py-3 text-sm text-ij-warning'>
             <p className='font-medium text-ij-warning'>Enregistrement à finaliser</p>
             <p className='mt-1 text-ij-warning'>{saveWarning}</p>
             {onRetrySave ? (
               <Button
                 type='button'
-                className='mt-3 min-h-11 w-full bg-ij-text text-white hover:bg-ij-text hover:opacity-95'
+                className='mt-3 min-h-11 w-full bg-ij-text text-ij-bg hover:bg-ij-text hover:opacity-95'
                 disabled={isRetrying}
                 onClick={onRetrySave}
               >

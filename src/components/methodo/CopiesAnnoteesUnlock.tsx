@@ -74,7 +74,7 @@ function useCopiesPayload(): CopiesAnnoteesPayload | null {
 function CopieCard({ copie, etiquette }: { copie: CopieCalibration; etiquette: string }) {
   const niveauLabel = { faible: 'Copie faible', moyenne: 'Copie moyenne', bonne: 'Bonne copie' }[copie.niveau];
   return (
-    <article className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+    <article className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
         <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>{niveauLabel}</h4>
         <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-sm font-bold text-ij-accent'>
@@ -184,7 +184,7 @@ export function CopieCompleteE2Unlock({ children }: { children: ReactNode }) {
         Note indicative reconstruite : {String(copie.noteIndicative).replace('.', ',')}/20 — {copie.dureeReelle}.{' '}
         {copie.volume}
       </p>
-      <div className='mt-3 rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+      <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
         <h4 className={`${SERIF} text-lg font-bold text-ij-text`}>
           Articulation ({copie.articulation.length} cartouches)
         </h4>

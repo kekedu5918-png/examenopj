@@ -158,7 +158,7 @@ export function FicheTabs({ slug, basePath, actif, onSelect }: FicheTabsProps) {
                   'duration-[240ms] transition-colors motion-reduce:transition-none',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ij-surface',
                   selected
-                    ? 'bg-ij-accent text-white shadow-sm'
+                    ? 'bg-ij-accent text-ij-bg shadow-sm'
                     : 'text-ij-text-muted hover:bg-ij-accent-soft hover:text-ij-text'
                 )}
               >

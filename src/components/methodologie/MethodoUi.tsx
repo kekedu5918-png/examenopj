@@ -43,7 +43,7 @@ export function MethodoSousNav({ current }: { current: string }) {
             className={cn(
               'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors',
               p.href === current
-                ? 'border-ij-accent bg-ij-accent text-white'
+                ? 'border-ij-accent bg-ij-accent text-ij-bg'
                 : 'border-ij-border bg-ij-surface text-ij-text-muted hover:border-ij-accent/50 hover:text-ij-text',
             )}
           >
@@ -207,7 +207,7 @@ export function FriseMethode({
               <div className='flex items-center gap-3'>
                 <span
                   aria-hidden
-                  className='flex size-9 shrink-0 items-center justify-center rounded-full bg-ij-accent font-display text-base font-bold text-white'
+                  className='flex size-9 shrink-0 items-center justify-center rounded-full bg-ij-accent font-display text-base font-bold text-ij-bg'
                 >
                   {i + 1}
                 </span>
@@ -252,7 +252,7 @@ export function BaremeVisuel({ grille, titre }: { grille: Grille; titre: string 
             <GlassCard className='h-full p-4' padding='p-0'>
               <div className='flex items-baseline justify-between gap-3'>
                 <h3 className='font-semibold leading-snug text-ij-text'>{c.label}</h3>
-                <span className='shrink-0 rounded-lg bg-ij-accent px-2.5 py-1 font-ij-mono text-sm font-bold text-white'>
+                <span className='shrink-0 rounded-lg bg-ij-accent px-2.5 py-1 font-ij-mono text-sm font-bold text-ij-bg'>
                   {c.max} pts
                 </span>
               </div>
@@ -285,7 +285,7 @@ export function DecoupageTemps({ segments, titre }: { segments: readonly Segment
         {segments.map((s, i) => (
           <span
             key={s.plage}
-            className='flex min-h-9 items-center justify-center bg-ij-accent px-1 font-ij-mono text-[11px] font-bold text-white sm:text-xs'
+            className='flex min-h-9 items-center justify-center bg-ij-accent px-1 font-ij-mono text-[11px] font-bold text-ij-bg sm:text-xs'
             style={{ width: `${((s.finMin - s.debutMin) / total) * 100}%`, opacity: 0.55 + (i / Math.max(segments.length - 1, 1)) * 0.45 }}
           >
             <span className='hidden truncate md:inline'>{s.plage}</span>
@@ -297,7 +297,7 @@ export function DecoupageTemps({ segments, titre }: { segments: readonly Segment
           <li key={s.plage} className='relative flex gap-3 sm:gap-4'>
             <span
               aria-hidden
-              className='z-10 flex size-10 shrink-0 items-center justify-center rounded-full bg-ij-accent font-display text-base font-bold text-white'
+              className='z-10 flex size-10 shrink-0 items-center justify-center rounded-full bg-ij-accent font-display text-base font-bold text-ij-bg'
             >
               {i + 1}
             </span>

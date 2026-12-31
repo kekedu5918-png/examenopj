@@ -45,7 +45,7 @@ export function DocumentSheet({ pdfHref, children, variant = 'paper', className 
           download
           target='_blank'
           rel='noopener noreferrer'
-          className='inline-flex items-center gap-1.5 rounded-lg border border-ij-warning/40 bg-white px-2.5 py-1.5 text-xs font-semibold text-ij-warning transition hover:bg-white '
+          className='inline-flex items-center gap-1.5 rounded-lg border border-ij-warning/40 bg-ij-surface px-2.5 py-1.5 text-xs font-semibold text-ij-warning transition hover:bg-ij-surface '
         >
           <FileDown className='size-3.5' aria-hidden />
           Télécharger le PDF

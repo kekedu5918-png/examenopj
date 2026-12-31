@@ -64,7 +64,7 @@ function RecapRowMobileCard({
 }) {
   const pTier = (row.priorite ?? 'secours') as RecapPriorite;
   return (
-    <article className='overflow-hidden rounded-2xl border border-ij-border bg-white shadow-ij-card ring-1 ring-ij-border'>
+    <article className='overflow-hidden rounded-2xl border border-ij-border bg-ij-surface shadow-ij-card ring-1 ring-ij-border'>
       <div className='border-b border-ij-border bg-ij-accent px-4 py-3'>
         <div className='flex flex-wrap items-center gap-2'>
           <span
@@ -91,7 +91,7 @@ function RecapRowMobileCard({
           </div>
         </div>
         <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <div className='rounded-xl border border-ij-accent/20 bg-white px-3 py-2'>
+          <div className='rounded-xl border border-ij-accent/20 bg-ij-surface px-3 py-2'>
             <p className='text-[9px] font-bold uppercase tracking-wide text-ij-accent'>Élément matériel</p>
             <div className='mt-1'>
               <RecapBulletCell text={row.materiel} compact={compact} density='compact' />
@@ -191,7 +191,7 @@ export function RecapitulatifPageClient({
               onClick={() => setFilter(v)}
               className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
                 filter === v
-                  ? 'border-ij-accent/50 bg-white text-ij-accent'
+                  ? 'border-ij-accent/50 bg-ij-surface text-ij-accent'
                   : 'border-ij-border bg-ij-surface text-ij-text-subtle hover:border-ij-border-medium'
               }`}
             >
@@ -288,7 +288,7 @@ export function RecapitulatifPageClient({
       <div className='hidden overflow-x-auto rounded-2xl border border-ij-border bg-ij-surface/40 shadow-ij-card ring-1 ring-ij-border print:block print:border-ij-border print:shadow-none lg:block'>
         <table className='recap-table w-full min-w-[900px] border-collapse text-left print:min-w-0'>
           <thead>
-            <tr className='border-b border-ij-border bg-white text-xs uppercase tracking-[0.08em] text-ij-text-subtle print:bg-ij-surface-3 print:text-ij-text'>
+            <tr className='border-b border-ij-border bg-ij-surface text-xs uppercase tracking-[0.08em] text-ij-text-subtle print:bg-ij-surface-3 print:text-ij-text'>
               <th className={cn('sticky left-0 z-10 bg-ij-surface px-3 py-3 print:static print:bg-ij-surface-3')}>
                 Infraction
               </th>

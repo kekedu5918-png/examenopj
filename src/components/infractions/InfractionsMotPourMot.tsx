@@ -321,7 +321,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
     <section ref={sectionRef} aria-label='Révision mot pour mot' data-testid='infractions-mot-pour-mot' className='scroll-mt-2'>
       {/* Barre de session compacte (lot A) : la première fiche doit être
           visible sans scroll ; l'explication vit dans un details. */}
-      <div className='mb-3 rounded-2xl border border-ij-border bg-white px-3.5 py-3 shadow-ij-card sm:px-4'>
+      <div className='mb-3 rounded-2xl border border-ij-border bg-ij-surface px-3.5 py-3 shadow-ij-card sm:px-4'>
         <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
           <h2 className='[font-family:Georgia,serif] text-lg font-black leading-tight text-ij-text'>
             Par cœur, mot pour mot
@@ -358,7 +358,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             className={cn(
               'inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-1.5 py-2 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm',
               !autoTest
-                ? 'bg-ij-accent text-white'
+                ? 'bg-ij-accent text-ij-bg'
                 : 'border border-ij-accent/40 bg-ij-surface text-ij-text',
             )}
           >
@@ -390,7 +390,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
             className={cn(
               'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:justify-start sm:px-4',
               focus
-                ? 'bg-ij-accent text-white'
+                ? 'bg-ij-accent text-ij-bg'
                 : 'border border-ij-border bg-ij-surface text-ij-text',
             )}
           >
@@ -421,7 +421,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
       {focus ? (
         <div
           data-testid='par-coeur-focus-bar'
-          className='sticky top-2 z-30 mb-3 flex min-h-11 flex-nowrap items-center gap-x-3 rounded-2xl border border-ij-border bg-white/95 px-4 py-2 shadow-ij-card backdrop-blur'
+          className='sticky top-2 z-30 mb-3 flex min-h-11 flex-nowrap items-center gap-x-3 rounded-2xl border border-ij-border bg-ij-surface/95 px-4 py-2 shadow-ij-card backdrop-blur'
         >
           <span className='min-w-0 truncate text-sm font-bold tabular-nums text-ij-text'>
             Par cœur · {visibleRows.length}/{orderedRows.length} · {masteredHere} maîtrisées
@@ -437,11 +437,11 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
       ) : null}
 
       {!scheduleReady ? (
-        <p className='rounded-3xl border border-ij-border bg-white p-4 text-sm font-semibold text-ij-text-subtle'>
+        <p className='rounded-3xl border border-ij-border bg-ij-surface p-4 text-sm font-semibold text-ij-text-subtle'>
           Chargement de votre file à revoir…
         </p>
       ) : rows.length === 0 ? (
-        <p className='rounded-3xl border border-ij-border bg-white p-4 text-sm font-semibold text-ij-text-subtle'>
+        <p className='rounded-3xl border border-ij-border bg-ij-surface p-4 text-sm font-semibold text-ij-text-subtle'>
           Aucune fiche ne correspond aux filtres actuels.
         </p>
       ) : (
@@ -524,7 +524,7 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                     className={cn(
                       'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                       mastered
-                        ? 'border-ij-success bg-ij-success text-white'
+                        ? 'border-ij-success bg-ij-success text-ij-bg'
                         : 'border-ij-border bg-ij-bg text-ij-text-muted',
                       checkEnabled && !mastered && 'hover:border-ij-accent/50 hover:text-ij-accent',
                       !checkEnabled && 'cursor-not-allowed opacity-50',
@@ -594,21 +594,21 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
                         <button
                           type='button'
                           onClick={() => grade(item, 'know')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-accent/50 bg-white px-4 py-2 text-sm font-bold text-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-accent/50 bg-ij-surface px-4 py-2 text-sm font-bold text-ij-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:flex-none'
                         >
                           <Check className='h-4 w-4' aria-hidden /> Je savais
                         </button>
                         <button
                           type='button'
                           onClick={() => grade(item, 'review')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-warning/50 bg-white px-4 py-2 text-sm font-bold text-ij-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-warning/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-warning/50 bg-ij-surface px-4 py-2 text-sm font-bold text-ij-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-warning/60 sm:flex-none'
                         >
                           <RotateCcw className='h-4 w-4' aria-hidden /> Hésitant
                         </button>
                         <button
                           type='button'
                           onClick={() => grade(item, 'dontKnow')}
-                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-danger/50 bg-white px-4 py-2 text-sm font-bold text-ij-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-danger/60 sm:flex-none'
+                          className='inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ij-danger/50 bg-ij-surface px-4 py-2 text-sm font-bold text-ij-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-danger/60 sm:flex-none'
                         >
                           <RotateCcw className='h-4 w-4' aria-hidden /> Je ne savais pas
                         </button>
@@ -653,13 +653,13 @@ export function InfractionsMotPourMot({ rows, coverageRows, maitriseReady, hasMa
         <button
           type='button'
           onClick={() => setPackCount((n) => n + 1)}
-          className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-white hover:opacity-95'
+          className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-accent px-6 py-3.5 text-base font-bold text-ij-bg hover:opacity-95'
         >
           Paquet suivant · {Math.min(PACK, orderedRows.length - visibleRows.length)} fiches{' '}
           <ChevronRight className='h-5 w-5' aria-hidden />
         </button>
       ) : scheduleReady && !fullList && orderedRows.length > PACK ? (
-        <p className='mt-4 rounded-2xl border border-ij-accent/40 bg-white px-4 py-3 text-center text-sm font-semibold text-ij-accent'>
+        <p className='mt-4 rounded-2xl border border-ij-accent/40 bg-ij-surface px-4 py-3 text-center text-sm font-semibold text-ij-accent'>
           File terminée : {orderedRows.length}/{orderedRows.length} fiches vues · {masteredHere}{' '}
           maîtrisées.
         </p>

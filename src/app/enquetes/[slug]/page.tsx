@@ -86,7 +86,7 @@ function EnquetePremiumTeaser({ enquete }: { enquete: EnqueteMeta }) {
         <h1 className='[font-family:Georgia,serif] mt-2 text-3xl font-bold text-ij-text md:text-4xl'>{enquete.titre}</h1>
         <p className='mt-2 text-lg text-ij-text'>{enquete.cadre}</p>
         <div className='mt-4 flex flex-wrap items-center gap-2'>
-          <span className='inline-flex items-center gap-1 rounded-full border border-ij-border bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-text-subtle'>
+          <span className='inline-flex items-center gap-1 rounded-full border border-ij-border bg-ij-surface px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-text-subtle'>
             <Lock className='size-3' aria-hidden />
             Premium
           </span>

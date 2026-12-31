@@ -51,7 +51,7 @@ export function CartouchePV({
         className,
       )}
     >
-      <div className='border-r border-ij-border bg-ij-bg px-2 py-3 text-center print:bg-white sm:px-3'>
+      <div className='border-r border-ij-border bg-ij-bg px-2 py-3 text-center print:bg-ij-surface sm:px-3'>
         <p className='text-[10px] font-semibold uppercase tracking-wider text-ij-text-muted'>P.V. N°</p>
         {cote ? (
           <p className='mt-0.5 font-ij-serif text-xl font-bold leading-none tabular-nums text-ij-text sm:text-2xl'>

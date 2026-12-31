@@ -68,13 +68,13 @@ export function OralEntrainementClient({
 
   return (
     <div className='space-y-4'>
-      <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+      <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
         <div className='flex flex-wrap items-center justify-between gap-2'>
           <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>Choisir ou tirer un sujet</h3>
           <button
             type='button'
             onClick={tirerAuHasard}
-            className='min-h-11 rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='min-h-11 rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-ij-bg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Tirer un sujet au hasard
           </button>
@@ -88,7 +88,7 @@ export function OralEntrainementClient({
               aria-pressed={s.id === sujet.id}
               className={
                 s.id === sujet.id
-                  ? 'min-h-11 rounded-xl bg-ij-accent px-3 py-2 text-left text-sm font-semibold text-white'
+                  ? 'min-h-11 rounded-xl bg-ij-accent px-3 py-2 text-left text-sm font-semibold text-ij-bg'
                   : 'min-h-11 rounded-xl border border-ij-border px-3 py-2 text-left text-sm font-semibold text-ij-text hover:bg-ij-surface-3'
               }
             >
@@ -157,7 +157,7 @@ export function OralEntrainementClient({
         </div>
       </div>
 
-      <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+      <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
         <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>Grille de contrôle de la méthode — sujet : {sujet.titre}</h3>
         <p className='mt-1 text-sm text-ij-text-subtle'>
           En plus de la grille d’écoute /20 : coche un par un les 8 points du chapeau introductif et les items critiques
@@ -180,7 +180,7 @@ export function OralEntrainementClient({
         </ul>
       </div>
 
-      <div className='rounded-2xl border border-ij-border bg-white p-4 sm:p-5'>
+      <div className='rounded-2xl border border-ij-border bg-ij-surface p-4 sm:p-5'>
         <h3 className={`${SERIF} text-lg font-bold text-ij-text`}>
           Grille d’écoute /20 (grille alignée sur la fiche de formation ; barème chiffré reconstruit)
         </h3>

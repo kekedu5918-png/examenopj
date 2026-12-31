@@ -455,7 +455,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
           <button
             type='button'
             onClick={() => setVisibleCount((c) => c + INFRACTIONS_PAGE_SIZE)}
-            className='inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Afficher plus ({Math.min(INFRACTIONS_PAGE_SIZE, remainingCount)} suivantes · {remainingCount} restantes)
           </button>
@@ -473,7 +473,7 @@ export function InfractionsPageClient({ initialQuery = '', catalog }: Infraction
         <div className='rounded-3xl border border-dashed border-ij-border bg-ij-surface px-6 py-14 text-center'>
           <p className='text-lg font-bold text-ij-text'>Rien ne correspond à ces filtres</p>
           <p className='mx-auto mt-2 max-w-md text-sm leading-relaxed text-ij-text-subtle'>Essaie un autre mot, un numéro d’article, ou réinitialise les filtres pour revoir les {catalog.length} infractions.</p>
-          <button type='button' onClick={resetFilters} className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
+          <button type='button' onClick={resetFilters} className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'>
             <RotateCcw className='h-4 w-4' aria-hidden /> Tout réafficher
           </button>
         </div>

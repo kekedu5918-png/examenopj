@@ -64,7 +64,7 @@ function EssentielCard({ entry }: { entry: EssentielThemeEntry }) {
           <Link
             href={entry.href}
             prefetch={false}
-            className='mt-3 inline-flex min-h-11 items-center rounded-full border border-ij-accent px-4 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='mt-3 inline-flex min-h-11 items-center rounded-full border border-ij-accent px-4 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Voir la fiche complète →
           </Link>
@@ -249,7 +249,7 @@ export function EssentielThemeClient({ sections }: { sections: EssentielThemeSec
               className={cn(
                 'inline-flex min-h-11 shrink-0 items-center rounded-full border px-3 text-[13px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                 selectedTheme === section.id
-                  ? 'border-ij-accent bg-ij-accent text-white'
+                  ? 'border-ij-accent bg-ij-accent text-ij-bg'
                   : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-accent/50',
               )}
             >
@@ -257,7 +257,7 @@ export function EssentielThemeClient({ sections }: { sections: EssentielThemeSec
               <span
                 className={cn(
                   'ml-1.5 tabular-nums',
-                  selectedTheme === section.id ? 'text-white/80' : 'text-ij-text-muted',
+                  selectedTheme === section.id ? 'text-ij-bg/80' : 'text-ij-text-muted',
                 )}
               >
                 {section.entries.length}
@@ -314,7 +314,7 @@ export function EssentielThemeClient({ sections }: { sections: EssentielThemeSec
           <button
             type='button'
             onClick={() => handleQueryChange('')}
-            className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             <RotateCcw className='h-4 w-4' aria-hidden /> Tout réafficher
           </button>
@@ -327,7 +327,7 @@ export function EssentielThemeClient({ sections }: { sections: EssentielThemeSec
             type='button'
             data-testid='essentiel-afficher-plus'
             onClick={() => setVisibleCount((count) => count + ESSENTIEL_PAGE_SIZE)}
-            className='inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ij-accent px-5 py-3 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:w-auto'
+            className='inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ij-accent px-5 py-3 text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 sm:w-auto'
           >
             Afficher plus ({Math.min(ESSENTIEL_PAGE_SIZE, remainingCount)} suivantes · {remainingCount} restantes)
           </button>

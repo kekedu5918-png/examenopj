@@ -11,11 +11,11 @@ export const contentType = 'image/png';
 
 /**
  * Image de partage générée au build (route `/opengraph-image`) —
- * FRÉQUENCE (Lot 1) : fond nuit N0, filet sérigraphie en tête (gyro /
- * texte / rouge), tuile de marque nuit N2 à bande gyro inclinée et
- * point brassard, « OPJ » en gyro. Remplace la DA H (fond blanc cassé,
- * « e » et accent vert bouteille) — plus aucun bleu roi, plus aucun
- * vert bouteille dans le dessin.
+ * FRÉQUENCE (Lot 1 ; recoloration direction B au Lot 3 bis) : fond
+ * nuit N0, filet sérigraphie en tête (gyro / texte / rouge), tuile de
+ * marque nuit N2 à bande inclinée au même filet et point « en
+ * service » rouge système, « OPJ » en gyro. Plus aucun bleu roi, plus
+ * aucun vert bouteille, plus aucun brassard dans le dessin.
  */
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
                 top: 44,
                 width: 152,
                 height: 19,
-                background: FQ_HEX.gyro,
+                background: `linear-gradient(90deg, ${FQ_HEX.gyro} 0%, ${FQ_HEX.gyro} 52%, ${FQ_HEX.text} 52%, ${FQ_HEX.text} 82%, ${FQ_HEX.rouge} 82%, ${FQ_HEX.rouge} 100%)`,
                 transform: 'rotate(-18deg)',
               }}
             />
@@ -75,7 +75,7 @@ export default function OpenGraphImage() {
                 width: 13,
                 height: 13,
                 borderRadius: '50%',
-                background: FQ_HEX.brassard,
+                background: FQ_HEX.rouge,
               }}
             />
           </div>

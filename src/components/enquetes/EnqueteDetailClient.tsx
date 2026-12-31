@@ -47,7 +47,7 @@ function CadrePill({ cadre }: { cadre: string }) {
         'inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
         mixed
           ? 'border-ij-accent/35 bg-ij-accent-soft text-ij-accent'
-          : 'border-ij-accent/35 bg-white text-ij-accent',
+          : 'border-ij-accent/35 bg-ij-surface text-ij-accent',
       )}
     >
       {mixed ? 'Évolution du cadre' : 'Flagrant / saisine'}
@@ -63,7 +63,7 @@ function renderDoc(
   const data = docRenders[doc.id] ?? null;
   if (!data) {
     return (
-      <p className='rounded-lg border border-ij-warning/30 bg-white p-4 text-sm text-ij-warning'>
+      <p className='rounded-lg border border-ij-warning/30 bg-ij-surface p-4 text-sm text-ij-warning'>
         Ce document n’est pas encore en ligne. Il arrivera au fil de la formation.
       </p>
     );
@@ -155,7 +155,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             <div className='mt-4 flex flex-wrap items-center gap-2'>
               <CadrePill cadre={enquete.cadre} />
               {enquete.premium ? (
-                <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+                <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-ij-surface px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                   <Lock className='size-3' aria-hidden />
                   Premium
                 </span>
@@ -200,7 +200,7 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
           <div className='mt-4 flex flex-wrap items-center gap-2'>
             <CadrePill cadre={enquete.cadre} />
             {enquete.premium ? (
-              <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
+              <span className='inline-flex items-center gap-1 rounded-full border border-ij-warning/40 bg-ij-surface px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-warning'>
                 <Lock className='size-3' aria-hidden />
                 Premium
               </span>
@@ -232,10 +232,10 @@ export function EnqueteDetailClient({ enquete, docRenders = {}, complete = null 
             onValueChange={(v) => setAlphaView(v as 'formation' | 'planches')}
             className='w-full'
           >
-            <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-ij-border bg-white p-2 sm:grid-cols-2'>
+            <TabsList className='mb-8 grid w-full grid-cols-1 gap-2 rounded-2xl border border-ij-border bg-ij-surface p-2 sm:grid-cols-2'>
               <TabsTrigger
                 value='formation'
-                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-ij-danger data-[state=active]:shadow-lg data-[state=active]:shadow-ij-text/10'
+                className='flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold data-[state=active]:bg-ij-surface data-[state=active]:text-ij-danger data-[state=active]:shadow-lg data-[state=active]:shadow-ij-text/10'
               >
                 <GraduationCap className='h-5 w-5 shrink-0 opacity-90' aria-hidden />
                 Programme de formation

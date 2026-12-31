@@ -139,7 +139,7 @@ export function FlashcardResult({
           <button
             type='button'
             onClick={onReviewWeak}
-            className='min-h-[52px] rounded-xl bg-ij-accent px-6 py-4 font-bold text-white text-sm transition hover:opacity-95'
+            className='min-h-[52px] rounded-xl bg-ij-accent px-6 py-4 font-bold text-ij-bg text-sm transition hover:opacity-95'
           >
             Revoir les non maîtrisées maintenant
           </button>

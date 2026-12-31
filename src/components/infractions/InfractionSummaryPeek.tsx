@@ -115,7 +115,7 @@ export function InfractionSummaryPeek({
       <div className='flex flex-col gap-2 sm:flex-row'>
         <Link
           href={ficheHref}
-          className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-ij-accent px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-ij-accent px-4 py-2.5 text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Fiche complète
           <ArrowUpRight className='h-4 w-4' aria-hidden />

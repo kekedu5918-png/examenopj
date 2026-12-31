@@ -14,16 +14,32 @@ afterEach(() => {
 });
 
 describe('FrequenceMark — symbole de marque', () => {
-  it('rend un SVG contenant la bande gyro inclinée', () => {
+  it('rend un SVG contenant la bande inclinée au filet sérigraphie (direction B)', () => {
     const { container } = render(<FrequenceMark />);
     const svg = container.querySelector('svg');
     expect(svg).toBeTruthy();
     // Décoratif par défaut : le nom est porté par le texte voisin.
     expect(svg?.getAttribute('aria-hidden')).toBe('true');
-    const gyroBand = container.querySelector(`rect[fill="${FQ_HEX.gyro}"]`);
-    expect(gyroBand).toBeTruthy();
-    // Liseré et point « en service » brassard présents.
-    expect(container.querySelectorAll(`[fill="${FQ_HEX.brassard}"]`).length).toBeGreaterThanOrEqual(2);
+    // Direction B (Lot 3 bis, décision de Kevin du 2026-12-31) : la
+    // bande porte le filet sérigraphie — dégradé gyro → blanc → rouge
+    // aux arrêts du filet réel (52 % / 82 %).
+    const band = container.querySelector('rect[fill="url(#fq-mark-bbr)"]');
+    expect(band).toBeTruthy();
+    const stops = [...container.querySelectorAll('#fq-mark-bbr stop')].map(
+      (s) => `${s.getAttribute('offset')}:${s.getAttribute('stop-color')}`,
+    );
+    expect(stops).toEqual([
+      `0:${FQ_HEX.gyro}`,
+      `0.52:${FQ_HEX.gyro}`,
+      `0.52:${FQ_HEX.text}`,
+      `0.82:${FQ_HEX.text}`,
+      `0.82:${FQ_HEX.rouge}`,
+      `1:${FQ_HEX.rouge}`,
+    ]);
+    // Sous-bande et point « en service » au rouge système.
+    expect(container.querySelectorAll(`[fill="${FQ_HEX.rouge}"]`).length).toBeGreaterThanOrEqual(2);
+    // Le brassard est sorti de la marque (réservé au Par cœur).
+    expect(container.querySelector(`[fill="${FQ_HEX.brassard}"]`)).toBeNull();
     // Tuile N2.
     expect(container.querySelector(`rect[fill="${FQ_HEX.n2}"]`)).toBeTruthy();
   });

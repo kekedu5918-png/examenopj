@@ -59,7 +59,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
     return (
       <div
         role='status'
-        className='space-y-3 rounded-md border border-ij-accent/40 bg-white px-3 py-3 text-sm text-ij-accent'
+        className='space-y-3 rounded-md border border-ij-accent/40 bg-ij-surface px-3 py-3 text-sm text-ij-accent'
       >
         <p className='font-medium'>Compte créé ! Plus qu’une étape.</p>
         <p>
@@ -83,7 +83,7 @@ export function SignUpForm({ offer = null }: { offer?: OfferId | null }) {
       {errorText ? (
         <p
           role='alert'
-          className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'
+          className='rounded-md border border-ij-danger/40 bg-ij-surface px-3 py-2 text-sm text-ij-danger'
         >
           {errorText}
         </p>

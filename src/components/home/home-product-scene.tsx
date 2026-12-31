@@ -250,13 +250,13 @@ export function HomeProductScene({
               À savoir par cœur
             </p>
             <div className='mt-2 flex gap-2.5'>
-              <span className='mt-0.5 h-fit shrink-0 rounded bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white'>
+              <span className='mt-0.5 h-fit shrink-0 rounded bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-bg'>
                 Matériel
               </span>
               <SegmentLine segments={vol.materiel} />
             </div>
             <div className='mt-1 flex gap-2.5 border-t border-dashed border-ij-border pt-2'>
-              <span className='mt-0.5 h-fit shrink-0 rounded bg-ij-accent-mid px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white'>
+              <span className='mt-0.5 h-fit shrink-0 rounded bg-ij-accent-mid px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ij-bg'>
                 Moral
               </span>
               <SegmentLine segments={vol.moral} />
@@ -266,7 +266,7 @@ export function HomeProductScene({
             <Link
               href={vol.autoTestHref}
               tabIndex={index === 0 ? undefined : -1}
-              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-ij-accent px-2 text-center text-[12.5px] font-semibold leading-tight text-white text-balance motion-safe:transition hover:bg-ij-accent/90 ${focusRing}`}
+              className={`inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-ij-accent px-2 text-center text-[12.5px] font-semibold leading-tight text-ij-bg text-balance motion-safe:transition hover:bg-ij-accent/90 ${focusRing}`}
             >
               Tester : matériel ou moral ?
             </Link>
@@ -298,7 +298,7 @@ export function HomeProductScene({
                   <div
                     className={`mx-auto flex size-12 items-center justify-center rounded-full border-2 font-ij-serif font-bold ${
                       node.done
-                        ? 'border-ij-accent bg-ij-accent text-white'
+                        ? 'border-ij-accent bg-ij-accent text-ij-bg'
                         : 'border-ij-border-strong bg-ij-surface text-ij-text-muted'
                     }`}
                   >
@@ -401,7 +401,7 @@ export function HomeProductScene({
                   <span
                     className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 motion-safe:transition-colors motion-safe:duration-300 ${
                       done
-                        ? 'border-ij-accent bg-ij-accent text-white'
+                        ? 'border-ij-accent bg-ij-accent text-ij-bg'
                         : 'border-ij-border-strong text-transparent'
                     }`}
                     aria-hidden

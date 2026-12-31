@@ -26,9 +26,9 @@ const PARCOURS_STYLE: Record<
   { bubble: string; ring: string; label: string; step: string }
 > = {
   alpha: {
-    bubble: 'bg-white border-ij-danger/40 text-ij-danger',
+    bubble: 'bg-ij-surface border-ij-danger/40 text-ij-danger',
     ring: 'ring-ij-danger/30',
-    label: 'bg-white text-ij-danger border-ij-danger/30',
+    label: 'bg-ij-surface text-ij-danger border-ij-danger/30',
     step: 'text-ij-danger',
   },
   bravo: {
@@ -38,9 +38,9 @@ const PARCOURS_STYLE: Record<
     step: 'text-ij-accent',
   },
   charlie: {
-    bubble: 'bg-white border-ij-warning/35 text-ij-warning',
+    bubble: 'bg-ij-surface border-ij-warning/35 text-ij-warning',
     ring: 'ring-ij-warning/30',
-    label: 'bg-white text-ij-warning border-ij-warning/30',
+    label: 'bg-ij-surface text-ij-warning border-ij-warning/30',
     step: 'text-ij-warning',
   },
 };
@@ -59,7 +59,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
   return (
     <div className='space-y-10'>
       {/* Bulles fil conducteur */}
-      <div className='rounded-3xl border border-ij-border bg-white p-6 md:p-8'>
+      <div className='rounded-3xl border border-ij-border bg-ij-surface p-6 md:p-8'>
         <p className='text-center text-[11px] font-bold uppercase tracking-[0.28em] text-ij-accent/90'>Parcours de formation — dans l’ordre</p>
         <p className='mx-auto mt-2 max-w-xl text-center text-sm text-ij-text'>
           Fais-les dans l’ordre, comme en formation : <strong className='text-ij-text'>Alpha</strong>, puis{' '}
@@ -148,11 +148,11 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
                   <td className='px-4 py-3 text-ij-text'>{e.cadre}</td>
                   <td className='px-4 py-3'>
                     {e.premium ? (
-                      <span className='rounded-full border border-ij-warning/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
+                      <span className='rounded-full border border-ij-warning/40 bg-ij-surface px-2 py-0.5 text-[11px] font-bold text-ij-warning'>
                         Premium
                       </span>
                     ) : (
-                      <span className='rounded-full border border-ij-accent/40 bg-white px-2 py-0.5 text-[11px] font-bold text-ij-accent'>
+                      <span className='rounded-full border border-ij-accent/40 bg-ij-surface px-2 py-0.5 text-[11px] font-bold text-ij-accent'>
                         Gratuit
                       </span>
                     )}
@@ -175,7 +175,7 @@ function ParcoursFormation({ enquetes }: { enquetes: EnqueteMeta[] }) {
       <div className='flex flex-wrap justify-center gap-3 text-sm'>
         <Link
           href='/enquetes/alpha'
-          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-ij-danger/35 bg-white px-4 py-2.5 font-semibold text-ij-danger transition hover:bg-white'
+          className='inline-flex min-h-11 items-center gap-2 rounded-xl border border-ij-danger/35 bg-ij-surface px-4 py-2.5 font-semibold text-ij-danger transition hover:bg-ij-surface'
         >
           <BookOpen className='h-4 w-4' aria-hidden />
           Commencer par Alpha
@@ -196,7 +196,7 @@ function MemosPanel() {
   const memos = [
     {
       title: 'Cartouche Épreuve 2',
-      color: 'border-ij-accent/35 bg-white',
+      color: 'border-ij-accent/35 bg-ij-surface',
       accent: 'text-ij-accent',
       body: 'Dans chaque cartouche, tu écris qui agit, quand, sous quel titre et pour quoi — en faits télégraphiques.',
       href: '/epreuves/epreuve-2',
@@ -220,7 +220,7 @@ function MemosPanel() {
     },
     {
       title: 'Tableau récap entraînement',
-      color: 'border-ij-warning/35 bg-white',
+      color: 'border-ij-warning/35 bg-ij-surface',
       accent: 'text-ij-warning',
       body: 'Filtre par thème du programme et révise en mode flash.',
       href: '/entrainement/recapitulatif',
@@ -237,7 +237,7 @@ function MemosPanel() {
             hover
             padding='p-5'
             className={cn(
-              'border bg-white',
+              'border bg-ij-surface',
               m.color,
             )}
           >

@@ -143,7 +143,7 @@ export function EnqueteCompletePanel({ enquete, complete, sujetLabel = 'Scénari
           <ol className='mt-4 space-y-3'>
             {complete.corrige.map((etape, i) => (
               <li key={etape.slice(0, 48)} className='flex gap-3 text-sm leading-relaxed text-ij-text'>
-                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-ij-accent'>
+                <span className='inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-ij-surface text-xs font-bold text-ij-accent'>
                   {i + 1}
                 </span>
                 <span>{etape}</span>

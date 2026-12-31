@@ -45,7 +45,7 @@ export default function NotFound() {
             href={link.href}
             className={
               link.primary
-                ? 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ij-accent px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
+                ? 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ij-accent px-6 py-3 font-semibold text-ij-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
                 : 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ij-border bg-ij-surface px-6 py-3 font-semibold text-ij-text transition-colors hover:border-ij-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ij-bg'
             }
           >

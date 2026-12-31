@@ -80,25 +80,25 @@ export const metadata: Metadata = {
   },
   other: {
     'mobile-web-app-capable': 'yes',
-    'msapplication-TileColor': '#f7f7f5',
+    'msapplication-TileColor': '#05080E',
   },
 };
 
 export const viewport: Viewport = {
-  /** Site light-only : fond neutre froid, aligné sur --ij-bg. */
-  themeColor: '#f7f7f5',
-  colorScheme: 'light',
+  /** Thème unique FRÉQUENCE (Lot 3 bis) : chrome nuit N0 partout. */
+  themeColor: '#05080E',
+  colorScheme: 'dark',
 };
 
 export default async function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang='fr'
-      className='bg-ij-bg'
+      className='fq-night bg-ij-bg'
       suppressHydrationWarning
     >
       <body
-        className={cn('relative min-h-screen bg-ij-bg font-ij-sans text-ij-text antialiased')}
+        className={cn('fq-night relative min-h-screen bg-ij-bg font-ij-sans text-ij-text antialiased')}
         suppressHydrationWarning
       >
         <ThemeProvider>

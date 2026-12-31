@@ -72,7 +72,10 @@ export default async function FondamentauxFichePage({ params }: { params: { slug
         <InteriorPageShell maxWidth='6xl' glow={SHELL_GLOW.coursHub} pad='default'>
           <ReadingProgressTracker slug={params.slug} title={title} kind='Fiche' />
           <div className='lg:grid lg:grid-cols-[minmax(0,42rem)_13rem] lg:justify-center lg:gap-8 xl:gap-10'>
-            <div className='min-w-0'>
+            {/* Couche document (Lot 3 bis) : même règle que les fiches
+                infractions — la fiche se lit sur papier dans le chrome
+                nuit, sommaire latéral en chrome nuit. */}
+            <div data-fq-paper className='fq-paper-scope min-w-0 rounded-2xl px-4 pb-5 pt-2 sm:px-6 sm:py-6'>
           <FichePremium
             data={toFicheClientData(ficheV3.data)}
             synthese={deriveSynthese(ficheV3.data, ficheV3.accordionSections)}
@@ -152,16 +155,19 @@ export default async function FondamentauxFichePage({ params }: { params: { slug
       <FondamentauxFicheJsonLd description={legacyDescription} slug={params.slug} title={legacyTitle} />
       <InteriorPageShell maxWidth='4xl' glow={SHELL_GLOW.coursHub} pad='default'>
         <ReadingProgressTracker slug={params.slug} title={legacyTitle} kind='Fiche' />
-        <nav className='mb-8 font-ij-sans text-sm text-ij-text-muted'>
-          <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent/80'>
-            Fondamentaux
-          </Link>
-          <span className='mx-2' aria-hidden>
-            /
-          </span>
-          <span className='text-ij-text-subtle'>Fiche</span>
-        </nav>
-        <MarkdownArticle markdown={content} />
+        {/* Couche document (Lot 3 bis) : fiche legacy lue sur papier. */}
+        <div data-fq-paper className='fq-paper-scope rounded-2xl px-4 pb-5 pt-2 sm:px-6 sm:py-6'>
+          <nav className='mb-8 font-ij-sans text-sm text-ij-text-muted'>
+            <Link href='/fondamentaux' className='text-ij-accent hover:text-ij-accent/80'>
+              Fondamentaux
+            </Link>
+            <span className='mx-2' aria-hidden>
+              /
+            </span>
+            <span className='text-ij-text-subtle'>Fiche</span>
+          </nav>
+          <MarkdownArticle markdown={content} />
+        </div>
       </InteriorPageShell>
     </>
   );

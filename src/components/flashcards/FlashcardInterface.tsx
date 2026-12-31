@@ -33,11 +33,11 @@ const facetLabel: Record<FlashcardFacet, string> = {
 const facetBadge: Record<FlashcardFacet, { text: string; className: string }> = {
   materiel: {
     text: 'ÉLÉMENT MATÉRIEL',
-    className: 'bg-white text-ij-danger border-ij-danger/35',
+    className: 'bg-ij-surface text-ij-danger border-ij-danger/35',
   },
   moral: {
     text: 'ÉLÉMENT MORAL',
-    className: 'bg-white text-ij-warning border-ij-warning/35',
+    className: 'bg-ij-surface text-ij-warning border-ij-warning/35',
   },
   materielMoral: {
     text: 'MATÉRIEL + MORAL',
@@ -206,14 +206,14 @@ export function FlashcardInterface({
             ) : null}
           </div>
           <div className='flex gap-2 text-xs font-semibold'>
-            <span className='flex items-center gap-1 rounded-full border border-ij-accent/20 bg-white px-2.5 py-1 text-ij-accent'>
+            <span className='flex items-center gap-1 rounded-full border border-ij-accent/20 bg-ij-surface px-2.5 py-1 text-ij-accent'>
               <Check className='size-3' strokeWidth={2.5} aria-hidden />
               {counts.know}
             </span>
-            <span className='flex items-center gap-1 rounded-full border border-ij-warning/20 bg-white px-2.5 py-1 text-ij-warning'>
+            <span className='flex items-center gap-1 rounded-full border border-ij-warning/20 bg-ij-surface px-2.5 py-1 text-ij-warning'>
               ~ {counts.review}
             </span>
-            <span className='flex items-center gap-1 rounded-full border border-ij-danger/20 bg-white px-2.5 py-1 text-ij-danger'>
+            <span className='flex items-center gap-1 rounded-full border border-ij-danger/20 bg-ij-surface px-2.5 py-1 text-ij-danger'>
               <X className='size-3' strokeWidth={2.5} aria-hidden />
               {counts.dontKnow}
             </span>
@@ -240,7 +240,7 @@ export function FlashcardInterface({
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(0deg)' }}
           >
             {/* Fond blanc H */}
-            <div className='absolute inset-0 bg-white' />
+            <div className='absolute inset-0 bg-ij-surface' />
             {/* Top highlight */}
             <div className='absolute left-0 right-0 top-0 h-px bg-ij-accent-soft' />
             {/* Border */}
@@ -294,7 +294,7 @@ export function FlashcardInterface({
             className='absolute inset-0 flex min-h-[360px] flex-col overflow-hidden rounded-3xl sm:min-h-[400px]'
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
-            <div className='absolute inset-0 bg-white' />
+            <div className='absolute inset-0 bg-ij-surface' />
             <div className='absolute left-0 right-0 top-0 h-[2px] bg-ij-accent-soft' />
             <div className='absolute inset-0 rounded-3xl ring-1 ring-ij-border' />
 
@@ -331,7 +331,7 @@ export function FlashcardInterface({
           <button
             type='button'
             onClick={() => onAnswer('dontKnow')}
-            className='group flex flex-col items-center gap-2 rounded-2xl border border-ij-danger/20 bg-white py-3.5 text-center transition hover:border-ij-danger/40 hover:bg-white motion-safe:active:scale-[0.98]'
+            className='group flex flex-col items-center gap-2 rounded-2xl border border-ij-danger/20 bg-ij-surface py-3.5 text-center transition hover:border-ij-danger/40 hover:bg-ij-surface motion-safe:active:scale-[0.98]'
           >
             <X className='h-5 w-5 text-ij-danger transition-transform' aria-hidden />
             <span className='text-xs font-semibold text-ij-danger'>Je ne sais pas</span>
@@ -340,7 +340,7 @@ export function FlashcardInterface({
           <button
             type='button'
             onClick={() => onAnswer('review')}
-            className='group flex flex-col items-center gap-2 rounded-2xl border border-ij-warning/20 bg-white py-3.5 text-center transition hover:border-ij-warning/40 hover:bg-white motion-safe:active:scale-[0.98]'
+            className='group flex flex-col items-center gap-2 rounded-2xl border border-ij-warning/20 bg-ij-surface py-3.5 text-center transition hover:border-ij-warning/40 hover:bg-ij-surface motion-safe:active:scale-[0.98]'
           >
             <RotateCw className='h-5 w-5 text-ij-warning transition-transform' aria-hidden />
             <span className='text-xs font-semibold text-ij-warning'>À revoir</span>
@@ -349,7 +349,7 @@ export function FlashcardInterface({
           <button
             type='button'
             onClick={() => onAnswer('know')}
-            className='group flex flex-col items-center gap-2 rounded-2xl border border-ij-success/20 bg-white py-3.5 text-center transition hover:border-ij-success/40 hover:bg-white motion-safe:active:scale-[0.98]'
+            className='group flex flex-col items-center gap-2 rounded-2xl border border-ij-success/20 bg-ij-surface py-3.5 text-center transition hover:border-ij-success/40 hover:bg-ij-surface motion-safe:active:scale-[0.98]'
           >
             <Check className='h-5 w-5 text-ij-success transition-transform' aria-hidden />
             <span className='text-xs font-semibold text-ij-success'>Je sais !</span>

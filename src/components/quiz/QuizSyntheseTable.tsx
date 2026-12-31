@@ -7,7 +7,7 @@ import type { QuizSynthese } from '@/data/types';
  */
 export function QuizSyntheseTable({ synthese }: { synthese: QuizSynthese }) {
   return (
-    <figure className='overflow-hidden rounded-lg border border-ij-border bg-white'>
+    <figure className='overflow-hidden rounded-lg border border-ij-border bg-ij-surface'>
       <figcaption className='border-b border-ij-border bg-ij-bg px-3 py-2 text-xs font-bold uppercase tracking-wide text-ij-accent'>
         {synthese.titre}
       </figcaption>

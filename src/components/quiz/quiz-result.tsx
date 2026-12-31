@@ -77,7 +77,7 @@ export function QuizResult({ correct, total, bestPercent, onRecommencer, onChang
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 300, damping: 22, delay: 0.1 }}
-            className='flex h-20 w-20 items-center justify-center rounded-3xl border border-ij-border bg-white shadow-ij-card'
+            className='flex h-20 w-20 items-center justify-center rounded-3xl border border-ij-border bg-ij-surface shadow-ij-card'
           >
             <ResultIcon className='h-10 w-10 text-ij-accent' strokeWidth={1.5} aria-hidden />
           </motion.div>

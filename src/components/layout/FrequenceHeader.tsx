@@ -6,15 +6,16 @@ import Link from 'next/link';
 import type { HeaderState } from '@/components/layout/header-state';
 import { NEUTRAL_HEADER_STATE, parseHeaderState } from '@/components/layout/header-state';
 
+import { FrequenceBottomNav } from './FrequenceBottomNav';
 import { FrequenceBrandLockup, FrequenceSerigraphie } from './FrequenceMark';
+import { TrialReminderBanner } from './TrialReminderBanner';
 
 export type FrequenceNavItem = { href: string; label: string };
 
 /**
- * En-tête FRÉQUENCE (Lot 1 de la refonte, 2026-12-30) — primitives
- * construites et testées mais NON montées : ni `layout.tsx`, ni
- * `Header.tsx`, ni `SiteHeaderClient.tsx` ne les consomment. Les lots
- * surfaces les monteront lors de la bascule.
+ * En-tête FRÉQUENCE (Lot 1 de la refonte, 2026-12-30) — monté sur
+ * l'accueil et le hub au Lot 3, puis sur TOUTES les routes au Lot 3 bis
+ * (cohérence chrome) via `Header.tsx`.
  *
  * Invariants du système : filet sérigraphie en tête, barre 56 px sur
  * N1, mention radio « En service · Canal 01 », et exactement UNE action
@@ -91,11 +92,18 @@ const FREQUENCE_NAV_ITEMS: FrequenceNavItem[] = [
 
 /**
  * Shell client de l'en-tête FRÉQUENCE : même patron de lecture d'état
- * que `Header.tsx` — rendu d'abord avec l'état neutre (anonyme, donc
- * cacheable), puis application de l'état personnalisé lu sur
- * `/api/header-state` (`private, no-store`). Primaire anonyme :
+ * que l'ancien `Header.tsx` — rendu d'abord avec l'état neutre
+ * (anonyme, donc cacheable), puis application de l'état personnalisé
+ * lu sur `/api/header-state` (`private, no-store`). Primaire anonyme :
  * « Prendre le service » vers le quiz ; connecté : « Reprendre » vers
  * l'accueil du compte.
+ *
+ * Lot 3 bis (chrome global) : le shell porte aussi les deux autres
+ * pièces du chrome que l'ancien en-tête H fournissait — le bandeau de
+ * rappel d'essai (même état, mêmes conditions d'affichage) et la
+ * navigation basse mobile (`FrequenceBottomNav`). Connecté, la
+ * navigation gagne l'entrée « Compte » : la déconnexion vit sur la
+ * page compte elle-même (voir `SignOutButton`).
  */
 export function FrequenceHeaderShell() {
   const [state, setState] = useState<HeaderState>(NEUTRAL_HEADER_STATE);
@@ -118,13 +126,25 @@ export function FrequenceHeaderShell() {
     };
   }, []);
 
+  const navItems = state.isLoggedIn
+    ? [...FREQUENCE_NAV_ITEMS, { href: '/account', label: 'Compte' }]
+    : FREQUENCE_NAV_ITEMS;
+
   return (
-    <FrequenceHeader
-      homeHref={state.homeHref}
-      isLoggedIn={state.isLoggedIn}
-      primaryHref={state.isLoggedIn ? state.homeHref : '/entrainement/quiz'}
-      primaryLabel={state.isLoggedIn ? 'Reprendre' : 'Prendre le service'}
-      navItems={FREQUENCE_NAV_ITEMS}
-    />
+    <>
+      {state.trialReminder ? (
+        <div data-fq-trial-slot>
+          <TrialReminderBanner daysLeft={state.trialReminder.daysLeft} endsAtIso={state.trialReminder.endsAtIso} />
+        </div>
+      ) : null}
+      <FrequenceHeader
+        homeHref={state.homeHref}
+        isLoggedIn={state.isLoggedIn}
+        primaryHref={state.isLoggedIn ? state.homeHref : '/entrainement/quiz'}
+        primaryLabel={state.isLoggedIn ? 'Reprendre' : 'Prendre le service'}
+        navItems={navItems}
+      />
+      <FrequenceBottomNav homeHref={state.homeHref} />
+    </>
   );
 }

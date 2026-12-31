@@ -73,7 +73,7 @@ function PremiumTeaser({ label }: { label: string }) {
       </p>
       <Link
         href='/pricing'
-        className='mt-6 inline-flex items-center justify-center rounded-xl min-h-11 bg-ij-text px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95'
+        className='mt-6 inline-flex items-center justify-center rounded-xl min-h-11 bg-ij-text px-5 py-3 text-sm font-semibold text-ij-bg transition hover:opacity-95'
       >
         Voir les offres et l’essai gratuit
       </Link>

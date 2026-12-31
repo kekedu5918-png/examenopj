@@ -126,7 +126,7 @@ function QuestRow({
         <span
           className={
             quest.status === 'done'
-              ? `flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent text-white${justDone ? ' quest-check-draw' : ''}`
+              ? `flex size-8 shrink-0 items-center justify-center rounded-full bg-ij-accent text-ij-bg${justDone ? ' quest-check-draw' : ''}`
               : 'flex size-8 shrink-0 items-center justify-center rounded-full border border-ij-border font-ij-serif text-sm font-bold text-ij-accent'
           }
           aria-hidden

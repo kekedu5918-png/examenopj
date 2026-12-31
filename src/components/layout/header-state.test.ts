@@ -64,8 +64,14 @@ describe('garde-fous cache — le HTML public ne doit plus lire la session', () 
     expect(header).not.toContain('getSubscription');
     expect(header).not.toContain('getPremiumPass');
     expect(header).not.toContain('createSupabaseServerClient');
-    expect(header).toContain('/api/header-state');
-    expect(header).toContain('NEUTRAL_HEADER_STATE');
+    // Lot 3 bis : la lecture d'état vit dans le shell FRÉQUENCE monté
+    // par Header.tsx — même garde : état lu via /api/header-state,
+    // jamais côté serveur, état neutre au premier rendu.
+    const shell = read('src/components/layout/FrequenceHeader.tsx');
+    expect(shell).toContain('/api/header-state');
+    expect(shell).toContain('NEUTRAL_HEADER_STATE');
+    expect(shell).not.toContain('getSession');
+    expect(shell).not.toContain('createSupabaseServerClient');
   });
 
   it('/api/header-state est dynamique et strictement no-store', () => {

@@ -100,7 +100,7 @@ export default function MethodologieHubPage() {
         <div className='mt-5 flex flex-wrap gap-3'>
           <Link
             href='/methodologie/diagnostic'
-            className='inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90'
+            className='inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-ij-bg transition-opacity hover:opacity-90'
           >
             Commencer par le diagnostic (30 min) <ArrowRight className='size-4' aria-hidden />
           </Link>

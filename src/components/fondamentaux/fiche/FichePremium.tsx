@@ -355,7 +355,7 @@ export function FichePremium({
                 </p>
                 <Link
                   href={quizHref ?? '/entrainement/quiz'}
-                  className='duration-[240ms] mt-4 inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-ij-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none'
+                  className='duration-[240ms] mt-4 inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 text-sm font-semibold text-ij-bg transition-colors hover:bg-ij-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60 motion-reduce:transition-none'
                 >
                   Lancer l’auto-test
                 </Link>

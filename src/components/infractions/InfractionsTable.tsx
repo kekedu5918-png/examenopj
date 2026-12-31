@@ -75,9 +75,9 @@ export function PriorityBadge({ item, compact = false }: { item: Pick<PublicInfr
         'inline-flex items-center gap-1.5 rounded-full border font-bold uppercase tracking-wide',
         compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]',
         tier === 'core'
-          ? 'border-ij-danger/45 bg-white text-ij-text'
+          ? 'border-ij-danger/45 bg-ij-surface text-ij-text'
           : tier === 'freq'
-            ? 'border-ij-warning/45 bg-white text-ij-text'
+            ? 'border-ij-warning/45 bg-ij-surface text-ij-text'
             : 'border-ij-border bg-ij-bg text-ij-text-subtle',
       )}
     >
@@ -143,7 +143,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                 className={cn(
                   'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                   sortKey === opt.key
-                    ? 'border-ij-accent bg-ij-accent text-white shadow-sm'
+                    ? 'border-ij-accent bg-ij-accent text-ij-bg shadow-sm'
                     : 'border-ij-border bg-ij-surface text-ij-text-subtle hover:border-ij-accent/40 hover:text-ij-text',
                 )}
               >
@@ -204,7 +204,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                     onClick={() => toggleMaitrise(item.id)}
                     className={cn(
                       'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition active:scale-95 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
-                      mastered ? 'border-ij-success bg-ij-success text-white' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:border-ij-accent/50 hover:text-ij-accent',
+                      mastered ? 'border-ij-success bg-ij-success text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:border-ij-accent/50 hover:text-ij-accent',
                       !maitriseReady && 'opacity-50',
                     )}
                   >
@@ -282,7 +282,7 @@ export function InfractionsTable({ rows, onOpenInListe, maitriseReady, hasMaitri
                         onClick={(e) => { e.stopPropagation(); toggleMaitrise(item.id); }}
                         className={cn(
                           'inline-flex h-10 w-10 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
-                          mastered ? 'border-ij-success bg-ij-success text-white' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:border-ij-accent/50 hover:text-ij-accent',
+                          mastered ? 'border-ij-success bg-ij-success text-ij-bg' : 'border-ij-border bg-ij-bg text-ij-text-muted hover:border-ij-accent/50 hover:text-ij-accent',
                           !maitriseReady && 'opacity-50',
                         )}
                       >

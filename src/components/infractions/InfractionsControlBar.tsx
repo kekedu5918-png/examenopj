@@ -106,7 +106,7 @@ function HintedScrollRow({
           data-testid='chip-row-scroll-hint'
           className='pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-ij-surface via-ij-surface/90 to-transparent pl-8'
         >
-          <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-white shadow'>
+          <span className='flex h-6 w-6 items-center justify-center rounded-full bg-ij-accent text-ij-bg shadow'>
             <ChevronRight className='h-4 w-4' />
           </span>
         </div>
@@ -115,7 +115,7 @@ function HintedScrollRow({
   );
 }
 const chipIdle = 'border-ij-border bg-ij-bg text-ij-text-subtle hover:text-ij-text';
-const chipActive = 'border-ij-accent bg-ij-accent text-white';
+const chipActive = 'border-ij-accent bg-ij-accent text-ij-bg';
 
 /**
  * Zone de contrôles UNIQUE de /infractions (revue générale, chantier 1 — R3) :
@@ -304,7 +304,7 @@ export function InfractionsControlBar({
           <SlidersHorizontal className='h-4 w-4' aria-hidden />
           Filtres
           {activeFilterCount > 0 ? (
-            <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ij-accent px-1 text-[11px] font-bold text-white'>
+            <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ij-accent px-1 text-[11px] font-bold text-ij-bg'>
               {activeFilterCount}
             </span>
           ) : null}

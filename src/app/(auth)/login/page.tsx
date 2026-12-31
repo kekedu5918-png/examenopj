@@ -83,7 +83,7 @@ export default async function LoginPage({ searchParams = {} }: LoginPageProps) {
           </p>
         ) : null}
         {banner ? (
-          <p className='rounded-md border border-ij-danger/40 bg-white px-3 py-2 text-sm text-ij-danger'>
+          <p className='rounded-md border border-ij-danger/40 bg-ij-surface px-3 py-2 text-sm text-ij-danger'>
             {banner}{' '}
             {searchParams.error !== 'auth_callback' ? (
               <>

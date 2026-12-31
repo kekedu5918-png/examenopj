@@ -43,9 +43,9 @@ const DIFF_LABEL: Record<SujetRedactionPV['difficulte'], string> = {
 };
 
 const DIFF_BADGE: Record<SujetRedactionPV['difficulte'], string> = {
-  debutant: 'border-ij-accent/40 bg-white text-ij-accent',
-  intermediaire: 'border-ij-warning/40 bg-white text-ij-warning',
-  avance: 'border-ij-danger/40 bg-white text-ij-danger',
+  debutant: 'border-ij-accent/40 bg-ij-surface text-ij-accent',
+  intermediaire: 'border-ij-warning/40 bg-ij-surface text-ij-warning',
+  avance: 'border-ij-danger/40 bg-ij-surface text-ij-danger',
 };
 
 function formatElapsed(totalSec: number): string {
@@ -915,7 +915,7 @@ function RedactionPVAtelierInner({
             />
 
             <div className='grid gap-4 md:grid-cols-2'>
-              <div className='rounded-lg bg-white p-4'>
+              <div className='rounded-lg bg-ij-surface p-4'>
                 <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>Points forts</p>
                 <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-ij-text'>
                   {result.pointsForts.map((p, i) => (
@@ -923,7 +923,7 @@ function RedactionPVAtelierInner({
                   ))}
                 </ul>
               </div>
-              <div className='rounded-lg bg-white p-4'>
+              <div className='rounded-lg bg-ij-surface p-4'>
                 <p className='text-xs font-bold uppercase tracking-wide text-ij-warning'>Points à améliorer</p>
                 <ul className='mt-2 list-inside list-disc space-y-1 text-sm text-ij-text'>
                   {result.pointsAmeliorer.map((p, i) => (

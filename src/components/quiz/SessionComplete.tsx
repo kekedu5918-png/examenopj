@@ -127,7 +127,7 @@ export function SessionComplete({
           <p className="mb-2 text-sm font-semibold text-ij-text">Points à revoir</p>
           <ul className="flex flex-wrap justify-center gap-2">
             {mistakeTopics?.map((topic) => (
-              <li key={topic} className="rounded-full border border-ij-danger/40 bg-white px-3 py-1 text-xs font-semibold text-ij-danger">{topic}</li>
+              <li key={topic} className="rounded-full border border-ij-danger/40 bg-ij-surface px-3 py-1 text-xs font-semibold text-ij-danger">{topic}</li>
             ))}
           </ul>
           {mistakesQueued > 0 ? (

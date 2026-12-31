@@ -67,7 +67,7 @@ export function ComparatifTable({
                     <dt className='text-[11px] font-bold uppercase tracking-wide text-ij-text-muted'>
                       {col}
                       {highlighted ? (
-                        <span className='ml-1.5 rounded-full bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-white'>
+                        <span className='ml-1.5 rounded-full bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-ij-bg'>
                           {highlightLabel}
                         </span>
                       ) : null}
@@ -102,7 +102,7 @@ export function ComparatifTable({
                 >
                   {col}
                   {highlightColumn === j ? (
-                    <span className='ml-1.5 whitespace-nowrap rounded-full bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold text-white'>
+                    <span className='ml-1.5 whitespace-nowrap rounded-full bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold text-ij-bg'>
                       {highlightLabel}
                     </span>
                   ) : null}

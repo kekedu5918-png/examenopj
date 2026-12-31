@@ -240,11 +240,18 @@
      Le chrome est fixe (SiteHeaderClient) ; le corps réserve l'espace.
      Lot B/A : sous 1280px la sidebar se replie en rail icônes + libellés courts (5rem),
      dépliable en surimpression ; pleine largeur (15rem) à partir de 1280px. */
+  /* Lot 3 bis (cohérence chrome) : ces réserves appartiennent au chrome
+     H (sidebar fixe + barre d'état) — elles ne s'appliquent que si ce
+     chrome est réellement monté ([data-site-header] présent). Depuis la
+     bascule FRÉQUENCE globale, l'en-tête est dans le flux : plus de
+     réserve latérale ni haute sur les surfaces publiques (l'accueil
+     FRÉQUENCE du Lot 3 héritait d'un décalage bureau de 15 rem, colonne
+     vide à gauche — corrigé par ce cadrage). */
   @media (min-width: 1024px) and (max-width: 1279.98px) {
-    body { padding-left: 5rem; padding-top: 3.5rem; }
+    body:has([data-site-header]) { padding-left: 5rem; padding-top: 3.5rem; }
   }
   @media (min-width: 1280px) {
-    body { padding-left: 15rem; padding-top: 3.5rem; }
+    body:has([data-site-header]) { padding-left: 15rem; padding-top: 3.5rem; }
   }
   @media (max-width: 1023.98px) {
     body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
@@ -514,6 +521,11 @@
   [data-site-header],
   header[data-site-header],
   footer[data-site-footer],
+  /* Lot 3 bis : le chrome FRÉQUENCE (en-tête, navigation basse,
+     emplacement essai) disparaît aussi à l'impression. */
+  [data-frequence-header],
+  [data-fq-bottomnav],
+  [data-fq-trial-slot],
   [data-print-hide],
   .print-hidden,
   [role='banner'],
@@ -558,7 +570,11 @@
 body[data-session-focus='1'] [data-site-header],
 body[data-session-focus='1'] [data-site-footer],
 body[data-session-focus='1'] [data-floating-flashcards],
-body[data-session-focus='1'] [data-cookie-banner] { display: none !important; }
+body[data-session-focus='1'] [data-cookie-banner],
+/* Chrome FRÉQUENCE (Lot 3 bis) : même retrait en session focalisée. */
+body[data-session-focus='1'] [data-frequence-header],
+body[data-session-focus='1'] [data-fq-bottomnav],
+body[data-session-focus='1'] [data-fq-trial-slot] { display: none !important; }
 
 /* Accueil : la barre cookies du layout se retire — la page rend sa
    propre variante « hero » juste après le hero (un seul panneau

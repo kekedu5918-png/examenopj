@@ -59,7 +59,7 @@ export function FicheParCoeurHero({
         >
           À savoir par cœur
         </h2>
-        <span className='shrink-0 rounded-full bg-ij-accent px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white'>
+        <span className='shrink-0 rounded-full bg-ij-accent px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-bg'>
           Épreuve 1
         </span>
       </div>
@@ -113,7 +113,7 @@ export function FicheParCoeurHero({
         {hasAutoTest ? (
           <a
             href='#auto-test-elements'
-            className='inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-ij-accent px-3 py-2 text-center text-sm font-bold text-white transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-ij-accent px-3 py-2 text-center text-sm font-bold text-ij-bg transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Tester : matériel ou moral ?
           </a>

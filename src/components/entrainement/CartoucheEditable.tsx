@@ -199,7 +199,7 @@ export function CartoucheEditable({
               <button
                 type='button'
                 onClick={onTerminer}
-                className='min-h-11 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-95'
+                className='min-h-11 rounded-lg bg-ij-accent px-4 py-2.5 text-sm font-bold text-ij-bg transition hover:opacity-95'
               >
                 Terminer l&apos;articulation
               </button>

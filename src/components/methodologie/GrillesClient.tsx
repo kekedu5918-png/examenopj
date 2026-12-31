@@ -131,7 +131,7 @@ export function GrillesClient() {
               className={cn(
                 'inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
                 g.id === active
-                  ? 'border-ij-accent bg-ij-accent text-white'
+                  ? 'border-ij-accent bg-ij-accent text-ij-bg'
                   : 'border-ij-border bg-ij-surface text-ij-text-muted hover:text-ij-text',
               )}
             >

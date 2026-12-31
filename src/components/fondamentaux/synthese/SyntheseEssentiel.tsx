@@ -45,7 +45,7 @@ export function SyntheseEssentiel({ items }: SyntheseEssentielProps) {
         </div>
         <a
           href='#auto-test'
-          className='inline-flex min-h-11 items-center rounded-full border border-ij-accent px-4 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+          className='inline-flex min-h-11 items-center rounded-full border border-ij-accent px-4 text-sm font-semibold text-ij-accent transition-colors hover:bg-ij-accent hover:text-ij-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
         >
           Vérifie que tu sais →
         </a>

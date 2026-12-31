@@ -45,7 +45,7 @@ function ModeButton({
       onClick={onClick}
       className={`min-h-[48px] rounded-xl border px-4 text-sm font-bold transition-colors ${
         active
-          ? 'border-ij-accent bg-ij-accent text-white'
+          ? 'border-ij-accent bg-ij-accent text-ij-bg'
           : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-accent/50'
       }`}
     >
@@ -216,7 +216,7 @@ export function GavComparateur({ criteres, questions, sm2CardIds }: GavComparate
               <button
                 type='button'
                 onClick={recommencer}
-                className='mt-4 min-h-[48px] rounded-xl border border-ij-accent bg-ij-accent px-5 text-sm font-bold text-white'
+                className='mt-4 min-h-[48px] rounded-xl border border-ij-accent bg-ij-accent px-5 text-sm font-bold text-ij-bg'
               >
                 Recommencer
               </button>
@@ -274,7 +274,7 @@ export function GavComparateur({ criteres, questions, sm2CardIds }: GavComparate
                   <button
                     type='button'
                     onClick={suivant}
-                    className='mt-3 min-h-[48px] rounded-xl border border-ij-accent bg-ij-accent px-5 text-sm font-bold text-white'
+                    className='mt-3 min-h-[48px] rounded-xl border border-ij-accent bg-ij-accent px-5 text-sm font-bold text-ij-bg'
                   >
                     {index < questions.length - 1 ? 'Question suivante' : 'Voir mon résultat'}
                   </button>

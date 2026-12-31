@@ -82,7 +82,7 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
                 'flex min-h-12 shrink-0 items-center gap-2 rounded-full border py-2 pl-2 pr-2.5 text-left shadow-ij-card transition duration-200 motion-reduce:transition-none sm:min-h-[60px] sm:gap-2.5 sm:rounded-[1.25rem] sm:p-2.5',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/70 focus-visible:ring-offset-2',
                 active
-                  ? 'border-ij-accent bg-ij-accent text-white'
+                  ? 'border-ij-accent bg-ij-accent text-ij-bg'
                   : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-accent/45 hover:bg-ij-accent-soft/60',
               )}
             >
@@ -91,7 +91,7 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
                 className={cn(
                   'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border sm:h-9 sm:w-9',
                   active
-                    ? 'border-white/30 bg-white/15 text-white'
+                    ? 'border-ij-bg/30 bg-ij-bg/15 text-ij-bg'
                     : 'border-ij-accent/20 bg-ij-accent-soft text-ij-accent',
                 )}
               >
@@ -105,7 +105,7 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
                 <span
                   className={cn(
                     'mt-0.5 hidden text-xs leading-snug sm:line-clamp-1',
-                    active ? 'text-white/80' : 'text-ij-text-subtle',
+                    active ? 'text-ij-bg/80' : 'text-ij-text-subtle',
                   )}
                 >
                   {family.hint}
@@ -114,7 +114,7 @@ export function InfractionsFamilyHub({ counts, activeFamily, total, onSelect }: 
               <span
                 className={cn(
                   'shrink-0 rounded-full px-2 py-1 text-xs font-black tabular-nums',
-                  active ? 'bg-white/20 text-white' : 'bg-ij-surface-3 text-ij-accent',
+                  active ? 'bg-ij-bg/20 text-ij-bg' : 'bg-ij-surface-3 text-ij-accent',
                 )}
               >
                 {count}

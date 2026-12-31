@@ -304,7 +304,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
 
   return (
     <div className='space-y-8'>
-      <GlassCard padding='p-6' className='border-ij-border bg-white'>
+      <GlassCard padding='p-6' className='border-ij-border bg-ij-surface'>
         <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
           {sujet.epreuve} · coefficient {sujet.coefficient} · sujet fictif d’entraînement
         </p>
@@ -388,7 +388,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               const attendu = correction?.juryAttendus.find((a) => a.id === q.id)?.attendu;
               return (
                 <li key={q.id}>
-                  <GlassCard padding='p-4' className='border-ij-border bg-white'>
+                  <GlassCard padding='p-4' className='border-ij-border bg-ij-surface'>
                     <p className='text-xs font-bold uppercase tracking-wide text-ij-accent'>
                       Question {index + 1} · {q.membre}
                     </p>
@@ -567,7 +567,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
                     ))}
                   </div>
                   {bloc.tableau ? (
-                    <div className='mt-3 overflow-x-auto rounded-lg border border-ij-border bg-white'>
+                    <div className='mt-3 overflow-x-auto rounded-lg border border-ij-border bg-ij-surface'>
                       <table className='w-full border-collapse text-left text-[13px] leading-snug text-ij-text'>
                         <thead>
                           <tr>
@@ -647,7 +647,7 @@ function SujetPanel({ sujet }: { sujet: ExamenBlancSujetPublic }) {
               </div>
             ) : null}
             {sujet.id.endsWith('ecrit-1') ? (
-              <div className='mt-4 rounded-xl border border-ij-border bg-white px-4 py-3'>
+              <div className='mt-4 rounded-xl border border-ij-border bg-ij-surface px-4 py-3'>
                 <p className='text-sm font-bold text-ij-text'>Caler ton niveau sur des copies annotées</p>
                 <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
                   Le même sujet d’épreuve 1 rédigé à trois niveaux (copie faible, copie moyenne, bonne copie), avec

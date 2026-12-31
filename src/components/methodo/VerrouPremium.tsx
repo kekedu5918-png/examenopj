@@ -7,7 +7,7 @@ export function VerrouPremium({ children }: { children: string }) {
       <p className='text-sm leading-relaxed text-ij-text'>{children}</p>
       <Link
         href='/pricing'
-        className='mt-3 inline-flex min-h-11 items-center rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-bold text-white'
+        className='mt-3 inline-flex min-h-11 items-center rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-bold text-ij-bg'
       >
         Voir l’offre Premium
       </Link>

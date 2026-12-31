@@ -25,6 +25,41 @@ exports[`FrequenceHeader — primaire unique > snapshot de l’en-tête 1`] = `
         viewBox="0 0 120 120"
         width="32"
       >
+        <defs>
+          <lineargradient
+            gradientUnits="userSpaceOnUse"
+            id="fq-mark-bbr"
+            x1="-10"
+            x2="130"
+            y1="0"
+            y2="0"
+          >
+            <stop
+              offset="0"
+              stop-color="#4D9FFF"
+            />
+            <stop
+              offset="0.52"
+              stop-color="#4D9FFF"
+            />
+            <stop
+              offset="0.52"
+              stop-color="#F5F8FC"
+            />
+            <stop
+              offset="0.82"
+              stop-color="#F5F8FC"
+            />
+            <stop
+              offset="0.82"
+              stop-color="#E8382A"
+            />
+            <stop
+              offset="1"
+              stop-color="#E8382A"
+            />
+          </lineargradient>
+        </defs>
         <rect
           fill="#101825"
           height="116"
@@ -40,14 +75,14 @@ exports[`FrequenceHeader — primaire unique > snapshot de l’en-tête 1`] = `
           transform="rotate(-18 60 60)"
         >
           <rect
-            fill="#4D9FFF"
+            fill="url(#fq-mark-bbr)"
             height="17"
             width="140"
             x="-10"
             y="46"
           />
           <rect
-            fill="#FF6A00"
+            fill="#E8382A"
             height="6"
             width="86"
             x="-10"
@@ -57,7 +92,7 @@ exports[`FrequenceHeader — primaire unique > snapshot de l’en-tête 1`] = `
         <circle
           cx="92"
           cy="90"
-          fill="#FF6A00"
+          fill="#E8382A"
           r="7"
         />
       </svg>
@@ -122,6 +157,41 @@ exports[`FrequenceMark — symbole de marque > snapshot de la marque 1`] = `
   viewBox="0 0 120 120"
   width="32"
 >
+  <defs>
+    <lineargradient
+      gradientUnits="userSpaceOnUse"
+      id="fq-mark-bbr"
+      x1="-10"
+      x2="130"
+      y1="0"
+      y2="0"
+    >
+      <stop
+        offset="0"
+        stop-color="#4D9FFF"
+      />
+      <stop
+        offset="0.52"
+        stop-color="#4D9FFF"
+      />
+      <stop
+        offset="0.52"
+        stop-color="#F5F8FC"
+      />
+      <stop
+        offset="0.82"
+        stop-color="#F5F8FC"
+      />
+      <stop
+        offset="0.82"
+        stop-color="#E8382A"
+      />
+      <stop
+        offset="1"
+        stop-color="#E8382A"
+      />
+    </lineargradient>
+  </defs>
   <rect
     fill="#101825"
     height="116"
@@ -137,14 +207,14 @@ exports[`FrequenceMark — symbole de marque > snapshot de la marque 1`] = `
     transform="rotate(-18 60 60)"
   >
     <rect
-      fill="#4D9FFF"
+      fill="url(#fq-mark-bbr)"
       height="17"
       width="140"
       x="-10"
       y="46"
     />
     <rect
-      fill="#FF6A00"
+      fill="#E8382A"
       height="6"
       width="86"
       x="-10"
@@ -154,7 +224,7 @@ exports[`FrequenceMark — symbole de marque > snapshot de la marque 1`] = `
   <circle
     cx="92"
     cy="90"
-    fill="#FF6A00"
+    fill="#E8382A"
     r="7"
   />
 </svg>

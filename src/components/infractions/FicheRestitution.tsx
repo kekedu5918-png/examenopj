@@ -69,7 +69,7 @@ function RevealItem({
   };
 
   return (
-    <li className='rounded-xl border border-ij-border bg-white p-4'>
+    <li className='rounded-xl border border-ij-border bg-ij-surface p-4'>
       <p className='flex flex-wrap items-center gap-2'>
         <span className='inline-flex rounded-full bg-ij-accent-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
           {etiquette}
@@ -97,14 +97,14 @@ function RevealItem({
           <button
             type='button'
             onClick={() => grade('know')}
-            className='min-h-[44px] rounded-lg border border-ij-accent bg-ij-accent px-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
+            className='min-h-[44px] rounded-lg border border-ij-accent bg-ij-accent px-3 text-sm font-semibold text-ij-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
           >
             Je savais
           </button>
           <button
             type='button'
             onClick={() => grade('dontKnow')}
-            className='min-h-[44px] rounded-lg border border-ij-border bg-white px-3 text-sm font-semibold text-ij-text hover:border-ij-danger-deep/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
+            className='min-h-[44px] rounded-lg border border-ij-border bg-ij-surface px-3 text-sm font-semibold text-ij-text hover:border-ij-danger-deep/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ij-accent'
           >
             Je ne savais pas
           </button>
@@ -282,7 +282,7 @@ function QuizItemWithFiche({
   const done = state.phase === 'done' ? state : null;
 
   return (
-    <li className='rounded-xl border border-ij-border bg-white p-4'>
+    <li className='rounded-xl border border-ij-border bg-ij-surface p-4'>
       {item.distinction ? (
         <p className='mb-2'>
           <span className='inline-flex rounded-full bg-ij-accent-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ij-accent'>
@@ -313,7 +313,7 @@ function QuizItemWithFiche({
                   ? 'border-ij-accent bg-ij-accent-soft text-ij-text'
                   : isChosen && done && !done.result.isCorrect
                     ? 'border-ij-danger-deep/60 bg-ij-danger-soft text-ij-text'
-                    : 'border-ij-border bg-white text-ij-text hover:border-ij-accent/50'
+                    : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-accent/50'
               } disabled:cursor-default`}
             >
               {option}

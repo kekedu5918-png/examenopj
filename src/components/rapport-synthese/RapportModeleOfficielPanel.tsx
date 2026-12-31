@@ -68,7 +68,7 @@ P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et
 
       <section>
         <h3 className='font-display text-lg font-bold text-ij-text'>Phrase d’accroche (obligatoire, texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-ij-text'>
+        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-ij-surface px-4 py-3 text-ij-text'>
           J&apos;ai l&apos;honneur de vous rendre compte des résultats de l&apos;enquête diligentée en [cadre — ex.
           flagrant délit] avec l&apos;assistance des [qualité des agents — ex. gardiens de la paix A et B] du service, et
           pour laquelle vous avez été constamment informé.
@@ -95,7 +95,7 @@ P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et
 
       <section>
         <h3 className='font-display text-lg font-bold text-ij-text'>Section « CONCLUSION » — qualification (obligatoire, texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-ij-text'>
+        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-ij-surface px-4 py-3 text-ij-text'>
           Des éléments rassemblés au cours de cette enquête, il ressort que le nommé [NOM Prénom] pourrait être
           poursuivi pour [qualification complète], faits prévus par les articles […] du code pénal et réprimés par
           l’article […] du code pénal.
@@ -104,7 +104,7 @@ P. JOINTES : Une procédure n° [XX/XXXX] comprenant [nombre] procès verbaux et
 
       <section>
         <h3 className='font-display text-lg font-bold text-ij-text'>Section « CONCLUSION » — suites (obligatoire, texte exact)</h3>
-        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-white px-4 py-3 text-ij-text'>
+        <blockquote className='mt-3 border-l-4 border-ij-accent/60 bg-ij-surface px-4 py-3 text-ij-text'>
           A l’issue de la garde à vue qui s’est déroulée sans incident, et conformément à vos instructions, [NOM
           Prénom] était remis en liberté et convoqué à l’audience du tribunal correctionnel de [ville] en date du
           [date] à [heure] heures.

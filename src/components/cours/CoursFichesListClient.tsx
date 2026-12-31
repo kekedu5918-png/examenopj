@@ -320,7 +320,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
               className={cn(
                 'inline-flex min-h-11 shrink-0 items-center rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60',
                 partieFilter === o.value
-                  ? 'border-ij-accent bg-ij-accent font-semibold text-white'
+                  ? 'border-ij-accent bg-ij-accent font-semibold text-ij-bg'
                   : 'border-ij-border bg-ij-surface text-ij-text-muted hover:border-ij-border-strong hover:text-ij-text',
               )}
             >
@@ -490,7 +490,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
           <button
             type='button'
             onClick={() => setVisibleCount((c) => c + FONDAMENTAUX_PAGE_SIZE)}
-            className='inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
+            className='inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/60'
           >
             Afficher plus ({Math.min(FONDAMENTAUX_PAGE_SIZE, remainingCount)} suivantes · {remainingCount} restantes)
           </button>
@@ -545,7 +545,7 @@ export function CoursFichesListClient({ items, basePath = '/fondamentaux', initi
           <button
             type='button'
             onClick={resetFilters}
-            className='mt-4 inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 font-ij-sans text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
+            className='mt-4 inline-flex min-h-11 items-center rounded-full bg-ij-accent px-5 py-2.5 font-ij-sans text-sm font-bold text-ij-bg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent/50'
           >
             Tout réafficher
           </button>

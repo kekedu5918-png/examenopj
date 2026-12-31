@@ -310,7 +310,7 @@ export function ComparatifPleinEcran({
                   >
                     {col}
                     {highlightColumn === j ? (
-                      <span className='ml-1.5 whitespace-nowrap rounded-full bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold text-white'>
+                      <span className='ml-1.5 whitespace-nowrap rounded-full bg-ij-accent px-1.5 py-0.5 text-[10px] font-bold text-ij-bg'>
                         {highlightLabel}
                       </span>
                     ) : null}
@@ -364,7 +364,7 @@ export function ComparatifPleinEcran({
             />
             <p
               data-testid='comparatif-scroll-indicateur'
-              className='pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-ij-accent px-3 py-1.5 text-xs font-bold text-white shadow-ij-elevated'
+              className='pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-ij-accent px-3 py-1.5 text-xs font-bold text-ij-bg shadow-ij-elevated'
             >
               Faites défiler <span aria-hidden>→</span>
             </p>

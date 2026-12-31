@@ -19,7 +19,7 @@ export function FreemiumDailyQuotaProgress({
 
   return (
     <div
-      className='mb-6 flex flex-col items-center gap-3 rounded-xl border border-ij-border bg-white px-4 py-4'
+      className='mb-6 flex flex-col items-center gap-3 rounded-xl border border-ij-border bg-ij-surface px-4 py-4'
       role='status'
       aria-live='polite'
     >
@@ -29,7 +29,7 @@ export function FreemiumDailyQuotaProgress({
             key={i}
             className={cn(
               'h-2.5 w-2.5 shrink-0 rounded-full',
-              i < used ? 'bg-ij-accent' : 'border border-ij-border-medium bg-white',
+              i < used ? 'bg-ij-accent' : 'border border-ij-border-medium bg-ij-surface',
             )}
           />
         ))}
@@ -54,7 +54,7 @@ export function FreemiumDailyQuotaProgress({
 /** Écran plein quand la limite quiz journalière est atteinte (remplace le formulaire de lancement). */
 export function FreemiumQuizDailyLimitWall() {
   return (
-    <div className='mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-ij-border bg-white px-6 py-10 text-center'>
+    <div className='mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-ij-border bg-ij-surface px-6 py-10 text-center'>
       <h2 className='[font-family:Georgia,serif] text-xl font-bold text-ij-text md:text-2xl'>C&apos;est tout pour aujourd&apos;hui !</h2>
       <p className='mt-4 text-sm leading-relaxed text-ij-text-subtle'>
         Tu as utilisé tes 5 questions du jour. Reviens demain pour continuer, ou passe à l&apos;accès complet pour
@@ -75,7 +75,7 @@ export function FreemiumQuizDailyLimitWall() {
 /** Écran quand la limite flashcards est atteinte (remplace le formulaire de sélection). */
 export function FreemiumFlashcardsDailyLimitWall() {
   return (
-    <div className='mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-ij-border bg-white px-6 py-10 text-center'>
+    <div className='mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-ij-border bg-ij-surface px-6 py-10 text-center'>
       <h2 className='[font-family:Georgia,serif] text-xl font-bold text-ij-text md:text-2xl'>C&apos;est tout pour aujourd&apos;hui !</h2>
       <p className='mt-4 text-sm leading-relaxed text-ij-text-subtle'>
         Tu as vu tes 5 flashcards du jour. Reviens demain ou passe à l&apos;accès complet.

@@ -409,7 +409,7 @@ export function SiteHeaderClient({
             <Link
               href='/pricing'
               title='Premium · 4,99 €/mois ou Pass annuel 30 € · 12 mois'
-              className={cn('flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ij-accent px-2 py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90 xl:px-4', focusRing)}
+              className={cn('flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ij-accent px-2 py-2.5 text-center text-sm font-semibold text-ij-bg transition-opacity hover:opacity-90 xl:px-4', focusRing)}
             >
               <span className={cn('flex-col items-center gap-1', railOpen ? 'hidden' : 'flex xl:hidden')}>
                 <Zap className='size-4 shrink-0' aria-hidden />
@@ -455,7 +455,7 @@ export function SiteHeaderClient({
           {isLoggedIn ? (
             <AccountMenu signOut={signOut} />
           ) : pathname !== '/' ? (
-            <Link href='/inscription' className={cn('inline-flex min-h-11 items-center rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}>
+            <Link href='/inscription' className={cn('inline-flex min-h-11 items-center rounded-xl bg-ij-accent px-4 py-2 text-sm font-semibold text-ij-bg transition-opacity hover:opacity-90', focusRing)}>
               Commencer gratuitement
             </Link>
           ) : null}
@@ -474,7 +474,7 @@ export function SiteHeaderClient({
             {pillsCompact}
           </div>
           {!isPremium && pathname !== '/pricing' ? (
-            <Link href='/pricing' className={cn('inline-flex min-h-11 shrink-0 items-center rounded-full bg-ij-accent px-3 py-1.5 text-xs font-semibold text-white', focusRing)}>
+            <Link href='/pricing' className={cn('inline-flex min-h-11 shrink-0 items-center rounded-full bg-ij-accent px-3 py-1.5 text-xs font-semibold text-ij-bg', focusRing)}>
               Premium
             </Link>
           ) : null}
@@ -579,7 +579,7 @@ export function SiteHeaderClient({
                     />
                     <button
                       type='submit'
-                      className={cn('inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)}
+                      className={cn('inline-flex min-h-11 shrink-0 items-center rounded-lg bg-ij-accent px-3 py-2 text-sm font-semibold text-ij-bg transition-opacity hover:opacity-90', focusRing)}
                     >
                       OK
                     </button>
@@ -640,7 +640,7 @@ export function SiteHeaderClient({
                     <Link href='/login' className={cn('flex min-h-11 items-center justify-center rounded-xl border border-ij-border py-2.5 text-center text-sm text-ij-text transition-colors hover:bg-ij-surface-2', focusRing)} onClick={() => setMobileOpen(false)}>
                       Connexion
                     </Link>
-                    <Link href='/inscription' className={cn('flex min-h-11 items-center justify-center rounded-xl bg-ij-accent py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90', focusRing)} onClick={() => setMobileOpen(false)}>
+                    <Link href='/inscription' className={cn('flex min-h-11 items-center justify-center rounded-xl bg-ij-accent py-2.5 text-center text-sm font-semibold text-ij-bg transition-opacity hover:opacity-90', focusRing)} onClick={() => setMobileOpen(false)}>
                       Commencer gratuitement
                     </Link>
                   </div>

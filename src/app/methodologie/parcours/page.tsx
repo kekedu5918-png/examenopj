@@ -44,7 +44,7 @@ export default function ParcoursPage() {
           <li key={e.numero}>
             <GlassCard className='p-5 md:p-6' padding='p-0'>
               <div className='flex flex-wrap items-baseline gap-x-3 gap-y-1'>
-                <span className='rounded-lg bg-ij-accent px-2.5 py-1 text-sm font-bold text-white'>Étape {e.numero}</span>
+                <span className='rounded-lg bg-ij-accent px-2.5 py-1 text-sm font-bold text-ij-bg'>Étape {e.numero}</span>
                 <h2 className='font-display text-xl font-bold text-ij-text'>{e.titre}</h2>
               </div>
               <p className='mt-3 text-sm font-medium text-ij-text'>{e.objectif}</p>

@@ -31,6 +31,10 @@ export default function DesignSystemLayout({ children }: PropsWithChildren) {
   return (
     <div
       data-design-system-root
+      // Lot 3 bis : ces pages internes documentent la DA H — le scope
+      // clair restaure ses tokens pour ce sous-arbre, dans le site
+      // passé en nuit FRÉQUENCE (exception écrite du lot).
+      className='fq-light-scope'
       style={{
         position: 'relative',
         isolation: 'isolate',

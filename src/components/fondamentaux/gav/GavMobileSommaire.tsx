@@ -69,7 +69,7 @@ export function GavMobileSommaire({ items }: { items: GavSommaireItem[] }) {
             className={cn(
               'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ij-accent',
               active
-                ? 'border-ij-accent bg-ij-accent text-white'
+                ? 'border-ij-accent bg-ij-accent text-ij-bg'
                 : 'border-ij-border bg-ij-surface text-ij-text',
             )}
           >

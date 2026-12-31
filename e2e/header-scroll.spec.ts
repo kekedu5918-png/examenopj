@@ -1,55 +1,43 @@
 import { expect, test } from './fixtures';
 
 /**
- * DA H : plus d'en-tête qui se rétracte au scroll (ancien `data-scrolled`).
- * La navigation reste accessible en permanence : sidebar fixe en desktop,
- * barre supérieure sticky + navigation basse en mobile. On vérifie qu'après
- * un scroll profond, la navigation principale est toujours visible et
- * utilisable, dans les deux formats.
- *
- * Lot 3 FRÉQUENCE : l'accueil a basculé sur l'en-tête FRÉQUENCE ; le
- * contrat DA H est vérifié sur /pricing, surface DA H inchangée (le
- * comportement au scroll de l'en-tête FRÉQUENCE est couvert par les
- * specs accueil/hub du Lot 3).
+ * Chrome FRÉQUENCE (Lot 3 bis) — accessibilité de la navigation au
+ * scroll. L'en-tête FRÉQUENCE est dans le flux (il défile avec la
+ * page, choix du Lot 3) ; la permanence de la navigation est portée
+ * par la navigation basse fixe en mobile. En desktop, l'en-tête est
+ * présent en haut de page avec ses liens ; aucun ancien chrome DA H
+ * (sidebar fixe, barre sticky) ne subsiste.
  */
-test.describe('Header DA H — navigation toujours accessible au scroll', () => {
-  test('desktop : sidebar fixe visible après scroll', async ({ page }) => {
+test.describe('Chrome FRÉQUENCE — navigation et scroll', () => {
+  test('desktop : en-tête FRÉQUENCE en haut de page, aucun reste DA H', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/pricing');
 
-    const sidebar = page.locator('aside[aria-label="Navigation principale"]');
-    await expect(sidebar).toBeVisible();
-    await expect(sidebar.getByRole('link', { name: 'Fondamentaux' })).toBeVisible();
-
-    await page.evaluate(() => window.scrollTo(0, 1200));
-    await expect(sidebar).toBeVisible();
-    const box = await sidebar.boundingBox();
-    expect(box?.y, 'sidebar fixe : haut toujours à 0 après scroll').toBe(0);
-    await expect(sidebar.getByRole('link', { name: 'Infractions' })).toBeVisible();
-  });
-
-  test('mobile : barre supérieure sticky visible après scroll', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 667 });
-    // Page DA H de la barre basse : le libellé exact « Menu » n'existe
-    // que lorsqu'un onglet de la barre est actif (SiteHeaderClient).
-    await page.goto('/infractions');
-
-    const header = page.locator('header[aria-label="Navigation principale"]');
-    await expect(header).toBeVisible();
-    // Chantier 3 du méga-lot revue : le déclencheur de menu n'est plus le
-    // hamburger « Ouvrir le menu » de la barre haute, mais le bouton
-    // « Menu » de la barre basse fixe (nav « Navigation rapide »).
-    const menuButton = page
-      .locator('nav[aria-label="Navigation rapide"]')
-      .getByRole('button', { name: 'Menu', exact: true });
-    await expect(menuButton).toBeVisible();
-
-    await page.evaluate(() => window.scrollTo(0, 1200));
+    const header = page.locator('[data-frequence-header]');
     await expect(header).toBeVisible();
     const box = await header.boundingBox();
-    expect(box?.y, 'barre sticky : haut toujours à 0 après scroll').toBe(0);
-    // Intention conservée : la navigation reste ouvrable après scroll,
-    // la barre basse étant fixe.
-    await expect(menuButton).toBeVisible();
+    expect(box?.y, 'en-tête dans le flux : haut à 0 au chargement').toBe(0);
+    await expect(header.getByRole('link', { name: 'Fondamentaux' })).toBeVisible();
+    await expect(page.locator('aside[aria-label="Navigation principale"]')).toHaveCount(0);
+    await expect(page.locator('[data-site-header]')).toHaveCount(0);
+  });
+
+  test('mobile : navigation basse fixe visible avant et après scroll', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/infractions');
+
+    const nav = page.locator('nav[aria-label="Navigation rapide"]');
+    await expect(nav).toBeVisible();
+    await expect(page.locator('[data-frequence-header]')).toBeVisible();
+
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await expect(nav).toBeVisible();
+    const box = await nav.boundingBox();
+    expect(box, 'navigation basse mesurable').not.toBeNull();
+    // Fixe, décollée de 12 px du bas (bottom-3) : son bord bas reste
+    // dans les 17 derniers pixels du viewport, même après scroll.
+    expect(box!.y + box!.height, 'navigation basse fixe au bas du viewport').toBeGreaterThanOrEqual(650);
+    expect(box!.y + box!.height, 'navigation basse fixe au bas du viewport').toBeLessThanOrEqual(667);
+    await expect(nav.getByRole('link', { name: 'Quiz', exact: true })).toBeVisible();
   });
 });

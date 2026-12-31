@@ -31,7 +31,7 @@ export function PlanJournalierView({
       {fullAccess ? (
         <ol className='mt-4 grid gap-3'>
           {plan.jours.map((j) => (
-            <li key={j.date} className='rounded-2xl border border-ij-border bg-white p-4'>
+            <li key={j.date} className='rounded-2xl border border-ij-border bg-ij-surface p-4'>
               <div className='flex flex-wrap items-baseline justify-between gap-2'>
                 <p className={`${SERIF} text-base font-bold capitalize text-ij-text`}>{j.label}</p>
                 <span className='rounded-full bg-ij-accent-soft px-2.5 py-1 text-xs font-semibold text-ij-accent'>

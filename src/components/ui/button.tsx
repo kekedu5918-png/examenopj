@@ -11,16 +11,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-ij-accent font-semibold text-white hover:opacity-90',
-        destructive: 'bg-ij-danger font-semibold text-white hover:bg-ij-danger/90',
+        default: 'bg-ij-accent font-semibold text-ij-bg hover:opacity-90',
+        destructive: 'bg-ij-danger font-semibold text-ij-bg hover:bg-ij-danger/90',
         outline: 'border border-ij-border bg-ij-surface font-semibold text-ij-text hover:border-ij-border-strong',
         secondary: 'border border-ij-border bg-ij-surface font-semibold text-ij-text hover:bg-ij-surface-2',
         ghost: 'text-ij-text hover:bg-ij-surface-2',
         link: 'font-semibold text-ij-accent underline-offset-4 hover:underline',
-        orange: 'bg-ij-accent font-semibold text-white hover:opacity-90',
-        sexy: 'bg-ij-primary font-semibold text-white transition-all hover:opacity-90',
+        orange: 'bg-ij-accent font-semibold text-ij-bg hover:opacity-90',
+        sexy: 'bg-ij-primary font-semibold text-ij-bg transition-all hover:opacity-90',
         examen:
-          'rounded-lg bg-ij-accent font-semibold text-white hover:opacity-90',
+          'rounded-lg bg-ij-accent font-semibold text-ij-bg hover:opacity-90',
         examenOutline:
           'rounded-lg border border-ij-border bg-ij-surface font-semibold text-ij-text hover:border-ij-border-strong',
         examenSecondary:

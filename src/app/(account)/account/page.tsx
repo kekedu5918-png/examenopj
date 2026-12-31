@@ -7,6 +7,7 @@ import { AccountLearningShortcuts } from '@/components/account/AccountLearningSh
 import { AccountSectionCard } from '@/components/account/AccountSectionCard';
 import { EngagementPreferencesCard } from '@/components/account/EngagementPreferencesCard';
 import { ExamSessionPicker } from '@/components/account/ExamSessionPicker';
+import { SignOutButton } from '@/components/account/SignOutButton';
 import { AccountCheckoutSuccessAnalytics } from '@/components/analytics/CheckoutReturnAnalytics';
 import { InteriorPageShell } from '@/components/layout/InteriorPageShell';
 import { Button } from '@/components/ui/button';
@@ -62,7 +63,7 @@ export default async function AccountPage({
 
         {checkoutSuccess ? (
           <div
-            className='mb-6 rounded-2xl border border-ij-accent/40 bg-white px-5 py-5'
+            className='mb-6 rounded-2xl border border-ij-accent/40 bg-ij-surface px-5 py-5'
             role='status'
           >
             <h2 className='[font-family:Georgia,serif] text-base font-bold text-ij-accent'>
@@ -138,7 +139,7 @@ export default async function AccountPage({
                 {plan.lines.map((line) => (
                   <div
                     key={line.kind}
-                    className='rounded-xl border border-ij-accent/30 bg-white px-4 py-3'
+                    className='rounded-xl border border-ij-accent/30 bg-ij-surface-2 px-4 py-3'
                   >
                     <p className='flex items-center gap-2 text-sm font-bold text-ij-text'>
                       <Check className='h-4 w-4 shrink-0 text-ij-accent' aria-hidden />
@@ -170,6 +171,13 @@ export default async function AccountPage({
               </div>
             )}
           </AccountSectionCard>
+        </div>
+
+        {/* Déconnexion (Lot 3 bis) : elle vivait dans le menu compte de
+            l'ancien chrome H, retiré par la bascule FRÉQUENCE — elle est
+            rendue ici, sur la page compte. */}
+        <div className='mt-8 flex justify-end'>
+          <SignOutButton />
         </div>
       </section>
     </InteriorPageShell>

@@ -154,7 +154,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
         <p className='mt-6 text-center font-ij-sans text-ij-text'>
           {summary.su} connues · {summary.arevoir} à revoir
         </p>
-        <section aria-label='Et demain' className='mt-8 w-full max-w-lg rounded-2xl border border-ij-border bg-white px-5 py-4 shadow-ij-card'>
+        <section aria-label='Et demain' className='mt-8 w-full max-w-lg rounded-2xl border border-ij-border bg-ij-surface px-5 py-4 shadow-ij-card'>
           <h3 className='[font-family:Georgia,serif] text-lg font-bold text-ij-text'>Et demain</h3>
           <p className='mt-1 text-sm leading-relaxed text-ij-text-subtle'>
             {summary.arevoir > 0
@@ -168,7 +168,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
             onClick={() => {
               setOnlyArevoir(true);
             }}
-            className='inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-ij-text ring-1 ring-ij-border'
+            className='inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-surface px-5 py-2.5 text-sm font-semibold text-ij-text ring-1 ring-ij-border'
           >
             Relancer les « À revoir »
           </button>
@@ -177,13 +177,13 @@ export function InfractionsFlashMode({ filtered }: Props) {
             onClick={() => {
               setOnlyArevoir(false);
             }}
-            className='inline-flex min-h-11 items-center justify-center rounded-xl border border-ij-border bg-white px-5 py-2.5 text-sm font-semibold text-ij-text'
+            className='inline-flex min-h-11 items-center justify-center rounded-xl border border-ij-border bg-ij-surface px-5 py-2.5 text-sm font-semibold text-ij-text'
           >
             Recommencer tout
           </button>
           <Link
             href='/infractions?vue=tableau'
-            className='inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-accent px-5 py-2.5 text-center text-sm font-semibold text-white'
+            className='inline-flex min-h-11 items-center justify-center rounded-xl bg-ij-accent px-5 py-2.5 text-center text-sm font-semibold text-ij-bg'
           >
             Voir le tableau complet
           </Link>
@@ -332,7 +332,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
             aria-label={flipped ? 'Masquer le détail' : 'Afficher le détail'}
           >
             <div
-              className='absolute inset-0 flex flex-col justify-between rounded-2xl border border-ij-border/80 bg-white p-5 shadow-ij-elevated backface-hidden sm:p-7'
+              className='absolute inset-0 flex flex-col justify-between rounded-2xl border border-ij-border/80 bg-ij-surface p-5 shadow-ij-elevated backface-hidden sm:p-7'
               style={{ backfaceVisibility: 'hidden' }}
             >
               {current ? (
@@ -358,7 +358,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               ) : null}
             </div>
             <div
-              className='absolute inset-0 flex flex-col rounded-2xl border border-ij-border/80 bg-white p-3 shadow-ij-elevated sm:p-4'
+              className='absolute inset-0 flex flex-col rounded-2xl border border-ij-border/80 bg-ij-surface p-3 shadow-ij-elevated sm:p-4'
               style={{
                 backfaceVisibility: 'hidden',
                 transform: 'rotateY(180deg)',
@@ -367,7 +367,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               {current ? (
                 <div className='flex h-full min-h-0 flex-col font-ij-sans text-ij-text'>
                   <div className='grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'>
-                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-accent/20 bg-white p-2.5 sm:p-3'>
+                    <div className='flex min-h-0 flex-col overflow-hidden rounded-xl border border-ij-accent/20 bg-ij-surface p-2.5 sm:p-3'>
                       <p className='flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-accent'>
                         <Layers className='h-3 w-3 shrink-0' aria-hidden />
                         Matériel
@@ -399,7 +399,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
                         <RecapBulletCell text={current.moral} density='micro' />
                       </div>
                     </div>
-                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-ij-warning/20 bg-white p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
+                    <div className='flex min-h-0 flex-col justify-center rounded-xl border border-ij-warning/20 bg-ij-surface p-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3'>
                       <p className='flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ij-warning'>
                         <Lightbulb className='h-3 w-3' aria-hidden />
                         Repère
@@ -464,7 +464,7 @@ export function InfractionsFlashMode({ filtered }: Props) {
               markArevoir();
             }}
             aria-label='Marquer à revoir'
-            className='inline-flex items-center gap-1 min-h-11 rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95'
+            className='inline-flex items-center gap-1 min-h-11 rounded-xl bg-ij-accent px-4 py-2.5 text-sm font-semibold text-ij-bg hover:opacity-95'
           >
             À revoir
           </button>

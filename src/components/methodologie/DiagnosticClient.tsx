@@ -102,7 +102,7 @@ function PartieRedaction({
         <button
           type='button'
           onClick={() => setRevele(true)}
-          className='mt-4 inline-flex min-h-12 items-center rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90'
+          className='mt-4 inline-flex min-h-12 items-center rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-ij-bg transition-opacity hover:opacity-90'
         >
           Terminé — voir les attendus et me noter
         </button>
@@ -135,7 +135,7 @@ function PartieRedaction({
           <button
             type='button'
             onClick={() => onTermine(score, dansLesTempsRef.current)}
-            className='mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90'
+            className='mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-ij-bg transition-opacity hover:opacity-90'
           >
             Valider cette partie <ArrowRight className='size-4' aria-hidden />
           </button>
@@ -390,7 +390,7 @@ export function DiagnosticClient() {
           <button
             type='button'
             onClick={() => setPhase('e1')}
-            className='mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90'
+            className='mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-ij-bg transition-opacity hover:opacity-90'
           >
             Lancer le diagnostic <ArrowRight className='size-4' aria-hidden />
           </button>
@@ -494,7 +494,7 @@ export function DiagnosticClient() {
           <div className='mt-5 flex flex-wrap gap-3'>
             <Link
               href='/methodologie/parcours'
-              className='inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90'
+              className='inline-flex min-h-12 items-center gap-2 rounded-xl bg-ij-accent px-5 py-3 text-sm font-bold text-ij-bg transition-opacity hover:opacity-90'
             >
               Voir le parcours <ArrowRight className='size-4' aria-hidden />
             </Link>

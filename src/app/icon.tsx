@@ -8,12 +8,13 @@ export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
 /**
- * Icône générée au build (route `/icon`) — FRÉQUENCE (Lot 1), même
- * motif que le favicon déclaré (`public/icons/icon-192x192.png`) :
- * tuile nuit N2, bande gyro inclinée −18° et point brassard
- * « en service ». Remplace la DA H (fond vert bouteille, « e » blanc
- * cassé). À 32 px, le motif est simplifié aux proportions
- * optiques de la variante petit format : bande + point, sans liseré.
+ * Icône générée au build (route `/icon`) — FRÉQUENCE (Lot 1 ;
+ * recoloration direction B au Lot 3 bis), même motif que le favicon
+ * déclaré (`public/icons/icon-192x192.png`) : tuile nuit N2, bande
+ * inclinée −18° au filet sérigraphie (gyro → blanc → rouge, arrêts
+ * 52 % / 82 %) et point « en service » rouge système. À 32 px, le
+ * motif est simplifié aux proportions optiques de la variante petit
+ * format : bande + point, sans liseré.
  */
 export default function Icon() {
   return new ImageResponse(
@@ -35,7 +36,7 @@ export default function Icon() {
             top: 12,
             width: 56,
             height: 7,
-            background: FQ_HEX.gyro,
+            background: `linear-gradient(90deg, ${FQ_HEX.gyro} 0%, ${FQ_HEX.gyro} 52%, ${FQ_HEX.text} 52%, ${FQ_HEX.text} 82%, ${FQ_HEX.rouge} 82%, ${FQ_HEX.rouge} 100%)`,
             transform: 'rotate(-18deg)',
           }}
         />
@@ -47,7 +48,7 @@ export default function Icon() {
             width: 7,
             height: 7,
             borderRadius: '50%',
-            background: FQ_HEX.brassard,
+            background: FQ_HEX.rouge,
           }}
         />
       </div>

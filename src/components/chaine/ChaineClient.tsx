@@ -248,7 +248,7 @@ export function ChaineClient({
           re-test un autre jour.
         </p>
         <div
-          className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+          className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
           style={chaineRiseStyle(0, reduced)}
         >
           <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -284,7 +284,7 @@ export function ChaineClient({
         <div className='text-[11px] font-extrabold tracking-[0.08em]' style={{ color: GREEN }}>
           EXAMENOPJ.FR
         </div>
-        <div className='rounded-full border border-ij-border bg-white px-2 py-[5px] text-[11px]'>
+        <div className='rounded-full border border-ij-border bg-ij-surface px-2 py-[5px] text-[11px]'>
           {mode === 'guidee' ? 'Direction A · Guidée' : 'Direction B · Production libre'}
         </div>
       </div>
@@ -326,7 +326,7 @@ export function ChaineClient({
             </div>
           )}
           <div
-            className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+            className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
             style={chaineRiseStyle(lastRecap ? 1 : 0, reduced)}
           >
             <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -365,7 +365,7 @@ export function ChaineClient({
           )}
 
           {mode === 'guidee' ? (
-            <div className='mt-3 rounded-2xl border border-ij-border bg-white p-[14px]'>
+            <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px]'>
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
                 {questionLabel(current)}
               </div>
@@ -374,7 +374,7 @@ export function ChaineClient({
                   key={i}
                   type='button'
                   onClick={() => setChoix(i)}
-                  className='chaine-opt mt-2 flex w-full items-center gap-[9px] rounded-xl border bg-white p-[11px_12px] text-left text-[13.5px]'
+                  className='chaine-opt mt-2 flex w-full items-center gap-[9px] rounded-xl border bg-ij-surface p-[11px_12px] text-left text-[13.5px]'
                   style={
                     choix === i
                       ? { border: `2px solid ${GREEN}`, fontWeight: 700 }
@@ -398,7 +398,7 @@ export function ChaineClient({
             </div>
           ) : (
             <>
-              <div className='mt-3 rounded-2xl border border-ij-border bg-white p-[14px]'>
+              <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px]'>
                 <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
                   {productionLabel(current)}
                 </div>
@@ -406,13 +406,13 @@ export function ChaineClient({
                   value={production}
                   onChange={(e) => setProduction(e.target.value)}
                   placeholder='Ta qualification, en toutes lettres'
-                  className='mt-2 w-full rounded-[10px] border-[1.5px] border-ij-border-medium bg-white p-3 text-[14px]'
+                  className='mt-2 w-full rounded-[10px] border-[1.5px] border-ij-border-medium bg-ij-surface p-3 text-[14px]'
                 />
                 <p className='mt-2 text-left text-[13.5px] leading-[1.5] text-ij-text-subtle'>
                   Un champ court par fait. Pas de pavé : qualification + article, de tête.
                 </p>
               </div>
-              <div className='mt-3 rounded-2xl border border-ij-border bg-white p-[14px]'>
+              <div className='mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px]'>
                 <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
                   Avant de révéler
                 </div>
@@ -440,7 +440,7 @@ export function ChaineClient({
         <div key={`f-${current}`} data-testid='chaine-screen' data-phase='feedback' className={chaineScreenClassName(reduced)}>
           <div
             data-testid='chaine-feedback'
-            className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+            className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
             style={{ borderLeft: `4px solid ${GREEN}`, ...chaineRiseStyle(0, reduced) }}
           >
             <div className='text-[14px] font-extrabold' style={{ color: GREEN }}>
@@ -483,7 +483,7 @@ export function ChaineClient({
           {mode === 'guidee' ? (
             <div
               data-testid='chaine-elements'
-              className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+              className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(3, reduced)}
             >
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -496,7 +496,7 @@ export function ChaineClient({
           ) : (
             <div
               data-testid='chaine-elements'
-              className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+              className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(3, reduced)}
             >
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -541,7 +541,7 @@ export function ChaineClient({
 
           {current + 1 < total && (
             <div
-              className={`mt-3 rounded-2xl border border-ij-border bg-white p-[14px] ${chaineRiseClassName(reduced)}`}
+              className={`mt-3 rounded-2xl border border-ij-border bg-ij-surface p-[14px] ${chaineRiseClassName(reduced)}`}
               style={chaineRiseStyle(4, reduced)}
             >
               <div className='mb-[7px] text-[10px] font-extrabold uppercase tracking-[0.12em]' style={{ color: GREEN }}>
@@ -573,7 +573,7 @@ export function ChaineClient({
               <button
                 type='button'
                 onClick={refaire}
-                className='mt-2 w-full rounded-xl border bg-white p-[13px] text-[14px] font-bold'
+                className='mt-2 w-full rounded-xl border bg-ij-surface p-[13px] text-[14px] font-bold'
                 style={{ borderColor: GREEN, color: GREEN }}
               >
                 Refaire ce jalon

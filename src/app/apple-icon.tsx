@@ -9,10 +9,11 @@ export const contentType = 'image/png';
 
 /**
  * Icône Apple générée au build (route `/apple-icon`) — FRÉQUENCE
- * (Lot 1), même motif que le favicon déclaré : tuile nuit N2, bande
- * gyro inclinée −18° traversante, liseré brassard sous la bande et
- * point brassard « en service » en bas à droite. Remplace la DA H
- * (fond vert bouteille, « e » blanc cassé).
+ * (Lot 1 ; recoloration direction B au Lot 3 bis), même motif que le
+ * favicon déclaré : tuile nuit N2, bande inclinée −18° traversante au
+ * filet sérigraphie (gyro → blanc → rouge, arrêts 52 % / 82 %), liseré
+ * rouge système sous la bande et point « en service » rouge en bas à
+ * droite.
  */
 export default function AppleIcon() {
   return new ImageResponse(
@@ -34,7 +35,7 @@ export default function AppleIcon() {
             top: 70,
             width: 252,
             height: 27,
-            background: FQ_HEX.gyro,
+            background: `linear-gradient(90deg, ${FQ_HEX.gyro} 0%, ${FQ_HEX.gyro} 52%, ${FQ_HEX.text} 52%, ${FQ_HEX.text} 82%, ${FQ_HEX.rouge} 82%, ${FQ_HEX.rouge} 100%)`,
             transform: 'rotate(-18deg)',
           }}
         />
@@ -45,7 +46,7 @@ export default function AppleIcon() {
             top: 108,
             width: 155,
             height: 9,
-            background: FQ_HEX.brassard,
+            background: FQ_HEX.rouge,
             transform: 'rotate(-18deg)',
           }}
         />
@@ -57,7 +58,7 @@ export default function AppleIcon() {
             width: 17,
             height: 17,
             borderRadius: '50%',
-            background: FQ_HEX.brassard,
+            background: FQ_HEX.rouge,
           }}
         />
       </div>

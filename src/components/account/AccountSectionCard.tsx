@@ -17,7 +17,7 @@ export function AccountSectionCard({ id, title, description, footer, children, c
     <section
       id={id}
       className={cn(
-        'm-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-ij-border/90 bg-white shadow-sm ring-1 ring-ij-text/[0.04]',
+        'm-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-ij-border/90 bg-ij-surface shadow-sm ring-1 ring-ij-text/[0.04]',
         className,
       )}
     >

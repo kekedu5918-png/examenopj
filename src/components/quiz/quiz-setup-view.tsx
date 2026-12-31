@@ -52,7 +52,7 @@ const chip = (active: boolean) =>
   cn(
     'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition',
     active
-      ? 'border-ij-accent bg-ij-accent text-white'
+      ? 'border-ij-accent bg-ij-accent text-ij-bg'
       : 'border-ij-border bg-ij-surface text-ij-text hover:border-ij-accent/50',
   );
 
@@ -117,7 +117,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               type='button'
               onClick={onLaunch}
               disabled={poolLoading || poolPreviewLength === 0}
-              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-disabled-bg px-6 py-3.5 text-base font-bold text-ij-disabled-text transition enabled:bg-ij-accent enabled:text-white enabled:hover:opacity-95 disabled:cursor-not-allowed'
+              className='mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ij-disabled-bg px-6 py-3.5 text-base font-bold text-ij-disabled-text transition enabled:bg-ij-accent enabled:text-ij-bg enabled:hover:opacity-95 disabled:cursor-not-allowed'
             >
               <Play className='h-5 w-5' aria-hidden /> {poolLoading ? 'Lancer la session' : `Lancer · ~${minutes} min`}
             </button>
@@ -125,7 +125,7 @@ export function QuizSetupView(props: QuizSetupViewProps) {
               <button
                 type='button'
                 onClick={onReviewQueue}
-                className='mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-ij-danger/40 bg-white px-6 py-2.5 text-sm font-bold text-ij-danger'
+                className='mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-ij-danger/40 bg-ij-surface px-6 py-2.5 text-sm font-bold text-ij-danger'
               >
                 <RotateCcw className='h-4 w-4' aria-hidden />
                 Revoir mes erreurs · {mistakeQueueCount} question{mistakeQueueCount > 1 ? 's' : ''} en file

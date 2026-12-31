@@ -40,7 +40,7 @@ export function ArticulationChecklist({ items, ordreRespecte, titreModele }: Pro
           <li
             key={it.ordreRef}
             className={`flex gap-2 rounded-lg border px-2 py-1.5 ${
-              it.trouvee ? 'border-ij-accent/25 bg-white text-ij-accent' : 'border-ij-border bg-ij-surface text-ij-text'
+              it.trouvee ? 'border-ij-accent/25 bg-ij-surface text-ij-accent' : 'border-ij-border bg-ij-surface text-ij-text'
             }`}
           >
             <span className='shrink-0 font-mono text-xs opacity-70'>{it.ordreRef}.</span>
